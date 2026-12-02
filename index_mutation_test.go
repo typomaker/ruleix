@@ -145,6 +145,7 @@ func TestUpsertValidationLeavesWholeBatchUnchanged(t *testing.T) {
 
 func TestConcurrentPublicSearchAndUpdates(t *testing.T) {
 	schema := All(Include(syncA), GreaterOrEqual(syncB, cmp.Compare[int]))
+	t.Run("equality", func(t *testing.T) { runConcurrentSync(t, Include(syncA)) })
 	t.Run("exact", func(t *testing.T) { runConcurrentSync(t, schema) })
 	t.Run("lossy", func(t *testing.T) { runConcurrentSync(t, Lossy(schema, MemoryLimit(1<<20))) })
 }
@@ -164,8 +165,12 @@ func runConcurrentSync(t *testing.T, schema Rule[syncConstraint]) {
 				if worker == 0 && n%7 == 0 {
 					require.NoError(t, ix.Sync())
 				}
-				found := make([][]int, 20)
-				ix.Search(make([]syncConstraint, 20), found)
+				size := 20
+				if n%2 == 0 {
+					size = 1
+				}
+				found := make([][]int, size)
+				ix.Search(make([]syncConstraint, size), found)
 			}
 		}(worker)
 	}

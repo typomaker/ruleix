@@ -75,6 +75,11 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 		if work != nil {
 			work.fallbackOffers++
 		}
+		if !local.observed {
+			if matched, supported := appendSingleEquality(ix.root, conditions[0], ix.values, &found[0]); supported {
+				return matched
+			}
+		}
 		return ix.search(conditions[0], &found[0], local.pool)
 	}
 	// Build-proved sources avoid speculative planning for 5–15 conditions.
