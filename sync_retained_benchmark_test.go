@@ -6,7 +6,8 @@ import (
 	"testing"
 )
 
-// Latest local results and run parameters are in docs/incremental-sync.md.
+// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, three interleaved 5x runs:
+// retained heap 116432 -> 107336 B/index; see docs/incremental-sync-evidence.md.
 // Retained heap is measured after two GCs with all completed indexes kept alive.
 func BenchmarkSyncRetained(b *testing.B) {
 	values, ids := syncBenchmarkData()

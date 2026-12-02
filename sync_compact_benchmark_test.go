@@ -7,8 +7,9 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// Public Search comparison parameters and latest results are maintained in
-// docs/incremental-sync-evidence.md: 32,768 unique intervals, GOMAXPROCS=1.
+// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, three interleaved 300ms runs:
+// one: 887.0 -> 867.6 ns; eight: 1356 -> 1352 ns, unchanged allocations.
+// 32,768 unique intervals; full evidence: docs/incremental-sync-evidence.md.
 func BenchmarkSyncCompactPublicSearch(b *testing.B) {
 	const size = 32768
 	for _, shape := range []struct {

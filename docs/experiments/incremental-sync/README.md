@@ -61,3 +61,31 @@ go test ./... -coverprofile=/tmp/ruleix-sync.cover
 python3 docs/experiments/incremental-sync/diff-coverage.py \
   /tmp/ruleix-sync.cover --base 2a9339958dbe119c5aebc2f9c53b9dc89009eaa8
 ```
+
+## Longer controls
+
+Use the source revisions from the evidence report. For the small-result
+correction, interleave baseline/previous/candidate/candidate/previous/baseline/
+baseline/previous/candidate, where previous is f9b48c0 and candidate is f8213f7.
+Run the same selector once with default GC and once with automatic GC disabled:
+
+```sh
+GOMAXPROCS=1 BINARY -test.run='^$' \
+  -test.bench='^BenchmarkSyncPublicSearch/equality/(16|100)$' \
+  -test.benchtime=1s -test.benchmem
+GOMAXPROCS=1 GOGC=off BINARY -test.run='^$' \
+  -test.bench='^BenchmarkSyncPublicSearch/equality/(16|100)$' \
+  -test.benchtime=500ms -test.benchmem
+```
+
+Single-query controls use B/C/C/B repeated three times (six samples per revision):
+
+```sh
+GOMAXPROCS=1 BINARY -test.run='^$' \
+  -test.bench='^BenchmarkSyncPublicSearch/(composite|exclusion|lossy)/1$' \
+  -test.benchtime=1s -test.benchmem
+```
+
+For peak-heap controls, repeat the standard peak selectors with `GOGC=off` and
+`-test.benchtime=1x`; report only their heap metrics. Rate-1 allocation profiling
+and GC-disabled runs do not establish normal operation latency.

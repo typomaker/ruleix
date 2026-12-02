@@ -42,7 +42,9 @@ func syncBenchmarkData() ([]syncBenchmarkValue, []int) {
 	return values, ids
 }
 
-// Latest local results and exact parameters are recorded in docs/incremental-sync.md.
+// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, three interleaved 200ms runs:
+// equality/1: 476.6 -> 234.8 ns, 2 -> 0 allocs; ordered/16: 182.8 -> 78.3 us.
+// Baseline/candidate revisions and all modes: docs/incremental-sync-evidence.md.
 // This benchmark includes the public Search lock and the request-owned context.
 func BenchmarkSyncPublicSearch(b *testing.B) {
 	for _, mode := range []string{"equality", "ordered", "between", "composite", "exclusion", "lossy"} {

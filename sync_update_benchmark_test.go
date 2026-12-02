@@ -6,7 +6,8 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// Latest local results and run parameters are in docs/incremental-sync.md.
+// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, 1s: equality 79us, composite 322us,
+// Lossy 236us per sixteen-ID replacement; see docs/incremental-sync-evidence.md.
 // Setup fills one index; timed operations replace sixteen IDs in that index.
 func BenchmarkSyncUpsert(b *testing.B) {
 	for _, mode := range []string{"equality", "composite", "lossy"} {

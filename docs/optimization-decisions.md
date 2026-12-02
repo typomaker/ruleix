@@ -193,3 +193,10 @@ insertion blocks. Wide-result materialization writes decoded chunks into reused
 destinations to reduce per-ID append checks on the ordered Search path.
 [Comparable measurements and corrections](incremental-sync-evidence.md) include
 initial-fill costs, peak heap, retained heap, and Search validation.
+
+Cold single equality queries with no wildcard read complete postings under the
+reader lock, avoiding scratch/cache copying. The wide-result chunk writer is
+retained. A separate small-result pre-extension experiment added captured-offset
+tracking and regressed long controls; restoring ordinary Iterate/append removed
+that cost in both default-GC and GC-disabled comparisons. No search regression
+is intentionally accepted by this lifecycle change.

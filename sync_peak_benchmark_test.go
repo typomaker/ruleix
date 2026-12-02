@@ -10,7 +10,9 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// Latest local results are in docs/incremental-sync.md. Use GOMAXPROCS=1 and
+// Apple M1 Max, Go 1.27.3, three interleaved runs: ordinary extra peak
+// 4438352 -> 167264 B; unique compact bounds 54008648 -> 2686864 B.
+// See docs/incremental-sync-evidence.md. Use GOMAXPROCS=1 and
 // -benchtime=1x: heap sampling measures a 16-ID patch in a 65,536-ID index.
 // Sampling overhead is intentional; ns/op is not a latency result for this probe.
 func BenchmarkSyncRefreshPeak(b *testing.B) { benchmarkSyncPeak(b, false) }
