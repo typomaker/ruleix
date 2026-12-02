@@ -202,7 +202,7 @@ func TestMutableIndexRetainsLogicalLeavesAfterWildcardOptimization(t *testing.T)
 	ix, err := buildFixture(builder, zipFixture([]constraint{{}, {}}, []int{1, 2}))
 	require.NoError(t, err)
 	require.IsType(t, &eqRule[constraint, int, int]{}, ix.writeRoot)
-	require.Equal(t, 2, ix.internalIDs.count)
+	require.Equal(t, 2, int(ix.live.GetCardinality()))
 }
 
 func TestAllSharesInternedPartialEqualityWildcards(t *testing.T) {

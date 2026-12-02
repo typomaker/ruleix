@@ -140,7 +140,7 @@ func TestUpsertValidationLeavesWholeBatchUnchanged(t *testing.T) {
 	require.Error(t, ix.Upsert([]int{1, 2, 3}, [][]syncConstraint{nil, {{a: 3}}, {{op: 255}}}))
 	require.Equal(t, before, searchSync(t, ix, []syncConstraint{{a: 1}, {a: 2}, {a: 3}}))
 	require.NoError(t, ix.Sync())
-	require.Equal(t, 2, ix.internalIDs.count)
+	require.Equal(t, 2, int(ix.live.GetCardinality()))
 }
 
 func TestConcurrentPublicSearchAndUpdates(t *testing.T) {
@@ -186,8 +186,8 @@ func TestGenerationOverflowAndHistoricalSlotReclamation(t *testing.T) {
 	ix.syncedGeneration = math.MaxUint64
 	require.NoError(t, ix.Upsert([]int{9999}, [][]int{{42}}))
 	require.NoError(t, ix.Sync())
-	require.Equal(t, 1, ix.internalIDs.count)
+	require.Equal(t, 1, int(ix.live.GetCardinality()))
 	require.NoError(t, ix.Sync())
-	require.Zero(t, ix.internalIDs.count)
+	require.Zero(t, int(ix.live.GetCardinality()))
 	require.LessOrEqual(t, len(ix.values), 64)
 }

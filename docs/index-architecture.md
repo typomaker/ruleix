@@ -19,7 +19,7 @@ IDs independently. Search deduplicates results and preserves insertion order.
 
 `Builder[C, ID]` stores the schema and creates independent empty indexes.
 `Index[C, ID]` owns the logical write tree, compiled search wrappers, external
-ID lookup, ordered ID values, live/touched bitmaps, optional inspector constraint
+ordered ID values, live/touched bitmaps, optional inspector constraint
 counts, and scratch pools.
 The write tree and search wrappers share physical leaves. They are not two
 complete indexes, and previous index versions are not retained for readers.

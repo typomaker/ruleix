@@ -12,7 +12,7 @@ func BenchmarkSyncUpsert(b *testing.B) {
 	for _, mode := range []string{"equality", "composite", "lossy"} {
 		b.Run(mode, func(b *testing.B) {
 			values, ids := syncBenchmarkData()
-			ix, err := buildFixture(ruleix.New[syncBenchmarkValue, int](syncBenchmarkSchema(mode)), zipFixture(values, ids))
+			ix, err := buildSyncBenchmarkIndex(ruleix.New[syncBenchmarkValue, int](syncBenchmarkSchema(mode)), values, ids)
 			if err != nil {
 				b.Fatal(err)
 			}

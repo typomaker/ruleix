@@ -101,7 +101,9 @@ func (s *equalitySet) intersects(ids *roaring.Bitmap) bool {
 	return ids.Contains(s.single)
 }
 
-func mutateEquality[K comparable](i *equalityIndex[K], removed *roaring.Bitmap, added map[K][]uint32) func() {
+func mutateEquality[K comparable](
+	i *equalityIndex[K], removed *roaring.Bitmap, added map[K][]uint32, addedKeys []K,
+) func() {
 	type saved struct {
 		key     K
 		value   equalitySet
@@ -109,17 +111,21 @@ func mutateEquality[K comparable](i *equalityIndex[K], removed *roaring.Bitmap, 
 	}
 	var journal []saved
 	changed := make(map[K]struct{})
+	var keys []K
 	i.visit(func(key K, set *equalitySet) {
 		hit := set.intersects(removed)
 		if _, exists := added[key]; hit || exists {
 			changed[key] = struct{}{}
+			keys = append(keys, key)
 		}
 	})
-	for key := range added {
-		changed[key] = struct{}{}
+	for _, key := range addedKeys {
+		if _, exists := changed[key]; !exists {
+			keys = append(keys, key)
+		}
 	}
 	empty := make(map[K]struct{})
-	for key := range changed {
+	for _, key := range keys {
 		old := i.get(key)
 		entry := saved{key: key, existed: old != nil}
 		next := equalitySet{small: []uint32{}}
@@ -182,16 +188,21 @@ func mutateWildcard(bits **roaring.Bitmap, removed *roaring.Bitmap, added []uint
 
 func (r *eqRule[T, V, K]) mutate(m *indexMutation[T]) {
 	added := make(map[K][]uint32)
+	var keys []K
 	var wild []uint32
 	for _, entry := range m.added {
 		if value, ok := r.get(entry.value); ok {
 			key := r.equalityKey(value)
+			if _, exists := added[key]; !exists {
+				keys = append(keys, key)
+			}
 			added[key] = append(added[key], entry.id)
 		} else {
 			wild = append(wild, entry.id)
 		}
 	}
-	m.undo = append(m.undo, mutateEquality(&r.values, m.removed, added), mutateWildcard(&r.wildcard, m.removed, wild))
+	m.undo = append(m.undo, mutateEquality(&r.values, m.removed, added, keys),
+		mutateWildcard(&r.wildcard, m.removed, wild))
 	// Lossy fitting can replace the dictionary and quantizer after mutation.
 	values, quantizer := r.values, r.quantizer
 	m.undo = append(m.undo, func() { r.values, r.quantizer = values, quantizer })
@@ -199,10 +210,14 @@ func (r *eqRule[T, V, K]) mutate(m *indexMutation[T]) {
 
 func (r *notRule[T, V]) mutate(m *indexMutation[T]) {
 	added := make(map[V][]uint32)
+	var keys []V
 	for _, entry := range m.added {
 		if value, ok := r.get(entry.value); ok {
+			if _, exists := added[value]; !exists {
+				keys = append(keys, value)
+			}
 			added[value] = append(added[value], entry.id)
 		}
 	}
-	m.undo = append(m.undo, mutateEquality(&r.values, m.removed, added))
+	m.undo = append(m.undo, mutateEquality(&r.values, m.removed, added, keys))
 }

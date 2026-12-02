@@ -8,6 +8,7 @@ func (ix *Index[C, ID]) SearchOne(value C, dst *[]ID) bool {
 	if dst == nil {
 		panic("ruleix: nil search destination")
 	}
+	ix.TestInitKernelPool()
 	return ix.search(value, dst, ix.pool)
 }
 
@@ -25,3 +26,10 @@ func (local *localContext[C, ID]) SearchOne(value C, dst *[]ID) bool {
 }
 
 func (local *localContext[C, ID]) Close() { local.close() }
+
+func (ix *Index[C, ID]) TestInitKernelPool() {
+	if ix.pool == nil {
+		ix.pool = newBitmapPool()
+		ix.pool.observeRuntime = false
+	}
+}

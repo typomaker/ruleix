@@ -118,10 +118,10 @@ func TestUpsertHardLimitFailureRestoresContentsAndInspector(t *testing.T) {
 			require.Contains(t, err.Error(), "cannot fit")
 			require.Equal(t, before, searchSync(t, ix, queries))
 			require.Equal(t, snapshot.RuleCount(), inspector.Snapshot().RuleCount())
-			require.Equal(t, 1, ix.internalIDs.count)
+			require.Equal(t, 1, int(ix.live.GetCardinality()))
 			require.NoError(t, ix.Upsert([]int{8}, [][]syncConstraint{{{a: 8, b: 10, op: OperatorEQ}}}))
 			require.NoError(t, ix.Sync())
-			require.Equal(t, 2, ix.internalIDs.count)
+			require.Equal(t, 2, int(ix.live.GetCardinality()))
 		})
 	}
 }
@@ -143,7 +143,38 @@ func TestCompactBetweenCanBeUpdatedAndCompacted(t *testing.T) {
 	require.Equal(t, []int{1400}, found[0])
 	require.Empty(t, found[1])
 	require.NoError(t, ix.Sync())
-	require.Equal(t, 1, ix.internalIDs.count)
+	require.Equal(t, 1, int(ix.live.GetCardinality()))
 	require.Len(t, ix.values, 1)
 	require.Equal(t, []int{1400}, searchSync(t, ix, []syncConstraint{{a: 4000, b: 4010}})[0])
+}
+
+func TestPublishedLossyIndexReleasesSpeculativeGenerations(t *testing.T) {
+	schema := Lossy(All(Include(syncA), GreaterOrEqual(syncB, cmp.Compare[int])), MemoryLimit(20000))
+	ix, err := New[syncConstraint, int](schema).Build()
+	require.NoError(t, err)
+	ids := make([]int, 2000)
+	values := make([][]syncConstraint, len(ids))
+	for i := range ids {
+		ids[i] = i
+		values[i] = []syncConstraint{{a: i, b: i}}
+	}
+	require.NoError(t, ix.Upsert(ids, values))
+	var check func(Rule[syncConstraint])
+	check = func(rule Rule[syncConstraint]) {
+		switch r := rule.(type) {
+		case *allRule[syncConstraint]:
+			for _, child := range r.children {
+				check(child)
+			}
+		case *inspectionDetailsRule[syncConstraint]:
+			check(r.child)
+		case *streamingAdaptiveLeaf[syncConstraint]:
+			require.Nil(t, r.nextApply, "an unselected future must not retain another posting generation")
+			require.False(t, r.nextUsagePrepared)
+			check(r.child)
+		}
+	}
+	check(ix.writeRoot)
+	require.NoError(t, ix.Sync())
+	check(ix.writeRoot)
 }

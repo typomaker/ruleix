@@ -18,6 +18,7 @@ func buildFixture[C any, ID comparable](
 	if err != nil {
 		return nil, err
 	}
+	ix.TestInitKernelPool()
 	var ids []ID
 	var constraints [][]C
 	offsets := make(map[ID]int)

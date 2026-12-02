@@ -71,7 +71,9 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 		ix.root = removeRuntimeInspectors(ix.root)
 		ix.exclusions = removeRuntimeExclusionInspectors(ix.exclusions)
 	}
-	ix.pool.observeRuntime = false
+	if ix.pool != nil {
+		ix.pool.observeRuntime = false
+	}
 	interner := newBitmapInterner()
 	var betweenCompactors []betweenBoundsCompactor
 	if !options.disableBetweenCompaction {
@@ -120,6 +122,9 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 			rules:        uint64(statistics.uniqueIDs),
 			detail:       inspection.details,
 		}})
+	}
+	if ix.mutable {
+		releaseMutablePreparation(ix.writeRoot)
 	}
 	return ix, statistics, nil
 }

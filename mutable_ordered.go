@@ -24,6 +24,10 @@ func mutateOrdered[V any](
 	index.accountingValid = false
 	out := index.blocks[:0]
 	for _, block := range index.blocks {
+		if !block.bits.Intersects(removed) {
+			out = append(out, block)
+			continue
+		}
 		items := slices.Clone(block.items)
 		next := items[:0]
 		changed := false
@@ -54,6 +58,13 @@ func mutateOrdered[V any](
 	if cap(index.blocks) > max(16, len(index.blocks)*4) {
 		index.blocks = slices.Clone(index.blocks)
 	}
+	addMutableOrdered(index, added, dir, quantized)
+	return func() { *index = old }
+}
+
+func addMutableOrdered[V any](
+	index *orderedIndex[V], added []orderedAddition[V], dir direction, quantized bool,
+) {
 	owned := make(map[*roaring.Bitmap]bool)
 	own := func(bits *roaring.Bitmap) *roaring.Bitmap {
 		if owned[bits] {
@@ -71,6 +82,10 @@ func mutateOrdered[V any](
 		if len(index.blocks) != 0 {
 			bi := index.blockFor(value)
 			block := &index.blocks[bi]
+			if !owned[block.bits] {
+				block.items = slices.Clone(block.items)
+				block.bits = own(block.bits)
+			}
 			pos := index.searchBlock(block, value)
 			if pos < len(block.items) && index.compare(block.items[pos].value, value) == 0 {
 				item := *block.items[pos]
@@ -96,11 +111,10 @@ func mutateOrdered[V any](
 		owned[index.blocks[bi].bits] = true
 	}
 
-	return func() { *index = old }
 }
 
 func (r *orderedRule[T, V]) mutate(m *indexMutation[T]) {
-	var added []orderedAddition[V]
+	added := make([]orderedAddition[V], 0, len(m.added))
 	var wild []uint32
 	for _, entry := range m.added {
 		if value, ok := r.get(entry.value); ok {

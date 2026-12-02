@@ -18,7 +18,7 @@ func BenchmarkSyncRetained(b *testing.B) {
 	runtime.ReadMemStats(&before)
 	b.ResetTimer()
 	for n := range b.N {
-		ix, err := buildFixture(builder, zipFixture(values, ids))
+		ix, err := buildSyncBenchmarkIndex(builder, values, ids)
 		if err != nil {
 			b.Fatal(err)
 		}

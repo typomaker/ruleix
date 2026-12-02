@@ -3,6 +3,7 @@ package ruleix
 import (
 	"fmt"
 	"math"
+	"slices"
 
 	"github.com/RoaringBitmap/roaring/v2"
 )
@@ -61,9 +62,11 @@ func (m *indexMutation[C]) visit(rule Rule[C]) Rule[C] {
 }
 
 type pendingID[C any, ID comparable] struct {
-	id     ID
-	slot   uint32
-	values []C
+	slot     uint32
+	previous uint32
+	existed  bool
+	present  bool
+	values   []C
 }
 
 func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
@@ -77,20 +80,28 @@ func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
 		}
 	}
 	pending := make(map[ID]*pendingID[C, ID], len(ids))
+	entries := make([]pendingID[C, ID], 0, len(ids))
+	for _, id := range ids {
+		if pending[id] == nil {
+			entries = append(entries, pendingID[C, ID]{})
+			pending[id] = &entries[len(entries)-1]
+		}
+	}
+	ix.live.Iterate(func(slot uint32) bool {
+		if entry := pending[ix.values[slot]]; entry != nil {
+			entry.slot, entry.previous, entry.existed = slot, slot, true
+			entry.present = true
+		}
+		return true
+	})
 	removed := roaring.New()
 	slots := uint64(len(ix.values))
 	for row, id := range ids {
-		entry, exists := pending[id]
-		if !exists {
-			entry = &pendingID[C, ID]{id: id}
-			if slot, found := ix.internalIDs.get(ix.values, id); found {
-				entry.slot = slot
-				entry.values = make([]C, 1)
-				removed.Add(slot)
-			}
-			pending[id] = entry
+		entry := pending[id]
+		if entry.existed {
+			removed.Add(entry.previous)
 		}
-		if len(constraints[row]) != 0 && len(entry.values) == 0 {
+		if len(constraints[row]) != 0 && !entry.present {
 			if slots > math.MaxUint32 {
 				return nil, 0, nil, fmt.Errorf("ruleix: at most 2^32 rules are supported")
 			}
@@ -98,9 +109,15 @@ func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
 			slots++
 		}
 		entry.values = constraints[row]
+		entry.present = len(constraints[row]) != 0
 	}
-	m := &indexMutation[C]{removed: removed, seen: make(map[Rule[C]]Rule[C])}
+
+	total := 0
 	for _, entry := range pending {
+		total += len(entry.values)
+	}
+	m := &indexMutation[C]{removed: removed, seen: make(map[Rule[C]]Rule[C]), added: make([]mutationEntry[C], 0, total)}
+	for _, entry := range entries {
 		for _, value := range entry.values {
 			m.added = append(m.added, mutationEntry[C]{value, entry.slot})
 		}
@@ -149,12 +166,12 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	}
 	ix.ensureNextGeneration()
 	for id, entry := range pending {
-		if previous, exists := ix.internalIDs.get(ix.values, id); exists {
+		previous := entry.previous
+		if entry.existed {
 			if ix.trackEntries {
 				ix.counts[previous] = 0
 			}
 			if len(entry.values) == 0 || previous != entry.slot {
-				ix.internalIDs.erase(ix.values, id)
 				var zero ID
 				ix.values[previous] = zero
 				ix.live.Remove(previous)
@@ -165,7 +182,6 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 			continue
 		}
 		ix.values[entry.slot] = id
-		ix.internalIDs.put(ix.values, id, entry.slot)
 		ix.live.Add(entry.slot)
 		ix.touched.Add(entry.slot)
 		if ix.trackEntries {
@@ -188,8 +204,10 @@ func (ix *Index[C, ID]) Sync() error {
 	if !ix.mutable {
 		return fmt.Errorf("ruleix: index does not support updates")
 	}
-	ix.ensureNextGeneration()
 	target := ix.syncedGeneration + 1
+	if target == 0 {
+		target = 1
+	}
 	removed := ix.live.Clone()
 	removed.AndNot(ix.touched)
 	m := &indexMutation[C]{removed: removed, seen: make(map[Rule[C]]Rule[C])}
@@ -201,7 +219,6 @@ func (ix *Index[C, ID]) Sync() error {
 	}
 	ix.writeRoot = next
 	removed.Iterate(func(slot uint32) bool {
-		ix.internalIDs.erase(ix.values, ix.values[slot])
 		if ix.trackEntries {
 			ix.counts[slot] = 0
 		}
@@ -216,6 +233,12 @@ func (ix *Index[C, ID]) Sync() error {
 	ix.syncedGeneration = target
 	m.undo = nil
 	ix.compactSlots()
+	if cap(ix.values) > len(ix.values) {
+		ix.values = slices.Clone(ix.values)
+	}
+	if cap(ix.counts) > len(ix.counts) {
+		ix.counts = slices.Clone(ix.counts)
+	}
 	ix.prepareMutableSearch()
 	return nil
 }
@@ -246,7 +269,7 @@ func (ix *Index[C, ID]) prepareMutableSearch() {
 	}
 	_, _, hasLimit, accountingErr := lossyBuildPressure(ix.writeRoot)
 	_, _, err := finishIndex(ix, &nodeIDAllocator{next: nodeID(ix.nodes), mutable: true},
-		buildStatistics{entries: entries, uniqueIDs: ix.internalIDs.count}, false, hasLimit, accountingErr,
+		buildStatistics{entries: entries, uniqueIDs: int(ix.live.GetCardinality())}, false, hasLimit, accountingErr,
 		buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true})
 	if err != nil {
 		panic(fmt.Sprintf("ruleix: validated index preparation failed: %v", err))

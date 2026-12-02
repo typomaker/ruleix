@@ -70,6 +70,7 @@ holds RLock for its entire batch and releases its private context before
 unlocking. Upsert and Sync take Lock. Each search observes one consistent
 state, and each successful batch becomes visible as a unit.
 
+Getters and comparators must not reenter the same index while its lock is held.
 Concurrent writers are allowed and serialized. Upsert chooses its generation
 inside the writer lock. For overlapping IDs, the last applied writer wins.
 Sync is not a worker barrier: applications must join source workers and check
@@ -109,10 +110,10 @@ Internal slots remain monotonically ordered between compactions. When slot
 count exceeds both 64 and twice the live ID count, an order-preserving rename
 packs live IDs. Bitmap objects are renamed one at a time; aliases receive the
 same rename in place. Old compiled wrappers are released first. The external
-ID lookup and live/touched bitmaps are packed together. Per-ID constraint counts
-are retained only for Inspect. The lookup is an open-addressed uint32 slot
-table: keys already reside in the external value array. Backward-shift deletion
-avoids persistent tombstones. Empty
+ID values and live/touched bitmaps are packed together. Per-ID constraint counts
+are retained only for Inspect. External IDs are resolved by scanning live slots
+against a temporary map of the input batch; no persistent external-ID lookup
+table duplicates their storage. Empty
 keys and historically oversized equality arrays are released independently.
 
 ## Lossy and diagnostics
@@ -120,7 +121,7 @@ keys and historically oversized equality arrays are released independently.
 Adaptive precision controllers remain available across Upsert calls. New values
 use the current conservative representation; policy fitting may coarsen it
 further, preserving the no-false-negative contract. The hard limit remains
-Ruleix physical accounting, not total Go heap or RSS. Update lookup tables, generation marks,
+Ruleix physical accounting, not total Go heap or RSS. Temporary batch maps, generation marks,
 rollback journals, and transient optimization metadata are outside that
 existing accounting definition and must be measured separately.
 
@@ -129,6 +130,8 @@ cannot recover original distinct keys without retaining them; its exact
 DistinctValueCount is unavailable after mutable fitting, while Granularity
 reports physical key count. Search does not gain a precision-controller branch.
 Deleted records must disappear even when they shared a lossy key with survivors.
+Unselected adaptive-planning callbacks and ordered rebuild scratch are released
+before publication, so speculative next generations cannot retain extra postings.
 
 ## Verification and measurements
 

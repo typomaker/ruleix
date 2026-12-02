@@ -29,7 +29,6 @@ type Index[C any, ID comparable] struct {
 	mu                 sync.RWMutex
 	mutable            bool
 	writeRoot          Rule[C]
-	internalIDs        idLookup[ID]
 	live               *roaring.Bitmap
 	touched            *roaring.Bitmap
 	trackEntries       bool
@@ -63,7 +62,7 @@ func (b *Builder[C, ID]) Build() (*Index[C, ID], error) {
 	if err := validateLossyPolicies(state, "Lossy"); err != nil {
 		return nil, err
 	}
-	ix := &Index[C, ID]{root: state, pool: newBitmapPool(), mutable: true,
+	ix := &Index[C, ID]{root: state, mutable: true,
 		live: roaring.New(), touched: roaring.New()}
 	_, _, hasLimit, accountingErr := lossyBuildPressure(state)
 	_, _, err := finishIndex(ix, ids, buildStatistics{}, false, hasLimit, accountingErr,

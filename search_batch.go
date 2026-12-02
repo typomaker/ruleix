@@ -14,8 +14,6 @@ import (
 // Callers must not concurrently mutate inputs
 // or destinations, and destination backing arrays must not overlap.
 func (ix *Index[C, ID]) Search(conditions []C, found [][]ID) bool {
-	ix.mu.RLock()
-	defer ix.mu.RUnlock()
 	return ix.searchBatch(conditions, found, batchTyped, nil)
 }
 
@@ -68,6 +66,8 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	if len(conditions) == 0 {
 		return false
 	}
+	ix.mu.RLock()
+	defer ix.mu.RUnlock()
 	context := ix.batchContext()
 	local := &context
 	defer local.close()

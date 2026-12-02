@@ -106,7 +106,7 @@ func compactRuleIDs[C any](rule Rule[C], c *idCompaction, seen map[Rule[C]]bool)
 }
 
 func (ix *Index[C, ID]) compactSlots() {
-	if len(ix.values) <= max(64, ix.internalIDs.count*2) {
+	if len(ix.values) <= max(64, int(ix.live.GetCardinality())*2) {
 		return
 	}
 	// No rollback is needed after a validated commit. Discard compiled metadata
@@ -114,18 +114,16 @@ func (ix *Index[C, ID]) compactSlots() {
 	ix.root, ix.observedRoot = nil, nil
 	ix.exclusions, ix.observedExclusions = nil, nil
 	c := &idCompaction{slots: make([]uint32, len(ix.values)), seen: make(map[*roaring.Bitmap]struct{})}
-	values := make([]ID, 0, ix.internalIDs.count)
-	var ids idLookup[ID]
+	values := make([]ID, 0, int(ix.live.GetCardinality()))
 	var counts []uint32
 	if ix.trackEntries {
-		counts = make([]uint32, 0, ix.internalIDs.count)
+		counts = make([]uint32, 0, int(ix.live.GetCardinality()))
 	}
 	ix.live.Iterate(func(old uint32) bool {
 		id := ix.values[old]
 		slot := uint32(len(values))
 		c.slots[old] = slot
 		values = append(values, id)
-		ids.put(values, id, slot)
 		if ix.trackEntries {
 			counts = append(counts, ix.counts[old])
 		}
@@ -134,5 +132,5 @@ func (ix *Index[C, ID]) compactSlots() {
 	compactRuleIDs(ix.writeRoot, c, make(map[Rule[C]]bool))
 	c.bitmap(ix.live)
 	c.bitmap(ix.touched)
-	ix.values, ix.internalIDs, ix.counts = values, ids, counts
+	ix.values, ix.counts = values, counts
 }

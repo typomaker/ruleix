@@ -180,8 +180,8 @@ paired profiles and the failed mitigations remain available for investigation.
 The approved lifecycle replaces iterator Build with empty Build, batch Upsert,
 and generation cleanup through Sync. Search uses RWMutex read locking instead
 of retaining old index snapshots. Mutations journal affected postings, preserve
-schema nodes, and refresh derived search representations. External ID lookup
-stores uint32 slots rather than duplicate keys; touched-generation marks use a
-bitmap and per-ID constraint counts are allocated only for Inspect.
+schema nodes, and refresh derived search representations. External IDs are
+resolved using a temporary batch map and a live-slot scan; touched-generation
+marks use a bitmap and per-ID counts are allocated only for Inspect.
 [The synchronization design and evidence](incremental-sync.md) records the
 contracts, remaining global metadata scans, validation, and measurements.
