@@ -91,6 +91,9 @@ Every Search owns a private cache context recycled through sync.Pool. Cached
 query/results are reset before reuse. No public Local lifetime spans updates.
 Search chooses candidates, intersects/validates them, applies extracted
 exclusions, and materializes external IDs through the ordered value table.
+A single unobserved equality query with no stored wildcard reads its complete
+posting directly under the same read lock. Its request starts cold, so this
+avoids copying through scratch and a query cache that cannot be reused.
 See [batch search](search-batch.md).
 
 ## Memory and precision
@@ -116,7 +119,7 @@ See [Lossy policies](lossy-index.md) and [inspection](inspect-api.md).
 | index_mutation.go | Batch planning, generations, Upsert, Sync |
 | mutable_equality.go, mutable_ordered.go | Posting mutation and rollback |
 | mutable_compaction.go, mutable_universe.go | Live ID universe and slot reclamation |
-| search_batch.go, index_search.go | Public batch search and private execution |
+| search_batch.go, index_search.go, single_search.go | Public search and private execution |
 | eq.go, not.go, ordered_index.go | Core physical dictionaries and postings |
 | between*.go, compare_by*.go | Composite and compact representations |
 | bitmap_intern.go, equality_antonym.go | Shared postings and compiled equality |
