@@ -23,6 +23,7 @@ def main():
         (args.output / f"{name}-digest.txt").write_text(text)
     for probe, duration, pattern in (
         ("search", "200ms", "^BenchmarkSyncPublicSearch$"),
+        ("compact-search", "300ms", "^BenchmarkSyncCompactPublicSearch$"),
         ("retained", "5x", "^BenchmarkSyncRetained$"),
         ("peak", "1x", "^BenchmarkSyncRefreshPeak$"),
         ("compact-peak", "1x", "^BenchmarkSyncCompactRefreshPeak$"),

@@ -14,7 +14,8 @@ baseline worktree (these are test-only controls):
 ```sh
 git worktree add --detach /tmp/ruleix-sync-control BASELINE_REVISION
 cp sync_search_benchmark_test.go sync_retained_benchmark_test.go \
-  sync_peak_benchmark_test.go sync_digest_test.go /tmp/ruleix-sync-control/
+  sync_peak_benchmark_test.go sync_digest_test.go \
+  sync_compact_benchmark_test.go /tmp/ruleix-sync-control/
 cp docs/experiments/incremental-sync/baseline-adapter.go.txt \
   /tmp/ruleix-sync-control/sync_comparison_fixture_test.go
 go test -c -o /tmp/ruleix-sync-candidate.test
