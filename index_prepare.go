@@ -45,7 +45,7 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 		ix.root = replaceMutableUniverse(ix.root, ix.universe())
 	}
 	ix.exclusions = collectExclusionRules(ix.root, nil)
-	if len(ix.exclusions) != 0 {
+	if len(ix.exclusions) != 0 || hasExclusionOperand(ix.root) {
 		universe := ix.universe()
 		ix.root = removeExclusionRules(ix.root, universe)
 		// Keep the specialized All search path even when removing exclusions

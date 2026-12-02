@@ -268,6 +268,7 @@ func (ix *Index[C, ID]) prepareMutableSearch() {
 		entries += int(count)
 	}
 	_, _, hasLimit, accountingErr := lossyBuildPressure(ix.writeRoot)
+	hasLimit = hasLimit || hasMutableMemoryLimit(ix.writeRoot)
 	_, _, err := finishIndex(ix, &nodeIDAllocator{next: nodeID(ix.nodes), mutable: true},
 		buildStatistics{entries: entries, uniqueIDs: int(ix.live.GetCardinality())}, false, hasLimit, accountingErr,
 		buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true})

@@ -19,7 +19,8 @@ replace; empty and nil sets immediately delete. Deleting an absent ID is a
 no-op. Duplicate IDs are processed in input order; the last operation wins.
 Deleting and reinserting an ID assigns a new insertion position. Other
 replacements retain the existing position. Search returns each matching ID
-once, preserving insertion order.
+once, preserving insertion order. Removing the last concrete exclusion leaves
+that operand neutral; it must not become an empty positive posting.
 
 Parallel slices must have equal lengths. All supplied nonempty constraints are
 validated before mutation, including entries overwritten later in the batch.

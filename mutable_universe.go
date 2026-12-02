@@ -33,3 +33,40 @@ func hasMutableInspector[C any](rule Rule[C]) bool {
 	}
 	return false
 }
+
+// Compiled policy wrappers still constrain which search optimizations are
+// eligible, even after the original Lossy decorators have been removed.
+func hasMutableMemoryLimit[C any](rule Rule[C]) bool {
+	switch r := rule.(type) {
+	case *inspectionDetailsRule[C]:
+		return r.details.MemoryLimitAvailable || hasMutableMemoryLimit(r.child)
+	case *allRule[C]:
+		for _, child := range r.children {
+			if hasMutableMemoryLimit(child) {
+				return true
+			}
+		}
+	case *inspectRule[C]:
+		return hasMutableMemoryLimit(r.child)
+	case *streamingAdaptiveLeaf[C]:
+		return hasMutableMemoryLimit(r.child)
+	}
+	return false
+}
+
+func hasExclusionOperand[C any](rule Rule[C]) bool {
+	switch r := rule.(type) {
+	case *allRule[C]:
+		for _, child := range r.children {
+			if hasExclusionOperand(child) {
+				return true
+			}
+		}
+	case *inspectedRuntimeRule[C]:
+		return hasExclusionOperand(r.child)
+	default:
+		_, ok := rule.(exclusionRule[C])
+		return ok
+	}
+	return false
+}

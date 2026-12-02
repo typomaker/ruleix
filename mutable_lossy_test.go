@@ -178,3 +178,20 @@ func TestPublishedLossyIndexReleasesSpeculativeGenerations(t *testing.T) {
 	require.NoError(t, ix.Sync())
 	check(ix.writeRoot)
 }
+
+func TestMutableSearchPreservesLossyOptimizationEligibility(t *testing.T) {
+	schema := Lossy(All(Include(syncA), Between(syncA, syncB, cmp.Compare[int])), MemoryLimit(1<<20))
+	ix, err := New[syncConstraint, int](schema).Build()
+	require.NoError(t, err)
+	ids := make([]int, 512)
+	values := make([][]syncConstraint, len(ids))
+	for i := range ids {
+		ids[i] = i
+		values[i] = []syncConstraint{{a: i % 16, b: 20 + i%16}}
+	}
+	require.NoError(t, ix.Upsert(ids, values))
+	require.NoError(t, ix.Sync())
+	// The immutable pipeline excludes policy-owned trees from narrow-mask and
+	// small-bound compilation, including when their current leaves remain exact.
+	require.False(t, ix.root.(*allRule[syncConstraint]).narrowMaskPrepared)
+}

@@ -1,6 +1,7 @@
 package ruleix_test
 
 import (
+	"cmp"
 	"runtime"
 	"sync/atomic"
 	"testing"
@@ -12,13 +13,26 @@ import (
 // Latest local results are in docs/incremental-sync.md. Use GOMAXPROCS=1 and
 // -benchtime=1x: heap sampling measures a 16-ID patch in a 65,536-ID index.
 // Sampling overhead is intentional; ns/op is not a latency result for this probe.
-func BenchmarkSyncRefreshPeak(b *testing.B) {
+func BenchmarkSyncRefreshPeak(b *testing.B) { benchmarkSyncPeak(b, false) }
+
+func BenchmarkSyncCompactRefreshPeak(b *testing.B) { benchmarkSyncPeak(b, true) }
+
+func benchmarkSyncPeak(b *testing.B, unique bool) {
+	b.Helper()
 	values, ids := make([]syncBenchmarkValue, 65536), make([]int, 65536)
 	for i := range values {
 		values[i] = syncBenchmarkValue{i % 64, i % 128, 256 + i%128}
+		if unique {
+			values[i].lower, values[i].upper = i, 100000+i
+		}
 		ids[i] = i
 	}
-	builder := ruleix.New[syncBenchmarkValue, int](syncBenchmarkSchema("composite"))
+	schema := syncBenchmarkSchema("composite")
+	if unique {
+		schema = ruleix.All(ruleix.Include(syncBenchmarkKey),
+			ruleix.Between(syncBenchmarkLower, syncBenchmarkUpper, cmp.Compare[int]))
+	}
+	builder := ruleix.New[syncBenchmarkValue, int](schema)
 	ix, err := buildSyncBenchmarkIndex(builder, values, ids)
 	if err != nil {
 		b.Fatal(err)
