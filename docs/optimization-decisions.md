@@ -185,3 +185,11 @@ resolved using a temporary batch map and a live-slot scan; touched-generation
 marks use a bitmap and per-ID counts are allocated only for Inspect.
 [The synchronization design and evidence](incremental-sync.md) records the
 contracts, remaining global metadata scans, validation, and measurements.
+
+Paired profiles removed two avoidable memory costs: a persistent ID lookup and
+whole-leaf compact-bound hydration. The final design keeps generation bitmaps,
+uses a temporary batch lookup, filters packed removals, and hydrates only
+insertion blocks. Wide-result materialization writes decoded chunks into reused
+destinations to reduce per-ID append checks on the ordered Search path.
+[Comparable measurements and corrections](incremental-sync-evidence.md) include
+initial-fill costs, peak heap, retained heap, and Search validation.

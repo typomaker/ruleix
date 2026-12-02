@@ -9,7 +9,7 @@ import (
 )
 
 func TestAppendWideBitmapValuesPreservesPrefixAndOrder(t *testing.T) {
-	for _, count := range []int{4095, 4096, 5000} {
+	for _, count := range []int{0, 1, 64, 4095, 4096, 5000} {
 		for _, spare := range []int{0, 20, 300, 6000} {
 			t.Run(fmt.Sprintf("%d/%d", count, spare), func(t *testing.T) {
 				values := make([][2]int, count*2)

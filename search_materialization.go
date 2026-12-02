@@ -170,7 +170,19 @@ func appendBitmapAllMatches[ID comparable](
 const manyIteratorCardinalityThreshold = 4 << 10
 
 func appendBitmapValues[ID comparable](bits *roaring.Bitmap, values []ID, result []ID) []ID {
-	if bits.GetCardinality() < manyIteratorCardinalityThreshold {
+	cardinality := bits.GetCardinality()
+	if cardinality < manyIteratorCardinalityThreshold {
+		if cardinality <= uint64(cap(result)-len(result)) {
+			start := len(result)
+			result = result[:start+int(cardinality)]
+			chunk, offset := result[start:], 0
+			bits.Iterate(func(id uint32) bool {
+				chunk[offset] = values[id]
+				offset++
+				return true
+			})
+			return result
+		}
 		bits.Iterate(func(id uint32) bool {
 			result = append(result, values[id])
 			return true
