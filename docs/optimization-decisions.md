@@ -200,3 +200,10 @@ retained. A separate small-result pre-extension experiment added captured-offset
 tracking and regressed long controls; restoring ordinary Iterate/append removed
 that cost in both default-GC and GC-disabled comparisons. No search regression
 is intentionally accepted by this lifecycle change.
+
+## Restored ID-to-slot lookup (2026-12-03)
+
+The owner approved a persistent ID-to-slot map to remove the Upsert live-ID scan.
+This supersedes the earlier lookup-removal decision. The map stores no posting
+payloads; atomic publication and slot compaction preserve its invariants.
+[Validation and measured memory cost](id-slot-lookup.md) records the tradeoff.

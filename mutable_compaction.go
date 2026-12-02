@@ -121,6 +121,7 @@ func (ix *Index[C, ID]) compactSlots() {
 	ix.exclusions, ix.observedExclusions = nil, nil
 	c := &idCompaction{slots: make([]uint32, len(ix.values)), seen: make(map[*roaring.Bitmap]struct{})}
 	values := make([]ID, 0, int(ix.live.GetCardinality()))
+	clear(ix.slots)
 	var counts []uint32
 	if ix.trackEntries {
 		counts = make([]uint32, 0, int(ix.live.GetCardinality()))
@@ -130,6 +131,7 @@ func (ix *Index[C, ID]) compactSlots() {
 		slot := uint32(len(values))
 		c.slots[old] = slot
 		values = append(values, id)
+		ix.slots[id] = slot
 		if ix.trackEntries {
 			counts = append(counts, ix.counts[old])
 		}

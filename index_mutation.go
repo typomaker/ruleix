@@ -94,13 +94,12 @@ func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
 			pending[id] = &entries[len(entries)-1]
 		}
 	}
-	ix.live.Iterate(func(slot uint32) bool {
-		if entry := pending[ix.values[slot]]; entry != nil {
+	for id, entry := range pending {
+		if slot, exists := ix.slots[id]; exists {
 			entry.slot, entry.previous, entry.existed = slot, slot, true
 			entry.present = true
 		}
-		return true
-	})
+	}
 	removed := roaring.New()
 	slots := uint64(len(ix.values))
 	for row, id := range ids {
@@ -187,9 +186,11 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 			}
 		}
 		if len(entry.values) == 0 {
+			delete(ix.slots, id)
 			continue
 		}
 		ix.values[entry.slot] = id
+		ix.slots[id] = entry.slot
 		ix.live.Add(entry.slot)
 		ix.touched.Add(entry.slot)
 		if ix.trackEntries {
@@ -230,6 +231,7 @@ func (ix *Index[C, ID]) Sync() error {
 	releaseMutablePreparation(next)
 	ix.writeRoot = next
 	removed.Iterate(func(slot uint32) bool {
+		delete(ix.slots, ix.values[slot])
 		if ix.trackEntries {
 			ix.counts[slot] = 0
 		}

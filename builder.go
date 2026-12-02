@@ -34,6 +34,7 @@ type Index[C any, ID comparable] struct {
 	trackEntries       bool
 	syncedGeneration   uint64
 	counts             []uint32
+	slots              map[ID]uint32
 }
 
 // localContext keeps per-node cached results for one batch.
@@ -63,7 +64,7 @@ func (b *Builder[C, ID]) Build() (*Index[C, ID], error) {
 		return nil, err
 	}
 	ix := &Index[C, ID]{root: state, mutable: true,
-		live: roaring.New(), touched: roaring.New()}
+		live: roaring.New(), touched: roaring.New(), slots: make(map[ID]uint32)}
 	_, _, hasLimit, accountingErr := lossyBuildPressure(state)
 	_, _, err := finishIndex(ix, ids, buildStatistics{}, false, hasLimit, accountingErr,
 		buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true})

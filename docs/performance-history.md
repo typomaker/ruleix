@@ -1,7 +1,7 @@
 # Performance history
 
 This document records comparable release and checkpoint measurements.
-Current mutable-index evidence: [in-place synchronization](incremental-sync.md).
+Current evidence: [synchronization](incremental-sync.md) and [ID lookup](id-slot-lookup.md).
 Historical raw output and investigation diaries are available in Git at the
 revisions named below.
 

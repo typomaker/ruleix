@@ -116,9 +116,12 @@ count exceeds both 64 and twice the live ID count, an order-preserving rename
 packs live IDs. Bitmap objects are renamed one at a time; aliases receive the
 same rename in place. Old compiled wrappers are released first. The external
 ID values and live/touched bitmaps are packed together. Per-ID constraint counts
-are retained only for Inspect. External IDs are resolved by scanning live slots
-against a temporary map of the input batch; no persistent external-ID lookup
-table duplicates their storage. Empty
+are retained only for Inspect. External IDs are resolved through a persistent
+`map[ID]uint32`. The batch
+planner performs lookups only for supplied IDs; it does not scan live slots.
+The map is updated after successful fitting, on deletion, and during slot
+compaction. This deliberately spends retained memory to avoid the lookup scan.
+See [ID-to-slot lookup](id-slot-lookup.md) for the tradeoff and validation. Empty
 keys and historically oversized equality arrays are released independently.
 
 ## Lossy and diagnostics
