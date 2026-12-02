@@ -41,6 +41,9 @@ func benchmarkSyncPeak(b *testing.B, unique bool) {
 		previous := ix
 		for i := 0; i < 16; i++ {
 			values[i].key = 128 + n%2
+			if unique {
+				values[i].lower, values[i].upper = 50000+i+n%2, 150000+i+n%2
+			}
 		}
 		runtime.GC()
 		runtime.GC()
@@ -49,25 +52,7 @@ func benchmarkSyncPeak(b *testing.B, unique bool) {
 		var peak atomic.Uint64
 		peak.Store(before.HeapAlloc)
 		done, joined := make(chan struct{}), make(chan struct{})
-		go func() {
-			defer close(joined)
-			ticker := time.NewTicker(250 * time.Microsecond)
-			defer ticker.Stop()
-			for {
-				select {
-				case <-done:
-					return
-				case <-ticker.C:
-					var sample runtime.MemStats
-					runtime.ReadMemStats(&sample)
-					for old := peak.Load(); sample.HeapAlloc > old; old = peak.Load() {
-						if peak.CompareAndSwap(old, sample.HeapAlloc) {
-							break
-						}
-					}
-				}
-			}
-		}()
+		go sampleSyncPeak(&peak, done, joined)
 		ix, err = refreshSyncBenchmarkIndex(builder, ix, values, ids)
 		if err != nil {
 			close(done)
@@ -80,7 +65,11 @@ func benchmarkSyncPeak(b *testing.B, unique bool) {
 		maximum := max(peak.Load(), after.HeapAlloc)
 		b.ReportMetric(float64(maximum-before.HeapAlloc), "peak-extra-B/refresh")
 		found := make([][]int, 1)
-		ix.Search([]syncBenchmarkValue{{key: values[0].key, lower: 130, upper: 250}}, found)
+		query := syncBenchmarkValue{key: values[0].key, lower: 130, upper: 250}
+		if unique {
+			query.lower, query.upper = values[15].lower, values[0].upper
+		}
+		ix.Search([]syncBenchmarkValue{query}, found)
 		if len(found[0]) != 16 {
 			b.Fatalf("patch returned %d IDs, want 16", len(found[0]))
 		}
@@ -88,5 +77,25 @@ func benchmarkSyncPeak(b *testing.B, unique bool) {
 		runtime.KeepAlive(ix)
 		runtime.KeepAlive(values)
 		runtime.KeepAlive(ids)
+	}
+}
+
+func sampleSyncPeak(peak *atomic.Uint64, done, joined chan struct{}) {
+	defer close(joined)
+	ticker := time.NewTicker(250 * time.Microsecond)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-done:
+			return
+		case <-ticker.C:
+			var sample runtime.MemStats
+			runtime.ReadMemStats(&sample)
+			for old := peak.Load(); sample.HeapAlloc > old; old = peak.Load() {
+				if peak.CompareAndSwap(old, sample.HeapAlloc) {
+					break
+				}
+			}
+		}
 	}
 }

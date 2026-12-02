@@ -31,6 +31,7 @@ func (m *indexMutation[C]) visit(rule Rule[C]) Rule[C] {
 	if previous, ok := m.seen[rule]; ok {
 		return previous
 	}
+	original := rule
 	var result Rule[C]
 	switch r := rule.(type) {
 	case *allRule[C]:
@@ -48,16 +49,22 @@ func (m *indexMutation[C]) visit(rule Rule[C]) Rule[C] {
 		clone.details.GranularityValue, clone.details.GranularityAvailable = 0, false
 		result = &clone
 	case *streamingAdaptiveLeaf[C]:
-		result = &streamingAdaptiveLeaf[C]{child: m.visit(r.child), approximate: r.approximate}
+		child := m.visit(r.child)
+		approximate := r.approximate
+		if precision, ok := child.(interface{ mutablePrecisionLossy() bool }); ok {
+			approximate = precision.mutablePrecisionLossy()
+		}
+		result = &streamingAdaptiveLeaf[C]{child: child, approximate: approximate}
 	default:
+		rule = resetMutationPrecision(rule)
 		mutable, ok := rule.(interface{ mutate(*indexMutation[C]) })
 		if !ok {
 			panic("ruleix: unsupported mutable rule")
 		}
 		mutable.mutate(m)
-		result = rule
+		result = resetMutationPrecision(rule)
 	}
-	m.seen[rule] = result
+	m.seen[original] = result
 	return result
 }
 
@@ -157,6 +164,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		m.rollback()
 		return err
 	}
+	releaseMutablePreparation(next)
 	for uint64(len(ix.values)) < slots {
 		var zero ID
 		ix.values = append(ix.values, zero)
@@ -189,7 +197,9 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		}
 	}
 	ix.writeRoot = next
-	m.undo = nil
+	m.undo, m.seen, m.added = nil, nil, nil
+	ix.root, ix.observedRoot = nil, nil
+	ix.exclusions, ix.observedExclusions = nil, nil
 	ix.compactSlots()
 	ix.prepareMutableSearch()
 	return nil
@@ -217,6 +227,7 @@ func (ix *Index[C, ID]) Sync() error {
 		m.rollback()
 		return err
 	}
+	releaseMutablePreparation(next)
 	ix.writeRoot = next
 	removed.Iterate(func(slot uint32) bool {
 		if ix.trackEntries {
@@ -231,7 +242,9 @@ func (ix *Index[C, ID]) Sync() error {
 	ix.touched.Clear()
 
 	ix.syncedGeneration = target
-	m.undo = nil
+	m.undo, m.seen, m.added = nil, nil, nil
+	ix.root, ix.observedRoot = nil, nil
+	ix.exclusions, ix.observedExclusions = nil, nil
 	ix.compactSlots()
 	if cap(ix.values) > len(ix.values) {
 		ix.values = slices.Clone(ix.values)

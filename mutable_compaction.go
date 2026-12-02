@@ -61,6 +61,12 @@ func compactOrdered[V any](c *idCompaction, index *orderedIndex[V]) {
 			c.bitmap(item.bits)
 		}
 	}
+	for _, ids := range index.singletons {
+		for j, id := range ids {
+			ids[j] = c.slots[id]
+		}
+	}
+	index.accountingValid = false
 	index.rangeBlocks = nil
 	if cap(index.blocks) > max(16, len(index.blocks)*4) {
 		index.blocks = append([]orderedBlock[V](nil), index.blocks...)
@@ -71,7 +77,7 @@ func (r *orderedRule[T, V]) compactIDs(c *idCompaction) {
 	compactOrdered(c, &r.index)
 }
 func (r *betweenRule[T, V]) compactIDs(c *idCompaction) {
-	r.restoreMutableBounds()
+	r.compact = nil
 	r.from.compactIDs(c)
 	r.until.compactIDs(c)
 }

@@ -20,6 +20,7 @@ type orderedIndex[V any] struct {
 	routing            orderedRouting
 	buildAccounting    orderedBuildAccounting
 	accountingValid    bool
+	singletons         map[*orderedItem[V]][]uint32
 }
 
 type orderedBuildAccounting struct {
@@ -92,7 +93,7 @@ func (i *orderedIndex[V]) prepareSearch() {
 		}
 		prepareBitmapForSearch(block.bits)
 		for _, item := range block.items {
-			if item.bits != block.bits {
+			if item.bits != nil && item.bits != block.bits {
 				prepareBitmapForSearch(item.bits)
 			}
 		}
@@ -235,7 +236,9 @@ func (i *orderedIndex[V]) internBitmaps(interner *bitmapInterner) {
 		block := &i.blocks[blockIndex]
 		interner.intern(&block.bits)
 		for _, item := range block.items {
-			interner.intern(&item.bits)
+			if item.bits != nil {
+				interner.intern(&item.bits)
+			}
 		}
 	}
 }
@@ -307,6 +310,9 @@ func (i *orderedIndex[V]) insertPosting(value V, bits *roaring.Bitmap) {
 }
 
 func (i *orderedIndex[V]) cloneBuild() orderedIndex[V] {
+	if len(i.singletons) != 0 {
+		return i.cloneCompactBuild()
+	}
 	clone := newOrderedIndex(i.compare)
 	for _, block := range i.blocks {
 		for _, item := range block.items {

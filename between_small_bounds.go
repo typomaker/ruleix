@@ -14,6 +14,9 @@ func prepareSmallBetweenBounds[T any, V any](from, until *orderedRule[T, V]) *be
 		return nil
 	}
 	for _, side := range []*orderedRule[T, V]{from, until} {
+		if len(side.index.singletons) != 0 {
+			return nil
+		}
 		block := &side.index.blocks[0]
 		if side.build != nil && side.build.quantized {
 			return nil

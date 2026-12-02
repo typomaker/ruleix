@@ -63,14 +63,7 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 		ix.rootMetrics = observed.metrics
 		ix.root = observed.child
 	}
-	if root, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil {
-		prepareSmallBetweenChildren(root)
-	}
 	ix.observedRoot, ix.observedExclusions = ix.root, ix.exclusions
-	if len(inspections) != 0 {
-		ix.root = removeRuntimeInspectors(ix.root)
-		ix.exclusions = removeRuntimeExclusionInspectors(ix.exclusions)
-	}
 	if ix.pool != nil {
 		ix.pool.observeRuntime = false
 	}
@@ -82,9 +75,6 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	internRuleWith(interner, ix.observedRoot)
 	if options.compilePhysicalAliases {
 		compileAllEqualityClasses(ix.observedRoot)
-	}
-	if options.compileStrictAntonyms {
-		ix.root = compileStrictEqualityAntonyms(ix.root)
 	}
 	for _, exclusion := range ix.observedExclusions {
 		if rule, ok := exclusion.(bitmapInternable); ok {
@@ -99,8 +89,18 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	if len(betweenCompactors) != 0 {
 		work := make([]uint32, len(ix.values))
 		for _, compact := range betweenCompactors {
-			compact.compactBounds(interner.singletonRefs, work)
+			compact.compactBounds(interner.singletonRefs, work, interner)
 		}
+	}
+	if root, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil {
+		prepareSmallBetweenChildren(root)
+	}
+	if len(inspections) != 0 {
+		ix.root = removeRuntimeInspectors(ix.root)
+		ix.exclusions = removeRuntimeExclusionInspectors(ix.exclusions)
+	}
+	if options.compileStrictAntonyms {
+		ix.root = compileStrictEqualityAntonyms(ix.root)
 	}
 	prepareRuleSearch(ix.observedRoot)
 	prepareRuleSearch(ix.root)

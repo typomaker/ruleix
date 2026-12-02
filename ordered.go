@@ -123,9 +123,9 @@ func orderedIndexLossyAccounting[V any](index *orderedIndex[V], wildcard *roarin
 		memory += bitmapBytes(block.bits) + 8
 		all.Or(block.bits)
 		for _, item := range block.items {
-			items += item.bits.GetCardinality()
+			items += orderedPostingCardinality(item.bits)
 			distinct++
-			memory += comparableValueBytes(item.value) + 8 + bitmapBytes(item.bits)
+			memory += comparableValueBytes(item.value) + 8 + orderedPostingBytes(item.bits)
 		}
 	}
 	for _, block := range index.rangeBlocks {
@@ -171,8 +171,8 @@ func orderedBlockBuildAccounting[V any](block orderedBlock[V]) orderedBuildAccou
 		accounting.memory += bitmapBytes(block.bits) + 8
 	}
 	for _, item := range block.items {
-		accounting.memory += comparableValueBytes(item.value) + 8 + bitmapBytes(item.bits)
-		accounting.items += item.bits.GetCardinality()
+		accounting.memory += comparableValueBytes(item.value) + 8 + orderedPostingBytes(item.bits)
+		accounting.items += orderedPostingCardinality(item.bits)
 	}
 	return accounting
 }

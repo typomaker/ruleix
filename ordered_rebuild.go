@@ -41,15 +41,20 @@ func bestOrderedMerge[V any](index *orderedIndex[V], _ direction) (orderedMergeC
 	// TODO: Compare build-only merge depth for new edge keys and a quality floor
 	// that can make an otherwise impossible hard limit fail explicitly.
 	var previous *orderedItem[V]
+	var previousID uint32
 	previousPosition := -1
 	position := 0
 	best := orderedMergeCandidate{position: -1}
 	for _, block := range index.blocks {
-		for _, current := range block.items {
+		for pi, current := range block.items {
+			var currentID uint32
+			if current.bits == nil {
+				currentID = index.singletons[block.items[0]][pi]
+			}
 			if previous != nil {
-				cardinality := previous.bits.GetCardinality() + current.bits.GetCardinality() -
-					previous.bits.AndCardinality(current.bits)
-				footprint := bitmapBytes(previous.bits) + bitmapBytes(current.bits)
+				cardinality := orderedPostingCardinality(previous.bits) + orderedPostingCardinality(current.bits) -
+					compactIntersection(previous, previousID, current, currentID)
+				footprint := orderedPostingBytes(previous.bits) + orderedPostingBytes(current.bits)
 				if best.position < 0 || cardinality < best.cardinality ||
 					cardinality == best.cardinality && footprint > best.postingFootprint {
 					best = orderedMergeCandidate{
@@ -57,7 +62,7 @@ func bestOrderedMerge[V any](index *orderedIndex[V], _ direction) (orderedMergeC
 					}
 				}
 			}
-			previous, previousPosition = current, position
+			previous, previousPosition, previousID = current, position, currentID
 			position++
 		}
 	}
@@ -89,6 +94,9 @@ func rebuildSelectedOrderedBoundary[V any](
 func rebuildSelectedOrderedBoundaryInto[V any](
 	index *orderedIndex[V], dir direction, selected orderedMergeCandidate, blocks []orderedBlock[V],
 ) orderedIndex[V] {
+	if hydrated := index.hydrateMergeBlocks(selected.position); hydrated != index {
+		return rebuildSelectedOrderedBoundaryInto(hydrated, dir, selected, blocks)
+	}
 	currentAccounting := orderedQuantizedBuildAccounting(index)
 	next := *index
 	if cap(blocks) < len(index.blocks) {

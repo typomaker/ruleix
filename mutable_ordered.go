@@ -1,6 +1,7 @@
 package ruleix
 
 import (
+	"maps"
 	"slices"
 
 	"github.com/RoaringBitmap/roaring/v2"
@@ -17,8 +18,12 @@ func mutateOrdered[V any](
 	index *orderedIndex[V], removed *roaring.Bitmap, added []orderedAddition[V],
 	dir direction, quantized bool,
 ) func() {
+	if unchangedOrdered(index, removed, added, dir, quantized) {
+		return func() {}
+	}
 	old := *index
 	index.blocks = slices.Clone(index.blocks)
+	index.singletons = maps.Clone(index.singletons)
 	index.blockPrefix, index.rangeBlocks = nil, nil
 	index.routing = orderedRouting{}
 	index.accountingValid = false
@@ -26,6 +31,17 @@ func mutateOrdered[V any](
 	for _, block := range index.blocks {
 		if !block.bits.Intersects(removed) {
 			out = append(out, block)
+			continue
+		}
+		if block.bits.AndCardinality(removed) == block.bits.GetCardinality() {
+			delete(index.singletons, block.items[0])
+			continue
+		}
+		if _, compact := index.singletons[block.items[0]]; compact {
+			index.pruneCompactBlock(&block, removed)
+			if len(block.items) != 0 {
+				out = append(out, block)
+			}
 			continue
 		}
 		items := slices.Clone(block.items)
@@ -58,12 +74,16 @@ func mutateOrdered[V any](
 	if cap(index.blocks) > max(16, len(index.blocks)*4) {
 		index.blocks = slices.Clone(index.blocks)
 	}
-	addMutableOrdered(index, added, dir, quantized)
+	addMutableOrdered(index, &old, added, dir, quantized)
+	coalesceMutableBlocks(index)
+	if len(index.singletons) == 0 {
+		index.singletons = nil
+	}
 	return func() { *index = old }
 }
 
 func addMutableOrdered[V any](
-	index *orderedIndex[V], added []orderedAddition[V], dir direction, quantized bool,
+	index, grid *orderedIndex[V], added []orderedAddition[V], dir direction, quantized bool,
 ) {
 	owned := make(map[*roaring.Bitmap]bool)
 	own := func(bits *roaring.Bitmap) *roaring.Bitmap {
@@ -74,43 +94,65 @@ func addMutableOrdered[V any](
 		owned[copyBits] = true
 		return copyBits
 	}
+	var singleton *roaring.Bitmap
+	var singletonID uint32
 	for _, entry := range added {
 		value := entry.value
 		if quantized {
-			value = roundedOrderedBoundary(index, value, dir == lessThan)
+			value = roundedOrderedBoundary(grid, value, dir == lessThan)
 		}
-		if len(index.blocks) != 0 {
-			bi := index.blockFor(value)
-			block := &index.blocks[bi]
-			if !owned[block.bits] {
-				block.items = slices.Clone(block.items)
-				block.bits = own(block.bits)
-			}
-			pos := index.searchBlock(block, value)
-			if pos < len(block.items) && index.compare(block.items[pos].value, value) == 0 {
-				item := *block.items[pos]
-				item.bits = own(item.bits)
-				block.items[pos] = &item
-				block.bits = own(block.bits)
-				item.bits.Add(entry.id)
-				block.bits.Add(entry.id)
-				continue
-			}
-			if len(block.items) == 1 && block.bits == block.items[0].bits {
-				block.bits = block.bits.Clone()
-				owned[block.bits] = true
-			} else {
-				block.bits = own(block.bits)
-			}
+		if updateMutableOrdered(index, value, entry.id, owned, own) {
+			continue
 		}
-		item := &orderedItem[V]{value: value, bits: roaring.BitmapOf(entry.id)}
-		owned[item.bits] = true
+
+		// Additions are grouped by ID. Share its immutable singleton across new
+		// keys; own() detaches it before a later key receives another ID.
+		if singleton == nil || singletonID != entry.id {
+			singleton, singletonID = roaring.BitmapOf(entry.id), entry.id
+		}
+		item := &orderedItem[V]{value: value, bits: singleton}
 		index.insertItem(item)
 		bi := index.blockFor(value)
 		index.blocks[bi].bits.Add(entry.id)
 		owned[index.blocks[bi].bits] = true
 	}
 
+}
+
+func updateMutableOrdered[V any](index *orderedIndex[V], value V, id uint32,
+	owned map[*roaring.Bitmap]bool, own func(*roaring.Bitmap) *roaring.Bitmap,
+) bool {
+	if len(index.blocks) == 0 {
+		return false
+	}
+
+	bi := index.blockFor(value)
+	block := &index.blocks[bi]
+	index.hydrateBlock(block)
+	if !owned[block.bits] {
+		block.items = slices.Clone(block.items)
+		block.bits = own(block.bits)
+	}
+	pos := index.searchBlock(block, value)
+	if pos < len(block.items) && index.compare(block.items[pos].value, value) == 0 {
+		if block.items[pos].bits.Contains(id) {
+			return true
+		}
+		item := *block.items[pos]
+		item.bits = own(item.bits)
+		block.items[pos] = &item
+		block.bits = own(block.bits)
+		item.bits.Add(id)
+		block.bits.Add(id)
+		return true
+	}
+	if len(block.items) == 1 && block.bits == block.items[0].bits {
+		block.bits = block.bits.Clone()
+		owned[block.bits] = true
+	} else {
+		block.bits = own(block.bits)
+	}
+	return false
 }
 
 func (r *orderedRule[T, V]) mutate(m *indexMutation[T]) {
@@ -123,43 +165,27 @@ func (r *orderedRule[T, V]) mutate(m *indexMutation[T]) {
 			wild = append(wild, entry.id)
 		}
 	}
+	state := cloneOrderedRuleBuildState(r.build)
+	if r.build != nil && len(r.index.blocks) == 0 {
+		r.build.quantized = false
+	}
 	m.undo = append(m.undo, mutateWildcard(&r.wildcard, m.removed, wild),
 		mutateOrdered(&r.index, m.removed, added, r.dir, r.build != nil && r.build.quantized))
-	state, blocks := cloneOrderedRuleBuildState(r.build), r.index
+	if r.build != nil && len(r.index.blocks) == 0 {
+		r.build.quantized = false
+	}
+	blocks := r.index
 	m.undo = append(m.undo, func() { r.build, r.index, r.rebuildBlocks = state, blocks, nil })
 }
 
 func (r *betweenRule[T, V]) mutate(m *indexMutation[T]) {
-	// Compact singleton postings are restored individually before mutation.
 	oldCompact := r.compact
-	if oldCompact != nil {
-		m.undo = append(m.undo, func() { r.restoreCompactSnapshot(oldCompact) })
-	}
-	r.restoreMutableBounds()
+	m.undo = append(m.undo, func() { r.compact = oldCompact })
+	r.compact = nil
 	r.from.mutate(m)
 	r.until.mutate(m)
 	from, until := r.from, r.until
 	m.undo = append(m.undo, func() { r.from, r.until = from, until })
-}
-
-func (r *betweenRule[T, V]) restoreMutableBounds() {
-	if r.compact == nil {
-		return
-	}
-	for sideNumber, side := range []*orderedRule[T, V]{r.from, r.until} {
-		compact := r.compact.from
-		if sideNumber == 1 {
-			compact = r.compact.until
-		}
-		for bi, block := range side.index.blocks {
-			for pi, item := range block.items {
-				if item.bits == nil {
-					item.bits = roaring.BitmapOf(compact.singles[bi*betweenCompactBlockSize+pi])
-				}
-			}
-		}
-	}
-	r.compact = nil
 }
 
 func (r *compareByRule[T, V]) mutate(m *indexMutation[T]) {
@@ -193,8 +219,20 @@ func (r *compareByRule[T, V]) mutate(m *indexMutation[T]) {
 			index = &created
 			r.indexes[op] = index
 		}
+		if r.build != nil && len(index.blocks) == 0 {
+			r.build.quantized[op] = false
+			if Operator(op) == OperatorEQ {
+				r.equalityLookup = exactOrderedEquality[V]
+			}
+		}
 		undos = append(undos, mutateOrdered(index, m.removed, added[op],
 			compareByDirection(Operator(op)), r.build != nil && r.build.quantized[op]))
+		if r.build != nil && len(index.blocks) == 0 {
+			r.build.quantized[op] = false
+			if Operator(op) == OperatorEQ {
+				r.equalityLookup = exactOrderedEquality[V]
+			}
+		}
 	}
 	m.undo = append(m.undo, func() {
 		for _, undo := range undos {
@@ -202,22 +240,4 @@ func (r *compareByRule[T, V]) mutate(m *indexMutation[T]) {
 		}
 		r.indexes, r.build, r.equalityLookup = oldIndexes, oldBuild, oldLookup
 	})
-}
-
-func (r *betweenRule[T, V]) restoreCompactSnapshot(compact *betweenCompact) {
-	r.compact = compact
-	for sideNumber, side := range []*orderedRule[T, V]{r.from, r.until} {
-		data := compact.from
-		if sideNumber == 1 {
-			data = compact.until
-		}
-		for bi, block := range side.index.blocks {
-			if data.flags[bi]&betweenExclusiveBlock == 0 {
-				continue
-			}
-			for _, item := range block.items {
-				item.bits = nil
-			}
-		}
-	}
 }

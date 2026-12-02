@@ -25,6 +25,7 @@ def main():
         ("search", "200ms", "^BenchmarkSyncPublicSearch$"),
         ("retained", "5x", "^BenchmarkSyncRetained$"),
         ("peak", "1x", "^BenchmarkSyncRefreshPeak$"),
+        ("compact-peak", "1x", "^BenchmarkSyncCompactRefreshPeak$"),
     ):
         for ordinal, name in enumerate(("baseline", "candidate", "candidate", "baseline",
                                         "baseline", "candidate")):

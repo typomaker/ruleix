@@ -11,8 +11,6 @@ type betweenCompact struct {
 	from, until betweenCompactSide
 }
 
-const betweenCompactBlockSize = 2 * orderedBlockSize
-
 const (
 	betweenExclusiveBlock = 1 << iota
 	betweenContiguousBlock
@@ -21,17 +19,18 @@ const (
 type betweenCompactSide struct {
 	positions []uint32
 	singles   []uint32
-	flags     []uint8
+	flags     []uint64
 }
 
 func (r *betweenRule[T, V]) compactBoundsEligible() bool {
-	return len(r.from.index.blocks) >= 8 && len(r.until.index.blocks) >= 8 &&
+	return (r.hasCompactPostings() || len(r.from.index.blocks) >= 8 && len(r.until.index.blocks) >= 8) &&
 		len(r.from.index.blocks) < 1<<24 && len(r.until.index.blocks) < 1<<24
 }
 
 type betweenBoundsCompactor interface {
 	compactBoundsEligible() bool
-	compactBounds(refs, work []uint32)
+	hasCompactPostings() bool
+	compactBounds(refs, work []uint32, interners ...*bitmapInterner)
 }
 
 func appendBetweenCompactors[T any](
@@ -47,45 +46,61 @@ func appendBetweenCompactors[T any](
 			dst = appendBetweenCompactors(child, dst, true)
 		}
 	default:
-		if compact, ok := rule.(betweenBoundsCompactor); underAll && ok && compact.compactBoundsEligible() {
+		if compact, ok := rule.(betweenBoundsCompactor); ok &&
+			(underAll || compact.hasCompactPostings()) && compact.compactBoundsEligible() {
 			dst = append(dst, compact)
 		}
 	}
 	return dst
 }
 
-func (r *betweenRule[T, V]) compactBounds(refs, work []uint32) {
+func (r *betweenRule[T, V]) compactBounds(refs, work []uint32, interners ...*bitmapInterner) {
 	if r.compact != nil {
 		return
 	}
 	defer clear(work)
+	forced := r.hasCompactPostings()
+	virtual := roaring.New()
 	// Count the singleton bitmaps whose last owners would be removed. Keep
 	// singleton blocks intact because their aggregate aliases their posting.
 	var slots, blocks int
 	var accountedSavings uint64
 	for _, side := range [...]*orderedRule[T, V]{r.from, r.until} {
 		blocks += len(side.index.blocks)
-		slots += len(side.index.blocks) * betweenCompactBlockSize
+
 		for _, block := range side.index.blocks {
 			if !compactSingletonBlock(block) {
 				continue
 			}
+			slots += len(block.items)
+			if ids := side.index.singletons[block.items[0]]; len(ids) != 0 {
+				for _, id := range ids {
+					virtual.Add(id)
+					accountedSavings += singletonPostingBytes
+				}
+			}
 			for _, item := range block.items {
+				if item.bits == nil {
+					continue
+				}
 				work[item.bits.Minimum()]++
 				accountedSavings += bitmapBytes(item.bits)
 			}
 		}
 	}
-	bytes := uint64(unsafe.Sizeof(betweenCompact{})) + (uint64(slots)+uint64(len(refs))*2)*4 + uint64(blocks)
+	bytes := uint64(unsafe.Sizeof(betweenCompact{})) + (uint64(slots)+uint64(len(refs))*2)*4 + uint64(blocks)*56
 	var release uint64
 	for id, count := range work {
-		if count != 0 && count == refs[id] {
+		if (count != 0 || virtual.Contains(uint32(id))) && count == refs[id] {
 			// A live singleton has at least one separately allocated Bitmap
 			// object. Its header is a conservative lower bound.
 			release += uint64(unsafe.Sizeof(roaring.Bitmap{}))
 		}
 	}
 	if bytes > release || bytes > accountedSavings {
+		if forced {
+			r.materializePackedBounds(interners...)
+		}
 		return
 	}
 	r.from.prepareSearch()
@@ -101,42 +116,76 @@ func compactSingletonBlock[V any](block orderedBlock[V]) bool {
 		return false
 	}
 	for _, item := range block.items {
-		if item.bits.GetCardinality() != 1 {
+		if item.bits != nil && item.bits.GetCardinality() != 1 {
 			return false
 		}
 	}
 	return true
 }
 
+func (r *betweenRule[T, V]) hasCompactPostings() bool {
+	return len(r.from.index.singletons) != 0 || len(r.until.index.singletons) != 0
+}
+
 func compactBetweenSide[T any, V any](side *orderedRule[T, V], count int) betweenCompactSide {
-	c := betweenCompactSide{
-		positions: make([]uint32, count),
-		singles:   make([]uint32, len(side.index.blocks)*betweenCompactBlockSize),
-		flags:     make([]uint8, len(side.index.blocks)),
+	singleCount := 0
+	for _, block := range side.index.blocks {
+		if compactSingletonBlock(block) {
+			singleCount += len(block.items)
+		}
 	}
+	c := betweenCompactSide{positions: make([]uint32, count), singles: make([]uint32, 0, singleCount),
+		flags: make([]uint64, len(side.index.blocks))}
+	previous := side.index.singletons
+	next := make(map[*orderedItem[V]][]uint32)
 	for bi, block := range side.index.blocks {
 		compact := compactSingletonBlock(block)
+		offset := len(c.singles)
+		c.flags[bi] = uint64(offset) << 8
+		ids := previous[block.items[0]]
 		for pi, item := range block.items {
 			position := uint32(bi<<8|pi) + 1
-			item.bits.Iterate(func(id uint32) bool {
+			visit := func(id uint32) bool {
 				if side.dir == lessThan || c.positions[id] == 0 {
 					c.positions[id] = position
 				}
 				return true
-			})
+			}
+			var singleton uint32
+			if item.bits == nil {
+				singleton = ids[pi]
+				visit(singleton)
+			} else {
+				item.bits.Iterate(visit)
+				if compact {
+					singleton = item.bits.Minimum()
+				}
+			}
 			if compact {
-				c.singles[bi*betweenCompactBlockSize+pi] = item.bits.Minimum()
+				c.singles = append(c.singles, singleton)
 				item.bits = nil
 			}
 		}
+		if compact {
+			next[block.items[0]] = c.singles[offset : offset+len(block.items)]
+		}
 	}
+	side.index.singletons = next
+	if len(next) == 0 {
+		side.index.singletons = nil
+	}
+	prepareCompactFlags(&c, side)
+	return c
+}
+
+func prepareCompactFlags[T any, V any](c *betweenCompactSide, side *orderedRule[T, V]) {
 	for bi, block := range side.index.blocks {
 		if block.items[0].bits != nil {
 			continue
 		}
-		singles := c.singles[bi*betweenCompactBlockSize:]
+		singles := c.blockSingles(bi)
 		first := uint64(singles[0])
-		flags := uint8(betweenExclusiveBlock | betweenContiguousBlock)
+		flags := uint64(betweenExclusiveBlock | betweenContiguousBlock)
 		for pi, id := range singles[:len(block.items)] {
 			if c.positions[id] != uint32(bi<<8|pi)+1 || side.wildcard.Contains(id) {
 				flags = 0
@@ -146,9 +195,12 @@ func compactBetweenSide[T any, V any](side *orderedRule[T, V], count int) betwee
 				flags &^= betweenContiguousBlock
 			}
 		}
-		c.flags[bi] = flags
+		c.flags[bi] |= flags
 	}
-	return c
+}
+
+func (s *betweenCompactSide) blockSingles(block int) []uint32 {
+	return s.singles[s.flags[block]>>8:]
 }
 
 func compactMatches[T any, V any](side *orderedRule[T, V], positions []uint32, v T, id uint32) bool {
@@ -300,7 +352,7 @@ func (r *betweenRule[T, V]) trimCompactBoundary(rule *orderedRule[T, V], plan be
 		return
 	}
 	side := r.compactSide(rule)
-	singles := side.singles[plan.boundary*betweenCompactBlockSize:]
+	singles := side.blockSingles(plan.boundary)
 	start, end := 0, plan.low
 	ascending := rule.dir == lessThan
 	if !ascending {
@@ -333,11 +385,22 @@ func (r *betweenRule[T, V]) trimCompactBoundary(rule *orderedRule[T, V], plan be
 }
 
 func prepareBetweenCompaction[T any](root Rule[T], count int, interner *bitmapInterner) []betweenBoundsCompactor {
-	if count >= 256 && uint64(count) <= math.MaxUint32 {
-		if compactors := appendBetweenCompactors(root, nil, false); len(compactors) != 0 {
-			interner.singletonRefs = make([]uint32, count)
-			return compactors
-		}
+	if uint64(count) > uint64(math.MaxUint32)+1 {
+		return nil
 	}
-	return nil
+	compactors := appendBetweenCompactors(root, nil, false)
+	if count < 256 {
+		selected := compactors[:0]
+		for _, compact := range compactors {
+			if compact.hasCompactPostings() {
+				selected = append(selected, compact)
+			}
+		}
+		compactors = selected
+	}
+	if len(compactors) == 0 {
+		return nil
+	}
+	interner.singletonRefs = make([]uint32, count)
+	return compactors
 }
