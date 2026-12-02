@@ -71,6 +71,12 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	context := ix.batchContext()
 	local := &context
 	defer local.close()
+	if len(conditions) == 1 {
+		if work != nil {
+			work.fallbackOffers++
+		}
+		return ix.search(conditions[0], &found[0], local.pool)
+	}
 	// Build-proved sources avoid speculative planning for 5–15 conditions.
 	// Other short shapes keep the established kernel; context and destinations
 	// are already valid for the complete request.
