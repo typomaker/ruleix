@@ -19,7 +19,7 @@ func TestLocalEmptyOperandTracksValuesAndPreservesSource(t *testing.T) {
 		rows[i] = pair{1, 1}
 		ids[i] = i
 	}
-	index, err := New[pair, int](schema).Build(Zip(rows, ids))
+	index, err := buildFixture(New[pair, int](schema), zipFixture(rows, ids))
 	require.NoError(t, err)
 	root := index.root.(*allRule[pair])
 	require.Equal(t, uint8(3), root.emptyKeys)
@@ -66,7 +66,7 @@ func TestLocalEmptyOperandLargeGroupFallsBack(t *testing.T) {
 		position := i
 		rules[i] = Include(func(v query) (int, bool) { return v[position], true })
 	}
-	index, err := New[query, int](All(rules...)).Build(Zip([]query{{1, 1, 1, 1, 1, 1, 1, 1, 1}}, []int{7}))
+	index, err := buildFixture(New[query, int](All(rules...)), zipFixture([]query{{1, 1, 1, 1, 1, 1, 1, 1, 1}}, []int{7}))
 	require.NoError(t, err)
 	root := index.root.(*allRule[query])
 	require.Len(t, root.children, 9)

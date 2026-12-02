@@ -1,0 +1,254 @@
+package ruleix
+
+import (
+	"fmt"
+	"math"
+
+	"github.com/RoaringBitmap/roaring/v2"
+)
+
+type mutationEntry[C any] struct {
+	value C
+	id    uint32
+}
+type indexMutation[C any] struct {
+	removed *roaring.Bitmap
+	added   []mutationEntry[C]
+	undo    []func()
+	seen    map[Rule[C]]Rule[C]
+}
+
+func (m *indexMutation[C]) rollback() {
+	for i := len(m.undo) - 1; i >= 0; i-- {
+		m.undo[i]()
+	}
+}
+
+// Policy and logical wrappers are small schema metadata. Postings are changed
+// in place with a journal of only the affected contents; no old index is kept.
+func (m *indexMutation[C]) visit(rule Rule[C]) Rule[C] {
+	if previous, ok := m.seen[rule]; ok {
+		return previous
+	}
+	var result Rule[C]
+	switch r := rule.(type) {
+	case *allRule[C]:
+		children := make([]Rule[C], len(r.children))
+		for i, child := range r.children {
+			children[i] = m.visit(child)
+		}
+		result = &allRule[C]{children: children}
+	case *inspectRule[C]:
+		result = &inspectRule[C]{dst: r.dst, child: m.visit(r.child)}
+	case *inspectionDetailsRule[C]:
+		clone := *r
+		clone.child = m.visit(r.child)
+		clone.details.DistinctValues, clone.details.DistinctValuesAvailable = 0, false
+		clone.details.GranularityValue, clone.details.GranularityAvailable = 0, false
+		result = &clone
+	case *streamingAdaptiveLeaf[C]:
+		result = &streamingAdaptiveLeaf[C]{child: m.visit(r.child), approximate: r.approximate}
+	default:
+		mutable, ok := rule.(interface{ mutate(*indexMutation[C]) })
+		if !ok {
+			panic("ruleix: unsupported mutable rule")
+		}
+		mutable.mutate(m)
+		result = rule
+	}
+	m.seen[rule] = result
+	return result
+}
+
+type pendingID[C any, ID comparable] struct {
+	id     ID
+	slot   uint32
+	values []C
+}
+
+func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
+	map[ID]*pendingID[C, ID], uint64, *indexMutation[C], error,
+) {
+	for row, values := range constraints {
+		for column, value := range values {
+			if err := ix.writeRoot.validate(value); err != nil {
+				return nil, 0, nil, fmt.Errorf("ruleix: ID row %d constraint %d: %w", row, column, err)
+			}
+		}
+	}
+	pending := make(map[ID]*pendingID[C, ID], len(ids))
+	removed := roaring.New()
+	slots := uint64(len(ix.values))
+	for row, id := range ids {
+		entry, exists := pending[id]
+		if !exists {
+			entry = &pendingID[C, ID]{id: id}
+			if slot, found := ix.internalIDs.get(ix.values, id); found {
+				entry.slot = slot
+				entry.values = make([]C, 1)
+				removed.Add(slot)
+			}
+			pending[id] = entry
+		}
+		if len(constraints[row]) != 0 && len(entry.values) == 0 {
+			if slots > math.MaxUint32 {
+				return nil, 0, nil, fmt.Errorf("ruleix: at most 2^32 rules are supported")
+			}
+			entry.slot = uint32(slots)
+			slots++
+		}
+		entry.values = constraints[row]
+	}
+	m := &indexMutation[C]{removed: removed, seen: make(map[Rule[C]]Rule[C])}
+	for _, entry := range pending {
+		for _, value := range entry.values {
+			m.added = append(m.added, mutationEntry[C]{value, entry.slot})
+		}
+	}
+	return pending, slots, m, nil
+}
+
+// Upsert immediately adds or replaces complete constraint sets. An empty set
+// deletes its ID. Input lengths must match. Duplicate IDs are processed in order.
+// Calls are serialized with Sync; Search observes the complete batch. On error
+// the previous contents and generation are preserved. Callers must not mutate
+// inputs during this call. Extracted reference-valued keys must remain stable
+// while indexed; the caller may reuse the constraint slices after return.
+func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
+	if len(ids) != len(constraints) {
+		return fmt.Errorf("ruleix: constraint batch length differs from IDs")
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	ix.mu.Lock()
+	defer ix.mu.Unlock()
+	if !ix.mutable {
+		return fmt.Errorf("ruleix: index does not support updates")
+	}
+	pending, slots, m, err := ix.planUpsert(ids, constraints)
+	if err != nil {
+		return err
+	}
+
+	original := ix.writeRoot
+	next := m.visit(original)
+	// Fitting is performed while the mutation journal can still restore touched
+	// dictionaries, postings, and precision controllers on a hard-limit error.
+	next, _, err = refreshStreamingLossyDetails(next)
+	if err != nil {
+		m.rollback()
+		return err
+	}
+	for uint64(len(ix.values)) < slots {
+		var zero ID
+		ix.values = append(ix.values, zero)
+		if ix.trackEntries {
+			ix.counts = append(ix.counts, 0)
+		}
+	}
+	ix.ensureNextGeneration()
+	for id, entry := range pending {
+		if previous, exists := ix.internalIDs.get(ix.values, id); exists {
+			if ix.trackEntries {
+				ix.counts[previous] = 0
+			}
+			if len(entry.values) == 0 || previous != entry.slot {
+				ix.internalIDs.erase(ix.values, id)
+				var zero ID
+				ix.values[previous] = zero
+				ix.live.Remove(previous)
+				ix.touched.Remove(previous)
+			}
+		}
+		if len(entry.values) == 0 {
+			continue
+		}
+		ix.values[entry.slot] = id
+		ix.internalIDs.put(ix.values, id, entry.slot)
+		ix.live.Add(entry.slot)
+		ix.touched.Add(entry.slot)
+		if ix.trackEntries {
+			ix.counts[entry.slot] = uint32(len(entry.values))
+		}
+	}
+	ix.writeRoot = next
+	m.undo = nil
+	ix.compactSlots()
+	ix.prepareMutableSearch()
+	return nil
+}
+
+// Sync removes every ID not upserted since the previous Sync and starts the
+// next generation. Two consecutive calls without Upsert clear the index.
+// It does not wait for application workers: callers must join them before Sync.
+func (ix *Index[C, ID]) Sync() error {
+	ix.mu.Lock()
+	defer ix.mu.Unlock()
+	if !ix.mutable {
+		return fmt.Errorf("ruleix: index does not support updates")
+	}
+	ix.ensureNextGeneration()
+	target := ix.syncedGeneration + 1
+	removed := ix.live.Clone()
+	removed.AndNot(ix.touched)
+	m := &indexMutation[C]{removed: removed, seen: make(map[Rule[C]]Rule[C])}
+	next := m.visit(ix.writeRoot)
+	next, _, err := refreshStreamingLossyDetails(next)
+	if err != nil {
+		m.rollback()
+		return err
+	}
+	ix.writeRoot = next
+	removed.Iterate(func(slot uint32) bool {
+		ix.internalIDs.erase(ix.values, ix.values[slot])
+		if ix.trackEntries {
+			ix.counts[slot] = 0
+		}
+		var zero ID
+		ix.values[slot] = zero
+		return true
+	})
+	ix.live.AndNot(removed)
+	ix.live.RunOptimize()
+	ix.touched.Clear()
+
+	ix.syncedGeneration = target
+	m.undo = nil
+	ix.compactSlots()
+	ix.prepareMutableSearch()
+	return nil
+}
+
+func (ix *Index[C, ID]) ensureNextGeneration() {
+	if ix.syncedGeneration != math.MaxUint64 {
+		return
+	}
+	ix.syncedGeneration = 0
+}
+
+func (ix *Index[C, ID]) universe() *roaring.Bitmap {
+	bits := roaring.New()
+	if !ix.mutable {
+		bits.AddRange(0, uint64(len(ix.values)))
+		return bits
+	}
+	bits = ix.live.Clone()
+	bits.RunOptimize()
+	return bits
+}
+
+func (ix *Index[C, ID]) prepareMutableSearch() {
+	ix.root, ix.rootMetrics, ix.localInspectors = ix.writeRoot, nil, nil
+	entries := 0
+	for _, count := range ix.counts {
+		entries += int(count)
+	}
+	_, _, hasLimit, accountingErr := lossyBuildPressure(ix.writeRoot)
+	_, _, err := finishIndex(ix, &nodeIDAllocator{next: nodeID(ix.nodes), mutable: true},
+		buildStatistics{entries: entries, uniqueIDs: ix.internalIDs.count}, false, hasLimit, accountingErr,
+		buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true})
+	if err != nil {
+		panic(fmt.Sprintf("ruleix: validated index preparation failed: %v", err))
+	}
+}

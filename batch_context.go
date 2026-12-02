@@ -2,9 +2,11 @@ package ruleix
 
 // batchContext acquires a request-owned context without allocating its handle.
 func (ix *Index[C, ID]) batchContext() localContext[C, ID] {
-	localOrdinal := ix.localTelemetry.Add(1)
-	sampled := localOrdinal%64 == 0
-	observed := (ix.rootMetrics != nil || ix.localInspectors != nil) && sampled
+	observed := false
+	if ix.rootMetrics != nil || ix.localInspectors != nil {
+		observed = ix.localTelemetry.Add(1)%64 == 0
+	}
+
 	pools := &ix.locals
 	if observed {
 		pools = &ix.observedLocals

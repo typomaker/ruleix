@@ -55,9 +55,7 @@ func TestValueBitmapCacheClearsValueForNilEntry(t *testing.T) {
 func TestLocalCloseResetsNodeCachesAndReturnsInternalContext(t *testing.T) {
 	type constraint struct{ value int }
 	get := func(value constraint) (int, bool) { return value.value, true }
-	index, err := New[constraint, int](Include(get)).Build(
-		Zip([]constraint{{value: 1}}, []int{7}),
-	)
+	index, err := buildFixture(New[constraint, int](Include(get)), zipFixture([]constraint{{value: 1}}, []int{7}))
 	require.NoError(t, err)
 	local := index.TestLocal()
 	var matches []int
@@ -113,9 +111,9 @@ func TestResetLocalReturnsCachedBitmapsToScratchPool(t *testing.T) {
 
 func TestEqualityExposesOnlyWarmLocalBitmap(t *testing.T) {
 	type constraint struct{ value int }
-	index, err := New[constraint, int](Include(func(value constraint) (int, bool) {
+	index, err := buildFixture(New[constraint, int](Include(func(value constraint) (int, bool) {
 		return value.value, true
-	})).Build(Zip(
+	})), zipFixture(
 		[]constraint{{value: 1}, {value: 2}, {value: 3}},
 		[]int{1, 2, 3},
 	))
@@ -146,9 +144,9 @@ func TestLocalAllPlanRefreshSignals(t *testing.T) {
 
 func TestLocalContextsCanBeAcquiredAndClosedConcurrently(t *testing.T) {
 	type constraint struct{ value int }
-	index, err := New[constraint, int](Include(func(v constraint) (int, bool) { return v.value, true })).Build(
-		Zip([]constraint{{value: 1}}, []int{1}),
-	)
+	index, err := buildFixture(
+		New[constraint, int](Include(func(v constraint) (int, bool) { return v.value, true })),
+		zipFixture([]constraint{{value: 1}}, []int{1}))
 	require.NoError(t, err)
 	var workers sync.WaitGroup
 	for range 16 {
@@ -181,7 +179,7 @@ func TestAllUsesWarmOrderedLocalBitmapsDuringPlanning(t *testing.T) {
 		constraints[id] = constraint{minimum: id, maximum: id + 16}
 		ids[id] = id
 	}
-	index, err := New[constraint, int](schema).Build(Zip(constraints, ids))
+	index, err := buildFixture(New[constraint, int](schema), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	local := index.TestLocal()
 	query := constraint{minimum: 12, maximum: 20}
@@ -210,9 +208,9 @@ var benchmarkLocalLifecycle *bitmapPool
 
 func BenchmarkLocalLifecycleReuse(b *testing.B) {
 	type constraint struct{ value int }
-	index, err := New[constraint, int](Include(func(v constraint) (int, bool) { return v.value, true })).Build(
-		Zip([]constraint{{value: 1}}, []int{1}),
-	)
+	index, err := buildFixture(
+		New[constraint, int](Include(func(v constraint) (int, bool) { return v.value, true })),
+		zipFixture([]constraint{{value: 1}}, []int{1}))
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -240,8 +238,8 @@ func TestBetweenCacheRetainsEveryEntry(t *testing.T) {
 	pointer := func(value int) *int { return &value }
 	schema := Between(GetterFromPointer(func(value interval) *int { return value.from }), GetterFromPointer(func(value interval) *int { return value.until }), cmp.Compare[int])
 	entries := []interval{{from: pointer(0), until: pointer(100)}}
-	sequence := Zip(entries, []int{1})
-	index, err := New[interval, int](schema).Build(sequence)
+	sequence := zipFixture(entries, []int{1})
+	index, err := buildFixture(New[interval, int](schema), sequence)
 	require.NoError(t, err)
 	local := index.TestLocal()
 
@@ -275,7 +273,7 @@ func TestBetweenCacheClearsMissingBounds(t *testing.T) {
 	compare := func(a, b *bound) int { return cmp.Compare(a.id, b.id) }
 	schema := Between(GetterFromPointer(func(value interval) **bound { return value.from }), GetterFromPointer(func(value interval) **bound { return value.until }), compare)
 	low, high := &bound{id: 0}, &bound{id: 100}
-	index, err := New[interval, int](schema).Build(Zip(
+	index, err := buildFixture(New[interval, int](schema), zipFixture(
 		[]interval{{from: pointer(low), until: pointer(high)}},
 		[]int{1},
 	))
@@ -310,7 +308,7 @@ func TestBetweenCacheRetainsUnboundedWorkingSet(t *testing.T) {
 		GetterFromPointer(func(value interval) *int { return value.until }),
 		cmp.Compare[int],
 	)
-	index, err := New[interval, int](schema).Build(Zip(
+	index, err := buildFixture(New[interval, int](schema), zipFixture(
 		[]interval{{from: pointer(0), until: pointer(100)}},
 		[]int{1},
 	))
@@ -351,7 +349,7 @@ func TestBetweenCacheOrdersOverflowByComparatorAndPresence(t *testing.T) {
 		GetterFromPointer(func(value interval) *time.Time { return value.until }),
 		time.Time.Compare,
 	)
-	index, err := New[interval, int](schema).Build(Zip(
+	index, err := buildFixture(New[interval, int](schema), zipFixture(
 		[]interval{{at(1), at(23)}, {nil, at(23)}, {at(1), nil}, {}},
 		[]int{1, 2, 3, 4},
 	))
@@ -414,9 +412,9 @@ func TestValueBitmapCacheRetainsUnboundedWorkingSet(t *testing.T) {
 
 func TestLocalCachesEqualityBitmapAfterFirstUse(t *testing.T) {
 	type constraint struct{ value int }
-	index, err := New[constraint, int](Include(func(value constraint) (int, bool) {
+	index, err := buildFixture(New[constraint, int](Include(func(value constraint) (int, bool) {
 		return value.value, true
-	})).Build(Zip([]constraint{{value: 1}, {value: 2}}, []int{1, 2}))
+	})), zipFixture([]constraint{{value: 1}, {value: 2}}, []int{1, 2}))
 	require.NoError(t, err)
 	local := index.TestLocal()
 	query := constraint{value: 1}
@@ -436,10 +434,10 @@ func TestLocalAllResultCacheRetainsUnboundedQueries(t *testing.T) {
 		constraints[id] = constraint{group: id / 10, score: id}
 		ids[id] = id
 	}
-	index, err := New[constraint, int](All(
+	index, err := buildFixture(New[constraint, int](All(
 		Include(func(value constraint) (int, bool) { return value.group, true }),
 		GreaterOrEqual(func(value constraint) (int, bool) { return value.score, true }, cmp.Compare[int]),
-	)).Build(Zip(constraints, ids))
+	)), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	local := index.TestLocal()
 	t.Cleanup(local.Close)

@@ -42,7 +42,7 @@ func TestIndexSearchMaterializesUnderestimatedWideAllChildren(t *testing.T) {
 				children[i] = &underestimatedRule{ids: ids}
 			}
 			children[childCount-1] = &underestimatedRule{ids: ids[5:15]}
-			index, err := New[int, int](All(children...)).Build(Zip(entries, externalIDs))
+			index, err := buildFixture(New[int, int](All(children...)), zipFixture(entries, externalIDs))
 			require.NoError(t, err)
 
 			var got []int

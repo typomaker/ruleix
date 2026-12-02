@@ -15,9 +15,9 @@ import (
 // 222.5/222.8 ns/op. Allocation classes remain 20/0.
 func BenchmarkProductionShapeEqualityOnlySearch(b *testing.B) {
 	constraints, ids := productionBenchmarkData()
-	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkEqualityOnlySchema(),
-	).Build(ruleix.Zip(constraints, ids))
+	), zipFixture(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -64,9 +64,9 @@ func BenchmarkProductionShapeParallelLocalBatch100(b *testing.B) {
 	}
 
 	constraints, ids := productionBenchmarkData()
-	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkSchema(),
-	).Build(ruleix.Zip(constraints, ids))
+	), zipFixture(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -127,7 +127,7 @@ func BenchmarkProductionShapeBuild(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for range b.N {
-		index, err := builder.Build(ruleix.Zip(constraints, ids))
+		index, err := buildFixture(builder, zipFixture(constraints, ids))
 		if err != nil {
 			b.Fatal(err)
 		}
@@ -167,9 +167,8 @@ func benchmarkProductionRetainedMemory(
 	ids []productionBenchmarkID,
 ) {
 	builder := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](productionBenchmarkSchema())
-	// Prime reusable Builder hints before the baseline so their retained memory
-	// is not incorrectly attributed to the measured indexes.
-	if _, err := builder.Build(ruleix.Zip(constraints, ids)); err != nil {
+	// Warm schema construction before measuring independently owned indexes.
+	if _, err := buildFixture(builder, zipFixture(constraints, ids)); err != nil {
 		b.Fatal(err)
 	}
 	indexes := make([]*ruleix.Index[productionBenchmarkConstraint, productionBenchmarkID], b.N)
@@ -180,7 +179,7 @@ func benchmarkProductionRetainedMemory(
 
 	b.ResetTimer()
 	for i := range b.N {
-		index, err := builder.Build(ruleix.Zip(constraints, ids))
+		index, err := buildFixture(builder, zipFixture(constraints, ids))
 		if err != nil {
 			b.Fatal(err)
 		}
@@ -217,9 +216,9 @@ func benchmarkProductionRetainedMemory(
 //nolint:gocognit // The retained-memory cases must share identical fixture construction.
 func BenchmarkProductionShapeLocalRetainedMemory(b *testing.B) {
 	constraints, ids := productionBenchmarkData()
-	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkSchema(),
-	).Build(ruleix.Zip(constraints, ids))
+	), zipFixture(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}

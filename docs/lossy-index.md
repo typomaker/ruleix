@@ -1,5 +1,20 @@
 # Lossy index design
 
+## Mutable lifecycle update
+
+Public Build now validates the schema and creates an empty index. Initial
+population and subsequent replacements use Upsert, which validates constraints,
+fits policies, and returns an error without partial batch changes when the hard
+limit cannot be met. Empty constraint lists delete immediately. Sync removes
+untouched generations. Precision controllers persist across updates; readers
+are excluded by the index RWMutex while physical state changes. Earlier
+build-only descriptions below document the original policy algorithm; the
+current ownership contract is [in-place synchronization](incremental-sync.md).
+Original exact keys are not retained to recover precision or exact distinct
+counts after quantization. MemoryLimit still covers physical Ruleix accounting,
+not all update metadata, transient heap, or RSS.
+
+
 ## Goal and correctness contract
 
 Ruleix should optionally trade preselection precision for bounded retained

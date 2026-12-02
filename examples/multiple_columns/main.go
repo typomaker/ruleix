@@ -35,9 +35,19 @@ func main() {
 	}
 	ids := []string{"gold-de", "all-de", "global"}
 
-	entries := ruleix.Zip(constraints, ids)
-	index, err := ruleix.New[constraint, string](schema).Build(entries)
+	index, err := ruleix.New[constraint, string](schema).Build()
 	if err != nil {
+		panic(err)
+	}
+
+	batches := make([][]constraint, len(constraints))
+	for i, value := range constraints {
+		batches[i] = []constraint{value}
+	}
+	if err := index.Upsert(ids, batches); err != nil {
+		panic(err)
+	}
+	if err := index.Sync(); err != nil {
 		panic(err)
 	}
 

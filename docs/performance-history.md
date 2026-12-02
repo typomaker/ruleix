@@ -1,8 +1,8 @@
 # Performance history
 
-This document contains the canonical comparable release and checkpoint
-measurements for Ruleix. Raw output, one-off harnesses, and investigation
-diaries are not retained in the working tree; Git preserves them at the
+This document records comparable release and checkpoint measurements.
+Current mutable-index evidence: [in-place synchronization](incremental-sync.md).
+Historical raw output and investigation diaries are available in Git at the
 revisions named below.
 
 Ruleix does not yet have a single aggregate release benchmark. Therefore the

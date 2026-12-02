@@ -74,14 +74,14 @@ func assertLossyDifferentialSuperset(
 	queries []lossyDifferentialConstraint,
 ) {
 	t.Helper()
-	exact, err := New[lossyDifferentialConstraint, int](exactRule).Build(Zip(constraints, ids))
+	exact, err := buildFixture(New[lossyDifferentialConstraint, int](exactRule), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	var inspector Inspector
 	streamed := false
 	approximate, _, err := buildIndexPhysicalAliases(Inspect(
 		&inspector,
 		Lossy(approximateRule, MemoryLimit(limit)),
-	), Zip(constraints, ids), false, nil, buildOptions{
+	), zipFixture(constraints, ids), false, nil, buildOptions{
 		compilePhysicalAliases: true,
 		enableStreaming:        true,
 		observeWorkingUsage: func(usage, target uint64) {
@@ -199,11 +199,11 @@ func TestIdentityLossyDifferentialEverySupportedRule(t *testing.T) {
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			exact, err := New[lossyDifferentialConstraint, int](test.build()).Build(Zip(constraints, ids))
+			exact, err := buildFixture(New[lossyDifferentialConstraint, int](test.build()), zipFixture(constraints, ids))
 			require.NoError(t, err)
 			var inspector Inspector
 			identity, _, err := buildIndexPhysicalAliases(
-				Inspect(&inspector, Lossy(test.build(), MemoryLimit(1))), Zip(constraints, ids), false, nil,
+				Inspect(&inspector, Lossy(test.build(), MemoryLimit(1))), zipFixture(constraints, ids), false, nil,
 				buildOptions{compilePhysicalAliases: true, enableStreaming: true, identityLossy: true},
 			)
 			require.NoError(t, err)

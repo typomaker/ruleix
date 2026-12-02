@@ -21,7 +21,7 @@ func TestLocalCandidateMaskChecksSourceAndClearsOnClose(t *testing.T) {
 		ids[i] = i
 		rows[i] = offer{group: i / 10, slot: i % 2}
 	}
-	index, err := New[offer, int](schema).Build(Zip(rows, ids))
+	index, err := buildFixture(New[offer, int](schema), zipFixture(rows, ids))
 	require.NoError(t, err)
 	local := index.TestLocal()
 	defer local.Close()
@@ -92,7 +92,7 @@ func TestSmallBetweenCandidateMaskMatchesDirectChecks(t *testing.T) {
 func TestCandidateMaskStorageIsLocalAndUnobserved(t *testing.T) {
 	var inspector Inspector
 	get := func(value int) (int, bool) { return value, true }
-	index, err := New[int, int](Inspect(&inspector, Include(get))).Build(Zip([]int{1}, []int{1}))
+	index, err := buildFixture(New[int, int](Inspect(&inspector, Include(get))), zipFixture([]int{1}, []int{1}))
 	require.NoError(t, err)
 	require.Nil(t, index.pool.candidateMask)
 	local := index.TestLocal()

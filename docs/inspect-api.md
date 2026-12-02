@@ -1,5 +1,15 @@
 # Rule inspection API
 
+## Mutable lifecycle
+
+Build now creates an empty index. Upsert and Sync republish current representation
+snapshots after successful changes; errors preserve the preceding snapshot.
+Approximate equality does not retain original exact keys for diagnostics, so
+DistinctValueCount may be unavailable while Granularity remains available.
+See [in-place synchronization](incremental-sync.md) for the current lifecycle.
+The build-generation terminology below also applies to successful mutable
+publications.
+
 ## Goal
 
 Ruleix should provide a simple way to identify one `Rule` inside a composite
@@ -64,7 +74,7 @@ schema := ruleix.All(
 	),
 )
 
-index, err := ruleix.New[Constraint, string](schema).Build(entries)
+index, err := ruleix.New[Constraint, string](schema).Build()
 if err != nil {
 	return err
 }

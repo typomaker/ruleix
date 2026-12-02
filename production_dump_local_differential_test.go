@@ -22,7 +22,9 @@ func TestProductionDumpLocalMatchesIndex(t *testing.T) {
 	defer func() { require.NoError(t, input.Close()) }()
 	rows, ids := readProductionDump(t, input)
 
-	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
+	index, err := buildFixture(
+		ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()),
+		zipFixture(rows, ids))
 	require.NoError(t, err)
 	requests := productionDumpRequests(rows, 64)
 	require.Len(t, requests, 64)

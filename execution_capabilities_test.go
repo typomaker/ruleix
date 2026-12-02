@@ -192,7 +192,7 @@ func TestLocalResolvesCompactIncludeOncePerCandidateBatch(t *testing.T) {
 		return c.key, c.present
 	})
 	rows := []constraint{{2, true}, {3, true}, {0, false}, {2, true}}
-	index, err := New[constraint, int](schema).Build(Zip(rows, []int{0, 1, 2, 3}))
+	index, err := buildFixture(New[constraint, int](schema), zipFixture(rows, []int{0, 1, 2, 3}))
 	require.NoError(t, err)
 	root := &allRule[constraint]{children: []Rule[constraint]{index.root}}
 	root.prepareSearch()

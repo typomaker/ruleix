@@ -85,9 +85,9 @@ func TestExactEqualityDoesNotRequireLossyCodec(t *testing.T) {
 	get := func(value codecFixtureConstraint[fixtureInterfaceStruct]) (fixtureInterfaceStruct, bool) {
 		return value.value, value.present
 	}
-	index, err := New[codecFixtureConstraint[fixtureInterfaceStruct], int](Include(get)).Build(
-		Zip(constraints, []int{1, 2}),
-	)
+	index, err := buildFixture(
+		New[codecFixtureConstraint[fixtureInterfaceStruct], int](Include(get)),
+		zipFixture(constraints, []int{1, 2}))
 	require.NoError(t, err)
 
 	var matches []int
@@ -160,9 +160,9 @@ func testUnsupportedCodecFixture[V comparable](t *testing.T, name string, value 
 	t.Helper()
 	t.Run(name, func(t *testing.T) {
 		get := func(constraint codecFixtureConstraint[V]) (V, bool) { return constraint.value, true }
-		_, err := New[codecFixtureConstraint[V], int](
+		_, err := buildFixture(New[codecFixtureConstraint[V], int](
 			Lossy(Include(get), MemoryLimit(1024)),
-		).Build(Zip([]codecFixtureConstraint[V]{{value: value}}, []int{1}))
+		), zipFixture([]codecFixtureConstraint[V]{{value: value}}, []int{1}))
 		var codecErr *equalityCodecError
 		require.Error(t, err)
 		require.True(t, errors.As(err, &codecErr))
@@ -239,7 +239,7 @@ func buildCodecFixtureIndex[V comparable](
 	rule Rule[codecFixtureConstraint[V]],
 ) *Index[codecFixtureConstraint[V], int] {
 	t.Helper()
-	index, err := New[codecFixtureConstraint[V], int](rule).Build(Zip(constraints, ids))
+	index, err := buildFixture(New[codecFixtureConstraint[V], int](rule), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	return index
 }
@@ -370,9 +370,9 @@ func benchmarkLossyCompiledScalarCodec[V comparable](b *testing.B, name string, 
 		get := func(constraint codecFixtureConstraint[V]) (V, bool) {
 			return constraint.value, constraint.present
 		}
-		index, err := New[codecFixtureConstraint[V], int](
+		index, err := buildFixture(New[codecFixtureConstraint[V], int](
 			Lossy(Include(get), MemoryLimit(200_000)),
-		).Build(Zip(constraints, ids))
+		), zipFixture(constraints, ids))
 		if err != nil {
 			b.Fatal(err)
 		}

@@ -98,7 +98,7 @@ func BenchmarkLossyAllOrderedPlanning(b *testing.B) {
 			b.ReportAllocs()
 			b.ResetTimer()
 			for range b.N {
-				index, err := builder.Build(Zip(constraints, ids))
+				index, err := buildFixture(builder, zipFixture(constraints, ids))
 				if err != nil {
 					b.Fatal(err)
 				}
@@ -126,7 +126,7 @@ func BenchmarkLossyAllSearchQuality(b *testing.B) {
 			if tc.percent != 100 {
 				schema = Lossy(schema, MemoryLimit(exactBytes*tc.percent/100))
 			}
-			index, err := New[lossyAllBenchmarkConstraint, int](schema).Build(Zip(constraints, ids))
+			index, err := buildFixture(New[lossyAllBenchmarkConstraint, int](schema), zipFixture(constraints, ids))
 			if err != nil {
 				b.Fatal(err)
 			}
@@ -180,7 +180,7 @@ func BenchmarkLossyAllSearchRuntime(b *testing.B) {
 			if percent != 100 {
 				schema = Lossy(schema, MemoryLimit(exactBytes*percent/100))
 			}
-			index, err := New[lossyAllBenchmarkConstraint, int](schema).Build(Zip(constraints, ids))
+			index, err := buildFixture(New[lossyAllBenchmarkConstraint, int](schema), zipFixture(constraints, ids))
 			if err != nil {
 				b.Fatal(err)
 			}
@@ -235,7 +235,7 @@ func BenchmarkLossyScaleSearch(b *testing.B) {
 			{name: "Ordered", schema: lossyAllOrderedBenchmarkSchema(4)},
 		} {
 			exactBytes := lossyAllBenchmarkExactBytesForSchema(b, constraints, ids, operator.schema)
-			exactIndex, err := New[lossyAllBenchmarkConstraint, int](operator.schema).Build(Zip(constraints, ids))
+			exactIndex, err := buildFixture(New[lossyAllBenchmarkConstraint, int](operator.schema), zipFixture(constraints, ids))
 			if err != nil {
 				b.Fatal(err)
 			}
@@ -257,7 +257,7 @@ func BenchmarkLossyScaleSearch(b *testing.B) {
 					if percent != 100 {
 						accountedBytes = lossyAllBenchmarkAccountedBytes(b, constraints, ids, schema)
 					}
-					index, err := New[lossyAllBenchmarkConstraint, int](schema).Build(Zip(constraints, ids))
+					index, err := buildFixture(New[lossyAllBenchmarkConstraint, int](schema), zipFixture(constraints, ids))
 					if err != nil {
 						b.Fatal(err)
 					}
@@ -307,10 +307,10 @@ func lossyAllBenchmarkExactBytesForSchema(
 ) uint64 {
 	b.Helper()
 	var inspector Inspector
-	_, err := New[lossyAllBenchmarkConstraint, int](Inspect(
+	_, err := buildFixture(New[lossyAllBenchmarkConstraint, int](Inspect(
 		&inspector,
 		Lossy(schema, MemoryLimit(^uint64(0))),
-	)).Build(Zip(constraints, ids))
+	)), zipFixture(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -329,7 +329,9 @@ func lossyAllBenchmarkAccountedBytes(
 ) uint64 {
 	b.Helper()
 	var inspector Inspector
-	_, err := New[lossyAllBenchmarkConstraint, int](Inspect(&inspector, schema)).Build(Zip(constraints, ids))
+	_, err := buildFixture(
+		New[lossyAllBenchmarkConstraint, int](Inspect(&inspector, schema)),
+		zipFixture(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}

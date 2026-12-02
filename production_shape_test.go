@@ -51,13 +51,13 @@ func productionAllPhysicalStats(index any) map[string]int {
 
 func TestProductionEqualityIdentityUsesExactPhysicalRuleShape(t *testing.T) {
 	constraints, ids := productionBenchmarkDataN(10_000)
-	exact, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	exact, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkEqualityOnlySchema(),
-	).Build(ruleix.Zip(constraints, ids))
+	), zipFixture(constraints, ids))
 	require.NoError(t, err)
-	identity, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](ruleix.Lossy(
+	identity, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](ruleix.Lossy(
 		productionBenchmarkEqualityOnlySchema(), ruleix.MemoryLimit(^uint64(0)),
-	)).Build(ruleix.Zip(constraints, ids))
+	)), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	require.Equal(t, productionPhysicalRuleShape(exact), productionPhysicalRuleShape(identity))
 	require.Equal(t, productionAllPhysicalStats(exact), productionAllPhysicalStats(identity))
@@ -179,9 +179,9 @@ func TestProductionShapeAllFieldsRejectMismatches(t *testing.T) {
 			matching := productionLogicConstraint()
 			mismatching := productionLogicConstraint()
 			tt.mutate(&mismatching)
-			index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+			index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 				productionBenchmarkSchema(),
-			).Build(ruleix.Zip(
+			), zipFixture(
 				[]productionBenchmarkConstraint{{}, matching, mismatching},
 				[]productionBenchmarkID{productionTestID(1), productionTestID(2), productionTestID(3)},
 			))
@@ -223,9 +223,9 @@ func TestProductionShapeMissingQueryValuesMatchOnlyWildcards(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+			index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 				productionBenchmarkSchema(),
-			).Build(ruleix.Zip(
+			), zipFixture(
 				[]productionBenchmarkConstraint{{}, productionLogicConstraint()},
 				[]productionBenchmarkID{productionTestID(1), productionTestID(2)},
 			))
@@ -255,9 +255,9 @@ func TestProductionShapePlatformMatching(t *testing.T) {
 		{platform: &productionBenchmarkPlatform{name: "android"}},
 	}
 	ids := []productionBenchmarkID{id(1), id(2), id(3), id(4), id(5), id(6)}
-	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkSchema(),
-	).Build(ruleix.Zip(constraints, ids))
+	), zipFixture(constraints, ids))
 	require.NoError(t, err)
 
 	tests := []struct {
@@ -307,25 +307,25 @@ func TestProductionShapePlatformMatching(t *testing.T) {
 
 func TestProductionShapeLossyNeverDropsExactMatches(t *testing.T) {
 	constraints, ids := productionBenchmarkDataN(10_000)
-	exact, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	exact, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkSchema(),
-	).Build(ruleix.Zip(constraints, ids))
+	), zipFixture(constraints, ids))
 	require.NoError(t, err)
 
 	var exactUsage ruleix.Inspector
-	_, err = ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](ruleix.Inspect(
+	_, err = buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](ruleix.Inspect(
 		&exactUsage,
 		ruleix.Lossy(productionBenchmarkSchema(), ruleix.MemoryLimit(^uint64(0))),
-	)).Build(ruleix.Zip(constraints, ids))
+	)), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	usage, ok := exactUsage.Snapshot().MemoryUsage()
 	require.True(t, ok)
 
 	var lossyUsage ruleix.Inspector
-	approximate, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](ruleix.Inspect(
+	approximate, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](ruleix.Inspect(
 		&lossyUsage,
 		ruleix.Lossy(productionBenchmarkSchema(), ruleix.MemoryLimit(usage*2/3)),
-	)).Build(ruleix.Zip(constraints, ids))
+	)), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	require.Equal(t, ruleix.RuleModeLossy, lossyUsage.Snapshot().Mode())
 
@@ -347,22 +347,22 @@ func TestProductionShapeLossyNeverDropsExactMatches(t *testing.T) {
 
 func TestProductionShapeStreamingLossyKeepsExactMatches(t *testing.T) {
 	constraints, ids := productionBenchmarkData()
-	exact, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	exact, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkSchema(),
-	).Build(ruleix.Zip(constraints, ids))
+	), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	var exactUsage ruleix.Inspector
-	_, err = ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](ruleix.Inspect(
+	_, err = buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](ruleix.Inspect(
 		&exactUsage,
 		ruleix.Lossy(productionBenchmarkSchema(), ruleix.MemoryLimit(^uint64(0))),
-	)).Build(ruleix.Zip(constraints, ids))
+	)), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	usage, ok := exactUsage.Snapshot().MemoryUsage()
 	require.True(t, ok)
 
-	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		ruleix.Lossy(productionBenchmarkSchema(), ruleix.MemoryLimit(usage*3/4)),
-	).Build(ruleix.Zip(constraints, ids))
+	), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	for _, day := range []int{100, 101} {
 		var exactMatches, approximateMatches []productionBenchmarkID

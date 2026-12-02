@@ -83,7 +83,10 @@ func (r *betweenRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatistic
 	hint := hints.node(id)
 	from := r.from.newStateWithID(id, hint.between[0])
 	until := r.until.newStateWithID(id, hint.between[1])
-	from.build.repeatedID, until.build.repeatedID = &ids.repeatedID, &ids.repeatedID
+	from.build.mutable, until.build.mutable = ids.mutable, ids.mutable
+	if !ids.mutable {
+		from.build.repeatedID, until.build.repeatedID = &ids.repeatedID, &ids.repeatedID
+	}
 	return &betweenRule[T, V]{nodeID: id, from: from, until: until}
 }
 func (*betweenRule[T, V]) validate(T) error { return nil }

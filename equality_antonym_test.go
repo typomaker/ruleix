@@ -33,12 +33,12 @@ func TestStrictEqualityAntonymDifferential(t *testing.T) {
 				schema = Lossy(schema, MemoryLimit(math.MaxUint64))
 			}
 			baseline, _, err := buildIndexPhysicalAliases(
-				schema, Zip(constraints, ids), false, nil,
+				schema, zipFixture(constraints, ids), false, nil,
 				buildOptions{compilePhysicalAliases: true, enableStreaming: true},
 			)
 			require.NoError(t, err)
 			integrated, _, err := buildIndexPhysicalAliases(
-				schema, Zip(constraints, ids), false, nil,
+				schema, zipFixture(constraints, ids), false, nil,
 				buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true, enableStreaming: true},
 			)
 			require.NoError(t, err)
@@ -120,7 +120,7 @@ func TestStrictEqualityAntonymSearch(t *testing.T) {
 	}
 	for _, mode := range tests {
 		t.Run(mode.name, func(t *testing.T) {
-			index, err := New[strictAntonymConstraint, int](mode.rule).Build(Zip(constraints, ids))
+			index, err := buildFixture(New[strictAntonymConstraint, int](mode.rule), zipFixture(constraints, ids))
 			require.NoError(t, err)
 			root := index.root.(*allRule[strictAntonymConstraint])
 			require.Len(t, root.children, 1)
@@ -161,7 +161,9 @@ func TestStrictWildcardComplementsRejectOverlapAndGap(t *testing.T) {
 			for i := range ids {
 				ids[i] = i
 			}
-			index, err := New[strictAntonymConstraint, int](strictAntonymSchema()).Build(Zip(test.constraints, ids))
+			index, err := buildFixture(
+				New[strictAntonymConstraint, int](strictAntonymSchema()),
+				zipFixture(test.constraints, ids))
 			require.NoError(t, err)
 			root := index.root.(*allRule[strictAntonymConstraint])
 			require.Len(t, root.children, 2)
@@ -192,9 +194,7 @@ func TestStrictEqualityAntonymChoosesOneDeterministicPartner(t *testing.T) {
 		{second: antonymPointer(3), third: antonymPointer(3)},
 		{second: antonymPointer(4), third: antonymPointer(4)},
 	}
-	index, err := New[ambiguousAntonymConstraint, int](schema).Build(
-		Zip(constraints, []int{0, 1, 2, 3}),
-	)
+	index, err := buildFixture(New[ambiguousAntonymConstraint, int](schema), zipFixture(constraints, []int{0, 1, 2, 3}))
 	require.NoError(t, err)
 	root := index.root.(*allRule[ambiguousAntonymConstraint])
 	require.Len(t, root.children, 1)
@@ -218,9 +218,7 @@ func TestStrictEqualityAntonymHandlesEmptyWildcardAndMatchAll(t *testing.T) {
 		{id: antonymPointer(1)}, {id: antonymPointer(2)}, {id: antonymPointer(3)},
 	}
 	schema := All(strictAntonymSchema(), All[strictAntonymConstraint]())
-	index, err := New[strictAntonymConstraint, int](schema).Build(
-		Zip(constraints, []int{1, 2, 3}),
-	)
+	index, err := buildFixture(New[strictAntonymConstraint, int](schema), zipFixture(constraints, []int{1, 2, 3}))
 	require.NoError(t, err)
 	var got []int
 	index.SearchOne(strictAntonymConstraint{id: antonymPointer(2)}, &got)
@@ -232,7 +230,7 @@ func TestStrictEqualityAntonymHandlesEmptyWildcardAndMatchAll(t *testing.T) {
 
 func TestStrictEqualityAntonymRuntimeContract(t *testing.T) {
 	constraints, ids := strictAntonymFixture()
-	index, err := New[strictAntonymConstraint, int](strictAntonymSchema()).Build(Zip(constraints, ids))
+	index, err := buildFixture(New[strictAntonymConstraint, int](strictAntonymSchema()), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	root := index.root.(*allRule[strictAntonymConstraint])
 	pair := root.children[0].(*strictEqualityAntonymRule[strictAntonymConstraint])
@@ -320,7 +318,7 @@ func TestStrictEqualityAntonymCompilesThreeByThreeComponent(t *testing.T) {
 			schema = Lossy(schema, MemoryLimit(math.MaxUint64))
 		}
 		compiled, _, err := buildIndexPhysicalAliases(
-			schema, Zip(constraints, ids), false, nil,
+			schema, zipFixture(constraints, ids), false, nil,
 			buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true, enableStreaming: true},
 		)
 		require.NoError(t, err)
@@ -384,7 +382,7 @@ func TestStrictEqualityAntonymCompilesIndependentComponents(t *testing.T) {
 			}
 		}
 	}
-	index, err := New[antonymGraphConstraint, int](antonymGraphSchema(4)).Build(Zip(constraints, ids))
+	index, err := buildFixture(New[antonymGraphConstraint, int](antonymGraphSchema(4)), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	root := index.root.(*allRule[antonymGraphConstraint])
 	require.Len(t, root.children, 2)
@@ -409,7 +407,7 @@ func TestStrictEqualityAntonymLargeComponentPaths(t *testing.T) {
 			constraints[id].values[field] = antonymPointer(7)
 		}
 	}
-	index, err := New[antonymGraphConstraint, int](antonymGraphSchema(6)).Build(Zip(constraints, ids))
+	index, err := buildFixture(New[antonymGraphConstraint, int](antonymGraphSchema(6)), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	root := index.root.(*allRule[antonymGraphConstraint])
 	component := root.children[0].(*strictEqualityAntonymRule[antonymGraphConstraint])
@@ -453,7 +451,7 @@ func TestStrictEqualityAntonymOrdersWidePostings(t *testing.T) {
 			constraints[id].values[field] = antonymPointer(id % modulus[field%4])
 		}
 	}
-	index, err := New[antonymGraphConstraint, int](antonymGraphSchema(8)).Build(Zip(constraints, ids))
+	index, err := buildFixture(New[antonymGraphConstraint, int](antonymGraphSchema(8)), zipFixture(constraints, ids))
 	require.NoError(t, err)
 	for residue := range 3 {
 		query := antonymGraphConstraint{}

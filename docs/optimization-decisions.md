@@ -173,3 +173,15 @@ but the partial-group p99.9 difference was not localized conclusively. The
 experiment remains unselected; no new value-reuse code is shipped. This is not
 a conclusive rejection of all implementations of that idea. Frozen candidates,
 paired profiles and the failed mitigations remain available for investigation.
+
+
+## In-place index synchronization (2026-12-02)
+
+The approved lifecycle replaces iterator Build with empty Build, batch Upsert,
+and generation cleanup through Sync. Search uses RWMutex read locking instead
+of retaining old index snapshots. Mutations journal affected postings, preserve
+schema nodes, and refresh derived search representations. External ID lookup
+stores uint32 slots rather than duplicate keys; touched-generation marks use a
+bitmap and per-ID constraint counts are allocated only for Inspect.
+[The synchronization design and evidence](incremental-sync.md) records the
+contracts, remaining global metadata scans, validation, and measurements.

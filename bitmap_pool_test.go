@@ -121,7 +121,7 @@ func BenchmarkBitmapPoolParallelSearch(b *testing.B) {
 		}
 		ids[id] = id
 	}
-	index, err := New[bitmapPoolBenchmarkConstraint, int](schema).Build(Zip(constraints, ids))
+	index, err := buildFixture(New[bitmapPoolBenchmarkConstraint, int](schema), zipFixture(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}

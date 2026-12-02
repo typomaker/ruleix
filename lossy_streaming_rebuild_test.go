@@ -275,7 +275,7 @@ func TestLossyStreamingRechecksBudgetAndDowngradesRemainingExactLeaves(t *testin
 		MemoryLimit(limit),
 	))
 	checkpoints, pressured := 0, 0
-	index, _, err := buildIndexPhysicalAliases(schema, Zip(constraints, ids), false, nil, buildOptions{
+	index, _, err := buildIndexPhysicalAliases(schema, zipFixture(constraints, ids), false, nil, buildOptions{
 		compilePhysicalAliases: true,
 		enableStreaming:        true,
 		observeWorkingUsage: func(usage, target uint64) {

@@ -15,20 +15,25 @@ type constraint struct {
 func pointer(value int) *int { return &value }
 
 func main() {
-	entries := ruleix.Zip(
-		[]constraint{
-			{},
-			{store: pointer(10)},
-			{store: pointer(10), region: pointer(20)},
-			{store: pointer(10), region: pointer(30)},
-		},
-		[]string{"global", "store", "region-20", "region-30"},
-	)
+	constraints := [][]constraint{
+		{{}}, {{store: pointer(10)}},
+		{{store: pointer(10), region: pointer(20)}},
+		{{store: pointer(10), region: pointer(30)}},
+	}
+	ids := []string{"global", "store", "region-20", "region-30"}
+
 	index, err := ruleix.New[constraint, string](ruleix.All(
 		ruleix.Include(func(c constraint) (int, bool) { return optional(c.store) }),
 		ruleix.Include(func(c constraint) (int, bool) { return optional(c.region) }),
-	)).Build(entries)
+	)).Build()
 	if err != nil {
+		panic(err)
+	}
+
+	if err := index.Upsert(ids, constraints); err != nil {
+		panic(err)
+	}
+	if err := index.Sync(); err != nil {
 		panic(err)
 	}
 

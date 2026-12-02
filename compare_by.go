@@ -9,7 +9,7 @@ import (
 
 // CompareBy evaluates the operator stored in each inserted rule against the
 // concrete value supplied to Search. The query-side operator is ignored. A missing
-// stored value is a wildcard and its operator is not validated. Build returns
+// stored value is a wildcard and its operator is not validated. Upsert returns
 // an error when a non-wildcard rule has no operator or an unsupported operator.
 //
 // For example, a stored value with OperatorGTE and value 5 matches a query
@@ -40,7 +40,10 @@ type compareByRule[T any, V any] struct {
 	equalityLookup orderedEqualityLookup[V]
 }
 
-type compareByBuildState struct{ quantized [5]bool }
+type compareByBuildState struct {
+	quantized [5]bool
+	mutable   bool
+}
 type orderedEqualityLookup[V any] func(*orderedIndex[V], V) *roaring.Bitmap
 
 type compareByOperatorMetadata struct {
@@ -117,7 +120,7 @@ func (r *compareByRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatist
 		compare:        r.compare,
 		wildcard:       roaring.New(),
 		hints:          hints.node(id).compareBy,
-		build:          &compareByBuildState{},
+		build:          &compareByBuildState{mutable: ids.mutable},
 		equalityLookup: exactOrderedEquality[V],
 	}
 }
@@ -162,7 +165,11 @@ func (r *compareByRule[T, V]) equalityBits(value V) *roaring.Bitmap {
 	return lookup(index, value)
 }
 
-func (r *compareByRule[T, V]) finalizeBuild() { r.build = nil }
+func (r *compareByRule[T, V]) finalizeBuild() {
+	if r.build == nil || !r.build.mutable {
+		r.build = nil
+	}
+}
 func (r *compareByRule[T, V]) each(v T, visit func(*roaring.Bitmap)) {
 	value, ok := r.value(v)
 	visit(r.wildcard)

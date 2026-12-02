@@ -54,7 +54,7 @@ func (r *orderedRule[T, V]) prepareStreamingFirstGeneration() (uint64, Rule[T], 
 	candidate := &orderedRule[T, V]{
 		nodeID: r.nodeID, get: r.get, compare: r.compare, dir: r.dir, inclusive: r.inclusive,
 		wildcard: r.wildcard, index: newOrderedIndex(r.compare),
-		build: &orderedRuleBuildState{quantized: true},
+		build: &orderedRuleBuildState{quantized: true, mutable: r.build != nil && r.build.mutable},
 	}
 	candidate.index = rebuildOrderedBoundaries(&r.index, r.dir)
 	details := candidate.refreshedStreamingDetails(inspectionDetails{})

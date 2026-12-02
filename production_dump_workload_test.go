@@ -175,7 +175,9 @@ func TestProductionDumpLocalRequest(t *testing.T) {
 	]`
 	rows, ids := readProductionDump(t, strings.NewReader(fixture))
 	require.Len(t, rows, 4)
-	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
+	index, err := buildFixture(
+		ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()),
+		zipFixture(rows, ids))
 	require.NoError(t, err)
 
 	request := productionDumpRequests(rows, 1)[0]
@@ -193,7 +195,9 @@ func TestProductionDumpLocalRequest(t *testing.T) {
 // See docs/local-between-go.md for cohort, rotated and pre-assembly controls.
 func BenchmarkProductionDumpLocalRequest100(b *testing.B) {
 	rows, ids := loadProductionDumpBenchmark(b)
-	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
+	index, err := buildFixture(
+		ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()),
+		zipFixture(rows, ids))
 	require.NoError(b, err)
 	const requestCount = 64
 	requests := productionDumpRequests(rows, requestCount)
@@ -286,7 +290,9 @@ func BenchmarkProductionDumpLocalRetainedProbe(b *testing.B) {
 
 func benchmarkProductionDumpFreshLocal(b *testing.B, retained bool) {
 	rows, ids := loadProductionDumpBenchmark(b)
-	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
+	index, err := buildFixture(
+		ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()),
+		zipFixture(rows, ids))
 	require.NoError(b, err)
 	requests := productionDumpRequests(rows, 64)
 	require.Len(b, requests, 64)
@@ -337,7 +343,7 @@ func BenchmarkProductionDumpBuildProbe(b *testing.B) {
 	builder := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema())
 	b.ReportAllocs()
 	for b.Loop() {
-		index, err := builder.Build(ruleix.Zip(rows, ids))
+		index, err := buildFixture(builder, zipFixture(rows, ids))
 		require.NoError(b, err)
 		runtime.KeepAlive(index)
 	}
@@ -356,7 +362,7 @@ func BenchmarkProductionDumpRetainedProbe(b *testing.B) {
 	b.ReportAllocs()
 	b.ResetTimer()
 	for i := range indexes {
-		index, err := builder.Build(ruleix.Zip(rows, ids))
+		index, err := buildFixture(builder, zipFixture(rows, ids))
 		require.NoError(b, err)
 		indexes[i] = index
 	}

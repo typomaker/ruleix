@@ -24,7 +24,9 @@ func TestBuildInternsEqualPostingBitmaps(t *testing.T) {
 		}
 	}
 
-	index, err := New[constraint, int](All(Include(getLeft), Include(getRight))).Build(Zip(constraints, ids))
+	index, err := buildFixture(
+		New[constraint, int](All(Include(getLeft), Include(getRight))),
+		zipFixture(constraints, ids))
 	require.NoError(t, err)
 	root := index.root.(*allRule[constraint])
 	left := root.children[0].(*eqRule[constraint, int, int])

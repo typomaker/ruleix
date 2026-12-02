@@ -30,7 +30,7 @@ func buildIdentityABIndex[C any, ID comparable](
 	ids []ID,
 ) identityABIndex[C, ID] {
 	t.Helper()
-	index, _, err := buildIndexPhysicalAliases(schema, Zip(constraints, ids), false, nil, buildOptions{
+	index, _, err := buildIndexPhysicalAliases(schema, zipFixture(constraints, ids), false, nil, buildOptions{
 		compilePhysicalAliases: mode == identityIntegrated,
 		enableStreaming:        true,
 	})

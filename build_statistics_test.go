@@ -15,7 +15,7 @@ func TestCapacityHint(t *testing.T) {
 	require.Equal(t, int(^uint(0)>>1), capacityHint(int(^uint(0)>>1)))
 }
 
-func TestBuilderCapacitiesFollowLastSuccessfulBuild(t *testing.T) {
+func TestEmptyBuildDoesNotRetainPriorIndexCapacity(t *testing.T) {
 	compare := func(a, b int) int { return a - b }
 	schema := All(
 		Include(GetterFromPointer(func(v statisticsConstraint) *string { return v.name })),
@@ -25,7 +25,7 @@ func TestBuilderCapacitiesFollowLastSuccessfulBuild(t *testing.T) {
 	builder := New[statisticsConstraint, string](schema)
 	build := func(size int) *Index[statisticsConstraint, string] {
 		t.Helper()
-		index, err := builder.Build(func(yield func(statisticsConstraint, string) bool) {
+		index, err := buildFixture(builder, func(yield func(statisticsConstraint, string) bool) {
 			for i := range size {
 				name := fmt.Sprintf("name-%d", i)
 				value := i
@@ -40,22 +40,22 @@ func TestBuilderCapacitiesFollowLastSuccessfulBuild(t *testing.T) {
 
 	build(300)
 	smallAfterLarge := build(1)
-	require.Equal(t, 315, cap(smallAfterLarge.values))
+	require.Equal(t, 1, cap(smallAfterLarge.values))
 	root := smallAfterLarge.root.(*allRule[statisticsConstraint])
 	ordered := root.children[1].(*orderedRule[statisticsConstraint, int])
-	require.Equal(t, orderedBlockSize*2, ordered.index.firstBlockCapacity)
+	require.Equal(t, 0, ordered.index.firstBlockCapacity)
 	between := root.children[2].(*betweenRule[statisticsConstraint, int])
-	require.Equal(t, orderedBlockSize*2, between.from.index.firstBlockCapacity)
-	require.Equal(t, orderedBlockSize*2, between.until.index.firstBlockCapacity)
+	require.Equal(t, 0, between.from.index.firstBlockCapacity)
+	require.Equal(t, 0, between.until.index.firstBlockCapacity)
 
 	smallAfterSmall := build(1)
-	require.Equal(t, 2, cap(smallAfterSmall.values))
+	require.Equal(t, 1, cap(smallAfterSmall.values))
 	root = smallAfterSmall.root.(*allRule[statisticsConstraint])
 	ordered = root.children[1].(*orderedRule[statisticsConstraint, int])
-	require.Equal(t, 2, ordered.index.firstBlockCapacity)
+	require.Equal(t, 0, ordered.index.firstBlockCapacity)
 	between = root.children[2].(*betweenRule[statisticsConstraint, int])
-	require.Equal(t, 2, between.from.index.firstBlockCapacity)
-	require.Equal(t, 2, between.until.index.firstBlockCapacity)
+	require.Equal(t, 0, between.from.index.firstBlockCapacity)
+	require.Equal(t, 0, between.until.index.firstBlockCapacity)
 }
 
 type statisticsConstraint struct {
@@ -147,7 +147,7 @@ func TestCompareByCreatesIndexesOnlyForUsedOperators(t *testing.T) {
 	builder := New[statisticsConstraint, string](CompareBy(GetterFromPointer(func(v statisticsConstraint) *int { return v.compared }), GetterFromPointer(func(v statisticsConstraint) *Operator { return v.operator }), compare))
 	build := func(operators ...Operator) *Index[statisticsConstraint, string] {
 		t.Helper()
-		index, err := builder.Build(func(yield func(statisticsConstraint, string) bool) {
+		index, err := buildFixture(builder, func(yield func(statisticsConstraint, string) bool) {
 			for i, operator := range operators {
 				value := i
 				if !yield(statisticsConstraint{compared: &value, operator: &operator}, fmt.Sprint(i)) {

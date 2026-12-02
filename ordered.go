@@ -87,9 +87,10 @@ type orderedRule[T any, V any] struct {
 	rebuildBlocks []orderedBlock[V]
 }
 
-// orderedRuleBuildState contains precision-controller state needed only while
-// Build is still accepting values. It is removed before the rule is published.
+// orderedRuleBuildState tracks insertion precision. Mutable indexes retain it
+// across updates; immutable test controls discard it before publication.
 type orderedRuleBuildState struct {
+	mutable    bool
 	quantized  bool
 	repeatedID *bool
 }
@@ -216,7 +217,10 @@ func (r *orderedRule[T, V]) canonicalDescriptor() canonicalRuleDescriptor {
 func (r *orderedRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatistics) Rule[T] {
 	id := ids.allocate()
 	state := r.newStateWithID(id, hints.node(id).ordered)
-	state.build.repeatedID = &ids.repeatedID
+	state.build.mutable = ids.mutable
+	if !ids.mutable {
+		state.build.repeatedID = &ids.repeatedID
+	}
 	return state
 }
 func (r *orderedRule[T, V]) newStateWithID(id nodeID, hint orderedBuildStatistics) *orderedRule[T, V] {
@@ -240,8 +244,11 @@ func (r *orderedRule[T, V]) insert(v T, id uint32) {
 }
 
 func (r *orderedRule[T, V]) finalizeBuild() {
-	r.build = nil
 	r.rebuildBlocks = nil
+	if r.build != nil && r.build.mutable {
+		return
+	}
+	r.build = nil
 }
 
 func (r *orderedRule[T, V]) cardinality(v T, _ *bitmapPool) uint64 {
