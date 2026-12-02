@@ -11,7 +11,8 @@ import (
 
 //nolint:gocognit // Operations and the independent uncompressed oracle stay adjacent.
 func TestPackedMutationSequencesAgainstUncompressedOracle(t *testing.T) {
-	schema := All(Include(func(c syncConstraint) (Operator, bool) { return c.op, true }), Between(syncA, syncB, cmp.Compare[int]))
+	schema := All(Include(func(c syncConstraint) (Operator, bool) { return c.op, true }),
+		Between(syncA, syncB, cmp.Compare[int]))
 	ix, err := New[syncConstraint, int](schema).Build()
 	require.NoError(t, err)
 	model := map[int][]syncConstraint{}
@@ -74,7 +75,8 @@ func TestPackedMutationSequencesAgainstUncompressedOracle(t *testing.T) {
 					}
 				}
 			}
-		}, false, nil, buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true, disableBetweenCompaction: true})
+		}, false, nil, buildOptions{compilePhysicalAliases: true,
+			compileStrictAntonyms: true, disableBetweenCompaction: true})
 		require.NoError(t, err)
 		require.Equal(t, searchSync(t, oracle, queries), searchSync(t, ix, queries), "step %d", step)
 	}

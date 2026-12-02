@@ -104,8 +104,12 @@ promise update time proportional only to batch size.
 
 Compiled aliases and data-dependent equality classes are regenerated. Shared
 bitmap objects are never changed independently without detaching their logical
-owner. Compact Between singleton postings are restored before mutation and
-compacted again during search preparation.
+owner. Compact Between singleton postings remain packed during updates.
+Whole-ID removal filters packed block IDs directly; insertion materializes only
+the destination blocks. Adjacent small blocks coalesce without unpacking when
+both are compact. Publication rebuilds tightly packed offsets and position
+metadata. If packing loses its memory advantage, singleton bitmaps are restored
+once per distinct ID through the shared interner, rather than once per bound.
 
 Internal slots remain monotonically ordered between compactions. When slot
 count exceeds both 64 and twice the live ID count, an order-preserving rename
@@ -121,7 +125,9 @@ keys and historically oversized equality arrays are released independently.
 
 Adaptive precision controllers remain available across Upsert calls. New values
 use the current conservative representation; policy fitting may coarsen it
-further, preserving the no-false-negative contract. The hard limit remains
+further, preserving the no-false-negative contract. Equivalent ordered updates
+keep their existing quantization grid. Once a concrete domain becomes empty,
+its next population starts with exact precision. The hard limit remains
 Ruleix physical accounting, not total Go heap or RSS. Temporary batch maps, generation marks,
 rollback journals, and transient optimization metadata are outside that
 existing accounting definition and must be measured separately.

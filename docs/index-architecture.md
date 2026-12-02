@@ -61,7 +61,9 @@ Between owns two ordered sides: `stored.from <= query.from` and
 `query.until <= stored.until`. Each side has its own wildcard. Optional
 [compact bounds](between-compact-bounds.md) and
 [small bounds](between-small-bounds.md) accelerate direct candidate checks.
-Compact singleton postings are restored before updates.
+Mutable compact blocks keep singleton IDs packed. Deletions filter those IDs;
+insertions materialize only destination blocks. Publication regenerates compact
+position metadata, with a shared-singleton fallback when packing costs more.
 
 CompareBy owns wildcard postings and up to five ordered indexes for EQ, LT,
 LTE, GT, and GTE. Its operator comes from the stored constraint; the query's

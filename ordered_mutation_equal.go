@@ -47,6 +47,10 @@ func unchangedOrdered[V any](
 		}
 		pairs[membership{item, entry.id}] = struct{}{}
 	}
+	return countOrderedMemberships(index, removed) == uint64(len(pairs))
+}
+
+func countOrderedMemberships[V any](index *orderedIndex[V], removed *roaring.Bitmap) uint64 {
 	var count uint64
 	for _, block := range index.blocks {
 		if !block.bits.Intersects(removed) {
@@ -63,5 +67,5 @@ func unchangedOrdered[V any](
 			}
 		}
 	}
-	return count == uint64(len(pairs))
+	return count
 }
