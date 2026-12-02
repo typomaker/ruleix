@@ -1,0 +1,6 @@
+package ruleix_test
+import("iter";"github.com/typomaker/ruleix")
+func buildFixture[C any,ID comparable](b *ruleix.Builder[C,ID],seq iter.Seq2[C,ID])(*ruleix.Index[C,ID],error){return b.Build(seq)}
+func zipFixture[C any,ID any](v []C,ids []ID)iter.Seq2[C,ID]{return ruleix.Zip(v,ids)}
+func buildSyncBenchmarkIndex(b *ruleix.Builder[syncBenchmarkValue,int],values []syncBenchmarkValue,ids []int)(*ruleix.Index[syncBenchmarkValue,int],error){return b.Build(ruleix.Zip(values,ids))}
+func refreshSyncBenchmarkIndex(b *ruleix.Builder[syncBenchmarkValue,int],_ *ruleix.Index[syncBenchmarkValue,int],values []syncBenchmarkValue,ids []int)(*ruleix.Index[syncBenchmarkValue,int],error){return b.Build(ruleix.Zip(values,ids))}
