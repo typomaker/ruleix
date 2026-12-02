@@ -11,9 +11,9 @@ are excluded by the index RWMutex while physical state changes. Earlier
 build-only descriptions below document the original policy algorithm; the
 current ownership contract is [in-place synchronization](incremental-sync.md).
 Original exact keys are not retained to recover precision or exact distinct
-counts after quantization. MemoryLimit still covers physical Ruleix accounting,
+counts after quantization. An emptied concrete domain restarts exact precision.
+MemoryLimit still covers physical Ruleix accounting,
 not all update metadata, transient heap, or RSS.
-
 
 ## Goal and correctness contract
 

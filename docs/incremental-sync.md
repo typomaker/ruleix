@@ -149,4 +149,5 @@ Additional checks cover batch rollback, generations, insertion order, compact
 Between, historical slot reclamation, source-buffer reuse, and public concurrent
 Search/Upsert/Sync.
 
-Performance evidence and final commands are recorded below after validation.
+Validation commands, revisions, comparable measurements, profiles, and
+corrections are recorded in [the evidence report](incremental-sync-evidence.md).

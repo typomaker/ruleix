@@ -181,6 +181,17 @@ func appendBitmapValues[ID comparable](bits *roaring.Bitmap, values []ID, result
 	iterator := bits.ManyIterator()
 	var ids [256]uint32
 	for count := iterator.NextMany(ids[:]); count != 0; count = iterator.NextMany(ids[:]) {
+		// Reused destinations already have room. Extend once per decoded chunk
+		// instead of checking append capacity for every matching ID.
+		if cap(result)-len(result) >= count {
+			start := len(result)
+			result = result[:start+count]
+			chunk := result[start:]
+			for j, id := range ids[:count] {
+				chunk[j] = values[id]
+			}
+			continue
+		}
 		for _, id := range ids[:count] {
 			result = append(result, values[id])
 		}
