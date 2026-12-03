@@ -92,11 +92,13 @@ func (i *orderedIndex[V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 		}
 		i.metadataPrepared = true
 	}
+	privateBlocks := false
 	for blockIndex := range i.blocks {
 		block := &i.blocks[blockIndex]
-		// A one-value block's aggregate is identical to its only posting list.
-		// Share the immutable bitmap instead of retaining two copies after Build.
-		if len(block.items) == 1 {
+		// Rebinding an aggregate must not write an old read view's header.
+		if len(block.items) == 1 && block.bits != block.items[0].bits {
+			i.detachBlockHeaders(&privateBlocks)
+			block = &i.blocks[blockIndex]
 			block.bits = block.items[0].bits
 		}
 		prepareBitmapForSearchWith(block.bits, prepared)
@@ -249,17 +251,6 @@ func (i *orderedIndex[V]) estimateCardinality(value V, ascending, inclusive bool
 		}
 	}
 	return n
-}
-func (i *orderedIndex[V]) internBitmaps(interner *bitmapInterner) {
-	for blockIndex := range i.blocks {
-		block := &i.blocks[blockIndex]
-		interner.intern(&block.bits)
-		for _, item := range block.items {
-			if item.bits != nil {
-				interner.intern(&item.bits)
-			}
-		}
-	}
 }
 func (i *orderedIndex[V]) insert(value V, id uint32) {
 	i.insertWithDuplicateCheck(value, id, false)

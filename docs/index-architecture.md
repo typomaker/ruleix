@@ -301,4 +301,7 @@ provide tested batch editing and pinned-version contracts.
 [Native paged storage](paged-native-integration.md) now holds external IDs and equality
 keys/postings; compaction rebinds private payloads. Atomic Search view integration
 is still pending. Current public Search continues to use RWMutex.
+Ordered [alias binding](ordered-header-publication.md) detaches changed block/item
+headers and skips identical shared writes; bitmap-readiness provenance is still
+required before atomic Search publication.
 The independent [single-wide cache experiment](single-wide-search.md) is parked.
