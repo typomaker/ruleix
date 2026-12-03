@@ -311,3 +311,14 @@ marks. Inspect and MemoryLimit publication remain coarse to preserve their
 contracts. Structural changes and dirty memberships use the existing atomic
 path. This is a staged implementation; inverse attachment, dirty compilation
 and final production latency/memory acceptance remain open.
+
+[Unchanged-batch evidence](unchanged-upsert-evidence.md) compares 6b66d1f and
+6cf60f1 on 5M constraints. Patch16 isolated Upsert p50 decreases 51.380 to
+0.07373ms; busy Search p99 decreases 28.312 to 6.160ms. All three patch sizes
+are measured. A short changed-update tail increase is not reproduced by three
+100-update interleaved pairs; paired CPU/alloc profiles still show old large
+checksums dominating changed-update CPU. Idle long rechecks do not establish
+stable causal regressions. The small extra transient source traversal is kept
+within the approved Search priority, with no retained user-data copy. Full
+Search, attached-inverse memory, dirty compilation and maintenance gates stay
+open. No Search regression is intentionally accepted.

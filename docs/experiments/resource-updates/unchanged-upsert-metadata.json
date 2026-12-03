@@ -1,0 +1,59 @@
+{
+  "before": "6b66d1f1a2cba35f83551b77d9ea4aad0dbd0195",
+  "after": "6cf60f1cec15c1d95ab7de56bbd783cb6d2c534a",
+  "go": "go version go1.27.3 darwin/arm64",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "hardware": "Apple M1 Max, 64 GiB",
+  "gomaxprocs": 4,
+  "size": 5000000,
+  "probe_ids": 1,
+  "patches": [
+    1,
+    16,
+    256
+  ],
+  "iterations": 20,
+  "pairs": 3,
+  "readers": 3,
+  "cadence_ms": 25,
+  "order": [
+    "before",
+    "after",
+    "after",
+    "before",
+    "before",
+    "after"
+  ],
+  "gogc": "default",
+  "gomemlimit": "default",
+  "production_sha256": {
+    "before": "6e4cf0d7649ce7b0318e6642768ccdce3e1ad71b9210704fd3b17735c16ad81e",
+    "after": "f9c0853b9f3fb8201fcee5a1c9307975c81516b937bbcf1514367d3d53877f6f"
+  },
+  "binary_sha256": {
+    "before": "f57341aeaf2f41ac0179c9c8303edba27b44ecd186169549510201d0384657b8",
+    "after": "c933050ae1aa0c6853a499ef6845324449ff40b819432cf3f5863fbef401ce00"
+  },
+  "notes": [
+    "Frozen uninstrumented binaries. Same benchmark harness on both sources.",
+    "Candidate binary predates one additional unexecuted large-posting unit test; production source exactly matches candidate commit.",
+    "One exact leaf per process; no concurrent timing, compilers, tests or profilers.",
+    "Idle controls use GOMAXPROCS=1 and 200ms/5x/1x durations; see controls.py."
+  ],
+  "profiles": {
+    "operation": "changed",
+    "patch": 16,
+    "readers": 3,
+    "iterations": 100,
+    "memprofilerate": 16384,
+    "focus": "runResourceProductionUpdates",
+    "source": "update-profiles",
+    "note": "Separate profiled processes, never run during uninstrumented comparisons."
+  },
+  "long_rechecks": {
+    "changed_reader_iterations": 100,
+    "changed_reader_pairs": 3,
+    "idle_seconds": 1,
+    "idle_samples_per_revision": 6
+  }
+}

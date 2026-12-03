@@ -16,6 +16,8 @@ type resourcePublicationProbe interface {
 	TestPublicationDurations() (time.Duration, time.Duration)
 }
 
+// Unchanged 6b66d1f/6cf60f1, patch16: isolated Upsert p50 51.380/0.07373ms;
+// public Search p99 28.312/6.160ms. All three patches: docs/unchanged-upsert-evidence.md.
 // Three pairs, normalized 4ef75ab vs fc53938, 5M rows, patch16 changed:
 // diagnostic hold p50 51.380/2.228ms; public Search p99 58.720/24.642ms.
 // Isolated Upsert p50 61.866/62.915ms, 10,093,698/10,094,226 B/op.

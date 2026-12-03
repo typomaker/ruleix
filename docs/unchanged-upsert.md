@@ -41,6 +41,6 @@ and existing randomized, policy, concurrency and rollback controls remain gates.
 Validation on M1 Max, Go1.27.3: full go test ./... and go test -race ./...
 passed. Full coverage measured 63/63 changed executable lines covered; a
 separate added large-posting no-checksum control also passed under race.
-golangci-lint 2.12.2 using Go1.26 reported zero issues. Production-shaped
-comparisons remain pending for this checkpoint; previous fingerprint figures
-must not be relabeled as unchanged-batch results.
+golangci-lint 2.12.2 using Go1.26 reported zero issues. [Production-shaped measurements](unchanged-upsert-evidence.md) cover all three
+unchanged batch sizes, real-change rechecks, idle Search and memory controls.
+The full integrated acceptance gates remain open.

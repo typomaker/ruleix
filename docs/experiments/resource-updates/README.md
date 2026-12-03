@@ -148,3 +148,20 @@ at 100 writes per leaf; use 20x and one process per case. These controls disting
 publication waits from allocation/GC/input-root pressure; disabling GC is not a
 production recommendation, a retained-space result or a substitute for normal-GC
 performance acceptance. Do not mix their timings with canonical default controls.
+
+## Unchanged-batch controls
+
+[Results and real-change investigation](../../unchanged-upsert-evidence.md)
+compare 6b66d1f and 6cf60f1, including all three unchanged patch sizes:
+
+```sh
+python3 docs/experiments/resource-updates/compare-prepared.py BEFORE AFTER \
+  --size 5000000 --batch 16 --operation unchanged --load readers \
+  --iterations 20 --samples 3 --output /tmp/ruleix-unchanged-public
+```
+
+Repeat with --batch 1/256 and --load isolated. Changed/readers rechecks use
+--operation changed --iterations 100. Separate idle controls and six-sample
+1s rechecks use controls.py and repeat-search.py under upsert-contention.
+The archived metadata identifies source and binary hashes; focused profiles
+use 100 changed updates, three readers and memprofilerate=16384.

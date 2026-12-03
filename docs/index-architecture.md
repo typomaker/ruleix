@@ -184,3 +184,7 @@ under the Search write lock. Slot compaction preserves the aggregate.
 [Unchanged Upsert](unchanged-upsert.md) marks generations without a Search
 write lock when physical memberships, live IDs and slots are identical. Inspect
 and MemoryLimit roots retain their existing publication behavior.
+
+[Unchanged-batch evidence](unchanged-upsert-evidence.md) records 5M controls
+for patches 1/16/256, longer real-change rechecks and paired CPU/alloc profiles.
+The complete inverse/dirty-metadata and final Search gates remain open.
