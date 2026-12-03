@@ -303,5 +303,6 @@ keys/postings; compaction rebinds private payloads. Atomic Search view integrati
 is still pending. Current public Search continues to use RWMutex.
 Ordered [alias binding](ordered-header-publication.md) detaches changed block/item
 headers and skips identical shared writes; bitmap-readiness provenance is still
-required before atomic Search publication.
+required before atomic Search publication. Remaining maintenance copies use
+[source-only snapshots](source-only-maintenance.md) to avoid Roaring source-flag writes.
 The independent [single-wide cache experiment](single-wide-search.md) is parked.

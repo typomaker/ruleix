@@ -58,7 +58,7 @@ func (i *bitmapInterner) bindSource(
 		return entry.id
 	}
 	if i.cloneNew {
-		bits = bits.Clone()
+		bits = snapshotPosting(bits)
 		*target = bits
 	}
 	entry := internedBitmap{bits: bits}

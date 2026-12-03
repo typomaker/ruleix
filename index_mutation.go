@@ -275,7 +275,7 @@ func (ix *Index[C, ID]) Sync() error {
 	if target == 0 {
 		target = 1
 	}
-	removed := ix.live.Clone()
+	removed := snapshotPosting(ix.live)
 	removed.AndNot(ix.touched)
 	m := &indexMutation[C]{removed: removed, seen: make(map[Rule[C]]Rule[C])}
 	snapshots := capturePostingHandles(ix.writeRoot)
@@ -335,7 +335,7 @@ func (ix *Index[C, ID]) universe() *roaring.Bitmap {
 		bits.AddRange(0, uint64(ix.values.Len()))
 		return bits
 	}
-	bits = ix.live.Clone()
+	bits = snapshotPosting(ix.live)
 	bits.RunOptimize()
 	return bits
 }

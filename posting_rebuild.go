@@ -56,7 +56,7 @@ func (s *lossyBuildState[K]) insert(exact K, id uint32) bool {
 	current := s.generation[key]
 	next := roaring.New()
 	if current != nil {
-		next = current.Clone()
+		next = snapshotPosting(current)
 	}
 	next.Add(id)
 	before := uint64(0)
@@ -146,7 +146,7 @@ func rebuildPostingGenerationInOrder[K comparable](
 		if merged := next[coarser]; merged != nil {
 			merged.Or(bits)
 		} else if bits != nil {
-			next[coarser] = bits.Clone()
+			next[coarser] = snapshotPosting(bits)
 		}
 	}
 

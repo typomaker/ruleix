@@ -118,7 +118,7 @@ func rebuildSelectedOrderedBoundaryInto[V any](
 	if dir == lessThan {
 		boundary = right.value
 	}
-	bits := left.bits.Clone()
+	bits := snapshotPosting(left.bits)
 	bits.Or(right.bits)
 	merged := &orderedItem[V]{value: boundary, bits: bits}
 

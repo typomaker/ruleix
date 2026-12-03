@@ -115,7 +115,7 @@ func orderedIndexLossyAccounting[V any](index *orderedIndex[V], wildcard *roarin
 ) {
 	memory = uint64(24) + bitmapBytes(wildcard)
 	items = wildcard.GetCardinality()
-	all = wildcard.Clone()
+	all = snapshotPosting(wildcard)
 	if index == nil {
 		return memory, items, 0, all
 	}
