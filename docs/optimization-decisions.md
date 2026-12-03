@@ -485,3 +485,7 @@ The later source-registry work is excluded from these frozen controls.
 mutable publications. Functional/race/lint and changed-line checks pass; actual
 retained growth is 77,008 bytes on the 5M fixture. Hold p50 improves, while hold
 and public p99 signals remain adverse/open; no broad acceptance is claimed.
+
+[Dirty source binding](dirty-equality-binding.md) skips unchanged equality sources;
+its paired Search p99/throughput signals remain adverse and unaccepted. Class
+compilation, live cache dependencies and matched profiling remain unfinished.

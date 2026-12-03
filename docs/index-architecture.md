@@ -283,3 +283,8 @@ preserve IDs; coarse fitting/slot rebinding starts fresh. Retired IDs and pointe
 entries are reclaimed after Search unlocks. This foundation still performs full
 source/class visitation. Measured retained growth is 77,008 bytes on the 5M
 fixture; peak summary and adverse Search/hold p99 investigations remain open.
+
+[Dirty equality binding](dirty-equality-binding.md) uses native-owner certificates
+and numeric changed/singleton directories to bind and prepare only changed
+sources on exact publications. Ordered/derived sources use pass-local tables;
+current class compilation and live cache filtering remain global dependencies.

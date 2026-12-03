@@ -10,6 +10,8 @@ type bitmapSearchPreparation struct {
 	done         map[*roaring.Bitmap]struct{}
 	reuse        bool
 	fingerprints map[*roaring.Bitmap]bitmapFingerprint
+	registry     *bitmapSourceRegistry
+	wildcards    map[any]struct{}
 }
 
 func bitmapPreparationFromInterners(interners []*bitmapInterner) *bitmapSearchPreparation {

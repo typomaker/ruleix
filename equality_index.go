@@ -10,6 +10,8 @@ type equalityIndex[V comparable] struct {
 	bitmapReady   bool
 	hint          int
 	bitmapOffsets *roaring.Bitmap
+	dirtyBitmaps  *roaring.Bitmap
+	singleBitmaps *roaring.Bitmap
 }
 
 func newEqualityIndex[V comparable](capacity int) equalityIndex[V] {
@@ -35,8 +37,10 @@ func (i *equalityIndex[V]) get(value V) *equalitySet {
 func (i *equalityIndex[V]) add(value V, id uint32) {
 	if set := i.get(value); set != nil {
 		hadBitmap := set.bits != nil
+		needsTrack := set.source != 0 || i.singleBitmaps != nil
 		set.add(id)
-		if !hadBitmap && set.bits != nil {
+		set.source, set.class = 0, 0
+		if set.bits != nil && (!hadBitmap || needsTrack) {
 			i.trackBitmapKey(value)
 		}
 		return
@@ -69,6 +73,7 @@ func (i *equalityIndex[V]) addBitmap(value V, id uint32) {
 			set.bits, set.small = bits, nil
 		}
 		set.bits.Add(id)
+		set.source, set.class = 0, 0
 		i.trackBitmapKey(value)
 		return
 	}
@@ -80,6 +85,7 @@ func (i *equalityIndex[V]) addBitmap(value V, id uint32) {
 func (i *equalityIndex[V]) addSet(value V, incoming *equalitySet) {
 	if set := i.get(value); set != nil {
 		incoming.addToSet(set)
+		set.source, set.class = 0, 0
 		if set.bits != nil {
 			i.trackBitmapKey(value)
 		}

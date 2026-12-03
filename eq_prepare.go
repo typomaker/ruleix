@@ -8,15 +8,26 @@ func (s *equalitySet) prepareSearchWith(prepared *bitmapSearchPreparation) {
 }
 func (r *eqRule[T, V, K]) prepareSearch() { r.prepareSearchWith(nil) }
 func (r *eqRule[T, V, K]) prepareSearchWith(prepared *bitmapSearchPreparation) {
-	prepareBitmapForSearchWith(r.wildcard, prepared)
-	r.values.ensureBitmapOffsets()
-	r.values.visitBitmapSets(func(set *equalitySet) { set.prepareSearchWith(prepared) })
+
+	incremental := prepared.owns(r)
+	if !incremental {
+		prepareBitmapForSearchWith(r.wildcard, prepared)
+	} else if _, changed := prepared.wildcards[r]; changed {
+		prepareBitmapForSearchWith(r.wildcard, prepared)
+	}
+	r.values.prepareSources(prepared, incremental)
 }
 func (r *eqRule[T, V, K]) internBitmaps(interner *bitmapInterner) {
-	r.wildcardSource = interner.internSource(&r.wildcard)
-	r.values.ensureBitmapOffsets()
-	r.values.visitBitmapSets(func(set *equalitySet) { set.internBitmaps(interner) })
+	incremental := interner.registry.owns(r)
+	if !incremental || r.wildcardSource == 0 {
+		interner.preparation.markWildcard(r)
+		r.wildcardSource = interner.internSource(&r.wildcard)
+	} else {
+		interner.countUnchangedSingleton(r.wildcard)
+	}
+	r.values.internSources(interner, incremental)
 }
+
 func (r *eqRule[T, V, K]) equalitySourceCount() int {
 	count := 1
 	if r.values.bitmapReady {

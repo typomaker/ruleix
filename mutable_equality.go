@@ -145,17 +145,26 @@ func (r *eqRule[T, V, K]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 		total += entry.after.cardinality()
 	}
 	oldWildcard := r.wildcard.GetCardinality()
+	wildcardChanged := false
 	wildcardPlan := prepareWildcardMutation(&r.wildcard, m.removed, wild, m.changedFingerprint,
-		func(bits *roaring.Bitmap) { total = total - oldWildcard + bits.GetCardinality() })
+		func(bits *roaring.Bitmap) {
+			total = total - oldWildcard + bits.GetCardinality()
+			wildcardChanged = true
+		})
 	return func() Rule[T] {
 		m.undo = append(m.undo, plan.apply(), wildcardPlan())
 		// Fitting can replace the dictionary and quantizer after publication.
 		values, quantizer := r.values, r.quantizer
 		count, ready := r.universeCount, r.universeReady
+		wildcardSource := r.wildcardSource
 		m.undo = append(m.undo, func() {
 			r.values, r.quantizer = values, quantizer
 			r.universeCount, r.universeReady = count, ready
+			r.wildcardSource = wildcardSource
 		})
+		if wildcardChanged {
+			r.wildcardSource = 0
+		}
 		r.universeCount, r.universeReady = total, true
 		return r
 	}

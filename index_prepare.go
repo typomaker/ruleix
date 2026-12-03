@@ -91,6 +91,7 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 			registry = nil
 		}
 		interner.useRegistry(registry)
+		prepared.registry = interner.registry
 	}
 	var betweenCompactors []betweenBoundsCompactor
 	if !options.disableBetweenCompaction {

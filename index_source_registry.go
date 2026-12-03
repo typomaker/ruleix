@@ -15,17 +15,21 @@ func (r *notRule[T, V]) visitRegistrySourceIDs(visit func(physicalSourceID)) {
 // temporary derived sources can share their payloads during a pass but leave
 // no historical canonical entry afterward. Hidden operands are rebound in full
 // before revival, so their obsolete source IDs do not pin retired entries.
-func visitRegistrySources[C any](rule any, visit func(physicalSourceID)) {
+func visitRegistrySources[C any](rule any, visit func(physicalSourceID), owners map[any]struct{}) {
 	switch r := rule.(type) {
 	case *allRule[C]:
 		for _, child := range r.children {
-			visitRegistrySources[C](child, visit)
+			visitRegistrySources[C](child, visit, owners)
 		}
 	case *inspectedRuntimeRule[C]:
-		visitRegistrySources[C](r.child, visit)
+		visitRegistrySources[C](r.child, visit, owners)
 	case *inspectedExclusionRule[C]:
-		visitRegistrySources[C](r.child, visit)
+		visitRegistrySources[C](r.child, visit, owners)
 	case interface{ visitRegistrySourceIDs(func(physicalSourceID)) }:
+		if _, seen := owners[rule]; seen {
+			return
+		}
+		owners[rule] = struct{}{}
 		r.visitRegistrySourceIDs(visit)
 	}
 }
@@ -35,14 +39,18 @@ func (ix *Index[C, ID]) retainBitmapSourceRegistry() {
 		return
 	}
 	live := roaring.New()
+	owners := make(map[any]struct{})
 	visit := func(id physicalSourceID) {
 		if id != 0 {
 			live.Add(uint32(id))
 		}
 	}
-	visitRegistrySources[C](ix.observedRoot, visit)
+	visitRegistrySources[C](ix.observedRoot, visit, owners)
 	for _, rule := range ix.observedExclusions {
-		visitRegistrySources[C](rule, visit)
+		visitRegistrySources[C](rule, visit, owners)
 	}
 	ix.sourceRegistry.retain(live)
+	if len(owners) != 0 {
+		ix.sourceRegistry.owners = owners
+	}
 }

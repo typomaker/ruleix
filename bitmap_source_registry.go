@@ -11,6 +11,7 @@ type bitmapSourceRegistry struct {
 	nextID     physicalSourceID
 	free       *roaring.Bitmap
 	peak       int
+	owners     map[any]struct{}
 }
 
 func (i *bitmapInterner) useRegistry(registry *bitmapSourceRegistry) {
@@ -24,7 +25,7 @@ func (i *bitmapInterner) useRegistry(registry *bitmapSourceRegistry) {
 		registry.nextID = 1
 	}
 	i.registry = registry
-	i.canonical, i.collisions, i.nextID = registry.canonical, registry.collisions, registry.nextID
+	i.nextID = registry.nextID
 }
 
 func (i *bitmapInterner) finishRegistry() *bitmapSourceRegistry {
@@ -32,7 +33,7 @@ func (i *bitmapInterner) finishRegistry() *bitmapSourceRegistry {
 	if registry == nil {
 		return nil
 	}
-	registry.canonical, registry.collisions, registry.nextID = i.canonical, i.collisions, i.nextID
+	registry.nextID = i.nextID
 	registry.peak = max(registry.peak, len(registry.canonical))
 	return registry
 }
@@ -48,11 +49,18 @@ func (r *bitmapSourceRegistry) retire(id physicalSourceID) {
 // changing its ID and release obsolete pointers, ranges and excess map capacity.
 func (r *bitmapSourceRegistry) retain(live *roaring.Bitmap) {
 	for fingerprint, canonical := range r.canonical {
+		originalID := canonical.id
 		keepCanonical := live.Contains(uint32(canonical.id))
 		if !keepCanonical {
 			r.retire(canonical.id)
 		}
 		bucket := r.collisions[fingerprint]
+		if len(bucket) == 0 {
+			if !keepCanonical {
+				delete(r.canonical, fingerprint)
+			}
+			continue
+		}
 		survivors := bucket[:0]
 		for _, entry := range bucket {
 			if !live.Contains(uint32(entry.id)) {
@@ -68,7 +76,7 @@ func (r *bitmapSourceRegistry) retain(live *roaring.Bitmap) {
 		clear(bucket[len(survivors):])
 		if !keepCanonical {
 			delete(r.canonical, fingerprint)
-		} else {
+		} else if canonical.id != originalID {
 			r.canonical[fingerprint] = canonical
 		}
 		if len(survivors) == 0 {
@@ -80,6 +88,10 @@ func (r *bitmapSourceRegistry) retain(live *roaring.Bitmap) {
 			r.collisions[fingerprint] = survivors
 		}
 	}
+	r.compact()
+}
+
+func (r *bitmapSourceRegistry) compact() {
 	if len(r.canonical) == 0 {
 		*r = bitmapSourceRegistry{}
 		return

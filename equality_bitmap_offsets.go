@@ -43,6 +43,7 @@ func (i *equalityIndex[V]) trackBitmapOffset(offset uint32, present bool) {
 	if !i.bitmapReady {
 		return
 	}
+	i.trackSourceOffset(offset, present)
 	if present {
 		if i.bitmapOffsets == nil {
 			i.bitmapOffsets = roaring.New()
@@ -62,10 +63,21 @@ func (i *equalityIndex[V]) storeSet(offset uint32, set equalitySet) {
 }
 
 func (i *equalityIndex[V]) trimBitmapOffsets(length uint32) {
+	trimSourceOffsets(&i.dirtyBitmaps, length)
+	trimSourceOffsets(&i.singleBitmaps, length)
 	if i.bitmapReady && i.bitmapOffsets != nil {
 		i.bitmapOffsets.RemoveRange(uint64(length), 1<<32)
 		if i.bitmapOffsets.IsEmpty() {
 			i.bitmapOffsets = nil
+		}
+	}
+}
+
+func trimSourceOffsets(bitmap **roaring.Bitmap, length uint32) {
+	if *bitmap != nil {
+		(*bitmap).RemoveRange(uint64(length), 1<<32)
+		if (*bitmap).IsEmpty() {
+			*bitmap = nil
 		}
 	}
 }

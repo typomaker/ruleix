@@ -51,27 +51,31 @@ func newBitmapInterner() *bitmapInterner {
 }
 
 func (i *bitmapInterner) intern(target **roaring.Bitmap) {
-	i.internSource(target)
+	i.internSourceMode(target, false)
 }
 
 func (i *bitmapInterner) internSource(target **roaring.Bitmap) physicalSourceID {
+	return i.internSourceMode(target, true)
+}
+
+func (i *bitmapInterner) internSourceMode(target **roaring.Bitmap, retained bool) physicalSourceID {
 	bits := *target
 	// Cached immutable sources already include cardinality. Consult them before
 	// walking containers; only previously unknown sources need that traversal.
 	if i.cacheFingerprints {
 		if i.sources != nil {
 			if source, found := i.sources[bits]; found {
-				return i.internSourceWithFingerprint(target, source.fingerprint())
+				return i.bindSource(target, source.fingerprint(), retained)
 			}
 		}
 		if fingerprint, found := i.fingerprints[bits]; found {
-			return i.internSourceWithFingerprint(target, fingerprint)
+			return i.bindSource(target, fingerprint, retained)
 		}
 	}
 	cardinality := bits.GetCardinality()
 	cache := i.cacheFingerprints && cardinality >= bitmapFingerprintCacheMinCardinality
 	fingerprint := bitmapFingerprint{checksum: bits.Checksum(), cardinality: cardinality}
-	source := i.internSourceWithFingerprint(target, fingerprint)
+	source := i.bindSource(target, fingerprint, retained)
 	if cache {
 		if i.fingerprints == nil {
 			i.fingerprints = make(map[*roaring.Bitmap]bitmapFingerprint)
@@ -86,40 +90,7 @@ func (i *bitmapInterner) internSourceWithFingerprint(
 	target **roaring.Bitmap,
 	fingerprint bitmapFingerprint,
 ) physicalSourceID {
-	bits := *target
-	if i.singletonRefs != nil && fingerprint.cardinality == 1 {
-		i.singletonRefs[bits.Minimum()]++
-	}
-	canonical := i.canonical[fingerprint]
-	if canonical.bits == nil {
-		if i.cloneNew {
-			bits = bits.Clone()
-			*target = bits
-		}
-		id := i.allocateSourceID()
-		i.canonical[fingerprint] = internedBitmap{bits: bits, id: id}
-		return id
-	}
-	if canonical.bits == bits || canonical.bits.Equals(bits) {
-		*target = canonical.bits
-		return canonical.id
-	}
-	for _, collision := range i.collisions[fingerprint] {
-		if collision.bits == bits || collision.bits.Equals(bits) {
-			*target = collision.bits
-			return collision.id
-		}
-	}
-	if i.collisions == nil {
-		i.collisions = make(map[bitmapFingerprint][]internedBitmap)
-	}
-	if i.cloneNew {
-		bits = bits.Clone()
-		*target = bits
-	}
-	id := i.allocateSourceID()
-	i.collisions[fingerprint] = append(i.collisions[fingerprint], internedBitmap{bits: bits, id: id})
-	return id
+	return i.bindSource(target, fingerprint, true)
 }
 
 func (i *bitmapInterner) allocateSourceID() physicalSourceID {
