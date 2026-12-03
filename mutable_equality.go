@@ -129,13 +129,29 @@ func (r *eqRule[T, V, K]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 		}
 	}
 	selected := selectEqualityOffsets(m, postingOwnerKey{node: r.nodeID}, &r.values)
-	valuesPlan := planSelectedEqualityMutation(&r.values, m.removed, added, keys, selected, m.changedFingerprint).apply
-	wildcardPlan := prepareWildcardMutation(&r.wildcard, m.removed, wild, m.changedFingerprint)
+	plan := planSelectedEqualityMutation(&r.values, m.removed, added, keys, selected, m.changedFingerprint)
+	// The universe is a membership sum, including wildcard/concrete overlap.
+	// Prepare its delta from touched sets before acquiring the Search lock.
+	total := r.equalityUniverseCardinality()
+	for _, entry := range plan.entries {
+		if entry.existed {
+			total -= entry.before.cardinality()
+		}
+		total += entry.after.cardinality()
+	}
+	oldWildcard := r.wildcard.GetCardinality()
+	wildcardPlan := prepareWildcardMutation(&r.wildcard, m.removed, wild, m.changedFingerprint,
+		func(bits *roaring.Bitmap) { total = total - oldWildcard + bits.GetCardinality() })
 	return func() Rule[T] {
-		m.undo = append(m.undo, valuesPlan(), wildcardPlan())
+		m.undo = append(m.undo, plan.apply(), wildcardPlan())
 		// Fitting can replace the dictionary and quantizer after publication.
 		values, quantizer := r.values, r.quantizer
-		m.undo = append(m.undo, func() { r.values, r.quantizer = values, quantizer })
+		count, ready := r.universeCount, r.universeReady
+		m.undo = append(m.undo, func() {
+			r.values, r.quantizer = values, quantizer
+			r.universeCount, r.universeReady = count, ready
+		})
+		r.universeCount, r.universeReady = total, true
 		return r
 	}
 }

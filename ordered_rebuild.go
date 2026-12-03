@@ -106,6 +106,7 @@ func rebuildSelectedOrderedBoundaryInto[V any](
 	}
 	copy(blocks, index.blocks)
 	next.blocks = blocks
+	next.metadataPrepared, next.rangesPrepared = false, false
 	next.blockPrefix = nil
 	next.rangeBlocks = nil
 	next.routing = orderedRouting{}

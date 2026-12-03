@@ -39,6 +39,9 @@ func (r *orderedRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] 
 	clone := cloneOrderedMutationRule(r)
 	scratch := &indexMutation[T]{removed: m.removed, added: m.added}
 	clone.mutateSelected(scratch, selectOrderedMemberships(m, postingOwnerKey{node: r.nodeID}, &r.index))
+	if m.fingerprints != nil && !m.allWildcard(clone.wildcard) {
+		prepareOrderedMutationMetadata(&r.index, &clone.index, false)
+	}
 	if orderedPayloadChanged(r, clone) {
 		m.changed = true
 		m.cacheRuleFingerprints(clone)
@@ -58,6 +61,10 @@ func (r *betweenRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] 
 	clone.mutateSelected(scratch,
 		selectOrderedMemberships(m, postingOwnerKey{node: r.nodeID}, &r.from.index),
 		selectOrderedMemberships(m, postingOwnerKey{node: r.nodeID, part: 1}, &r.until.index))
+	if m.fingerprints != nil && (!m.allWildcard(clone.from.wildcard) || !m.allWildcard(clone.until.wildcard)) {
+		prepareOrderedMutationMetadata(&r.from.index, &clone.from.index, false)
+		prepareOrderedMutationMetadata(&r.until.index, &clone.until.index, false)
+	}
 	if orderedPayloadChanged(r.from, clone.from) || orderedPayloadChanged(r.until, clone.until) {
 		m.changed = true
 		m.cacheRuleFingerprints(&clone)
@@ -88,6 +95,13 @@ func (r *compareByRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T
 		selected[operator] = selectOrderedMemberships(m, postingOwnerKey{node: r.nodeID, part: uint8(operator)}, index)
 	}
 	clone.mutateSelected(scratch, selected)
+	if m.fingerprints != nil && !m.allWildcard(clone.wildcard) {
+		for op, index := range clone.indexes {
+			if index != nil {
+				prepareOrderedMutationMetadata(r.indexes[op], index, true)
+			}
+		}
+	}
 	changed := r.wildcard != clone.wildcard
 	for operator, before := range r.indexes {
 		changed = changed || orderedIndexChanged(before, clone.indexes[operator])
@@ -102,4 +116,8 @@ func (r *compareByRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T
 		m.undo = append(m.undo, func() { *r = previous })
 		return r
 	}
+}
+
+func (m *indexMutation[C]) allWildcard(wildcard *roaring.Bitmap) bool {
+	return m.slotsKnown && wildcard.GetCardinality() == m.slots
 }

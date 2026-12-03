@@ -408,3 +408,19 @@ Full tests (14.699s), race (161.367s), zero lint and combined 138/144 changed-li
 coverage pass. The diagnostic overlay is absent from production; normal Search
 retains its existing acquisition path. Quiet-environment and broad Search/
 memory/maintenance gates are still required.
+
+[Ordered metadata dependency preparation](ordered-derived-metadata.md) prepares
+routing/prefix/range work off the Search lock and reuses equal aggregate payloads.
+Equality-universe membership deltas remove repeated full-posting cardinality
+scans in strict-antonym compilation; rollback and precision invalidation retain
+their contracts. The scalar sits after the dictionary, preserving every old
+hot-field offset (representative header 152/160 bytes, eight per-leaf bytes).
+Three paired 5M/patch16 probes reduce hold p50 1.376/0.9994ms and p99
+1.606/1.245ms. Nested traces localize the reduction to classes/antonym preparation
+(0.4345/0.0681ms); interning remains about 0.70ms and is the next dirty-dependency
+target. Normal Search p99/p999 and extreme/idle controls remain under
+investigation, not accepted regressions. Matched CPU/allocation/valid traces and
+all paired samples are preserved, including failed diagnostic nesting and its
+correction. Full tests (15.000s), race (161.670s), zero lint and 159/163 changed executable
+line coverage pass. The complete global dirty compiler and broad Search/memory gates remain
+active; this intermediate checkpoint is not completion or release acceptance.

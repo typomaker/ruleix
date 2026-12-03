@@ -21,6 +21,8 @@ type indexMutation[C any] struct {
 	fingerprints map[*roaring.Bitmap]bitmapFingerprint
 	sources      map[*roaring.Bitmap]bitmapSourceState
 	changed      bool
+	slotsKnown   bool
+	slots        uint64
 	inverse      *inverseMutationSource
 }
 
@@ -132,6 +134,7 @@ func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
 		total += len(entry.values)
 	}
 	m := &indexMutation[C]{removed: removed, seen: make(map[Rule[C]]Rule[C]), added: make([]mutationEntry[C], 0, total)}
+	m.slotsKnown, m.slots = true, slots
 	m.sources = ix.sourceFingerprints
 	for _, entry := range entries {
 		for _, value := range entry.values {

@@ -34,7 +34,10 @@ func (r *eqRule[T, V, K]) prepareStreamingNext() (uint64, func(), bool) {
 	clone := *r
 	clone.rebuildEqualityNext()
 	usage := clone.streamingEqualityDetails(inspectionDetails{}).MemoryUsageBytes
-	return usage, func() { r.quantizer, r.values = clone.quantizer, clone.values }, true
+	return usage, func() {
+		r.quantizer, r.values = clone.quantizer, clone.values
+		r.universeReady = false
+	}, true
 }
 
 func (r *eqRule[T, V, K]) rebuildEqualityNext() {
@@ -69,6 +72,7 @@ func (r *eqRule[T, V, K]) rebuildEqualityNext() {
 		values.addSet(key, &equalitySet{bits: next[key]})
 	}
 	r.quantizer, r.values = nextQuantizer, values
+	r.universeReady = false
 }
 
 func (r *eqRule[T, V, K]) lookupPlanningBitmap(v T) (*roaring.Bitmap, bool) {

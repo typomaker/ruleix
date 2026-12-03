@@ -64,6 +64,7 @@ for (gid,name),calls in regions.items():
    state_time[state]+=duration
    if state=='Waiting':wait_reasons[why]+=duration
    si+=1
+  if sum(state_time.values())!=ee-es:raise RuntimeError('incomplete Search execution state coverage')
   row['execute_states_ns']=dict(state_time);row['execute_wait_reasons_ns']=dict(wait_reasons)
   lock_states=collections.Counter();lock_reasons=collections.Counter()
   si=max(0,bisect.bisect_right(state_starts,ws)-1)
@@ -72,6 +73,7 @@ for (gid,name),calls in regions.items():
    lock_states[state]+=duration
    if state=='Waiting':lock_reasons[why]+=duration
    si+=1
+  if sum(lock_states.values())!=we-ws:raise RuntimeError('incomplete Search lock state coverage')
   row['lock_states_ns']=dict(lock_states);row['lock_wait_reasons_ns']=dict(lock_reasons)
 
   row['gc_assist_overlap_ns']=overlap(es,ee,assists);row['stw_overlap_ns']=overlap(es,ee,stw)
@@ -79,8 +81,24 @@ for (gid,name),calls in regions.items():
   row['reader_wait_publication_overlap_ns']=overlap(ws,we,writer_publish)
   rows.append(row)
 summary={'search_total':quantiles([r['total_ns']for r in rows]),'search_lock_wait':quantiles([r['lock_wait_ns']for r in rows]),'search_execute':quantiles([r['execute_ns']for r in rows]),'writer_regions':{},'gc_stw_total_ms':sum(b-a for a,b in stw)/1e6,'parse_caveat':'Go Running is wall time in the Running state, not measured CPU time. GC assist/STW are overlapping labels, not additive categories. Diagnostic tracing perturbs performance.'}
-for name in ['Writer.Prepare','Writer.RWMutex','Writer.Publish','Writer.Yield','Writer.Maintenance']:
- summary['writer_regions'][name]=quantiles([b-a for (_,n),pairs in regions.items()if n==name for a,b in pairs])
+segment_starts={gid:[a for a,_,_,_ in values]for gid,values in segments.items()}
+writer_names=['Writer.Prepare','Writer.RWMutex','Writer.Publish','Writer.Yield','Writer.Maintenance']
+writer_names+=sorted({name for _,name in regions if name.startswith('Writer.Stage.')})
+for name in writer_names:
+ calls=[(gid,a,b)for (gid,n),pairs in regions.items()if n==name for a,b in pairs]
+ stats=quantiles([b-a for _,a,b in calls]);state_totals=collections.Counter();reason_totals=collections.Counter()
+ for gid,start,end in calls:
+  intervals=segments[gid];starts=segment_starts[gid]
+  pos=max(0,bisect.bisect_right(starts,start)-1);covered=0
+  while pos<len(intervals)and intervals[pos][0]<end:
+   a,b,state,why=intervals[pos];duration=max(0,min(b,end)-max(a,start));covered+=duration
+   state_totals[state]+=duration
+   if state=='Waiting':reason_totals[why]+=duration
+   pos+=1
+  if covered!=end-start:raise RuntimeError('incomplete writer region state coverage')
+ stats['state_mean_ms']={k:v/max(1,len(calls))/1e6 for k,v in state_totals.items()}
+ stats['wait_reason_mean_ms']={k:v/max(1,len(calls))/1e6 for k,v in reason_totals.items()}
+ summary['writer_regions'][name]=stats
 for label,subset in [('all',rows),('slowest_1_percent',sorted(rows,key=lambda r:r['total_ns'])[-max(1,math.ceil(len(rows)*.01)):])]:
  total=sum(r['total_ns']for r in subset);count=len(subset)
  fields=['total_ns','lock_wait_ns','execute_ns','gc_assist_overlap_ns','stw_overlap_ns','reader_wait_writer_wait_overlap_ns','reader_wait_publication_overlap_ns']

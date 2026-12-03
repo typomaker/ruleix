@@ -41,6 +41,18 @@ type resourcePublicationProbe interface {
 // 29.360/18.350ms, p999 55.575/34.603ms; achieved 40.03/39.78 writes/s.
 // External CPU load and open p50/extreme-tail controls are preserved in
 // docs/search-writer-delay-trace.md; this is not whole-goal acceptance.
+// Ordered derived metadata vs ce31e2d, same fixture/env, 3 pairs: 100-write
+// diagnostic hold at 100ms p50 1.343/1.376ms, total Upsert p50 7.471/5.767ms.
+// Public 1000 writes/25ms: Search p50 5.767/5.767ms, p99 21.496/16.515ms,
+// p999 30.933/31.982ms. Tail/hold differences remain under investigation;
+// see docs/ordered-derived-metadata.md. This is not whole-goal acceptance.
+// Incremental equality universe, same setup: diagnostic hold p50 1.343/0.9994ms,
+// p99 1.638/1.180ms. Public p50 5.767/5.767ms, p99 21.496/23.593ms,
+// p999 30.409/32.506ms; repeat/profiles remain required. Isolated Upsert p50
+// 3.473/1.311ms, 804,779/803,179 B/op. These are open checkpoint measurements.
+// Tail layout preserves hot-field offsets: hold p50 1.376/0.9994ms, p99
+// 1.606/1.245ms. Search p99 20.447/24.117ms remains open; matched nested
+// traces localize remaining ~0.70ms publication work to interning.
 // RULEIX_RESOURCE_INTERVAL overrides the default 25ms arrival spacing.
 func BenchmarkResourceProductionContention(b *testing.B) { benchmarkResourceProductionMatrix(b, false) }
 

@@ -338,7 +338,7 @@ func (r *compareByRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparatio
 	for _, index := range r.indexes {
 		if index != nil {
 			index.prepareSearchWith(prepared)
-			index.prepareRangeSearch()
+			index.prepareRangeSearchWith(prepared)
 		}
 	}
 }

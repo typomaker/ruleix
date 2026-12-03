@@ -20,6 +20,8 @@ type orderedIndex[V any] struct {
 	routing            orderedRouting
 	buildAccounting    orderedBuildAccounting
 	accountingValid    bool
+	metadataPrepared   bool
+	rangesPrepared     bool
 	singletons         map[*orderedItem[V]][]uint32
 }
 
@@ -82,11 +84,16 @@ func (i *orderedIndex[V]) buildStatistics() orderedBuildStatistics {
 }
 func (i *orderedIndex[V]) prepareSearch() { i.prepareSearchWith(nil) }
 func (i *orderedIndex[V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
-	i.prepareRouting()
-	i.blockPrefix = make([]uint64, len(i.blocks)+1)
+	if prepared == nil || !prepared.reuse || !i.metadataPrepared {
+		i.prepareRouting()
+		i.blockPrefix = make([]uint64, len(i.blocks)+1)
+		for bi, block := range i.blocks {
+			i.blockPrefix[bi+1] = i.blockPrefix[bi] + block.bits.GetCardinality()
+		}
+		i.metadataPrepared = true
+	}
 	for blockIndex := range i.blocks {
 		block := &i.blocks[blockIndex]
-		i.blockPrefix[blockIndex+1] = i.blockPrefix[blockIndex] + block.bits.GetCardinality()
 		// A one-value block's aggregate is identical to its only posting list.
 		// Share the immutable bitmap instead of retaining two copies after Build.
 		if len(block.items) == 1 {
@@ -101,7 +108,18 @@ func (i *orderedIndex[V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 	}
 }
 
-func (i *orderedIndex[V]) prepareRangeSearch() {
+func (i *orderedIndex[V]) prepareRangeSearch() { i.prepareRangeSearchWith(nil) }
+func (i *orderedIndex[V]) prepareRangeSearchWith(prepared *bitmapSearchPreparation) {
+	if prepared != nil && prepared.reuse && i.rangesPrepared {
+		// Runtime interning may rebind equal payloads after detached preparation.
+		// Keep the legacy accounting invalidation without rebuilding the ranges.
+		if len(i.rangeBlocks) != 0 {
+			i.accountingValid = false
+		}
+		return
+	}
+	i.rangesPrepared = true
+	i.rangeBlocks = nil
 	if len(i.blocks) < orderedRangeBlockSize*2 {
 		return
 	}

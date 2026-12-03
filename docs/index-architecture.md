@@ -229,3 +229,13 @@ turn before writer-only cache maintenance. Search acquires its original RLock;
 no extra reader lock, old Index version or raw constraint store is introduced.
 [Trace evidence](search-writer-delay-trace.md) distinguishes lock acquisition,
 runnable delay and execution. Global dirty runtime compilation remains pending.
+
+[Ordered derived metadata](ordered-derived-metadata.md) is prepared alongside
+detached exact posting changes. Aggregate identity, prefix counts, routing
+boundaries and CompareBy range groups have separate reuse dependencies. Hidden
+match-all leaves skip unused derived preparation; slot compaction invalidates
+certificates before later revival. Bitmap COW readiness remains independent.
+Equality-universe membership counts are prepared from touched-set/wildcard
+deltas and published with each leaf, with rollback and precision invalidation.
+No raw constraints or duplicate user-key directory are retained. The complete
+dirty runtime compiler and broad Search/performance gates remain open.

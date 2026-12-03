@@ -252,6 +252,7 @@ func (s *equalitySet) internBitmaps(interner *bitmapInterner) {
 
 type eqRule[T any, V comparable, K comparable] struct {
 	nodeID          nodeID
+	universeReady   bool
 	get             Getter[T, V]
 	wildcard        *roaring.Bitmap
 	wildcardSource  physicalSourceID
@@ -263,6 +264,7 @@ type eqRule[T any, V comparable, K comparable] struct {
 	less            func(K, K) bool
 	firstGeneration func(*eqRule[T, V, K]) (uint64, Rule[T], bool)
 	values          equalityIndex[K]
+	universeCount   uint64
 }
 
 func (r *eqRule[T, V, K]) runtimeNodeID() nodeID { return r.nodeID }
@@ -291,6 +293,7 @@ func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics)
 }
 func (*eqRule[T, V, K]) validate(T) error { return nil }
 func (r *eqRule[T, V, K]) insert(v T, id uint32) {
+	r.universeReady = false
 	value, ok := r.get(v)
 	if !ok {
 		r.wildcard.Add(id)
@@ -374,6 +377,9 @@ func (r *eqRule[T, V, K]) addMatches(value optionalValue[V], dst *roaring.Bitmap
 }
 func (r *eqRule[T, V, K]) sharedWildcard() *roaring.Bitmap { return r.wildcard }
 func (r *eqRule[T, V, K]) equalityUniverseCardinality() uint64 {
+	if r.universeReady {
+		return r.universeCount
+	}
 	total := r.wildcard.GetCardinality()
 	for i := range r.values.sets {
 		total += r.values.sets[i].cardinality()

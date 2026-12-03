@@ -51,8 +51,12 @@ for version in ("before", "after"):
                             "ix.testReadinessWait += time.Since(testWaitStart)\n ix.testReadinessStart = time.Now()")
     path.write_text(source)
     path = directory / "index_inverse_publication.go"
-    source = path.read_text().replace('import "github.com/RoaringBitmap/roaring/v2"',
-                                     'import ("github.com/RoaringBitmap/roaring/v2";"time")')
+    source = path.read_text()
+    if 'import (' in source:
+        source = source.replace('import (', 'import (\n"time"', 1)
+    else:
+        source = source.replace('import "github.com/RoaringBitmap/roaring/v2"',
+                                'import ("github.com/RoaringBitmap/roaring/v2";"time")')
     assert source.count("ix.mu.Unlock()") == 1
     source = source.replace("ix.mu.Unlock()", "ix.testReadinessHold += time.Since(ix.testReadinessStart)\n ix.mu.Unlock()")
     path.write_text(source)

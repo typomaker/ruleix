@@ -67,6 +67,9 @@ func compactOrdered[V any](c *idCompaction, index *orderedIndex[V]) {
 		}
 	}
 	index.accountingValid = false
+	index.metadataPrepared, index.rangesPrepared = false, false
+	index.blockPrefix = nil
+	index.routing = orderedRouting{}
 	index.rangeBlocks = nil
 	if cap(index.blocks) > max(16, len(index.blocks)*4) {
 		index.blocks = append([]orderedBlock[V](nil), index.blocks...)

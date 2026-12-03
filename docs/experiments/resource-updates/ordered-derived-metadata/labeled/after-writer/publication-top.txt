@@ -1,0 +1,132 @@
+File: trace.test
+Type: cpu
+Time: 2026-12-03 17:33:51 MSK
+Duration: 25.44s, Total samples = 64.64s (254.14%)
+Active filters:
+   tagfocus=ruleix.writer=publish.*
+Showing nodes accounting for 1.25s, 1.93% of 64.64s total
+      flat  flat%   sum%        cum   cum%
+     0.78s  1.21%  1.21%      0.78s  1.21%  runtime.pthread_cond_signal
+     0.17s  0.26%  1.47%      0.19s  0.29%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).GetCardinality (inline)
+     0.03s 0.046%  1.52%      0.03s 0.046%  github.com/RoaringBitmap/roaring/v2.bitmapEquals (inline)
+     0.03s 0.046%  1.56%      0.03s 0.046%  runtime.madvise
+     0.03s 0.046%  1.61%      0.03s 0.046%  runtime.mapaccess2_fast64
+     0.02s 0.031%  1.64%      0.02s 0.031%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).getCardinality
+     0.02s 0.031%  1.67%      0.13s   0.2%  github.com/typomaker/ruleix.(*bitmapInterner).internSource
+     0.02s 0.031%  1.70%      0.18s  0.28%  github.com/typomaker/ruleix.(*equalitySet).cardinality
+     0.02s 0.031%  1.73%      0.02s 0.031%  runtime.memmove
+     0.01s 0.015%  1.75%      0.02s 0.031%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.01s 0.015%  1.76%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).bitValue (inline)
+     0.01s 0.015%  1.78%      0.04s 0.062%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).equals
+     0.01s 0.015%  1.79%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).insertNewKeyValueAt (inline)
+     0.01s 0.015%  1.81%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.01s 0.015%  1.83%      0.01s 0.015%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8,go.shape.[16]uint8]).prepareSearchWith
+     0.01s 0.015%  1.84%      0.20s  0.31%  github.com/typomaker/ruleix.strictWildcardComplements[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+     0.01s 0.015%  1.86%      0.01s 0.015%  internal/runtime/maps.(*Map).directoryAt (inline)
+     0.01s 0.015%  1.87%      0.01s 0.015%  runtime.(*mspan).init
+     0.01s 0.015%  1.89%      0.01s 0.015%  runtime.mapaccess2
+     0.01s 0.015%  1.90%      0.01s 0.015%  runtime.memhash128
+     0.01s 0.015%  1.92%      0.01s 0.015%  runtime.newBucket
+     0.01s 0.015%  1.93%      0.01s 0.015%  runtime.usleep
+         0     0%  1.93%      0.78s  1.21%  _.goready.func1
+         0     0%  1.93%      0.02s 0.031%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0%  1.93%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndCardinality
+         0     0%  1.93%      0.04s 0.062%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Equals (inline)
+         0     0%  1.93%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).contains
+         0     0%  1.93%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+         0     0%  1.93%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).andArrayCardinality (inline)
+         0     0%  1.93%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).andCardinality
+         0     0%  1.93%      0.03s 0.046%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).equals
+         0     0%  1.93%      0.43s  0.67%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).Upsert
+         0     0%  1.93%      0.02s 0.031%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).applyPostingHandleUpdates
+         0     0%  1.93%      0.35s  0.54%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).prepareMutableSearch
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).prepareSearchWith
+         0     0%  1.93%      0.06s 0.093%  github.com/typomaker/ruleix.(*betweenRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).internBitmaps
+         0     0%  1.93%      0.02s 0.031%  github.com/typomaker/ruleix.(*betweenRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).planPostingHandles
+         0     0%  1.93%      0.06s 0.093%  github.com/typomaker/ruleix.(*bitmapInterner).intern (inline)
+         0     0%  1.93%      0.06s 0.093%  github.com/typomaker/ruleix.(*bitmapInterner).internSourceWithFingerprint
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int]).planPostingHandles
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int]).prepareMutation.func1
+         0     0%  1.93%      0.17s  0.26%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8,go.shape.[16]uint8]).equalityUniverseCardinality
+         0     0%  1.93%      0.07s  0.11%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8,go.shape.[16]uint8]).internBitmaps
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.bool,go.shape.bool]).equalityUniverseCardinality
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int,go.shape.int]).planPostingHandles
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.string,go.shape.string]).assignEqualityClasses
+         0     0%  1.93%      0.07s  0.11%  github.com/typomaker/ruleix.(*equalitySet).internBitmaps (inline)
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.(*indexMutation[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).visit
+         0     0%  1.93%      0.06s 0.093%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).internBitmaps
+         0     0%  1.93%      0.06s 0.093%  github.com/typomaker/ruleix.(*orderedRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).internBitmaps
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.(*postingHandles).release
+         0     0%  1.93%      0.02s 0.031%  github.com/typomaker/ruleix.(*postingHandles).visit (inline)
+         0     0%  1.93%      0.02s 0.031%  github.com/typomaker/ruleix.applyOrderedHandles[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+         0     0%  1.93%      0.02s 0.031%  github.com/typomaker/ruleix.applyOrderedHandles[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }].func2 (inline)
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.compileAllEqualityClasses[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  1.93%      0.20s  0.31%  github.com/typomaker/ruleix.compileStrictEqualityAntonyms[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  1.93%      0.35s  0.54%  github.com/typomaker/ruleix.finishIndex[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]
+         0     0%  1.93%      0.20s  0.31%  github.com/typomaker/ruleix.hasStrictEqualityAntonyms[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  1.93%      0.13s   0.2%  github.com/typomaker/ruleix.internRuleWith[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  1.93%      0.02s 0.031%  github.com/typomaker/ruleix.matchOrderedHandles[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.planEqualityHandles[go.shape.int]
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.planOrderedHandles[go.shape.int]
+         0     0%  1.93%      0.02s 0.031%  github.com/typomaker/ruleix.planOrderedHandles[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+         0     0%  1.93%      0.02s 0.031%  github.com/typomaker/ruleix.planOrderedHandles[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }].func1
+         0     0%  1.93%      0.02s 0.031%  github.com/typomaker/ruleix.planOrderedHandles[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }].func2
+         0     0%  1.93%      0.04s 0.062%  github.com/typomaker/ruleix.planPostingHandles[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  1.93%      0.04s 0.062%  github.com/typomaker/ruleix.planPostingHandles[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1].func1
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.prepareRuleSearchWith[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  1.93%      0.01s 0.015%  github.com/typomaker/ruleix.prepareSearchObject
+         0     0%  1.93%      0.04s 0.062%  github.com/typomaker/ruleix.visitPostingOwners[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  1.93%      0.04s 0.062%  github.com/typomaker/ruleix.visitPostingOwners[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1].func1
+         0     0%  1.93%      0.43s  0.67%  github.com/typomaker/ruleix_test.benchmarkResourceProductionMatrix.func1.1
+         0     0%  1.93%      0.43s  0.67%  github.com/typomaker/ruleix_test.benchmarkResourceProductionUpdate
+         0     0%  1.93%      0.43s  0.67%  github.com/typomaker/ruleix_test.runResourceProductionUpdates
+         0     0%  1.93%      0.02s 0.031%  internal/runtime/maps.(*table).grow
+         0     0%  1.93%      0.02s 0.031%  internal/runtime/maps.(*table).rehash
+         0     0%  1.93%      0.01s 0.015%  internal/runtime/maps.(*table).reset
+         0     0%  1.93%      0.01s 0.015%  internal/runtime/maps.newGroups (inline)
+         0     0%  1.93%      0.01s 0.015%  internal/runtime/maps.newTable
+         0     0%  1.93%      0.01s 0.015%  internal/runtime/maps.newarray
+         0     0%  1.93%      0.01s 0.015%  runtime.(*mcache).allocLarge
+         0     0%  1.93%      0.01s 0.015%  runtime.(*mcache).nextFree
+         0     0%  1.93%      0.01s 0.015%  runtime.(*mcache).refill
+         0     0%  1.93%      0.01s 0.015%  runtime.(*mcentral).cacheSpan
+         0     0%  1.93%      0.01s 0.015%  runtime.(*mheap).alloc
+         0     0%  1.93%      0.05s 0.077%  runtime.(*mheap).alloc.func1
+         0     0%  1.93%      0.05s 0.077%  runtime.(*mheap).allocSpan
+         0     0%  1.93%      0.01s 0.015%  runtime.(*mheap).initSpan
+         0     0%  1.93%      0.01s 0.015%  runtime.(*sweepLocked).sweep
+         0     0%  1.93%      0.01s 0.015%  runtime.(*traceMap).newTraceMapNode
+         0     0%  1.93%      0.01s 0.015%  runtime.(*traceMap).put
+         0     0%  1.93%      0.01s 0.015%  runtime.(*traceStackTable).put
+         0     0%  1.93%      0.01s 0.015%  runtime.growslice
+         0     0%  1.93%      0.01s 0.015%  runtime.lock (inline)
+         0     0%  1.93%      0.01s 0.015%  runtime.lock2
+         0     0%  1.93%      0.01s 0.015%  runtime.lockWithRank (inline)
+         0     0%  1.93%      0.02s 0.031%  runtime.mProf_Malloc
+         0     0%  1.93%      0.03s 0.046%  runtime.mallocgc
+         0     0%  1.93%      0.01s 0.015%  runtime.mallocgcLarge
+         0     0%  1.93%      0.01s 0.015%  runtime.mallocgcSmallNoscan
+         0     0%  1.93%      0.01s 0.015%  runtime.mallocgcSmallScanNoHeader
+         0     0%  1.93%      0.01s 0.015%  runtime.mallocgcSmallScanNoHeaderSC5
+         0     0%  1.93%      0.01s 0.015%  runtime.mallocgcSmallScanSlowPath
+         0     0%  1.93%      0.01s 0.015%  runtime.mapaccess1
+         0     0%  1.93%      0.01s 0.015%  runtime.mapaccess1_fast64
+         0     0%  1.93%      0.03s 0.046%  runtime.mapassign
+         0     0%  1.93%      0.01s 0.015%  runtime.newarray
+         0     0%  1.93%      0.01s 0.015%  runtime.newobject
+         0     0%  1.93%      0.78s  1.21%  runtime.notewakeup
+         0     0%  1.93%      0.01s 0.015%  runtime.osyield (inline)
+         0     0%  1.93%      0.02s 0.031%  runtime.profilealloc
+         0     0%  1.93%      0.78s  1.21%  runtime.ready
+         0     0%  1.93%      0.78s  1.21%  runtime.semawakeup
+         0     0%  1.93%      0.78s  1.21%  runtime.startm
+         0     0%  1.93%      0.02s 0.031%  runtime.stkbucket
+         0     0%  1.93%      0.03s 0.046%  runtime.sysUsed (inline)
+         0     0%  1.93%      0.03s 0.046%  runtime.sysUsedOS (inline)
+         0     0%  1.93%      0.83s  1.28%  runtime.systemstack
+         0     0%  1.93%      0.01s 0.015%  runtime.traceLocker.GCSweepSpan
+         0     0%  1.93%      0.01s 0.015%  runtime.traceLocker.stack (inline)
+         0     0%  1.93%      0.01s 0.015%  runtime.traceStack
+         0     0%  1.93%      0.78s  1.21%  runtime.wakep
+         0     0%  1.93%      0.43s  0.67%  testing.(*B).launch
+         0     0%  1.93%      0.43s  0.67%  testing.(*B).runN
