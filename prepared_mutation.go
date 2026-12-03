@@ -14,7 +14,6 @@ func (m *indexMutation[C]) prepare(root Rule[C]) {
 		m.fingerprints = make(map[*roaring.Bitmap]bitmapFingerprint)
 	}
 	_ = visitPostingOwners(root, func(original Rule[C]) error {
-		m.cacheRuleFingerprints(original)
 		rule := resetMutationPrecision(original)
 		preparer, ok := rule.(interface {
 			prepareMutation(*indexMutation[C]) func() Rule[C]
@@ -25,6 +24,9 @@ func (m *indexMutation[C]) prepare(root Rule[C]) {
 		m.prepared[original] = preparer.prepareMutation(m)
 		return nil
 	})
+	if m.changed {
+		m.cacheSourceFingerprints(root)
+	}
 }
 
 func cloneOrderedMutationRule[T, V any](rule *orderedRule[T, V]) *orderedRule[T, V] {
@@ -37,7 +39,10 @@ func (r *orderedRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] 
 	clone := cloneOrderedMutationRule(r)
 	scratch := &indexMutation[T]{removed: m.removed, added: m.added}
 	clone.mutate(scratch)
-	m.cacheRuleFingerprints(clone)
+	if orderedPayloadChanged(r, clone) {
+		m.changed = true
+		m.cacheRuleFingerprints(clone)
+	}
 	return func() Rule[T] {
 		previous := *r
 		*r = *clone
@@ -51,7 +56,10 @@ func (r *betweenRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] 
 	clone.from, clone.until = cloneOrderedMutationRule(r.from), cloneOrderedMutationRule(r.until)
 	scratch := &indexMutation[T]{removed: m.removed, added: m.added}
 	clone.mutate(scratch)
-	m.cacheRuleFingerprints(&clone)
+	if orderedPayloadChanged(r.from, clone.from) || orderedPayloadChanged(r.until, clone.until) {
+		m.changed = true
+		m.cacheRuleFingerprints(&clone)
+	}
 	return func() Rule[T] {
 		previous := *r
 		*r = clone
@@ -74,7 +82,14 @@ func (r *compareByRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T
 	}
 	scratch := &indexMutation[T]{removed: m.removed, added: m.added}
 	clone.mutate(scratch)
-	m.cacheRuleFingerprints(&clone)
+	changed := r.wildcard != clone.wildcard
+	for operator, before := range r.indexes {
+		changed = changed || orderedIndexChanged(before, clone.indexes[operator])
+	}
+	if changed {
+		m.changed = true
+		m.cacheRuleFingerprints(&clone)
+	}
 	return func() Rule[T] {
 		previous := *r
 		*r = clone

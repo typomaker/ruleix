@@ -180,3 +180,7 @@ The full redesign and its final acceptance gates remain active.
 [Incremental entry accounting](incremental-entry-accounting.md) updates Inspect
 totals only for changed IDs and Sync removals, avoiding a complete counts scan
 under the Search write lock. Slot compaction preserves the aggregate.
+
+[Unchanged Upsert](unchanged-upsert.md) marks generations without a Search
+write lock when physical memberships, live IDs and slots are identical. Inspect
+and MemoryLimit roots retain their existing publication behavior.

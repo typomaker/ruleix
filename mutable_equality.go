@@ -128,8 +128,8 @@ func (r *eqRule[T, V, K]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 			wild = append(wild, entry.id)
 		}
 	}
-	valuesPlan := prepareEqualityMutation(&r.values, m.removed, added, keys, m.cacheFingerprint)
-	wildcardPlan := prepareWildcardMutation(&r.wildcard, m.removed, wild, m.cacheFingerprint)
+	valuesPlan := prepareEqualityMutation(&r.values, m.removed, added, keys, m.changedFingerprint)
+	wildcardPlan := prepareWildcardMutation(&r.wildcard, m.removed, wild, m.changedFingerprint)
 	return func() Rule[T] {
 		m.undo = append(m.undo, valuesPlan(), wildcardPlan())
 		// Fitting can replace the dictionary and quantizer after publication.
@@ -152,7 +152,7 @@ func (r *notRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 			added[value] = append(added[value], entry.id)
 		}
 	}
-	plan := prepareEqualityMutation(&r.values, m.removed, added, keys, m.cacheFingerprint)
+	plan := prepareEqualityMutation(&r.values, m.removed, added, keys, m.changedFingerprint)
 	return func() Rule[T] {
 		m.undo = append(m.undo, plan())
 		return r

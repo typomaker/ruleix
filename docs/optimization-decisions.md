@@ -303,3 +303,11 @@ ID deltas; preserve totals through duplicate IDs, rollback and slot compaction.
 One int per Index replaces repeated traversal; no per-ID memory is added.
 This complexity improvement has no separate measured latency claim and does
 not complete dirty compilation or the final Search and memory gates.
+
+[Unchanged Upsert](unchanged-upsert.md) uses native mutation dirty signals to
+skip Search publication and fingerprint checksums for physically identical
+unobserved, unlimited batches. Writer serialization still protects generation
+marks. Inspect and MemoryLimit publication remain coarse to preserve their
+contracts. Structural changes and dirty memberships use the existing atomic
+path. This is a staged implementation; inverse attachment, dirty compilation
+and final production latency/memory acceptance remain open.

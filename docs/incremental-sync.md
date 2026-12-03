@@ -68,7 +68,9 @@ There is no transaction spanning the complete source traversal.
 
 One Index RWMutex protects both indexed data and search metadata. Public Search
 holds RLock for its entire batch and releases its private context before
-unlocking. Upsert and Sync take Lock. Each search observes one consistent
+unlocking. Changed Upsert and Sync take Lock. Unchanged unobserved, unlimited
+batches only mark writer-owned generations; see [unchanged Upsert](unchanged-upsert.md).
+Each search observes one consistent
 state, and each successful batch becomes visible as a unit.
 
 Getters and comparators must not reenter the same index while its lock is held.

@@ -19,6 +19,7 @@ type indexMutation[C any] struct {
 	seen         map[Rule[C]]Rule[C]
 	prepared     map[Rule[C]]func() Rule[C]
 	fingerprints map[*roaring.Bitmap]bitmapFingerprint
+	changed      bool
 }
 
 func (m *indexMutation[C]) rollback() {
@@ -159,8 +160,14 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	if err != nil {
 		return err
 	}
-	snapshots := capturePostingHandles(ix.writeRoot)
 	m.prepare(ix.writeRoot)
+	if ix.markUnchangedUpsert(pending, m) {
+		return nil
+	}
+	if !m.changed {
+		m.cacheSourceFingerprints(ix.writeRoot)
+	}
+	snapshots := capturePostingHandles(ix.writeRoot)
 	ix.mu.Lock()
 	defer ix.mu.Unlock()
 	original := ix.writeRoot
