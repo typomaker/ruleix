@@ -13,11 +13,12 @@ type mutationEntry[C any] struct {
 	id    uint32
 }
 type indexMutation[C any] struct {
-	removed  *roaring.Bitmap
-	added    []mutationEntry[C]
-	undo     []func()
-	seen     map[Rule[C]]Rule[C]
-	prepared map[Rule[C]]func() Rule[C]
+	removed      *roaring.Bitmap
+	added        []mutationEntry[C]
+	undo         []func()
+	seen         map[Rule[C]]Rule[C]
+	prepared     map[Rule[C]]func() Rule[C]
+	fingerprints map[*roaring.Bitmap]bitmapFingerprint
 }
 
 func (m *indexMutation[C]) rollback() {
@@ -215,8 +216,14 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	m.undo, m.seen, m.added, m.prepared = nil, nil, nil, nil
 	ix.root, ix.observedRoot = nil, nil
 	ix.exclusions, ix.observedExclusions = nil, nil
+	beforeCompaction := len(ix.values)
 	ix.compactSlots()
-	ix.prepareMutableSearch()
+	fingerprints := m.fingerprints
+	if len(ix.values) != beforeCompaction {
+		fingerprints = nil // Slot renaming changes bitmap contents in place.
+	}
+	ix.prepareMutableSearch(fingerprints)
+	m.fingerprints = nil
 	ix.publishPostingHandles(snapshots)
 	return nil
 }
@@ -278,7 +285,7 @@ func (ix *Index[C, ID]) Sync() error {
 	if cap(ix.counts) > len(ix.counts) {
 		ix.counts = slices.Clone(ix.counts)
 	}
-	ix.prepareMutableSearch()
+	ix.prepareMutableSearch(nil)
 	ix.publishPostingHandles(snapshots)
 	return nil
 }
@@ -301,7 +308,7 @@ func (ix *Index[C, ID]) universe() *roaring.Bitmap {
 	return bits
 }
 
-func (ix *Index[C, ID]) prepareMutableSearch() {
+func (ix *Index[C, ID]) prepareMutableSearch(fingerprints map[*roaring.Bitmap]bitmapFingerprint) {
 	ix.root, ix.rootMetrics, ix.localInspectors = ix.writeRoot, nil, nil
 	entries := 0
 	for _, count := range ix.counts {
@@ -311,7 +318,7 @@ func (ix *Index[C, ID]) prepareMutableSearch() {
 	hasLimit = hasLimit || hasMutableMemoryLimit(ix.writeRoot)
 	_, _, err := finishIndex(ix, &nodeIDAllocator{next: nodeID(ix.nodes), mutable: true},
 		buildStatistics{entries: entries, uniqueIDs: int(ix.live.GetCardinality())}, false, hasLimit, accountingErr,
-		buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true})
+		buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true, preparedFingerprints: fingerprints})
 	if err != nil {
 		panic(fmt.Sprintf("ruleix: validated index preparation failed: %v", err))
 	}

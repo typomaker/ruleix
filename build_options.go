@@ -1,5 +1,7 @@
 package ruleix
 
+import "github.com/RoaringBitmap/roaring/v2"
+
 // buildOptions is intentionally internal. It lets correctness and benchmark
 // fixtures compare the one-pass streaming policy with exact-first planning
 // without expanding the public build contract.
@@ -13,4 +15,5 @@ type buildOptions struct {
 	identityLossy            bool
 	observeWorkingUsage      func(usage, target uint64)
 	disableBetweenCompaction bool
+	preparedFingerprints     map[*roaring.Bitmap]bitmapFingerprint
 }

@@ -293,3 +293,12 @@ Unchanged equality/wildcard memberships retain their original payloads.
 [The ownership and error contract](prepared-payload-updates.md) lists the still
 locked fitting/global compilation/ID/handle work. No reverse columns are attached
 yet, and this intermediate move is not the final short-publication algorithm.
+
+## Source-only checksum preparation
+
+Upsert now supplies transaction-local large-bitmap fingerprints to the existing
+interner after read-only source/private-payload preparation. This moves the CPU
+profile's dominant Checksum work before the Search write lock for exact roots.
+[The lifetime/invalidation contract](fingerprint-preparation.md) records full
+tests/race/lint and 100% changed-code coverage. MemoryLimit roots, Sync, slot
+renaming and all remaining global/dirty metadata gates are explicitly unfinished.

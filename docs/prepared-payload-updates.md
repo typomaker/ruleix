@@ -76,3 +76,8 @@ zero issues. Changed executable-line coverage against 6dcd734 is 215/218
 record the 60.8ms to 51.4ms diagnostic hold change and still-open final Search gates.
 The complete goal, including dirty metadata and numeric inverse attachment,
 stays active.
+
+[Fingerprint preparation](fingerprint-preparation.md) now connects the next
+source-only step for exact Upsert roots. Earlier statements about the dominant
+locked Checksum work describe 8889/ae3c; fitting/policy paths and global compilation
+remain open. No retained pointer cache or new public API is introduced.

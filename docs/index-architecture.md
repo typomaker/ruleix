@@ -166,3 +166,9 @@ Search behavior or new retained per-ID data is introduced by this primitive.
 partial lock-hold reduction, private COW normalization and the still-open final
 Search/dirty-metadata/inverse-column gates. Snapshot normalization clones only a
 private destination header; it never marks a published source while readers run.
+
+[Transaction-local fingerprint preparation](fingerprint-preparation.md) now
+computes large native checksums before the Search write lock and supplies the
+existing interner without retaining an Index cache. Slot compaction invalidates
+it; MemoryLimit roots and Sync stay explicitly coarse pending revision/dirty
+integration. Global compilation remains locked and final acceptance stays open.

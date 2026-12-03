@@ -16,7 +16,7 @@ type equalityMutationEntry[K comparable] struct {
 // Read-only preparation keeps only changed posting payloads and numeric/small
 // dictionary metadata. It never clones the complete equality dictionary.
 func prepareEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring.Bitmap,
-	added map[K][]uint32, addedKeys []K,
+	added map[K][]uint32, addedKeys []K, collect ...func(*roaring.Bitmap),
 ) func() func() {
 	var journal []equalityMutationEntry[K]
 	changed := make(map[K]struct{})
@@ -51,6 +51,9 @@ func prepareEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring
 			}
 		}
 		entry.after.handle = entry.before.handle
+		for _, visit := range collect {
+			visit(entry.after.bits)
+		}
 		journal = append(journal, entry)
 	}
 	empty := make(map[K]struct{})
@@ -131,7 +134,9 @@ func unchangedEqualityMembership(current *equalitySet, removed *roaring.Bitmap, 
 	return count == unique.GetCardinality()
 }
 
-func prepareWildcardMutation(bits **roaring.Bitmap, removed *roaring.Bitmap, added []uint32) func() func() {
+func prepareWildcardMutation(bits **roaring.Bitmap, removed *roaring.Bitmap, added []uint32,
+	collect ...func(*roaring.Bitmap),
+) func() func() {
 	old := *bits
 	if unchangedEqualityMembership(&equalitySet{bits: old}, removed, added) {
 		return func() func() { return func() {} }
@@ -140,6 +145,9 @@ func prepareWildcardMutation(bits **roaring.Bitmap, removed *roaring.Bitmap, add
 	next.AndNot(removed)
 	for _, id := range added {
 		next.Add(id)
+	}
+	for _, visit := range collect {
+		visit(next)
 	}
 	return func() func() {
 		*bits = next
