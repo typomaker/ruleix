@@ -257,6 +257,15 @@ remain pending, and Search tail regressions remain under investigation.
 [Stable equality layouts](equality-layout-certificates.md) let exact prepared
 updates skip global handle preflight/application when all touched keys survive
 at their checked positions. A matching owner and valid inverse cache are
-required; any cache invalidation discards every temporary certificate. Key
-insertion, erasure and fitting retain full preflight. Functional, race and lint
-checks pass; paired performance validation remains open.
+required; any cache invalidation discards every temporary certificate. Precision
+fitting retains full preflight. The certificate checkpoint passed functional,
+race and lint checks; paired evidence is linked above.
+
+[Equality handle deltas](equality-handle-deltas.md) extend prepared layouts to
+key insertion, erasure and packing. Native erasure reports numeric relocations
+before publication; directory edits touch only retiring, moved and newly
+reserved handles. Free-directory compaction follows Search unlock. Cache or
+precision invalidation and slot compaction retain coarse rebinding. Functional,
+race and lint checks pass with 99% changed-line coverage. Three paired unique-key
+controls at 5M reduce mean publication hold from 245.080ms to 39.585us;
+concurrent Search and full dirty compiler gates remain open.

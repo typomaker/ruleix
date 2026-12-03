@@ -88,7 +88,11 @@ func planResolvedEqualityMutation[K comparable](i *equalityIndex[K], removed *ro
 			empty[entry.key] = struct{}{}
 		}
 	}
-	return equalityMutationPlan[K]{index: i, entries: journal, erase: prepareEqualityErasure(i, empty)}
+	var moves []equalityOffsetMove
+	erase := prepareEqualityErasure(i, empty, func(from, to uint32) {
+		moves = append(moves, equalityOffsetMove{from, to})
+	})
+	return equalityMutationPlan[K]{index: i, entries: journal, erase: erase, moves: moves}
 }
 
 func snapshotEqualitySet(source *equalitySet) equalitySet {

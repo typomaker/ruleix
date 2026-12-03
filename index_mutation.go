@@ -25,6 +25,7 @@ type indexMutation[C any] struct {
 	slots         uint64
 	inverse       *inverseMutationSource
 	stableLayouts map[postingOwnerKey]bool
+	handleDeltas  map[postingOwnerKey]postingHandleUpdate
 }
 
 func (m *indexMutation[C]) rollback() {
@@ -200,6 +201,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		ix.restorePostingHandles()
 		return err
 	}
+	handleUpdates = m.appendHandleDeltas(handleUpdates)
 	releaseMutablePreparation(next)
 	for uint64(len(ix.values)) < slots {
 		var zero ID
@@ -254,7 +256,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		// Precision changes and slot renaming keep their coarse final binding.
 		ix.publishPostingHandles(snapshots)
 	}
-	maintenance = ix.inverseAfterUpsert(m, added, len(pending), len(ix.values) != beforeCompaction)
+	maintenance = m.finishHandleDeltas(ix.inverseAfterUpsert(m, added, len(pending), len(ix.values) != beforeCompaction))
 	m.fingerprints = nil
 	return nil
 }

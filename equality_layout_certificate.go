@@ -34,7 +34,17 @@ func (m *indexMutation[C]) stablePostingLayouts() map[postingOwnerKey]bool {
 	if m.inverse == nil || !m.inverse.valid {
 		return nil
 	}
-	return m.stableLayouts
+	if len(m.handleDeltas) == 0 {
+		return m.stableLayouts
+	}
+	prepared := make(map[postingOwnerKey]bool, len(m.stableLayouts)+len(m.handleDeltas))
+	for key := range m.stableLayouts {
+		prepared[key] = true
+	}
+	for key := range m.handleDeltas {
+		prepared[key] = true
+	}
+	return prepared
 }
 
 func (r *eqRule[T, V, K]) equalityPostingOwner() postingOwnerKey {

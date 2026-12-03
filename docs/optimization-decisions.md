@@ -453,3 +453,18 @@ implementation under performance validation: preserve the handle directory for c
 layout-preserving exact patches instead of scanning and moving all handles.
 No speedup is attributed before paired measurements; insertion/deletion deltas
 and other global compiler dependencies remain unfinished.
+
+[Equality handle publication deltas](equality-handle-deltas.md) are under
+validation. They reuse native prepared erasure relocations and the mutation
+journal to preflight retire/move/reserve edits, avoiding complete handle scans
+for structural exact patches. Free-directory compaction is writer-only work
+after Search unlock. No measured improvement is claimed for this revision yet;
+its pending gates remain separate from frozen certificate-only measurements.
+
+Three paired structural replacement controls at 100k/1M/5M unique inline keys
+now establish mean hold 2.893ms/11.015us, 42.376ms/27.934us and
+245.080ms/39.585us, respectively. Total 5M Upsert remains 100.261ms because
+read-only map resolution stays outside publication. Functional (18.076s), race
+(174.635s), zero lint and 99/100 changed-line coverage pass. These focused
+controls contain no concurrent readers; broad Search/metadata/memory gates
+remain open and no complete redesign acceptance is claimed.

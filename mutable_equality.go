@@ -134,7 +134,7 @@ func (r *eqRule[T, V, K]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 	}
 	selected := selectEqualityOffsets(m, postingOwnerKey{node: r.nodeID}, &r.values)
 	plan := planSelectedEqualityMutation(&r.values, m.removed, added, keys, selected, m.changedFingerprint)
-	certifyEqualityLayout(m, postingOwnerKey{node: r.nodeID}, &r.values, r.quantizer.level, plan)
+	prepareEqualityHandleDelta(m, postingOwnerKey{node: r.nodeID}, &r.values, r.quantizer.level, plan)
 	// The universe is a membership sum, including wildcard/concrete overlap.
 	// Prepare its delta from touched sets before acquiring the Search lock.
 	total := r.equalityUniverseCardinality()
@@ -176,7 +176,7 @@ func (r *notRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 	}
 	selected := selectEqualityOffsets(m, postingOwnerKey{node: r.nodeID}, &r.values)
 	prepared := planSelectedEqualityMutation(&r.values, m.removed, added, keys, selected, m.changedFingerprint)
-	certifyEqualityLayout(m, postingOwnerKey{node: r.nodeID}, &r.values, 0, prepared)
+	prepareEqualityHandleDelta(m, postingOwnerKey{node: r.nodeID}, &r.values, 0, prepared)
 	plan := prepared.apply
 	return func() Rule[T] {
 		m.undo = append(m.undo, plan())

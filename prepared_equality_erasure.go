@@ -3,11 +3,19 @@ package ruleix
 // Resolve the keys of tail survivors during source-only preparation. Publishing
 // a small deletion must not range over the complete equality key map to find
 // those keys. No reverse key dictionary is retained between updates.
-func prepareEqualityErasure[K comparable](index *equalityIndex[K], empty map[K]struct{}) func() {
+func prepareEqualityErasure[K comparable](index *equalityIndex[K], empty map[K]struct{},
+	relocated ...func(uint32, uint32),
+) func() {
+	record := func(from, to uint32) {
+		for _, visit := range relocated {
+			visit(from, to)
+		}
+	}
 	if len(empty) == 0 {
 		return func() {}
 	}
 	if index.offsets == nil {
+		visitInlineErasureMoves(index, empty, record)
 		return func() { index.eraseKeys(empty) }
 	}
 	type move struct {
@@ -31,6 +39,7 @@ func prepareEqualityErasure[K comparable](index *equalityIndex[K], empty map[K]s
 			position++
 		}
 		moves = append(moves, move{key: key, from: offset, to: holes[position]})
+		record(offset, holes[position])
 		position++
 	}
 	return func() {
@@ -52,6 +61,18 @@ func prepareEqualityErasure[K comparable](index *equalityIndex[K], empty map[K]s
 			index.count = uint8(remaining)
 			index.offsets = nil
 			index.hint = 0
+		}
+	}
+}
+
+func visitInlineErasureMoves[K comparable](index *equalityIndex[K], empty map[K]struct{}, visit func(uint32, uint32)) {
+	var next uint32
+	for offset := range int(index.count) {
+		if _, drop := empty[index.keys[offset]]; !drop {
+			if uint32(offset) != next {
+				visit(uint32(offset), next)
+			}
+			next++
 		}
 	}
 }

@@ -17,7 +17,10 @@ type equalityMutationPlan[K comparable] struct {
 	entries []equalityMutationEntry[K]
 	erase   func()
 	numeric bool
+	moves   []equalityOffsetMove
 }
+
+type equalityOffsetMove struct{ from, to uint32 }
 
 func equalityMutationOffset[K comparable](index *equalityIndex[K], key K) (uint32, bool) {
 	if index.offsets != nil {

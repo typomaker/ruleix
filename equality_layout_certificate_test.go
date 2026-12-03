@@ -33,7 +33,8 @@ func TestEqualityLayoutCertificate(t *testing.T) {
 		_, _, m, err = ix.planUpsert(ids, constraints)
 		require.NoError(t, err)
 		m.prepare(ix.writeRoot)
-		require.False(t, m.stablePostingLayouts()[key])
+		require.False(t, m.stableLayouts[key])
+		require.Contains(t, m.handleDeltas, key)
 	}
 }
 

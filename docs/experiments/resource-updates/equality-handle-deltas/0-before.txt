@@ -1,0 +1,8 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkEqualityKeyReplacement/100000-4         	      20	   4665125 ns/op	   2893217 hold-ns/op	  102062 B/op	     136 allocs/op
+BenchmarkEqualityKeyReplacement/1000000-4        	      20	  63441275 ns/op	  41905081 hold-ns/op	  569135 B/op	     450 allocs/op
+BenchmarkEqualityKeyReplacement/5000000-4        	      20	 344464162 ns/op	 244547027 hold-ns/op	 2606775 B/op	    1801 allocs/op
+PASS
