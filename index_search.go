@@ -12,7 +12,7 @@ func (local *localContext[C, ID]) close() {
 		return
 	}
 	local.requireOpen()
-	index := local.index
+	index := local.index.searchOwner()
 	local.pool.resetLocal()
 	if local.observed {
 		index.observedLocals.Put(local.pool)

@@ -8,8 +8,8 @@ import (
 
 func (ix *Index[C, ID]) finishWriterPublication(maintenance *func(), prepared **bitmapSearchPreparation) {
 	ix.mu.Unlock()
-	// Offer readers awakened by Unlock a scheduling turn before writer-only
-	// cache maintenance. Search keeps its existing acquisition path.
+	// Yield before writer-only cache maintenance. Search already owns an
+	// immutable version and does not acquire this writer-state lock.
 	runtime.Gosched()
 	ix.retainLiveFingerprints(*prepared)
 	ix.retainBitmapSourceRegistry()

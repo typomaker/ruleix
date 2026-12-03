@@ -35,7 +35,7 @@ func (m *indexMutation[C]) rollback() {
 }
 
 // Policy and logical wrappers are small schema metadata. Postings are changed
-// in place with a journal of only the affected contents; no old index is kept.
+// through private affected payloads; readers can retain their previous pages.
 func (m *indexMutation[C]) visit(rule Rule[C]) Rule[C] {
 	if previous, ok := m.seen[rule]; ok {
 		return previous
@@ -243,7 +243,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	ix.compactSlots()
 	fingerprints := m.fingerprints
 	if ix.values.Len() != beforeCompaction {
-		fingerprints = nil // Slot renaming changes bitmap contents in place.
+		fingerprints = nil // Slot renaming replaces payloads and invalidates their fingerprints.
 	}
 	prepared = ix.prepareMutableSearch(fingerprints, m.sources)
 	if fingerprints != nil {

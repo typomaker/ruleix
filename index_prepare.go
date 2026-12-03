@@ -160,5 +160,8 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	if options.bitmapPreparation != nil {
 		*options.bitmapPreparation = prepared
 	}
+	if ix.mutable {
+		ix.published.Store(ix.captureReadView())
+	}
 	return ix, statistics, nil
 }

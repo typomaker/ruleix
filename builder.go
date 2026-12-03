@@ -25,6 +25,8 @@ type Index[C any, ID comparable] struct {
 	locals             sync.Pool
 	observedLocals     sync.Pool
 	localTelemetry     atomic.Uint64
+	readOwner          *Index[C, ID]
+	published          atomic.Pointer[Index[C, ID]]
 	localInspectors    [][]*inspectorRuntime
 	mu                 sync.RWMutex
 	mutable            bool

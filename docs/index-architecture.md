@@ -2,7 +2,7 @@
 
 Ruleix is a typed inverse index: a concrete query finds the unique external IDs
 whose stored constraints match it. The public lifecycle is now empty Build,
-in-place Upsert, and generation cleanup through Sync. The full contract is in
+mutable Upsert, and generation cleanup through Sync. The full contract is in
 [incremental synchronization](incremental-sync.md).
 
 ## Logical model
@@ -84,17 +84,20 @@ preserves existing destination elements, and returns whether this call added
 any matches. Different lengths panic before changing results. Empty batches
 return false. Caller destination arrays must not overlap.
 
-One RWMutex protects indexed data and metadata. Search holds a read lock across
-its entire batch and context cleanup. Upsert and Sync hold the writer lock.
-Writers are serialized; concurrent searches remain possible. Applications join
-loading workers before Sync when they intend one complete source generation.
+Search captures one atomically published immutable read view for the complete
+batch. Its execution/capability/exclusion edges point only to captured leaves,
+frozen ID/equality pages and immutable posting payloads. It does not acquire
+the native writer's RWMutex. Writers remain serialized; applications join loading
+workers before Sync to define a complete source generation. See
+[atomic Search publication](atomic-search-publication.md) for the candidate and
+its still-open performance/retained-memory gates.
 
 Every Search owns a private cache context recycled through sync.Pool. Cached
 query/results are reset before reuse. No public Local lifetime spans updates.
 Search chooses candidates, intersects/validates them, applies extracted
 exclusions, and materializes external IDs through the ordered value table.
 A single unobserved equality query with no stored wildcard reads its complete
-posting directly under the same read lock. Its request starts cold, so this
+posting directly from that captured version. Its request starts cold, so this
 avoids copying through scratch and a query cache that cannot be reused.
 See [batch search](search-batch.md).
 
@@ -143,8 +146,10 @@ latency from actual reader mutex wait. Resource masks and separate wildcard/
 posting locks are a [proposed follow-up](incremental-locking-plan.md), not current
 synchronization behavior.
 
-[Resource update implementation](resource-update-implementation.md) tracks the
-approved short-publication-lock redesign. Stable handle directories now track mutable
+The following checkpoints record the earlier RWMutex implementation; the
+owner-approved immutable amendment and current candidate supersede that lock
+target. [Resource update implementation](resource-update-implementation.md) tracks
+the original seven-stage redesign. Stable handle directories now track mutable
 postings; ordered keys are not duplicated and 64-bit equality tags use existing
 padding. See [identity integration](posting-identity-integration.md) for rollback
 and ownership. A writer mutex allows source validation before the Search lock;
@@ -299,15 +304,17 @@ replaces the common Search-lock target with atomically published shared versions
 Standalone [paged vectors](immutable-vector.md) and [key dictionaries](immutable-offsets.md)
 provide tested batch editing and pinned-version contracts.
 [Native paged storage](paged-native-integration.md) now holds external IDs and equality
-keys/postings; compaction rebinds private payloads. Atomic Search view integration
-is still pending. Current public Search continues to use RWMutex.
+keys/postings; compaction rebinds private payloads.
+[Atomic Search views](atomic-search-publication.md) now capture compiled graphs
+and freeze one version per public batch without the writer RWMutex.
 Ordered [alias binding](ordered-header-publication.md) detaches changed block/item
-headers and skips identical shared writes; bitmap-readiness provenance is still
-required before atomic Search publication. Remaining maintenance copies use
+headers and skips identical shared writes. Remaining maintenance copies use
 [source-only snapshots](source-only-maintenance.md) to avoid Roaring source-flag writes.
 New private afterimages seal ownership before installation; publication still
 uses [native/canonical readiness certificates](native-bitmap-readiness.md) to skip
 old ownership marking. Between packing/restoration preserves old headers, and
 ordered read views protect shared header arrays from fitting buffer recycling.
-Compiled read-graph capture and atomic Search publication remain pending.
+Compiled read-graph capture and atomic Search publication are integrated as a
+candidate; production-shaped Search, allocation, memory and reclamation gates
+remain open.
 The independent [single-wide cache experiment](single-wide-search.md) is parked.

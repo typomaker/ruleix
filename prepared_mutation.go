@@ -4,7 +4,7 @@ import "github.com/RoaringBitmap/roaring/v2"
 
 // Writers serialize preparation. Search may read the original leaves while
 // this builds touched posting payloads and private ordered block metadata.
-// Equality dictionaries are patched only when the Search write lock is held.
+// Native dictionaries receive prepared afterimages; readers keep frozen pages.
 func (m *indexMutation[C]) prepare(root Rule[C]) {
 	m.prepared = make(map[Rule[C]]func() Rule[C])
 	m.fingerprints = nil

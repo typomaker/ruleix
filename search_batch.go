@@ -10,8 +10,8 @@ import (
 // first-insertion ID order and existing destination elements. The outer slices
 // must have equal lengths; a mismatch panics before any result is changed.
 // Search returns whether this call appended any matches. Existing destination
-// contents do not count. Empty batches return false. Each call owns its context.
-// Callers must not concurrently mutate inputs
+// contents do not count. Empty batches return false. Each call reads one immutable version.
+// Search does not acquire the writer lock. Callers must not concurrently mutate inputs
 // or destinations, and destination backing arrays must not overlap.
 func (ix *Index[C, ID]) Search(conditions []C, found [][]ID) bool {
 	return ix.searchBatch(conditions, found, batchTyped, nil)
@@ -66,8 +66,7 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	if len(conditions) == 0 {
 		return false
 	}
-	ix.mu.RLock()
-	defer ix.mu.RUnlock()
+	ix = ix.currentReadView()
 	context := ix.batchContext()
 	local := &context
 	defer local.close()

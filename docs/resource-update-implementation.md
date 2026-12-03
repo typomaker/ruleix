@@ -1,6 +1,9 @@
 # Resource-aware mutable update implementation
 
-Status: active implementation of the owner-approved seven-stage plan. The
+Status: historical RWMutex plan/checkpoints within the active seven-stage goal.
+The owner-approved [immutable amendment](immutable-publication-plan.md) now leads
+to the [atomic publication candidate](atomic-search-publication.md). Remaining
+performance, memory and verification gates still apply. The
 baseline production revision is `dd8535132d532a516688cf55ad200aa58c49106a`.
 The [resource-locking proposal](incremental-locking-plan.md) remains useful for
 ownership hazards; this implementation first targets a short common publication

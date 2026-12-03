@@ -1,0 +1,85 @@
+# Atomic Search publication candidate
+
+The owner-approved [architecture amendment](immutable-publication-plan.md)
+replaces the common Search RWMutex with immutable shared versions. This candidate
+integrates publication into the public Build/Upsert/Sync and Search paths; it is
+not acceptance of the complete performance/memory goal.
+
+## Publication and capture
+
+Build prepares an empty native index and publishes its first read view. Each
+successful changed update completes validation, policy fitting, bitmap readiness
+and search compilation before publishing a new view with atomic.Pointer.Store.
+Errors keep the previous published pointer and generation. Writer serialization
+and native bookkeeping remain with the owner. Native registry owners are not
+replaced by cloned query leaves: dirty-source/class certificates still identify
+the actual native components.
+
+Search validates the outer slices and handles an empty batch before loading one
+published pointer. Every query and result in that call uses the same captured
+view. It does not reload the owner's newer version during planning, exclusions,
+materialization or context cleanup, and does not acquire the writer's RWMutex.
+An already-started Search can finish on the previous version after an update
+returns. Standard scratch pools, allocation and GC retain their own synchronization;
+this is removal of Search's writer-lock dependency, not a formal progress
+claim for every runtime operation used by Search.
+
+## Immutable graph and shared data
+
+One capture memo covers plain/observed roots, execution descriptors, planning and
+query-key capabilities, strict equality antonyms, exclusions and Inspector wrappers.
+All of their rule edges bind to captured leaves, preserving physical aliases.
+Finished All compilation scopes have immutable bitmap-ID tables; their providers
+are rebound. Between compact/small-bound arrays share immutable storage. Pending
+adaptive writer callbacks and ordered build/recycling state are not retained by
+query leaves. An Index read header is constructed field by field; used mutexes
+and sync.Pool values are never copied.
+
+External IDs and equality keys/postings use frozen paged roots. Writers copy only
+touched paths/pages and changed payloads, with existing coarse maintenance paths
+handled separately. Ordered read views mark shared arrays so fitting cannot
+clear/recycle a reader's headers. Canonical and native readiness certificates
+prevent ownership-flag writes to published Roaring objects. There is no retained
+raw constraint list or permanent second user-key dictionary.
+
+Read views share their owner's plain/observed context pools and telemetry sampling
+counter. Closing a context clears query results/plans, posting references and its
+Index handle before returning scratch to the owner's pool. Versions do not retain
+previous-version links. Active queries can retain changed old pages/payloads;
+large updates and compaction can overlap substantial old/new state, so no universal
+near-1x peak-memory bound is claimed.
+
+## Verification
+
+A controlled getter pauses Search after capture. Upsert completes and publishes
+while that getter remains paused; after release, both conditions still return
+results from the old version. Another check verifies validation errors preserve
+the published pointer and generation.
+
+Pinned-view tests cover all public rule families, strict complements, observed
+physical aliases, exclusions, root observation, small Between bounds and Lossy
+variants. A native writer deletes, compacts, inserts and clears while an old view
+continues searching its original data. Context tests verify shared pools and the
+64th/65th sampling transition across captures. A GC check keeps the actual recycled
+context strongly alive and verifies it retains neither the old compiled root nor
+its equality leaf. The first race-control fixture accidentally read mutable
+native diagnostic fields to choose observation mode; it was corrected to read the
+captured view before the final successful checks.
+
+Full normal tests pass (13.743s, root statement coverage 94.8%); changed
+executable-line coverage is 153/158 (96.84%). Compatible Go 1.26/v2.12.2 lint
+reports zero issues. The controlled publication/error tests pass (2.038s).
+The full race suite passes (175.219s for the root package). These are verification
+results, not comparable performance measurements.
+
+## Remaining acceptance work
+
+Freeze the candidate and compare it interleaved with the native paged RWMutex
+parent 424527a and the flat RWMutex baseline 0997375, retaining the original
+dd85351 controls. At 5M constraints measure patches 1/16/256 including replacement,
+deletion and unchanged data; public Search distributions/throughput and isolated
+paths; writer time; actual metadata, retained/peak memory and history reclamation.
+Update probes that previously attributed RLock intervals: public Search no longer
+has that interval. Profile adverse signals on matched binaries and mitigate them
+before acceptance. Persistent lookup/build cost signals and remaining global
+writer preparation must not be hidden by this functional milestone.

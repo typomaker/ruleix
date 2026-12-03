@@ -66,14 +66,18 @@ There is no transaction spanning the complete source traversal.
 
 ## Concurrent operations
 
-One Index RWMutex protects both indexed data and search metadata. Public Search
-holds RLock for its entire batch and releases its private context before
-unlocking. Changed Upsert and Sync take Lock. Unchanged unobserved, unlimited
-batches only mark writer-owned generations; see [unchanged Upsert](unchanged-upsert.md).
-Each search observes one consistent
-state, and each successful batch becomes visible as a unit.
+Public Search captures one immutable version with an atomic load for its entire
+batch. It does not acquire the writer's RWMutex or wait for Upsert/Sync. Writers
+prepare native replacements, freeze changed pages and publish a complete search
+graph with one atomic store. Active searches keep their old version; subsequent
+searches see the new one. Scratch contexts and telemetry are shared by the owner
+and reset before reuse. No full input/bitmap-data clone is retained. Changed
+pages/payloads can overlap while readers are active; large maintenance peaks
+still require measurement. See [atomic publication](atomic-search-publication.md)
+for the candidate's functional checks and outstanding performance gates.
 
-Getters and comparators must not reenter the same index while its lock is held.
+Getters and comparators must support concurrent calls. They must not recursively
+invoke Upsert or Sync on the same writer from those writer operations.
 Concurrent writers are allowed and serialized. Upsert chooses its generation
 inside the writer lock. For overlapping IDs, the last applied writer wins.
 Sync is not a worker barrier: applications must join source workers and check
@@ -119,8 +123,8 @@ once per distinct ID through the shared interner, rather than once per bound.
 
 Internal slots remain monotonically ordered between compactions. When slot
 count exceeds both 64 and twice the live ID count, an order-preserving rename
-packs live IDs. Bitmap objects are renamed one at a time; aliases receive the
-same rename in place. Old compiled wrappers are released first. The external
+packs live IDs. One replacement payload is built per old bitmap identity; aliases bind to that
+same replacement. Active read versions keep their original payloads. The external
 ID values and live/touched bitmaps are packed together. Per-ID constraint counts
 are retained only for Inspect. External IDs are resolved through a persistent
 `map[ID]uint32`. The batch
