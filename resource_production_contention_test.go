@@ -33,6 +33,10 @@ type resourcePublicationProbe interface {
 // Cumulative diagnostic hold at 100ms cadence: p50 2.228/1.376ms.
 // 3 pairs/1000 writes at 25ms: public Search p99 29.360/28.836ms;
 // p999 59.769/61.866ms. Wider acceptance stays open; docs/bitmap-preparation-reuse.md.
+// Ordered aggregate delta vs cbe3a52, same environment, 3 pairs: 100 isolated
+// writes p50 12.845/3.342ms, 6,286,666/820,739 B/op. At 1000 writes and
+// 25ms arrival spacing, Search p99 28.836/25.690ms, p999 65.012/55.575ms.
+// This reduces detached preparation; see docs/ordered-aggregate-deltas.md.
 // RULEIX_RESOURCE_INTERVAL overrides the default 25ms arrival spacing.
 func BenchmarkResourceProductionContention(b *testing.B) { benchmarkResourceProductionMatrix(b, false) }
 

@@ -213,3 +213,10 @@ from COW readiness, skips certified sources and records actual preparation in a
 publication-local context. Runtime rules never retain the context. Source cache
 records preserve the previous 16-byte value size; pruned native postings may
 retain a hash while their readiness flag stays false until preparation.
+
+[Ordered aggregate deltas](ordered-aggregate-deltas.md) derive a pruned block's
+aggregate by subtracting removed IDs from a detached copy of its previous
+aggregate. This is exact even when an ID occupies multiple values in the block.
+Single-value blocks retain posting sharing; additions and block layout keep the
+existing paths. This reduces preparation outside the common Search lock while
+leaving global runtime metadata compilation as unfinished redesign work.

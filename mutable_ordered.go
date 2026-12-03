@@ -65,7 +65,15 @@ func mutateOrdered[V any](
 		}
 		block.items = next
 		if changed {
-			block.bits = aggregateOrderedItems(next)
+			// Every occurrence of a removed ID was pruned above, so the
+			// aggregate changes by that same set difference. Avoid unioning
+			// all surviving postings merely to recover unchanged members.
+			if len(next) == 1 {
+				block.bits = next[0].bits
+			} else {
+				block.bits = snapshotPosting(block.bits)
+				block.bits.AndNot(removed)
+			}
 		}
 		out = append(out, block)
 	}

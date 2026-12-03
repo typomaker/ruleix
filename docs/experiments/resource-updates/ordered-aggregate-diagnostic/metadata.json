@@ -1,0 +1,9 @@
+{
+  "before_revision": "cbe3a52bce1c7ca1d75a329aadd09a0c58ad1730",
+  "after_production_diff": "diff --git a/mutable_ordered.go b/mutable_ordered.go\nindex d858f9e..e002957 100644\n--- a/mutable_ordered.go\n+++ b/mutable_ordered.go\n@@ -65,7 +65,15 @@ func mutateOrdered[V any](\n \t\t}\n \t\tblock.items = next\n \t\tif changed {\n-\t\t\tblock.bits = aggregateOrderedItems(next)\n+\t\t\t// Every occurrence of a removed ID was pruned above, so the\n+\t\t\t// aggregate changes by that same set difference. Avoid unioning\n+\t\t\t// all surviving postings merely to recover unchanged members.\n+\t\t\tif len(next) == 1 {\n+\t\t\t\tblock.bits = next[0].bits\n+\t\t\t} else {\n+\t\t\t\tblock.bits = snapshotPosting(block.bits)\n+\t\t\t\tblock.bits.AndNot(removed)\n+\t\t\t}\n \t\t}\n \t\tout = append(out, block)\n \t}\n",
+  "binaries": {
+    "before": "d9876c80ebc1014d7eac2fde608011f3575d0dbc1c480c10243d50547d88262a",
+    "after": "43df77f2d7527fda80b671ee297d77d6ee3d3748e63fdc1c2b4abf1307ff6837"
+  },
+  "caveat": "Counters use the test-only SearchOne kernel bridge, not the public concurrent Search measurement. Container statistics are native per-leaf totals; neither establishes latency equivalence."
+}

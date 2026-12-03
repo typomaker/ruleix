@@ -378,3 +378,18 @@ and released-input controls are recorded without substituting an easier gate.
 Full tests/race, focused final race, zero lint and 120/130 changed-line coverage
 pass. The remaining global metadata, ordered consumers and full-goal gates
 remain open; no Search regression is intentionally accepted.
+
+[Ordered aggregate deltas](ordered-aggregate-deltas.md) avoid unioning every
+surviving posting when complete ID removal is a block-level set difference.
+At 5M constraints/patch16, three matching-harness pairs reduce isolated Upsert
+p50 12.845/3.342ms and allocation 6,286,666/820,739 B/op. Three pairs of
+1,000 writes at 40Hz measure Search p99 28.836/25.690ms, p999
+65.012/55.575ms and throughput 432.7/466.2 calls/s. Profiles attribute the
+removed allocation to ordered aggregate reconstruction. This is detached
+preparation savings; it is not an additional writer-hold measurement. Full
+functional tests, zero lint and 6/6 changed-line coverage pass. Global dirty
+metadata, ordered inverse consumers and the complete goal gates remain open.
+Full race passes. Primed reader-only allocation and released-input live heap
+are materially unchanged; kept-input p50/p99/throughput differences remain
+under investigation with paired profiles, while released-input tails improve.
+Neither the latter nor contention improvement substitutes for that open gate.

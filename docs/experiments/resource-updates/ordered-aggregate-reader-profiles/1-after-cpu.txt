@@ -1,0 +1,38 @@
+File: ruleix-aggregate-prime-after.test
+Type: cpu
+Time: 2026-12-03 15:21:01 MSK
+Duration: 2.19s, Total samples = 5.74s (261.75%)
+Showing nodes accounting for 4.94s, 86.06% of 5.74s total
+Dropped 86 nodes (cum <= 0.03s)
+Showing top 30 nodes out of 162
+      flat  flat%   sum%        cum   cum%
+     1.30s 22.65% 22.65%      1.30s 22.65%  runtime.(*mspan).init
+     0.82s 14.29% 36.93%      0.82s 14.29%  github.com/RoaringBitmap/roaring/v2.union2by2
+     0.37s  6.45% 43.38%      0.37s  6.45%  runtime.usleep
+     0.33s  5.75% 49.13%      0.33s  5.75%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).loadData
+     0.23s  4.01% 53.14%      0.24s  4.18%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).iorArray
+     0.18s  3.14% 56.27%      0.18s  3.14%  runtime.memmove
+     0.17s  2.96% 59.23%      0.24s  4.18%  runtime.tryDeferToSpanScan
+     0.13s  2.26% 61.50%      0.60s 10.45%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).matchesChildID
+     0.13s  2.26% 63.76%      0.44s  7.67%  runtime.scanObject
+     0.10s  1.74% 65.51%      0.10s  1.74%  internal/runtime/atomic.(*UnsafePointer).StoreNoWB (inline)
+     0.10s  1.74% 67.25%      0.10s  1.74%  runtime.pthread_cond_signal
+     0.10s  1.74% 68.99%      0.20s  3.48%  runtime.setprofilebucket
+     0.09s  1.57% 70.56%      0.10s  1.74%  github.com/RoaringBitmap/roaring/v2.orCardSliceGo
+     0.08s  1.39% 71.95%      0.74s 12.89%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).collectValidatedCandidates.func1
+     0.07s  1.22% 73.17%      0.07s  1.22%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.07s  1.22% 74.39%      0.07s  1.22%  runtime.mmap
+     0.07s  1.22% 75.61%      0.21s  3.66%  runtime.pcvalue
+     0.07s  1.22% 76.83%      0.10s  1.74%  runtime.scanObjectsSmall
+     0.06s  1.05% 77.87%      0.14s  2.44%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int]).each
+     0.06s  1.05% 78.92%      0.06s  1.05%  runtime.typePointers.nextFast (inline)
+     0.05s  0.87% 79.79%      0.17s  2.96%  runtime.(*spanSet).push
+     0.05s  0.87% 80.66%      0.05s  0.87%  runtime.pthread_cond_wait
+     0.05s  0.87% 81.53%      0.05s  0.87%  runtime.readvarint (inline)
+     0.05s  0.87% 82.40%      0.10s  1.74%  runtime.step
+     0.04s   0.7% 83.10%      0.11s  1.92%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[3]int]).each
+     0.04s   0.7% 83.80%      0.04s   0.7%  runtime.madvise
+     0.04s   0.7% 84.49%      0.04s   0.7%  runtime.memclrNoHeapPointers
+     0.03s  0.52% 85.02%      0.03s  0.52%  github.com/RoaringBitmap/roaring/v2.(*runContainer16).searchRange
+     0.03s  0.52% 85.54%      0.06s  1.05%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.bool,go.shape.bool]).matchesID
+     0.03s  0.52% 86.06%      0.06s  1.05%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.[3]int]).walk

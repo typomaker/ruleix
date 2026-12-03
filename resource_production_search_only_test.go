@@ -19,6 +19,11 @@ import (
 // Select one exact default/nogc/released leaf per process; each lasts two seconds.
 // nogc is a bounded diagnostic, not a production recommendation or memory gate.
 // released keeps normal GC and drops fixture input after index construction.
+// Primed cbe3a52/aggregate delta, 3 pairs: kept-input p99 11.010/11.272ms,
+// released 8.126/7.471ms; allocation about 4.02MB/call on both. Kept-input
+// differences remain open; see docs/ordered-aggregate-deltas.md for exact controls.
+// RULEIX_RESOURCE_PRIME_UPDATES=1 publishes 32 patch16 replacements before
+// measurement, checking the post-update layout with no concurrent writer.
 // RULEIX_UPSERT_PROFILE optionally profiles only the reader window; use
 // -memprofilerate=16384 and subtract alloc-before from alloc-after.
 func BenchmarkResourceProductionSearchOnly(b *testing.B) {
@@ -36,6 +41,7 @@ func BenchmarkResourceProductionSearchOnly(b *testing.B) {
 					rows = append(rows, productionBenchmarkConstraint{})
 					ids = append(ids, probeID)
 					ix := buildResourceProductionIndex(b, rows, ids)
+					primeResourceProductionSearch(b, ix, rows, ids)
 					query := productionBenchmarkQuery(100)
 					query.customerUUID = &[16]byte{255}
 					expected := [][]productionBenchmarkID{nil}
