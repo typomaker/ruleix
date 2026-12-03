@@ -197,3 +197,8 @@ before key packing, so tail moves preserve their prepared after-images.
 equality postings by numeric membership. All native columns are maintained
 under writer serialization after Search publication; their integration and
 remaining dirty/ordered/keyless work are described separately.
+
+[Integrated inverse measurements](inverse-column-evidence.md) report actual
+whole-Index footprint and open Search/initial-fill investigations. Numeric
+[equality preparation](equality-numeric-preparation.md) avoids old-key map
+scans when all selected postings survive; erasure retains native packing.

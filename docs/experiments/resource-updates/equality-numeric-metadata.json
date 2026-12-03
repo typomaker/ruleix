@@ -1,0 +1,19 @@
+{
+  "before": "0842cdcd49597d51245337ab78135edc1ae8d06c",
+  "after": "before plus numeric equality preparation (same checkpoint as this document)",
+  "root_production_go_sha256_before": "e34d99bdd805021e456de208b402089a98cde91abbd7e294cf5070049b0d0403",
+  "root_production_go_sha256_after": "83bf36d0e4024d6902b87c0de2bb48d8d53c160cc6c965c134bf3984e479d91f",
+  "source_hash_method": "SHA256 sorted root production Go filename + NUL + bytes + NUL; comments included",
+  "environment": "Apple M1 Max 64 GiB, darwin/arm64, Go1.27.3",
+  "gomaxprocs": 1,
+  "benchtime": "200ms",
+  "pairs": 3,
+  "sequence": "before/after/after/before/before/after",
+  "command": "-test.run=^$ -test.bench=^BenchmarkSelectedEqualityPreparation$ -test.benchtime=200ms -test.benchmem",
+  "fixture": "two members/key, remove one member from one selected posting, no publication",
+  "notes": "Binary-only benchmark overlay identical on both revisions. Later comment-only source edits record results; no implementation difference.",
+  "binaries": {
+    "before": "aadfc8e40b633bfe210995d964ae3c4e46d119a619c930257aebc8e1729160c3",
+    "after": "e14825b61305833a1ac9530dd9b5a0b915209658461631440d833c7c4daed341"
+  }
+}

@@ -2,6 +2,8 @@ package ruleix_test
 
 import (
 	"fmt"
+	"math/rand/v2"
+	"os"
 	"runtime"
 	"runtime/debug"
 	"slices"
@@ -9,10 +11,11 @@ import (
 	"time"
 )
 
-// Three pairs at 5M: default p99 9.437/10.486ms; nogc 6.947/6.685ms;
-// released input 7.471/7.340ms, live heap 304.845MB vs 1714.194MB kept.
-// Compare 4ef75ab/fc53938; see docs/fingerprint-preparation-evidence.md.
+// Three pairs be8ddaf/0842cdc, released: regular p99 6.816/6.947ms,
+// shuffled 9.175/9.437ms; shuffled nogc 8.651/8.651ms. Search gates remain open.
+// See docs/inverse-column-evidence.md for exact controls and live heap deltas.
 // M1 Max, Go1.27.3, GOMAXPROCS=4, RULEIX_RESOURCE_SIZE=5000000, -benchtime=1x.
+// RULEIX_RESOURCE_SHUFFLE=1 enables paired PCG(17,29) input shuffling.
 // Select one exact default/nogc/released leaf per process; each lasts two seconds.
 // nogc is a bounded diagnostic, not a production recommendation or memory gate.
 // released keeps normal GC and drops fixture input after index construction.
@@ -25,6 +28,7 @@ func BenchmarkResourceProductionSearchOnly(b *testing.B) {
 						b.Fatal("reader-only control requires -benchtime=1x")
 					}
 					rows, ids := productionBenchmarkDataN(size)
+					shuffleResourceProductionInput(rows, ids)
 					var probeID productionBenchmarkID
 					probeID[0] = 255
 					rows = append(rows, productionBenchmarkConstraint{})
@@ -68,4 +72,12 @@ func BenchmarkResourceProductionSearchOnly(b *testing.B) {
 			}
 		})
 	}
+}
+
+func shuffleResourceProductionInput(rows []productionBenchmarkConstraint, ids []productionBenchmarkID) {
+	if os.Getenv("RULEIX_RESOURCE_SHUFFLE") != "1" {
+		return
+	}
+	rng := rand.New(rand.NewPCG(17, 29))
+	rng.Shuffle(len(rows), func(i, j int) { rows[i], rows[j] = rows[j], rows[i]; ids[i], ids[j] = ids[j], ids[i] })
 }

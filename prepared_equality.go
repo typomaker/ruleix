@@ -22,6 +22,17 @@ func planEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring.Bi
 func planSelectedEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring.Bitmap,
 	added map[K][]uint32, addedKeys []K, selected map[uint32]struct{}, collect ...func(*roaring.Bitmap),
 ) equalityMutationPlan[K] {
+	if selected != nil {
+		if plan, ok := planNumericEqualityMutation(i, removed, added, addedKeys, selected, collect); ok {
+			return plan
+		}
+	}
+	return planResolvedEqualityMutation(i, removed, added, addedKeys, selected, collect...)
+}
+
+func planResolvedEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring.Bitmap,
+	added map[K][]uint32, addedKeys []K, selected map[uint32]struct{}, collect ...func(*roaring.Bitmap),
+) equalityMutationPlan[K] {
 	var journal []equalityMutationEntry[K]
 	changed := make(map[K]struct{})
 	var keys []K

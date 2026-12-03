@@ -339,3 +339,15 @@ eviction on projection/encoding failure or panic. Full tests/race, zero lint
 issues and 139/139 changed-line coverage pass. Actual integrated 5M footprint
 and performance remain unaccepted pending paired measurements. Keyless old
 handling, ordered selectors and incremental global metadata stay unfinished.
+
+[Numeric equality preparation](equality-numeric-preparation.md) removes the
+native key-map walk for surviving postings, including numeric rollback; erasure
+still resolves keys outside publication. A one-posting preparation control at
+1K/100K/1M keys changes from 10.501/840.842/10,283.413us to
+0.2160/0.2266/0.2092us, with 192/136 B and 5/3 allocations. This isolated
+result is not a whole-Upsert or lock-hold claim. Full tests/race, focused final
+race, lint and 64/64 changed-line coverage pass. Integrated inverse
+[evidence](inverse-column-evidence.md) records real Index memory: +2.536MB
+regular, +39.870MB shuffled at 5M constraints, and open Search/initial-fill
+investigations. No final performance acceptance or Search-regression allowance
+is implied. Ordered selection and dirty compilation remain active goal work.

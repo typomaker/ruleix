@@ -16,6 +16,7 @@ type equalityMutationPlan[K comparable] struct {
 	index   *equalityIndex[K]
 	entries []equalityMutationEntry[K]
 	erase   func()
+	numeric bool
 }
 
 func equalityMutationOffset[K comparable](index *equalityIndex[K], key K) (uint32, bool) {
@@ -56,22 +57,34 @@ func (p equalityMutationPlan[K]) apply() func() {
 			i.offsets = offsets
 		}
 	}
-	return func() {
-		inserted := make(map[K]struct{})
+	return p.rollback
+}
+
+func (p equalityMutationPlan[K]) rollback() {
+	i, journal := p.index, p.entries
+	inserted := make(map[K]struct{})
+	for _, entry := range journal {
+		if entry.existed {
+			if !p.numeric {
+				i.assign(entry.key, entry.before)
+			}
+		} else {
+			inserted[entry.key] = struct{}{}
+		}
+	}
+	i.eraseKeys(inserted)
+	if p.numeric {
 		for _, entry := range journal {
 			if entry.existed {
-				i.assign(entry.key, entry.before)
-			} else {
-				inserted[entry.key] = struct{}{}
+				i.sets[entry.offset] = entry.before
 			}
 		}
-		i.eraseKeys(inserted)
 	}
 }
 
-// Resolve only selected old keys during source-only preparation. This still
-// walks the native key map; a later numeric rollback plan can avoid resolving
-// non-erased keys. It never reads unrelated posting payloads or retains keys.
+// Resolve old keys only when erasure requires packing. Surviving-posting
+// plans use numeric offsets instead. This fallback does not read unrelated
+// posting payloads or retain a second key dictionary.
 func visitSelectedEqualityKeys[K comparable](index *equalityIndex[K], selected map[uint32]struct{}, visit func(K)) {
 	if len(selected) == 0 {
 		return

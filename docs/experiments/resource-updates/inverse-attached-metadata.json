@@ -1,0 +1,20 @@
+{
+  "before": "be8ddaf4235b157a6e62ef91763fdb51f655eb8e",
+  "after": "0842cdcd49597d51245337ab78135edc1ae8d06c",
+  "environment": "Apple M1 Max 64 GiB, darwin/arm64, Go1.27.3",
+  "gomaxprocs": 4,
+  "constraints": 5000000,
+  "memberships": 40152508,
+  "logical_postings": 1489,
+  "pairs": 3,
+  "sequence": "before/after/after/before/before/after",
+  "shuffle": "paired rows/IDs PCG(17,29)",
+  "input_retention": "memory keeps input alive; released reader drops input; nogc keeps input",
+  "notes": "Profiles are separate from timing; no concurrent heavy jobs during comparisons. Benchmark-only overlay adds optional writer-exclusive census and paired shuffle; no production API change. Initial comparisons require rechecks before acceptance.",
+  "binaries": {
+    "ruleix-inverse-baseline.test": "4dcb1d79d408fa5bc0a2c26d820b0e1eea287c2b38fe9ae11dc6f10999462cfd",
+    "ruleix-inverse-candidate.test": "90880a9987523fb0a0016dbb654bbac394325ef20c529991f1e2363246c47e00",
+    "ruleix-inverse-reader-before.test": "ac551970b33fc5c3f4540568b39aa9ab92e5a563762fc08b034babdd182f6cbc",
+    "ruleix-inverse-reader-after.test": "c70a0262bb755d439cb12fa2f57b45901ae6fe418dd32676b3bc826af36820c1"
+  }
+}
