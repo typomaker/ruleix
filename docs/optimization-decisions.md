@@ -393,3 +393,18 @@ Full race passes. Primed reader-only allocation and released-input live heap
 are materially unchanged; kept-input p50/p99/throughput differences remain
 under investigation with paired profiles, while released-input tails improve.
 Neither the latter nor contention improvement substitutes for that open gate.
+
+[Ordered inverse selection](ordered-inverse-selection.md) consumes existing
+numeric columns for ordered/Between/operator memberships, skips unrelated
+payload probes, and reuses successful exact handle preflight instead of matching
+all keys twice. No retained Index fields or raw constraint copies are added.
+[Search delay traces](search-writer-delay-trace.md) localize about 80% of the
+slowest 1% Search wall time to RLock acquisition, chiefly runnable delay after
+reader wakeup. A writer-only scheduling yield reduces that delay in both paired
+trace comparisons. Two public series improve p99/p999, but external CPU load
+varies and p50/extreme-tail controls remain open. No Search regression is
+intentionally accepted and the complete dirty-compilation goal remains active.
+Full tests (14.699s), race (161.367s), zero lint and combined 138/144 changed-line
+coverage pass. The diagnostic overlay is absent from production; normal Search
+retains its existing acquisition path. Quiet-environment and broad Search/
+memory/maintenance gates are still required.

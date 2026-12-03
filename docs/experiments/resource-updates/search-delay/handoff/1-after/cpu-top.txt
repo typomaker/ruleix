@@ -1,0 +1,33 @@
+File: ruleix-search-yield-trace.test
+Type: cpu
+Time: 2026-12-03 16:11:13 MSK
+Duration: 25.16s, Total samples = 62.77s (249.44%)
+Showing nodes accounting for 49.95s, 79.58% of 62.77s total
+Dropped 498 nodes (cum <= 0.31s)
+Showing top 25 nodes out of 181
+      flat  flat%   sum%        cum   cum%
+    13.12s 20.90% 20.90%     13.12s 20.90%  runtime.usleep
+     8.78s 13.99% 34.89%      8.78s 13.99%  github.com/RoaringBitmap/roaring/v2.union2by2
+     3.73s  5.94% 40.83%      3.73s  5.94%  runtime.pthread_cond_signal
+     3.19s  5.08% 45.91%      3.19s  5.08%  runtime.pthread_cond_wait
+     2.83s  4.51% 50.42%      2.83s  4.51%  runtime.madvise
+     2.68s  4.27% 54.69%      2.79s  4.44%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).loadData
+     2.23s  3.55% 58.24%      2.24s  3.57%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).iorArray
+     1.85s  2.95% 61.19%      2.49s  3.97%  runtime.tryDeferToSpanScan
+     1.57s  2.50% 63.69%      1.57s  2.50%  github.com/RoaringBitmap/roaring/v2.orCardSliceGo
+     1.34s  2.13% 65.83%      4.64s  7.39%  runtime.scanObject
+     0.98s  1.56% 67.39%      0.98s  1.56%  runtime.memmove
+     0.91s  1.45% 68.84%      5.12s  8.16%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).matchesChildID
+     0.90s  1.43% 70.27%      1.51s  2.41%  runtime.scanObjectsSmall
+     0.87s  1.39% 71.66%      0.87s  1.39%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.76s  1.21% 72.87%      0.76s  1.21%  runtime.(*mspan).init
+     0.59s  0.94% 73.81%      6.52s 10.39%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).collectValidatedCandidates.func1
+     0.50s   0.8% 74.61%      1.57s  2.50%  runtime.pcvalue
+     0.45s  0.72% 75.32%      0.59s  0.94%  runtime.step
+     0.44s   0.7% 76.02%      0.44s   0.7%  runtime.typePointers.nextFast (inline)
+     0.41s  0.65% 76.68%      0.43s  0.69%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Checksum
+     0.40s  0.64% 77.31%      5.54s  8.83%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).matchesValidatedCandidate
+     0.38s  0.61% 77.92%      0.39s  0.62%  runtime.nanotime1
+     0.35s  0.56% 78.48%         2s  3.19%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.35s  0.56% 79.03%      0.35s  0.56%  github.com/RoaringBitmap/roaring/v2.(*runContainer16).searchRange
+     0.34s  0.54% 79.58%      0.34s  0.54%  runtime.extractHeapBitsSmall

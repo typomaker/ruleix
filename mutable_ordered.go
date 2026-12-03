@@ -18,7 +18,14 @@ func mutateOrdered[V any](
 	index *orderedIndex[V], removed *roaring.Bitmap, added []orderedAddition[V],
 	dir direction, quantized bool,
 ) func() {
-	if unchangedOrdered(index, removed, added, dir, quantized) {
+	return mutateSelectedOrdered(index, removed, added, dir, quantized, nil)
+}
+
+func mutateSelectedOrdered[V any](
+	index *orderedIndex[V], removed *roaring.Bitmap, added []orderedAddition[V],
+	dir direction, quantized bool, selected *orderedMutationSelection,
+) func() {
+	if unchangedSelectedOrdered(index, removed, added, dir, quantized, selected) {
 		return func() {}
 	}
 	old := *index
@@ -28,55 +35,12 @@ func mutateOrdered[V any](
 	index.routing = orderedRouting{}
 	index.accountingValid = false
 	out := index.blocks[:0]
-	for _, block := range index.blocks {
-		if !block.bits.Intersects(removed) {
+	for bi, block := range index.blocks {
+		if pruneOrderedMutationBlock(index, &block, removed, selected, bi) {
 			out = append(out, block)
-			continue
 		}
-		if block.bits.AndCardinality(removed) == block.bits.GetCardinality() {
-			delete(index.singletons, block.items[0])
-			continue
-		}
-		if _, compact := index.singletons[block.items[0]]; compact {
-			index.pruneCompactBlock(&block, removed)
-			if len(block.items) != 0 {
-				out = append(out, block)
-			}
-			continue
-		}
-		items := slices.Clone(block.items)
-		next := items[:0]
-		changed := false
-		for _, item := range items {
-			if item.bits.Intersects(removed) {
-				changed = true
-				copyItem := *item
-				copyItem.bits = snapshotPosting(item.bits)
-				copyItem.bits.AndNot(removed)
-				item = &copyItem
-			}
-			if !item.bits.IsEmpty() {
-				next = append(next, item)
-			}
-		}
-		clear(items[len(next):])
-		if len(next) == 0 {
-			continue
-		}
-		block.items = next
-		if changed {
-			// Every occurrence of a removed ID was pruned above, so the
-			// aggregate changes by that same set difference. Avoid unioning
-			// all surviving postings merely to recover unchanged members.
-			if len(next) == 1 {
-				block.bits = next[0].bits
-			} else {
-				block.bits = snapshotPosting(block.bits)
-				block.bits.AndNot(removed)
-			}
-		}
-		out = append(out, block)
 	}
+
 	clear(index.blocks[len(out):])
 	index.blocks = out
 	if cap(index.blocks) > max(16, len(index.blocks)*4) {
@@ -163,7 +127,9 @@ func updateMutableOrdered[V any](index *orderedIndex[V], value V, id uint32,
 	return false
 }
 
-func (r *orderedRule[T, V]) mutate(m *indexMutation[T]) {
+func (r *orderedRule[T, V]) mutate(m *indexMutation[T]) { r.mutateSelected(m, nil) }
+
+func (r *orderedRule[T, V]) mutateSelected(m *indexMutation[T], selected *orderedMutationSelection) {
 	added := make([]orderedAddition[V], 0, len(m.added))
 	var wild []uint32
 	for _, entry := range m.added {
@@ -178,7 +144,7 @@ func (r *orderedRule[T, V]) mutate(m *indexMutation[T]) {
 		r.build.quantized = false
 	}
 	m.undo = append(m.undo, mutateWildcard(&r.wildcard, m.removed, wild),
-		mutateOrdered(&r.index, m.removed, added, r.dir, r.build != nil && r.build.quantized))
+		mutateSelectedOrdered(&r.index, m.removed, added, r.dir, r.build != nil && r.build.quantized, selected))
 	if r.build != nil && len(r.index.blocks) == 0 {
 		r.build.quantized = false
 	}
@@ -186,17 +152,25 @@ func (r *orderedRule[T, V]) mutate(m *indexMutation[T]) {
 	m.undo = append(m.undo, func() { r.build, r.index, r.rebuildBlocks = state, blocks, nil })
 }
 
-func (r *betweenRule[T, V]) mutate(m *indexMutation[T]) {
+func (r *betweenRule[T, V]) mutate(m *indexMutation[T]) { r.mutateSelected(m, nil, nil) }
+
+func (r *betweenRule[T, V]) mutateSelected(m *indexMutation[T],
+	fromSelection, untilSelection *orderedMutationSelection,
+) {
 	oldCompact := r.compact
 	m.undo = append(m.undo, func() { r.compact = oldCompact })
 	r.compact = nil
-	r.from.mutate(m)
-	r.until.mutate(m)
+	r.from.mutateSelected(m, fromSelection)
+	r.until.mutateSelected(m, untilSelection)
 	from, until := r.from, r.until
 	m.undo = append(m.undo, func() { r.from, r.until = from, until })
 }
 
 func (r *compareByRule[T, V]) mutate(m *indexMutation[T]) {
+	r.mutateSelected(m, [5]*orderedMutationSelection{})
+}
+
+func (r *compareByRule[T, V]) mutateSelected(m *indexMutation[T], selected [5]*orderedMutationSelection) {
 	var added [5][]orderedAddition[V]
 	var wild []uint32
 	for _, entry := range m.added {
@@ -233,8 +207,8 @@ func (r *compareByRule[T, V]) mutate(m *indexMutation[T]) {
 				r.equalityLookup = exactOrderedEquality[V]
 			}
 		}
-		undos = append(undos, mutateOrdered(index, m.removed, added[op],
-			compareByDirection(Operator(op)), r.build != nil && r.build.quantized[op]))
+		undos = append(undos, mutateSelectedOrdered(index, m.removed, added[op],
+			compareByDirection(Operator(op)), r.build != nil && r.build.quantized[op], selected[op]))
 		if r.build != nil && len(index.blocks) == 0 {
 			r.build.quantized[op] = false
 			if Operator(op) == OperatorEQ {

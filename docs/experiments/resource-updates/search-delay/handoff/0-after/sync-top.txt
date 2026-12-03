@@ -1,0 +1,20 @@
+File: ruleix-search-yield-trace.test
+Type: delay
+Showing nodes accounting for 61s, 100% of 61.03s total
+Dropped 39 nodes (cum <= 0.31s)
+      flat  flat%   sum%        cum   cum%
+    49.02s 80.32% 80.32%     49.02s 80.32%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.struct { github.com/typomaker/ruleix.uuid [16]uint8; github.com/typomaker/ruleix.ab [2]string; github.com/typomaker/ruleix.version github.com/typomaker/ruleix.composite·38; github.com/typomaker/ruleix.from time.Time; github.com/typomaker/ruleix.until time.Time; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+     7.29s 11.94% 92.26%      7.29s 11.94%  sync.(*RWMutex).RLock
+     4.70s  7.70%   100%      4.70s  7.70%  github.com/typomaker/ruleix.collectStreamingFitCandidates[go.shape.struct { github.com/typomaker/ruleix.value [16]uint8; github.com/typomaker/ruleix.present bool }]
+         0     0%   100%      7.29s 11.95%  github.com/typomaker/ruleix.(*Index[...]).Search
+         0     0%   100%      4.70s  7.70%  github.com/typomaker/ruleix.(*Index[...]).Upsert
+         0     0%   100%      7.29s 11.95%  github.com/typomaker/ruleix.(*Index[...]).searchBatch
+         0     0%   100%      4.71s  7.71%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.value github.com/typomaker/ruleix.fixtureStruct; github.com/typomaker/ruleix.present bool }]).newState
+         0     0%   100%     24.94s 40.87%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix.name string; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.operator github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.namePresent bool; github.com/typomaker/ruleix.valuePresent bool; github.com/typomaker/ruleix.fromPresent bool; github.com/typomaker/ruleix.untilPresent bool; github.com/typomaker/ruleix.operatorPresent bool },go.shape.int]).filterCandidates
+         0     0%   100%     24.08s 39.46%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix.name string; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.operator github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.namePresent bool; github.com/typomaker/ruleix.valuePresent bool; github.com/typomaker/ruleix.fromPresent bool; github.com/typomaker/ruleix.untilPresent bool; github.com/typomaker/ruleix.operatorPresent bool },go.shape.int]).searchBitmaps
+         0     0%   100%      4.71s  7.71%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.struct { github.com/typomaker/ruleix.flag bool; github.com/typomaker/ruleix.code int32; github.com/typomaker/ruleix.name string }]).replace
+         0     0%   100%     49.02s 80.32%  github.com/typomaker/ruleix.quantizationLevels[go.shape.string].key
+         0     0%   100%      4.71s  7.71%  github.com/typomaker/ruleix_test.benchmarkResourceProductionMatrix.func1.1
+         0     0%   100%      4.71s  7.71%  github.com/typomaker/ruleix_test.benchmarkResourceProductionUpdate
+         0     0%   100%      4.70s  7.70%  github.com/typomaker/ruleix_test.runResourceProductionUpdates
+         0     0%   100%      7.29s 11.95%  github.com/typomaker/ruleix_test.startResourceProductionReaders.func1

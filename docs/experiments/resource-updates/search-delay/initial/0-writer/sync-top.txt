@@ -1,0 +1,20 @@
+File: ruleix-search-delay-trace.test
+Type: delay
+Showing nodes accounting for 60.05s, 100% of 60.07s total
+Dropped 76 nodes (cum <= 0.30s)
+      flat  flat%   sum%        cum   cum%
+    49.10s 81.74% 81.74%     49.10s 81.74%  runtime.chanrecv1
+     6.28s 10.46% 92.20%      6.28s 10.46%  sync.(*RWMutex).RLock
+     4.67s  7.77%   100%      4.67s  7.77%  sync.(*RWMutex).Lock
+         0     0%   100%      6.29s 10.47%  github.com/typomaker/ruleix.(*Index[...]).Search
+         0     0%   100%      4.67s  7.77%  github.com/typomaker/ruleix.(*Index[...]).Upsert
+         0     0%   100%      6.29s 10.47%  github.com/typomaker/ruleix.(*Index[...]).searchBatch
+         0     0%   100%      4.67s  7.78%  github.com/typomaker/ruleix_test.benchmarkResourceProductionMatrix.func1.1
+         0     0%   100%      4.67s  7.78%  github.com/typomaker/ruleix_test.benchmarkResourceProductionUpdate
+         0     0%   100%      4.67s  7.77%  github.com/typomaker/ruleix_test.runResourceProductionUpdates
+         0     0%   100%      6.29s 10.47%  github.com/typomaker/ruleix_test.startResourceProductionReaders.func1
+         0     0%   100%     24.16s 40.22%  runtime.(*traceAdvancerState).start.func1
+         0     0%   100%     49.10s 81.74%  runtime.(*wakeableSleep).sleep
+         0     0%   100%     24.94s 41.53%  runtime.traceStartReadCPU.func1
+         0     0%   100%      4.67s  7.78%  testing.(*B).launch
+         0     0%   100%      4.67s  7.78%  testing.(*B).runN

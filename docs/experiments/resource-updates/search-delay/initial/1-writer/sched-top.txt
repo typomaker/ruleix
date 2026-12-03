@@ -1,0 +1,31 @@
+File: ruleix-search-delay-trace.test
+Type: delay
+Showing nodes accounting for 3998241.01us, 87.14% of 4588046.67us total
+Dropped 249 nodes (cum <= 22940.23us)
+Showing top 25 nodes out of 54
+      flat  flat%   sum%        cum   cum%
+3541573.99us 77.19% 77.19% 3541573.99us 77.19%  sync.(*RWMutex).Unlock
+169171.20us  3.69% 80.88% 169171.20us  3.69%  runtime.goschedIfBusy
+111548.93us  2.43% 83.31% 111548.93us  2.43%  runtime.systemstack_switch
+55777.98us  1.22% 84.53% 65628.35us  1.43%  runtime.gcStart
+43545.54us  0.95% 85.47% 43545.54us  0.95%  sync.(*Mutex).Unlock
+36340.93us  0.79% 86.27% 131314.30us  2.86%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+28327.50us  0.62% 86.88% 28328.33us  0.62%  runtime.gcTrigger.test
+ 6112.64us  0.13% 87.02% 22230.08us  0.48%  github.com/typomaker/ruleix.(*allRule[...]).matchesValidatedCandidate
+ 2835.14us 0.062% 87.08% 138805.18us  3.03%  github.com/typomaker/ruleix.(*orderedIndex[...]).walk
+ 1547.78us 0.034% 87.11% 29733.63us  0.65%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).toBitmapContainer
+  492.93us 0.011% 87.12% 25706.81us  0.56%  github.com/typomaker/ruleix.(*allRule[...]).collectValidatedCandidates.func1
+  446.85us 0.0097% 87.13% 132484.43us  2.89%  runtime.makeslice
+  215.94us 0.0047% 87.14% 236987.46us  5.17%  github.com/typomaker/ruleix.(*allRule[...]).intersectRankedInOrderObserved
+  195.84us 0.0043% 87.14% 93908.36us  2.05%  runtime.mallocgcSmallNoscan
+   44.86us 0.00098% 87.14% 266576.57us  5.81%  github.com/typomaker/ruleix.(*Index[...]).searchBatch
+   23.87us 0.00052% 87.14% 135006.02us  2.94%  runtime.mallocgc
+   17.28us 0.00038% 87.14% 91500.16us  1.99%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+    8.58us 0.00019% 87.14% 237938.38us  5.19%  github.com/typomaker/ruleix.(*Index[...]).searchSingle
+    7.94us 0.00017% 87.14% 43553.47us  0.95%  sync.(*Pool).Put
+    4.67us 0.0001% 87.14% 27718.34us   0.6%  github.com/typomaker/ruleix.(*bitmapPool).put
+    0.64us 1.4e-05% 87.14% 25707.45us  0.56%  github.com/typomaker/ruleix.(*allRule[...]).collectValidatedCandidates
+         0     0% 87.14% 44796.81us  0.98%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndAny
+         0     0% 87.14% 25843.90us  0.56%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+         0     0% 87.14% 25843.90us  0.56%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1
+         0     0% 87.14% 155011.58us  3.38%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or

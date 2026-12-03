@@ -1,0 +1,31 @@
+File: ruleix-search-yield-trace.test
+Type: delay
+Showing nodes accounting for 3153828.21us, 83.84% of 3761724.60us total
+Dropped 256 nodes (cum <= 18808.62us)
+Showing top 25 nodes out of 60
+      flat  flat%   sum%        cum   cum%
+2437390.87us 64.79% 64.79% 2437410.77us 64.80%  gopkg.in/yaml%2ev3.yaml_emitter_emit_block_mapping_key
+155862.07us  4.14% 68.94% 155862.07us  4.14%  net.(*netFD).shutdown
+147777.68us  3.93% 72.87% 318814.04us  8.48%  github.com/typomaker/ruleix.appendScannedAllMatches[go.shape.struct { github.com/typomaker/ruleix.value bool; github.com/typomaker/ruleix.present bool },go.shape.int].func1
+104754.56us  2.78% 75.65% 104754.56us  2.78%  github.com/davecgh/go-spew/spew.(*formatState).format
+89933.38us  2.39% 78.04% 120213.38us  3.20%  math/big.nat.probablyPrimeLucas
+69909.07us  1.86% 79.90% 69920.79us  1.86%  math/big.nat.probablyPrimeMillerRabin
+43962.69us  1.17% 81.07% 2481524.96us 65.97%  github.com/typomaker/ruleix_test.buildFixture[go.shape.struct { github.com/typomaker/ruleix_test.group int; github.com/typomaker/ruleix_test.value int },go.shape.int]
+36287.04us  0.96% 82.03% 36287.04us  0.96%  github.com/davecgh/go-spew/spew.(*dumpState).indent
+19360.45us  0.51% 82.55% 19360.45us  0.51%  net.(*Resolver).goLookupIPCNAMEOrder
+   14992us   0.4% 82.95% 76452.15us  2.03%  github.com/typomaker/ruleix.stripInspectors[go.shape.struct { Activity *github.com/typomaker/ruleix_test.TimeRange; CustomerOrderCount *github.com/typomaker/ruleix_test.CustomerOrderCount; CustomerUUID *github.com/typomaker/ruleix_test.CustomerUUID; StoreUUID *github.com/typomaker/ruleix_test.StoreUUID; Platform *github.com/typomaker/ruleix_test.Platform; DBS *github.com/typomaker/ruleix_test.DBS; MarketType *github.com/typomaker/ruleix_test.MarketType; ABTest *github.com/typomaker/ruleix_test.ABTest }]
+13448.58us  0.36% 83.30% 67980.29us  1.81%  github.com/typomaker/ruleix.finishIndex[go.shape.struct { github.com/typomaker/ruleix_test.group int; github.com/typomaker/ruleix_test.value int },go.shape.int]
+12570.24us  0.33% 83.64% 56802.11us  1.51%  github.com/typomaker/ruleix.unwrapStreamingAdaptiveLeaves[go.shape.struct { github.com/typomaker/ruleix_test.group int; github.com/typomaker/ruleix_test.value int }]
+ 4602.69us  0.12% 83.76% 70088.13us  1.86%  github.com/typomaker/ruleix.refreshStreamingInspectionDetails[go.shape.struct { Activity *github.com/typomaker/ruleix_test.TimeRange; CustomerOrderCount *github.com/typomaker/ruleix_test.CustomerOrderCount; CustomerUUID *github.com/typomaker/ruleix_test.CustomerUUID; StoreUUID *github.com/typomaker/ruleix_test.StoreUUID; Platform *github.com/typomaker/ruleix_test.Platform; DBS *github.com/typomaker/ruleix_test.DBS; MarketType *github.com/typomaker/ruleix_test.MarketType; ABTest *github.com/typomaker/ruleix_test.ABTest }]
+ 2371.65us 0.063% 83.82% 325704.28us  8.66%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.from *int; github.com/typomaker/ruleix_test.until *int },go.shape.int]).searchBatchGroup
+  382.40us  0.01% 83.83% 161809.04us  4.30%  math/big.(*Int).Bit
+  128.06us 0.0034% 83.84% 322619.74us  8.58%  github.com/typomaker/ruleix.refreshStreamingLossyDetails[go.shape.struct { github.com/typomaker/ruleix.value go.shape.int8; github.com/typomaker/ruleix.present bool }]
+   36.35us 0.00097% 83.84% 370934.36us  9.86%  github.com/typomaker/ruleix.refreshStreamingInspectionDetails[go.shape.struct { github.com/typomaker/ruleix_test.group int; github.com/typomaker/ruleix_test.value int }]
+   26.50us 0.0007% 83.84% 17522.30us  0.47%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.value int; github.com/typomaker/ruleix_test.operator *github.com/typomaker/ruleix.Operator },go.shape.string]).Upsert
+   11.90us 0.00032% 83.84% 77325.76us  2.06%  github.com/typomaker/ruleix.fitStreamingAggregateTo[go.shape.struct { github.com/typomaker/ruleix_test.group int; github.com/typomaker/ruleix_test.value int }]
+   10.94us 0.00029% 83.84% 60686.78us  1.61%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.group int; github.com/typomaker/ruleix_test.value int },go.shape.int]).TestAttachedMembershipCensus
+    8.38us 0.00022% 83.84% 170247.37us  4.53%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.value github.com/typomaker/ruleix.fixtureStruct; github.com/typomaker/ruleix.present bool },go.shape.struct { github.com/typomaker/ruleix.flag bool; github.com/typomaker/ruleix.code int32; github.com/typomaker/ruleix.name string },go.shape.uint64]).prepareMutation.func4
+    0.70us 1.9e-05% 83.84% 33977.86us   0.9%  github.com/typomaker/ruleix.comparableValueBytes[go.shape.int]
+         0     0% 83.84% 27220.74us  0.72%  crypto/sha3.(*SHA3).Reset
+         0     0% 83.84% 69858.75us  1.86%  crypto/sha3.(*SHA3).Sum
+         0     0% 83.84% 165274.58us  4.39%  github.com/davecgh/go-spew/spew.(*ConfigState).Sdump

@@ -220,3 +220,12 @@ aggregate. This is exact even when an ID occupies multiple values in the block.
 Single-value blocks retain posting sharing; additions and block layout keep the
 existing paths. This reduces preparation outside the common Search lock while
 leaving global runtime metadata compilation as unfinished redesign work.
+
+[Ordered inverse selection](ordered-inverse-selection.md) resolves old memberships
+by numeric handle and block masks during detached preparation. Exact publication
+reuses its successful handle preflight; fitting/slot renaming rebind coarsely.
+After write unlock the serialized writer offers awakened readers a scheduling
+turn before writer-only cache maintenance. Search acquires its original RLock;
+no extra reader lock, old Index version or raw constraint store is introduced.
+[Trace evidence](search-writer-delay-trace.md) distinguishes lock acquisition,
+runnable delay and execution. Global dirty runtime compilation remains pending.

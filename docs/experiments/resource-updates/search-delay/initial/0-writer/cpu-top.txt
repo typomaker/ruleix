@@ -1,0 +1,33 @@
+File: ruleix-search-delay-trace.test
+Type: cpu
+Time: 2026-12-03 15:55:21 MSK
+Duration: 25.14s, Total samples = 62.20s (247.45%)
+Showing nodes accounting for 51.48s, 82.77% of 62.20s total
+Dropped 456 nodes (cum <= 0.31s)
+Showing top 25 nodes out of 177
+      flat  flat%   sum%        cum   cum%
+    14.74s 23.70% 23.70%     14.74s 23.70%  runtime.usleep
+     6.76s 10.87% 34.57%      6.76s 10.87%  github.com/RoaringBitmap/roaring/v2.union2by2
+     4.68s  7.52% 42.09%      4.68s  7.52%  runtime.pthread_cond_signal
+     3.78s  6.08% 48.17%      3.78s  6.08%  runtime.madvise
+     3.11s  5.00% 53.17%      3.11s  5.00%  runtime.pthread_cond_wait
+     2.30s  3.70% 56.86%         3s  4.82%  runtime.tryDeferToSpanScan
+     2.26s  3.63% 60.50%      2.33s  3.75%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).iorArray
+     2.17s  3.49% 63.99%      2.38s  3.83%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).loadData
+     1.53s  2.46% 66.45%      5.48s  8.81%  runtime.scanObject
+     1.43s  2.30% 68.75%      1.43s  2.30%  github.com/RoaringBitmap/roaring/v2.orCardSliceGo
+        1s  1.61% 70.35%         1s  1.61%  runtime.memmove
+     0.94s  1.51% 71.86%      1.51s  2.43%  runtime.scanObjectsSmall
+     0.79s  1.27% 73.14%      3.98s  6.40%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).matchesChildID
+     0.76s  1.22% 74.36%      0.77s  1.24%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.72s  1.16% 75.51%      0.85s  1.37%  runtime.(*fixalloc).alloc
+     0.62s     1% 76.51%      0.62s     1%  runtime.typePointers.nextFast (inline)
+     0.60s  0.96% 77.48%      0.60s  0.96%  runtime.(*mspan).init
+     0.50s   0.8% 78.28%      0.54s  0.87%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Checksum
+     0.45s  0.72% 79.00%      5.02s  8.07%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).collectValidatedCandidates.func1
+     0.45s  0.72% 79.73%      1.37s  2.20%  runtime.pcvalue
+     0.44s  0.71% 80.43%      0.44s  0.71%  runtime.(*gcBits).bytep
+     0.39s  0.63% 81.06%      4.38s  7.04%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).matchesValidatedCandidate
+     0.38s  0.61% 81.67%      0.40s  0.64%  runtime.nanotime1
+     0.36s  0.58% 82.25%      0.53s  0.85%  runtime.step
+     0.32s  0.51% 82.77%      0.32s  0.51%  runtime.asyncPreempt

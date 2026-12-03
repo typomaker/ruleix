@@ -1,0 +1,20 @@
+File: ruleix-search-delay-trace.test
+Type: delay
+Showing nodes accounting for 61.22s, 100% of 61.24s total
+Dropped 38 nodes (cum <= 0.31s)
+      flat  flat%   sum%        cum   cum%
+    48.99s 80.00% 80.00%     48.99s 80.00%  github.com/typomaker/ruleix.collectStreamingFitCandidates[go.shape.struct { github.com/typomaker/ruleix.name string; github.com/typomaker/ruleix.minimum int64; github.com/typomaker/ruleix.present bool }]
+     7.11s 11.61% 91.61%      7.11s 11.61%  sync.(*RWMutex).RLock
+     5.11s  8.35%   100%      5.11s  8.35%  github.com/typomaker/ruleix.(*indexMutation[go.shape.struct { github.com/typomaker/ruleix.value float64; github.com/typomaker/ruleix.present bool }]).visit
+         0     0%   100%      7.12s 11.62%  github.com/typomaker/ruleix.(*Index[...]).Search
+         0     0%   100%      5.11s  8.35%  github.com/typomaker/ruleix.(*Index[...]).Upsert
+         0     0%   100%      7.12s 11.62%  github.com/typomaker/ruleix.(*Index[...]).searchBatch
+         0     0%   100%     48.99s 80.00%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.value uint64; github.com/typomaker/ruleix.present bool }]).deduplicateEqualityResults
+         0     0%   100%      5.12s  8.36%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.value int8; github.com/typomaker/ruleix.present bool },go.shape.int8,go.shape.int8]).compactIDs
+         0     0%   100%      5.12s  8.36%  github.com/typomaker/ruleix.(*indexMutation[go.shape.struct { github.com/typomaker/ruleix.value int8; github.com/typomaker/ruleix.present bool }]).cacheFingerprint
+         0     0%   100%     24.15s 39.43%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.float64]).hydrateMergeBlocks
+         0     0%   100%     24.85s 40.57%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.float64]).pruneCompactBlock
+         0     0%   100%      5.12s  8.36%  github.com/typomaker/ruleix_test.benchmarkResourceProductionMatrix.func1.1
+         0     0%   100%      5.12s  8.36%  github.com/typomaker/ruleix_test.benchmarkResourceProductionUpdate
+         0     0%   100%      5.11s  8.35%  github.com/typomaker/ruleix_test.runResourceProductionUpdates
+         0     0%   100%      7.12s 11.62%  github.com/typomaker/ruleix_test.startResourceProductionReaders.func1

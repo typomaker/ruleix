@@ -7,10 +7,20 @@ import "github.com/RoaringBitmap/roaring/v2"
 func unchangedOrdered[V any](
 	index *orderedIndex[V], removed *roaring.Bitmap, added []orderedAddition[V], dir direction, quantized bool,
 ) bool {
+	return unchangedSelectedOrdered(index, removed, added, dir, quantized, nil)
+}
+
+func unchangedSelectedOrdered[V any](
+	index *orderedIndex[V], removed *roaring.Bitmap, added []orderedAddition[V], dir direction, quantized bool,
+	selected *orderedMutationSelection,
+) bool {
 	if removed.IsEmpty() {
 		return len(added) == 0
 	}
 	if len(added) == 0 {
+		if selected != nil {
+			return selected.memberships == 0
+		}
 		for _, block := range index.blocks {
 			if block.bits.Intersects(removed) {
 				return false
@@ -46,6 +56,9 @@ func unchangedOrdered[V any](
 			return false
 		}
 		pairs[membership{item, entry.id}] = struct{}{}
+	}
+	if selected != nil {
+		return selected.memberships == uint64(len(pairs))
 	}
 	return countOrderedMemberships(index, removed) == uint64(len(pairs))
 }

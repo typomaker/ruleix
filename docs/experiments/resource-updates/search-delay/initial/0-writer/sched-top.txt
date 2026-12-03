@@ -1,0 +1,31 @@
+File: ruleix-search-delay-trace.test
+Type: delay
+Showing nodes accounting for 4838293.65us, 89.59% of 5400262.23us total
+Dropped 242 nodes (cum <= 27001.31us)
+Showing top 25 nodes out of 51
+      flat  flat%   sum%        cum   cum%
+4451595.99us 82.43% 82.43% 4451595.99us 82.43%  sync.(*RWMutex).Unlock
+157010.94us  2.91% 85.34% 157010.94us  2.91%  runtime.goschedIfBusy
+56270.01us  1.04% 86.38% 56270.01us  1.04%  runtime.systemstack_switch
+53715.33us  0.99% 87.38% 65843.84us  1.22%  runtime.gcStart
+47685.25us  0.88% 88.26% 162876.03us  3.02%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+38205.31us  0.71% 88.97% 38205.31us  0.71%  sync.(*Mutex).Unlock
+27361.22us  0.51% 89.47% 27361.22us  0.51%  runtime.gcTrigger.test
+ 3517.31us 0.065% 89.54% 115090.24us  2.13%  runtime.makeslice
+ 1062.34us  0.02% 89.56% 168828.09us  3.13%  github.com/typomaker/ruleix.(*orderedIndex[...]).walk
+ 1055.87us  0.02% 89.58% 30019.84us  0.56%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).toBitmapContainer
+  685.82us 0.013% 89.59% 25145.98us  0.47%  github.com/typomaker/ruleix.(*allRule[...]).collectValidatedCandidates.func1
+   48.64us 0.0009% 89.59% 92676.93us  1.72%  runtime.mallocgcSmallNoscan
+   25.15us 0.00047% 89.59% 112202.88us  2.08%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+   25.02us 0.00046% 89.59% 25212.22us  0.47%  github.com/typomaker/ruleix.(*allRule[...]).validateCandidateBitmap
+   24.45us 0.00045% 89.59% 29796.22us  0.55%  github.com/typomaker/ruleix.visitPostingOwners[...].func1
+    3.46us 6.4e-05% 89.59% 225515.20us  4.18%  github.com/typomaker/ruleix.prepareRankedAllCandidates[...]
+    1.54us 2.8e-05% 89.59% 38206.85us  0.71%  sync.(*Pool).Put
+         0     0% 89.59% 42475.33us  0.79%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+         0     0% 89.59% 42475.33us  0.79%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1
+         0     0% 89.59% 167216.58us  3.10%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0% 89.59% 112202.88us  2.08%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0% 89.59% 42475.33us  0.79%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iterate
+         0     0% 89.59% 24890.11us  0.46%  github.com/RoaringBitmap/roaring/v2.newBitmapContainer
+         0     0% 89.59% 268942.26us  4.98%  github.com/typomaker/ruleix.(*Index[...]).Search
+         0     0% 89.59% 4482831.32us 83.01%  github.com/typomaker/ruleix.(*Index[...]).Upsert

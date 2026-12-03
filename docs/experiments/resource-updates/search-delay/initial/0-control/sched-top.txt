@@ -1,0 +1,31 @@
+File: ruleix-search-delay-trace.test
+Type: delay
+Showing nodes accounting for 473.80ms, 47.47% of 998.11ms total
+Dropped 108 nodes (cum <= 4.99ms)
+Showing top 25 nodes out of 85
+      flat  flat%   sum%        cum   cum%
+  164.98ms 16.53% 16.53%   164.98ms 16.53%  github.com/typomaker/ruleix.selectEqualityOffsets[go.shape.struct { github.com/typomaker/ruleix.value github.com/typomaker/ruleix.fixtureStruct; github.com/typomaker/ruleix.present bool },go.shape.uint64].func1
+   98.14ms  9.83% 26.36%    98.14ms  9.83%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value float64; github.com/typomaker/ruleix.present bool },go.shape.int]).TestResourceCensus.func1
+   71.72ms  7.19% 33.55%   143.18ms 14.34%  github.com/typomaker/ruleix.(*lossyRule[go.shape.struct { github.com/typomaker/ruleix.left *int; github.com/typomaker/ruleix.right *int }]).validate
+   34.71ms  3.48% 37.03%    34.71ms  3.48%  github.com/typomaker/ruleix.projectMembershipChanges[go.shape.struct { github.com/typomaker/ruleix.value github.com/typomaker/ruleix.fixtureNamedInt; github.com/typomaker/ruleix.present bool }].func1
+   17.59ms  1.76% 38.79%    17.59ms  1.76%  github.com/typomaker/ruleix.appendScannedAllMatches[go.shape.struct { github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.present bool },go.shape.int].func1
+   14.88ms  1.49% 40.28%    16.44ms  1.65%  github.com/typomaker/ruleix.(*betweenRule[...]).estimateSide
+   14.14ms  1.42% 41.70%    14.14ms  1.42%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix.uuid [16]uint8; github.com/typomaker/ruleix.ab [2]string; github.com/typomaker/ruleix.version github.com/typomaker/ruleix.composite·38; github.com/typomaker/ruleix.from time.Time; github.com/typomaker/ruleix.until time.Time; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).mutateSelected.func2
+   13.21ms  1.32% 43.02%    13.21ms  1.32%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.present bool },go.shape.int]).searchBatch.deferwrap1
+    6.13ms  0.61% 43.63%    29.30ms  2.94%  github.com/typomaker/ruleix.prepareRankedAllCandidates[go.shape.struct { github.com/typomaker/ruleix_test.country *string; github.com/typomaker/ruleix_test.minimum *int; github.com/typomaker/ruleix_test.excluded *string; github.com/typomaker/ruleix_test.operator *github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix_test.threshold *int }]
+    5.45ms  0.55% 44.18%     9.67ms  0.97%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.left *int; github.com/typomaker/ruleix.right *int },go.shape.int,go.shape.int]).prepareMutation
+    5.21ms  0.52% 44.70%    23.99ms  2.40%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.country *string; github.com/typomaker/ruleix_test.minimum *int; github.com/typomaker/ruleix_test.excluded *string; github.com/typomaker/ruleix_test.operator *github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix_test.threshold *int },go.shape.string]).search
+    5.10ms  0.51% 45.21%     5.10ms  0.51%  github.com/typomaker/ruleix.planPostingHandles[go.shape.struct { github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.present bool }].func1
+    4.41ms  0.44% 45.65%     4.41ms  0.44%  github.com/typomaker/ruleix.(*indexMutation[go.shape.struct { github.com/typomaker/ruleix.value uint64; github.com/typomaker/ruleix.present bool }]).prepare.func1
+    3.80ms  0.38% 46.03%     3.80ms  0.38%  github.com/typomaker/ruleix.(*streamingAdaptiveLeaf[github.com/typomaker/ruleix.syncConstraint]).cardinality
+    2.60ms  0.26% 46.30%     2.67ms  0.27%  github.com/typomaker/ruleix.finishIndex[go.shape.struct { github.com/typomaker/ruleix.left *int; github.com/typomaker/ruleix.right *int },go.shape.int]
+    2.60ms  0.26% 46.56%     3.41ms  0.34%  github.com/typomaker/ruleix.(*betweenRule[github.com/typomaker/ruleix_test.productionBenchmarkConstraint,time.Time]).withSmallBounds
+    1.88ms  0.19% 46.74%    39.48ms  3.96%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.missingA bool; github.com/typomaker/ruleix.missingB bool; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).prepareMutation
+    1.20ms  0.12% 46.86%     3.74ms  0.38%  github.com/typomaker/ruleix.(*inspectedRuntimeRule[go.shape.struct { github.com/typomaker/ruleix.left *int; github.com/typomaker/ruleix.right *int }]).lookupCachedBitmap
+    1.14ms  0.11% 46.98%    60.72ms  6.08%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.hasA bool },go.shape.int]).TestResourceCensus.func1
+    1.09ms  0.11% 47.09%     4.27ms  0.43%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8,go.shape.uint64]).newState
+    0.96ms 0.096% 47.18%     3.08ms  0.31%  github.com/typomaker/ruleix.(*orderedIndex[...]).walk
+    0.87ms 0.087% 47.27%     6.42ms  0.64%  github.com/typomaker/ruleix.(*eqRule[...]).matchesID
+    0.79ms 0.079% 47.35%    32.57ms  3.26%  github.com/typomaker/ruleix.(*indexMutation[go.shape.struct { github.com/typomaker/ruleix_test.operator *github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix_test.value int }]).visit
+    0.63ms 0.063% 47.41%    10.83ms  1.08%  github.com/typomaker/ruleix.(*compareByRule[...]).each
+    0.56ms 0.056% 47.47%    16.12ms  1.61%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.country *string; github.com/typomaker/ruleix_test.minimum *int; github.com/typomaker/ruleix_test.excluded *string; github.com/typomaker/ruleix_test.operator *github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix_test.threshold *int },go.shape.string]).searchBatch

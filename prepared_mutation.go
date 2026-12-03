@@ -38,7 +38,7 @@ func cloneOrderedMutationRule[T, V any](rule *orderedRule[T, V]) *orderedRule[T,
 func (r *orderedRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 	clone := cloneOrderedMutationRule(r)
 	scratch := &indexMutation[T]{removed: m.removed, added: m.added}
-	clone.mutate(scratch)
+	clone.mutateSelected(scratch, selectOrderedMemberships(m, postingOwnerKey{node: r.nodeID}, &r.index))
 	if orderedPayloadChanged(r, clone) {
 		m.changed = true
 		m.cacheRuleFingerprints(clone)
@@ -55,7 +55,9 @@ func (r *betweenRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] 
 	clone := *r
 	clone.from, clone.until = cloneOrderedMutationRule(r.from), cloneOrderedMutationRule(r.until)
 	scratch := &indexMutation[T]{removed: m.removed, added: m.added}
-	clone.mutate(scratch)
+	clone.mutateSelected(scratch,
+		selectOrderedMemberships(m, postingOwnerKey{node: r.nodeID}, &r.from.index),
+		selectOrderedMemberships(m, postingOwnerKey{node: r.nodeID, part: 1}, &r.until.index))
 	if orderedPayloadChanged(r.from, clone.from) || orderedPayloadChanged(r.until, clone.until) {
 		m.changed = true
 		m.cacheRuleFingerprints(&clone)
@@ -81,7 +83,11 @@ func (r *compareByRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T
 		}
 	}
 	scratch := &indexMutation[T]{removed: m.removed, added: m.added}
-	clone.mutate(scratch)
+	var selected [5]*orderedMutationSelection
+	for operator, index := range r.indexes {
+		selected[operator] = selectOrderedMemberships(m, postingOwnerKey{node: r.nodeID, part: uint8(operator)}, index)
+	}
+	clone.mutateSelected(scratch, selected)
 	changed := r.wildcard != clone.wildcard
 	for operator, before := range r.indexes {
 		changed = changed || orderedIndexChanged(before, clone.indexes[operator])

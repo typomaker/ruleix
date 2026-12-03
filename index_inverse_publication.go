@@ -1,9 +1,16 @@
 package ruleix
 
-import "github.com/RoaringBitmap/roaring/v2"
+import (
+	"runtime"
+
+	"github.com/RoaringBitmap/roaring/v2"
+)
 
 func (ix *Index[C, ID]) finishWriterPublication(maintenance *func(), prepared **bitmapSearchPreparation) {
 	ix.mu.Unlock()
+	// Offer readers awakened by Unlock a scheduling turn before writer-only
+	// cache maintenance. Search keeps its existing acquisition path.
+	runtime.Gosched()
 	ix.retainLiveFingerprints(*prepared)
 	if *maintenance != nil {
 		(*maintenance)()

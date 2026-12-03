@@ -69,6 +69,12 @@ func (ix *Index[C, ID]) publishPostingHandles(snapshots map[postingOwnerKey]any)
 	if err != nil {
 		panic(err) // Successful fitting and preflight already validated capacity.
 	}
+	ix.applyPostingHandleUpdates(updates)
+}
+
+// Exact publication preserves logical key positions after preflight. Reuse its
+// validated plan instead of repeating dictionary matching under the Search lock.
+func (ix *Index[C, ID]) applyPostingHandleUpdates(updates []postingHandleUpdate) {
 	if ix.postingOwners == nil {
 		ix.postingOwners = make(map[postingOwnerKey]*postingComponent)
 	}

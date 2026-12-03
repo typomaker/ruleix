@@ -1,0 +1,40 @@
+{
+  "binaries": {
+    "before": "0dc9dc75a453f88ef860b3e26b31ff4808995dc96ca3af4a234e70cd22b36bdb",
+    "after": "992b1f3dabeb066340021c153c4722b225d95ad984d28dafd55b45a448fc1656"
+  },
+  "change": "runtime.Gosched immediately after Search write unlock; no reader hot-path change",
+  "configuration": {
+    "GOMAXPROCS": 4,
+    "rows": 5000000,
+    "batch": 16,
+    "write_interval": "25ms",
+    "iterations": 1000,
+    "samples": 2,
+    "pre_window_forced_GCs": 2,
+    "prime_writes": 32
+  },
+  "external_load": "VirtualMachine CPU about 410% observed during preceding public series; ongoing ps samples archived separately. No unrelated process was stopped.",
+  "traces": {
+    "0-after": {
+      "trace_sha256": "4cc08f999e28f0baec2d2f126f9b5b1f488405a0fc8e3d3fa815ec4a42abe5d6",
+      "local_trace": "/tmp/ruleix-resource-evidence/search-yield/traces/0-after/trace.out",
+      "search_calls": 9767
+    },
+    "0-before": {
+      "trace_sha256": "19e718deaf477109a0cd3f56e97cda0b165fbcf64d3e1d6f48167147bb35a44f",
+      "local_trace": "/tmp/ruleix-resource-evidence/search-yield/traces/0-before/trace.out",
+      "search_calls": 9435
+    },
+    "1-after": {
+      "trace_sha256": "1a029f18bd506a9cb089fee18308f72fb7a240749afcab8657a7005597095731",
+      "local_trace": "/tmp/ruleix-resource-evidence/search-yield/traces/1-after/trace.out",
+      "search_calls": 9912
+    },
+    "1-before": {
+      "trace_sha256": "9ba5882c0ad454d63ceb3bf84cc7e5388c04e44147e84606b4d0e59efe854847",
+      "local_trace": "/tmp/ruleix-resource-evidence/search-yield/traces/1-before/trace.out",
+      "search_calls": 10339
+    }
+  }
+}

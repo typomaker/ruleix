@@ -1,0 +1,9 @@
+File: ruleix-search-delay-trace.test
+Type: delay
+Showing nodes accounting for 49.29s, 100% of 49.30s total
+Dropped 48 nodes (cum <= 0.25s)
+      flat  flat%   sum%        cum   cum%
+    49.29s   100%   100%     49.29s   100%  net.tcpConnWithoutReadFrom.WriteTo
+         0     0%   100%     49.29s   100%  github.com/google/uuid.init
+         0     0%   100%     24.93s 50.56%  github.com/typomaker/ruleix.(*costlyEstimateRule).search
+         0     0%   100%     24.37s 49.42%  github.com/typomaker/ruleix.TestAllOrdersCandidateValidationByRejectionPerCost

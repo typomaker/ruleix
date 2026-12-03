@@ -37,6 +37,10 @@ type resourcePublicationProbe interface {
 // writes p50 12.845/3.342ms, 6,286,666/820,739 B/op. At 1000 writes and
 // 25ms arrival spacing, Search p99 28.836/25.690ms, p999 65.012/55.575ms.
 // This reduces detached preparation; see docs/ordered-aggregate-deltas.md.
+// Writer handoff, same 5M/patch16 setup, 3 pairs/1000 writes: Search p99
+// 29.360/18.350ms, p999 55.575/34.603ms; achieved 40.03/39.78 writes/s.
+// External CPU load and open p50/extreme-tail controls are preserved in
+// docs/search-writer-delay-trace.md; this is not whole-goal acceptance.
 // RULEIX_RESOURCE_INTERVAL overrides the default 25ms arrival spacing.
 func BenchmarkResourceProductionContention(b *testing.B) { benchmarkResourceProductionMatrix(b, false) }
 

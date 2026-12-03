@@ -190,7 +190,8 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		ix.restorePostingHandles()
 		return err
 	}
-	if _, err := planPostingHandles(next, ix.postingOwners, snapshots); err != nil {
+	handleUpdates, err := planPostingHandles(next, ix.postingOwners, snapshots)
+	if err != nil {
 		m.rollback()
 		ix.restorePostingHandles()
 		return err
@@ -243,7 +244,12 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		fingerprints = nil // Slot renaming changes bitmap contents in place.
 	}
 	prepared = ix.prepareMutableSearch(fingerprints, m.sources)
-	ix.publishPostingHandles(snapshots)
+	if fingerprints != nil {
+		ix.applyPostingHandleUpdates(handleUpdates)
+	} else {
+		// Precision changes and slot renaming keep their coarse final binding.
+		ix.publishPostingHandles(snapshots)
+	}
 	maintenance = ix.inverseAfterUpsert(m, added, len(pending), len(ix.values) != beforeCompaction)
 	m.fingerprints = nil
 	return nil

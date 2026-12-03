@@ -1,0 +1,113 @@
+{
+  "search_total": {
+    "count": 9955,
+    "p50_ms": 6.29632,
+    "p99_ms": 26.872256,
+    "p999_ms": 80.9952,
+    "max_ms": 174.149696
+  },
+  "search_lock_wait": {
+    "count": 9955,
+    "p50_ms": 0.000192,
+    "p99_ms": 19.817088,
+    "p999_ms": 74.429952,
+    "max_ms": 166.307776
+  },
+  "search_execute": {
+    "count": 9955,
+    "p50_ms": 6.171008,
+    "p99_ms": 12.575744,
+    "p999_ms": 20.57728,
+    "max_ms": 34.964736
+  },
+  "writer_regions": {
+    "Writer.Prepare": {
+      "count": 1000,
+      "p50_ms": 2.032384,
+      "p99_ms": 4.100928,
+      "p999_ms": 13.283008,
+      "max_ms": 19.25856
+    },
+    "Writer.RWMutex": {
+      "count": 1000,
+      "p50_ms": 3.995136,
+      "p99_ms": 20.058048,
+      "p999_ms": 26.435136,
+      "max_ms": 27.48704
+    },
+    "Writer.Publish": {
+      "count": 1000,
+      "p50_ms": 1.414784,
+      "p99_ms": 2.4928,
+      "p999_ms": 4.7344,
+      "max_ms": 5.770496
+    },
+    "Writer.Maintenance": {
+      "count": 1000,
+      "p50_ms": 0.440576,
+      "p99_ms": 0.714816,
+      "p999_ms": 1.744,
+      "max_ms": 2.914624
+    }
+  },
+  "gc_stw_total_ms": 7.260032,
+  "parse_caveat": "Go Running is wall time in the Running state, not measured CPU time. GC assist/STW are overlapping labels, not additive categories. Diagnostic tracing perturbs performance.",
+  "all": {
+    "total_ns_mean_ms": 7.52348930718232,
+    "lock_wait_ns_mean_ms": 1.0796790908086389,
+    "execute_ns_mean_ms": 6.443124567252637,
+    "gc_assist_overlap_ns_mean_ms": 0.04355260381717729,
+    "stw_overlap_ns_mean_ms": 0.0019092958312405825,
+    "reader_wait_writer_wait_overlap_ns_mean_ms": 0.3230532311401306,
+    "reader_wait_publication_overlap_ns_mean_ms": 0.43499905072827727,
+    "count": 9955,
+    "lock_wait_share": 0.14350775906306135,
+    "execute_state_mean_ms": {
+      "Running": 6.4165631016574585,
+      "Runnable": 0.025967522350577598,
+      "Waiting": 0.0005939432446007031
+    },
+    "execute_wait_reason_mean_ms": {
+      "sync": 0.0005240413862380714,
+      "preempted": 6.346649924660974e-05,
+      "GC mark assist wait for work": 6.4353591160221e-06
+    },
+    "lock_state_mean_ms": {
+      "Running": 0.0013715959819186338,
+      "Waiting": 0.6311303891511802,
+      "Runnable": 0.4471771056755399
+    },
+    "lock_wait_reason_mean_ms": {
+      "sync": 0.6311302541436464,
+      "": 1.3500753390256153e-07
+    }
+  },
+  "slowest_1_percent": {
+    "total_ns_mean_ms": 42.14346686,
+    "lock_wait_ns_mean_ms": 33.51841985,
+    "execute_ns_mean_ms": 8.6234573,
+    "gc_assist_overlap_ns_mean_ms": 0.042381419999999996,
+    "stw_overlap_ns_mean_ms": 0.01563968,
+    "reader_wait_writer_wait_overlap_ns_mean_ms": 17.021648,
+    "reader_wait_publication_overlap_ns_mean_ms": 2.80103872,
+    "count": 100,
+    "lock_wait_share": 0.7953408285404643,
+    "execute_state_mean_ms": {
+      "Running": 8.31225154,
+      "Runnable": 0.30957503999999997,
+      "Waiting": 0.00163072
+    },
+    "execute_wait_reason_mean_ms": {
+      "sync": 0.00163072
+    },
+    "lock_state_mean_ms": {
+      "Running": 0.0042623800000000005,
+      "Waiting": 8.381565440000001,
+      "Runnable": 25.13259203
+    },
+    "lock_wait_reason_mean_ms": {
+      "sync": 8.38156096,
+      "": 4.48e-06
+    }
+  }
+}
