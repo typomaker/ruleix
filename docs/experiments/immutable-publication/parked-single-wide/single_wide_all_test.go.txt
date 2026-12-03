@@ -1,0 +1,65 @@
+package ruleix
+
+import (
+	"testing"
+
+	"github.com/stretchr/testify/require"
+)
+
+func wideSingleSchema() Rule[syncConstraint] {
+	children := make([]Rule[syncConstraint], 9)
+	for n := range children {
+		children[n] = Include(func(c syncConstraint) (int, bool) { return c.a + n, !c.missingA })
+	}
+	return All(children...)
+}
+
+func TestSingleWideAllMatchesCachedSearchAndRestoresNodeStorage(t *testing.T) {
+	ix, err := New[syncConstraint, int](wideSingleSchema()).Build()
+	require.NoError(t, err)
+	ids, rows := make([]int, 1024), make([][]syncConstraint, 1024)
+	for n := range ids {
+		ids[n] = n
+		rows[n] = []syncConstraint{{a: n % 3, missingA: n%7 == 0}}
+	}
+	require.NoError(t, ix.Upsert(ids, rows))
+	for _, query := range []syncConstraint{{a: 0}, {a: 1}, {a: 999}, {missingA: true}} {
+		local := ix.batchContext()
+		nodes := local.pool.local
+		var actual, expected []int
+		searchSingleWideAll(ix.root.(*allRule[syncConstraint]), ix.values, local.pool, ix.exclusions, query, &actual)
+		require.Same(t, &nodes[0], &local.pool.local[0])
+		ix.search(query, &expected, local.pool)
+		require.Equal(t, expected, actual)
+		local.close()
+		batched := make([][]int, 2)
+		ix.Search([]syncConstraint{query, query}, batched)
+		require.Equal(t, expected, batched[0])
+		require.Equal(t, expected, batched[1])
+	}
+}
+
+func TestSingleWideAllRestoresNodeStorageAfterGetterPanic(t *testing.T) {
+	panicGetter := false
+	children := make([]Rule[syncConstraint], 9)
+	for n := range children {
+		children[n] = Include(func(c syncConstraint) (int, bool) {
+			if panicGetter {
+				panic("test getter panic")
+			}
+			return c.a + n, true
+		})
+	}
+	ix, err := New[syncConstraint, int](All(children...)).Build()
+	require.NoError(t, err)
+	require.NoError(t, ix.Upsert([]int{1}, [][]syncConstraint{{{a: 1}}}))
+	local := ix.batchContext()
+	nodes := local.pool.local
+	panicGetter = true
+	require.Panics(t, func() {
+		var dst []int
+		searchSingleWideAll(ix.root.(*allRule[syncConstraint]), ix.values, local.pool, nil, syncConstraint{a: 1}, &dst)
+	})
+	require.Same(t, &nodes[0], &local.pool.local[0])
+	local.close()
+}

@@ -1,0 +1,14 @@
+package ruleix
+
+// A wide one-query request has no next query that can reuse Local admissions.
+// Keep its request-owned scratch pool, but avoid building cold node/result
+// caches. Small All groups retain their specialized candidate-mask path.
+func searchSingleWideAll[C any, ID comparable](root *allRule[C], values []ID,
+	pool *bitmapPool, exclusions []exclusionRule[C], value C, dst *[]ID,
+) {
+	nodes := pool.local
+	pool.local = nil
+	// Getter panics must not return a pool with its node storage disconnected.
+	defer func() { pool.local = nodes }()
+	searchAllMatches(root, values, pool, exclusions, value, dst, nil)
+}

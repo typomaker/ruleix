@@ -293,3 +293,10 @@ current class compilation and live cache filtering remain global dependencies.
 for unchanged native owners and assignment tokens. Changed scopes still compile
 in full. [Matched traces](dirty-source-search-profiles.md) distinguish publication,
 parked readers and runnable scheduling; the broad Search pause gate remains open.
+
+The owner-approved [immutable publication amendment](immutable-publication-plan.md)
+replaces the common Search-lock target with atomically published shared versions.
+Standalone [paged vectors](immutable-vector.md) and [key dictionaries](immutable-offsets.md)
+now provide tested batch editing and pinned-version contracts; native index/Search
+integration is still pending. Current public Search continues to use RWMutex.
+The independent [single-wide cache experiment](single-wide-search.md) is parked.
