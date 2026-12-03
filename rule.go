@@ -233,18 +233,7 @@ func removeExclusionRules[T any](rule Rule[T], universe *roaring.Bitmap) Rule[T]
 	}
 }
 
-func prepareRuleSearch[T any](rule Rule[T]) {
-	if finalizer, ok := any(rule).(buildFinalizer); ok {
-		finalizer.finalizeBuild()
-	}
-	if observed, ok := rule.(*inspectedRuntimeRule[T]); ok {
-		prepareRuleSearch(observed.child)
-		return
-	}
-	if preparer, ok := rule.(ruleSearchPreparer); ok {
-		preparer.prepareSearch()
-	}
-}
+func prepareRuleSearch[T any](rule Rule[T]) { prepareRuleSearchWith(rule, nil) }
 
 // prepareBitmapForSearch enables cheap sharing of immutable posting-list
 // containers. Clone marks every existing container copy-on-write up front;
@@ -277,8 +266,11 @@ func (r *matchAllRule[T]) search(_ T, dst *roaring.Bitmap, _ *bitmapPool)      {
 func (*matchAllRule[T]) exclude(T, *roaring.Bitmap, *bitmapPool)               {}
 func (*matchAllRule[T]) collectBuildStatistics([]nodeBuildStatistics)          {}
 func (*matchAllRule[T]) inspectionStrategy() string                            { return "match-all" }
-func (r *matchAllRule[T]) prepareSearch()                                      { prepareBitmapForSearch(r.bits) }
-func (r *matchAllRule[T]) internBitmaps(interner *bitmapInterner)              { interner.intern(&r.bits) }
+func (r *matchAllRule[T]) prepareSearch()                                      { r.prepareSearchWith(nil) }
+func (r *matchAllRule[T]) prepareSearchWith(prepared *bitmapSearchPreparation) {
+	prepareBitmapForSearchWith(r.bits, prepared)
+}
+func (r *matchAllRule[T]) internBitmaps(interner *bitmapInterner) { interner.intern(&r.bits) }
 
 func newMatchAllRule[T any](bits *roaring.Bitmap) Rule[T] {
 	return &matchAllRule[T]{bits: bits}

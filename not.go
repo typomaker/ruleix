@@ -83,9 +83,10 @@ func (r *notRule[T, V]) isExcluded(v T, id uint32) bool {
 	return set != nil && set.contains(id)
 }
 func (r *notRule[T, V]) hasExclusions() bool { return len(r.values.sets) != 0 }
-func (r *notRule[T, V]) prepareSearch() {
+func (r *notRule[T, V]) prepareSearch()      { r.prepareSearchWith(nil) }
+func (r *notRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 	for i := range r.values.sets {
-		r.values.sets[i].prepareSearch()
+		r.values.sets[i].prepareSearchWith(prepared)
 	}
 }
 func (r *notRule[T, V]) internBitmaps(interner *bitmapInterner) {

@@ -4,18 +4,17 @@ import "github.com/RoaringBitmap/roaring/v2"
 
 // Only the serialized writer reads this cache. Search neither reads it nor waits
 // for its reclamation. Retired sources and excess map capacity leave together.
-func (ix *Index[C, ID]) retainLiveFingerprints() {
-	previous := ix.sourceFingerprints
-	if previous == nil {
+func (ix *Index[C, ID]) retainLiveFingerprints(prepared *bitmapSearchPreparation) {
+	ix.sourceFingerprints = nil
+	if prepared == nil || prepared.fingerprints == nil {
 		return
 	}
-	ix.sourceFingerprints = nil
-	current := make(map[*roaring.Bitmap]bitmapFingerprint)
+	current := make(map[*roaring.Bitmap]bitmapSourceState)
 	_ = visitPostingOwners(ix.writeRoot, func(rule Rule[C]) error {
 		source := rule.(interface{ visitMutationBitmaps(func(*roaring.Bitmap)) })
 		source.visitMutationBitmaps(func(bits *roaring.Bitmap) {
-			if fingerprint, exists := previous[bits]; exists {
-				current[bits] = fingerprint
+			if fingerprint, exists := prepared.fingerprints[bits]; exists {
+				current[bits] = newBitmapSourceState(fingerprint, prepared.ready(bits))
 			}
 		})
 		return nil

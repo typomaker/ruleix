@@ -255,10 +255,9 @@ func (r *inspectedExclusionRule[T]) internBitmaps(interner *bitmapInterner) {
 		child.internBitmaps(interner)
 	}
 }
-func (r *inspectedExclusionRule[T]) prepareSearch() {
-	if child, ok := r.child.(ruleSearchPreparer); ok {
-		child.prepareSearch()
-	}
+func (r *inspectedExclusionRule[T]) prepareSearch() { r.prepareSearchWith(nil) }
+func (r *inspectedExclusionRule[T]) prepareSearchWith(prepared *bitmapSearchPreparation) {
+	prepareSearchObject(r.child, prepared)
 }
 
 func (*inspectedRuntimeRule[T]) rule() {}

@@ -16,4 +16,6 @@ type buildOptions struct {
 	observeWorkingUsage      func(usage, target uint64)
 	disableBetweenCompaction bool
 	preparedFingerprints     map[*roaring.Bitmap]bitmapFingerprint
+	preparedSources          map[*roaring.Bitmap]bitmapSourceState
+	bitmapPreparation        **bitmapSearchPreparation
 }

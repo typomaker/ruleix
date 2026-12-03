@@ -28,6 +28,11 @@ type resourcePublicationProbe interface {
 // Live hash cache, 3 pairs/100 writes, patch16: isolated p50 61.866/13.369ms;
 // busy Search p99 30.409/30.933ms at different achieved rates (14.35/40.10Hz).
 // See docs/live-fingerprint-cache.md; equal-cadence acceptance remains open.
+// Readiness reuse vs 655165a, M1 Max/Go1.27.3/GOMAXPROCS=4, 5M/patch16:
+// 3 pairs/100 isolated writes: p50 13.107/12.583ms, 10.46/6.29MB per write.
+// Cumulative diagnostic hold at 100ms cadence: p50 2.228/1.376ms.
+// 3 pairs/1000 writes at 25ms: public Search p99 29.360/28.836ms;
+// p999 59.769/61.866ms. Wider acceptance stays open; docs/bitmap-preparation-reuse.md.
 // RULEIX_RESOURCE_INTERVAL overrides the default 25ms arrival spacing.
 func BenchmarkResourceProductionContention(b *testing.B) { benchmarkResourceProductionMatrix(b, false) }
 
@@ -48,6 +53,7 @@ func benchmarkResourceProductionMatrix(b *testing.B, disableGC bool) {
 			rows = append(rows, productionBenchmarkConstraint{})
 			ids = append(ids, probeID)
 			ix := buildResourceProductionIndex(b, rows, ids)
+			releaseResourceProductionInput(&rows, &ids)
 			if disableGC {
 				runtime.GC()
 				runtime.GC()
@@ -82,6 +88,8 @@ func benchmarkResourceProductionUpdate(b *testing.B,
 	batch int, operation string, readers bool,
 ) {
 	b.Helper()
+	var fixtureMemory runtime.MemStats
+	runtime.ReadMemStats(&fixtureMemory)
 	reset := make([][]productionBenchmarkConstraint, 256)
 	for i := range reset {
 		reset[i] = rows[i : i+1]
@@ -133,6 +141,7 @@ func benchmarkResourceProductionUpdate(b *testing.B,
 	}
 	runtime.ReadMemStats(&afterMemory)
 	b.ReportMetric(float64(afterMemory.NumGC-beforeMemory.NumGC), "busy-gc-cycles")
+	b.ReportMetric(float64(fixtureMemory.HeapAlloc), "fixture-live-heap-B")
 	b.ReportMetric(float64(afterMemory.PauseTotalNs-beforeMemory.PauseTotalNs)/1000, "busy-gc-stop-total-us")
 	reportContentionReaders(b, "idle-search", idleStats, idleSeconds)
 	metrics := map[string]*contentionHistogram{"upsert": &updates, "write-wait": &waits, "write-hold": &holds}

@@ -80,7 +80,8 @@ func (i *orderedIndex[V]) buildStatistics() orderedBuildStatistics {
 	}
 	return statistics
 }
-func (i *orderedIndex[V]) prepareSearch() {
+func (i *orderedIndex[V]) prepareSearch() { i.prepareSearchWith(nil) }
+func (i *orderedIndex[V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 	i.prepareRouting()
 	i.blockPrefix = make([]uint64, len(i.blocks)+1)
 	for blockIndex := range i.blocks {
@@ -91,10 +92,10 @@ func (i *orderedIndex[V]) prepareSearch() {
 		if len(block.items) == 1 {
 			block.bits = block.items[0].bits
 		}
-		prepareBitmapForSearch(block.bits)
+		prepareBitmapForSearchWith(block.bits, prepared)
 		for _, item := range block.items {
 			if item.bits != nil && item.bits != block.bits {
-				prepareBitmapForSearch(item.bits)
+				prepareBitmapForSearchWith(item.bits, prepared)
 			}
 		}
 	}

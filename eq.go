@@ -244,11 +244,6 @@ func (s *equalitySet) contains(id uint32) bool {
 	return s.single == id
 }
 
-func (s *equalitySet) prepareSearch() {
-	if s.bits != nil {
-		prepareBitmapForSearch(s.bits)
-	}
-}
 func (s *equalitySet) internBitmaps(interner *bitmapInterner) {
 	if s.bits != nil {
 		s.source = interner.internSource(&s.bits)
@@ -463,35 +458,4 @@ func (r *eqRule[T, V, K]) optimize(total uint64) Rule[T] {
 }
 func (r *eqRule[T, V, K]) collectBuildStatistics(stats []nodeBuildStatistics) {
 	stats[r.nodeID].equalityValues = len(r.values.sets)
-}
-func (r *eqRule[T, V, K]) prepareSearch() {
-	prepareBitmapForSearch(r.wildcard)
-	for i := range r.values.sets {
-		r.values.sets[i].prepareSearch()
-	}
-}
-func (r *eqRule[T, V, K]) internBitmaps(interner *bitmapInterner) {
-	r.wildcardSource = interner.internSource(&r.wildcard)
-	for i := range r.values.sets {
-		r.values.sets[i].internBitmaps(interner)
-	}
-}
-func (r *eqRule[T, V, K]) equalitySourceCount() int { return 1 + len(r.values.sets) }
-func (r *eqRule[T, V, K]) visitEqualitySources(visit func(equalitySourcePair)) {
-	visit(equalitySourcePair{wildcard: r.wildcardSource})
-	for i := range r.values.sets {
-		set := r.values.sets[i]
-		if set.source != 0 {
-			visit(equalitySourcePair{wildcard: r.wildcardSource, posting: set.source})
-		}
-	}
-}
-func (r *eqRule[T, V, K]) assignEqualityClasses(classes map[equalitySourcePair]uint32) {
-	r.wildcardClass = classes[equalitySourcePair{wildcard: r.wildcardSource}]
-	for i := range r.values.sets {
-		set := &r.values.sets[i]
-		if set.source != 0 {
-			set.class = classes[equalitySourcePair{wildcard: r.wildcardSource, posting: set.source}]
-		}
-	}
 }

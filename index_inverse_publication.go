@@ -2,9 +2,9 @@ package ruleix
 
 import "github.com/RoaringBitmap/roaring/v2"
 
-func (ix *Index[C, ID]) finishWriterPublication(maintenance *func()) {
+func (ix *Index[C, ID]) finishWriterPublication(maintenance *func(), prepared **bitmapSearchPreparation) {
 	ix.mu.Unlock()
-	ix.retainLiveFingerprints()
+	ix.retainLiveFingerprints(*prepared)
 	if *maintenance != nil {
 		(*maintenance)()
 	}

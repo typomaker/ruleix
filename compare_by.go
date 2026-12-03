@@ -332,11 +332,12 @@ func (r *compareByRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics
 		}
 	}
 }
-func (r *compareByRule[T, V]) prepareSearch() {
-	prepareBitmapForSearch(r.wildcard)
+func (r *compareByRule[T, V]) prepareSearch() { r.prepareSearchWith(nil) }
+func (r *compareByRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
+	prepareBitmapForSearchWith(r.wildcard, prepared)
 	for _, index := range r.indexes {
 		if index != nil {
-			index.prepareSearch()
+			index.prepareSearchWith(prepared)
 			index.prepareRangeSearch()
 		}
 	}

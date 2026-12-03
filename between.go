@@ -263,10 +263,11 @@ func (r *betweenRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics) 
 	statistics.between[0] = r.from.index.buildStatistics()
 	statistics.between[1] = r.until.index.buildStatistics()
 }
-func (r *betweenRule[T, V]) prepareSearch() {
+func (r *betweenRule[T, V]) prepareSearch() { r.prepareSearchWith(nil) }
+func (r *betweenRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 	if r.compact == nil {
-		r.from.prepareSearch()
-		r.until.prepareSearch()
+		r.from.prepareSearchWith(prepared)
+		r.until.prepareSearchWith(prepared)
 	}
 }
 func (r *betweenRule[T, V]) internBitmaps(interner *bitmapInterner) {

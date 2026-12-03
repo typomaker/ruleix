@@ -20,6 +20,7 @@ type bitmapInterner struct {
 	// survive post-publication filtering, outside the Search lock.
 	fingerprints  map[*roaring.Bitmap]bitmapFingerprint
 	singletonRefs []uint32
+	preparation   *bitmapSearchPreparation
 }
 
 // Small postings are cheaper to hash directly and do not need cache entries.

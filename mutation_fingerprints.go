@@ -11,8 +11,8 @@ func (m *indexMutation[C]) cacheFingerprint(bitmap *roaring.Bitmap) {
 	if _, cached := m.fingerprints[bitmap]; cached {
 		return
 	}
-	if fingerprint, cached := m.sources[bitmap]; cached {
-		m.fingerprints[bitmap] = fingerprint
+	if source, cached := m.sources[bitmap]; cached {
+		m.fingerprints[bitmap] = source.fingerprint()
 		return
 	}
 	cardinality := bitmap.GetCardinality()

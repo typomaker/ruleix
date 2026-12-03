@@ -370,9 +370,10 @@ func (r *orderedRule[T, V]) optimize(total uint64) Rule[T] {
 func (r *orderedRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics) {
 	stats[r.nodeID].ordered = r.index.buildStatistics()
 }
-func (r *orderedRule[T, V]) prepareSearch() {
-	prepareBitmapForSearch(r.wildcard)
-	r.index.prepareSearch()
+func (r *orderedRule[T, V]) prepareSearch() { r.prepareSearchWith(nil) }
+func (r *orderedRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
+	prepareBitmapForSearchWith(r.wildcard, prepared)
+	r.index.prepareSearchWith(prepared)
 }
 func (r *orderedRule[T, V]) internBitmaps(interner *bitmapInterner) {
 	interner.intern(&r.wildcard)

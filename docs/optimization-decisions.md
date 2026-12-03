@@ -365,3 +365,16 @@ not establish added GC CPU as the cause of earlier tail differences. Locked
 bitmap preparation still repeats Roaring directory clones, about 4MB/update;
 contextual reuse is the next concrete publication target. Ordered selectors,
 global dirty metadata, initial-fill investigation and final gates stay open.
+
+[Bitmap preparation reuse](bitmap-preparation-reuse.md) skips only explicitly
+certified immutable sources, retaining hashes independently from COW readiness.
+Source records remain 16 bytes, including full 2^32 cardinality support. An
+optimized-out wildcard leaf revival test prevents treating a hash or root COW
+flag as a readiness certificate. Initial 5M/patch16 comparisons save about
+4.17MB and 12,093 allocations/update. Correct cumulative-counter diagnostics
+reduce contended hold p50 2.228/1.376ms and p99 4.325/1.573ms. Initial public
+kept-input Search tails remain under investigation; longer comparisons, profiles
+and released-input controls are recorded without substituting an easier gate.
+Full tests/race, focused final race, zero lint and 120/130 changed-line coverage
+pass. The remaining global metadata, ordered consumers and full-goal gates
+remain open; no Search regression is intentionally accepted.

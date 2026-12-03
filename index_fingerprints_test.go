@@ -22,7 +22,8 @@ func assertLiveFingerprints(t *testing.T, ix *Index[syncConstraint, int]) {
 	for bits, actual := range ix.sourceFingerprints {
 		require.Contains(t, live, bits, "retired bitmap retained")
 		require.GreaterOrEqual(t, bits.GetCardinality(), uint64(bitmapFingerprintCacheMinCardinality))
-		require.Equal(t, bitmapFingerprint{checksum: bits.Checksum(), cardinality: bits.GetCardinality()}, actual)
+		expected := bitmapFingerprint{checksum: bits.Checksum(), cardinality: bits.GetCardinality()}
+		require.Equal(t, expected, actual.fingerprint())
 	}
 }
 
@@ -64,7 +65,7 @@ func TestLiveFingerprintCacheReusesSourceButNotPrivateAfterImage(t *testing.T) {
 	bits := roaring.New()
 	bits.AddRange(0, 512)
 	fingerprint := bitmapFingerprint{checksum: 123, cardinality: 512}
-	m := &indexMutation[int]{sources: map[*roaring.Bitmap]bitmapFingerprint{bits: fingerprint},
+	m := &indexMutation[int]{sources: map[*roaring.Bitmap]bitmapSourceState{bits: newBitmapSourceState(fingerprint, true)},
 		fingerprints: make(map[*roaring.Bitmap]bitmapFingerprint)}
 	// A deliberately different checksum proves reuse without a timing assertion.
 	m.cacheFingerprint(bits)
@@ -92,9 +93,9 @@ func TestLiveFingerprintCacheSkipsMemoryLimitAndReclaimsUnknownSources(t *testin
 	require.NoError(t, err)
 	orphan := roaring.New()
 	orphan.AddRange(0, 512)
-	exact.sourceFingerprints = map[*roaring.Bitmap]bitmapFingerprint{
-		orphan: {checksum: orphan.Checksum(), cardinality: 512},
+	exact.sourceFingerprints = map[*roaring.Bitmap]bitmapSourceState{
+		orphan: newBitmapSourceState(bitmapFingerprint{checksum: orphan.Checksum(), cardinality: 512}, true),
 	}
-	exact.retainLiveFingerprints()
+	exact.retainLiveFingerprints(nil)
 	require.Nil(t, exact.sourceFingerprints)
 }

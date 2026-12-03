@@ -103,8 +103,9 @@ func (r *betweenRule[T, V]) compactBounds(refs, work []uint32, interners ...*bit
 		}
 		return
 	}
-	r.from.prepareSearch()
-	r.until.prepareSearch()
+	prepared := bitmapPreparationFromInterners(interners)
+	r.from.prepareSearchWith(prepared)
+	r.until.prepareSearchWith(prepared)
 	r.compact = &betweenCompact{
 		from:  compactBetweenSide(r.from, len(refs)),
 		until: compactBetweenSide(r.until, len(refs)),

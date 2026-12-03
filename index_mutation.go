@@ -19,7 +19,7 @@ type indexMutation[C any] struct {
 	seen         map[Rule[C]]Rule[C]
 	prepared     map[Rule[C]]func() Rule[C]
 	fingerprints map[*roaring.Bitmap]bitmapFingerprint
-	sources      map[*roaring.Bitmap]bitmapFingerprint
+	sources      map[*roaring.Bitmap]bitmapSourceState
 	changed      bool
 	inverse      *inverseMutationSource
 }
@@ -178,7 +178,8 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	ix.mu.Lock()
 	ix.sourceFingerprints = nil
 	var maintenance func()
-	defer ix.finishWriterPublication(&maintenance)
+	var prepared *bitmapSearchPreparation
+	defer ix.finishWriterPublication(&maintenance, &prepared)
 	original := ix.writeRoot
 	next := m.visit(original)
 	// Fitting is performed while the mutation journal can still restore touched
@@ -241,7 +242,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	if len(ix.values) != beforeCompaction {
 		fingerprints = nil // Slot renaming changes bitmap contents in place.
 	}
-	ix.prepareMutableSearch(fingerprints)
+	prepared = ix.prepareMutableSearch(fingerprints, m.sources)
 	ix.publishPostingHandles(snapshots)
 	maintenance = ix.inverseAfterUpsert(m, added, len(pending), len(ix.values) != beforeCompaction)
 	m.fingerprints = nil
@@ -257,7 +258,8 @@ func (ix *Index[C, ID]) Sync() error {
 	ix.mu.Lock()
 	ix.sourceFingerprints = nil
 	var maintenance func()
-	defer ix.finishWriterPublication(&maintenance)
+	var prepared *bitmapSearchPreparation
+	defer ix.finishWriterPublication(&maintenance, &prepared)
 	if !ix.mutable {
 		return fmt.Errorf("ruleix: index does not support updates")
 	}
@@ -309,7 +311,7 @@ func (ix *Index[C, ID]) Sync() error {
 	if cap(ix.counts) > len(ix.counts) {
 		ix.counts = slices.Clone(ix.counts)
 	}
-	ix.prepareMutableSearch(nil)
+	prepared = ix.prepareMutableSearch(nil, nil)
 	ix.publishPostingHandles(snapshots)
 	maintenance = ix.inverseAfterSync(removed, len(ix.values) != beforeCompaction)
 	return nil
@@ -333,14 +335,20 @@ func (ix *Index[C, ID]) universe() *roaring.Bitmap {
 	return bits
 }
 
-func (ix *Index[C, ID]) prepareMutableSearch(fingerprints map[*roaring.Bitmap]bitmapFingerprint) {
+func (ix *Index[C, ID]) prepareMutableSearch(
+	fingerprints map[*roaring.Bitmap]bitmapFingerprint,
+	sources map[*roaring.Bitmap]bitmapSourceState,
+) *bitmapSearchPreparation {
+	var prepared *bitmapSearchPreparation
 	ix.root, ix.rootMetrics, ix.localInspectors = ix.writeRoot, nil, nil
 	_, _, hasLimit, accountingErr := lossyBuildPressure(ix.writeRoot)
 	hasLimit = hasLimit || hasMutableMemoryLimit(ix.writeRoot)
 	_, _, err := finishIndex(ix, &nodeIDAllocator{next: nodeID(ix.nodes), mutable: true},
 		buildStatistics{entries: ix.entryCount, uniqueIDs: int(ix.live.GetCardinality())}, false, hasLimit, accountingErr,
-		buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true, preparedFingerprints: fingerprints})
+		buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true,
+			preparedFingerprints: fingerprints, preparedSources: sources, bitmapPreparation: &prepared})
 	if err != nil {
 		panic(fmt.Sprintf("ruleix: validated index preparation failed: %v", err))
 	}
+	return prepared
 }

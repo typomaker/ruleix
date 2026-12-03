@@ -1,5 +1,7 @@
 package ruleix
 
+import "github.com/RoaringBitmap/roaring/v2"
+
 // finishIndex prepares search metadata over the existing postings. Mutable indexes
 // retain the unoptimized logical tree so later inserts can revive empty operands.
 //
@@ -8,6 +10,14 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	statistics buildStatistics, collectStatistics, hasMemoryLimit bool, accountingErr error,
 	options buildOptions,
 ) (*Index[C, ID], buildStatistics, error) {
+	var prepared *bitmapSearchPreparation
+	if ix.mutable && !hasMemoryLimit {
+		prepared = &bitmapSearchPreparation{done: make(map[*roaring.Bitmap]struct{})}
+		prepared.reuse = options.preparedFingerprints != nil
+		if prepared.reuse {
+			prepared.published = options.preparedSources
+		}
+	}
 	var err error
 	ix.root, err = compileLossyRules(ix.root, options.identityLossy)
 	if err != nil {
@@ -68,6 +78,7 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 		ix.pool.observeRuntime = false
 	}
 	interner := newBitmapInterner()
+	interner.preparation = prepared
 	// Published postings are immutable throughout this one preparation pass.
 	interner.cacheFingerprints = ix.mutable
 	interner.fingerprints = options.preparedFingerprints
@@ -85,9 +96,7 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 			// Their value postings remain immutable and independently internable.
 			rule.internBitmaps(interner)
 		}
-		if preparer, ok := exclusion.(ruleSearchPreparer); ok {
-			preparer.prepareSearch()
-		}
+		prepareSearchObject(exclusion, prepared)
 	}
 	if len(betweenCompactors) != 0 {
 		work := make([]uint32, len(ix.values))
@@ -105,8 +114,12 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	if options.compileStrictAntonyms {
 		ix.root = compileStrictEqualityAntonyms(ix.root)
 	}
-	prepareRuleSearch(ix.observedRoot)
-	prepareRuleSearch(ix.root)
+	prepareRuleSearchWith(ix.observedRoot, prepared)
+	// An unobserved mutable runtime commonly has the same root in both roles.
+	// Distinct observed/stripped trees still need their own metadata binding.
+	if prepared == nil || !prepared.reuse || ix.root != ix.observedRoot {
+		prepareRuleSearchWith(ix.root, prepared)
+	}
 	if r, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil && len(ix.exclusions) == 0 {
 		r.prepareNarrowMaskOperands()
 	}
@@ -129,8 +142,11 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	if ix.mutable {
 		releaseMutablePreparation(ix.writeRoot)
 		if !hasMemoryLimit {
-			ix.sourceFingerprints = interner.fingerprints
+			prepared.fingerprints = interner.fingerprints
 		}
+	}
+	if options.bitmapPreparation != nil {
+		*options.bitmapPreparation = prepared
 	}
 	return ix, statistics, nil
 }

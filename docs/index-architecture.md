@@ -207,3 +207,9 @@ The writer [live fingerprint cache](live-fingerprint-cache.md) reuses hashes
 for current immutable native sources. Canonical mutation detaches the cache;
 post-publication filtering releases retired pointers and excess map capacity.
 Fitting and slot-renaming paths never consume stale source hashes.
+
+[Bitmap preparation reuse](bitmap-preparation-reuse.md) separates content hashes
+from COW readiness, skips certified sources and records actual preparation in a
+publication-local context. Runtime rules never retain the context. Source cache
+records preserve the previous 16-byte value size; pruned native postings may
+retain a hash while their readiness flag stays false until preparation.

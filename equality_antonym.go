@@ -157,9 +157,10 @@ func (*strictEqualityAntonymRule[T]) validate(T) error                          
 func (*strictEqualityAntonymRule[T]) insert(T, uint32)                                      {}
 func (*strictEqualityAntonymRule[T]) exclude(T, *roaring.Bitmap, *bitmapPool)               {}
 func (*strictEqualityAntonymRule[T]) collectBuildStatistics([]nodeBuildStatistics)          {}
-func (r *strictEqualityAntonymRule[T]) prepareSearch() {
+func (r *strictEqualityAntonymRule[T]) prepareSearch()                                      { r.prepareSearchWith(nil) }
+func (r *strictEqualityAntonymRule[T]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 	for _, rule := range r.rules {
-		prepareRuleSearch(rule)
+		prepareRuleSearchWith(rule, prepared)
 	}
 }
 
