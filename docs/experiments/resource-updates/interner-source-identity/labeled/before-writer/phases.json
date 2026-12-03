@@ -1,0 +1,246 @@
+{
+  "search_total": {
+    "count": 10567,
+    "p50_ms": 6.305536,
+    "p99_ms": 22.880576,
+    "p999_ms": 34.417024,
+    "max_ms": 59.945472
+  },
+  "search_lock_wait": {
+    "count": 10567,
+    "p50_ms": 0.000192,
+    "p99_ms": 12.417088,
+    "p999_ms": 26.21952,
+    "max_ms": 53.48288
+  },
+  "search_execute": {
+    "count": 10567,
+    "p50_ms": 6.166656,
+    "p99_ms": 12.405632,
+    "p999_ms": 20.987584,
+    "max_ms": 36.69568
+  },
+  "writer_regions": {
+    "Writer.Prepare": {
+      "count": 1000,
+      "p50_ms": 0.39744,
+      "p99_ms": 1.588544,
+      "p999_ms": 14.653248,
+      "max_ms": 24.406976,
+      "state_mean_ms": {
+        "Running": 0.468357634,
+        "Runnable": 0.051394175
+      },
+      "wait_reason_mean_ms": {}
+    },
+    "Writer.RWMutex": {
+      "count": 1000,
+      "p50_ms": 4.390976,
+      "p99_ms": 12.30624,
+      "p999_ms": 19.347776,
+      "max_ms": 19.351424,
+      "state_mean_ms": {
+        "Running": 0.0017388789999999998,
+        "Waiting": 4.379332928999999,
+        "Runnable": 0.013498681
+      },
+      "wait_reason_mean_ms": {
+        "sync": 4.379328642,
+        "": 4.287e-06
+      }
+    },
+    "Writer.Publish": {
+      "count": 1000,
+      "p50_ms": 1.030336,
+      "p99_ms": 1.794688,
+      "p999_ms": 3.21216,
+      "max_ms": 9.289024,
+      "state_mean_ms": {
+        "Running": 1.07296102,
+        "Runnable": 0.00080704
+      },
+      "wait_reason_mean_ms": {}
+    },
+    "Writer.Yield": {
+      "count": 1000,
+      "p50_ms": 0.017408,
+      "p99_ms": 0.430208,
+      "p999_ms": 1.601216,
+      "max_ms": 2.662656,
+      "state_mean_ms": {
+        "Running": 0.001573951,
+        "Runnable": 0.034410821
+      },
+      "wait_reason_mean_ms": {}
+    },
+    "Writer.Maintenance": {
+      "count": 1000,
+      "p50_ms": 0.461952,
+      "p99_ms": 1.436928,
+      "p999_ms": 5.252864,
+      "max_ms": 41.423808,
+      "state_mean_ms": {
+        "Running": 0.535217301,
+        "Waiting": 0.030464191999999998,
+        "Runnable": 0.014074175
+      },
+      "wait_reason_mean_ms": {
+        "sync": 0.030464191999999998
+      }
+    },
+    "Writer.Stage.publish.classes": {
+      "count": 1000,
+      "p50_ms": 0.068032,
+      "p99_ms": 0.1088,
+      "p999_ms": 0.212224,
+      "max_ms": 0.212352,
+      "state_mean_ms": {
+        "Running": 0.071267136
+      },
+      "wait_reason_mean_ms": {}
+    },
+    "Writer.Stage.publish.compile": {
+      "count": 1000,
+      "p50_ms": 0.051648,
+      "p99_ms": 0.126016,
+      "p999_ms": 0.174528,
+      "max_ms": 0.187328,
+      "state_mean_ms": {
+        "Running": 0.054688384,
+        "Runnable": 6.8224e-05
+      },
+      "wait_reason_mean_ms": {}
+    },
+    "Writer.Stage.publish.handle-plan": {
+      "count": 1000,
+      "p50_ms": 0.078912,
+      "p99_ms": 0.196544,
+      "p999_ms": 0.288512,
+      "max_ms": 0.3376,
+      "state_mean_ms": {
+        "Running": 0.08346341800000001,
+        "Runnable": 9.6896e-05
+      },
+      "wait_reason_mean_ms": {}
+    },
+    "Writer.Stage.publish.handles": {
+      "count": 1000,
+      "p50_ms": 0.067968,
+      "p99_ms": 0.101952,
+      "p999_ms": 0.147712,
+      "max_ms": 0.161152,
+      "state_mean_ms": {
+        "Running": 0.06910592,
+        "Runnable": 8.0256e-05
+      },
+      "wait_reason_mean_ms": {}
+    },
+    "Writer.Stage.publish.ids": {
+      "count": 1000,
+      "p50_ms": 0.010752,
+      "p99_ms": 0.027584,
+      "p999_ms": 0.035008,
+      "max_ms": 0.054784,
+      "state_mean_ms": {
+        "Running": 0.0115056
+      },
+      "wait_reason_mean_ms": {}
+    },
+    "Writer.Stage.publish.intern": {
+      "count": 1000,
+      "p50_ms": 0.694272,
+      "p99_ms": 1.269696,
+      "p999_ms": 2.305728,
+      "max_ms": 8.487744,
+      "state_mean_ms": {
+        "Running": 0.722120896,
+        "Runnable": 0.00045337599999999996
+      },
+      "wait_reason_mean_ms": {}
+    },
+    "Writer.Stage.publish.search-metadata": {
+      "count": 1000,
+      "p50_ms": 0.027648,
+      "p99_ms": 0.041664,
+      "p999_ms": 0.102144,
+      "max_ms": 0.141376,
+      "state_mean_ms": {
+        "Running": 0.028590848000000002,
+        "Runnable": 2.2783999999999997e-05
+      },
+      "wait_reason_mean_ms": {}
+    },
+    "Writer.Stage.publish.visit": {
+      "count": 1000,
+      "p50_ms": 0.024768,
+      "p99_ms": 0.076416,
+      "p999_ms": 0.10464,
+      "max_ms": 0.11712,
+      "state_mean_ms": {
+        "Running": 0.026636294,
+        "Runnable": 8.5504e-05
+      },
+      "wait_reason_mean_ms": {}
+    }
+  },
+  "gc_stw_total_ms": 6.220159,
+  "parse_caveat": "Go Running is wall time in the Running state, not measured CPU time. GC assist/STW are overlapping labels, not additive categories. Diagnostic tracing perturbs performance.",
+  "all": {
+    "total_ns_mean_ms": 7.167340772404656,
+    "lock_wait_ns_mean_ms": 0.709538323554462,
+    "execute_ns_mean_ms": 6.457175654679664,
+    "gc_assist_overlap_ns_mean_ms": 0.041010047979559004,
+    "stw_overlap_ns_mean_ms": 0.0015783050061512257,
+    "reader_wait_writer_wait_overlap_ns_mean_ms": 0.2135541024888805,
+    "reader_wait_publication_overlap_ns_mean_ms": 0.3048037266963187,
+    "count": 10567,
+    "lock_wait_share": 0.09899603578028432,
+    "execute_state_mean_ms": {
+      "Running": 6.415332264313428,
+      "Runnable": 0.04115761464938014,
+      "Waiting": 0.0006857757168543579
+    },
+    "execute_wait_reason_mean_ms": {
+      "sync": 0.0006103650988927795,
+      "preempted": 6.72887290621747e-05,
+      "GC mark assist wait for work": 8.121888899403805e-06
+    },
+    "lock_state_mean_ms": {
+      "Running": 0.0012910115453771175,
+      "Waiting": 0.49453353922589194,
+      "Runnable": 0.21371377278319295
+    },
+    "lock_wait_reason_mean_ms": {
+      "sync": 0.4945333817545188,
+      "": 1.5747137314280308e-07
+    }
+  },
+  "slowest_1_percent": {
+    "total_ns_mean_ms": 29.48662035849057,
+    "lock_wait_ns_mean_ms": 19.73595653773585,
+    "execute_ns_mean_ms": 9.748964235849057,
+    "gc_assist_overlap_ns_mean_ms": 0.14613615094339624,
+    "stw_overlap_ns_mean_ms": 0.023327396226415095,
+    "reader_wait_writer_wait_overlap_ns_mean_ms": 5.652744433962264,
+    "reader_wait_publication_overlap_ns_mean_ms": 1.6641497358490567,
+    "count": 106,
+    "lock_wait_share": 0.6693190436133842,
+    "execute_state_mean_ms": {
+      "Running": 7.928050726415094,
+      "Runnable": 1.8125886792452832,
+      "Waiting": 0.008324830188679246
+    },
+    "execute_wait_reason_mean_ms": {
+      "sync": 0.005726792452830188,
+      "preempted": 0.0025980377358490563
+    },
+    "lock_state_mean_ms": {
+      "Running": 0.004394867924528302,
+      "Waiting": 5.2639474716981125,
+      "Runnable": 14.467614198113207
+    },
+    "lock_wait_reason_mean_ms": {
+      "sync": 5.2639474716981125
+    }
+  }
+}

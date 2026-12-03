@@ -424,3 +424,16 @@ all paired samples are preserved, including failed diagnostic nesting and its
 correction. Full tests (15.000s), race (161.670s), zero lint and 159/163 changed executable
 line coverage pass. The complete global dirty compiler and broad Search/memory gates remain
 active; this intermediate checkpoint is not completion or release acceptance.
+
+[Interner source identity](interner-source-identity.md) consults immutable cached
+cardinality before walking containers and skips deep Equals for identical
+canonical pointers. Distinct pointers still receive collision-checked equality;
+no Index field or retained-data allocation is added. Three paired 5M/patch16
+probes reduce hold p50 0.983/0.426ms and p99 1.180/0.5734ms. Ordinary 40Hz
+Search has equal p50, p99 23.069/21.496ms and p999 32.506/31.457ms; idle
+maximum/throughput and broader gates remain open. The focused alias benchmark
+is allocation-free, but its much larger speedup is not attributed to all Upsert.
+Full tests (14.168s), race (163.178s), zero lint and 6/6 changed-line coverage
+pass. Global dictionary/class/alias/execution traversal remains unfinished in
+the active complete redesign; no Search regression is intentionally accepted and
+no whole-goal completion is claimed.

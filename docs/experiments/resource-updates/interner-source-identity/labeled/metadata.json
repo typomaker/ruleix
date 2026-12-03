@@ -1,0 +1,15 @@
+{
+  "before_revision": "c832776ff7b6e7e48af2dd81c87c9604854a11f6",
+  "generator": "docs/experiments/resource-updates/search-delay/prepare.py --writer-cpu-labels",
+  "binaries": {
+    "before": {
+      "path": "/tmp/ruleix-interner-publication/before-trace.test",
+      "sha256": "bf23a69c688eac6ea6c8dea3c3b6b1a784d172a46ff419567a21454761455880"
+    },
+    "after": {
+      "path": "/tmp/ruleix-interner-publication/after-trace-instrumented.test",
+      "sha256": "28fccc4d398667a73f1032250975ec370337570a98d6bf783dc03568e85bb614"
+    }
+  },
+  "note": "Matched nested-stage overlay. Before is the prior tail-layout diagnostic binary; after differs only in bitmap_intern.go production guards. Smoke and full parsed trace coverage pass."
+}

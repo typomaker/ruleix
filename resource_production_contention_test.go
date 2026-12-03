@@ -53,6 +53,10 @@ type resourcePublicationProbe interface {
 // Tail layout preserves hot-field offsets: hold p50 1.376/0.9994ms, p99
 // 1.606/1.245ms. Search p99 20.447/24.117ms remains open; matched nested
 // traces localize remaining ~0.70ms publication work to interning.
+// Source identity vs c832776, same fixture/env and paired counts: hold p50
+// 0.983/0.426ms, p99 1.180/0.5734ms; public p50 5.898/5.898ms, p99
+// 23.069/21.496ms, p999 32.506/31.457ms. Idle extreme/throughput controls
+// remain open; see docs/interner-source-identity.md.
 // RULEIX_RESOURCE_INTERVAL overrides the default 25ms arrival spacing.
 func BenchmarkResourceProductionContention(b *testing.B) { benchmarkResourceProductionMatrix(b, false) }
 

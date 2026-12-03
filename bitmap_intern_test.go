@@ -63,6 +63,10 @@ func TestBitmapInternerAssignsIDsAfterCollisionCheckedEquality(t *testing.T) {
 	require.NotEqual(t, firstID, collisionID)
 	require.Equal(t, collisionID, equalCollisionID)
 	require.Same(t, collision, equalCollision)
+	// Repeated aliases retain identity in both the primary and collision slot.
+	alias, collisionAlias := first, collision
+	require.Equal(t, firstID, interner.internSourceWithFingerprint(&alias, fingerprint))
+	require.Equal(t, collisionID, interner.internSourceWithFingerprint(&collisionAlias, fingerprint))
 }
 
 func TestPhysicalSourceIDsAreBuildScoped(t *testing.T) {

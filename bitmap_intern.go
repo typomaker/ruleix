@@ -53,13 +53,15 @@ func (i *bitmapInterner) intern(target **roaring.Bitmap) {
 
 func (i *bitmapInterner) internSource(target **roaring.Bitmap) physicalSourceID {
 	bits := *target
-	cardinality := bits.GetCardinality()
-	cache := i.cacheFingerprints && cardinality >= bitmapFingerprintCacheMinCardinality
-	if cache {
+	// Cached immutable sources already include cardinality. Consult them before
+	// walking containers; only previously unknown sources need that traversal.
+	if i.cacheFingerprints {
 		if fingerprint, found := i.fingerprints[bits]; found {
 			return i.internSourceWithFingerprint(target, fingerprint)
 		}
 	}
+	cardinality := bits.GetCardinality()
+	cache := i.cacheFingerprints && cardinality >= bitmapFingerprintCacheMinCardinality
 	fingerprint := bitmapFingerprint{checksum: bits.Checksum(), cardinality: cardinality}
 	source := i.internSourceWithFingerprint(target, fingerprint)
 	if cache {
@@ -90,12 +92,12 @@ func (i *bitmapInterner) internSourceWithFingerprint(
 		i.canonical[fingerprint] = internedBitmap{bits: bits, id: id}
 		return id
 	}
-	if canonical.bits.Equals(bits) {
+	if canonical.bits == bits || canonical.bits.Equals(bits) {
 		*target = canonical.bits
 		return canonical.id
 	}
 	for _, collision := range i.collisions[fingerprint] {
-		if collision.bits.Equals(bits) {
+		if collision.bits == bits || collision.bits.Equals(bits) {
 			*target = collision.bits
 			return collision.id
 		}

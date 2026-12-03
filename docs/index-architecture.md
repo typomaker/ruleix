@@ -239,3 +239,10 @@ Equality-universe membership counts are prepared from touched-set/wildcard
 deltas and published with each leaf, with rollback and precision invalidation.
 No raw constraints or duplicate user-key directory are retained. The complete
 dirty runtime compiler and broad Search/performance gates remain open.
+
+[Interner identity reuse](interner-source-identity.md) treats a cached immutable
+fingerprint as the cardinality certificate it already contains, without rescanning
+containers first. Canonical pointer identity avoids a deep self-comparison;
+different objects still undergo collision-checked content equality. Bitmap COW
+readiness remains independent. No retained structure or Search instruction is
+added; complete dirty class/alias/execution updates remain pending.
