@@ -254,7 +254,7 @@ func (ix *Index[C, ID]) searchBatchGroup(
 		for mask := masks[i]; mask != 0; mask &= mask - 1 {
 			id := ids[bits.TrailingZeros64(mask)]
 			if !isExcluded(ix.exclusions, values[row], id, local.pool) {
-				found[row] = append(found[row], ix.values[id])
+				found[row] = append(found[row], ix.values.get(id))
 				matched = true
 			}
 		}

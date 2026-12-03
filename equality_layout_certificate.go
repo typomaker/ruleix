@@ -10,7 +10,7 @@ func certifyEqualityLayout[C any, K comparable](m *indexMutation[C], key posting
 		return
 	}
 	owner := m.inverse.owners[key]
-	if owner == nil || owner.precision != precision || owner.handles.live != uint64(len(index.sets)) {
+	if owner == nil || owner.precision != precision || owner.handles.live != uint64(index.sets.Len()) {
 		return
 	}
 	for _, entry := range plan.entries {

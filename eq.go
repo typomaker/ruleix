@@ -32,7 +32,7 @@ func (s *equalitySet) clone() equalitySet {
 	clone.source, clone.class = 0, 0
 	clone.small = slices.Clone(s.small)
 	if s.bits != nil {
-		clone.bits = s.bits.Clone()
+		clone.bits = snapshotPosting(s.bits)
 	}
 	return clone
 }
@@ -40,12 +40,12 @@ func (s *equalitySet) clone() equalitySet {
 func (i *equalityIndex[V]) visit(visit func(V, *equalitySet)) {
 	if i.offsets == nil {
 		for index := range int(i.count) {
-			visit(i.keys[index], &i.sets[index])
+			visit(i.keys[index], i.sets.at(uint32(index)))
 		}
 		return
 	}
-	for key, offset := range i.offsets {
-		visit(key, &i.sets[offset])
+	for key, offset := range i.offsets.all() {
+		visit(key, i.sets.at(offset))
 	}
 }
 
@@ -291,8 +291,8 @@ func (r *eqRule[T, V, K]) equalityUniverseCardinality() uint64 {
 		return r.universeCount
 	}
 	total := r.wildcard.GetCardinality()
-	for i := range r.values.sets {
-		total += r.values.sets[i].cardinality()
+	for i := range r.values.sets.indices() {
+		total += r.values.sets.at(uint32(i)).cardinality()
 	}
 	return total
 }
@@ -324,8 +324,8 @@ func (r *eqRule[T, V, K]) concreteMatchSet(value T) *equalitySet {
 }
 func (r *eqRule[T, V, K]) visitEqualityResultBitmaps(visit func(*roaring.Bitmap)) {
 	visit(r.wildcard)
-	for i := range r.values.sets {
-		if bits := r.values.sets[i].bits; bits != nil {
+	for i := range r.values.sets.indices() {
+		if bits := r.values.sets.get(uint32(i)).bits; bits != nil {
 			visit(bits)
 		}
 	}
@@ -373,5 +373,5 @@ func (r *eqRule[T, V, K]) optimize(total uint64) Rule[T] {
 	return r
 }
 func (r *eqRule[T, V, K]) collectBuildStatistics(stats []nodeBuildStatistics) {
-	stats[r.nodeID].equalityValues = len(r.values.sets)
+	stats[r.nodeID].equalityValues = r.values.sets.Len()
 }

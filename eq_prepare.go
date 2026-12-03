@@ -52,7 +52,7 @@ func (r *eqRule[T, V, K]) visitEqualitySources(visit func(equalitySourcePair)) {
 }
 func (r *eqRule[T, V, K]) assignEqualityClasses(classes map[equalitySourcePair]uint32) {
 	r.wildcardClass = classes[equalitySourcePair{wildcard: r.wildcardSource}]
-	r.values.visitBitmapSets(func(set *equalitySet) {
+	r.values.editBitmapSets(func(set *equalitySet) {
 		if set.source != 0 {
 			set.class = classes[equalitySourcePair{wildcard: r.wildcardSource, posting: set.source}]
 		}

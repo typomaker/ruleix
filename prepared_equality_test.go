@@ -60,13 +60,13 @@ func TestPreparedEqualityErasurePacksBeforeAddingNewKeys(t *testing.T) {
 		removed.Add(key)
 	}
 	plan := prepareEqualityMutation(&index, removed, map[int][]uint32{1000: {0}}, []int{1000})
-	require.Len(t, index.sets, 300)
+	require.Equal(t, 300, index.sets.Len())
 	undo := plan()
-	require.Len(t, index.sets, 2)
+	require.Equal(t, 2, index.sets.Len())
 	require.True(t, index.get(299).contains(299))
 	require.True(t, index.get(1000).contains(0))
 	undo()
-	require.Len(t, index.sets, 300)
+	require.Equal(t, 300, index.sets.Len())
 	for key := range 300 {
 		require.True(t, index.get(key).contains(uint32(key)))
 	}

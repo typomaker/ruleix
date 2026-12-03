@@ -288,7 +288,7 @@ func (i *orderedIndex[V]) insertWithDuplicateCheck(value V, id uint32, repeatedI
 func (i *orderedIndex[V]) detachSharedBlockAggregates() {
 	for block := range i.blocks {
 		if len(i.blocks[block].items) == 1 && i.blocks[block].bits == i.blocks[block].items[0].bits {
-			i.blocks[block].bits = i.blocks[block].bits.Clone()
+			i.blocks[block].bits = snapshotPosting(i.blocks[block].bits)
 		}
 	}
 }
@@ -335,7 +335,7 @@ func (i *orderedIndex[V]) cloneBuild() orderedIndex[V] {
 	clone := newOrderedIndex(i.compare)
 	for _, block := range i.blocks {
 		for _, item := range block.items {
-			clone.insertPosting(item.value, item.bits.Clone())
+			clone.insertPosting(item.value, snapshotPosting(item.bits))
 		}
 	}
 	return clone

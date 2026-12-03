@@ -37,7 +37,7 @@ func planEqualityHandles[K comparable](index *equalityIndex[K], key postingOwner
 	}
 	keep := roaring.New()
 	var needed uint64
-	for _, set := range index.sets {
+	for _, set := range index.sets.all() {
 		if reset || set.handle == 0 {
 			needed++
 			continue
@@ -58,14 +58,14 @@ func planEqualityHandles[K comparable](index *equalityIndex[K], key postingOwner
 				owner.handles.release(handle)
 			}
 		})
-		for offset := range index.sets {
-			set := &index.sets[offset]
+		for offset := range index.sets.indices() {
+			set := index.sets.at(uint32(offset))
 			if reset || set.handle == 0 {
 				handle, err := owner.handles.reserve(uint32(offset))
 				if err != nil {
 					panic(err) // Capacity was checked before publication under writer exclusion.
 				}
-				set.handle = handle
+				index.sets.mutable(uint32(offset)).handle = handle
 			} else {
 				owner.handles.move(set.handle, uint32(offset))
 			}
@@ -94,7 +94,7 @@ func restoreEqualityHandlePositions[K comparable](index *equalityIndex[K], owner
 	if owner == nil {
 		return
 	}
-	for offset, set := range index.sets {
+	for offset, set := range index.sets.all() {
 		owner.handles.move(set.handle, uint32(offset))
 	}
 }

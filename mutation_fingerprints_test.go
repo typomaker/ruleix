@@ -97,8 +97,8 @@ func TestFingerprintPreparationSurvivesLargeSlotRename(t *testing.T) {
 	require.NoError(t, ix.Upsert(ids, rows))
 	deletions := make([][]syncConstraint, 3072)
 	require.NoError(t, ix.Upsert(ids[:3072], deletions))
-	require.Len(t, ix.values, 1024)
-	require.Equal(t, 3072, ix.values[0])
+	require.Equal(t, 1024, ix.values.Len())
+	require.Equal(t, 3072, ix.values.get(0))
 	queries := []syncConstraint{{a: 3, b: 0}, {a: 3, b: 10}, {a: 2, b: 20}}
 	reference, _, err := buildIndex[syncConstraint, int](schema, func(yield func(syncConstraint, int) bool) {
 		for i := 3072; i < len(ids); i++ {

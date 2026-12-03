@@ -35,7 +35,7 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 		statistics.nodes = make([]nodeBuildStatistics, int(ids.next))
 		ix.root.collectBuildStatistics(statistics.nodes)
 	}
-	internalCount := uint64(len(ix.values))
+	internalCount := uint64(ix.values.Len())
 	ix.root = optimizeRule(ix.root, internalCount)
 	if ix.mutable {
 		ix.root = replaceMutableUniverse(ix.root, ix.universe())
@@ -95,7 +95,7 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	}
 	var betweenCompactors []betweenBoundsCompactor
 	if !options.disableBetweenCompaction {
-		betweenCompactors = prepareBetweenCompaction(ix.observedRoot, len(ix.values), interner)
+		betweenCompactors = prepareBetweenCompaction(ix.observedRoot, ix.values.Len(), interner)
 	}
 	internRuleWith(interner, ix.observedRoot)
 	if options.compilePhysicalAliases {
@@ -110,7 +110,7 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 		prepareSearchObject(exclusion, prepared)
 	}
 	if len(betweenCompactors) != 0 {
-		work := make([]uint32, len(ix.values))
+		work := make([]uint32, ix.values.Len())
 		for _, compact := range betweenCompactors {
 			compact.compactBounds(interner.singletonRefs, work, interner)
 		}

@@ -23,7 +23,7 @@ func checkMembershipProjection(t *testing.T, ix *Index[syncConstraint, int], row
 		}
 	}
 	// Explicitly clear a deleted/unallocated slot in every component.
-	slots = append(slots, uint32(len(ix.values)+3))
+	slots = append(slots, uint32(ix.values.Len()+3))
 	projection, err := projectMembershipChanges(ix.writeRoot, ix.postingOwners, slots, added)
 	require.NoError(t, err)
 	native, err := buildMembershipColumns(ix.writeRoot, ix.postingOwners)

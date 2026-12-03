@@ -14,7 +14,7 @@ func checkEqualityHandles[K comparable](t *testing.T, index *equalityIndex[K],
 ) map[K]postingHandle {
 	t.Helper()
 	if owner == nil {
-		require.Empty(t, index.sets)
+		require.Zero(t, index.sets.Len())
 		return map[K]postingHandle{}
 	}
 	found := make(map[K]postingHandle)
@@ -25,7 +25,7 @@ func checkEqualityHandles[K comparable](t *testing.T, index *equalityIndex[K],
 		unique[set.handle] = true
 		position, live := owner.handles.position(set.handle)
 		require.True(t, live)
-		require.Same(t, set, &index.sets[position])
+		require.Same(t, set, index.sets.at(position))
 		found[key] = set.handle
 	})
 	require.Equal(t, uint64(len(found)), owner.handles.live)
@@ -113,7 +113,7 @@ func TestEqualityHandlePlanPrecisionAndValidation(t *testing.T) {
 	owners := make(map[postingOwnerKey]*postingComponent)
 	plan, err := planEqualityHandles(&index, key, 0, owners)
 	require.NoError(t, err)
-	require.Zero(t, index.sets[0].handle)
+	require.Zero(t, index.sets.get(uint32(0)).handle)
 	plan.apply()
 	owners[key] = plan.owner
 	checkEqualityHandles(t, &index, plan.owner)
@@ -124,10 +124,10 @@ func TestEqualityHandlePlanPrecisionAndValidation(t *testing.T) {
 	plan.apply()
 	require.Equal(t, uint32(2), plan.owner.precision)
 	checkEqualityHandles(t, &index, plan.owner)
-	index.sets[0].handle = 9999
+	index.sets.mutable(uint32(0)).handle = 9999
 	_, err = planEqualityHandles(&index, key, 2, owners)
 	require.ErrorContains(t, err, "inconsistent equality posting handle")
-	index.sets[0].handle = index.sets[1].handle
+	index.sets.mutable(uint32(0)).handle = index.sets.get(uint32(1)).handle
 	_, err = planEqualityHandles(&index, key, 2, owners)
 	require.ErrorContains(t, err, "inconsistent equality posting handle")
 }
@@ -167,7 +167,7 @@ func TestEqualityHandlesSurviveSlotCompaction(t *testing.T) {
 	require.NoError(t, ix.Sync())
 	require.NoError(t, ix.Upsert([]int{129}, [][]int{{129}}))
 	require.NoError(t, ix.Sync())
-	require.Len(t, ix.values, 1)
+	require.Equal(t, 1, ix.values.Len())
 	require.Equal(t, uint32(0), ix.slots[129])
 	require.Equal(t, map[int]postingHandle{129: handle}, checkEqualityHandles(t, &rule.values, owner))
 	require.NoError(t, ix.Sync())

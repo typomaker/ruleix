@@ -45,7 +45,7 @@ func (r *eqRule[T, V, K]) rebuildEqualityNext() {
 		return
 	}
 	nextQuantizer := newEqualityQuantizer(r.quantizer.level + 1)
-	old := make(postingGeneration[K], len(r.values.sets))
+	old := make(postingGeneration[K], r.values.sets.Len())
 	r.values.visit(func(key K, set *equalitySet) {
 		bits := roaring.New()
 		set.addTo(bits)

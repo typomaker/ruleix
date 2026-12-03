@@ -10,16 +10,16 @@ import (
 func checkEqualityBitmapOffsets[K comparable](t *testing.T, index *equalityIndex[K]) {
 	t.Helper()
 	var want, got []*equalitySet
-	for n := range index.sets {
-		if index.sets[n].bits != nil {
-			want = append(want, &index.sets[n])
+	for n := range index.sets.indices() {
+		if index.sets.get(uint32(n)).bits != nil {
+			want = append(want, index.sets.at(uint32(n)))
 		}
 	}
 	index.visitBitmapSets(func(set *equalitySet) { got = append(got, set) })
 	require.Equal(t, want, got)
 	if index.bitmapReady {
 		var offsets []uint32
-		for n, set := range index.sets {
+		for n, set := range index.sets.all() {
 			if set.bits != nil {
 				offsets = append(offsets, uint32(n))
 			}
@@ -89,7 +89,8 @@ func TestEqualityBitmapOffsetsCoverForcedBitmapsAndUnions(t *testing.T) {
 }
 
 func TestEqualityBitmapOffsetsLiteralFallbackIsReadOnly(t *testing.T) {
-	index := equalityIndex[int]{keys: [3]int{4}, count: 1, sets: []equalitySet{{bits: roaring.BitmapOf(2)}}}
+	index := equalityIndex[int]{keys: [3]int{4}, count: 1,
+		sets: versionedVectorFrom([]equalitySet{{bits: roaring.BitmapOf(2)}})}
 	checkEqualityBitmapOffsets(t, &index)
 	require.False(t, index.bitmapReady)
 	index.ensureBitmapOffsets()

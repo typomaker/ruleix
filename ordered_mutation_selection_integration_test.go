@@ -21,7 +21,7 @@ func TestOrderedSelectionRepairsBadColumnAfterNativeFallback(t *testing.T) {
 	require.False(t, rule.index.exact(1) != nil && rule.index.exact(1).Contains(slot))
 	require.False(t, rule.index.exact(1001) != nil && rule.index.exact(1001).Contains(slot))
 	require.True(t, rule.index.exact(9000).Contains(slot))
-	checkAttachedInverse(t, ix, len(ix.values)+1)
+	checkAttachedInverse(t, ix, ix.values.Len()+1)
 }
 
 func TestOrderedSelectionPackedBetween(t *testing.T) {
@@ -55,7 +55,7 @@ func TestOrderedSelectionPackedBetween(t *testing.T) {
 	prepared.prepare(ix.writeRoot)
 	require.True(t, prepared.inverse.valid)
 	require.NoError(t, ix.Upsert([]int{0, 129, 1599}, updates))
-	checkAttachedInverse(t, ix, len(ix.values)+1)
+	checkAttachedInverse(t, ix, ix.values.Len()+1)
 }
 
 // Both preparations read the same published payloads; the independent native
@@ -88,7 +88,7 @@ func TestSelectedOrderedMutationMatchesNativeTraversal(t *testing.T) {
 		require.NoError(t, ix.Upsert([]int{id, 999}, [][]syncConstraint{
 			{{a: additions[0].value}, {a: additions[1].value}}, {{missingA: true}},
 		}))
-		checkAttachedInverse(t, ix, len(ix.values)+1)
+		checkAttachedInverse(t, ix, ix.values.Len()+1)
 	}
 }
 
@@ -117,5 +117,5 @@ func TestOrderedSelectionCompareByOperatorComponents(t *testing.T) {
 	require.False(t, noop.changed)
 	require.True(t, noop.inverse.valid)
 	require.NoError(t, ix.Upsert([]int{1}, [][]syncConstraint{{{a: 9999, op: OperatorEQ}}}))
-	checkAttachedInverse(t, ix, len(ix.values)+1)
+	checkAttachedInverse(t, ix, ix.values.Len()+1)
 }

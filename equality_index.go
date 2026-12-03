@@ -3,8 +3,8 @@ package ruleix
 import "github.com/RoaringBitmap/roaring/v2"
 
 type equalityIndex[V comparable] struct {
-	offsets       map[V]uint32
-	sets          []equalitySet
+	offsets       *versionedOffsets[V]
+	sets          versionedVector[equalitySet]
 	keys          [3]V
 	count         uint8
 	bitmapReady   bool
@@ -15,27 +15,27 @@ type equalityIndex[V comparable] struct {
 }
 
 func newEqualityIndex[V comparable](capacity int) equalityIndex[V] {
-	return equalityIndex[V]{sets: make([]equalitySet, 0, capacity), hint: capacity, bitmapReady: true}
+	return equalityIndex[V]{hint: capacity, bitmapReady: true}
 }
 
 func (i *equalityIndex[V]) get(value V) *equalitySet {
 	if i.offsets == nil {
 		for index := range int(i.count) {
 			if i.keys[index] == value {
-				return &i.sets[index]
+				return i.sets.at(uint32(index))
 			}
 		}
 		return nil
 	}
-	offset, ok := i.offsets[value]
+	offset, ok := i.offsets.get(value)
 	if !ok {
 		return nil
 	}
-	return &i.sets[offset]
+	return i.sets.at(offset)
 }
 
 func (i *equalityIndex[V]) add(value V, id uint32) {
-	if set := i.get(value); set != nil {
+	if set := i.mutableGet(value); set != nil {
 		hadBitmap := set.bits != nil
 		needsTrack := set.source != 0 || i.singleBitmaps != nil
 		set.add(id)
@@ -48,7 +48,7 @@ func (i *equalityIndex[V]) add(value V, id uint32) {
 	if i.offsets == nil && i.count < uint8(len(i.keys)) {
 		i.keys[i.count] = value
 		i.count++
-		i.sets = append(i.sets, equalitySet{single: id})
+		i.sets.append(equalitySet{single: id})
 		return
 	}
 	if i.offsets == nil {
@@ -56,17 +56,17 @@ func (i *equalityIndex[V]) add(value V, id uint32) {
 		if capacity < len(i.keys)+1 {
 			capacity = len(i.keys) + 1
 		}
-		i.offsets = make(map[V]uint32, capacity)
+		i.offsets = newVersionedOffsets[V](capacity)
 		for index := range int(i.count) {
-			i.offsets[i.keys[index]] = uint32(index)
+			i.offsets.put(i.keys[index], uint32(index))
 		}
 	}
-	i.sets = append(i.sets, equalitySet{single: id})
-	i.offsets[value] = uint32(len(i.sets) - 1)
+	i.sets.append(equalitySet{single: id})
+	i.offsets.put(value, uint32(i.sets.Len()-1))
 }
 
 func (i *equalityIndex[V]) addBitmap(value V, id uint32) {
-	if set := i.get(value); set != nil {
+	if set := i.mutableGet(value); set != nil {
 		if set.bits == nil {
 			bits := roaring.New()
 			set.addTo(bits)
@@ -83,7 +83,7 @@ func (i *equalityIndex[V]) addBitmap(value V, id uint32) {
 // addSet publishes a complete posting under an already transformed key.
 // Collisions merge into the same equalitySet, just like repeated exact keys.
 func (i *equalityIndex[V]) addSet(value V, incoming *equalitySet) {
-	if set := i.get(value); set != nil {
+	if set := i.mutableGet(value); set != nil {
 		incoming.addToSet(set)
 		set.source, set.class = 0, 0
 		if set.bits != nil {
@@ -94,18 +94,37 @@ func (i *equalityIndex[V]) addSet(value V, incoming *equalitySet) {
 	if i.offsets == nil && i.count < uint8(len(i.keys)) {
 		i.keys[i.count] = value
 		i.count++
-		i.sets = append(i.sets, incoming.clone())
-		i.trackBitmapOffset(uint32(len(i.sets)-1), incoming.bits != nil)
+		i.sets.append(incoming.clone())
+		i.trackBitmapOffset(uint32(i.sets.Len()-1), incoming.bits != nil)
 		return
 	}
 	if i.offsets == nil {
 		capacity := max(i.hint, len(i.keys)+1)
-		i.offsets = make(map[V]uint32, capacity)
+		i.offsets = newVersionedOffsets[V](capacity)
 		for index := range int(i.count) {
-			i.offsets[i.keys[index]] = uint32(index)
+			i.offsets.put(i.keys[index], uint32(index))
 		}
 	}
-	i.sets = append(i.sets, incoming.clone())
-	i.offsets[value] = uint32(len(i.sets) - 1)
-	i.trackBitmapOffset(uint32(len(i.sets)-1), incoming.bits != nil)
+	i.sets.append(incoming.clone())
+	i.offsets.put(value, uint32(i.sets.Len()-1))
+	i.trackBitmapOffset(uint32(i.sets.Len()-1), incoming.bits != nil)
+}
+
+func (i *equalityIndex[V]) mutableGet(value V) *equalitySet {
+	offset, found := equalityMutationOffset(i, value)
+	if !found {
+		return nil
+	}
+	set := i.sets.mutable(offset)
+	if i.sets.frozen.length != 0 {
+		copySet := set.clone()
+		copySet.source, copySet.class = set.source, set.class
+		*set = copySet
+	}
+	return set
+}
+
+func (i *equalityIndex[V]) readonly() equalityIndex[V] {
+	return equalityIndex[V]{offsets: i.offsets.readonly(), sets: i.sets.freeze(),
+		keys: i.keys, count: i.count, bitmapReady: true}
 }

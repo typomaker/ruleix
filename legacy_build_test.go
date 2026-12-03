@@ -46,13 +46,13 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	if hints != nil {
 		uniqueIDCapacity = capacityHint(hints.uniqueIDs)
 	}
-	values := make([]ID, 0, uniqueIDCapacity)
+	var values versionedVector[ID]
 	internalIDs := make(map[ID]uint32, uniqueIDCapacity)
 	var buildErr error
 	entryIndex := 0
 	streaming := false
 	entries(func(constraint C, id ID) bool {
-		if uint64(len(values)) > math.MaxUint32 {
+		if uint64(values.Len()) > math.MaxUint32 {
 			buildErr = fmt.Errorf("ruleix: at most 2^32 rules are supported")
 			return false
 		}
@@ -62,9 +62,9 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		}
 		internalID, exists := internalIDs[id]
 		if !exists {
-			internalID = uint32(len(values))
+			internalID = uint32(values.Len())
 			internalIDs[id] = internalID
-			values = append(values, id)
+			values.append(id)
 		}
 		// Reuse the ID lookup to avoid checking known-new IDs in ordered postings.
 		ids.repeatedID = exists
@@ -91,7 +91,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		}
 	}
 	ix := &Index[C, ID]{root: state, values: values, pool: newBitmapPool()}
-	statistics := buildStatistics{entries: entryIndex, uniqueIDs: len(ix.values)}
+	statistics := buildStatistics{entries: entryIndex, uniqueIDs: ix.values.Len()}
 	return finishIndex(ix, ids, statistics, collectStatistics, hasMemoryLimit, accountingErr, options)
 }
 

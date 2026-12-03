@@ -67,7 +67,7 @@ func prepareExactEqualityFirstGeneration[T any, V comparable](
 		encode:    hashedEqualityEncoder(codec),
 		coarsen:   coarsenEqualityHash,
 		less:      lessEqualityHash,
-		values:    newEqualityIndex[uint64](len(r.values.sets)),
+		values:    newEqualityIndex[uint64](r.values.sets.Len()),
 	}
 	r.values.visit(func(key V, set *equalitySet) {
 		candidate.values.addSet(quantizer.key(codec.hash(key)), set)

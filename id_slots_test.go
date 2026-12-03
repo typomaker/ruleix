@@ -14,7 +14,7 @@ func TestIDSlotsFollowCommittedLifecycle(t *testing.T) {
 		t.Helper()
 		require.Equal(t, int(ix.live.GetCardinality()), len(ix.slots))
 		ix.live.Iterate(func(slot uint32) bool {
-			actual, exists := ix.slots[ix.values[slot]]
+			actual, exists := ix.slots[ix.values.get(slot)]
 			require.True(t, exists)
 			require.Equal(t, slot, actual)
 			return true

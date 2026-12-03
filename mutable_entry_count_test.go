@@ -71,7 +71,7 @@ func TestMutableEntryCountSurvivesCompactionAndFailedUpdate(t *testing.T) {
 	require.NoError(t, ix.Sync())
 	require.NoError(t, ix.Upsert([]int{1023}, [][]syncConstraint{{{a: 9}, {a: 10}, {a: 11}}}))
 	require.NoError(t, ix.Sync())
-	require.Len(t, ix.values, 1)
+	require.Equal(t, 1, ix.values.Len())
 	require.Equal(t, 3, ix.entryCount)
 	require.EqualValues(t, 3, inspector.Snapshot().EntryCount())
 	require.Error(t, ix.Upsert([]int{1}, nil))

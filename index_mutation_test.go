@@ -191,7 +191,7 @@ func TestGenerationOverflowAndHistoricalSlotReclamation(t *testing.T) {
 		}
 		require.NoError(t, ix.Upsert(ids, values))
 		require.NoError(t, ix.Sync())
-		require.LessOrEqual(t, len(ix.values), 400)
+		require.LessOrEqual(t, ix.values.Len(), 400)
 		found := make([][]int, 1)
 		ix.Search([]int{199}, found)
 		require.Equal(t, []int{cycle*200 + 199}, found[0])
@@ -202,5 +202,5 @@ func TestGenerationOverflowAndHistoricalSlotReclamation(t *testing.T) {
 	require.Equal(t, 1, int(ix.live.GetCardinality()))
 	require.NoError(t, ix.Sync())
 	require.Zero(t, int(ix.live.GetCardinality()))
-	require.LessOrEqual(t, len(ix.values), 64)
+	require.LessOrEqual(t, ix.values.Len(), 64)
 }

@@ -1,71 +1,79 @@
 package ruleix
 
-import "github.com/RoaringBitmap/roaring/v2"
+import (
+	"github.com/RoaringBitmap/roaring/v2"
+	"slices"
+)
 
 type idCompaction struct {
 	slots []uint32
-	seen  map[*roaring.Bitmap]struct{}
+	seen  map[*roaring.Bitmap]*roaring.Bitmap
 }
 
-// A global, order-preserving ID rename may mutate shared bitmap objects:
-// every alias needs the identical rename. Only one posting is rebuilt at a time.
-func (c *idCompaction) bitmap(bits *roaring.Bitmap) {
+// A rename creates one new payload per old bitmap identity. Every alias binds
+// to the same replacement; old read versions retain their original payloads.
+func (c *idCompaction) bitmap(bits *roaring.Bitmap) *roaring.Bitmap {
 	if bits == nil {
-		return
+		return nil
 	}
-	if _, done := c.seen[bits]; done {
-		return
+	if previous := c.seen[bits]; previous != nil {
+		return previous
 	}
-	c.seen[bits] = struct{}{}
 	next := roaring.New()
 	bits.Iterate(func(id uint32) bool { next.Add(c.slots[id]); return true })
 	next.RunOptimize()
-	*bits = *next
+	c.seen[bits] = next
+	return next
 }
 
 func compactEquality[K comparable](c *idCompaction, values *equalityIndex[K]) {
-	for i := range values.sets {
-		set := &values.sets[i]
+	for i := range values.sets.indices() {
+		set := values.sets.mutable(uint32(i))
 		if set.bits != nil {
-			c.bitmap(set.bits)
+			set.bits = c.bitmap(set.bits)
 		} else if set.small != nil {
+			set.small = slices.Clone(set.small)
 			for j, id := range set.small {
 				set.small[j] = c.slots[id]
 			}
 		} else {
 			set.single = c.slots[set.single]
 		}
-	}
-	// Release historically large backing arrays after mass deletion.
-	if cap(values.sets) > max(64, len(values.sets)*4) {
-		values.sets = append([]equalitySet(nil), values.sets...)
-	}
-	if values.offsets != nil {
-		offsets := make(map[K]uint32, len(values.offsets))
-		for key, offset := range values.offsets {
-			offsets[key] = offset
-		}
-		values.offsets = offsets
+		set.source, set.class = 0, 0
 	}
 }
 
 func (r *eqRule[T, V, K]) compactIDs(c *idCompaction) {
-	c.bitmap(r.wildcard)
+	r.wildcard = c.bitmap(r.wildcard)
+	r.wildcardSource, r.wildcardClass = 0, 0
 	compactEquality(c, &r.values)
 }
 func (r *notRule[T, V]) compactIDs(c *idCompaction) { compactEquality(c, &r.values) }
 func compactOrdered[V any](c *idCompaction, index *orderedIndex[V]) {
-	for _, block := range index.blocks {
-		c.bitmap(block.bits)
-		for _, item := range block.items {
-			c.bitmap(item.bits)
+	oldSingletons := index.singletons
+	var singletons map[*orderedItem[V]][]uint32
+	if len(oldSingletons) != 0 {
+		singletons = make(map[*orderedItem[V]][]uint32, len(oldSingletons))
+	}
+	index.blocks = slices.Clone(index.blocks)
+	for bi := range index.blocks {
+		block := &index.blocks[bi]
+		block.bits = c.bitmap(block.bits)
+		block.items = slices.Clone(block.items)
+		for pos, previous := range block.items {
+			item := *previous
+			item.bits = c.bitmap(item.bits)
+			block.items[pos] = &item
+			if ids, found := oldSingletons[previous]; found {
+				mapped := make([]uint32, len(ids))
+				for n, id := range ids {
+					mapped[n] = c.slots[id]
+				}
+				singletons[&item] = mapped
+			}
 		}
 	}
-	for _, ids := range index.singletons {
-		for j, id := range ids {
-			ids[j] = c.slots[id]
-		}
-	}
+	index.singletons = singletons
 	index.accountingValid = false
 	index.metadataPrepared, index.rangesPrepared = false, false
 	index.blockPrefix = nil
@@ -76,7 +84,7 @@ func compactOrdered[V any](c *idCompaction, index *orderedIndex[V]) {
 	}
 }
 func (r *orderedRule[T, V]) compactIDs(c *idCompaction) {
-	c.bitmap(r.wildcard)
+	r.wildcard = c.bitmap(r.wildcard)
 	compactOrdered(c, &r.index)
 }
 func (r *betweenRule[T, V]) compactIDs(c *idCompaction) {
@@ -85,7 +93,7 @@ func (r *betweenRule[T, V]) compactIDs(c *idCompaction) {
 	r.until.compactIDs(c)
 }
 func (r *compareByRule[T, V]) compactIDs(c *idCompaction) {
-	c.bitmap(r.wildcard)
+	r.wildcard = c.bitmap(r.wildcard)
 	for _, index := range r.indexes {
 		if index != nil {
 			compactOrdered(c, index)
@@ -115,25 +123,25 @@ func compactRuleIDs[C any](rule Rule[C], c *idCompaction, seen map[Rule[C]]bool)
 }
 
 func (ix *Index[C, ID]) compactSlots() {
-	if len(ix.values) <= max(64, int(ix.live.GetCardinality())*2) {
+	if ix.values.Len() <= max(64, int(ix.live.GetCardinality())*2) {
 		return
 	}
 	// No rollback is needed after a validated commit. Discard compiled metadata
 	// before reclaiming postings; it must not retain obsolete representations.
 	ix.root, ix.observedRoot = nil, nil
 	ix.exclusions, ix.observedExclusions = nil, nil
-	c := &idCompaction{slots: make([]uint32, len(ix.values)), seen: make(map[*roaring.Bitmap]struct{})}
-	values := make([]ID, 0, int(ix.live.GetCardinality()))
+	c := &idCompaction{slots: make([]uint32, ix.values.Len()), seen: make(map[*roaring.Bitmap]*roaring.Bitmap)}
+	var values versionedVector[ID]
 	clear(ix.slots)
 	var counts []uint32
 	if ix.trackEntries {
 		counts = make([]uint32, 0, int(ix.live.GetCardinality()))
 	}
 	ix.live.Iterate(func(old uint32) bool {
-		id := ix.values[old]
-		slot := uint32(len(values))
+		id := ix.values.get(old)
+		slot := uint32(values.Len())
 		c.slots[old] = slot
-		values = append(values, id)
+		values.append(id)
 		ix.slots[id] = slot
 		if ix.trackEntries {
 			counts = append(counts, ix.counts[old])
@@ -141,7 +149,7 @@ func (ix *Index[C, ID]) compactSlots() {
 		return true
 	})
 	compactRuleIDs(ix.writeRoot, c, make(map[Rule[C]]bool))
-	c.bitmap(ix.live)
-	c.bitmap(ix.touched)
+	ix.live = c.bitmap(ix.live)
+	ix.touched = c.bitmap(ix.touched)
 	ix.values, ix.counts = values, counts
 }

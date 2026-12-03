@@ -41,7 +41,7 @@ func TestAttachedInverseMatchesNativeThroughUpdatesAndSync(t *testing.T) {
 					}
 				}
 				require.NoError(t, ix.Upsert(ids, rows))
-				maxSlots = max(maxSlots, len(ix.values))
+				maxSlots = max(maxSlots, ix.values.Len())
 				checkAttachedInverse(t, ix, maxSlots+3)
 				if step%5 == 4 {
 					require.NoError(t, ix.Sync())
@@ -74,7 +74,7 @@ func TestAttachedInverseCompactionBulkAndEviction(t *testing.T) {
 	require.NoError(t, ix.Upsert(ids, rows))
 	checkAttachedInverse(t, ix, len(ids)+3)
 	require.NoError(t, ix.Upsert(ids[:len(ids)-1], make([][]syncConstraint, len(ids)-1)))
-	require.Len(t, ix.values, 1)
+	require.Equal(t, 1, ix.values.Len())
 	checkAttachedInverse(t, ix, len(ids)+3)
 	ix.inverseColumns = nil // Eviction must not change native mutation correctness.
 	require.NoError(t, ix.Upsert([]int{ids[len(ids)-1]}, [][]syncConstraint{{{a: 99}}}))

@@ -14,8 +14,8 @@ func (r *eqRule[T, V, K]) batchShortBound() uint64 {
 		return batchCandidateLimit + 1
 	}
 	var maximum uint64
-	for i := range r.values.sets {
-		maximum = max(maximum, r.values.sets[i].cardinality())
+	for i := range r.values.sets.indices() {
+		maximum = max(maximum, r.values.sets.at(uint32(i)).cardinality())
 		if maximum > batchCandidateLimit {
 			return maximum
 		}

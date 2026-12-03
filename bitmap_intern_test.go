@@ -32,12 +32,12 @@ func TestBuildInternsEqualPostingBitmaps(t *testing.T) {
 	left := root.children[0].(*eqRule[constraint, int, int])
 	right := root.children[1].(*eqRule[constraint, int, int])
 	require.Same(t, left.wildcard, right.wildcard)
-	require.Same(t, left.values.sets[0].bits, right.values.sets[0].bits)
+	require.Same(t, left.values.sets.get(uint32(0)).bits, right.values.sets.get(uint32(0)).bits)
 	require.NotZero(t, left.wildcardSource)
 	require.Equal(t, left.wildcardSource, right.wildcardSource)
-	require.NotZero(t, left.values.sets[0].source)
-	require.Equal(t, left.values.sets[0].source, right.values.sets[0].source)
-	require.NotEqual(t, left.wildcardSource, left.values.sets[0].source)
+	require.NotZero(t, left.values.sets.get(uint32(0)).source)
+	require.Equal(t, left.values.sets.get(uint32(0)).source, right.values.sets.get(uint32(0)).source)
+	require.NotEqual(t, left.wildcardSource, left.values.sets.get(uint32(0)).source)
 
 	var matches []int
 	index.SearchOne(constraint{left: &concrete, right: &concrete}, &matches)

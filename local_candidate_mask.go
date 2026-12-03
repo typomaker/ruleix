@@ -117,7 +117,7 @@ func appendCandidateMaskMatches[T any, ID comparable](
 	r *allRule[T],
 	v T,
 	pool *bitmapPool,
-	values []ID,
+	values versionedVector[ID],
 	dst *[]ID,
 ) bool {
 	m := pool.candidateMask
@@ -147,7 +147,7 @@ func appendCandidateMaskMatches[T any, ID comparable](
 	for mask != 0 {
 		slot := bits.TrailingZeros64(mask)
 		mask &= mask - 1
-		result = append(result, values[ids[slot]])
+		result = append(result, values.get(ids[slot]))
 	}
 	*dst = result
 	return true
@@ -158,7 +158,7 @@ func appendNarrowCandidateMaskMatches[T any, ID comparable](
 	v T,
 	m *localCandidateMask,
 	state *localAllIntersection,
-	values []ID,
+	values versionedVector[ID],
 	dst *[]ID,
 ) bool {
 	posting := r.children[m.first].(candidateMaskSource[T]).candidateMaskPosting(v)
@@ -181,7 +181,7 @@ func appendNarrowCandidateMaskMatches[T any, ID comparable](
 	for mask != 0 {
 		slot := bits.TrailingZeros64(mask)
 		mask &= mask - 1
-		result = append(result, values[ids[slot]])
+		result = append(result, values.get(ids[slot]))
 	}
 	*dst = result
 	return true

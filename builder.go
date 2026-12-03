@@ -17,7 +17,7 @@ type Index[C any, ID comparable] struct {
 	root               Rule[C]
 	observedRoot       Rule[C]
 	rootMetrics        *inspectorRuntime
-	values             []ID
+	values             versionedVector[ID]
 	pool               *bitmapPool
 	nodes              int
 	exclusions         []exclusionRule[C]

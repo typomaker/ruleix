@@ -127,7 +127,7 @@ func TestCompareByPreparesNewAndResizedRangesBeforeCompilation(t *testing.T) {
 	require.Same(t, oldRanges[0].bits, current.rangeBlocks[0].bits)
 	require.Same(t, oldRanges[1].bits, current.rangeBlocks[1].bits)
 	require.Len(t, searchSync(t, ix, []syncConstraint{{a: 2000}})[0], 2001)
-	checkAttachedInverse(t, ix, len(ix.values)+1)
+	checkAttachedInverse(t, ix, ix.values.Len()+1)
 }
 
 func TestReusedRangesInvalidateAccountingAfterEqualBitmapRebinding(t *testing.T) {
@@ -196,7 +196,7 @@ func TestHiddenCompareByRangeMetadataRevivesAfterSlotCompaction(t *testing.T) {
 	}
 	require.NoError(t, ix.Upsert([]int{1599}, [][]syncConstraint{many}))
 	require.NoError(t, ix.Upsert(ids[:1599], make([][]syncConstraint, 1599)))
-	require.Len(t, ix.values, 1)
+	require.Equal(t, 1, ix.values.Len())
 	rule := ix.writeRoot.(*compareByRule[syncConstraint, int])
 	index := rule.indexes[OperatorGTE]
 	require.False(t, index.metadataPrepared)

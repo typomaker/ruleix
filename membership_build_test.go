@@ -82,7 +82,7 @@ func verifyNativeMembershipColumns[C any, ID comparable](t *testing.T, ix *Index
 				return nil
 			}))
 			column := columns[key]
-			for slot := range uint32(len(ix.values) + 3) {
+			for slot := range uint32(ix.values.Len() + 3) {
 				slices.Sort(expected[slot])
 				expected[slot] = slices.Compact(expected[slot])
 				actual := column.appendSlot(nil, slot)

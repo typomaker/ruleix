@@ -58,7 +58,7 @@ func planResolvedEqualityMutation[K comparable](i *equalityIndex[K], removed *ro
 		offset, existed := equalityMutationOffset(i, key)
 		var old *equalitySet
 		if existed {
-			old = &i.sets[offset]
+			old = i.sets.at(offset)
 		}
 		if old != nil && unchangedEqualityMembership(old, removed, added[key]) {
 			continue

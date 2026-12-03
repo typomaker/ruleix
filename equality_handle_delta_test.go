@@ -81,7 +81,7 @@ func TestEqualityHandleDeltaRejectsInconsistentSources(t *testing.T) {
 			p.entries[0].before.handle = 0
 		},
 		func(_ *indexMutation[int], p *equalityMutationPlan[int], owner *postingComponent) {
-			owner.handles.move(p.index.sets[p.moves[0].from].handle, 0)
+			owner.handles.move(p.index.sets.get(p.moves[0].from).handle, 0)
 		},
 	} {
 		index := newEqualityIndex[int](0)
@@ -141,7 +141,7 @@ func TestEqualityHandleDeltaChurnAndRollback(t *testing.T) {
 		require.LessOrEqual(t, update.owner.handles.next, uint64(9))
 	}
 	removed := roaring.New()
-	for _, set := range index.sets {
+	for _, set := range index.sets.all() {
 		removed.Add(set.single)
 	}
 	plan := planEqualityMutation(&index, removed, nil, nil)
@@ -151,6 +151,6 @@ func TestEqualityHandleDeltaChurnAndRollback(t *testing.T) {
 	require.Contains(t, m.handleDeltas, key)
 	plan.apply()
 	m.handleDeltas[key].apply()
-	require.Empty(t, index.sets)
+	require.Zero(t, index.sets.Len())
 	require.Equal(t, postingHandles{}, update.owner.handles)
 }

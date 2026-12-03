@@ -32,7 +32,7 @@ func planNumericEqualityMutation[K comparable](index *equalityIndex[K], removed 
 	for _, entry := range entries {
 		incoming := entry.after.small
 		if entry.existed {
-			old := &index.sets[entry.offset]
+			old := index.sets.at(entry.offset)
 			if unchangedEqualityMembership(old, removed, incoming) {
 				continue
 			}

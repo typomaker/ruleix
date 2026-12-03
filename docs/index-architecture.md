@@ -297,6 +297,8 @@ parked readers and runnable scheduling; the broad Search pause gate remains open
 The owner-approved [immutable publication amendment](immutable-publication-plan.md)
 replaces the common Search-lock target with atomically published shared versions.
 Standalone [paged vectors](immutable-vector.md) and [key dictionaries](immutable-offsets.md)
-now provide tested batch editing and pinned-version contracts; native index/Search
-integration is still pending. Current public Search continues to use RWMutex.
+provide tested batch editing and pinned-version contracts.
+[Native paged storage](paged-native-integration.md) now holds external IDs and equality
+keys/postings; compaction rebinds private payloads. Atomic Search view integration
+is still pending. Current public Search continues to use RWMutex.
 The independent [single-wide cache experiment](single-wide-search.md) is parked.

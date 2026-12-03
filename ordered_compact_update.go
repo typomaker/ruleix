@@ -69,11 +69,11 @@ func (i *orderedIndex[V]) cloneCompactBuild() orderedIndex[V] {
 	clone.blocks = make([]orderedBlock[V], len(i.blocks))
 	clone.singletons = make(map[*orderedItem[V]][]uint32, len(i.singletons))
 	for bi, block := range i.blocks {
-		next := orderedBlock[V]{bits: block.bits.Clone(), items: make([]*orderedItem[V], len(block.items))}
+		next := orderedBlock[V]{bits: snapshotPosting(block.bits), items: make([]*orderedItem[V], len(block.items))}
 		for pi, item := range block.items {
 			copyItem := *item
 			if item.bits != nil {
-				copyItem.bits = item.bits.Clone()
+				copyItem.bits = snapshotPosting(item.bits)
 			}
 			next.items[pi] = &copyItem
 		}

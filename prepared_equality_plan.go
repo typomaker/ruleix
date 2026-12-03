@@ -1,7 +1,5 @@
 package ruleix
 
-import "slices"
-
 type equalityMutationEntry[K comparable] struct {
 	key     K
 	before  equalitySet
@@ -24,7 +22,7 @@ type equalityOffsetMove struct{ from, to uint32 }
 
 func equalityMutationOffset[K comparable](index *equalityIndex[K], key K) (uint32, bool) {
 	if index.offsets != nil {
-		offset, found := index.offsets[key]
+		offset, found := index.offsets.get(key)
 		return offset, found
 	}
 	for offset := range int(index.count) {
@@ -50,16 +48,7 @@ func (p equalityMutationPlan[K]) apply() func() {
 			i.assign(entry.key, entry.after)
 		}
 	}
-	if cap(i.sets) > max(64, len(i.sets)*4) {
-		i.sets = slices.Clone(i.sets)
-		if i.offsets != nil {
-			offsets := make(map[K]uint32, len(i.offsets))
-			for key, offset := range i.offsets {
-				offsets[key] = offset
-			}
-			i.offsets = offsets
-		}
-	}
+
 	return p.rollback
 }
 
@@ -93,7 +82,7 @@ func visitSelectedEqualityKeys[K comparable](index *equalityIndex[K], selected m
 		return
 	}
 	if index.offsets != nil {
-		for key, offset := range index.offsets {
+		for key, offset := range index.offsets.all() {
 			if _, found := selected[offset]; found {
 				visit(key)
 			}

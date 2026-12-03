@@ -10,7 +10,7 @@ func prepareEqualityHandleDelta[C any, K comparable](m *indexMutation[C], key po
 		return
 	}
 	owner := m.inverse.owners[key]
-	if owner == nil || owner.precision != precision || owner.handles.live != uint64(len(index.sets)) {
+	if owner == nil || owner.precision != precision || owner.handles.live != uint64(index.sets.Len()) {
 		return
 	}
 	var retiring []postingHandle
@@ -36,7 +36,7 @@ func prepareEqualityHandleDelta[C any, K comparable](m *indexMutation[C], key po
 	}
 	moves := make([]movement, 0, len(plan.moves))
 	for _, move := range plan.moves {
-		handle := index.sets[move.from].handle
+		handle := index.sets.get(move.from).handle
 		offset, found := owner.handles.position(handle)
 		if !found || offset != move.from {
 			return
@@ -46,7 +46,7 @@ func prepareEqualityHandleDelta[C any, K comparable](m *indexMutation[C], key po
 	if needed > availablePostingHandles(&owner.handles, uint64(len(retiring))) {
 		return
 	}
-	next := uint32(uint64(len(index.sets)) - uint64(len(retiring)))
+	next := uint32(uint64(index.sets.Len()) - uint64(len(retiring)))
 	if m.handleDeltas == nil {
 		m.handleDeltas = make(map[postingOwnerKey]postingHandleUpdate)
 	}
@@ -62,7 +62,7 @@ func prepareEqualityHandleDelta[C any, K comparable](m *indexMutation[C], key po
 			if err != nil {
 				panic(err)
 			} // Capacity was checked before publication.
-			index.sets[next+uint32(n)].handle = handle
+			index.sets.mutable(next + uint32(n)).handle = handle
 		}
 	}}
 }

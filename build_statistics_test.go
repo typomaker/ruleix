@@ -40,7 +40,7 @@ func TestEmptyBuildDoesNotRetainPriorIndexCapacity(t *testing.T) {
 
 	build(300)
 	smallAfterLarge := build(1)
-	require.Equal(t, 1, cap(smallAfterLarge.values))
+	require.LessOrEqual(t, versionedVectorTestCapacity(smallAfterLarge.values), 4)
 	root := smallAfterLarge.root.(*allRule[statisticsConstraint])
 	ordered := root.children[1].(*orderedRule[statisticsConstraint, int])
 	require.Equal(t, 0, ordered.index.firstBlockCapacity)
@@ -49,7 +49,7 @@ func TestEmptyBuildDoesNotRetainPriorIndexCapacity(t *testing.T) {
 	require.Equal(t, 0, between.until.index.firstBlockCapacity)
 
 	smallAfterSmall := build(1)
-	require.Equal(t, 1, cap(smallAfterSmall.values))
+	require.Equal(t, versionedVectorTestCapacity(smallAfterLarge.values), versionedVectorTestCapacity(smallAfterSmall.values))
 	root = smallAfterSmall.root.(*allRule[statisticsConstraint])
 	ordered = root.children[1].(*orderedRule[statisticsConstraint, int])
 	require.Equal(t, 0, ordered.index.firstBlockCapacity)

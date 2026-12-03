@@ -7,15 +7,15 @@ import "github.com/RoaringBitmap/roaring/v2"
 // read-only fallback until compilation establishes their directory.
 func (i *equalityIndex[V]) visitBitmapSets(visit func(*equalitySet)) {
 	if !i.bitmapReady {
-		for n := range i.sets {
-			if i.sets[n].bits != nil {
-				visit(&i.sets[n])
+		for n := range i.sets.indices() {
+			if i.sets.get(uint32(n)).bits != nil {
+				visit(i.sets.at(uint32(n)))
 			}
 		}
 		return
 	}
 	if i.bitmapOffsets != nil {
-		i.bitmapOffsets.Iterate(func(n uint32) bool { visit(&i.sets[n]); return true })
+		i.bitmapOffsets.Iterate(func(n uint32) bool { visit(i.sets.at(n)); return true })
 	}
 }
 
@@ -24,7 +24,7 @@ func (i *equalityIndex[V]) ensureBitmapOffsets() {
 		return
 	}
 	i.bitmapReady = true
-	for n, set := range i.sets {
+	for n, set := range i.sets.all() {
 		i.trackBitmapOffset(uint32(n), set.bits != nil)
 	}
 }
@@ -35,7 +35,7 @@ func (i *equalityIndex[V]) trackBitmapKey(key V) {
 	}
 	offset, found := equalityMutationOffset(i, key)
 	if found {
-		i.trackBitmapOffset(offset, i.sets[offset].bits != nil)
+		i.trackBitmapOffset(offset, i.sets.get(offset).bits != nil)
 	}
 }
 
@@ -58,7 +58,7 @@ func (i *equalityIndex[V]) trackBitmapOffset(offset uint32, present bool) {
 }
 
 func (i *equalityIndex[V]) storeSet(offset uint32, set equalitySet) {
-	i.sets[offset] = set
+	i.sets.set(offset, set)
 	i.trackBitmapOffset(offset, set.bits != nil)
 }
 
@@ -79,5 +79,12 @@ func trimSourceOffsets(bitmap **roaring.Bitmap, length uint32) {
 		if (*bitmap).IsEmpty() {
 			*bitmap = nil
 		}
+	}
+}
+
+func (i *equalityIndex[V]) editBitmapSets(visit func(*equalitySet)) {
+	i.ensureBitmapOffsets()
+	if i.bitmapOffsets != nil {
+		i.bitmapOffsets.Iterate(func(offset uint32) bool { visit(i.sets.mutable(offset)); return true })
 	}
 }

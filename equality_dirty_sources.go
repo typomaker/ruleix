@@ -19,8 +19,8 @@ func updateBitmapOffset(bitmap **roaring.Bitmap, offset uint32, present bool) {
 func (i *equalityIndex[V]) trackSourceOffset(offset uint32, present bool) {
 	dirty, single := false, false
 	if present {
-		dirty = i.sets[offset].source == 0
-		single = i.sets[offset].bits.GetCardinality() == 1
+		dirty = i.sets.get(offset).source == 0
+		single = i.sets.get(offset).bits.GetCardinality() == 1
 	}
 	updateBitmapOffset(&i.dirtyBitmaps, offset, dirty)
 	updateBitmapOffset(&i.singleBitmaps, offset, single)
@@ -28,7 +28,7 @@ func (i *equalityIndex[V]) trackSourceOffset(offset uint32, present bool) {
 
 func (i *equalityIndex[V]) visitDirtyBitmapSets(visit func(*equalitySet)) {
 	if i.dirtyBitmaps != nil {
-		i.dirtyBitmaps.Iterate(func(offset uint32) bool { visit(&i.sets[offset]); return true })
+		i.dirtyBitmaps.Iterate(func(offset uint32) bool { visit(i.sets.mutable(offset)); return true })
 	}
 }
 
@@ -57,7 +57,7 @@ func (i *bitmapInterner) countUnchangedSingleton(bits *roaring.Bitmap) {
 func (i *equalityIndex[V]) internSources(interner *bitmapInterner, incremental bool) {
 	i.ensureBitmapOffsets()
 	if !incremental {
-		i.visitBitmapSets(func(set *equalitySet) { set.internBitmaps(interner) })
+		i.editBitmapSets(func(set *equalitySet) { set.internBitmaps(interner) })
 		return
 	}
 	i.visitDirtyBitmapSets(func(set *equalitySet) { set.internBitmaps(interner) })
@@ -66,7 +66,7 @@ func (i *equalityIndex[V]) internSources(interner *bitmapInterner, incremental b
 	if interner.singletonRefs != nil && i.singleBitmaps != nil {
 		i.singleBitmaps.Iterate(func(offset uint32) bool {
 			if i.dirtyBitmaps == nil || !i.dirtyBitmaps.Contains(offset) {
-				interner.countUnchangedSingleton(i.sets[offset].bits)
+				interner.countUnchangedSingleton(i.sets.get(offset).bits)
 			}
 			return true
 		})

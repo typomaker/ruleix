@@ -4,7 +4,7 @@ package ruleix
 // its next population from the exact representation instead of retaining a
 // terminal hash level left by a previous population. Wildcards are preserved.
 func (r *eqRule[T, V, K]) resetEmptyPrecision() Rule[T] {
-	if r.quantizer.level == 0 || len(r.values.sets) != 0 {
+	if r.quantizer.level == 0 || r.values.sets.Len() != 0 {
 		return r
 	}
 	exact := Include(r.get).newState(&nodeIDAllocator{next: r.nodeID, mutable: true}, nil).(*eqRule[T, V, V])

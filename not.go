@@ -82,7 +82,7 @@ func (r *notRule[T, V]) isExcluded(v T, id uint32) bool {
 	set := r.values.get(value)
 	return set != nil && set.contains(id)
 }
-func (r *notRule[T, V]) hasExclusions() bool { return len(r.values.sets) != 0 }
+func (r *notRule[T, V]) hasExclusions() bool { return r.values.sets.Len() != 0 }
 func (r *notRule[T, V]) prepareSearch()      { r.prepareSearchWith(nil) }
 func (r *notRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 	r.values.prepareSources(prepared, prepared.owns(r))
@@ -91,5 +91,5 @@ func (r *notRule[T, V]) internBitmaps(interner *bitmapInterner) {
 	r.values.internSources(interner, interner.registry.owns(r))
 }
 func (r *notRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics) {
-	stats[r.nodeID].equalityValues = len(r.values.sets)
+	stats[r.nodeID].equalityValues = r.values.sets.Len()
 }

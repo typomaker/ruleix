@@ -17,27 +17,26 @@ func (i *equalityIndex[K]) eraseKeys(keys map[K]struct{}) {
 		for j := range int(i.count) {
 			if _, drop := keys[i.keys[j]]; !drop {
 				i.keys[n] = i.keys[j]
-				i.storeSet(uint32(n), i.sets[j])
+				i.storeSet(uint32(n), i.sets.get(uint32(j)))
 				n++
 			}
 		}
 		clear(i.keys[n:])
-		clear(i.sets[n:])
-		i.sets = i.sets[:n]
+		i.sets.truncate(n)
 		i.trimBitmapOffsets(uint32(n))
 		i.count = uint8(n)
 		return
 	}
 	holes := make([]int, 0, len(keys))
 	for key := range keys {
-		if offset, ok := i.offsets[key]; ok {
+		if offset, ok := i.offsets.get(key); ok {
 			holes = append(holes, int(offset))
-			delete(i.offsets, key)
+			i.offsets.drop(key)
 		}
 	}
-	n := len(i.sets) - len(holes)
+	n := i.sets.Len() - len(holes)
 	position := 0
-	for key, offset := range i.offsets {
+	for key, offset := range i.offsets.all() {
 		if int(offset) < n {
 			continue
 		}
@@ -46,15 +45,14 @@ func (i *equalityIndex[K]) eraseKeys(keys map[K]struct{}) {
 		}
 		dst := holes[position]
 		position++
-		i.storeSet(uint32(dst), i.sets[offset])
-		i.offsets[key] = uint32(dst)
+		i.storeSet(uint32(dst), i.sets.get(offset))
+		i.offsets.put(key, uint32(dst))
 	}
-	clear(i.sets[n:])
-	i.sets = i.sets[:n]
+	i.sets.truncate(n)
 	i.trimBitmapOffsets(uint32(n))
 	if n <= len(i.keys) {
 		clear(i.keys[:])
-		for key, offset := range i.offsets {
+		for key, offset := range i.offsets.all() {
 			i.keys[offset] = key
 		}
 		i.count = uint8(n)

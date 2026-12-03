@@ -22,7 +22,9 @@ func (ix *Index[C, ID]) searchSingle(value C, dst *[]ID, local *localContext[C, 
 // A one-query request cannot reuse a Local equality result. With no wildcard,
 // the immutable posting is already the complete ordered result; read it under
 // the Search lock without copying it through scratch and a cold query cache.
-func appendSingleEquality[C any, ID comparable](root Rule[C], value C, values []ID, dst *[]ID) (bool, bool) {
+func appendSingleEquality[C any, ID comparable](
+	root Rule[C], value C, values versionedVector[ID], dst *[]ID,
+) (bool, bool) {
 	source, ok := root.(interface {
 		sharedWildcard() *roaring.Bitmap
 		concreteMatchSet(C) *equalitySet
@@ -39,10 +41,10 @@ func appendSingleEquality[C any, ID comparable](root Rule[C], value C, values []
 		*dst = appendBitmapValues(set.bits, values, *dst)
 	} else if set.small != nil {
 		for _, id := range set.small {
-			*dst = append(*dst, values[id])
+			*dst = append(*dst, values.get(id))
 		}
 	} else {
-		*dst = append(*dst, values[set.single])
+		*dst = append(*dst, values.get(set.single))
 	}
 	return len(*dst) != before, true
 }

@@ -59,7 +59,7 @@ func TestEqualityPlanOffsetsSurvivePackingAndRollback(t *testing.T) {
 			assertEqualityPlanContents(t, &index, before)
 			for _, entry := range plan.entries {
 				if entry.existed {
-					require.Same(t, index.get(entry.key), &index.sets[entry.offset])
+					require.Same(t, index.get(entry.key), index.sets.at(entry.offset))
 				}
 			}
 			undo := plan.apply()
@@ -72,7 +72,7 @@ func TestEqualityPlanOffsetsSurvivePackingAndRollback(t *testing.T) {
 
 func assertEqualityPlanContents(t *testing.T, index *equalityIndex[int], expected map[int][]uint32) {
 	t.Helper()
-	require.Len(t, index.sets, len(expected))
+	require.Equal(t, len(expected), index.sets.Len())
 	for key, ids := range expected {
 		set := index.get(key)
 		require.NotNil(t, set)

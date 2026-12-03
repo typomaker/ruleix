@@ -114,7 +114,7 @@ func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
 		}
 	}
 	removed := roaring.New()
-	slots := uint64(len(ix.values))
+	slots := uint64(ix.values.Len())
 	for row, id := range ids {
 		entry := pending[id]
 		if entry.existed {
@@ -200,10 +200,9 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	}
 	handleUpdates = m.appendHandleDeltas(handleUpdates)
 	releaseMutablePreparation(next)
-	for uint64(len(ix.values)) < slots {
-		var zero ID
-		ix.values = append(ix.values, zero)
-		if ix.trackEntries {
+	ix.values.grow(slots)
+	if ix.trackEntries {
+		for uint64(len(ix.counts)) < slots {
 			ix.counts = append(ix.counts, 0)
 		}
 	}
@@ -217,7 +216,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 			}
 			if len(entry.values) == 0 || previous != entry.slot {
 				var zero ID
-				ix.values[previous] = zero
+				ix.values.set(previous, zero)
 				ix.live.Remove(previous)
 				ix.touched.Remove(previous)
 			}
@@ -226,7 +225,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 			delete(ix.slots, id)
 			continue
 		}
-		ix.values[entry.slot] = id
+		ix.values.set(entry.slot, id)
 		ix.slots[id] = entry.slot
 		ix.live.Add(entry.slot)
 		ix.touched.Add(entry.slot)
@@ -240,10 +239,10 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	m.undo, m.seen, m.added, m.prepared = nil, nil, nil, nil
 	ix.root, ix.observedRoot = nil, nil
 	ix.exclusions, ix.observedExclusions = nil, nil
-	beforeCompaction := len(ix.values)
+	beforeCompaction := ix.values.Len()
 	ix.compactSlots()
 	fingerprints := m.fingerprints
-	if len(ix.values) != beforeCompaction {
+	if ix.values.Len() != beforeCompaction {
 		fingerprints = nil // Slot renaming changes bitmap contents in place.
 	}
 	prepared = ix.prepareMutableSearch(fingerprints, m.sources)
@@ -253,7 +252,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		// Precision changes and slot renaming keep their coarse final binding.
 		ix.publishPostingHandles(snapshots)
 	}
-	maintenance = m.finishHandleDeltas(ix.inverseAfterUpsert(m, added, len(pending), len(ix.values) != beforeCompaction))
+	maintenance = m.finishHandleDeltas(ix.inverseAfterUpsert(m, added, len(pending), ix.values.Len() != beforeCompaction))
 	m.fingerprints = nil
 	return nil
 }
@@ -295,13 +294,13 @@ func (ix *Index[C, ID]) Sync() error {
 	releaseMutablePreparation(next)
 	ix.writeRoot = next
 	removed.Iterate(func(slot uint32) bool {
-		delete(ix.slots, ix.values[slot])
+		delete(ix.slots, ix.values.get(slot))
 		if ix.trackEntries {
 			ix.entryCount -= int(ix.counts[slot])
 			ix.counts[slot] = 0
 		}
 		var zero ID
-		ix.values[slot] = zero
+		ix.values.set(slot, zero)
 		return true
 	})
 	ix.live.AndNot(removed)
@@ -312,17 +311,14 @@ func (ix *Index[C, ID]) Sync() error {
 	m.undo, m.seen, m.added, m.prepared = nil, nil, nil, nil
 	ix.root, ix.observedRoot = nil, nil
 	ix.exclusions, ix.observedExclusions = nil, nil
-	beforeCompaction := len(ix.values)
+	beforeCompaction := ix.values.Len()
 	ix.compactSlots()
-	if cap(ix.values) > len(ix.values) {
-		ix.values = slices.Clone(ix.values)
-	}
 	if cap(ix.counts) > len(ix.counts) {
 		ix.counts = slices.Clone(ix.counts)
 	}
 	prepared = ix.prepareMutableSearch(nil, nil)
 	ix.publishPostingHandles(snapshots)
-	maintenance = ix.inverseAfterSync(removed, len(ix.values) != beforeCompaction)
+	maintenance = ix.inverseAfterSync(removed, ix.values.Len() != beforeCompaction)
 	return nil
 }
 
@@ -336,7 +332,7 @@ func (ix *Index[C, ID]) ensureNextGeneration() {
 func (ix *Index[C, ID]) universe() *roaring.Bitmap {
 	bits := roaring.New()
 	if !ix.mutable {
-		bits.AddRange(0, uint64(len(ix.values)))
+		bits.AddRange(0, uint64(ix.values.Len()))
 		return bits
 	}
 	bits = ix.live.Clone()

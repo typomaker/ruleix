@@ -148,7 +148,7 @@ func TestCompactBetweenCanBeUpdatedAndCompacted(t *testing.T) {
 	require.Empty(t, found[1])
 	require.NoError(t, ix.Sync())
 	require.Equal(t, 1, int(ix.live.GetCardinality()))
-	require.Len(t, ix.values, 1)
+	require.Equal(t, 1, ix.values.Len())
 	require.Equal(t, []int{1400}, searchSync(t, ix, []syncConstraint{{a: 4000, b: 4010}})[0])
 }
 

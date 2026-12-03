@@ -17,7 +17,7 @@ type TestResourceCensus struct {
 func (ix *Index[C, ID]) TestResourceCensus() TestResourceCensus {
 	ix.mu.RLock()
 	defer ix.mu.RUnlock()
-	out := TestResourceCensus{LiveIDs: ix.live.GetCardinality(), Slots: uint64(len(ix.values))}
+	out := TestResourceCensus{LiveIDs: ix.live.GetCardinality(), Slots: uint64(ix.values.Len())}
 	seen := make(map[Rule[C]]bool)
 	var visit func(Rule[C])
 	visit = func(rule Rule[C]) {

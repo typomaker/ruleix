@@ -17,7 +17,7 @@ type membershipEmitter func(func(membershipSource) error) error
 type membershipComponentVisitor func(postingOwnerKey, membershipEmitter) error
 
 func emitEqualityMemberships[K comparable](index *equalityIndex[K], emit func(membershipSource) error) error {
-	for _, set := range index.sets {
+	for _, set := range index.sets.all() {
 		source := membershipSource{handle: set.handle, single: set.single, small: set.small, bits: set.bits}
 		if err := emit(source); err != nil {
 			return err

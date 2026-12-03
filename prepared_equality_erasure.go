@@ -24,14 +24,14 @@ func prepareEqualityErasure[K comparable](index *equalityIndex[K], empty map[K]s
 	}
 	holes := make([]uint32, 0, len(empty))
 	for key := range empty {
-		if offset, found := index.offsets[key]; found {
+		if offset, found := index.offsets.get(key); found {
 			holes = append(holes, offset)
 		}
 	}
-	remaining := uint32(len(index.sets) - len(holes))
+	remaining := uint32(index.sets.Len() - len(holes))
 	var moves []move
 	position := 0
-	for key, offset := range index.offsets {
+	for key, offset := range index.offsets.all() {
 		if _, drop := empty[key]; drop || offset < remaining {
 			continue
 		}
@@ -44,18 +44,17 @@ func prepareEqualityErasure[K comparable](index *equalityIndex[K], empty map[K]s
 	}
 	return func() {
 		for key := range empty {
-			delete(index.offsets, key)
+			index.offsets.drop(key)
 		}
 		for _, relocation := range moves {
-			index.storeSet(relocation.to, index.sets[relocation.from])
-			index.offsets[relocation.key] = relocation.to
+			index.storeSet(relocation.to, index.sets.get(relocation.from))
+			index.offsets.put(relocation.key, relocation.to)
 		}
-		clear(index.sets[remaining:])
-		index.sets = index.sets[:remaining]
+		index.sets.truncate(int(remaining))
 		index.trimBitmapOffsets(remaining)
 		if int(remaining) <= len(index.keys) {
 			clear(index.keys[:])
-			for key, offset := range index.offsets {
+			for key, offset := range index.offsets.all() {
 				index.keys[offset] = key
 			}
 			index.count = uint8(remaining)

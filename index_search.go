@@ -67,7 +67,7 @@ func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
 //nolint:gocognit // The specialized execution branches avoid allocations in hot paths.
 func searchAllMatches[C any, ID comparable](
 	root *allRule[C],
-	values []ID,
+	values versionedVector[ID],
 	pool *bitmapPool,
 	exclusions []exclusionRule[C],
 	value C,
@@ -78,7 +78,7 @@ func searchAllMatches[C any, ID comparable](
 	if len(exclusions) == 0 {
 		if cached := root.loadLocalQueryResult(pool, value); cached != nil {
 			for _, id := range cached.ids {
-				result = append(result, values[id])
+				result = append(result, values.get(id))
 			}
 			*dst = result
 			return
@@ -173,7 +173,7 @@ func searchAllMatches[C any, ID comparable](
 		if candidates != nil || cachedResult != nil {
 			if cachedResult != nil && excluded == nil {
 				for _, id := range cachedResult.ids {
-					result = append(result, values[id])
+					result = append(result, values.get(id))
 				}
 			} else {
 				if cachedResult != nil {

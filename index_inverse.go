@@ -35,7 +35,7 @@ func selectEqualityOffsets[C any, K comparable](m *indexMutation[C], key posting
 		handles = column.appendSlot(handles[:0], slot)
 		for _, handle := range handles {
 			offset, live := owner.handles.position(handle)
-			if !live || uint64(offset) >= uint64(len(index.sets)) || index.sets[offset].handle != handle {
+			if !live || uint64(offset) >= uint64(index.sets.Len()) || index.sets.get(offset).handle != handle {
 				source.valid = false
 				return false
 			}

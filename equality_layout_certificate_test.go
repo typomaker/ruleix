@@ -47,7 +47,8 @@ func TestEqualityLayoutCertificateGuards(t *testing.T) {
 	require.NoError(t, err)
 	update.apply()
 	owners[key] = update.owner
-	entry := equalityMutationEntry[int]{key: 7, offset: 0, existed: true, before: index.sets[0], after: index.sets[0]}
+	entry := equalityMutationEntry[int]{key: 7, offset: 0, existed: true,
+		before: index.sets.get(0), after: index.sets.get(0)}
 	plan := equalityMutationPlan[int]{index: &index, entries: []equalityMutationEntry[int]{entry}}
 	fresh := func() *indexMutation[int] {
 		return &indexMutation[int]{
