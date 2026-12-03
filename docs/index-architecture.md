@@ -188,3 +188,7 @@ and MemoryLimit roots retain their existing publication behavior.
 [Unchanged-batch evidence](unchanged-upsert-evidence.md) records 5M controls
 for patches 1/16/256, longer real-change rechecks and paired CPU/alloc profiles.
 The complete inverse/dirty-metadata and final Search gates remain open.
+
+[Equality publication plans](equality-publication-plan.md) carry physical set
+offsets from preparation to publication. Existing replacements are written
+before key packing, so tail moves preserve their prepared after-images.

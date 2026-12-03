@@ -322,3 +322,11 @@ stable causal regressions. The small extra transient source traversal is kept
 within the approved Search priority, with no retained user-data copy. Full
 Search, attached-inverse memory, dirty compilation and maintenance gates stay
 open. No Search regression is intentionally accepted.
+
+[Equality publication plans](equality-publication-plan.md) now carry native
+physical offsets and write existing after-images before tail packing. This
+removes repeated key lookups for existing replacements under the Search lock
+without retaining another key dictionary. Packing and rollback tests plus
+full tests/race and 46/46 changed-line coverage pass. No separate measured
+latency gain is claimed. Inverse attachment and dirty compilation remain
+required by the active full goal.

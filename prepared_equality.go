@@ -1,23 +1,21 @@
 package ruleix
 
 import (
-	"slices"
-
 	"github.com/RoaringBitmap/roaring/v2"
+	"slices"
 )
-
-type equalityMutationEntry[K comparable] struct {
-	key     K
-	before  equalitySet
-	after   equalitySet
-	existed bool
-}
 
 // Read-only preparation keeps only changed posting payloads and numeric/small
 // dictionary metadata. It never clones the complete equality dictionary.
 func prepareEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring.Bitmap,
 	added map[K][]uint32, addedKeys []K, collect ...func(*roaring.Bitmap),
 ) func() func() {
+	return planEqualityMutation(i, removed, added, addedKeys, collect...).apply
+}
+
+func planEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring.Bitmap,
+	added map[K][]uint32, addedKeys []K, collect ...func(*roaring.Bitmap),
+) equalityMutationPlan[K] {
 	var journal []equalityMutationEntry[K]
 	changed := make(map[K]struct{})
 	var keys []K
@@ -33,11 +31,15 @@ func prepareEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring
 		}
 	}
 	for _, key := range keys {
-		old := i.get(key)
+		offset, existed := equalityMutationOffset(i, key)
+		var old *equalitySet
+		if existed {
+			old = &i.sets[offset]
+		}
 		if old != nil && unchangedEqualityMembership(old, removed, added[key]) {
 			continue
 		}
-		entry := equalityMutationEntry[K]{key: key, existed: old != nil, after: equalitySet{small: []uint32{}}}
+		entry := equalityMutationEntry[K]{key: key, offset: offset, existed: existed, after: equalitySet{small: []uint32{}}}
 		if old != nil {
 			entry.before = *old
 			entry.after = snapshotEqualitySet(old)
@@ -62,38 +64,7 @@ func prepareEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring
 			empty[entry.key] = struct{}{}
 		}
 	}
-	erase := prepareEqualityErasure(i, empty)
-	return func() func() { return applyEqualityMutation(i, journal, erase) }
-}
-
-func applyEqualityMutation[K comparable](i *equalityIndex[K], journal []equalityMutationEntry[K], erase func()) func() {
-	erase()
-	for _, entry := range journal {
-		if entry.after.cardinality() != 0 {
-			i.assign(entry.key, entry.after)
-		}
-	}
-	if cap(i.sets) > max(64, len(i.sets)*4) {
-		i.sets = slices.Clone(i.sets)
-		if i.offsets != nil {
-			offsets := make(map[K]uint32, len(i.offsets))
-			for key, offset := range i.offsets {
-				offsets[key] = offset
-			}
-			i.offsets = offsets
-		}
-	}
-	return func() {
-		inserted := make(map[K]struct{})
-		for _, entry := range journal {
-			if entry.existed {
-				i.assign(entry.key, entry.before)
-			} else {
-				inserted[entry.key] = struct{}{}
-			}
-		}
-		i.eraseKeys(inserted)
-	}
+	return equalityMutationPlan[K]{index: i, entries: journal, erase: prepareEqualityErasure(i, empty)}
 }
 
 func snapshotEqualitySet(source *equalitySet) equalitySet {
