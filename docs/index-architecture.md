@@ -176,3 +176,7 @@ integration. Global compilation remains locked and final acceptance stays open.
 [Fingerprint measurements](fingerprint-preparation-evidence.md) isolate write
 hold, public latency, input retention and collection pressure on 5M constraints.
 The full redesign and its final acceptance gates remain active.
+
+[Incremental entry accounting](incremental-entry-accounting.md) updates Inspect
+totals only for changed IDs and Sync removals, avoiding a complete counts scan
+under the Search write lock. Slot compaction preserves the aggregate.

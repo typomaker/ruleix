@@ -191,6 +191,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		previous := entry.previous
 		if entry.existed {
 			if ix.trackEntries {
+				ix.entryCount -= int(ix.counts[previous])
 				ix.counts[previous] = 0
 			}
 			if len(entry.values) == 0 || previous != entry.slot {
@@ -210,6 +211,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		ix.touched.Add(entry.slot)
 		if ix.trackEntries {
 			ix.counts[entry.slot] = uint32(len(entry.values))
+			ix.entryCount += int(ix.counts[entry.slot])
 		}
 	}
 	ix.writeRoot = next
@@ -264,6 +266,7 @@ func (ix *Index[C, ID]) Sync() error {
 	removed.Iterate(func(slot uint32) bool {
 		delete(ix.slots, ix.values[slot])
 		if ix.trackEntries {
+			ix.entryCount -= int(ix.counts[slot])
 			ix.counts[slot] = 0
 		}
 		var zero ID
@@ -310,14 +313,10 @@ func (ix *Index[C, ID]) universe() *roaring.Bitmap {
 
 func (ix *Index[C, ID]) prepareMutableSearch(fingerprints map[*roaring.Bitmap]bitmapFingerprint) {
 	ix.root, ix.rootMetrics, ix.localInspectors = ix.writeRoot, nil, nil
-	entries := 0
-	for _, count := range ix.counts {
-		entries += int(count)
-	}
 	_, _, hasLimit, accountingErr := lossyBuildPressure(ix.writeRoot)
 	hasLimit = hasLimit || hasMutableMemoryLimit(ix.writeRoot)
 	_, _, err := finishIndex(ix, &nodeIDAllocator{next: nodeID(ix.nodes), mutable: true},
-		buildStatistics{entries: entries, uniqueIDs: int(ix.live.GetCardinality())}, false, hasLimit, accountingErr,
+		buildStatistics{entries: ix.entryCount, uniqueIDs: int(ix.live.GetCardinality())}, false, hasLimit, accountingErr,
 		buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true, preparedFingerprints: fingerprints})
 	if err != nil {
 		panic(fmt.Sprintf("ruleix: validated index preparation failed: %v", err))

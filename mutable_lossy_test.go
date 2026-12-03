@@ -120,6 +120,8 @@ func TestUpsertHardLimitFailureRestoresContentsAndInspector(t *testing.T) {
 			require.Contains(t, err.Error(), "cannot fit")
 			require.Equal(t, before, searchSync(t, ix, queries))
 			require.Equal(t, snapshot.RuleCount(), inspector.Snapshot().RuleCount())
+			require.Equal(t, snapshot.EntryCount(), inspector.Snapshot().EntryCount())
+			require.Equal(t, 1, ix.entryCount)
 			require.Equal(t, 1, int(ix.live.GetCardinality()))
 			require.NoError(t, ix.Upsert([]int{8}, [][]syncConstraint{{{a: 8, b: 10, op: OperatorEQ}}}))
 			require.NoError(t, ix.Sync())

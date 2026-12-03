@@ -296,3 +296,10 @@ separate publication from runtime pressure; no-GC results are diagnostic only.
 Idle long rechecks do not reproduce the short apparent slowdowns. Full dirty
 metadata, inverse integration, maintenance and final Search/memory gates remain
 open. No retained fingerprint cache is added.
+
+[Incremental entry accounting](incremental-entry-accounting.md) removes the full
+slot-count sum from inspected Upsert/Sync preparation. Update only committed
+ID deltas; preserve totals through duplicate IDs, rollback and slot compaction.
+One int per Index replaces repeated traversal; no per-ID memory is added.
+This complexity improvement has no separate measured latency claim and does
+not complete dirty compilation or the final Search and memory gates.

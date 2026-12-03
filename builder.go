@@ -34,6 +34,7 @@ type Index[C any, ID comparable] struct {
 	trackEntries       bool
 	syncedGeneration   uint64
 	counts             []uint32
+	entryCount         int
 	slots              map[ID]uint32
 	postingOwners      map[postingOwnerKey]*postingComponent
 	writers            sync.Mutex
