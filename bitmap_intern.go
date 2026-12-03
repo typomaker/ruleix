@@ -11,15 +11,21 @@ import (
 // bitmap. Checksum narrows candidates cheaply; Equals preserves correctness in
 // the event of a collision.
 type bitmapInterner struct {
-	canonical     map[bitmapFingerprint]internedBitmap
-	collisions    map[bitmapFingerprint][]internedBitmap
-	nextID        physicalSourceID
-	cloneNew      bool
+	canonical         map[bitmapFingerprint]internedBitmap
+	collisions        map[bitmapFingerprint][]internedBitmap
+	nextID            physicalSourceID
+	cloneNew          bool
+	cacheFingerprints bool
+	// This cache is local to one immutable interning pass, never an Index field.
+	fingerprints  map[*roaring.Bitmap]bitmapFingerprint
 	singletonRefs []uint32
 }
 
+// Small postings are cheaper to hash directly and do not need cache entries.
+const bitmapFingerprintCacheMinCardinality = 256
+
 // physicalSourceID names one collision-checked immutable bitmap within a
-// single Build. Zero means that a representation has no bitmap source.
+// single preparation pass. Zero means that a representation has no bitmap source.
 type physicalSourceID uint32
 
 type internedBitmap struct {
@@ -45,8 +51,23 @@ func (i *bitmapInterner) intern(target **roaring.Bitmap) {
 
 func (i *bitmapInterner) internSource(target **roaring.Bitmap) physicalSourceID {
 	bits := *target
-	fingerprint := bitmapFingerprint{checksum: bits.Checksum(), cardinality: bits.GetCardinality()}
-	return i.internSourceWithFingerprint(target, fingerprint)
+	cardinality := bits.GetCardinality()
+	cache := i.cacheFingerprints && cardinality >= bitmapFingerprintCacheMinCardinality
+	if cache {
+		if fingerprint, found := i.fingerprints[bits]; found {
+			return i.internSourceWithFingerprint(target, fingerprint)
+		}
+	}
+	fingerprint := bitmapFingerprint{checksum: bits.Checksum(), cardinality: cardinality}
+	source := i.internSourceWithFingerprint(target, fingerprint)
+	if cache {
+		if i.fingerprints == nil {
+			i.fingerprints = make(map[*roaring.Bitmap]bitmapFingerprint)
+		}
+		// Retain only canonical targets, which the interner already owns.
+		i.fingerprints[*target] = fingerprint
+	}
+	return source
 }
 
 func (i *bitmapInterner) internSourceWithFingerprint(

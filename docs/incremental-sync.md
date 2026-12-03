@@ -100,7 +100,11 @@ Logical policy wrappers are copied as schema metadata to isolate adaptive
 controller changes until validation succeeds. Global bitmap interning and
 execution compilation are refreshed over live postings; the current version
 therefore still performs global metadata scans during updates. It does not
-promise update time proportional only to batch size.
+promise update time proportional only to batch size. A pass-local pointer cache
+reuses checksums of canonical bitmaps with cardinality at least 256; it retains
+no old payloads after preparation and is never reused across updates. See
+[contention measurements](upsert-contention.md) for CPU profiles, reader waits,
+temporary allocation cost and the remaining global preparation bottleneck.
 
 Compiled aliases and data-dependent equality classes are regenerated. Shared
 bitmap objects are never changed independently without detaching their logical

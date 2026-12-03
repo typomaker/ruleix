@@ -36,7 +36,9 @@ complete indexes, and previous index versions are not retained for readers.
    empty constraint lists physically delete their ID immediately.
 5. Search compilation refreshes optimized wrappers, exclusions, aliases,
    equality classes, interning, compact bounds, and execution descriptors over
-   live postings. Reader access resumes only after these invariants hold.
+   live postings. Large canonical bitmap aliases reuse fingerprints within this
+   preparation pass; the temporary cache is discarded before publication.
+   Reader access resumes only after these invariants hold.
 6. Sync removes IDs not touched in the current cycle and advances the generation.
    Repeated empty cycles clear the index. Sparse historical ID tables are
    compacted by an order-preserving internal-ID rename.
@@ -135,3 +137,8 @@ See [Lossy policies](lossy-index.md) and [inspection](inspect-api.md).
 - Failed batches preserve previous contents, generations, and snapshots.
 - No complete previous index is retained to support readers.
 - Repeated replacement/deletion cycles do not retain all historical IDs or keys.
+
+[Update contention evidence](upsert-contention.md) distinguishes Upsert call
+latency from actual reader mutex wait. Resource masks and separate wildcard/
+posting locks are a [proposed follow-up](incremental-locking-plan.md), not current
+synchronization behavior.

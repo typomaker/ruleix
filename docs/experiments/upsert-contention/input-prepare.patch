@@ -1,0 +1,44 @@
+diff --git a/index_mutation.go b/index_mutation.go
+index 6f85e5c..1e5286e 100644
+--- a/index_mutation.go
++++ b/index_mutation.go
+@@ -79 +79,15 @@ type pendingID[C any, ID comparable] struct {
+-func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
++func preparePendingIDs[C any, ID comparable](ids []ID) (map[ID]*pendingID[C, ID], []pendingID[C, ID]) {
++	pending := make(map[ID]*pendingID[C, ID], len(ids))
++	entries := make([]pendingID[C, ID], 0, len(ids))
++	for _, id := range ids {
++		if pending[id] == nil {
++			entries = append(entries, pendingID[C, ID]{})
++			pending[id] = &entries[len(entries)-1]
++		}
++	}
++	return pending, entries
++}
++
++func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C,
++	pending map[ID]*pendingID[C, ID], entries []pendingID[C, ID],
++) (
+@@ -89,8 +103 @@ func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
+-	pending := make(map[ID]*pendingID[C, ID], len(ids))
+-	entries := make([]pendingID[C, ID], 0, len(ids))
+-	for _, id := range ids {
+-		if pending[id] == nil {
+-			entries = append(entries, pendingID[C, ID]{})
+-			pending[id] = &entries[len(entries)-1]
+-		}
+-	}
++
+@@ -146,0 +154 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
++	pending, entries := preparePendingIDs[C](ids)
+@@ -152 +160 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
+-	pending, slots, m, err := ix.planUpsert(ids, constraints)
++	pending, slots, m, err := ix.planUpsert(ids, constraints, pending, entries)
+diff --git a/upsert_contention_plan_bridge_test.go b/upsert_contention_plan_bridge_test.go
+index 5efb6fb..86f2b6f 100644
+--- a/upsert_contention_plan_bridge_test.go
++++ b/upsert_contention_plan_bridge_test.go
+@@ -8 +8,2 @@ func (ix *Index[C, ID]) TestOnlyReadPlan(ids []ID, values [][]C) (
+-	return ix.planUpsert(ids, values)
++	pending, entries := preparePendingIDs[C](ids)
++	return ix.planUpsert(ids, values, pending, entries)

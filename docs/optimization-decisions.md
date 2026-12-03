@@ -207,3 +207,18 @@ The owner approved a persistent ID-to-slot map to remove the Upsert live-ID scan
 This supersedes the earlier lookup-removal decision. The map stores no posting
 payloads; atomic publication and slot compaction preserve its invariants.
 [Validation and measured memory cost](id-slot-lookup.md) records the tradeoff.
+
+## Small-batch update contention (2026-12-03)
+
+[Public contention measurements](upsert-contention.md) compare c3b68bd and
+85e2b96 on up to 1,048,576 IDs. ID lookup removes the read-plan scan, but global
+search metadata preparation still blocks readers. Input-only and serialized
+read-plan preparation showed no useful gain and are not adopted. Paired profiles
+identify repeated canonical-bitmap checksums as the dominant remaining work.
+The accepted pass-local fingerprint cache reduces largest composite Upsert p50
+from 15.466 to 10.748ms; paired diagnostic mean blocked RLock wait changes from
+15.999 to 11.716ms. It adds temporary metadata, retains no index generation, and
+leaves Search code unchanged. [Independent controls](upsert-contention-controls.md)
+record search and memory evidence. Full leaf-delta preparation, component masks
+and resource locks remain a [proposal](incremental-locking-plan.md); moving the
+current ID plan alone cannot deliver that behavior.

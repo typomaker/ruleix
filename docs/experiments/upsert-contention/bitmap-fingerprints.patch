@@ -1,0 +1,50 @@
+diff --git a/bitmap_intern.go b/bitmap_intern.go
+index 7299e11..ec3a139 100644
+--- a/bitmap_intern.go
++++ b/bitmap_intern.go
+@@ -14,4 +14,7 @@ type bitmapInterner struct {
+-	canonical     map[bitmapFingerprint]internedBitmap
+-	collisions    map[bitmapFingerprint][]internedBitmap
+-	nextID        physicalSourceID
+-	cloneNew      bool
++	canonical         map[bitmapFingerprint]internedBitmap
++	collisions        map[bitmapFingerprint][]internedBitmap
++	nextID            physicalSourceID
++	cloneNew          bool
++	cacheFingerprints bool
++	// This cache is local to one immutable interning pass, never an Index field.
++	fingerprints  map[*roaring.Bitmap]bitmapFingerprint
+@@ -20,0 +24,3 @@ type bitmapInterner struct {
++// Small postings are cheaper to hash directly and do not need cache entries.
++const bitmapFingerprintCacheMinCardinality = 256
++
+@@ -22 +28 @@ type bitmapInterner struct {
+-// single Build. Zero means that a representation has no bitmap source.
++// single preparation pass. Zero means that a representation has no bitmap source.
+@@ -48,2 +54,17 @@ func (i *bitmapInterner) internSource(target **roaring.Bitmap) physicalSourceID
+-	fingerprint := bitmapFingerprint{checksum: bits.Checksum(), cardinality: bits.GetCardinality()}
+-	return i.internSourceWithFingerprint(target, fingerprint)
++	cardinality := bits.GetCardinality()
++	cache := i.cacheFingerprints && cardinality >= bitmapFingerprintCacheMinCardinality
++	if cache {
++		if fingerprint, found := i.fingerprints[bits]; found {
++			return i.internSourceWithFingerprint(target, fingerprint)
++		}
++	}
++	fingerprint := bitmapFingerprint{checksum: bits.Checksum(), cardinality: cardinality}
++	source := i.internSourceWithFingerprint(target, fingerprint)
++	if cache {
++		if i.fingerprints == nil {
++			i.fingerprints = make(map[*roaring.Bitmap]bitmapFingerprint)
++		}
++		// Retain only canonical targets, which the interner already owns.
++		i.fingerprints[*target] = fingerprint
++	}
++	return source
+diff --git a/index_prepare.go b/index_prepare.go
+index ea2f1dc..ee20684 100644
+--- a/index_prepare.go
++++ b/index_prepare.go
+@@ -70,0 +71,2 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
++	// Published postings are immutable throughout this one preparation pass.
++	interner.cacheFingerprints = ix.mutable
