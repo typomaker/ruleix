@@ -1,0 +1,48 @@
+File: ruleix-payload-retained-before.test
+Type: inuse_space
+Time: 2026-12-03 06:42:30 MSK
+Showing nodes accounting for 16391.44kB, 99.10% of 16540.62kB total
+Dropped 104 nodes (cum <= 82.70kB)
+      flat  flat%   sum%        cum   cum%
+    9236kB 55.84% 55.84% 13794.72kB 83.40%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Upsert
+    2048kB 12.38% 68.22%     2048kB 12.38%  slices.Clone[go.shape.[]go.shape.int,go.shape.int] (inline)
+ 1626.22kB  9.83% 78.05%  1626.22kB  9.83%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+     640kB  3.87% 81.92%  1038.42kB  6.28%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Clone (inline)
+  405.50kB  2.45% 84.37%   405.50kB  2.45%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).add
+     384kB  2.32% 86.69%  2495.62kB 15.09%  github.com/typomaker/ruleix.updateMutableOrdered[go.shape.int]
+     340kB  2.06% 88.75%      340kB  2.06%  github.com/RoaringBitmap/roaring/v2.New (inline)
+     336kB  2.03% 90.78%      336kB  2.03%  github.com/typomaker/ruleix.(*postingHandles).reserve
+     291kB  1.76% 92.54%      291kB  1.76%  github.com/typomaker/ruleix.prepareSmallBetweenBounds[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]
+  206.41kB  1.25% 93.79%   398.42kB  2.41%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).clone
+  192.02kB  1.16% 94.95%   192.02kB  1.16%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+     144kB  0.87% 95.82%      144kB  0.87%  slices.Clone[go.shape.[]*github.com/typomaker/ruleix.orderedItem[go.shape.int],go.shape.*uint8] (inline)
+  134.80kB  0.81% 96.63%   134.80kB  0.81%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).insertNewKeyValueAt (inline)
+   97.50kB  0.59% 97.22%    97.50kB  0.59%  github.com/RoaringBitmap/roaring/v2.newArrayContainer (inline)
+      96kB  0.58% 97.80%   349.59kB  2.11%  github.com/typomaker/ruleix.applyOrderedHandles[go.shape.int]
+      96kB  0.58% 98.38%       96kB  0.58%  github.com/typomaker/ruleix_test.syncBenchmarkData (inline)
+      78kB  0.47% 98.86%       83kB   0.5%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertItem
+      27kB  0.16% 99.02%   102.05kB  0.62%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Build
+      12kB 0.073% 99.09%   469.59kB  2.84%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).publishPostingHandles
+       1kB 0.006% 99.10%      436kB  2.64%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).withSmallBounds
+         0     0% 99.10%  1858.12kB 11.23%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0% 99.10%  2536.55kB 15.34%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Sync
+         0     0% 99.10%   486.50kB  2.94%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).prepareMutableSearch
+         0     0% 99.10%      260kB  1.57%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).mutate
+         0     0% 99.10%  1500.50kB  9.07%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).mutate
+         0     0% 99.10%   405.50kB  2.45%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).assign
+         0     0% 99.10%     1095kB  6.62%  github.com/typomaker/ruleix.(*equalitySet).add
+         0     0% 99.10%  4083.62kB 24.69%  github.com/typomaker/ruleix.(*indexMutation[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).visit
+         0     0% 99.10%  2583.12kB 15.62%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).mutate
+         0     0% 99.10%  2583.12kB 15.62%  github.com/typomaker/ruleix.addMutableOrdered[go.shape.int]
+         0     0% 99.10%  1038.02kB  6.28%  github.com/typomaker/ruleix.addMutableOrdered[go.shape.int].func1
+         0     0% 99.10%   486.55kB  2.94%  github.com/typomaker/ruleix.finishIndex[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]
+         0     0% 99.10%  1500.50kB  9.07%  github.com/typomaker/ruleix.mutateEquality[go.shape.int]
+         0     0% 99.10%  2583.12kB 15.62%  github.com/typomaker/ruleix.mutateOrdered[go.shape.int]
+         0     0% 99.10%       84kB  0.51%  github.com/typomaker/ruleix.planEqualityHandles[go.shape.int].func1
+         0     0% 99.10%   349.59kB  2.11%  github.com/typomaker/ruleix.planOrderedHandles[go.shape.int].func2
+         0     0% 99.10%      436kB  2.64%  github.com/typomaker/ruleix.prepareSmallBetweenChild[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]
+         0     0% 99.10%      436kB  2.64%  github.com/typomaker/ruleix.prepareSmallBetweenChildren[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }] (inline)
+         0     0% 99.10% 16530.44kB 99.94%  github.com/typomaker/ruleix_test.BenchmarkSyncRetainedDiagnostic
+         0     0% 99.10% 16433.31kB 99.35%  github.com/typomaker/ruleix_test.buildSyncBenchmarkIndex
+         0     0% 99.10% 16531.49kB 99.94%  testing.(*B).run1.func1
+         0     0% 99.10% 16533.84kB   100%  testing.(*B).runN

@@ -32,10 +32,10 @@ prepares each existing operator header and private precision-controller state.
 The prepared fields are installed into the same raw rule addresses under the
 Search write lock. No full previous index is retained for readers.
 
-All off-lock bitmap detachment uses `snapshotPosting`, not Roaring Clone:
-New.Or(source) writes only the destination ownership flags, sharing already
-COW-marked containers or copying unmarked ones. A fresh posting is independently
-writable. Ordered pruning, aggregate coalescing and additions follow the same
+All off-lock bitmap detachment uses `snapshotPosting`, without cloning a
+published source: New.Or(source) shares already COW-marked containers or copies
+unmarked ones. Only its private destination is marked COW and cloned to trim
+headers and retain container sharing. A fresh posting is independently writable. Ordered pruning, aggregate coalescing and additions follow the same
 source-only rule. Native precision fitting still runs under the lock; its
 remaining Clone calls must not be moved off-lock without an ownership audit.
 
@@ -72,6 +72,7 @@ Full `go test ./...` passes (root 12.754s), full `GOMAXPROCS=4 go test -race
 ./...` passes (root 159.153s), and golangci-lint v2.12.2 with Go1.26.0 reports
 zero issues. Changed executable-line coverage against 6dcd734 is 215/218
 (98.62%). Changed files stay within 500 lines and `git diff --check` passes.
-Paired lock-hold/Search controls remain pending before a performance claim.
+[Paired measurements and the retained-memory correction](prepared-payload-evidence.md)
+record the 60.8ms to 51.4ms diagnostic hold change and still-open final Search gates.
 The complete goal, including dirty metadata and numeric inverse attachment,
 stays active.

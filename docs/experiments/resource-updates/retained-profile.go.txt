@@ -1,0 +1,54 @@
+package ruleix_test
+
+import (
+	"os"
+	"runtime"
+	"runtime/pprof"
+	"testing"
+
+	"github.com/typomaker/ruleix"
+)
+
+// Diagnostic only: write the live heap while 64 complete indexes, the builder
+// and input remain reachable. Use -benchtime=1x -test.memprofilerate=1 and
+// RULEIX_RETAINED_PROFILE=/absolute/output.heap. This is not a latency result.
+// 64-index profiles: excess arrayContainer.clone storage (+78.44KiB before
+// private COW normalization) is gone after correction; directories balance.
+// This compares 6dcd734 with 8889 + normalization. See prepared-payload-evidence.md.
+func BenchmarkSyncRetainedDiagnostic(b *testing.B) {
+	if b.N != 1 {
+		b.Fatal("retained profiling requires -benchtime=1x")
+	}
+	path := os.Getenv("RULEIX_RETAINED_PROFILE")
+	if path == "" {
+		b.Fatal("missing RULEIX_RETAINED_PROFILE")
+	}
+	values, ids := syncBenchmarkData()
+	builder := ruleix.New[syncBenchmarkValue, int](syncBenchmarkSchema("composite"))
+	indexes := make([]*ruleix.Index[syncBenchmarkValue, int], 64)
+	for i := range indexes {
+		index, err := buildSyncBenchmarkIndex(builder, values, ids)
+		if err != nil {
+			b.Fatal(err)
+		}
+		indexes[i] = index
+	}
+	b.StopTimer()
+	runtime.GC()
+	runtime.GC()
+	file, err := os.Create(path)
+	if err != nil {
+		b.Fatal(err)
+	}
+	if err := pprof.WriteHeapProfile(file); err != nil {
+		_ = file.Close()
+		b.Fatal(err)
+	}
+	if err := file.Close(); err != nil {
+		b.Fatal(err)
+	}
+	runtime.KeepAlive(indexes)
+	runtime.KeepAlive(builder)
+	runtime.KeepAlive(values)
+	runtime.KeepAlive(ids)
+}

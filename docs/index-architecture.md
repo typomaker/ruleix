@@ -161,3 +161,8 @@ only the batch's values; the native streaming producer remains the independent
 initial/maintenance reference. Both helpers are outside the active update path
 until handle/page/search preparation can finish before publication. No public
 Search behavior or new retained per-ID data is introduced by this primitive.
+
+[Prepared payload measurements](prepared-payload-evidence.md) record the current
+partial lock-hold reduction, private COW normalization and the still-open final
+Search/dirty-metadata/inverse-column gates. Snapshot normalization clones only a
+private destination header; it never marks a published source while readers run.

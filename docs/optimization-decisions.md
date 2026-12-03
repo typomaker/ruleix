@@ -270,3 +270,20 @@ compilation, slot maintenance and handle publication remain locked. Numeric
 inverse attachment and dirty metadata are still required by the active goal.
 No speedup, Search regression or final memory budget is accepted without the
 paired production and isolated Search controls.
+
+## Private COW snapshot normalization
+
+[Prepared payload evidence](prepared-payload-evidence.md) records paired 6dcd734
+and 8889 results: patch16/5M diagnostic hold p50 decreases 60.8ms to 51.4ms, with
+full global compilation still locked. Short idle Search timing changes remain
+under investigation; the full performance gate is open. Retained 4k indexes
+initially increase about 992B. Comparable live heap profiles and source inspection
+localize additional directory/array storage to the new snapshot construction.
+Normalize only its private destination to COW and clone that private header;
+published source flags remain untouched. Repeated retained controls have
+overlapping ranges (medians 262731/262722 B), and repeated profiles remove the
+extra array clones. This corrects the observed memory increase on the fixture;
+it does not accept a Search regression or complete integrated 5M memory gates.
+CPU profiles identify Checksum as the remaining dominant locked work. Source-only
+fingerprint preparation, dirty metadata and numeric inverse attachment stay
+required by the active full goal.

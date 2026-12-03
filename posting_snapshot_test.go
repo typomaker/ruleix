@@ -33,6 +33,7 @@ func TestPostingSnapshotKeepsSourceImmutable(t *testing.T) {
 			checksum, count := source.Checksum(), source.GetCardinality()
 			cow := source.GetCopyOnWrite()
 			prepared := snapshotPosting(source)
+			require.True(t, prepared.GetCopyOnWrite())
 			require.True(t, source.Equals(prepared))
 			prepared.RemoveRange(0, 10000)
 			prepared.Add(65537)

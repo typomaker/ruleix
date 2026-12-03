@@ -1,0 +1,33 @@
+{
+  "before_revision": "6dcd7342c71276216ee75fd8bbaea78ef41c455a",
+  "after_revision": "8889d668d92073c1e30c035bf848d640ecc5073e",
+  "after_production_go_sha256": "7030e97ae19aa5f6e04ea79cae77d54b5db531a2b51b0e65b95e485d79e5e12a",
+  "go": "go1.27.3 darwin/arm64",
+  "cpu": "Apple M1 Max",
+  "memory_gib": 64,
+  "gomaxprocs": 4,
+  "size": 5000000,
+  "batch": 16,
+  "operation": "changed",
+  "load": "readers",
+  "iterations": 20,
+  "samples": 3,
+  "binaries": {
+    "ruleix-payload-control.test": "c718f80172fda75603ad38e2d2dc4c56e9c342c32b54cf23dd0f8faadb75f3da",
+    "ruleix-prepared-payload.test": "124ceb54c08867ab95885fac16b9c42b4d53df6812e7d4ee3f92f6ed8b5805bf",
+    "ruleix-payload-probe-before.test": "75d510672f90004b4baf0f800fdb79e10d126d00f76cf572d0d08f3184dcef2f",
+    "ruleix-payload-probe-after.test": "752d2096646d28afe45e40dfe9a042ee50dfa37dc2dc104ec1895fa7eca7a0c6"
+  },
+  "normalization_base_revision": "8889d668d92073c1e30c035bf848d640ecc5073e",
+  "normalization_production_go_sha256": "7351205dea4c782477d4e60013831b5988ad6754a6a7eb0140484fdcd36a2ffa",
+  "normalization_status": "private destination COW normalization in the same checkpoint; full revision to be recorded after commit",
+  "retained_profile_indexes": 64,
+  "retained_profile_rate": 1,
+  "update_profile_iterations": 100,
+  "update_profile_load": "isolated",
+  "update_profile_memory_rate": 16384,
+  "normalization_binaries": {
+    "ruleix-payload-fixed.test": "c2d2f16f3fc1a076453edd6e43e584ca2c0eed3bc4b8090749a623b78d95805a",
+    "ruleix-payload-retained-fixed.test": "7b176d48a779776766ac98a6a29cebe2aaf8465ba93637508bc6e259b28573b9"
+  }
+}
