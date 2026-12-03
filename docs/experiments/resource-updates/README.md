@@ -111,3 +111,19 @@ not attached to Index; measured retained bytes include their maps, page headers
 and numeric payload. Capacity/payload and unique/shared page counts are separate
 metrics. B/op is total allocation, not sampled peak. No Search-pause improvement
 is inferred. See [the layout evidence](../../posting-identity-integration.md).
+
+## Prepared payload controls
+
+```sh
+python3 docs/experiments/resource-updates/compare-prepared.py BEFORE_BINARY AFTER_BINARY \
+  --size 5000000 --batch 16 --operation changed --load readers \
+  --iterations 20 --samples 3 --output /tmp/ruleix-resource-evidence/prepared-payload
+```
+
+Select --probe only for two binaries carrying the identical diagnostic overlay.
+The default uninstrumented run reports public Search latency, total Upsert time
+and allocations; the overlay adds actual write wait/hold distributions. Cases
+are isolated processes and revision order alternates within pairs. Reuse the
+existing idle Search/retained/peak controls with the same two production sources.
+The [prepared payload contract](../../prepared-payload-updates.md) distinguishes
+this intermediate implementation from the complete short-publication goal.

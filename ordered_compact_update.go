@@ -52,7 +52,7 @@ func (i *orderedIndex[V]) pruneCompactBlock(block *orderedBlock[V], removed *roa
 		}
 	}
 	block.items = items
-	block.bits = block.bits.Clone()
+	block.bits = snapshotPosting(block.bits)
 	block.bits.AndNot(removed)
 	if len(items) == 1 {
 		item := *items[0]

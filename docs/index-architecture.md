@@ -148,7 +148,9 @@ approved short-publication-lock redesign. Stable handle directories now track mu
 postings; ordered keys are not duplicated and 64-bit equality tags use existing
 padding. See [identity integration](posting-identity-integration.md) for rollback
 and ownership. A writer mutex allows source validation before the Search lock;
-heavy mutation and global preparation still hold it. Packed reverse columns
+[posting payload preparation](prepared-payload-updates.md) now runs before the
+Search write lock. Dictionary publication, fitting and global preparation still
+hold it. Packed reverse columns
 now have a native-posting producer, but remain unconnected to Index. Their
 standalone retained cost on 5M constraints is 2.54MB for regular slots and
 39.88MB after a paired row/ID shuffle. Measured short publication is still pending.

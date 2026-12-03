@@ -13,10 +13,11 @@ type mutationEntry[C any] struct {
 	id    uint32
 }
 type indexMutation[C any] struct {
-	removed *roaring.Bitmap
-	added   []mutationEntry[C]
-	undo    []func()
-	seen    map[Rule[C]]Rule[C]
+	removed  *roaring.Bitmap
+	added    []mutationEntry[C]
+	undo     []func()
+	seen     map[Rule[C]]Rule[C]
+	prepared map[Rule[C]]func() Rule[C]
 }
 
 func (m *indexMutation[C]) rollback() {
@@ -56,6 +57,10 @@ func (m *indexMutation[C]) visit(rule Rule[C]) Rule[C] {
 		}
 		result = &streamingAdaptiveLeaf[C]{child: child, approximate: approximate}
 	default:
+		if plan := m.prepared[original]; plan != nil {
+			result = resetMutationPrecision(plan())
+			break
+		}
 		rule = resetMutationPrecision(rule)
 		mutable, ok := rule.(interface{ mutate(*indexMutation[C]) })
 		if !ok {
@@ -154,6 +159,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		return err
 	}
 	snapshots := capturePostingHandles(ix.writeRoot)
+	m.prepare(ix.writeRoot)
 	ix.mu.Lock()
 	defer ix.mu.Unlock()
 	original := ix.writeRoot
@@ -206,7 +212,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		}
 	}
 	ix.writeRoot = next
-	m.undo, m.seen, m.added = nil, nil, nil
+	m.undo, m.seen, m.added, m.prepared = nil, nil, nil, nil
 	ix.root, ix.observedRoot = nil, nil
 	ix.exclusions, ix.observedExclusions = nil, nil
 	ix.compactSlots()
@@ -262,7 +268,7 @@ func (ix *Index[C, ID]) Sync() error {
 	ix.touched.Clear()
 
 	ix.syncedGeneration = target
-	m.undo, m.seen, m.added = nil, nil, nil
+	m.undo, m.seen, m.added, m.prepared = nil, nil, nil, nil
 	ix.root, ix.observedRoot = nil, nil
 	ix.exclusions, ix.observedExclusions = nil, nil
 	ix.compactSlots()

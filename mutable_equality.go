@@ -104,90 +104,16 @@ func (s *equalitySet) intersects(ids *roaring.Bitmap) bool {
 func mutateEquality[K comparable](
 	i *equalityIndex[K], removed *roaring.Bitmap, added map[K][]uint32, addedKeys []K,
 ) func() {
-	type saved struct {
-		key     K
-		value   equalitySet
-		existed bool
-	}
-	var journal []saved
-	changed := make(map[K]struct{})
-	var keys []K
-	i.visit(func(key K, set *equalitySet) {
-		hit := set.intersects(removed)
-		if _, exists := added[key]; hit || exists {
-			changed[key] = struct{}{}
-			keys = append(keys, key)
-		}
-	})
-	for _, key := range addedKeys {
-		if _, exists := changed[key]; !exists {
-			keys = append(keys, key)
-		}
-	}
-	empty := make(map[K]struct{})
-	for _, key := range keys {
-		old := i.get(key)
-		entry := saved{key: key, existed: old != nil}
-		next := equalitySet{small: []uint32{}}
-		if old != nil {
-			entry.value = *old
-			next = old.clone()
-			next.subtract(removed)
-		}
-		journal = append(journal, entry)
-		for _, id := range added[key] {
-			if next.cardinality() == 0 {
-				next = equalitySet{single: id}
-			} else {
-				next.add(id)
-			}
-		}
-		next.handle = entry.value.handle
-		if next.cardinality() == 0 {
-			empty[key] = struct{}{}
-		} else {
-			i.assign(key, next)
-		}
-	}
-	i.eraseKeys(empty)
-	if cap(i.sets) > max(64, len(i.sets)*4) {
-		i.sets = slices.Clone(i.sets)
-		if i.offsets != nil {
-			offsets := make(map[K]uint32, len(i.offsets))
-			for key, offset := range i.offsets {
-				offsets[key] = offset
-			}
-			i.offsets = offsets
-		}
-	}
-	return func() {
-		inserted := make(map[K]struct{})
-		for _, entry := range journal {
-			if entry.existed {
-				i.assign(entry.key, entry.value)
-			} else {
-				inserted[entry.key] = struct{}{}
-			}
-		}
-		i.eraseKeys(inserted)
-	}
+	return prepareEqualityMutation(i, removed, added, addedKeys)()
 }
 
 func mutateWildcard(bits **roaring.Bitmap, removed *roaring.Bitmap, added []uint32) func() {
-	old := *bits
-	if len(added) == 0 && !old.Intersects(removed) {
-		return func() {}
-	}
-	next := old.Clone()
-	next.AndNot(removed)
-	for _, id := range added {
-		next.Add(id)
-	}
-	*bits = next
-	return func() { *bits = old }
+	return prepareWildcardMutation(bits, removed, added)()
 }
 
-func (r *eqRule[T, V, K]) mutate(m *indexMutation[T]) {
+func (r *eqRule[T, V, K]) mutate(m *indexMutation[T]) { r.prepareMutation(m)() }
+
+func (r *eqRule[T, V, K]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 	added := make(map[K][]uint32)
 	var keys []K
 	var wild []uint32
@@ -202,14 +128,20 @@ func (r *eqRule[T, V, K]) mutate(m *indexMutation[T]) {
 			wild = append(wild, entry.id)
 		}
 	}
-	m.undo = append(m.undo, mutateEquality(&r.values, m.removed, added, keys),
-		mutateWildcard(&r.wildcard, m.removed, wild))
-	// Lossy fitting can replace the dictionary and quantizer after mutation.
-	values, quantizer := r.values, r.quantizer
-	m.undo = append(m.undo, func() { r.values, r.quantizer = values, quantizer })
+	valuesPlan := prepareEqualityMutation(&r.values, m.removed, added, keys)
+	wildcardPlan := prepareWildcardMutation(&r.wildcard, m.removed, wild)
+	return func() Rule[T] {
+		m.undo = append(m.undo, valuesPlan(), wildcardPlan())
+		// Fitting can replace the dictionary and quantizer after publication.
+		values, quantizer := r.values, r.quantizer
+		m.undo = append(m.undo, func() { r.values, r.quantizer = values, quantizer })
+		return r
+	}
 }
 
-func (r *notRule[T, V]) mutate(m *indexMutation[T]) {
+func (r *notRule[T, V]) mutate(m *indexMutation[T]) { r.prepareMutation(m)() }
+
+func (r *notRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 	added := make(map[V][]uint32)
 	var keys []V
 	for _, entry := range m.added {
@@ -220,5 +152,9 @@ func (r *notRule[T, V]) mutate(m *indexMutation[T]) {
 			added[value] = append(added[value], entry.id)
 		}
 	}
-	m.undo = append(m.undo, mutateEquality(&r.values, m.removed, added, keys))
+	plan := prepareEqualityMutation(&r.values, m.removed, added, keys)
+	return func() Rule[T] {
+		m.undo = append(m.undo, plan())
+		return r
+	}
 }

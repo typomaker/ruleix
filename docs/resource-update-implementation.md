@@ -282,3 +282,14 @@ construction takes 1.69/2.01 seconds respectively. These standalone measurements
 must not be used as ordinary Upsert work or Search-pause results. See the linked
 integration document for capacities, page sharing, exact commands and limitations.
 The approved complete goal, including measured short publication, remains open.
+
+## Detached posting payload checkpoint
+
+Upsert now prepares touched equality/wildcard payloads and private ordered
+block metadata before the Search write lock. Raw node addresses remain stable;
+publication installs prepared fields with rollback. Equality deletion packing
+resolves tail keys before locking, without a permanent reverse-key dictionary.
+Unchanged equality/wildcard memberships retain their original payloads.
+[The ownership and error contract](prepared-payload-updates.md) lists the still
+locked fitting/global compilation/ID/handle work. No reverse columns are attached
+yet, and this intermediate move is not the final short-publication algorithm.

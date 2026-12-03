@@ -255,3 +255,18 @@ maps/headers; numeric capacities are 1.13/30.09MB. Construction takes 1.69/2.01s
 and is reserved for initial/exceptional use. Incremental attachment, integrated
 peak budgets, dirty dependencies and short publication remain required by the
 active full goal.
+
+## Detached payload preparation (active implementation)
+
+Upsert now prepares touched equality/wildcard postings and private ordered
+block metadata before the Search write lock. It preserves raw rule addresses,
+source bitmap COW ownership, whole-batch visibility and fitting/capacity rollback.
+Equality deletion packing resolves tail keys outside the lock, retaining no
+permanent reverse-key dictionary. Unchanged equality/wildcard payloads are reused.
+[The contract and checks](prepared-payload-updates.md) record full tests/race,
+zero lint issues and 98.62% changed executable-line coverage against 6dcd734.
+This connects real update work, but dictionary publication, fitting, global
+compilation, slot maintenance and handle publication remain locked. Numeric
+inverse attachment and dirty metadata are still required by the active goal.
+No speedup, Search regression or final memory budget is accepted without the
+paired production and isolated Search controls.

@@ -51,7 +51,7 @@ func mutateOrdered[V any](
 			if item.bits.Intersects(removed) {
 				changed = true
 				copyItem := *item
-				copyItem.bits = item.bits.Clone()
+				copyItem.bits = snapshotPosting(item.bits)
 				copyItem.bits.AndNot(removed)
 				item = &copyItem
 			}
@@ -90,7 +90,7 @@ func addMutableOrdered[V any](
 		if owned[bits] {
 			return bits
 		}
-		copyBits := bits.Clone()
+		copyBits := snapshotPosting(bits)
 		owned[copyBits] = true
 		return copyBits
 	}
@@ -147,7 +147,7 @@ func updateMutableOrdered[V any](index *orderedIndex[V], value V, id uint32,
 		return true
 	}
 	if len(block.items) == 1 && block.bits == block.items[0].bits {
-		block.bits = block.bits.Clone()
+		block.bits = snapshotPosting(block.bits)
 		owned[block.bits] = true
 	} else {
 		block.bits = own(block.bits)
