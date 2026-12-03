@@ -1,7 +1,7 @@
 # Performance history
 
 This document records comparable release and checkpoint measurements.
-Current evidence: [synchronization](incremental-sync.md), [ID lookup](id-slot-lookup.md), [update contention](upsert-contention.md), and [resource implementation](resource-update-implementation.md).
+Current evidence: [synchronization](incremental-sync.md), [ID lookup](id-slot-lookup.md), [update contention](upsert-contention.md), [resource implementation](resource-update-implementation.md), and [posting identities](posting-identity-evidence.md).
 Historical raw output and investigation diaries are available in Git at the
 revisions named below.
 

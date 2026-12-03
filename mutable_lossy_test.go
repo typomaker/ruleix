@@ -36,6 +36,7 @@ func TestMutableLossyCyclesPreserveSupersetAndRemoveOldIDs(t *testing.T) {
 				}
 				require.NoError(t, ix.Upsert(ids, values))
 				require.NoError(t, ix.Sync())
+				checkMutablePostingDirectories(t, ix)
 				for id := range current {
 					if id < cycle*200 {
 						delete(current, id)
@@ -44,6 +45,7 @@ func TestMutableLossyCyclesPreserveSupersetAndRemoveOldIDs(t *testing.T) {
 				// Explicit deletion must work even when several original keys share one
 				// lossy physical posting, and must be visible before the next Sync.
 				require.NoError(t, ix.Upsert([]int{ids[1], ids[2]}, [][]syncConstraint{nil, {}}))
+				checkMutablePostingDirectories(t, ix)
 				delete(current, ids[1])
 				delete(current, ids[2])
 				order := make([]int, 0, len(current))

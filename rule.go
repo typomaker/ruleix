@@ -12,7 +12,9 @@ type Compare[V any] func(a, b V) int
 
 // Getter returns a value and reports whether it is present. A missing value is
 // interpreted as a wildcard by filters. The boolean keeps zero values distinct
-// from missing values without requiring pointers or heap allocations.
+// from missing values without requiring pointers or heap allocations. Getters
+// may be called repeatedly and concurrently by Search and update preparation;
+// callbacks must synchronize shared mutable state and keep indexed keys stable.
 type Getter[T, V any] func(T) (V, bool)
 
 // GetterFromPointer adapts an old pointer getter during migration. New schemas

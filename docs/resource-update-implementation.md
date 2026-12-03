@@ -108,8 +108,11 @@ repository at `/tmp/ruleix-resource-evidence/census-baseline-SIZE.txt`.
 A second 5M census adds an optimistic per-component coding estimate: codes need
 `ceil(log2(P))` bits for a component with P concrete postings; a singleton-key
 component needs no payload code if its presence is known. Across this fixture,
-code payload alone is 22,452,002 bytes, versus 160,610,032 raw uint32 bytes.
-This is not an implemented representation or a memory guarantee: presence masks,
+unshared fixed-width code payload alone is 22,452,002 bytes, versus
+160,610,032 raw uint32 bytes.
+This reference estimate is not an information-theoretic lower bound for shared
+or variable-width pages, an implemented representation, or a memory guarantee:
+presence masks,
 multiple-membership counts, per-ID locators, codec descriptions, directories,
 byte alignment, spare capacity, fragmentation and reclamation are excluded.
 The repeated index retained sample was 304,478,968 bytes. Full benchmark inputs
@@ -139,7 +142,7 @@ without a whole-index snapshot; benchmark the resulting pauses separately.
 Ordinary updates must not silently take this path simply to reuse the existing
 global preparation implementation.
 
-## Stable-handle directory foundation (not yet integrated)
+## Stable-handle directory foundation (2ea1bd5 baseline)
 
 `posting_handles.go` introduces a component-local uint32 handle directory with
 256-entry pages, explicit occupancy bits, and a compressed reusable-ID set.
@@ -261,3 +264,21 @@ These are initial single-revision probes; final memory acceptance requires
 interleaved repetitions against the integrated candidate. Peak baseline source
 is dd85351 plus the portable test harness; the production foundation helpers
 are absent from that detached worktree. Source module integrity is verified.
+
+
+## Posting identity integration checkpoint
+
+The working implementation now connects stable directories to every supported
+mutable leaf family. [Posting identity integration](posting-identity-integration.md)
+records ownership, rollback, writer serialization, unchanged Search layouts on
+64-bit equality/OrderedItem, and the packed reverse-column prototype. Earlier
+statements describing unused foundations refer to checkpoint 2ea1bd5, before
+this integration. The working path maintains identities, but reverse columns
+are not attached and heavy mutation/preparation still hold the Search RWMutex.
+The native-posting inverse producer now constructs numeric pages without raw
+constraints or a full ID-to-list transpose. Three 5M samples retain 2.54MB with
+regular fixture slots, 39.88MB after deterministic paired row/ID shuffle; full
+construction takes 1.69/2.01 seconds respectively. These standalone measurements
+must not be used as ordinary Upsert work or Search-pause results. See the linked
+integration document for capacities, page sharing, exact commands and limitations.
+The approved complete goal, including measured short publication, remains open.

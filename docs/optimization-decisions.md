@@ -236,3 +236,22 @@ Stable-handle directory and read-only-source bitmap snapshot primitives pass
 unit/race checks, but are not yet integrated into Upsert. No pause improvement,
 reverse-link representation or additional retained-memory budget is accepted at
 this checkpoint. Integration and final interleaved acceptance remain open.
+
+## Mutable posting identities (implementation checkpoint)
+
+[Posting identity integration](posting-identity-integration.md) now connects
+component-local handles to all mutable leaf families, with atomic capacity
+preflight and directory restoration after rollback. Equality preserves its
+48-byte layout on 64-bit targets; OrderedItem layout is unchanged. Initial
+5M directory overhead is about 25.9KB, excluding unconnected inverse columns.
+[Evidence](posting-identity-evidence.md) records all controls, sampled peaks,
+CPU/allocation profiles and a small unresolved Search timing investigation.
+No regression or pause-reduction claim is accepted at this checkpoint. The
+writer mutex permits validation/ID planning before the Search mutex, but heavy
+mutation and compilation still hold it. Packed numeric column pages are tested
+prototypes with a native-posting streaming producer. Three 5M samples retain
+2.54MB for regular slots or 39.88MB with deterministic shuffled slots, including
+maps/headers; numeric capacities are 1.13/30.09MB. Construction takes 1.69/2.01s
+and is reserved for initial/exceptional use. Incremental attachment, integrated
+peak budgets, dirty dependencies and short publication remain required by the
+active full goal.

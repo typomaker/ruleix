@@ -94,6 +94,7 @@ func TestMutableIndexAgainstIndependentBuild(t *testing.T) {
 					}
 					require.NoError(t, ix.Upsert(ids, values))
 				}
+				checkMutablePostingDirectories(t, ix)
 				reference, _, err := buildIndex[syncConstraint, int](schema, func(yield func(syncConstraint, int) bool) {
 					for _, id := range order {
 						for _, value := range model[id] {

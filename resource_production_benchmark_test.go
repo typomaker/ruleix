@@ -43,8 +43,9 @@ func buildResourceProductionIndex(b *testing.B, rows []productionBenchmarkConstr
 	return ix
 }
 
-// First baseline sample: 5M IDs, 40,152,508 concrete memberships, retained
-// index 304,484,288 B; raw uint32 links alone would cost 160,610,032 B.
+// Three interleaved samples: 5M IDs, identity directories 304,504,816 B/index
+// vs baseline 304,478,936 B. No inverse columns are attached yet. The raw
+// uint32 reverse-link payload estimate remains 160,610,032 B.
 // Use M1 Max, Go 1.27.3, GOMAXPROCS=4, -benchtime=1x and
 // RULEIX_RESOURCE_SIZE=38098/1000000/5000000. See docs/resource-update-implementation.md.
 func BenchmarkResourceProductionCensus(b *testing.B) {

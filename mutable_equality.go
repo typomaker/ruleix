@@ -142,6 +142,7 @@ func mutateEquality[K comparable](
 				next.add(id)
 			}
 		}
+		next.handle = entry.value.handle
 		if next.cardinality() == 0 {
 			empty[key] = struct{}{}
 		} else {

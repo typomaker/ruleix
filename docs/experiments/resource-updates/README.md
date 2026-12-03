@@ -70,3 +70,44 @@ post-call HeapAlloc yield an observed extra peak, not an exact maximum. There
 are no readers in this memory-only control. Its ns/op includes sampling and GC
 and is not an Upsert latency result. All initial metric rows, including peaks,
 are archived in `baseline.jsonl`; candidate acceptance requires repetitions.
+
+## Identity integration controls
+
+[Measurements](../../posting-identity-evidence.md) compare dd85351 with the
+identity checkpoint. Use the same binaries and no concurrent jobs:
+
+```sh
+python3 docs/experiments/upsert-contention/controls.py BASELINE_BINARY CANDIDATE_BINARY \
+  --output /tmp/ruleix-resource-evidence/identity-controls
+python3 docs/experiments/upsert-contention/repeat-search.py BASELINE_BINARY CANDIDATE_BINARY \
+  --output /tmp/ruleix-resource-evidence/identity-repeat \
+  --case BenchmarkSyncPublicSearch/equality/16 \
+  --case BenchmarkSyncPublicSearch/lossy/1 \
+  --case BenchmarkSyncPublicSearch/composite/1 \
+  --case BenchmarkSyncCompactPublicSearch/eight \
+  --case BenchmarkSyncPublicSearch/exclusion/100
+```
+
+The --case option is repeatable; absent it, the previous default selectors are
+unchanged. Repeat composite/1 independently when absolute timing drift or a
+small exploratory p-value needs investigation. Source-only timing changes must
+not be attributed to an unproved ABI or allocation-layout hypothesis. Final
+pause-reduction acceptance is still pending the complete prepared-delta path.
+
+## Native reverse-column layout probe
+
+```sh
+go test -c -o /tmp/ruleix-native-codec.test .
+python3 docs/experiments/resource-updates/measure-native-codec.py \
+  /tmp/ruleix-native-codec.test --size 5000000 --samples 3 \
+  --output /tmp/ruleix-resource-evidence/native-codec
+```
+
+This alternates regular and PCG(17,29)-shuffled paired row/ID slot order. Inputs
+and the mutable index remain alive across both two-GC heap samples. The timed
+region constructs numeric reverse columns from native postings; it excludes
+initial index construction. One iteration per process is required. Columns are
+not attached to Index; measured retained bytes include their maps, page headers
+and numeric payload. Capacity/payload and unique/shared page counts are separate
+metrics. B/op is total allocation, not sampled peak. No Search-pause improvement
+is inferred. See [the layout evidence](../../posting-identity-integration.md).

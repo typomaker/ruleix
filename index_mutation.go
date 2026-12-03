@@ -144,8 +144,8 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	if len(ids) == 0 {
 		return nil
 	}
-	ix.mu.Lock()
-	defer ix.mu.Unlock()
+	ix.writers.Lock()
+	defer ix.writers.Unlock()
 	if !ix.mutable {
 		return fmt.Errorf("ruleix: index does not support updates")
 	}
@@ -153,7 +153,9 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	if err != nil {
 		return err
 	}
-
+	snapshots := capturePostingHandles(ix.writeRoot)
+	ix.mu.Lock()
+	defer ix.mu.Unlock()
 	original := ix.writeRoot
 	next := m.visit(original)
 	// Fitting is performed while the mutation journal can still restore touched
@@ -161,6 +163,12 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	next, _, err = refreshStreamingLossyDetails(next)
 	if err != nil {
 		m.rollback()
+		ix.restorePostingHandles()
+		return err
+	}
+	if _, err := planPostingHandles(next, ix.postingOwners, snapshots); err != nil {
+		m.rollback()
+		ix.restorePostingHandles()
 		return err
 	}
 	releaseMutablePreparation(next)
@@ -203,6 +211,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	ix.exclusions, ix.observedExclusions = nil, nil
 	ix.compactSlots()
 	ix.prepareMutableSearch()
+	ix.publishPostingHandles(snapshots)
 	return nil
 }
 
@@ -210,6 +219,8 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 // next generation. Two consecutive calls without Upsert clear the index.
 // It does not wait for application workers: callers must join them before Sync.
 func (ix *Index[C, ID]) Sync() error {
+	ix.writers.Lock()
+	defer ix.writers.Unlock()
 	ix.mu.Lock()
 	defer ix.mu.Unlock()
 	if !ix.mutable {
@@ -222,10 +233,17 @@ func (ix *Index[C, ID]) Sync() error {
 	removed := ix.live.Clone()
 	removed.AndNot(ix.touched)
 	m := &indexMutation[C]{removed: removed, seen: make(map[Rule[C]]Rule[C])}
+	snapshots := capturePostingHandles(ix.writeRoot)
 	next := m.visit(ix.writeRoot)
 	next, _, err := refreshStreamingLossyDetails(next)
 	if err != nil {
 		m.rollback()
+		ix.restorePostingHandles()
+		return err
+	}
+	if _, err := planPostingHandles(next, ix.postingOwners, snapshots); err != nil {
+		m.rollback()
+		ix.restorePostingHandles()
 		return err
 	}
 	releaseMutablePreparation(next)
@@ -255,6 +273,7 @@ func (ix *Index[C, ID]) Sync() error {
 		ix.counts = slices.Clone(ix.counts)
 	}
 	ix.prepareMutableSearch()
+	ix.publishPostingHandles(snapshots)
 	return nil
 }
 

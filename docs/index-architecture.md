@@ -144,8 +144,12 @@ posting locks are a [proposed follow-up](incremental-locking-plan.md), not curre
 synchronization behavior.
 
 [Resource update implementation](resource-update-implementation.md) tracks the
-approved short-publication-lock redesign. A paged handle directory and safe
-posting snapshot primitive exist as tested foundations; neither is attached to
-the live update path yet. ID records and Search locking remain unchanged until
-the staged integration is complete. Initial production-shaped census and direct
-lock diagnostics are controls, not evidence of an implemented pause reduction.
+approved short-publication-lock redesign. Stable handle directories now track mutable
+postings; ordered keys are not duplicated and 64-bit equality tags use existing
+padding. See [identity integration](posting-identity-integration.md) for rollback
+and ownership. A writer mutex allows source validation before the Search lock;
+heavy mutation and global preparation still hold it. Packed reverse columns
+now have a native-posting producer, but remain unconnected to Index. Their
+standalone retained cost on 5M constraints is 2.54MB for regular slots and
+39.88MB after a paired row/ID shuffle. Measured short publication is still pending.
+Initial production-shaped controls do not establish an implemented pause reduction.

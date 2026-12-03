@@ -18,6 +18,7 @@ const equalityArrayLimit = 32
 // representation sorted for binary duplicate checks and Roaring conversion.
 type equalitySet struct {
 	single uint32
+	handle postingHandle
 	small  []uint32
 	bits   *roaring.Bitmap
 	source physicalSourceID

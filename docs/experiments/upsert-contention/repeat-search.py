@@ -26,9 +26,10 @@ def main():
     parser.add_argument("lookup", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--case", action="append", dest="cases")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    cases = (
+    cases = args.cases or (
         "BenchmarkSyncCompactPublicSearch/one",
         "BenchmarkSyncCompactPublicSearch/shuffled",
         "BenchmarkSyncPublicSearch/between/16",

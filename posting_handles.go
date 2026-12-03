@@ -24,7 +24,7 @@ type postingHandlePage struct {
 // transaction may retire a handle only after removing its last reverse link;
 // writer serialization and the publication fence must precede reuse. There is
 // deliberately no independent concurrency or ABA protection in this directory.
-// This foundation is not yet attached to mutable posting owners.
+// Mutable equality and ordered owners publish these directories after fitting.
 type postingHandles struct {
 	pages    map[uint32]*postingHandlePage
 	free     *roaring.Bitmap

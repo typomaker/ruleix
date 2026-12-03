@@ -66,6 +66,7 @@ func TestUnchangedLossyReplacementPreservesSearchResults(t *testing.T) {
 			before := searchSync(t, ix, queries)
 			require.NoError(t, ix.Upsert(ids, values))
 			require.NoError(t, ix.Sync())
+			checkMutablePostingDirectories(t, ix)
 			require.Equal(t, before, searchSync(t, ix, queries))
 		})
 	}

@@ -35,6 +35,8 @@ type Index[C any, ID comparable] struct {
 	syncedGeneration   uint64
 	counts             []uint32
 	slots              map[ID]uint32
+	postingOwners      map[postingOwnerKey]*postingComponent
+	writers            sync.Mutex
 }
 
 // localContext keeps per-node cached results for one batch.
