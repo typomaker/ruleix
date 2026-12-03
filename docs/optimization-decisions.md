@@ -448,18 +448,16 @@ profiling remain required. No regression is accepted. Functional/race/lint and
 136/141 changed-line coverage pass. Numeric directory memory, global handle
 updates and class/alias/execution dependencies remain open in the full goal.
 
-[Equality layout certificates](equality-layout-certificates.md) are the next
-implementation under performance validation: preserve the handle directory for checked
-layout-preserving exact patches instead of scanning and moving all handles.
-No speedup is attributed before paired measurements; insertion/deletion deltas
-and other global compiler dependencies remain unfinished.
+[Equality layout certificates](equality-layout-certificates.md) preserve checked
+handle positions for layout-preserving exact patches. Three paired 5M/patch16
+controls reduce hold p50 0.4260/0.3686ms; adverse probe/idle Search signals
+remain under investigation. Structural updates use the separate delta path.
 
-[Equality handle publication deltas](equality-handle-deltas.md) are under
-validation. They reuse native prepared erasure relocations and the mutation
-journal to preflight retire/move/reserve edits, avoiding complete handle scans
-for structural exact patches. Free-directory compaction is writer-only work
-after Search unlock. No measured improvement is claimed for this revision yet;
-its pending gates remain separate from frozen certificate-only measurements.
+[Equality handle publication deltas](equality-handle-deltas.md) reuse native
+prepared erasure relocations and the mutation journal to preflight numeric
+retire/move/reserve edits. Free-directory compaction follows Search unlock.
+The focused controls below exclude concurrent Search; separate public reader
+measurements and remaining gates are linked after them.
 
 Three paired structural replacement controls at 100k/1M/5M unique inline keys
 now establish mean hold 2.893ms/11.015us, 42.376ms/27.934us and
@@ -468,3 +466,17 @@ read-only map resolution stays outside publication. Functional (18.076s), race
 (174.635s), zero lint and 99/100 changed-line coverage pass. These focused
 controls contain no concurrent readers; broad Search/metadata/memory gates
 remain open and no complete redesign acceptance is claimed.
+
+[Unique-key Search controls](equality-replacement-search.md) at 5M/2Hz show
+median run maximum 247.595/3.590ms and throughput 6.088/11.564M searches/s.
+Adverse 1M p99/idle throughput signals remain open; no broad acceptance is claimed.
+
+[Fingerprint delta overlays](fingerprint-delta-overlay.md) remove the global
+copy of unchanged fingerprints from exact preparation. The interner resolves
+immutable published sources directly; writer-only reclamation merges only
+current native references. COW readiness remains independent. Functional tests
+pass (13.397s), race passes (175.960s), lint is clean and changed-line coverage
+is 15/15. Three paired 5M/patch16 controls reduce isolated Upsert from
+0.8894/0.8002ms and 796,323/685,589 B/op; hold p50 is 0.3768/0.3686ms.
+Adverse public p99/throughput and idle p50/extreme signals remain open.
+The later source-registry work is excluded from these frozen controls.

@@ -82,6 +82,9 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	// Published postings are immutable throughout this one preparation pass.
 	interner.cacheFingerprints = ix.mutable
 	interner.fingerprints = options.preparedFingerprints
+	if prepared != nil && prepared.reuse {
+		interner.sources = prepared.published
+	}
 	var betweenCompactors []betweenBoundsCompactor
 	if !options.disableBetweenCompaction {
 		betweenCompactors = prepareBetweenCompaction(ix.observedRoot, len(ix.values), interner)

@@ -1,0 +1,87 @@
+{
+  "reader_goroutines_created": 12,
+  "phases": {
+    "idle": {
+      "workers": [
+        {
+          "goroutine": 15,
+          "start_ns": 5365809472559424,
+          "end_ns": 5365809973182592
+        },
+        {
+          "goroutine": 16,
+          "start_ns": 5365809472561984,
+          "end_ns": 5365809973182400
+        },
+        {
+          "goroutine": 49,
+          "start_ns": 5365809472562304,
+          "end_ns": 5365809973182272
+        }
+      ],
+      "state_total_ms": {
+        "Runnable": 0.688192,
+        "Running": 1501.168832,
+        "Waiting": 0.006528
+      },
+      "search_mutex_park": {
+        "count": 0
+      },
+      "runnable_after_mutex": {
+        "count": 0
+      },
+      "all_runnable": {
+        "count": 69,
+        "total_ms": 0.688192,
+        "p50_ms": 0.007104,
+        "p99_ms": 0.037824,
+        "max_ms": 0.039808
+      }
+    },
+    "busy": {
+      "workers": [
+        {
+          "goroutine": 65,
+          "start_ns": 5365809973209024,
+          "end_ns": 5365819975406528
+        },
+        {
+          "goroutine": 66,
+          "start_ns": 5365809973211136,
+          "end_ns": 5365819975407872
+        },
+        {
+          "goroutine": 67,
+          "start_ns": 5365809973211520,
+          "end_ns": 5365819975408960
+        }
+      ],
+      "state_total_ms": {
+        "Runnable": 18.170754,
+        "Running": 27488.469502,
+        "Waiting": 2499.951424
+      },
+      "search_mutex_park": {
+        "count": 60,
+        "total_ms": 2499.947776,
+        "p50_ms": 41.592256,
+        "p99_ms": 43.164032,
+        "max_ms": 43.166016
+      },
+      "runnable_after_mutex": {
+        "count": 60,
+        "total_ms": 2.447104,
+        "p50_ms": 0.053504,
+        "p99_ms": 0.085632,
+        "max_ms": 0.086848
+      },
+      "all_runnable": {
+        "count": 1157,
+        "total_ms": 18.170754,
+        "p50_ms": 0.009472,
+        "p99_ms": 0.079168,
+        "max_ms": 0.505216
+      }
+    }
+  }
+}

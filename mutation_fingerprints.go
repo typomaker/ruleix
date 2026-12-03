@@ -11,8 +11,7 @@ func (m *indexMutation[C]) cacheFingerprint(bitmap *roaring.Bitmap) {
 	if _, cached := m.fingerprints[bitmap]; cached {
 		return
 	}
-	if source, cached := m.sources[bitmap]; cached {
-		m.fingerprints[bitmap] = source.fingerprint()
+	if _, cached := m.sources[bitmap]; cached {
 		return
 	}
 	cardinality := bitmap.GetCardinality()
@@ -67,14 +66,4 @@ func (r *compareByRule[T, V]) visitMutationBitmaps(visit func(*roaring.Bitmap)) 
 	for _, index := range r.indexes {
 		visitOrderedMutationBitmaps(index, visit)
 	}
-}
-
-// Structural ID changes and Inspector-only updates still compile even when
-// physical memberships are identical. Their source hashes are also prepared
-// before publication; unchanged unobserved batches never need those hashes.
-func (m *indexMutation[C]) cacheSourceFingerprints(root Rule[C]) {
-	if m.fingerprints == nil {
-		return
-	}
-	_ = visitPostingOwners(root, func(rule Rule[C]) error { m.cacheRuleFingerprints(rule); return nil })
 }

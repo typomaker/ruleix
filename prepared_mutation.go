@@ -24,9 +24,6 @@ func (m *indexMutation[C]) prepare(root Rule[C]) {
 		m.prepared[original] = preparer.prepareMutation(m)
 		return nil
 	})
-	if m.changed {
-		m.cacheSourceFingerprints(root)
-	}
 }
 
 func cloneOrderedMutationRule[T, V any](rule *orderedRule[T, V]) *orderedRule[T, V] {

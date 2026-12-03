@@ -1,0 +1,43 @@
+File: before.test
+Type: cpu
+Time: 2026-12-03 20:57:44 MSK
+Duration: 13.23s, Total samples = 27.36s (206.81%)
+Showing nodes accounting for 24.42s, 89.25% of 27.36s total
+Dropped 206 nodes (cum <= 0.14s)
+Showing top 35 nodes out of 107
+      flat  flat%   sum%        cum   cum%
+     6.16s 22.51% 22.51%      6.17s 22.55%  sync/atomic.(*Int32).Add (inline)
+     4.67s 17.07% 39.58%      4.79s 17.51%  runtime.nanotime1
+     4.33s 15.83% 55.41%      4.36s 15.94%  runtime.walltime
+     1.50s  5.48% 60.89%      2.93s 10.71%  github.com/typomaker/ruleix.appendSingleEquality[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]
+     1.22s  4.46% 65.35%      1.22s  4.46%  runtime.pthread_cond_signal
+     0.58s  2.12% 67.47%      0.78s  2.85%  runtime.mapaccess2_fast64
+     0.52s  1.90% 69.37%     12.35s 45.14%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+     0.52s  1.90% 71.27%     22.66s 82.82%  github.com/typomaker/ruleix_test.startContentionReaders.func1
+     0.41s  1.50% 72.77%      1.27s  4.64%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+     0.41s  1.50% 74.27%      0.41s  1.50%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.34s  1.24% 75.51%      0.37s  1.35%  internal/runtime/maps.(*Iter).Next
+     0.33s  1.21% 76.72%      0.33s  1.21%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.27s  0.99% 77.70%      0.56s  2.05%  sync.(*Pool).Put
+     0.27s  0.99% 78.69%      0.30s  1.10%  sync.(*Pool).pin
+     0.25s  0.91% 79.61%      4.22s 15.42%  sync.(*RWMutex).RUnlock
+     0.20s  0.73% 80.34%      0.25s  0.91%  runtime.getitab
+     0.19s  0.69% 81.03%      0.19s  0.69%  runtime.madvise
+     0.19s  0.69% 81.73%      0.19s  0.69%  runtime.usleep
+     0.18s  0.66% 82.38%      0.82s  3.00%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+     0.17s  0.62% 83.00%      0.17s  0.62%  runtime.pthread_cond_wait
+     0.17s  0.62% 83.63%      3.76s 13.74%  time.Since
+     0.16s  0.58% 84.21%      1.99s  7.27%  github.com/typomaker/ruleix.(*localContext[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).close
+     0.15s  0.55% 84.76%      0.15s  0.55%  internal/runtime/maps.(*Iter).Init
+     0.15s  0.55% 85.31%      0.15s  0.55%  runtime.libcCall
+     0.14s  0.51% 85.82%      0.55s  2.01%  github.com/typomaker/ruleix.planResolvedEqualityMutation[go.shape.int]
+     0.14s  0.51% 86.33%      4.93s 18.02%  runtime.nanotime (inline)
+     0.12s  0.44% 86.77%      0.18s  0.66%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).equalityKey (inline)
+     0.10s  0.37% 87.13%      0.20s  0.73%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).planUpsert
+     0.10s  0.37% 87.50%      0.40s  1.46%  runtime.mapIterStart
+     0.10s  0.37% 87.87%      0.15s  0.55%  runtime.mapaccess2_fast32
+     0.09s  0.33% 88.19%      0.32s  1.17%  runtime.scanObject
+     0.08s  0.29% 88.49%      0.14s  0.51%  runtime.chanrecv
+     0.07s  0.26% 88.74%         3s 10.96%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+     0.07s  0.26% 89.00%      1.06s  3.87%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).concreteMatchSet
+     0.07s  0.26% 89.25%      0.32s  1.17%  runtime.assertE2I2

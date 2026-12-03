@@ -1,0 +1,87 @@
+{
+  "reader_goroutines_created": 12,
+  "phases": {
+    "idle": {
+      "workers": [
+        {
+          "goroutine": 29,
+          "start_ns": 5365780766657664,
+          "end_ns": 5365781268231488
+        },
+        {
+          "goroutine": 30,
+          "start_ns": 5365780766660864,
+          "end_ns": 5365781268231616
+        },
+        {
+          "goroutine": 31,
+          "start_ns": 5365780766661312,
+          "end_ns": 5365781268232384
+        }
+      ],
+      "state_total_ms": {
+        "Runnable": 1.186432,
+        "Running": 1503.508544,
+        "Waiting": 0.020672
+      },
+      "search_mutex_park": {
+        "count": 0
+      },
+      "runnable_after_mutex": {
+        "count": 0
+      },
+      "all_runnable": {
+        "count": 66,
+        "total_ms": 1.186432,
+        "p50_ms": 0.009344,
+        "p99_ms": 0.083328,
+        "max_ms": 0.08672
+      }
+    },
+    "busy": {
+      "workers": [
+        {
+          "goroutine": 32,
+          "start_ns": 5365781268259584,
+          "end_ns": 5365791270443264
+        },
+        {
+          "goroutine": 49,
+          "start_ns": 5365781268264448,
+          "end_ns": 5365791270446336
+        },
+        {
+          "goroutine": 50,
+          "start_ns": 5365781268264960,
+          "end_ns": 5365791270444992
+        }
+      ],
+      "state_total_ms": {
+        "Runnable": 18.667395,
+        "Running": 29985.720381,
+        "Waiting": 2.157824
+      },
+      "search_mutex_park": {
+        "count": 59,
+        "total_ms": 2.153152,
+        "p50_ms": 0.03392,
+        "p99_ms": 0.080832,
+        "max_ms": 0.143424
+      },
+      "runnable_after_mutex": {
+        "count": 59,
+        "total_ms": 2.189889,
+        "p50_ms": 0.042496,
+        "p99_ms": 0.076864,
+        "max_ms": 0.1312
+      },
+      "all_runnable": {
+        "count": 1261,
+        "total_ms": 18.667395,
+        "p50_ms": 0.009216,
+        "p99_ms": 0.079488,
+        "max_ms": 0.31744
+      }
+    }
+  }
+}

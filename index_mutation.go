@@ -176,9 +176,6 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		ix.repairUnchangedInverse(m)
 		return nil
 	}
-	if !m.changed {
-		m.cacheSourceFingerprints(ix.writeRoot)
-	}
 	snapshots := capturePostingHandles(ix.writeRoot)
 	ix.mu.Lock()
 	ix.sourceFingerprints = nil

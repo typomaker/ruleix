@@ -69,7 +69,13 @@ func TestLiveFingerprintCacheReusesSourceButNotPrivateAfterImage(t *testing.T) {
 		fingerprints: make(map[*roaring.Bitmap]bitmapFingerprint)}
 	// A deliberately different checksum proves reuse without a timing assertion.
 	m.cacheFingerprint(bits)
-	require.Equal(t, fingerprint, m.fingerprints[bits])
+	require.NotContains(t, m.fingerprints, bits)
+	interner := newBitmapInterner()
+	interner.cacheFingerprints = true
+	interner.sources = m.sources
+	target := bits
+	interner.intern(&target)
+	require.Same(t, bits, interner.canonical[fingerprint].bits)
 	private := snapshotPosting(bits)
 	private.Add(900)
 	m.cacheFingerprint(private)

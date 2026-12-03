@@ -43,6 +43,10 @@ func TestPreparedFingerprintsMatchAppliedNativePayloadsAndRollback(t *testing.T)
 					return
 				}
 				actual, found := m.fingerprints[bits]
+				if !found {
+					source, exists := m.sources[bits]
+					actual, found = source.fingerprint(), exists
+				}
 				require.True(t, found)
 				require.Equal(t, bitmapFingerprint{checksum: bits.Checksum(), cardinality: bits.GetCardinality()}, actual)
 				checked++

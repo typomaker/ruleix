@@ -19,6 +19,7 @@ type bitmapInterner struct {
 	// This pass may seed the writer's next cache; only current native sources
 	// survive post-publication filtering, outside the Search lock.
 	fingerprints  map[*roaring.Bitmap]bitmapFingerprint
+	sources       map[*roaring.Bitmap]bitmapSourceState
 	singletonRefs []uint32
 	preparation   *bitmapSearchPreparation
 }
@@ -56,6 +57,11 @@ func (i *bitmapInterner) internSource(target **roaring.Bitmap) physicalSourceID 
 	// Cached immutable sources already include cardinality. Consult them before
 	// walking containers; only previously unknown sources need that traversal.
 	if i.cacheFingerprints {
+		if i.sources != nil {
+			if source, found := i.sources[bits]; found {
+				return i.internSourceWithFingerprint(target, source.fingerprint())
+			}
+		}
 		if fingerprint, found := i.fingerprints[bits]; found {
 			return i.internSourceWithFingerprint(target, fingerprint)
 		}

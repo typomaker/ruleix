@@ -1,0 +1,27 @@
+File: before.test
+Type: alloc_space
+Time: 2026-12-03 20:57:57 MSK
+Showing nodes accounting for 3031.76MB, 98.95% of 3063.92MB total
+Dropped 169 nodes (cum <= 15.32MB)
+Showing top 20 nodes out of 31
+      flat  flat%   sum%        cum   cum%
+    1336MB 43.60% 43.60%     1336MB 43.60%  github.com/typomaker/ruleix.planResolvedEqualityMutation[go.shape.int]
+  661.31MB 21.58% 65.19%   661.31MB 21.58%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).add
+  413.50MB 13.50% 78.68%  1749.51MB 57.10%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).prepareMutation
+  223.99MB  7.31% 85.99%  2950.32MB 96.29%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Upsert
+  210.53MB  6.87% 92.87%   210.53MB  6.87%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).planUpsert
+  106.83MB  3.49% 96.35%  3045.65MB 99.40%  github.com/typomaker/ruleix_test.buildEqualityReaderFixture
+   79.52MB  2.60% 98.95%    79.52MB  2.60%  github.com/typomaker/ruleix.(*membershipStream).add
+    0.07MB 0.0024% 98.95%    82.62MB  2.70%  github.com/typomaker/ruleix.buildMembershipColumn
+    0.02MB 0.00051% 98.95%  1749.53MB 57.10%  github.com/typomaker/ruleix.(*indexMutation[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).prepare.func1
+    0.02MB 0.00051% 98.95%   661.32MB 21.58%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).prepareMutation.func4
+         0     0% 98.95%    82.95MB  2.71%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).finishWriterPublication
+         0     0% 98.95%    82.95MB  2.71%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).inverseAfterUpsert.func1
+         0     0% 98.95%    82.95MB  2.71%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).maintainInverse
+         0     0% 98.95%    82.62MB  2.70%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).rebuildInverse
+         0     0% 98.95%    82.62MB  2.70%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).rebuildInverse.func1
+         0     0% 98.95%    82.62MB  2.70%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).membershipComponents
+         0     0% 98.95%    79.52MB  2.60%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).membershipComponents.func1
+         0     0% 98.95%   661.31MB 21.58%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).assign
+         0     0% 98.95%  1749.53MB 57.10%  github.com/typomaker/ruleix.(*indexMutation[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).prepare
+         0     0% 98.95%   661.32MB 21.58%  github.com/typomaker/ruleix.(*indexMutation[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).visit

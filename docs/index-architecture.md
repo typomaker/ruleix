@@ -269,3 +269,10 @@ precision invalidation and slot compaction retain coarse rebinding. Functional,
 race and lint checks pass with 99% changed-line coverage. Three paired unique-key
 controls at 5M reduce mean publication hold from 245.080ms to 39.585us;
 concurrent Search and full dirty compiler gates remain open.
+
+[Fingerprint overlays](fingerprint-delta-overlay.md) keep only newly computed
+content hashes per exact transaction, with direct immutable published-source
+lookup during interning. Live cache filtering resolves current native pointers
+from either map after Search unlocks. Fitting/slot renaming disable source reuse;
+COW readiness is independent. Global interning/class compilation and live cache
+filtering still require dirty dependency work.

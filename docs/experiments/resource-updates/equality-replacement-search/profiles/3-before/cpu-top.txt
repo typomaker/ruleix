@@ -1,0 +1,43 @@
+File: before.test
+Type: cpu
+Time: 2026-12-03 20:58:27 MSK
+Duration: 13.31s, Total samples = 27.34s (205.48%)
+Showing nodes accounting for 24.62s, 90.05% of 27.34s total
+Dropped 194 nodes (cum <= 0.14s)
+Showing top 35 nodes out of 107
+      flat  flat%   sum%        cum   cum%
+     6.68s 24.43% 24.43%      6.68s 24.43%  sync/atomic.(*Int32).Add (inline)
+     4.66s 17.04% 41.48%      4.82s 17.63%  runtime.nanotime1
+     3.93s 14.37% 55.85%      3.96s 14.48%  runtime.walltime
+     1.70s  6.22% 62.07%      3.22s 11.78%  github.com/typomaker/ruleix.appendSingleEquality[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]
+     1.25s  4.57% 66.64%      1.25s  4.57%  runtime.pthread_cond_signal
+     0.68s  2.49% 69.13%      0.89s  3.26%  runtime.mapaccess2_fast64
+     0.43s  1.57% 70.70%      0.43s  1.57%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.43s  1.57% 72.28%     22.82s 83.47%  github.com/typomaker/ruleix_test.startContentionReaders.func1
+     0.42s  1.54% 73.81%     13.05s 47.73%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+     0.31s  1.13% 74.95%      0.31s  1.13%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.30s  1.10% 76.04%      1.10s  4.02%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+     0.29s  1.06% 77.10%      0.29s  1.06%  runtime.madvise
+     0.29s  1.06% 78.16%      0.58s  2.12%  sync.(*Pool).Put
+     0.29s  1.06% 79.22%      0.34s  1.24%  sync.(*Pool).pin
+     0.26s  0.95% 80.18%      1.94s  7.10%  github.com/typomaker/ruleix.(*localContext[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).close
+     0.23s  0.84% 81.02%      0.25s  0.91%  internal/runtime/maps.(*Iter).Next
+     0.22s   0.8% 81.82%      4.68s 17.12%  sync.(*RWMutex).RUnlock
+     0.19s  0.69% 82.52%      0.95s  3.47%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+     0.19s  0.69% 83.21%      0.26s  0.95%  runtime.getitab
+     0.19s  0.69% 83.91%      0.19s  0.69%  runtime.libcCall
+     0.18s  0.66% 84.56%      0.18s  0.66%  runtime.usleep
+     0.16s  0.59% 85.15%      0.16s  0.59%  internal/runtime/maps.(*Iter).Init
+     0.14s  0.51% 85.66%      0.14s  0.51%  runtime.pthread_cond_wait
+     0.14s  0.51% 86.17%      0.28s  1.02%  runtime.scanObject
+     0.13s  0.48% 86.65%      0.42s  1.54%  github.com/typomaker/ruleix.planResolvedEqualityMutation[go.shape.int]
+     0.12s  0.44% 87.09%      1.19s  4.35%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).concreteMatchSet
+     0.11s   0.4% 87.49%      0.19s  0.69%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).planUpsert
+     0.10s  0.37% 87.86%      0.15s  0.55%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).equalityKey (inline)
+     0.10s  0.37% 88.22%      3.74s 13.68%  time.Since
+     0.09s  0.33% 88.55%      0.16s  0.59%  runtime.chanrecv
+     0.09s  0.33% 88.88%      0.15s  0.55%  runtime.mapaccess2_fast32
+     0.08s  0.29% 89.17%      0.32s  1.17%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).batchContext
+     0.08s  0.29% 89.47%      0.20s  0.73%  sync.(*Pool).Get
+     0.08s  0.29% 89.76%      5.32s 19.46%  time.Now
+     0.08s  0.29% 90.05%      5.24s 19.17%  time.now

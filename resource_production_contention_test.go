@@ -58,6 +58,10 @@ type resourcePublicationProbe interface {
 // 23.069/21.496ms, p999 32.506/31.457ms. Idle extreme/throughput controls
 // remain open; see docs/interner-source-identity.md.
 // RULEIX_RESOURCE_INTERVAL overrides the default 25ms arrival spacing.
+// FP delta overlay vs 3ce0ad1, 3 paired 5M/patch16 controls, M1 Max/Go1.27.3/GOMAXPROCS=4:
+// isolated 0.8894/0.8002ms, 796323/685589 B/op, 1984/1940 allocs; hold 0.3768/0.3686ms.
+// Normal 1000x/25ms Search p99 22.020/23.069ms, p999 32.506ms equal; adverse gates remain open.
+// The later source registry is excluded; see docs/fingerprint-delta-overlay.md.
 func BenchmarkResourceProductionContention(b *testing.B) { benchmarkResourceProductionMatrix(b, false) }
 
 // Bounded no-GC 4ef75ab/fc53938: Search p99 59.769/9.699ms, max 61.144/12.666ms.
