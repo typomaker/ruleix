@@ -355,7 +355,8 @@ func (ix *Index[C, ID]) prepareMutableSearch(
 	_, _, err := finishIndex(ix, &nodeIDAllocator{next: nodeID(ix.nodes), mutable: true},
 		buildStatistics{entries: ix.entryCount, uniqueIDs: int(ix.live.GetCardinality())}, false, hasLimit, accountingErr,
 		buildOptions{compilePhysicalAliases: true, compileStrictAntonyms: true,
-			preparedFingerprints: fingerprints, preparedSources: sources, bitmapPreparation: &prepared})
+			preparedFingerprints: fingerprints, preparedSources: sources, bitmapPreparation: &prepared,
+			sourceRegistry: ix.sourceRegistry})
 	if err != nil {
 		panic(fmt.Sprintf("ruleix: validated index preparation failed: %v", err))
 	}

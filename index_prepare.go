@@ -85,6 +85,13 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	if prepared != nil && prepared.reuse {
 		interner.sources = prepared.published
 	}
+	if prepared != nil {
+		registry := options.sourceRegistry
+		if !prepared.reuse {
+			registry = nil
+		}
+		interner.useRegistry(registry)
+	}
 	var betweenCompactors []betweenBoundsCompactor
 	if !options.disableBetweenCompaction {
 		betweenCompactors = prepareBetweenCompaction(ix.observedRoot, len(ix.values), interner)
@@ -143,6 +150,7 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 		}})
 	}
 	if ix.mutable {
+		ix.sourceRegistry = interner.finishRegistry()
 		releaseMutablePreparation(ix.writeRoot)
 		if !hasMemoryLimit {
 			prepared.fingerprints = interner.fingerprints

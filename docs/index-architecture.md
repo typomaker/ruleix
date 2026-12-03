@@ -276,3 +276,10 @@ lookup during interning. Live cache filtering resolves current native pointers
 from either map after Search unlocks. Fitting/slot renaming disable source reuse;
 COW readiness is independent. Global interning/class compilation and live cache
 filtering still require dirty dependency work.
+
+[Stable bitmap source identities](bitmap-source-registry.md) retain a writer-only
+canonical registry for executed equality/exclusion sources. Exact publications
+preserve IDs; coarse fitting/slot rebinding starts fresh. Retired IDs and pointer
+entries are reclaimed after Search unlocks. This foundation still performs full
+source/class visitation. Measured retained growth is 77,008 bytes on the 5M
+fixture; peak summary and adverse Search/hold p99 investigations remain open.

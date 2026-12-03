@@ -40,6 +40,7 @@ type Index[C any, ID comparable] struct {
 	inverseColumns     map[postingOwnerKey]membershipColumn
 	sourceFingerprints map[*roaring.Bitmap]bitmapSourceState
 	writers            sync.Mutex
+	sourceRegistry     *bitmapSourceRegistry
 }
 
 // localContext keeps per-node cached results for one batch.

@@ -20,6 +20,7 @@ type bitmapInterner struct {
 	// survive post-publication filtering, outside the Search lock.
 	fingerprints  map[*roaring.Bitmap]bitmapFingerprint
 	sources       map[*roaring.Bitmap]bitmapSourceState
+	registry      *bitmapSourceRegistry
 	singletonRefs []uint32
 	preparation   *bitmapSearchPreparation
 }
@@ -27,8 +28,9 @@ type bitmapInterner struct {
 // Small postings are cheaper to hash directly and do not need cache entries.
 const bitmapFingerprintCacheMinCardinality = 256
 
-// physicalSourceID names one collision-checked immutable bitmap within a
-// single preparation pass. Zero means that a representation has no bitmap source.
+// physicalSourceID names a collision-checked immutable bitmap. Static/coarse
+// preparation uses pass-local IDs; exact mutable publication preserves retained
+// equality IDs in its writer registry. Zero means no bitmap source.
 type physicalSourceID uint32
 
 type internedBitmap struct {
@@ -121,6 +123,11 @@ func (i *bitmapInterner) internSourceWithFingerprint(
 }
 
 func (i *bitmapInterner) allocateSourceID() physicalSourceID {
+	if i.registry != nil && i.registry.free != nil && !i.registry.free.IsEmpty() {
+		id := i.registry.free.Minimum()
+		i.registry.free.Remove(id)
+		return physicalSourceID(id)
+	}
 	id := i.nextID
 	i.nextID++
 	if id == 0 {

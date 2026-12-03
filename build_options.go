@@ -17,5 +17,6 @@ type buildOptions struct {
 	disableBetweenCompaction bool
 	preparedFingerprints     map[*roaring.Bitmap]bitmapFingerprint
 	preparedSources          map[*roaring.Bitmap]bitmapSourceState
+	sourceRegistry           *bitmapSourceRegistry
 	bitmapPreparation        **bitmapSearchPreparation
 }

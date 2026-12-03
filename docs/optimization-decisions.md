@@ -480,3 +480,8 @@ is 15/15. Three paired 5M/patch16 controls reduce isolated Upsert from
 0.8894/0.8002ms and 796,323/685,589 B/op; hold p50 is 0.3768/0.3686ms.
 Adverse public p99/throughput and idle p50/extreme signals remain open.
 The later source-registry work is excluded from these frozen controls.
+
+[Stable source identities](bitmap-source-registry.md) are integrated for exact
+mutable publications. Functional/race/lint and changed-line checks pass; actual
+retained growth is 77,008 bytes on the 5M fixture. Hold p50 improves, while hold
+and public p99 signals remain adverse/open; no broad acceptance is claimed.

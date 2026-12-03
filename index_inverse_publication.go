@@ -12,6 +12,7 @@ func (ix *Index[C, ID]) finishWriterPublication(maintenance *func(), prepared **
 	// cache maintenance. Search keeps its existing acquisition path.
 	runtime.Gosched()
 	ix.retainLiveFingerprints(*prepared)
+	ix.retainBitmapSourceRegistry()
 	if *maintenance != nil {
 		(*maintenance)()
 	}
