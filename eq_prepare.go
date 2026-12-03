@@ -10,10 +10,9 @@ func (r *eqRule[T, V, K]) prepareSearch() { r.prepareSearchWith(nil) }
 func (r *eqRule[T, V, K]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 
 	incremental := prepared.owns(r)
-	if !incremental {
+	if !r.wildcardPrepared {
 		prepareBitmapForSearchWith(r.wildcard, prepared)
-	} else if _, changed := prepared.wildcards[r]; changed {
-		prepareBitmapForSearchWith(r.wildcard, prepared)
+		r.wildcardPrepared = true
 	}
 	r.values.prepareSources(prepared, incremental)
 }
@@ -24,7 +23,8 @@ func (r *eqRule[T, V, K]) internBitmaps(interner *bitmapInterner) {
 	}
 	if !incremental || r.wildcardSource == 0 {
 		interner.preparation.markWildcard(r)
-		r.wildcardSource = interner.internSource(&r.wildcard)
+		r.wildcardSource = interner.internSource(&r.wildcard, r.wildcardPrepared)
+		r.wildcardPrepared = true
 	} else {
 		interner.countUnchangedSingleton(r.wildcard)
 	}

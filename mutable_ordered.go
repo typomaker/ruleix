@@ -30,6 +30,7 @@ func mutateSelectedOrdered[V any](
 	}
 	old := *index
 	index.blocks = slices.Clone(index.blocks)
+	index.headersShared = false
 	index.singletons = maps.Clone(index.singletons)
 	index.metadataPrepared, index.rangesPrepared = false, false
 	index.blockPrefix, index.rangeBlocks = nil, nil

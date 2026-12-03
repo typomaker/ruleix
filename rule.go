@@ -251,7 +251,10 @@ func optimizeRule[T any](rule Rule[T], total uint64) Rule[T] {
 	return rule
 }
 
-type matchAllRule[T any] struct{ bits *roaring.Bitmap }
+type matchAllRule[T any] struct {
+	bits     *roaring.Bitmap
+	prepared bool
+}
 
 func (*matchAllRule[T]) rule()                                                 {}
 func (r *matchAllRule[T]) newState(*nodeIDAllocator, *buildStatistics) Rule[T] { return r }
@@ -268,12 +271,18 @@ func (*matchAllRule[T]) collectBuildStatistics([]nodeBuildStatistics)          {
 func (*matchAllRule[T]) inspectionStrategy() string                            { return "match-all" }
 func (r *matchAllRule[T]) prepareSearch()                                      { r.prepareSearchWith(nil) }
 func (r *matchAllRule[T]) prepareSearchWith(prepared *bitmapSearchPreparation) {
-	prepareBitmapForSearchWith(r.bits, prepared)
+	if !r.prepared {
+		prepareBitmapForSearchWith(r.bits, prepared)
+		r.prepared = true
+	}
 }
-func (r *matchAllRule[T]) internBitmaps(interner *bitmapInterner) { interner.intern(&r.bits) }
+func (r *matchAllRule[T]) internBitmaps(interner *bitmapInterner) {
+	interner.intern(&r.bits, r.prepared)
+	r.prepared = true
+}
 
-func newMatchAllRule[T any](bits *roaring.Bitmap) Rule[T] {
-	return &matchAllRule[T]{bits: bits}
+func newMatchAllRule[T any](bits *roaring.Bitmap, ready ...bool) Rule[T] {
+	return &matchAllRule[T]{bits: bits, prepared: firstReady(ready)}
 }
 
 type nodeID uint32

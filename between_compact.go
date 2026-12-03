@@ -139,7 +139,9 @@ func compactBetweenSide[T any, V any](side *orderedRule[T, V], count int) betwee
 		flags: make([]uint64, len(side.index.blocks))}
 	previous := side.index.singletons
 	next := make(map[*orderedItem[V]][]uint32)
+	privateBlocks := false
 	for bi, block := range side.index.blocks {
+		var items []*orderedItem[V]
 		compact := compactSingletonBlock(block)
 		offset := len(c.singles)
 		c.flags[bi] = uint64(offset) << 8
@@ -164,8 +166,13 @@ func compactBetweenSide[T any, V any](side *orderedRule[T, V], count int) betwee
 			}
 			if compact {
 				c.singles = append(c.singles, singleton)
-				item.bits = nil
+				items = detachPackedOrderedItem(block.items, items, pi)
 			}
+		}
+		if items != nil {
+			side.index.detachBlockHeaders(&privateBlocks)
+			side.index.blocks[bi].items = items
+			block.items = items
 		}
 		if compact {
 			next[block.items[0]] = c.singles[offset : offset+len(block.items)]

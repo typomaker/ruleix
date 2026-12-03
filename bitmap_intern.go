@@ -34,8 +34,9 @@ const bitmapFingerprintCacheMinCardinality = 256
 type physicalSourceID uint32
 
 type internedBitmap struct {
-	bits *roaring.Bitmap
-	id   physicalSourceID
+	bits  *roaring.Bitmap
+	id    physicalSourceID
+	ready bool
 }
 
 type bitmapFingerprint struct {
@@ -50,32 +51,32 @@ func newBitmapInterner() *bitmapInterner {
 	}
 }
 
-func (i *bitmapInterner) intern(target **roaring.Bitmap) {
-	i.internSourceMode(target, false)
+func (i *bitmapInterner) intern(target **roaring.Bitmap, ready ...bool) {
+	i.internSourceMode(target, false, firstReady(ready))
 }
 
-func (i *bitmapInterner) internSource(target **roaring.Bitmap) physicalSourceID {
-	return i.internSourceMode(target, true)
+func (i *bitmapInterner) internSource(target **roaring.Bitmap, ready ...bool) physicalSourceID {
+	return i.internSourceMode(target, true, firstReady(ready))
 }
 
-func (i *bitmapInterner) internSourceMode(target **roaring.Bitmap, retained bool) physicalSourceID {
+func (i *bitmapInterner) internSourceMode(target **roaring.Bitmap, retained, ready bool) physicalSourceID {
 	bits := *target
 	// Cached immutable sources already include cardinality. Consult them before
 	// walking containers; only previously unknown sources need that traversal.
 	if i.cacheFingerprints {
 		if i.sources != nil {
 			if source, found := i.sources[bits]; found {
-				return i.bindSource(target, source.fingerprint(), retained)
+				return i.bindSource(target, source.fingerprint(), retained, ready)
 			}
 		}
 		if fingerprint, found := i.fingerprints[bits]; found {
-			return i.bindSource(target, fingerprint, retained)
+			return i.bindSource(target, fingerprint, retained, ready)
 		}
 	}
 	cardinality := bits.GetCardinality()
 	cache := i.cacheFingerprints && cardinality >= bitmapFingerprintCacheMinCardinality
 	fingerprint := bitmapFingerprint{checksum: bits.Checksum(), cardinality: cardinality}
-	source := i.bindSource(target, fingerprint, retained)
+	source := i.bindSource(target, fingerprint, retained, ready)
 	if cache {
 		if i.fingerprints == nil {
 			i.fingerprints = make(map[*roaring.Bitmap]bitmapFingerprint)
@@ -88,9 +89,9 @@ func (i *bitmapInterner) internSourceMode(target **roaring.Bitmap, retained bool
 
 func (i *bitmapInterner) internSourceWithFingerprint(
 	target **roaring.Bitmap,
-	fingerprint bitmapFingerprint,
+	fingerprint bitmapFingerprint, ready ...bool,
 ) physicalSourceID {
-	return i.bindSource(target, fingerprint, true)
+	return i.bindSource(target, fingerprint, true, firstReady(ready))
 }
 
 func (i *bitmapInterner) allocateSourceID() physicalSourceID {

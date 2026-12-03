@@ -47,7 +47,7 @@ func prepareEqualityErasure[K comparable](index *equalityIndex[K], empty map[K]s
 			index.offsets.drop(key)
 		}
 		for _, relocation := range moves {
-			index.storeSet(relocation.to, index.sets.get(relocation.from))
+			index.storeSet(relocation.to, index.sets.get(relocation.from), true)
 			index.offsets.put(relocation.key, relocation.to)
 		}
 		index.sets.truncate(int(remaining))

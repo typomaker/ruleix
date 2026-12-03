@@ -108,6 +108,9 @@ func (r *betweenRule[T, V]) withSmallBounds() Rule[T] {
 	for _, side := range []*orderedRule[T, V]{r.from, r.until} {
 		block := &side.index.blocks[0]
 		if cap(block.items) > len(block.items) {
+			side.index.blocks = slices.Clone(side.index.blocks)
+			side.index.headersShared = false
+			block = &side.index.blocks[0]
 			block.items = slices.Clone(block.items)
 		}
 	}
@@ -116,7 +119,8 @@ func (r *betweenRule[T, V]) withSmallBounds() Rule[T] {
 
 func (r *smallBetweenRule[T, V]) internBitmaps(interner *bitmapInterner) {
 	for _, side := range []*orderedRule[T, V]{r.from, r.until} {
-		interner.intern(&side.wildcard)
+		interner.intern(&side.wildcard, side.wildcardPrepared)
+		side.wildcardPrepared = true
 		// Trim only the postings retained as canonical bitmap instances.
 		interner.cloneNew = true
 		side.index.internBitmaps(interner)

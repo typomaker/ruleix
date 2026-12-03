@@ -29,15 +29,16 @@ func CompareBy[T any, V any](
 }
 
 type compareByRule[T any, V any] struct {
-	nodeID         nodeID
-	value          Getter[T, V]
-	operator       Getter[T, Operator]
-	compare        Compare[V]
-	wildcard       *roaring.Bitmap
-	indexes        [5]*orderedIndex[V]
-	hints          [5]orderedBuildStatistics
-	build          *compareByBuildState
-	equalityLookup orderedEqualityLookup[V]
+	nodeID           nodeID
+	wildcardPrepared bool
+	value            Getter[T, V]
+	operator         Getter[T, Operator]
+	compare          Compare[V]
+	wildcard         *roaring.Bitmap
+	indexes          [5]*orderedIndex[V]
+	hints            [5]orderedBuildStatistics
+	build            *compareByBuildState
+	equalityLookup   orderedEqualityLookup[V]
 }
 
 type compareByBuildState struct {
@@ -140,6 +141,7 @@ func (r *compareByRule[T, V]) validate(v T) error {
 func (r *compareByRule[T, V]) insert(v T, id uint32) {
 	value, ok := r.value(v)
 	if !ok {
+		r.wildcardPrepared = false
 		r.wildcard.Add(id)
 		return
 	}
@@ -321,7 +323,7 @@ func (r *compareByRule[T, V]) filterCandidates(v T, dst *roaring.Bitmap, _ *bitm
 func (*compareByRule[T, V]) exclude(T, *roaring.Bitmap, *bitmapPool) {}
 func (r *compareByRule[T, V]) optimize(total uint64) Rule[T] {
 	if r.wildcard.GetCardinality() == total {
-		return newMatchAllRule[T](r.wildcard)
+		return newMatchAllRule[T](r.wildcard, r.wildcardPrepared)
 	}
 	return r
 }
@@ -334,7 +336,10 @@ func (r *compareByRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics
 }
 func (r *compareByRule[T, V]) prepareSearch() { r.prepareSearchWith(nil) }
 func (r *compareByRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
-	prepareBitmapForSearchWith(r.wildcard, prepared)
+	if !r.wildcardPrepared {
+		prepareBitmapForSearchWith(r.wildcard, prepared)
+		r.wildcardPrepared = true
+	}
 	for _, index := range r.indexes {
 		if index != nil {
 			index.prepareSearchWith(prepared)
@@ -343,7 +348,8 @@ func (r *compareByRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparatio
 	}
 }
 func (r *compareByRule[T, V]) internBitmaps(interner *bitmapInterner) {
-	interner.intern(&r.wildcard)
+	interner.intern(&r.wildcard, r.wildcardPrepared)
+	r.wildcardPrepared = true
 	for _, index := range r.indexes {
 		if index != nil {
 			index.internBitmaps(interner)

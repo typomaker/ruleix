@@ -57,7 +57,10 @@ func (i *equalityIndex[V]) trackBitmapOffset(offset uint32, present bool) {
 	}
 }
 
-func (i *equalityIndex[V]) storeSet(offset uint32, set equalitySet) {
+func (i *equalityIndex[V]) storeSet(offset uint32, set equalitySet, ready ...bool) {
+	if i.payloadsPrepared && !firstReady(ready) {
+		preparePrivatePosting(set.bits)
+	}
 	i.sets.set(offset, set)
 	i.trackBitmapOffset(offset, set.bits != nil)
 }

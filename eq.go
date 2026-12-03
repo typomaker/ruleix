@@ -154,27 +154,28 @@ func (s *equalitySet) contains(id uint32) bool {
 	return s.single == id
 }
 
-func (s *equalitySet) internBitmaps(interner *bitmapInterner) {
+func (s *equalitySet) internBitmaps(interner *bitmapInterner, ready ...bool) {
 	if s.bits != nil {
-		s.source = interner.internSource(&s.bits)
+		s.source = interner.internSource(&s.bits, ready...)
 	}
 }
 
 type eqRule[T any, V comparable, K comparable] struct {
-	nodeID          nodeID
-	universeReady   bool
-	get             Getter[T, V]
-	wildcard        *roaring.Bitmap
-	wildcardSource  physicalSourceID
-	wildcardClass   uint32
-	codec           equalityCodec[V]
-	quantizer       equalityQuantizer
-	encode          func(V, equalityQuantizer) K
-	coarsen         func(K, equalityQuantizer) K
-	less            func(K, K) bool
-	firstGeneration func(*eqRule[T, V, K]) (uint64, Rule[T], bool)
-	values          equalityIndex[K]
-	universeCount   uint64
+	nodeID           nodeID
+	universeReady    bool
+	wildcardPrepared bool
+	get              Getter[T, V]
+	wildcard         *roaring.Bitmap
+	wildcardSource   physicalSourceID
+	wildcardClass    uint32
+	codec            equalityCodec[V]
+	quantizer        equalityQuantizer
+	encode           func(V, equalityQuantizer) K
+	coarsen          func(K, equalityQuantizer) K
+	less             func(K, K) bool
+	firstGeneration  func(*eqRule[T, V, K]) (uint64, Rule[T], bool)
+	values           equalityIndex[K]
+	universeCount    uint64
 }
 
 func (r *eqRule[T, V, K]) runtimeNodeID() nodeID { return r.nodeID }
@@ -206,6 +207,8 @@ func (r *eqRule[T, V, K]) insert(v T, id uint32) {
 	r.universeReady = false
 	value, ok := r.get(v)
 	if !ok {
+		r.wildcardPrepared = false
+		r.wildcardSource, r.wildcardClass = 0, 0
 		r.wildcard.Add(id)
 		return
 	}
@@ -368,7 +371,7 @@ func (r *eqRule[T, V, K]) intersectConcreteMatches(v T, dst *roaring.Bitmap, poo
 func (*eqRule[T, V, K]) exclude(T, *roaring.Bitmap, *bitmapPool) {}
 func (r *eqRule[T, V, K]) optimize(total uint64) Rule[T] {
 	if r.wildcard.GetCardinality() == total {
-		return newMatchAllRule[T](r.wildcard)
+		return newMatchAllRule[T](r.wildcard, r.wildcardPrepared)
 	}
 	return r
 }

@@ -306,5 +306,8 @@ headers and skips identical shared writes; bitmap-readiness provenance is still
 required before atomic Search publication. Remaining maintenance copies use
 [source-only snapshots](source-only-maintenance.md) to avoid Roaring source-flag writes.
 New private afterimages seal ownership before installation; publication still
-requires native/canonical readiness certificates before skipping old preparation.
+uses [native/canonical readiness certificates](native-bitmap-readiness.md) to skip
+old ownership marking. Between packing/restoration preserves old headers, and
+ordered read views protect shared header arrays from fitting buffer recycling.
+Compiled read-graph capture and atomic Search publication remain pending.
 The independent [single-wide cache experiment](single-wide-search.md) is parked.

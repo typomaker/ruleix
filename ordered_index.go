@@ -22,6 +22,8 @@ type orderedIndex[V any] struct {
 	accountingValid    bool
 	metadataPrepared   bool
 	rangesPrepared     bool
+	bitmapsPrepared    bool
+	headersShared      bool
 	singletons         map[*orderedItem[V]][]uint32
 }
 
@@ -101,6 +103,9 @@ func (i *orderedIndex[V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 			block = &i.blocks[blockIndex]
 			block.bits = block.items[0].bits
 		}
+		if i.bitmapsPrepared {
+			continue
+		}
 		prepareBitmapForSearchWith(block.bits, prepared)
 		for _, item := range block.items {
 			if item.bits != nil && item.bits != block.bits {
@@ -108,6 +113,7 @@ func (i *orderedIndex[V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 			}
 		}
 	}
+	i.bitmapsPrepared = true
 }
 
 func (i *orderedIndex[V]) prepareRangeSearch() { i.prepareRangeSearchWith(nil) }
@@ -257,6 +263,7 @@ func (i *orderedIndex[V]) insert(value V, id uint32) {
 }
 
 func (i *orderedIndex[V]) insertWithDuplicateCheck(value V, id uint32, repeatedID bool) {
+	i.bitmapsPrepared = false
 	i.accountingValid = false
 	if len(i.blocks) != 0 {
 		blockIndex := i.blockFor(value)
@@ -295,6 +302,7 @@ func (i *orderedIndex[V]) insertOrdered(value V, id uint32, dir direction, quant
 // outward-rounded boundary. Search publication still uses the ordinary
 // ordered blocks, aggregates and routing built by prepareSearch.
 func (i *orderedIndex[V]) insertPosting(value V, bits *roaring.Bitmap) {
+	i.bitmapsPrepared = false
 	if bits == nil {
 		return
 	}

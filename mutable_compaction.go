@@ -57,6 +57,7 @@ func compactOrdered[V any](c *idCompaction, index *orderedIndex[V]) {
 		singletons = make(map[*orderedItem[V]][]uint32, len(oldSingletons))
 	}
 	index.blocks = slices.Clone(index.blocks)
+	index.headersShared = false
 	for bi := range index.blocks {
 		block := &index.blocks[bi]
 		block.bits = c.bitmap(block.bits)

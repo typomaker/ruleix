@@ -3,15 +3,16 @@ package ruleix
 import "github.com/RoaringBitmap/roaring/v2"
 
 type equalityIndex[V comparable] struct {
-	offsets       *versionedOffsets[V]
-	sets          versionedVector[equalitySet]
-	keys          [3]V
-	count         uint8
-	bitmapReady   bool
-	hint          int
-	bitmapOffsets *roaring.Bitmap
-	dirtyBitmaps  *roaring.Bitmap
-	singleBitmaps *roaring.Bitmap
+	offsets          *versionedOffsets[V]
+	sets             versionedVector[equalitySet]
+	keys             [3]V
+	count            uint8
+	bitmapReady      bool
+	payloadsPrepared bool
+	hint             int
+	bitmapOffsets    *roaring.Bitmap
+	dirtyBitmaps     *roaring.Bitmap
+	singleBitmaps    *roaring.Bitmap
 }
 
 func newEqualityIndex[V comparable](capacity int) equalityIndex[V] {
@@ -40,6 +41,9 @@ func (i *equalityIndex[V]) add(value V, id uint32) {
 		needsTrack := set.source != 0 || i.singleBitmaps != nil
 		set.add(id)
 		set.source, set.class = 0, 0
+		if i.payloadsPrepared {
+			preparePrivatePosting(set.bits)
+		}
 		if set.bits != nil && (!hadBitmap || needsTrack) {
 			i.trackBitmapKey(value)
 		}
@@ -74,6 +78,9 @@ func (i *equalityIndex[V]) addBitmap(value V, id uint32) {
 		}
 		set.bits.Add(id)
 		set.source, set.class = 0, 0
+		if i.payloadsPrepared {
+			preparePrivatePosting(set.bits)
+		}
 		i.trackBitmapKey(value)
 		return
 	}
@@ -86,6 +93,9 @@ func (i *equalityIndex[V]) addSet(value V, incoming *equalitySet) {
 	if set := i.mutableGet(value); set != nil {
 		incoming.addToSet(set)
 		set.source, set.class = 0, 0
+		if i.payloadsPrepared {
+			preparePrivatePosting(set.bits)
+		}
 		if set.bits != nil {
 			i.trackBitmapKey(value)
 		}
@@ -116,7 +126,7 @@ func (i *equalityIndex[V]) mutableGet(value V) *equalitySet {
 		return nil
 	}
 	set := i.sets.mutable(offset)
-	if i.sets.frozen.length != 0 {
+	if i.sets.frozen.length != 0 || i.payloadsPrepared {
 		copySet := set.clone()
 		copySet.source, copySet.class = set.source, set.class
 		*set = copySet
@@ -125,6 +135,7 @@ func (i *equalityIndex[V]) mutableGet(value V) *equalitySet {
 }
 
 func (i *equalityIndex[V]) readonly() equalityIndex[V] {
+	i.prepareSources(nil, false)
 	return equalityIndex[V]{offsets: i.offsets.readonly(), sets: i.sets.freeze(),
-		keys: i.keys, count: i.count, bitmapReady: true}
+		keys: i.keys, count: i.count, bitmapReady: true, payloadsPrepared: true}
 }

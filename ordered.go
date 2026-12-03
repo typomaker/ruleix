@@ -76,15 +76,16 @@ const (
 )
 
 type orderedRule[T any, V any] struct {
-	nodeID        nodeID
-	get           Getter[T, V]
-	compare       Compare[V]
-	dir           direction
-	inclusive     bool
-	wildcard      *roaring.Bitmap
-	index         orderedIndex[V]
-	build         *orderedRuleBuildState
-	rebuildBlocks []orderedBlock[V]
+	nodeID           nodeID
+	wildcardPrepared bool
+	get              Getter[T, V]
+	compare          Compare[V]
+	dir              direction
+	inclusive        bool
+	wildcard         *roaring.Bitmap
+	index            orderedIndex[V]
+	build            *orderedRuleBuildState
+	rebuildBlocks    []orderedBlock[V]
 }
 
 // orderedRuleBuildState tracks insertion precision. Mutable indexes retain it
@@ -233,6 +234,7 @@ func (*orderedRule[T, V]) validate(T) error { return nil }
 func (r *orderedRule[T, V]) insert(v T, id uint32) {
 	value, ok := r.get(v)
 	if !ok {
+		r.wildcardPrepared = false
 		r.wildcard.Add(id)
 		return
 	}
@@ -363,7 +365,7 @@ func (r *orderedRule[T, V]) filterCandidates(v T, dst *roaring.Bitmap, _ *bitmap
 func (*orderedRule[T, V]) exclude(T, *roaring.Bitmap, *bitmapPool) {}
 func (r *orderedRule[T, V]) optimize(total uint64) Rule[T] {
 	if r.wildcard.GetCardinality() == total {
-		return newMatchAllRule[T](r.wildcard)
+		return newMatchAllRule[T](r.wildcard, r.wildcardPrepared)
 	}
 	return r
 }
@@ -372,10 +374,14 @@ func (r *orderedRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics) 
 }
 func (r *orderedRule[T, V]) prepareSearch() { r.prepareSearchWith(nil) }
 func (r *orderedRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
-	prepareBitmapForSearchWith(r.wildcard, prepared)
+	if !r.wildcardPrepared {
+		prepareBitmapForSearchWith(r.wildcard, prepared)
+		r.wildcardPrepared = true
+	}
 	r.index.prepareSearchWith(prepared)
 }
 func (r *orderedRule[T, V]) internBitmaps(interner *bitmapInterner) {
-	interner.intern(&r.wildcard)
+	interner.intern(&r.wildcard, r.wildcardPrepared)
+	r.wildcardPrepared = true
 	r.index.internBitmaps(interner)
 }

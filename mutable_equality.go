@@ -17,7 +17,7 @@ func (i *equalityIndex[K]) eraseKeys(keys map[K]struct{}) {
 		for j := range int(i.count) {
 			if _, drop := keys[i.keys[j]]; !drop {
 				i.keys[n] = i.keys[j]
-				i.storeSet(uint32(n), i.sets.get(uint32(j)))
+				i.storeSet(uint32(n), i.sets.get(uint32(j)), true)
 				n++
 			}
 		}
@@ -45,7 +45,7 @@ func (i *equalityIndex[K]) eraseKeys(keys map[K]struct{}) {
 		}
 		dst := holes[position]
 		position++
-		i.storeSet(uint32(dst), i.sets.get(offset))
+		i.storeSet(uint32(dst), i.sets.get(offset), true)
 		i.offsets.put(key, uint32(dst))
 	}
 	i.sets.truncate(n)
@@ -61,12 +61,12 @@ func (i *equalityIndex[K]) eraseKeys(keys map[K]struct{}) {
 	}
 }
 
-func (i *equalityIndex[K]) assign(key K, set equalitySet) {
+func (i *equalityIndex[K]) assign(key K, set equalitySet, ready ...bool) {
 	if i.get(key) == nil {
 		i.add(key, 0)
 	}
 	offset, _ := equalityMutationOffset(i, key)
-	i.storeSet(offset, set)
+	i.storeSet(offset, set, ready...)
 }
 
 func (s *equalitySet) subtract(ids *roaring.Bitmap) {

@@ -37,19 +37,22 @@ func storeInternedSource(canonical map[bitmapFingerprint]internedBitmap,
 // derived sources use a separate pass table and do not consume reusable IDs.
 // A later equality binding can promote a pass canonical without copying it.
 func (i *bitmapInterner) bindSource(
-	target **roaring.Bitmap, fingerprint bitmapFingerprint, retained bool,
+	target **roaring.Bitmap, fingerprint bitmapFingerprint, retained bool, readiness ...bool,
 ) physicalSourceID {
+	ready := firstReady(readiness)
 	bits := *target
 	if i.singletonRefs != nil && fingerprint.cardinality == 1 {
 		i.singletonRefs[bits.Minimum()]++
 	}
 	if i.registry != nil {
 		if entry, found := lookupInternedSource(i.registry.canonical, i.registry.collisions, fingerprint, bits); found {
+			i.readyCanonical(&entry, i.registry.canonical, i.registry.collisions, fingerprint)
 			*target = entry.bits
 			return entry.id
 		}
 	}
 	if entry, found := lookupInternedSource(i.canonical, i.collisions, fingerprint, bits); found {
+		i.readyCanonical(&entry, i.canonical, i.collisions, fingerprint)
 		*target = entry.bits
 		if i.registry != nil && retained {
 			entry.id = i.allocateSourceID()
@@ -60,8 +63,10 @@ func (i *bitmapInterner) bindSource(
 	if i.cloneNew {
 		bits = snapshotPosting(bits)
 		*target = bits
+		ready = true
 	}
-	entry := internedBitmap{bits: bits}
+	i.prepareNewSource(bits, ready)
+	entry := internedBitmap{bits: bits, ready: true}
 	if i.registry != nil && retained {
 		entry.id = i.allocateSourceID()
 		storeInternedSource(i.registry.canonical, &i.registry.collisions, fingerprint, entry)

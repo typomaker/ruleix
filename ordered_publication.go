@@ -8,6 +8,7 @@ import "slices"
 func (i *orderedIndex[V]) detachBlockHeaders(private *bool) {
 	if !*private {
 		i.blocks = slices.Clone(i.blocks)
+		i.headersShared = false
 		*private = true
 	}
 }
@@ -16,14 +17,14 @@ func (i *orderedIndex[V]) internBitmaps(interner *bitmapInterner) {
 	privateBlocks := false
 	for bi, previous := range i.blocks {
 		aggregate := previous.bits
-		interner.intern(&aggregate)
+		interner.intern(&aggregate, i.bitmapsPrepared)
 		var items []*orderedItem[V]
 		for pos, item := range previous.items {
 			if item.bits == nil {
 				continue
 			}
 			bits := item.bits
-			interner.intern(&bits)
+			interner.intern(&bits, i.bitmapsPrepared)
 			if bits == item.bits {
 				continue
 			}
@@ -44,4 +45,20 @@ func (i *orderedIndex[V]) internBitmaps(interner *bitmapInterner) {
 			block.items = items
 		}
 	}
+	i.bitmapsPrepared = true
+}
+
+// A packed bound retains its ID in the side arena, not in the item bitmap.
+// Already packed items keep identity and their existing singleton-map key.
+func detachPackedOrderedItem[V any](original, private []*orderedItem[V], offset int) []*orderedItem[V] {
+	if original[offset].bits == nil {
+		return private
+	}
+	if private == nil {
+		private = slices.Clone(original)
+	}
+	clone := *original[offset]
+	clone.bits = nil
+	private[offset] = &clone
+	return private
 }

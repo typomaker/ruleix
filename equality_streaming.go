@@ -63,11 +63,11 @@ func prepareExactEqualityFirstGeneration[T any, V comparable](
 	quantizer := newEqualityQuantizer(1)
 	candidate := &eqRule[T, V, uint64]{
 		nodeID: r.nodeID, get: r.get, wildcard: r.wildcard, codec: codec,
-		quantizer: quantizer,
-		encode:    hashedEqualityEncoder(codec),
-		coarsen:   coarsenEqualityHash,
-		less:      lessEqualityHash,
-		values:    newEqualityIndex[uint64](r.values.sets.Len()),
+		quantizer: quantizer, wildcardPrepared: r.wildcardPrepared, wildcardSource: r.wildcardSource,
+		encode:  hashedEqualityEncoder(codec),
+		coarsen: coarsenEqualityHash,
+		less:    lessEqualityHash,
+		values:  newEqualityIndex[uint64](r.values.sets.Len()),
 	}
 	r.values.visit(func(key V, set *equalitySet) {
 		candidate.values.addSet(quantizer.key(codec.hash(key)), set)

@@ -57,10 +57,12 @@ func (i *bitmapInterner) countUnchangedSingleton(bits *roaring.Bitmap) {
 func (i *equalityIndex[V]) internSources(interner *bitmapInterner, incremental bool) {
 	i.ensureBitmapOffsets()
 	if !incremental {
-		i.editBitmapSets(func(set *equalitySet) { set.internBitmaps(interner) })
+		i.editBitmapSets(func(set *equalitySet) { set.internBitmaps(interner, i.payloadsPrepared) })
+		i.payloadsPrepared = true
 		return
 	}
-	i.visitDirtyBitmapSets(func(set *equalitySet) { set.internBitmaps(interner) })
+	i.visitDirtyBitmapSets(func(set *equalitySet) { set.internBitmaps(interner, i.payloadsPrepared) })
+	i.payloadsPrepared = true
 	// The compactor's ownership census must still include untouched forced
 	// singleton bitmaps. Ordinary one-ID equality values use the inline form.
 	if interner.singletonRefs != nil && i.singleBitmaps != nil {
@@ -74,6 +76,10 @@ func (i *equalityIndex[V]) internSources(interner *bitmapInterner, incremental b
 }
 
 func (i *equalityIndex[V]) prepareSources(prepared *bitmapSearchPreparation, incremental bool) {
+	if i.payloadsPrepared {
+		i.dirtyBitmaps = nil
+		return
+	}
 	i.ensureBitmapOffsets()
 	visit := func(set *equalitySet) { set.prepareSearchWith(prepared) }
 	if incremental {
@@ -82,6 +88,7 @@ func (i *equalityIndex[V]) prepareSources(prepared *bitmapSearchPreparation, inc
 		i.visitBitmapSets(visit)
 	}
 	i.dirtyBitmaps = nil
+	i.payloadsPrepared = true
 }
 
 func (p *bitmapSearchPreparation) owns(owner any) bool {
