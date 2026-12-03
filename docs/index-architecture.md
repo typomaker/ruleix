@@ -288,3 +288,8 @@ fixture; peak summary and adverse Search/hold p99 investigations remain open.
 and numeric changed/singleton directories to bind and prepare only changed
 sources on exact publications. Ordered/derived sources use pass-local tables;
 current class compilation and live cache filtering remain global dependencies.
+
+[Equality class certificates](equality-class-reuse.md) skip global class binding
+for unchanged native owners and assignment tokens. Changed scopes still compile
+in full. [Matched traces](dirty-source-search-profiles.md) distinguish publication,
+parked readers and runnable scheduling; the broad Search pause gate remains open.

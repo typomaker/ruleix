@@ -6,12 +6,13 @@ import "github.com/RoaringBitmap/roaring/v2"
 // retained equality sources; Search uses dense All-local classes, never these
 // IDs or maps. Ordinary bitmap payloads are shared, not copied by the registry.
 type bitmapSourceRegistry struct {
-	canonical  map[bitmapFingerprint]internedBitmap
-	collisions map[bitmapFingerprint][]internedBitmap
-	nextID     physicalSourceID
-	free       *roaring.Bitmap
-	peak       int
-	owners     map[any]struct{}
+	canonical       map[bitmapFingerprint]internedBitmap
+	collisions      map[bitmapFingerprint][]internedBitmap
+	nextID          physicalSourceID
+	free            *roaring.Bitmap
+	peak            int
+	owners          map[any]struct{}
+	equalityClasses *equalityClassCache
 }
 
 func (i *bitmapInterner) useRegistry(registry *bitmapSourceRegistry) {

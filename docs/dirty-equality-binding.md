@@ -81,3 +81,9 @@ so it supplies no peak evidence and corrected runs remain required.
 Exact sources, environment/commands and populated raw controls are
 [archived here](experiments/resource-updates/dirty-equality-binding/README.md).
 These results exclude the subsequent class dependency certificate prototype.
+
+[Matched CPU/allocation/trace diagnostics](dirty-source-search-profiles.md)
+localize most slow-tail wall time to the RLock interval, especially runnable
+scheduling after wake-up; publication itself remains about 0.35 ms. They also
+identify Search bitmap unions/clones as the dominant transient allocations.
+These observations do not establish conclusive attribution of the p99 difference.

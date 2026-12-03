@@ -1,0 +1,48 @@
+File: trace.test
+Type: cpu
+Time: 2026-12-03 23:13:36 MSK
+Duration: 25.11s, Total samples = 70.15s (279.37%)
+Active filters:
+   tagfocus=ruleix.writer=publish.*
+Showing nodes accounting for 0.08s, 0.11% of 70.15s total
+      flat  flat%   sum%        cum   cum%
+     0.03s 0.043% 0.043%      0.03s 0.043%  runtime.madvise
+     0.01s 0.014% 0.057%      0.01s 0.014%  github.com/RoaringBitmap/roaring/v2.(*runContainer16).andCardinality
+     0.01s 0.014% 0.071%      0.01s 0.014%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.01s 0.014% 0.086%      0.01s 0.014%  internal/runtime/maps.MemHash
+     0.01s 0.014%   0.1%      0.01s 0.014%  runtime.(*itabTableType).find
+     0.01s 0.014%  0.11%      0.01s 0.014%  runtime.(*wbBuf).get1 (inline)
+         0     0%  0.11%      0.01s 0.014%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndCardinality
+         0     0%  0.11%      0.01s 0.014%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+         0     0%  0.11%      0.01s 0.014%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).contains
+         0     0%  0.11%      0.05s 0.071%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).Upsert
+         0     0%  0.11%      0.02s 0.029%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).applyPostingHandleUpdates
+         0     0%  0.11%      0.02s 0.029%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).prepareMutableSearch
+         0     0%  0.11%      0.01s 0.014%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int]).prepareMutation.func1
+         0     0%  0.11%      0.01s 0.014%  github.com/typomaker/ruleix.(*indexMutation[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).visit
+         0     0%  0.11%      0.01s 0.014%  github.com/typomaker/ruleix.(*postingHandles).visit (inline)
+         0     0%  0.11%      0.01s 0.014%  github.com/typomaker/ruleix.applyOrderedHandles[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+         0     0%  0.11%      0.01s 0.014%  github.com/typomaker/ruleix.applyOrderedHandles[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }].func2 (inline)
+         0     0%  0.11%      0.01s 0.014%  github.com/typomaker/ruleix.collectExclusionRules[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  0.11%      0.01s 0.014%  github.com/typomaker/ruleix.compileStrictEqualityAntonyms[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  0.11%      0.02s 0.029%  github.com/typomaker/ruleix.finishIndex[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]
+         0     0%  0.11%      0.01s 0.014%  github.com/typomaker/ruleix.hasStrictEqualityAntonyms[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  0.11%      0.01s 0.014%  github.com/typomaker/ruleix.planOrderedHandles[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }].func2
+         0     0%  0.11%      0.01s 0.014%  github.com/typomaker/ruleix.strictWildcardComplements[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  0.11%      0.05s 0.071%  github.com/typomaker/ruleix_test.benchmarkResourceProductionMatrix.func1.1
+         0     0%  0.11%      0.05s 0.071%  github.com/typomaker/ruleix_test.benchmarkResourceProductionUpdate
+         0     0%  0.11%      0.05s 0.071%  github.com/typomaker/ruleix_test.runResourceProductionUpdates
+         0     0%  0.11%      0.03s 0.043%  runtime.(*mheap).alloc.func1
+         0     0%  0.11%      0.03s 0.043%  runtime.(*mheap).allocSpan
+         0     0%  0.11%      0.01s 0.014%  runtime.assertE2I2
+         0     0%  0.11%      0.01s 0.014%  runtime.bulkBarrierPreWriteSrcOnly
+         0     0%  0.11%      0.01s 0.014%  runtime.getitab
+         0     0%  0.11%      0.01s 0.014%  runtime.growslice
+         0     0%  0.11%      0.01s 0.014%  runtime.mapassign
+         0     0%  0.11%      0.01s 0.014%  runtime.memhash (inline)
+         0     0%  0.11%      0.01s 0.014%  runtime.memhash_varlen
+         0     0%  0.11%      0.03s 0.043%  runtime.sysUsed (inline)
+         0     0%  0.11%      0.03s 0.043%  runtime.sysUsedOS (inline)
+         0     0%  0.11%      0.03s 0.043%  runtime.systemstack
+         0     0%  0.11%      0.05s 0.071%  testing.(*B).launch
+         0     0%  0.11%      0.05s 0.071%  testing.(*B).runN

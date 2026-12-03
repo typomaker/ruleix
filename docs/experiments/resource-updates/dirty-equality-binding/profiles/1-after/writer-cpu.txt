@@ -1,0 +1,63 @@
+File: trace.test
+Type: cpu
+Time: 2026-12-03 23:12:18 MSK
+Duration: 25.17s, Total samples = 68.40s (271.74%)
+Active filters:
+   tagfocus=ruleix.writer=publish.*
+Showing nodes accounting for 0.07s, 0.1% of 68.40s total
+      flat  flat%   sum%        cum   cum%
+     0.02s 0.029% 0.029%      0.02s 0.029%  runtime.madvise
+     0.01s 0.015% 0.044%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).getCardinalityInRange
+     0.01s 0.015% 0.058%      0.01s 0.015%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.bool,go.shape.bool]).optimize
+     0.01s 0.015% 0.073%      0.03s 0.044%  runtime.mapassign
+     0.01s 0.015% 0.088%      0.01s 0.015%  runtime.markBits.setMarked (inline)
+     0.01s 0.015%   0.1%      0.01s 0.015%  runtime.readvarint (inline)
+         0     0%   0.1%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndCardinality
+         0     0%   0.1%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).andCardinality
+         0     0%   0.1%      0.01s 0.015%  github.com/RoaringBitmap/roaring/v2.(*runContainer16).andBitmapContainerCardinality
+         0     0%   0.1%      0.05s 0.073%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).Upsert
+         0     0%   0.1%      0.05s 0.073%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).prepareMutableSearch
+         0     0%   0.1%      0.01s 0.015%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).optimize
+         0     0%   0.1%      0.03s 0.044%  github.com/typomaker/ruleix.(*betweenRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).internBitmaps
+         0     0%   0.1%      0.03s 0.044%  github.com/typomaker/ruleix.(*bitmapInterner).bindSource
+         0     0%   0.1%      0.03s 0.044%  github.com/typomaker/ruleix.(*bitmapInterner).intern (inline)
+         0     0%   0.1%      0.03s 0.044%  github.com/typomaker/ruleix.(*bitmapInterner).internSourceMode
+         0     0%   0.1%      0.03s 0.044%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).internBitmaps
+         0     0%   0.1%      0.03s 0.044%  github.com/typomaker/ruleix.(*orderedRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).internBitmaps
+         0     0%   0.1%      0.01s 0.015%  github.com/typomaker/ruleix.compileStrictEqualityAntonyms[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%   0.1%      0.05s 0.073%  github.com/typomaker/ruleix.finishIndex[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]
+         0     0%   0.1%      0.01s 0.015%  github.com/typomaker/ruleix.hasStrictEqualityAntonyms[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%   0.1%      0.03s 0.044%  github.com/typomaker/ruleix.internRuleWith[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%   0.1%      0.01s 0.015%  github.com/typomaker/ruleix.optimizeRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%   0.1%      0.03s 0.044%  github.com/typomaker/ruleix.storeInternedSource (inline)
+         0     0%   0.1%      0.01s 0.015%  github.com/typomaker/ruleix.strictWildcardComplements[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%   0.1%      0.05s 0.073%  github.com/typomaker/ruleix_test.benchmarkResourceProductionMatrix.func1.1
+         0     0%   0.1%      0.05s 0.073%  github.com/typomaker/ruleix_test.benchmarkResourceProductionUpdate
+         0     0%   0.1%      0.05s 0.073%  github.com/typomaker/ruleix_test.runResourceProductionUpdates
+         0     0%   0.1%      0.02s 0.029%  internal/runtime/maps.(*table).grow
+         0     0%   0.1%      0.02s 0.029%  internal/runtime/maps.(*table).rehash
+         0     0%   0.1%      0.02s 0.029%  internal/runtime/maps.(*table).reset
+         0     0%   0.1%      0.02s 0.029%  internal/runtime/maps.newGroups (inline)
+         0     0%   0.1%      0.02s 0.029%  internal/runtime/maps.newTable
+         0     0%   0.1%      0.02s 0.029%  internal/runtime/maps.newarray
+         0     0%   0.1%      0.02s 0.029%  runtime.(*mheap).alloc.func1
+         0     0%   0.1%      0.02s 0.029%  runtime.(*mheap).allocSpan
+         0     0%   0.1%      0.01s 0.015%  runtime.(*unwinder).next
+         0     0%   0.1%      0.01s 0.015%  runtime.(*unwinder).resolveInternal
+         0     0%   0.1%      0.01s 0.015%  runtime.callers
+         0     0%   0.1%      0.01s 0.015%  runtime.callers.func1
+         0     0%   0.1%      0.01s 0.015%  runtime.funcspdelta (inline)
+         0     0%   0.1%      0.01s 0.015%  runtime.gcmarknewobject
+         0     0%   0.1%      0.01s 0.015%  runtime.mProf_Malloc
+         0     0%   0.1%      0.02s 0.029%  runtime.mallocgc
+         0     0%   0.1%      0.02s 0.029%  runtime.mallocgcSmallScanHeader
+         0     0%   0.1%      0.02s 0.029%  runtime.newarray
+         0     0%   0.1%      0.01s 0.015%  runtime.pcvalue
+         0     0%   0.1%      0.01s 0.015%  runtime.profilealloc
+         0     0%   0.1%      0.01s 0.015%  runtime.step
+         0     0%   0.1%      0.02s 0.029%  runtime.sysUsed (inline)
+         0     0%   0.1%      0.02s 0.029%  runtime.sysUsedOS (inline)
+         0     0%   0.1%      0.03s 0.044%  runtime.systemstack
+         0     0%   0.1%      0.01s 0.015%  runtime.tracebackPCs
+         0     0%   0.1%      0.05s 0.073%  testing.(*B).launch
+         0     0%   0.1%      0.05s 0.073%  testing.(*B).runN

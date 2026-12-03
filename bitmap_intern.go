@@ -143,10 +143,15 @@ func compileAllEqualityClasses[T any](rule Rule[T]) {
 	if !ok {
 		return
 	}
-	all.compiledEqualityClasses = true
 	for _, child := range all.children {
 		compileAllEqualityClasses(child)
 	}
+	compileEqualityClassesForAll(all)
+}
+
+func compileEqualityClassesForAll[T any](all *allRule[T]) {
+	all.compiledEqualityClasses = true
+	all.equalityClassCount = 0
 	sourceCount := 0
 	for _, child := range all.children {
 		if compiler, ok := unwrapExecutionRule(child).(equalityClassCompiler); ok {

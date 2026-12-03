@@ -1,0 +1,8 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkResourceProductionRefreshPeak/5000000/1-4       	       1	 220781000 ns/op	    464024 observed-peak-extra-B	  469712 B/op	    1397 allocs/op
+BenchmarkResourceProductionRefreshPeak/5000000/16-4      	       1	 227689250 ns/op	    812024 observed-peak-extra-B	  820256 B/op	    2923 allocs/op
+BenchmarkResourceProductionRefreshPeak/5000000/256-4     	       1	 258498500 ns/op	   5673312 observed-peak-extra-B	 5716928 B/op	   20891 allocs/op
+PASS

@@ -99,7 +99,7 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	}
 	internRuleWith(interner, ix.observedRoot)
 	if options.compilePhysicalAliases {
-		compileAllEqualityClasses(ix.observedRoot)
+		compileMutableEqualityClasses(ix.observedRoot, interner.registry)
 	}
 	for _, exclusion := range ix.observedExclusions {
 		if rule, ok := exclusion.(bitmapInternable); ok {

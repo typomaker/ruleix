@@ -19,6 +19,9 @@ func (r *eqRule[T, V, K]) prepareSearchWith(prepared *bitmapSearchPreparation) {
 }
 func (r *eqRule[T, V, K]) internBitmaps(interner *bitmapInterner) {
 	incremental := interner.registry.owns(r)
+	if !incremental || r.wildcardSource == 0 || r.values.dirtyBitmaps != nil {
+		interner.registry.invalidateEqualityClasses(r)
+	}
 	if !incremental || r.wildcardSource == 0 {
 		interner.preparation.markWildcard(r)
 		r.wildcardSource = interner.internSource(&r.wildcard)

@@ -486,6 +486,6 @@ mutable publications. Functional/race/lint and changed-line checks pass; actual
 retained growth is 77,008 bytes on the 5M fixture. Hold p50 improves, while hold
 and public p99 signals remain adverse/open; no broad acceptance is claimed.
 
-[Dirty source binding](dirty-equality-binding.md) skips unchanged equality sources;
-its paired Search p99/throughput signals remain adverse and unaccepted. Class
-compilation, live cache dependencies and matched profiling remain unfinished.
+[Dirty source binding](dirty-equality-binding.md) and [class certificates](equality-class-reuse.md)
+reduce unchanged work; class reuse lowers hold p50/p99 10.0%/7.9%. Search tail
+gates remain open; [matched traces](dirty-source-search-profiles.md) separate wake-up delay.
