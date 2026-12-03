@@ -34,6 +34,7 @@ func (i *orderedIndex[V]) hydrateBlock(block *orderedBlock[V]) {
 	for pos, item := range block.items {
 		clone := *item
 		clone.bits = roaring.BitmapOf(ids[pos])
+		preparePrivatePosting(clone.bits)
 		block.items[pos] = &clone
 	}
 }
@@ -54,9 +55,11 @@ func (i *orderedIndex[V]) pruneCompactBlock(block *orderedBlock[V], removed *roa
 	block.items = items
 	block.bits = snapshotPosting(block.bits)
 	block.bits.AndNot(removed)
+	preparePrivatePosting(block.bits)
 	if len(items) == 1 {
 		item := *items[0]
 		item.bits = roaring.BitmapOf(survivors[0])
+		preparePrivatePosting(item.bits)
 		items[0] = &item
 		block.bits = item.bits
 	} else if len(items) > 1 {

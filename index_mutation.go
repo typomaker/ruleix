@@ -337,6 +337,7 @@ func (ix *Index[C, ID]) universe() *roaring.Bitmap {
 	}
 	bits = snapshotPosting(ix.live)
 	bits.RunOptimize()
+	preparePrivatePosting(bits)
 	return bits
 }
 

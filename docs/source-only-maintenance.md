@@ -39,3 +39,39 @@ precondition for immutable publication, not evidence that public Search is
 already lock-free or that performance/memory gates have passed. The helper adds
 private-header work; production-shaped writer allocation and Search latency
 comparisons remain required by the approved plan.
+
+## Sealing private afterimages
+
+The next preparation step marks private payload ownership immediately after its
+last mutation. Equality plans seal bitmap afterimages before returning the plan
+or invoking fingerprint collectors, and wildcard plans seal their replacement
+before installation. Small-ID representations do not allocate bitmap wrappers.
+Ordered removals seal detached postings and aggregates. Hydrated singleton
+postings, coalesced aggregates, selected fitting merges, compaction replacements
+and universe copies are sealed after construction/mutation.
+
+Ordered additions reuse their existing owned-bitmap map and seal its contents
+after the complete additions batch. Shared incoming singleton postings are
+sealed at creation and detached before any later mutation. When insertion splits
+a block, both resulting private aggregates enter the owned set, even if the
+incoming key belongs to only one side. No permanent per-posting readiness field
+or second full bitmap dictionary is added by this step.
+
+Tests inspect the pinned Roaring implementation's actual per-container ownership
+markers as well as its root COW flag. They check equality/wildcard afterimages
+before Apply, mixed ordered removals/insertion, splits, coalescing, newly added
+containers, retained old payloads and undo. The marker inspection is deliberately
+version-specific: a future Roaring representation change must update this check.
+
+Global publication preparation currently still repeats ownership marking while
+holding RWMutex. Its removal needs native-owner and canonical-source readiness
+certificates, including cold/rebuilt/coarse and hidden/revived leaves; early
+sealing alone does not permit skipping that safety work or removing the lock.
+This intermediate step can repeat private-header work until those certificates
+are integrated. Performance acceptance remains pending.
+
+Private-afterimage full tests pass (16.466s, 94.7% root statement coverage),
+targeted private/source/header race tests pass (3.058s), compatible lint reports
+zero issues, and changed executable-line coverage is 30/30 (100%). Diff and
+500-line file checks pass. These are verification results, not comparable
+performance measurements.

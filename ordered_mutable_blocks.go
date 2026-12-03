@@ -28,6 +28,7 @@ func coalesceMutableBlocks[V any](index *orderedIndex[V]) {
 		items = append(items, block.items...)
 		bits := snapshotPosting(left.bits)
 		bits.Or(block.bits)
+		preparePrivatePosting(bits)
 		*left = orderedBlock[V]{items: items, bits: bits}
 	}
 	clear(index.blocks[len(out):])

@@ -305,4 +305,6 @@ Ordered [alias binding](ordered-header-publication.md) detaches changed block/it
 headers and skips identical shared writes; bitmap-readiness provenance is still
 required before atomic Search publication. Remaining maintenance copies use
 [source-only snapshots](source-only-maintenance.md) to avoid Roaring source-flag writes.
+New private afterimages seal ownership before installation; publication still
+requires native/canonical readiness certificates before skipping old preparation.
 The independent [single-wide cache experiment](single-wide-search.md) is parked.

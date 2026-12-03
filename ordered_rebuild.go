@@ -120,6 +120,7 @@ func rebuildSelectedOrderedBoundaryInto[V any](
 	}
 	bits := snapshotPosting(left.bits)
 	bits.Or(right.bits)
+	preparePrivatePosting(bits)
 	merged := &orderedItem[V]{value: boundary, bits: bits}
 
 	if leftBlock == rightBlock {
@@ -197,5 +198,6 @@ func aggregateOrderedItems[V any](items []*orderedItem[V]) *roaring.Bitmap {
 	for _, item := range items {
 		bits.Or(item.bits)
 	}
+	preparePrivatePosting(bits)
 	return bits
 }

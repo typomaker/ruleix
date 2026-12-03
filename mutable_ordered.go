@@ -82,14 +82,25 @@ func addMutableOrdered[V any](
 		// keys; own() detaches it before a later key receives another ID.
 		if singleton == nil || singletonID != entry.id {
 			singleton, singletonID = roaring.BitmapOf(entry.id), entry.id
+			preparePrivatePosting(singleton)
 		}
 		item := &orderedItem[V]{value: value, bits: singleton}
+		previousBlocks, split := len(index.blocks), 0
+		if previousBlocks != 0 {
+			split = index.blockFor(value)
+		}
 		index.insertItem(item)
+		if previousBlocks != 0 && len(index.blocks) != previousBlocks {
+			owned[index.blocks[split].bits] = true
+			owned[index.blocks[split+1].bits] = true
+		}
 		bi := index.blockFor(value)
 		index.blocks[bi].bits.Add(entry.id)
 		owned[index.blocks[bi].bits] = true
 	}
-
+	for bits := range owned {
+		preparePrivatePosting(bits)
+	}
 }
 
 func updateMutableOrdered[V any](index *orderedIndex[V], value V, id uint32,

@@ -81,6 +81,7 @@ func (s *lossyBuildState[K]) insert(exact K, id uint32) bool {
 	} else {
 		usage -= before - after
 	}
+	preparePrivatePosting(next)
 	s.generation[key] = next
 	s.retainedBytes = usage
 	return true
@@ -152,6 +153,7 @@ func rebuildPostingGenerationInOrder[K comparable](
 
 	usage := uint64(0)
 	for _, bits := range next {
+		preparePrivatePosting(bits)
 		if math.MaxUint64-usage < entryBytes {
 			return nil, 0, false
 		}

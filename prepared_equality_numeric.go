@@ -52,6 +52,7 @@ func planNumericEqualityMutation[K comparable](index *equalityIndex[K], removed 
 		if entry.after.cardinality() == 0 {
 			return equalityMutationPlan[K]{}, false
 		}
+		preparePrivatePosting(entry.after.bits)
 		entry.after.handle = entry.before.handle
 		journal = append(journal, entry)
 	}

@@ -22,6 +22,7 @@ func (c *idCompaction) bitmap(bits *roaring.Bitmap) *roaring.Bitmap {
 	next := roaring.New()
 	bits.Iterate(func(id uint32) bool { next.Add(c.slots[id]); return true })
 	next.RunOptimize()
+	preparePrivatePosting(next)
 	c.seen[bits] = next
 	return next
 }

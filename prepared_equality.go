@@ -76,6 +76,7 @@ func planResolvedEqualityMutation[K comparable](i *equalityIndex[K], removed *ro
 				entry.after.add(id)
 			}
 		}
+		preparePrivatePosting(entry.after.bits)
 		entry.after.handle = entry.before.handle
 		for _, visit := range collect {
 			visit(entry.after.bits)
@@ -145,6 +146,7 @@ func prepareWildcardMutation(bits **roaring.Bitmap, removed *roaring.Bitmap, add
 	for _, id := range added {
 		next.Add(id)
 	}
+	preparePrivatePosting(next)
 	for _, visit := range collect {
 		visit(next)
 	}

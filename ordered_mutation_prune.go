@@ -30,6 +30,7 @@ func pruneOrderedMutationBlock[V any](index *orderedIndex[V], block *orderedBloc
 			copyItem := *item
 			copyItem.bits = snapshotPosting(item.bits)
 			copyItem.bits.AndNot(removed)
+			preparePrivatePosting(copyItem.bits)
 			item = &copyItem
 		}
 		if !item.bits.IsEmpty() {
@@ -48,6 +49,7 @@ func pruneOrderedMutationBlock[V any](index *orderedIndex[V], block *orderedBloc
 		} else {
 			block.bits = snapshotPosting(block.bits)
 			block.bits.AndNot(removed)
+			preparePrivatePosting(block.bits)
 		}
 	}
 	return true
