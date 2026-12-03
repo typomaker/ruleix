@@ -38,7 +38,7 @@ func (p equalityMutationPlan[K]) apply() func() {
 	// updated after-images with the keys; new keys are inserted only afterward.
 	for _, entry := range journal {
 		if entry.existed && entry.after.cardinality() != 0 {
-			i.sets[entry.offset] = entry.after
+			i.storeSet(entry.offset, entry.after)
 		}
 	}
 	p.erase()
@@ -76,7 +76,7 @@ func (p equalityMutationPlan[K]) rollback() {
 	if p.numeric {
 		for _, entry := range journal {
 			if entry.existed {
-				i.sets[entry.offset] = entry.before
+				i.storeSet(entry.offset, entry.before)
 			}
 		}
 	}

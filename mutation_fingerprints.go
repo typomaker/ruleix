@@ -32,9 +32,7 @@ func (m *indexMutation[C]) cacheRuleFingerprints(rule Rule[C]) {
 }
 
 func visitEqualityMutationBitmaps[K comparable](index *equalityIndex[K], visit func(*roaring.Bitmap)) {
-	for _, set := range index.sets {
-		visit(set.bits)
-	}
+	index.visitBitmapSets(func(set *equalitySet) { visit(set.bits) })
 }
 
 func visitOrderedMutationBitmaps[V any](index *orderedIndex[V], visit func(*roaring.Bitmap)) {

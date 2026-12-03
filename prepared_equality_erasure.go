@@ -38,11 +38,12 @@ func prepareEqualityErasure[K comparable](index *equalityIndex[K], empty map[K]s
 			delete(index.offsets, key)
 		}
 		for _, relocation := range moves {
-			index.sets[relocation.to] = index.sets[relocation.from]
+			index.storeSet(relocation.to, index.sets[relocation.from])
 			index.offsets[relocation.key] = relocation.to
 		}
 		clear(index.sets[remaining:])
 		index.sets = index.sets[:remaining]
+		index.trimBitmapOffsets(remaining)
 		if int(remaining) <= len(index.keys) {
 			clear(index.keys[:])
 			for key, offset := range index.offsets {

@@ -13,17 +13,18 @@ type mutationEntry[C any] struct {
 	id    uint32
 }
 type indexMutation[C any] struct {
-	removed      *roaring.Bitmap
-	added        []mutationEntry[C]
-	undo         []func()
-	seen         map[Rule[C]]Rule[C]
-	prepared     map[Rule[C]]func() Rule[C]
-	fingerprints map[*roaring.Bitmap]bitmapFingerprint
-	sources      map[*roaring.Bitmap]bitmapSourceState
-	changed      bool
-	slotsKnown   bool
-	slots        uint64
-	inverse      *inverseMutationSource
+	removed       *roaring.Bitmap
+	added         []mutationEntry[C]
+	undo          []func()
+	seen          map[Rule[C]]Rule[C]
+	prepared      map[Rule[C]]func() Rule[C]
+	fingerprints  map[*roaring.Bitmap]bitmapFingerprint
+	sources       map[*roaring.Bitmap]bitmapSourceState
+	changed       bool
+	slotsKnown    bool
+	slots         uint64
+	inverse       *inverseMutationSource
+	stableLayouts map[postingOwnerKey]bool
 }
 
 func (m *indexMutation[C]) rollback() {
@@ -193,7 +194,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		ix.restorePostingHandles()
 		return err
 	}
-	handleUpdates, err := planPostingHandles(next, ix.postingOwners, snapshots)
+	handleUpdates, err := planPostingHandles(next, ix.postingOwners, snapshots, m.stablePostingLayouts())
 	if err != nil {
 		m.rollback()
 		ix.restorePostingHandles()

@@ -246,3 +246,17 @@ containers first. Canonical pointer identity avoids a deep self-comparison;
 different objects still undergo collision-checked content equality. Bitmap COW
 readiness remains independent. No retained structure or Search instruction is
 added; complete dirty class/alias/execution updates remain pending.
+
+[Equality bitmap directories](equality-bitmap-directory.md) retain only numeric
+set offsets for actual bitmap-backed equality values. Publication, packing and
+rollback maintain this directory; detached preparation only reads it. Inline
+values require no bitmap interning, COW preparation or bitmap class allocation.
+Search dictionary lookup is unchanged. Global handle and runtime dependencies
+remain pending, and Search tail regressions remain under investigation.
+
+[Stable equality layouts](equality-layout-certificates.md) let exact prepared
+updates skip global handle preflight/application when all touched keys survive
+at their checked positions. A matching owner and valid inverse cache are
+required; any cache invalidation discards every temporary certificate. Key
+insertion, erasure and fitting retain full preflight. Functional, race and lint
+checks pass; paired performance validation remains open.

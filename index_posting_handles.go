@@ -45,11 +45,17 @@ func visitPostingOwners[C any](root Rule[C], visit func(Rule[C]) error) error {
 
 func planPostingHandles[C any](root Rule[C], owners map[postingOwnerKey]*postingComponent,
 	snapshots map[postingOwnerKey]any,
+	stable ...map[postingOwnerKey]bool,
 ) (
 	[]postingHandleUpdate, error,
 ) {
 	var updates []postingHandleUpdate
 	err := visitPostingOwners(root, func(rule Rule[C]) error {
+		if owner, ok := rule.(interface{ equalityPostingOwner() postingOwnerKey }); ok && len(stable) != 0 {
+			if stable[0][owner.equalityPostingOwner()] {
+				return nil
+			}
+		}
 		if owner, ok := rule.(interface {
 			planPostingHandles(map[postingOwnerKey]*postingComponent, map[postingOwnerKey]any) ([]postingHandleUpdate, error)
 		}); ok {

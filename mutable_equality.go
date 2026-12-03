@@ -16,13 +16,15 @@ func (i *equalityIndex[K]) eraseKeys(keys map[K]struct{}) {
 		n := 0
 		for j := range int(i.count) {
 			if _, drop := keys[i.keys[j]]; !drop {
-				i.keys[n], i.sets[n] = i.keys[j], i.sets[j]
+				i.keys[n] = i.keys[j]
+				i.storeSet(uint32(n), i.sets[j])
 				n++
 			}
 		}
 		clear(i.keys[n:])
 		clear(i.sets[n:])
 		i.sets = i.sets[:n]
+		i.trimBitmapOffsets(uint32(n))
 		i.count = uint8(n)
 		return
 	}
@@ -44,11 +46,12 @@ func (i *equalityIndex[K]) eraseKeys(keys map[K]struct{}) {
 		}
 		dst := holes[position]
 		position++
-		i.sets[dst] = i.sets[offset]
+		i.storeSet(uint32(dst), i.sets[offset])
 		i.offsets[key] = uint32(dst)
 	}
 	clear(i.sets[n:])
 	i.sets = i.sets[:n]
+	i.trimBitmapOffsets(uint32(n))
 	if n <= len(i.keys) {
 		clear(i.keys[:])
 		for key, offset := range i.offsets {
@@ -64,7 +67,8 @@ func (i *equalityIndex[K]) assign(key K, set equalitySet) {
 	if i.get(key) == nil {
 		i.add(key, 0)
 	}
-	*i.get(key) = set
+	offset, _ := equalityMutationOffset(i, key)
+	i.storeSet(offset, set)
 }
 
 func (s *equalitySet) subtract(ids *roaring.Bitmap) {
@@ -130,6 +134,7 @@ func (r *eqRule[T, V, K]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 	}
 	selected := selectEqualityOffsets(m, postingOwnerKey{node: r.nodeID}, &r.values)
 	plan := planSelectedEqualityMutation(&r.values, m.removed, added, keys, selected, m.changedFingerprint)
+	certifyEqualityLayout(m, postingOwnerKey{node: r.nodeID}, &r.values, r.quantizer.level, plan)
 	// The universe is a membership sum, including wildcard/concrete overlap.
 	// Prepare its delta from touched sets before acquiring the Search lock.
 	total := r.equalityUniverseCardinality()
@@ -170,7 +175,9 @@ func (r *notRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 		}
 	}
 	selected := selectEqualityOffsets(m, postingOwnerKey{node: r.nodeID}, &r.values)
-	plan := planSelectedEqualityMutation(&r.values, m.removed, added, keys, selected, m.changedFingerprint).apply
+	prepared := planSelectedEqualityMutation(&r.values, m.removed, added, keys, selected, m.changedFingerprint)
+	certifyEqualityLayout(m, postingOwnerKey{node: r.nodeID}, &r.values, 0, prepared)
+	plan := prepared.apply
 	return func() Rule[T] {
 		m.undo = append(m.undo, plan())
 		return r

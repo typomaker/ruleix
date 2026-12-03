@@ -85,14 +85,12 @@ func (r *notRule[T, V]) isExcluded(v T, id uint32) bool {
 func (r *notRule[T, V]) hasExclusions() bool { return len(r.values.sets) != 0 }
 func (r *notRule[T, V]) prepareSearch()      { r.prepareSearchWith(nil) }
 func (r *notRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
-	for i := range r.values.sets {
-		r.values.sets[i].prepareSearchWith(prepared)
-	}
+	r.values.ensureBitmapOffsets()
+	r.values.visitBitmapSets(func(set *equalitySet) { set.prepareSearchWith(prepared) })
 }
 func (r *notRule[T, V]) internBitmaps(interner *bitmapInterner) {
-	for i := range r.values.sets {
-		r.values.sets[i].internBitmaps(interner)
-	}
+	r.values.ensureBitmapOffsets()
+	r.values.visitBitmapSets(func(set *equalitySet) { set.internBitmaps(interner) })
 }
 func (r *notRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics) {
 	stats[r.nodeID].equalityValues = len(r.values.sets)

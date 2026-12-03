@@ -437,3 +437,19 @@ Full tests (14.168s), race (163.178s), zero lint and 6/6 changed-line coverage
 pass. Global dictionary/class/alias/execution traversal remains unfinished in
 the active complete redesign; no Search regression is intentionally accepted and
 no whole-goal completion is claimed.
+
+[Equality bitmap source directories](equality-bitmap-directory.md) avoid scanning
+inline equality sets in bitmap compilation and size temporary class maps by
+actual bitmap sources. At one million inline values per dictionary, focused
+compilation changes from 24.92ms/111.84MB to 0.641us/1,216 bytes. This is not a
+whole-Upsert claim: 5M/patch16 production hold is 0.4178/0.4260ms. Ordinary
+Search p99 improves, p999 is equal, but its maximum worsens; reproduction and
+profiling remain required. No regression is accepted. Functional/race/lint and
+136/141 changed-line coverage pass. Numeric directory memory, global handle
+updates and class/alias/execution dependencies remain open in the full goal.
+
+[Equality layout certificates](equality-layout-certificates.md) are the next
+implementation under performance validation: preserve the handle directory for checked
+layout-preserving exact patches instead of scanning and moving all handles.
+No speedup is attributed before paired measurements; insertion/deletion deltas
+and other global compiler dependencies remain unfinished.
