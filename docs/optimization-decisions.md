@@ -222,3 +222,17 @@ leaves Search code unchanged. [Independent controls](upsert-contention-controls.
 record search and memory evidence. Full leaf-delta preparation, component masks
 and resource locks remain a [proposal](incremental-locking-plan.md); moving the
 current ID plan alone cannot deliver that behavior.
+
+## Resource update foundations (2026-12-03, implementation checkpoint)
+
+The approved Search-pause redesign is tracked in
+[resource update implementation](resource-update-implementation.md). Initial
+5M production-shaped input has 40,152,508 concrete memberships and about 304MB
+retained index heap; raw uint32 reverse links alone would add about 161MB.
+Packed per-component code payload has an optimistic 22.45MB lower bound, which
+excludes masks/ranges/capacity and is not an implemented memory result. Initial
+uninstrumented and direct-lock controls establish long critical sections.
+Stable-handle directory and read-only-source bitmap snapshot primitives pass
+unit/race checks, but are not yet integrated into Upsert. No pause improvement,
+reverse-link representation or additional retained-memory budget is accepted at
+this checkpoint. Integration and final interleaved acceptance remain open.

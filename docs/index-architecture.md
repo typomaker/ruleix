@@ -142,3 +142,10 @@ See [Lossy policies](lossy-index.md) and [inspection](inspect-api.md).
 latency from actual reader mutex wait. Resource masks and separate wildcard/
 posting locks are a [proposed follow-up](incremental-locking-plan.md), not current
 synchronization behavior.
+
+[Resource update implementation](resource-update-implementation.md) tracks the
+approved short-publication-lock redesign. A paged handle directory and safe
+posting snapshot primitive exist as tested foundations; neither is attached to
+the live update path yet. ID records and Search locking remain unchanged until
+the staged integration is complete. Initial production-shaped census and direct
+lock diagnostics are controls, not evidence of an implemented pause reduction.

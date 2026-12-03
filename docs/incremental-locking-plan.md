@@ -142,3 +142,10 @@ all updates, including global maintenance, become nonblocking.
 No batch consistency weakening or new memory budget is assumed by this proposal.
 Those would require separate explicit decisions rather than implicit consequences
 of finer-grained locking.
+
+## Active implementation boundary
+
+The owner-approved [implementation plan](resource-update-implementation.md)
+first retains a single short common publication lock. Separate wildcard/posting
+locks from this broader proposal remain follow-up work. Current foundations and
+baseline controls do not yet change the live Upsert path.
