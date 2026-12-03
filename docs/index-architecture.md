@@ -192,3 +192,8 @@ The complete inverse/dirty-metadata and final Search gates remain open.
 [Equality publication plans](equality-publication-plan.md) carry physical set
 offsets from preparation to publication. Existing replacements are written
 before key packing, so tail moves preserve their prepared after-images.
+
+[Attached inverse columns](inverse-column-integration.md) now select old
+equality postings by numeric membership. All native columns are maintained
+under writer serialization after Search publication; their integration and
+remaining dirty/ordered/keyless work are described separately.

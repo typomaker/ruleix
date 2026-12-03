@@ -94,8 +94,8 @@ func buildMembershipColumn(stream *membershipStream, emitter membershipEmitter) 
 	return builder.column, nil
 }
 
-// Used for initial population and exceptional rebuilds. Ordinary updates will
-// prepare only changed pages; this full builder is not yet attached to Upsert.
+// Independent full-builder control. Index bootstrap/coarse maintenance uses
+// the same component builder, replacing one retained component at a time.
 func buildMembershipColumns[C any](root Rule[C], owners map[postingOwnerKey]*postingComponent) (
 	map[postingOwnerKey]membershipColumn, error,
 ) {

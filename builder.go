@@ -37,6 +37,7 @@ type Index[C any, ID comparable] struct {
 	entryCount         int
 	slots              map[ID]uint32
 	postingOwners      map[postingOwnerKey]*postingComponent
+	inverseColumns     map[postingOwnerKey]membershipColumn
 	writers            sync.Mutex
 }
 

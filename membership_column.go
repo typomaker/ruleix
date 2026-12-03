@@ -2,8 +2,8 @@ package ruleix
 
 // membershipColumn is writer-owned. Component presence is stored transposed in
 // its per-slot codes, avoiding a dense mask or record locator for every live ID.
-// Wildcard presence can reuse the existing wildcard bitmap. The column is not
-// yet connected to Index; owner integration must publish it with handle changes.
+// Wildcard presence reuses the existing wildcard bitmap. Index serializes
+// column maintenance with writers; Search does not read these numeric pages.
 type membershipColumn struct {
 	pages        map[uint32]*membershipPageRef
 	pool         map[uint64][]*membershipPageRef

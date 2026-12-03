@@ -128,7 +128,8 @@ func (r *eqRule[T, V, K]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 			wild = append(wild, entry.id)
 		}
 	}
-	valuesPlan := prepareEqualityMutation(&r.values, m.removed, added, keys, m.changedFingerprint)
+	selected := selectEqualityOffsets(m, postingOwnerKey{node: r.nodeID}, &r.values)
+	valuesPlan := planSelectedEqualityMutation(&r.values, m.removed, added, keys, selected, m.changedFingerprint).apply
 	wildcardPlan := prepareWildcardMutation(&r.wildcard, m.removed, wild, m.changedFingerprint)
 	return func() Rule[T] {
 		m.undo = append(m.undo, valuesPlan(), wildcardPlan())
@@ -152,7 +153,8 @@ func (r *notRule[T, V]) prepareMutation(m *indexMutation[T]) func() Rule[T] {
 			added[value] = append(added[value], entry.id)
 		}
 	}
-	plan := prepareEqualityMutation(&r.values, m.removed, added, keys, m.changedFingerprint)
+	selected := selectEqualityOffsets(m, postingOwnerKey{node: r.nodeID}, &r.values)
+	plan := planSelectedEqualityMutation(&r.values, m.removed, added, keys, selected, m.changedFingerprint).apply
 	return func() Rule[T] {
 		m.undo = append(m.undo, plan())
 		return r

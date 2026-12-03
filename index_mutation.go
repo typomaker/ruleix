@@ -20,6 +20,7 @@ type indexMutation[C any] struct {
 	prepared     map[Rule[C]]func() Rule[C]
 	fingerprints map[*roaring.Bitmap]bitmapFingerprint
 	changed      bool
+	inverse      *inverseMutationSource
 }
 
 func (m *indexMutation[C]) rollback() {
@@ -135,6 +136,9 @@ func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
 			m.added = append(m.added, mutationEntry[C]{value, entry.slot})
 		}
 	}
+	if ix.inverseColumns != nil && len(pending) <= inversePatchIDs {
+		m.inverse = &inverseMutationSource{columns: ix.inverseColumns, owners: ix.postingOwners, valid: true}
+	}
 	return pending, slots, m, nil
 }
 
@@ -162,6 +166,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	}
 	m.prepare(ix.writeRoot)
 	if ix.markUnchangedUpsert(pending, m) {
+		ix.repairUnchangedInverse(m)
 		return nil
 	}
 	if !m.changed {
@@ -169,7 +174,8 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	}
 	snapshots := capturePostingHandles(ix.writeRoot)
 	ix.mu.Lock()
-	defer ix.mu.Unlock()
+	var maintenance func()
+	defer ix.finishWriterPublication(&maintenance)
 	original := ix.writeRoot
 	next := m.visit(original)
 	// Fitting is performed while the mutation journal can still restore touched
@@ -222,6 +228,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		}
 	}
 	ix.writeRoot = next
+	added := m.added
 	m.undo, m.seen, m.added, m.prepared = nil, nil, nil, nil
 	ix.root, ix.observedRoot = nil, nil
 	ix.exclusions, ix.observedExclusions = nil, nil
@@ -232,8 +239,9 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 		fingerprints = nil // Slot renaming changes bitmap contents in place.
 	}
 	ix.prepareMutableSearch(fingerprints)
-	m.fingerprints = nil
 	ix.publishPostingHandles(snapshots)
+	maintenance = ix.inverseAfterUpsert(m, added, len(pending), len(ix.values) != beforeCompaction)
+	m.fingerprints = nil
 	return nil
 }
 
@@ -244,7 +252,8 @@ func (ix *Index[C, ID]) Sync() error {
 	ix.writers.Lock()
 	defer ix.writers.Unlock()
 	ix.mu.Lock()
-	defer ix.mu.Unlock()
+	var maintenance func()
+	defer ix.finishWriterPublication(&maintenance)
 	if !ix.mutable {
 		return fmt.Errorf("ruleix: index does not support updates")
 	}
@@ -288,6 +297,7 @@ func (ix *Index[C, ID]) Sync() error {
 	m.undo, m.seen, m.added, m.prepared = nil, nil, nil, nil
 	ix.root, ix.observedRoot = nil, nil
 	ix.exclusions, ix.observedExclusions = nil, nil
+	beforeCompaction := len(ix.values)
 	ix.compactSlots()
 	if cap(ix.values) > len(ix.values) {
 		ix.values = slices.Clone(ix.values)
@@ -297,6 +307,7 @@ func (ix *Index[C, ID]) Sync() error {
 	}
 	ix.prepareMutableSearch(nil)
 	ix.publishPostingHandles(snapshots)
+	maintenance = ix.inverseAfterSync(removed, len(ix.values) != beforeCompaction)
 	return nil
 }
 

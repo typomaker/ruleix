@@ -68,3 +68,25 @@ func (p equalityMutationPlan[K]) apply() func() {
 		i.eraseKeys(inserted)
 	}
 }
+
+// Resolve only selected old keys during source-only preparation. This still
+// walks the native key map; a later numeric rollback plan can avoid resolving
+// non-erased keys. It never reads unrelated posting payloads or retains keys.
+func visitSelectedEqualityKeys[K comparable](index *equalityIndex[K], selected map[uint32]struct{}, visit func(K)) {
+	if len(selected) == 0 {
+		return
+	}
+	if index.offsets != nil {
+		for key, offset := range index.offsets {
+			if _, found := selected[offset]; found {
+				visit(key)
+			}
+		}
+		return
+	}
+	for offset := range int(index.count) {
+		if _, found := selected[uint32(offset)]; found {
+			visit(index.keys[offset])
+		}
+	}
+}

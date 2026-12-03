@@ -16,15 +16,28 @@ func prepareEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring
 func planEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring.Bitmap,
 	added map[K][]uint32, addedKeys []K, collect ...func(*roaring.Bitmap),
 ) equalityMutationPlan[K] {
+	return planSelectedEqualityMutation(i, removed, added, addedKeys, nil, collect...)
+}
+
+func planSelectedEqualityMutation[K comparable](i *equalityIndex[K], removed *roaring.Bitmap,
+	added map[K][]uint32, addedKeys []K, selected map[uint32]struct{}, collect ...func(*roaring.Bitmap),
+) equalityMutationPlan[K] {
 	var journal []equalityMutationEntry[K]
 	changed := make(map[K]struct{})
 	var keys []K
-	i.visit(func(key K, set *equalitySet) {
-		if _, exists := added[key]; set.intersects(removed) || exists {
+	if selected == nil {
+		i.visit(func(key K, set *equalitySet) {
+			if _, exists := added[key]; set.intersects(removed) || exists {
+				changed[key] = struct{}{}
+				keys = append(keys, key)
+			}
+		})
+	} else {
+		visitSelectedEqualityKeys(i, selected, func(key K) {
 			changed[key] = struct{}{}
 			keys = append(keys, key)
-		}
-	})
+		})
+	}
 	for _, key := range addedKeys {
 		if _, exists := changed[key]; !exists {
 			keys = append(keys, key)

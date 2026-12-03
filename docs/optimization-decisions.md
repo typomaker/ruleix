@@ -330,3 +330,12 @@ without retaining another key dictionary. Packing and rollback tests plus
 full tests/race and 46/46 changed-line coverage pass. No separate measured
 latency gain is claimed. Inverse attachment and dirty compilation remain
 required by the active full goal.
+
+[Attached inverse columns](inverse-column-integration.md) now select old
+equality postings through numeric handles. All native concrete components are
+maintained in compact columns; Search does not read them. Writer serialization
+protects post-publication page maintenance, with native fallback and cache
+eviction on projection/encoding failure or panic. Full tests/race, zero lint
+issues and 139/139 changed-line coverage pass. Actual integrated 5M footprint
+and performance remain unaccepted pending paired measurements. Keyless old
+handling, ordered selectors and incremental global metadata stay unfinished.

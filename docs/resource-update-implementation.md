@@ -302,3 +302,12 @@ profile's dominant Checksum work before the Search write lock for exact roots.
 [The lifetime/invalidation contract](fingerprint-preparation.md) records full
 tests/race/lint and 100% changed-code coverage. MemoryLimit roots, Sync, slot
 renaming and all remaining global/dirty metadata gates are explicitly unfinished.
+
+## Attached inverse writer cache
+
+[The integration checkpoint](inverse-column-integration.md) attaches numeric
+columns and uses them for old equality-posting selection. Earlier unattached
+statements above describe their respective commits. Search publication unlocks
+before writer-only column maintenance; other writers remain serialized. All
+native families are stored, but ordered selectors, keyless resolution, dirty
+compilation and final integrated memory/Search gates remain unfinished.
