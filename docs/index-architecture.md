@@ -153,3 +153,9 @@ now have a native-posting producer, but remain unconnected to Index. Their
 standalone retained cost on 5M constraints is 2.54MB for regular slots and
 39.88MB after a paired row/ID shuffle. Measured short publication is still pending.
 Initial production-shaped controls do not establish an implemented pause reduction.
+
+Incoming reverse memberships can now be projected with dictionary lookups for
+only the batch's values; the native streaming producer remains the independent
+initial/maintenance reference. Both helpers are outside the active update path
+until handle/page/search preparation can finish before publication. No public
+Search behavior or new retained per-ID data is introduced by this primitive.

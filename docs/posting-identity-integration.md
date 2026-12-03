@@ -107,7 +107,33 @@ and their total with the independent membership census, across all rule families
 multiple constraints, Lossy fitting, slot compaction and empty generations.
 [Archived samples](experiments/resource-updates/native-codec.jsonl) and the
 [reproduction driver](experiments/resource-updates/measure-native-codec.py)
-record this checkpoint on 2ea1bd5 plus the current identity/codec changes.
+record measured production revision 42303d6e2e656fecfc589825d3e316be790402a1.
+
+## Incoming membership projection
+
+The next transaction-preparation primitive resolves incoming constraints directly
+through the current dictionaries and stable handle directories. It covers
+Include, Exclude, both Between bounds, ordered rules and all CompareBy operators,
+including outward-rounded Lossy boundaries. Missing values yield no concrete
+handle. Deleted slots are explicitly cleared in every component. Numeric lists
+are deduplicated by the existing page freezer; no source values are retained.
+
+This path performs one getter/lookup per incoming value/component; it does not
+walk postings or live IDs. Tests compare it with native column construction on
+multi-constraint exact/Lossy populations and after Sync/slot compaction. A 4096-key
+control projects two incoming values and verifies exactly two getter calls.
+Unprepared/missing directories return errors without a partial projection.
+For this primitive against 42303d6, full `go test ./...` passes, targeted
+`go test -race -run '^TestMembershipProjection' .` passes, and golangci-lint
+reports zero issues. Added executable-line coverage is 90/95 (94.74%). The
+preceding connected identity checkpoint passed the full race suite as recorded
+in the separate evidence document.
+
+It is not attached to Upsert yet. Projection alone cannot publish an update:
+handle assignment, Lossy precision changes, slot renaming, affected numeric pages
+and search dependencies must be prepared and validated before the atomic commit.
+The current native mutation still precedes handle publication under the Search
+lock; attaching this helper after that publication would weaken error atomicity.
 
 ## Open integration and acceptance
 
