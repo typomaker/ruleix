@@ -202,3 +202,8 @@ remaining dirty/ordered/keyless work are described separately.
 whole-Index footprint and open Search/initial-fill investigations. Numeric
 [equality preparation](equality-numeric-preparation.md) avoids old-key map
 scans when all selected postings survive; erasure retains native packing.
+
+The writer [live fingerprint cache](live-fingerprint-cache.md) reuses hashes
+for current immutable native sources. Canonical mutation detaches the cache;
+post-publication filtering releases retired pointers and excess map capacity.
+Fitting and slot-renaming paths never consume stale source hashes.

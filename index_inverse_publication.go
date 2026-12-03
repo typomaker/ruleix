@@ -4,6 +4,7 @@ import "github.com/RoaringBitmap/roaring/v2"
 
 func (ix *Index[C, ID]) finishWriterPublication(maintenance *func()) {
 	ix.mu.Unlock()
+	ix.retainLiveFingerprints()
 	if *maintenance != nil {
 		(*maintenance)()
 	}

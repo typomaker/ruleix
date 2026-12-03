@@ -19,6 +19,8 @@ import (
 // Select one exact default/nogc/released leaf per process; each lasts two seconds.
 // nogc is a bounded diagnostic, not a production recommendation or memory gate.
 // released keeps normal GC and drops fixture input after index construction.
+// RULEIX_UPSERT_PROFILE optionally profiles only the reader window; use
+// -memprofilerate=16384 and subtract alloc-before from alloc-after.
 func BenchmarkResourceProductionSearchOnly(b *testing.B) {
 	for _, size := range resourceBenchmarkSizes(b) {
 		b.Run(fmt.Sprint(size), func(b *testing.B) {
@@ -52,12 +54,14 @@ func BenchmarkResourceProductionSearchOnly(b *testing.B) {
 					}
 					var before, after runtime.MemStats
 					runtime.ReadMemStats(&before)
+					stopProfile := startContentionProfile(b)
 					b.ResetTimer()
 					readers := startResourceProductionReaders(ix, query, expected[0])
 					time.Sleep(2 * time.Second)
 					stats, elapsed := readers.finish(b)
 					b.StopTimer()
 					runtime.ReadMemStats(&after)
+					stopProfile()
 					reportContentionReaders(b, "search", stats, elapsed)
 					b.ReportMetric(float64(before.HeapAlloc), "live-heap-B")
 					b.ReportMetric(float64(after.NumGC-before.NumGC), "gc-cycles")

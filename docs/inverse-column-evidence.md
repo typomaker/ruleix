@@ -80,6 +80,38 @@ observed maximum 5.982 / 6.068ms, and Upsert p50 0.3195 / 0.1638ms.
 No direct writer-lock diagnostic overlay is used in this comparison. Search
 maxima have different observed exposures and are not worst-case bounds.
 
+## Longer rechecks
+
+Six further interleaved released-shuffled pairs give median p99 9.306 / 9.568ms,
+observed maximum 10.3095 / 10.3925ms, median p50 7.733ms on both, and
+384.9 / 384.4 calls/s. One candidate process has a 25.166ms p99 and
+33.339ms maximum; individual samples remain archived. GC cycles are 10 / 9
+and reader allocation 4,253,474.5 / 4,253,460.5 B/call. The small repeated
+p99 difference remains under investigation rather than being dismissed as noise.
+
+Three further pairs of 100 real changes give Search p99 28.836 / 33.030ms,
+observed maximum 68.959 / 69.845ms, Upsert p50 67.109 / 69.206ms, and
+447.2 / 427.4 Search calls/s. Both have seven GC cycles during the busy
+window. This longer series does not remove the apparent contended tail cost.
+Focused reader-window CPU and allocation profiles are needed before attributing
+it to retained metadata, writer work or another cause. No regression is accepted
+or rejected without that investigation and in-scope mitigation.
+
+## Focused reader-window profiles
+
+Three further paired profiles start CPU recording after construction and input
+release, with identical benchmark instrumentation, memprofilerate16384 and
+three readers for two seconds. Allocation summaries subtract the before-window
+profile. The helper also enables block profiling, so their latency values are
+diagnostic and must not replace uninstrumented timing results.
+
+GC-focused CPU samples are 10/20/20ms before and 10/0/20ms after. These short
+profiles do not establish greater GC CPU from attached metadata. Bitmap unions
+and candidate validation dominate Search in both versions. The initial proposed
+GC explanation remains a hypothesis, with no causal regression rejection or
+acceptance. Raw text summaries and exact binary hashes are in
+`experiments/resource-updates/inverse-reader-profiles`.
+
 ## Reproduction and status
 
 Raw process metrics and binary hashes are in

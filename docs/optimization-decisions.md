@@ -351,3 +351,17 @@ race, lint and 64/64 changed-line coverage pass. Integrated inverse
 regular, +39.870MB shuffled at 5M constraints, and open Search/initial-fill
 investigations. No final performance acceptance or Search-regression allowance
 is implied. Ordered selection and dirty compilation remain active goal work.
+
+[Live writer fingerprints](live-fingerprint-cache.md) retain only current large
+native sources and reclaim retired pointers after Search publication. Three
+5M/patch16/100-write pairs reduce isolated Upsert p50 61.866 to 13.369ms;
+paired CPU profiles reduce Checksum samples 4.06 to 0.09 seconds. The actual
+whole-Index footprint adds about 54.6KB; filtering adds about 111KB/update.
+Equal 10Hz arrivals show Search p99 20.972/18.350ms and observed maxima
+55.418/41.430ms, while small throughput differences also occur in idle controls.
+These are checkpoint observations, not final Search acceptance. Tests/race/lint
+and 27/27 changed-line coverage pass. Integrated inverse reader CPU profiles do
+not establish added GC CPU as the cause of earlier tail differences. Locked
+bitmap preparation still repeats Roaring directory clones, about 4MB/update;
+contextual reuse is the next concrete publication target. Ordered selectors,
+global dirty metadata, initial-fill investigation and final gates stay open.

@@ -1,0 +1,14 @@
+{
+  "before": "be8ddaf4235b157a6e62ef91763fdb51f655eb8e",
+  "after": "0842cdcd49597d51245337ab78135edc1ae8d06c",
+  "environment": "Apple M1 Max 64 GiB, Go1.27.3 darwin/arm64, GOMAXPROCS=4",
+  "fixture": "5M paired PCG(17,29) shuffle, released input, 3 readers, 2 seconds",
+  "pairs": 3,
+  "sequence": "before/after/after/before/before/after",
+  "profile": "identical benchmark overlay starts CPU after construction; subtract alloc-before from alloc-after, memprofilerate16384",
+  "note": "Optional profile helper forces an extra GC before CPU recording and enables block profiling. These diagnostic runs are not timing acceptance samples. CPU GC focus samples before10/20/20ms, after10/0/20ms: no larger GC CPU cost established. Retained metadata cause remains a hypothesis.",
+  "binaries": {
+    "before": "ca378ca86245e8f1e13f88056f4a8eecf23e361d90ae4861802b0832ec01ff7d",
+    "after": "721795697b37d81f914c8adb16ebec27b57faf5ba1688ef6cc971cce4f0c051b"
+  }
+}

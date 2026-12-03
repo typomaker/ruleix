@@ -128,6 +128,9 @@ func finishIndex[C any, ID comparable](ix *Index[C, ID], ids *nodeIDAllocator,
 	}
 	if ix.mutable {
 		releaseMutablePreparation(ix.writeRoot)
+		if !hasMemoryLimit {
+			ix.sourceFingerprints = interner.fingerprints
+		}
 	}
 	return ix, statistics, nil
 }

@@ -19,6 +19,7 @@ type indexMutation[C any] struct {
 	seen         map[Rule[C]]Rule[C]
 	prepared     map[Rule[C]]func() Rule[C]
 	fingerprints map[*roaring.Bitmap]bitmapFingerprint
+	sources      map[*roaring.Bitmap]bitmapFingerprint
 	changed      bool
 	inverse      *inverseMutationSource
 }
@@ -131,6 +132,7 @@ func (ix *Index[C, ID]) planUpsert(ids []ID, constraints [][]C) (
 		total += len(entry.values)
 	}
 	m := &indexMutation[C]{removed: removed, seen: make(map[Rule[C]]Rule[C]), added: make([]mutationEntry[C], 0, total)}
+	m.sources = ix.sourceFingerprints
 	for _, entry := range entries {
 		for _, value := range entry.values {
 			m.added = append(m.added, mutationEntry[C]{value, entry.slot})
@@ -174,6 +176,7 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 	}
 	snapshots := capturePostingHandles(ix.writeRoot)
 	ix.mu.Lock()
+	ix.sourceFingerprints = nil
 	var maintenance func()
 	defer ix.finishWriterPublication(&maintenance)
 	original := ix.writeRoot
@@ -252,6 +255,7 @@ func (ix *Index[C, ID]) Sync() error {
 	ix.writers.Lock()
 	defer ix.writers.Unlock()
 	ix.mu.Lock()
+	ix.sourceFingerprints = nil
 	var maintenance func()
 	defer ix.finishWriterPublication(&maintenance)
 	if !ix.mutable {

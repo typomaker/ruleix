@@ -38,6 +38,7 @@ type Index[C any, ID comparable] struct {
 	slots              map[ID]uint32
 	postingOwners      map[postingOwnerKey]*postingComponent
 	inverseColumns     map[postingOwnerKey]membershipColumn
+	sourceFingerprints map[*roaring.Bitmap]bitmapFingerprint
 	writers            sync.Mutex
 }
 

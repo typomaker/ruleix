@@ -2,13 +2,17 @@ package ruleix
 
 import "github.com/RoaringBitmap/roaring/v2"
 
-// Fingerprints belong to one writer transaction. Only immutable source or
-// finalized private payloads are read; nothing is retained by Index afterward.
+// Transaction fingerprints read immutable sources or finalized private payloads.
+// Sources may reuse the previous publication's writer-owned live cache.
 func (m *indexMutation[C]) cacheFingerprint(bitmap *roaring.Bitmap) {
 	if m.fingerprints == nil || bitmap == nil {
 		return
 	}
 	if _, cached := m.fingerprints[bitmap]; cached {
+		return
+	}
+	if fingerprint, cached := m.sources[bitmap]; cached {
+		m.fingerprints[bitmap] = fingerprint
 		return
 	}
 	cardinality := bitmap.GetCardinality()

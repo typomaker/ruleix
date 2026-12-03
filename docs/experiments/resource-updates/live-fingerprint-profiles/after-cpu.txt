@@ -1,0 +1,44 @@
+File: ruleix-live-fingerprint-after.test
+Type: cpu
+Time: 2026-12-03 12:27:11 MSK
+Duration: 13.38s, Total samples = 14.72s (110.02%)
+Active filters:
+   focus=runResourceProductionUpdates
+Showing nodes accounting for 1.32s, 8.97% of 14.72s total
+Showing top 35 nodes out of 186
+      flat  flat%   sum%        cum   cum%
+     0.37s  2.51%  2.51%      0.37s  2.51%  runtime.(*mspan).init
+     0.23s  1.56%  4.08%      0.23s  1.56%  github.com/RoaringBitmap/roaring/v2.union2by2
+     0.15s  1.02%  5.10%      0.15s  1.02%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).iorArray
+     0.09s  0.61%  5.71%      0.09s  0.61%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Checksum
+     0.08s  0.54%  6.25%      0.08s  0.54%  runtime.newBucket
+     0.07s  0.48%  6.73%      0.07s  0.48%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).loadData (inline)
+     0.04s  0.27%  7.00%      0.08s  0.54%  runtime.pcvalue
+     0.03s   0.2%  7.20%      0.03s   0.2%  runtime.(*spanSet).push
+     0.02s  0.14%  7.34%      0.03s   0.2%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).GetCardinality (inline)
+     0.02s  0.14%  7.47%      0.02s  0.14%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.02s  0.14%  7.61%      0.02s  0.14%  runtime.memmove
+     0.02s  0.14%  7.74%      0.03s   0.2%  runtime.setprofilebucket
+     0.02s  0.14%  7.88%      0.02s  0.14%  runtime.step
+     0.01s 0.068%  7.95%      0.01s 0.068%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).equals
+     0.01s 0.068%  8.02%      0.01s 0.068%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).getCardinality
+     0.01s 0.068%  8.08%      0.01s 0.068%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).markAllAsNeedingCopyOnWrite (inline)
+     0.01s 0.068%  8.15%      0.01s 0.068%  github.com/RoaringBitmap/roaring/v2.localintersect2by2Cardinality
+     0.01s 0.068%  8.22%      0.05s  0.34%  github.com/typomaker/ruleix.(*bitmapInterner).internSource
+     0.01s 0.068%  8.29%      0.01s 0.068%  github.com/typomaker/ruleix.(*membershipPage).appendSlot
+     0.01s 0.068%  8.36%      0.01s 0.068%  github.com/typomaker/ruleix.(*membershipPage).put
+     0.01s 0.068%  8.42%      0.01s 0.068%  internal/runtime/maps.(*table).uncheckedPutSlot
+     0.01s 0.068%  8.49%      0.02s  0.14%  runtime.(*mheap).allocMSpanLocked
+     0.01s 0.068%  8.56%      0.01s 0.068%  runtime.(*moduledata).textAddr
+     0.01s 0.068%  8.63%      0.01s 0.068%  runtime.findfunc
+     0.01s 0.068%  8.70%      0.02s  0.14%  runtime.funcInfo.entry (inline)
+     0.01s 0.068%  8.76%      0.24s  1.63%  runtime.profilealloc
+     0.01s 0.068%  8.83%      0.01s 0.068%  runtime.recordspan
+     0.01s 0.068%  8.90%      0.10s  0.68%  runtime.tracebackPCs
+     0.01s 0.068%  8.97%      0.01s 0.068%  runtime.unlock2
+         0     0%  8.97%      0.02s  0.14%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0%  8.97%      0.01s 0.068%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndCardinality
+         0     0%  8.97%      0.15s  1.02%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Clone
+         0     0%  8.97%      0.02s  0.14%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+         0     0%  8.97%      0.01s 0.068%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Equals (inline)
+         0     0%  8.97%      0.88s  5.98%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or

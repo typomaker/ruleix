@@ -1,0 +1,37 @@
+File: ruleix-inverse-profile-after.test
+Type: alloc_space
+Time: 2026-12-03 12:15:19 MSK
+Showing nodes accounting for 2919.68MB, 99.65% of 2929.96MB total
+Dropped 72 nodes (cum <= 14.65MB)
+Showing top 30 nodes out of 45
+      flat  flat%   sum%        cum   cum%
+ 1564.92MB 53.41% 53.41%  1938.09MB 66.15%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+  485.78MB 16.58% 69.99%   485.78MB 16.58%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).clone (inline)
+     379MB 12.94% 82.93%      379MB 12.94%  github.com/RoaringBitmap/roaring/v2.newBitmapContainer (inline)
+  273.57MB  9.34% 92.26%   273.57MB  9.34%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+  191.43MB  6.53% 98.80%   191.43MB  6.53%  github.com/RoaringBitmap/roaring/v2.newArrayContainerCapacity (inline)
+   23.48MB   0.8% 99.60%    23.48MB   0.8%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+    1.16MB  0.04% 99.64%   212.89MB  7.27%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).mergeBulk
+    0.17MB 0.0059% 99.64%  2924.15MB 99.80%  github.com/typomaker/ruleix_test.startResourceProductionReaders.func1
+    0.16MB 0.0054% 99.65%   438.18MB 14.96%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndAny
+    0.02MB 0.00053% 99.65%  2923.96MB 99.79%  github.com/typomaker/ruleix.searchAllMatches[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]
+         0     0% 99.65%    24.56MB  0.84%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0% 99.65%   215.40MB  7.35%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).And
+         0     0% 99.65%    24.56MB  0.84%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+         0     0% 99.65%    24.56MB  0.84%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1 (inline)
+         0     0% 99.65%  2244.33MB 76.60%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0% 99.65%  1993.40MB 68.04%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0% 99.65%    24.56MB  0.84%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iterate (inline)
+         0     0% 99.65%   191.43MB  6.53%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).or
+         0     0% 99.65%   191.43MB  6.53%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).orArray
+         0     0% 99.65%   373.17MB 12.74%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).toBitmapContainer
+         0     0% 99.65%   430.46MB 14.69%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).iand
+         0     0% 99.65%    55.32MB  1.89%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).orArray
+         0     0% 99.65%    49.30MB  1.68%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).copyOrSourceContainerAt
+         0     0% 99.65%  2184.84MB 74.57%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+         0     0% 99.65%   215.40MB  7.35%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getWritableContainerAtIndex
+         0     0% 99.65%  2923.97MB 99.80%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).Search (inline)
+         0     0% 99.65%  2923.97MB 99.80%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).searchBatch
+         0     0% 99.65%  2923.96MB 99.79%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).searchSingle
+         0     0% 99.65%    24.56MB  0.84%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).collectValidatedCandidates
+         0     0% 99.65%    24.56MB  0.84%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).collectValidatedCandidates.func1

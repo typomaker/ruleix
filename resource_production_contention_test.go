@@ -25,6 +25,10 @@ type resourcePublicationProbe interface {
 // Select exactly one leaf and RULEIX_RESOURCE_SIZE=38098/1000000/5000000.
 // Diagnostic lock overlays and public Search are separate experiments. The
 // full short-publication goal stays active; see docs/fingerprint-preparation-evidence.md.
+// Live hash cache, 3 pairs/100 writes, patch16: isolated p50 61.866/13.369ms;
+// busy Search p99 30.409/30.933ms at different achieved rates (14.35/40.10Hz).
+// See docs/live-fingerprint-cache.md; equal-cadence acceptance remains open.
+// RULEIX_RESOURCE_INTERVAL overrides the default 25ms arrival spacing.
 func BenchmarkResourceProductionContention(b *testing.B) { benchmarkResourceProductionMatrix(b, false) }
 
 // Bounded no-GC 4ef75ab/fc53938: Search p99 59.769/9.699ms, max 61.144/12.666ms.
@@ -157,12 +161,13 @@ func runResourceProductionUpdates(b *testing.B,
 	patch [][]productionBenchmarkConstraint, ranges [2]productionBenchmarkTimeRange,
 	operation string, readers bool, probe resourcePublicationProbe,
 ) (contentionHistogram, contentionHistogram, contentionHistogram, float64) {
+	interval := resourceProductionInterval(b)
 	var updates, waits, holds contentionHistogram
 	b.ResetTimer()
 	started := time.Now()
 	for n := range b.N {
 		if readers {
-			if delay := time.Until(started.Add(time.Duration(n) * 25 * time.Millisecond)); delay > 0 {
+			if delay := time.Until(started.Add(time.Duration(n) * interval)); delay > 0 {
 				time.Sleep(delay)
 			}
 		}

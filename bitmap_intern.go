@@ -16,7 +16,8 @@ type bitmapInterner struct {
 	nextID            physicalSourceID
 	cloneNew          bool
 	cacheFingerprints bool
-	// This cache is local to one immutable interning pass, never an Index field.
+	// This pass may seed the writer's next cache; only current native sources
+	// survive post-publication filtering, outside the Search lock.
 	fingerprints  map[*roaring.Bitmap]bitmapFingerprint
 	singletonRefs []uint32
 }
