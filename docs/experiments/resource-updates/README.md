@@ -127,3 +127,24 @@ are isolated processes and revision order alternates within pairs. Reuse the
 existing idle Search/retained/peak controls with the same two production sources.
 The [prepared payload contract](../../prepared-payload-updates.md) distinguishes
 this intermediate implementation from the complete short-publication goal.
+
+## Long reader-only and GC diagnostics
+
+```sh
+python3 docs/experiments/resource-updates/measure-reader-only.py BEFORE_BINARY AFTER_BINARY \
+  --size 5000000 --samples 3 --output /tmp/ruleix-resource-evidence/reader-only
+python3 docs/experiments/resource-updates/compare-prepared.py BEFORE_BINARY AFTER_BINARY \
+  --benchmark BenchmarkResourceProductionNoGCContention --size 5000000 --batch 16 \
+  --iterations 20 --samples 3 --output /tmp/ruleix-resource-evidence/nogc-contention
+```
+
+Reader-only regions run three public Search workers for two seconds without
+any writer. default retains fixture inputs, nogc disables collection only for
+the bounded diagnostic, and released drops fixture rows/IDs after building while
+keeping normal GC. It reports per-call allocation, GC cycles, aggregate STW time
+and live heap before the region. All expected results must remain equal.
+Use one exact leaf and -benchtime=1x. The separate no-GC update matrix is capped
+at 100 writes per leaf; use 20x and one process per case. These controls distinguish
+publication waits from allocation/GC/input-root pressure; disabling GC is not a
+production recommendation, a retained-space result or a substitute for normal-GC
+performance acceptance. Do not mix their timings with canonical default controls.

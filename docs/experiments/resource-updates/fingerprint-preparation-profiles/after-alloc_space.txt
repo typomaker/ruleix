@@ -1,0 +1,44 @@
+File: ruleix-fingerprint-prepared.test
+Type: alloc_space
+Time: 2026-12-03 08:30:56 MSK
+Active filters:
+   focus=runResourceProductionUpdates
+Showing nodes accounting for 963.23MB, 10.75% of 8964.33MB total
+Dropped 133 nodes (cum <= 44.82MB)
+Showing top 35 nodes out of 54
+      flat  flat%   sum%        cum   cum%
+  404.28MB  4.51%  4.51%   404.69MB  4.51%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).clone
+  275.54MB  3.07%  7.58%   398.02MB  4.44%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+  122.66MB  1.37%  8.95%   122.66MB  1.37%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).clone
+  122.47MB  1.37% 10.32%   122.47MB  1.37%  github.com/RoaringBitmap/roaring/v2.newBitmapContainer (inline)
+   15.19MB  0.17% 10.49%    15.19MB  0.17%  github.com/typomaker/ruleix.(*bitmapInterner).internSourceWithFingerprint
+   11.48MB  0.13% 10.62%    11.48MB  0.13%  github.com/RoaringBitmap/roaring/v2.newArrayContainerCapacity (inline)
+   10.26MB  0.11% 10.73%    10.26MB  0.11%  github.com/typomaker/ruleix.(*indexMutation[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).cacheFingerprint
+    0.51MB 0.0057% 10.74%   552.50MB  6.16%  github.com/typomaker/ruleix.visitPostingOwners[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1].func1
+    0.28MB 0.0032% 10.74%   536.16MB  5.98%  github.com/typomaker/ruleix.(*orderedRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).mutate
+    0.11MB 0.0012% 10.74%   548.86MB  6.12%  github.com/typomaker/ruleix.(*indexMutation[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).prepare.func1
+    0.11MB 0.0012% 10.74%   403.66MB  4.50%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).prepareSearch
+    0.11MB 0.0012% 10.74%   122.78MB  1.37%  github.com/typomaker/ruleix.updateMutableOrdered[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+    0.08MB 0.00087% 10.74%    10.34MB  0.12%  github.com/typomaker/ruleix.(*indexMutation[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).cacheRuleFingerprints
+    0.03MB 0.00035% 10.74%   535.88MB  5.98%  github.com/typomaker/ruleix.mutateOrdered[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+    0.03MB 0.00035% 10.74%   404.72MB  4.51%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Clone (inline)
+    0.03MB 0.00035% 10.74%   124.47MB  1.39%  github.com/typomaker/ruleix.addMutableOrdered[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+    0.02MB 0.00017% 10.74%   536.18MB  5.98%  github.com/typomaker/ruleix.(*betweenRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).mutate
+    0.02MB 0.00017% 10.75%   536.32MB  5.98%  github.com/typomaker/ruleix.(*betweenRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).prepareMutation
+    0.02MB 0.00017% 10.75%   227.69MB  2.54%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).prepareSearch
+         0     0% 10.75%   532.95MB  5.95%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0% 10.75%   398.02MB  4.44%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0% 10.75%    11.48MB  0.13%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).or
+         0     0% 10.75%    11.48MB  0.13%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).orArray
+         0     0% 10.75%   122.47MB  1.37%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).toBitmapContainer
+         0     0% 10.75%   123.46MB  1.38%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).appendCopy
+         0     0% 10.75%   123.46MB  1.38%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).appendCopyMany (inline)
+         0     0% 10.75%   409.49MB  4.57%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+         0     0% 10.75%   978.09MB 10.91%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).Upsert
+         0     0% 10.75%   424.10MB  4.73%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).prepareMutableSearch
+         0     0% 10.75%   227.72MB  2.54%  github.com/typomaker/ruleix.(*betweenRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).prepareSearch
+         0     0% 10.75%    15.19MB  0.17%  github.com/typomaker/ruleix.(*bitmapInterner).internSource
+         0     0% 10.75%    11.63MB  0.13%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8,go.shape.[16]uint8]).internBitmaps
+         0     0% 10.75%   162.29MB  1.81%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8,go.shape.[16]uint8]).prepareSearch
+         0     0% 10.75%     7.67MB 0.086%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8,go.shape.[16]uint8]).visitMutationBitmaps
+         0     0% 10.75%    10.70MB  0.12%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.string,go.shape.string]).prepareSearch

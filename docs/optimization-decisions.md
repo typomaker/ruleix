@@ -287,3 +287,12 @@ it does not accept a Search regression or complete integrated 5M memory gates.
 CPU profiles identify Checksum as the remaining dominant locked work. Source-only
 fingerprint preparation, dirty metadata and numeric inverse attachment stay
 required by the active full goal.
+
+[Fingerprint preparation evidence](fingerprint-preparation-evidence.md) compares
+4ef75ab and fc53938 on 5M constraints, patch16: diagnostic hold p50 decreases
+51.380 to 2.228ms; public busy Search p99 decreases 58.720 to 24.642ms. Observed
+maxima remain noisy (58.440/63.681ms). Bounded no-GC controls and paired profiles
+separate publication from runtime pressure; no-GC results are diagnostic only.
+Idle long rechecks do not reproduce the short apparent slowdowns. Full dirty
+metadata, inverse integration, maintenance and final Search/memory gates remain
+open. No retained fingerprint cache is added.

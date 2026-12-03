@@ -16,13 +16,15 @@ parser.add_argument("--load", choices=("readers", "isolated"), default="readers"
 parser.add_argument("--iterations", type=int, default=20)
 parser.add_argument("--samples", type=int, default=3)
 parser.add_argument("--probe", action="store_true")
+parser.add_argument("--benchmark", default="BenchmarkResourceProductionContention",
+                    choices=("BenchmarkResourceProductionContention", "BenchmarkResourceProductionNoGCContention"))
 parser.add_argument("--output", type=Path, required=True)
 args = parser.parse_args()
 if args.size < 256 or args.iterations < 1 or args.samples < 1:
     parser.error("size must be >=256; iterations and samples must be positive")
 args.output.mkdir(parents=True, exist_ok=True)
 case = f"{args.size}/{args.batch}/{args.operation}/{args.load}"
-pattern = "^BenchmarkResourceProductionContention$/" + "/".join("^" + part + "$" for part in case.split("/"))
+pattern = "^" + args.benchmark + "$/" + "/".join("^" + part + "$" for part in case.split("/"))
 env = dict(os.environ, GOMAXPROCS="4", RULEIX_RESOURCE_SIZE=str(args.size))
 env["RULEIX_RESOURCE_REQUIRE_PROBE"] = "1" if args.probe else "0"
 records = []
@@ -34,7 +36,7 @@ for sample in range(args.samples):
         output = subprocess.check_output(command, env=env, text=True)
         (args.output / f"{sample}-{version}.txt").write_text(output)
         for line in output.splitlines():
-            if not line.startswith("BenchmarkResourceProductionContention/"):
+            if not line.startswith(args.benchmark + "/"):
                 continue
             fields = line.split()
             metrics = {fields[i + 1]: float(fields[i]) for i in range(2, len(fields), 2)}

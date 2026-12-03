@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"runtime"
+	"runtime/debug"
 	"slices"
 	"testing"
 	"time"
@@ -15,14 +16,23 @@ type resourcePublicationProbe interface {
 	TestPublicationDurations() (time.Duration, time.Duration)
 }
 
-// Three interleaved pairs, 6dcd734 vs normalized ae3c196, 5M rows, patch16:
-// isolated Upsert p50 61.866/60.817ms, 10,519,007/10,093,696 B/op.
-// Earlier diagnostic 6dcd734/8889 hold p50 60.817/51.380ms; do not mix sources.
+// Three pairs, normalized 4ef75ab vs fc53938, 5M rows, patch16 changed:
+// diagnostic hold p50 51.380/2.228ms; public Search p99 58.720/24.642ms.
+// Isolated Upsert p50 61.866/62.915ms, 10,093,698/10,094,226 B/op.
 // M1 Max, Go1.27.3, GOMAXPROCS=4, -benchtime=20x, 25ms reader-load cadence.
 // Select exactly one leaf and RULEIX_RESOURCE_SIZE=38098/1000000/5000000.
 // Diagnostic lock overlays and public Search are separate experiments. The
-// full short-publication goal stays active; see docs/prepared-payload-evidence.md.
-func BenchmarkResourceProductionContention(b *testing.B) {
+// full short-publication goal stays active; see docs/fingerprint-preparation-evidence.md.
+func BenchmarkResourceProductionContention(b *testing.B) { benchmarkResourceProductionMatrix(b, false) }
+
+// Bounded no-GC 4ef75ab/fc53938: Search p99 59.769/9.699ms, max 61.144/12.666ms.
+// This diagnostic separates collector effects from publication waits.
+// Use one exact leaf and -benchtime=20x; this is not a production recommendation.
+func BenchmarkResourceProductionNoGCContention(b *testing.B) {
+	benchmarkResourceProductionMatrix(b, true)
+}
+
+func benchmarkResourceProductionMatrix(b *testing.B, disableGC bool) {
 	for _, size := range resourceBenchmarkSizes(b) {
 		b.Run(fmt.Sprint(size), func(b *testing.B) {
 			rows, ids := productionBenchmarkDataN(size)
@@ -32,6 +42,12 @@ func BenchmarkResourceProductionContention(b *testing.B) {
 			rows = append(rows, productionBenchmarkConstraint{})
 			ids = append(ids, probeID)
 			ix := buildResourceProductionIndex(b, rows, ids)
+			if disableGC {
+				runtime.GC()
+				runtime.GC()
+				previous := debug.SetGCPercent(-1)
+				defer debug.SetGCPercent(previous)
+			}
 			for _, batch := range []int{1, 16, 256} {
 				for _, operation := range []string{"changed", "unchanged", "delete-cycle"} {
 					for _, readers := range []bool{false, true} {
@@ -40,6 +56,9 @@ func BenchmarkResourceProductionContention(b *testing.B) {
 							load = "readers"
 						}
 						b.Run(fmt.Sprintf("%d/%s/%s", batch, operation, load), func(b *testing.B) {
+							if disableGC && b.N > 100 {
+								b.Fatal("no-GC control requires bounded iterations, at most 100")
+							}
 							benchmarkResourceProductionUpdate(b, ix, rows, ids, batch, operation, readers)
 						})
 					}
@@ -94,6 +113,8 @@ func benchmarkResourceProductionUpdate(b *testing.B,
 	if os.Getenv("RULEIX_RESOURCE_REQUIRE_PROBE") == "1" && !hasProbe {
 		b.Fatal("missing diagnostic publication overlay")
 	}
+	var beforeMemory, afterMemory runtime.MemStats
+	runtime.ReadMemStats(&beforeMemory)
 	var active *resourceProductionReaders
 	if readers {
 		active = startResourceProductionReaders(ix, query, expected[0])
@@ -104,6 +125,9 @@ func benchmarkResourceProductionUpdate(b *testing.B,
 		stats, elapsed := active.finish(b)
 		reportContentionReaders(b, "busy-search", stats, elapsed)
 	}
+	runtime.ReadMemStats(&afterMemory)
+	b.ReportMetric(float64(afterMemory.NumGC-beforeMemory.NumGC), "busy-gc-cycles")
+	b.ReportMetric(float64(afterMemory.PauseTotalNs-beforeMemory.PauseTotalNs)/1000, "busy-gc-stop-total-us")
 	reportContentionReaders(b, "idle-search", idleStats, idleSeconds)
 	metrics := map[string]*contentionHistogram{"upsert": &updates, "write-wait": &waits, "write-hold": &holds}
 	for name, histogram := range metrics {

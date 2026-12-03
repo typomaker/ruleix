@@ -172,3 +172,7 @@ computes large native checksums before the Search write lock and supplies the
 existing interner without retaining an Index cache. Slot compaction invalidates
 it; MemoryLimit roots and Sync stay explicitly coarse pending revision/dirty
 integration. Global compilation remains locked and final acceptance stays open.
+
+[Fingerprint measurements](fingerprint-preparation-evidence.md) isolate write
+hold, public latency, input retention and collection pressure on 5M constraints.
+The full redesign and its final acceptance gates remain active.

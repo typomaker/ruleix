@@ -47,9 +47,9 @@ Numeric inverse columns remain unattached; no full goal completion is claimed.
 
 ## Verification
 
-Full go test ./... passes (root14.152s); full GOMAXPROCS=4 go test -race ./...
-passes (root159.955s); golangci-lint reports zero issues. Added/changed executable
-coverage against4ef75ab is71/71 (100%). Existing exact/Lossy randomized models,
+Full go test ./... passes (root 14.152s); full GOMAXPROCS=4 go test -race ./...
+passes (root 159.955s); golangci-lint reports zero issues. Added/changed executable
+coverage against 4ef75ab is 71/71 (100%). Existing exact/Lossy randomized models,
 rollback, packed bounds, handle capacity/reuse and generation tests still pass.
 
 New controls verify every cached current/prepared large bitmap against actual
@@ -59,7 +59,10 @@ handling, pointer deduplication, large ID renaming against an independent
 immutable build, and concurrent public readers during repeated large-posting
 updates. Search keeps its existing layouts and common read lock.
 
-Paired direct writer-hold/public Search and isolated/retained/peak controls remain
-required before a performance claim. The active complete goal still includes
+[Paired measurements](fingerprint-preparation-evidence.md) record exact-root
+patch16/5M write hold p50 51.380/2.228ms and normal-GC Search p99 58.720/24.642ms,
+with rare maxima still high. Long reader-only, input-release and bounded no-GC
+controls separate publication from runtime pressure. Focused publication CPU
+falls from 4.40 to 0.13 seconds across 100 updates. These are intermediate results. The active complete goal still includes
 dirty metadata, numeric inverse integration, policy/maintenance paths, all patch
 sizes and final 5M memory/Search acceptance.
