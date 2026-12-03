@@ -15,13 +15,13 @@ type resourcePublicationProbe interface {
 	TestPublicationDurations() (time.Duration, time.Duration)
 }
 
-// First baseline: 5M rows, patch 16, changed/readers, 20 writes:
-// Upsert p50 71.303ms, Search observed max 71.832ms, achieved 14.43 writes/s.
-// The requested 40 writes/s saturates this revision; no speedup claimed yet.
-// M1 Max, Go 1.27.3, GOMAXPROCS=4, -benchtime=20x, 25ms arrival cadence.
-// Use RULEIX_RESOURCE_SIZE=38098/1000000/5000000 and select exactly one leaf.
-// Diagnostic lock overlays are separate from uninstrumented Search results;
-// commands, revisions and results: docs/resource-update-implementation.md.
+// Three interleaved pairs, 6dcd734 vs normalized ae3c196, 5M rows, patch16:
+// isolated Upsert p50 61.866/60.817ms, 10,519,007/10,093,696 B/op.
+// Earlier diagnostic 6dcd734/8889 hold p50 60.817/51.380ms; do not mix sources.
+// M1 Max, Go1.27.3, GOMAXPROCS=4, -benchtime=20x, 25ms reader-load cadence.
+// Select exactly one leaf and RULEIX_RESOURCE_SIZE=38098/1000000/5000000.
+// Diagnostic lock overlays and public Search are separate experiments. The
+// full short-publication goal stays active; see docs/prepared-payload-evidence.md.
 func BenchmarkResourceProductionContention(b *testing.B) {
 	for _, size := range resourceBenchmarkSizes(b) {
 		b.Run(fmt.Sprint(size), func(b *testing.B) {

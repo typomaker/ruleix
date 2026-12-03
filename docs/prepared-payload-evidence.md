@@ -2,9 +2,9 @@
 
 This intermediate comparison is not final acceptance of the full short-lock
 goal. Before: 6dcd7342c71276216ee75fd8bbaea78ef41c455a. Prepared payloads:
-8889d668d92073c1e30c035bf848d640ecc5073e. A subsequent private-destination
-COW normalization is identified by its production source hash in the archived
-metadata until its commit is recorded. Keep the two candidates distinct.
+8889d668d92073c1e30c035bf848d640ecc5073e. Private-destination COW normalization:
+ae3c196d0b3c9858e1a24a509ee7ec29b85ff777 (production source hash verified against
+the measured binary sources). Keep the two candidates distinct.
 
 Environment: Apple M1 Max, 64 GiB, darwin/arm64, Go1.27.3. Production update
 controls use GOMAXPROCS=4, 5M constraints plus one wildcard probe ID, patch16,
@@ -74,6 +74,40 @@ essentially balanced retained allocations: excess arrayContainer.clone storage
 is gone and directory allocations balance old clone/iadd storage. This removes
 the measured roughly 1KB increase on this fixture; integrated 5M retained/peak
 and all Search gates remain open.
+
+## Normalized candidate rechecks
+
+The complete short idle controls were repeated against ae3c with the same
+interleaved order and parameters. Search allocation counts remain unchanged.
+The three previously apparent slowdowns were also rechecked independently
+with six interleaved 1s samples per revision:
+
+| Idle Search case | Before ns/op | Normalized ns/op | Exploratory rank-sum p |
+| --- | ---: | ---: | ---: |
+| equality/16 | 6555.5 | 6535.5 | 1.0000 |
+| exclusion/16 | 17010.5 | 17052.0 | 0.6991 |
+| exclusion/100 | 74657.0 | 75761.0 | 0.1320 |
+
+These longer samples do not establish a repeatable causal regression. They are
+not an equivalence proof; the final integrated Search performance gate remains
+open. Short normalized controls give 6522/6518, 17110/17099 and 75742/75984 ns/op
+respectively, showing why a short apparent difference is not causal evidence.
+
+Three isolated 5M patch16 changed pairs, 20 writes, GOMAXPROCS=4, have Upsert
+p50 61.866/60.817ms, 10,519,007/10,093,696 B/op and 16,663/15,039 allocs/op.
+There are no concurrent readers in the measured update region; these allocation
+numbers can be attributed to update work, unlike the contended control.
+
+The repeated full retained control gives 262,712/262,722 B/index. Sampled extra
+refresh peaks are 187,288/191,384 B on ordinary data and 3,353,608/3,359,176 B
+on unique compact bounds. Small additional transient header allocations remain;
+retained-data growth from the initial snapshot construction is removed. Initial
+4096-ID Build/Upsert/Sync allocates 2,163,956/2,197,412 B and 28,175/30,123
+objects per index: private Clone adds temporary bitmap headers/directories to
+preserve source ownership and final sharing. This is measured initialization
+cost, not a Search allocation or accepted final budget. The update-focused and
+live-heap profiles identify the affected Roaring allocations; final broad
+initialization/maintenance/5M retained/peak acceptance is still required.
 
 ## Remaining CPU bottleneck
 

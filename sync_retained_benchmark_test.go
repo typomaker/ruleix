@@ -7,7 +7,8 @@ import (
 )
 
 // Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, three interleaved 5x runs:
-// retained heap 116432 -> 107336 B/index; see docs/incremental-sync-evidence.md.
+// 6dcd734/ae3c196: retained heap 262712/262722 B/index (overlapping ranges).
+// See docs/prepared-payload-evidence.md; numeric inverse columns are not attached.
 // Retained heap is measured after two GCs with all completed indexes kept alive.
 func BenchmarkSyncRetained(b *testing.B) {
 	values, ids := syncBenchmarkData()
