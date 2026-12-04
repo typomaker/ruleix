@@ -1,5 +1,11 @@
 # Native bitmap readiness certificates
 
+This document records its intermediate checkpoint. The current
+[atomic publication candidate](atomic-search-publication.md) supersedes its
+Search-lock/pending-integration status; measured checkpoint results retain their
+original attribution.
+
+
 This intermediate step follows private payload sealing (a57fbd2) and the approved
 [immutable publication plan](immutable-publication-plan.md). It distinguishes a
 prepared immutable payload from a known content hash or an enabled COW root flag.

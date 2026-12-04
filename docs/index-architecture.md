@@ -315,6 +315,7 @@ uses [native/canonical readiness certificates](native-bitmap-readiness.md) to sk
 old ownership marking. Between packing/restoration preserves old headers, and
 ordered read views protect shared header arrays from fitting buffer recycling.
 Compiled read-graph capture and atomic Search publication are integrated as a
-candidate; production-shaped Search, allocation, memory and reclamation gates
-remain open.
+candidate. Publication freezes after handle installation; unchanged canonical
+bindings and classes retain their record pages. Production-shaped Search,
+allocation, memory and reclamation gates remain open.
 The independent [single-wide cache experiment](single-wide-search.md) is parked.

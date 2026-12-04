@@ -67,7 +67,7 @@ native diagnostic fields to choose observation mode; it was corrected to read th
 captured view before the final successful checks.
 
 Full normal tests pass (13.743s, root statement coverage 94.8%); changed
-executable-line coverage is 153/158 (96.84%). Compatible Go 1.26/v2.12.2 lint
+executable-line coverage is 155/160 (96.88%). Compatible Go 1.26/v2.12.2 lint
 reports zero issues. The controlled publication/error tests pass (2.038s).
 The full race suite passes (175.219s for the root package). These are verification
 results, not comparable performance measurements.
@@ -83,3 +83,27 @@ Update probes that previously attributed RLock intervals: public Search no longe
 has that interval. Profile adverse signals on matched binaries and mitigate them
 before acceptance. Persistent lookup/build cost signals and remaining global
 writer preparation must not be hidden by this functional milestone.
+
+## Final native metadata before freezing
+
+A follow-up to b4f43c7 moves the update store from compilation to the final
+successful writer fence, after posting-handle installation. Build publishes after
+its own final setup. Errors and unchanged update shortcuts do not cross that
+fence. Maintenance after publication edits only writer directories/caches and
+inverse columns, not Search record pages. Freezing before assigning new handles
+would unnecessarily detach pages that had just been exposed to readers, notably
+after a large initial Upsert.
+
+Equality interning now resolves into a local record and writes the paged record
+only when the bitmap pointer or source ID changes. Class assignment likewise
+writes only a changed class. A no-op Sync can enumerate/rebuild bookkeeping
+without copying identical record pages. An explicit single-/two-owner test checks
+published/native handle agreement, closed editors, shared record roots, and
+record-root identity across the no-op synchronization. This is a structural
+memory check, not a measured retained-byte or latency claim.
+
+Follow-up full normal tests pass (14.664s, 94.8% root statement coverage), the
+publication/pinned-view race controls pass (2.710s), compatible lint reports zero
+issues and changed executable-line coverage is 30/30 (100%). The public atomic
+protocol's preceding complete race suite passed in 175.219s. Broader performance
+and memory acceptance is still pending.

@@ -1,5 +1,11 @@
 # Native paged storage integration
 
+This document records its intermediate checkpoint. The current
+[atomic publication candidate](atomic-search-publication.md) supersedes its
+Search-lock/pending-integration status; measured checkpoint results retain their
+original attribution.
+
+
 This intermediate implementation follows the approved
 [immutable publication amendment](immutable-publication-plan.md). The native
 Index uses paged external IDs, equality posting records and equality key-to-slot

@@ -7,6 +7,11 @@ import (
 )
 
 func (ix *Index[C, ID]) finishWriterPublication(maintenance *func(), prepared **bitmapSearchPreparation) {
+	if *maintenance != nil {
+		// Freeze after posting-handle edits too. Freezing earlier would make
+		// installing new handles copy pages just published to Search.
+		ix.published.Store(ix.captureReadView())
+	}
 	ix.mu.Unlock()
 	// Yield before writer-only cache maintenance. Search already owns an
 	// immutable version and does not acquire this writer-state lock.

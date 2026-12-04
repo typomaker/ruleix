@@ -1,5 +1,11 @@
 # Paged external-ID integration candidate
 
+This document records its intermediate checkpoint. The current
+[atomic publication candidate](atomic-search-publication.md) supersedes its
+Search-lock/pending-integration status; measured checkpoint results retain their
+original attribution.
+
+
 The native Index now stores external IDs in versioned pages instead of a flat
 slice. There is no second retained external-ID array. Search result assembly,
 ID lookup checks, cardinality/slot counts, mutation, Sync and compaction consume

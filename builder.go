@@ -80,5 +80,6 @@ func (b *Builder[C, ID]) Build() (*Index[C, ID], error) {
 		return nil, err
 	}
 	ix.trackEntries = hasMutableInspector(ix.writeRoot)
+	ix.published.Store(ix.captureReadView())
 	return ix, nil
 }

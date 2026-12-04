@@ -84,10 +84,3 @@ func trimSourceOffsets(bitmap **roaring.Bitmap, length uint32) {
 		}
 	}
 }
-
-func (i *equalityIndex[V]) editBitmapSets(visit func(*equalitySet)) {
-	i.ensureBitmapOffsets()
-	if i.bitmapOffsets != nil {
-		i.bitmapOffsets.Iterate(func(offset uint32) bool { visit(i.sets.mutable(offset)); return true })
-	}
-}
