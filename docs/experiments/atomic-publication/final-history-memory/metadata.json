@@ -1,0 +1,31 @@
+{
+  "started_at": "2026-12-04T06:07:01.796350+00:00",
+  "host": "M1 Max64GB Darwin/arm64",
+  "go": "go1.27.3",
+  "env": {
+    "GOMAXPROCS": "4",
+    "GOGC": "100",
+    "GOMEMLIMIT": null,
+    "RULEIX_RESOURCE_SIZE": "5000000",
+    "RULEIX_RESOURCE_RELEASE_INPUT": null,
+    "RULEIX_RESOURCE_SHUFFLE": null,
+    "RULEIX_RESOURCE_INTERVAL": null
+  },
+  "pattern": "^BenchmarkResourceProductionHistoryMemory$/^5000000$",
+  "benchtime": "1x",
+  "orders": [
+    [
+      "flatfinal",
+      "finaltrial"
+    ],
+    [
+      "finaltrial",
+      "flatfinal"
+    ]
+  ],
+  "manifests": {
+    "flatfinal": "flatfinal-sources.json",
+    "finaltrial": "finaltrial-sources.json"
+  },
+  "note": "Sequential children; no overlapping performance/build/test jobs. Memory diagnostics are not latency claims."
+}

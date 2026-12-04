@@ -10,8 +10,11 @@ type bitmapReadScratch struct {
 // Request-owned iteration storage avoids both per-ID callbacks and per-result
 // iterator allocations. Clearing the iterator releases its immutable source.
 func appendPoolBitmapValues[ID comparable](
-	bits *roaring.Bitmap, values versionedVector[ID], result []ID, pool *bitmapPool,
+	bits *roaring.Bitmap, values *searchValues[ID], result []ID, pool *bitmapPool,
 ) []ID {
+	if values.flat != nil {
+		return appendPoolFlatBitmapValues(bits, values.flat, result, pool)
+	}
 	if pool.local == nil || values.readPages == nil || bits.IsEmpty() || uint64(bits.Maximum()) >= values.frozen.length {
 		return appendBitmapValues(bits, values, result)
 	}

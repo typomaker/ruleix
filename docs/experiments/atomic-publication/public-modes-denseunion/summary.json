@@ -1,0 +1,308 @@
+{
+  "BenchmarkSyncPublicSearch/between/1": {
+    "flat": {
+      "ns/op": 11884.0,
+      "B/op": 9369.0,
+      "allocs/op": 4.0
+    },
+    "flatids": {
+      "ns/op": 7685.0,
+      "B/op": 8217.0,
+      "allocs/op": 2.0
+    },
+    "denseunion": {
+      "ns/op": 7870.0,
+      "B/op": 8217.0,
+      "allocs/op": 2.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/between/100": {
+    "flat": {
+      "ns/op": 4234262.0,
+      "B/op": 498583.0,
+      "allocs/op": 277.0
+    },
+    "flatids": {
+      "ns/op": 3765789.0,
+      "B/op": 469775.0,
+      "allocs/op": 227.0
+    },
+    "denseunion": {
+      "ns/op": 892217.0,
+      "B/op": 307517.0,
+      "allocs/op": 125.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/between/16": {
+    "flat": {
+      "ns/op": 1555921.0,
+      "B/op": 224700.0,
+      "allocs/op": 112.0
+    },
+    "flatids": {
+      "ns/op": 1490225.0,
+      "B/op": 216626.0,
+      "allocs/op": 97.0
+    },
+    "denseunion": {
+      "ns/op": 303468.0,
+      "B/op": 150667.0,
+      "allocs/op": 60.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/1": {
+    "flat": {
+      "ns/op": 12261.0,
+      "B/op": 8713.0,
+      "allocs/op": 8.0
+    },
+    "flatids": {
+      "ns/op": 6933.0,
+      "B/op": 496.0,
+      "allocs/op": 6.0
+    },
+    "denseunion": {
+      "ns/op": 7007.0,
+      "B/op": 496.0,
+      "allocs/op": 6.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/100": {
+    "flat": {
+      "ns/op": 4074438.0,
+      "B/op": 560379.0,
+      "allocs/op": 1492.0
+    },
+    "flatids": {
+      "ns/op": 4130262.0,
+      "B/op": 560379.0,
+      "allocs/op": 1492.0
+    },
+    "denseunion": {
+      "ns/op": 1198438.0,
+      "B/op": 397897.0,
+      "allocs/op": 1390.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/16": {
+    "flat": {
+      "ns/op": 1524856.0,
+      "B/op": 220065.0,
+      "allocs/op": 152.0
+    },
+    "flatids": {
+      "ns/op": 1535950.0,
+      "B/op": 220068.0,
+      "allocs/op": 152.0
+    },
+    "denseunion": {
+      "ns/op": 341344.0,
+      "B/op": 154074.0,
+      "allocs/op": 115.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/1": {
+    "flat": {
+      "ns/op": 229.3,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "flatids": {
+      "ns/op": 129.3,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "denseunion": {
+      "ns/op": 129.2,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/100": {
+    "flat": {
+      "ns/op": 34804.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    },
+    "flatids": {
+      "ns/op": 27272.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    },
+    "denseunion": {
+      "ns/op": 27414.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/16": {
+    "flat": {
+      "ns/op": 6530.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    },
+    "flatids": {
+      "ns/op": 5358.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    },
+    "denseunion": {
+      "ns/op": 5405.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/1": {
+    "flat": {
+      "ns/op": 1195.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    },
+    "flatids": {
+      "ns/op": 1110.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    },
+    "denseunion": {
+      "ns/op": 1115.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/100": {
+    "flat": {
+      "ns/op": 74980.0,
+      "B/op": 36169.0,
+      "allocs/op": 312.0
+    },
+    "flatids": {
+      "ns/op": 68552.0,
+      "B/op": 36170.0,
+      "allocs/op": 312.0
+    },
+    "denseunion": {
+      "ns/op": 68414.0,
+      "B/op": 36170.0,
+      "allocs/op": 312.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/16": {
+    "flat": {
+      "ns/op": 17022.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    },
+    "flatids": {
+      "ns/op": 15876.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    },
+    "denseunion": {
+      "ns/op": 15868.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/1": {
+    "flat": {
+      "ns/op": 10028.0,
+      "B/op": 8705.0,
+      "allocs/op": 8.0
+    },
+    "flatids": {
+      "ns/op": 5069.0,
+      "B/op": 488.0,
+      "allocs/op": 6.0
+    },
+    "denseunion": {
+      "ns/op": 5086.0,
+      "B/op": 488.0,
+      "allocs/op": 6.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/100": {
+    "flat": {
+      "ns/op": 3718435.0,
+      "B/op": 519637.0,
+      "allocs/op": 751.0
+    },
+    "flatids": {
+      "ns/op": 3757283.0,
+      "B/op": 519634.0,
+      "allocs/op": 751.0
+    },
+    "denseunion": {
+      "ns/op": 852132.0,
+      "B/op": 357167.0,
+      "allocs/op": 649.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/16": {
+    "flat": {
+      "ns/op": 1479565.0,
+      "B/op": 219377.0,
+      "allocs/op": 133.0
+    },
+    "flatids": {
+      "ns/op": 1488684.0,
+      "B/op": 219377.0,
+      "allocs/op": 133.0
+    },
+    "denseunion": {
+      "ns/op": 301485.0,
+      "B/op": 153425.0,
+      "allocs/op": 96.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/1": {
+    "flat": {
+      "ns/op": 4748.0,
+      "B/op": 1152.0,
+      "allocs/op": 2.0
+    },
+    "flatids": {
+      "ns/op": 639.8,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "denseunion": {
+      "ns/op": 630.7,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/100": {
+    "flat": {
+      "ns/op": 465956.0,
+      "B/op": 116447.0,
+      "allocs/op": 236.0
+    },
+    "flatids": {
+      "ns/op": 66836.0,
+      "B/op": 1224.0,
+      "allocs/op": 36.0
+    },
+    "denseunion": {
+      "ns/op": 67140.0,
+      "B/op": 1224.0,
+      "allocs/op": 36.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/16": {
+    "flat": {
+      "ns/op": 76834.0,
+      "B/op": 19021.0,
+      "allocs/op": 51.0
+    },
+    "flatids": {
+      "ns/op": 11849.0,
+      "B/op": 584.0,
+      "allocs/op": 19.0
+    },
+    "denseunion": {
+      "ns/op": 11749.0,
+      "B/op": 584.0,
+      "allocs/op": 19.0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+--- a/search_batch.go
++++ b/search_batch.go
+@@ -75 +75 @@
+-	local.pool.singleQuery = len(conditions) == 1 && !local.pool.observeRuntime
++	local.pool.singleQuery = !local.pool.observeRuntime
+@@ -254,0 +255 @@
++	storedIDs := ix.borrowValues()
+@@ -260 +261 @@
+-				found[row] = append(found[row], ix.values.get(id))
++				found[row] = append(found[row], storedIDs.get(id))

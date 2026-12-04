@@ -1,0 +1,6 @@
+--- a/value_read_pages.go
++++ b/value_read_pages.go
+@@ -7,0 +8,3 @@
++	if v.frozen.isFlat() {
++		return v.freeze()
++	}

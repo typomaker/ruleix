@@ -16,20 +16,18 @@ type resourcePublicationProbe interface {
 	TestPublicationDurations() (time.Duration, time.Duration)
 }
 
-// M1 Max, Go1.27.3, GOMAXPROCS=4, GOGC=100, default GOMEMLIMIT, 5M IDs.
-// Flat0997375 -> atomic88990cd, three balanced 1000x/25ms input-kept rounds,
-// patch16 changed: Search p50 5.767/5.767ms, p99 20.447/8.651ms;
-// Upsert p99 12.321/30.409ms remains open. See docs/atomic-publication-pilot.md.
-// Released input, three balanced 1000x/25ms pairs, patch256 unchanged:
-// flat0997375/coldsource Search p50 5.636/1.769ms, p99 7.078/2.163ms,
-// p999 8.651/3.736ms; throughput 534.4/1682.0 calls/s, Upsert p99 2.556/1.999ms.
-// Median run maximum 15.528/9.087ms; worst trial 25.603ms vs flat 22.609ms.
-// Unequal Search counts and open broader cases prohibit an extreme-tail bound.
-// All 18 released-input cases: docs/atomic-released-input-controls.md.
-// Select one exact leaf and RULEIX_RESOURCE_SIZE=38098/1000000/5000000.
-// RULEIX_RESOURCE_INTERVAL overrides 25ms arrival spacing; RELEASE_INPUT=1
-// drops the large construction input. Busy allocation includes reader work.
-// Publication overlays measure writer wait/hold separately from public Search.
+// M1 Max, Go1.27.3, GOMAXPROCS=4/GOGC=100, default GOMEMLIMIT,5M IDs.
+// Flat0997375/finaltrial, three balanced100x/25ms released-input pairs:
+// all9reader cases improve p99:7.078-12.059ms ->2.228-2.818ms;
+// patches1/16/256, changed/unchanged/deletion cycles, calls/s2.76-3.28x.
+// Two balanced500x kept-input pairs, patch16 changed: p9918.088/2.098ms,
+// Upsert p9912.059/15.467ms. Writer-tail improvement is not universal.
+// Exact controls: docs/atomic-publication-validation.md; no extreme-tail bound.
+// Select exact leaves and RULEIX_RESOURCE_SIZE=38098/1000000/5000000.
+// RULEIX_RESOURCE_INTERVAL overrides25ms spacing; RELEASE_INPUT=1 drops input.
+// Busy allocation includes reader work. Publication overlays measure writer
+// wait/hold separately; public Search no longer waits for the writer mutex.
+
 func BenchmarkResourceProductionContention(b *testing.B) { benchmarkResourceProductionMatrix(b, false) }
 
 // Bounded no-GC 4ef75ab/fc53938: Search p99 59.769/9.699ms, max 61.144/12.666ms.

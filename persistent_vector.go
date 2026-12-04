@@ -34,6 +34,9 @@ func (v persistentVector[T]) Get(index uint32) T {
 	if uint64(index) >= v.length {
 		panic("ruleix: persistent vector index out of range")
 	}
+	if v.isFlat() {
+		return v.flatValues()[index]
+	}
 	page := v.page(index >> vectorPageBits)
 	if page == nil || int(index&(vectorPageSize-1)) >= len(page.items) {
 		var zero T
@@ -43,6 +46,12 @@ func (v persistentVector[T]) Get(index uint32) T {
 }
 
 func (v persistentVector[T]) page(number uint32) *vectorPage[T] {
+	if v.isFlat() {
+		if number == 0 {
+			return &v.root.pages[0]
+		}
+		return nil
+	}
 	node := v.root
 	for shift := v.height; shift > 0 && node != nil; shift -= vectorBranchBits {
 		child := (number >> shift) & (vectorBranchSize - 1)
@@ -86,6 +95,10 @@ func (e *vectorEditor[T]) Freeze() persistentVector[T] {
 
 func (e *vectorEditor[T]) Set(index uint32, value T) {
 	e.requireOpen()
+	if e.view.isFlat() {
+		e.setFlat(index, value)
+		return
+	}
 	page := e.editPage(index >> vectorPageBits)
 	offset := int(index & (vectorPageSize - 1))
 	page.items = growVectorSlice(page.items, offset+1, vectorPageSize)

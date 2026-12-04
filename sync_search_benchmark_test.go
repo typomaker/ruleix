@@ -42,12 +42,11 @@ func syncBenchmarkData() ([]syncBenchmarkValue, []int) {
 	return values, ids
 }
 
-// M1 Max, Go1.27.3, GOMAXPROCS=1, GOGC=100, three balanced 500ms rounds:
-// flat0997375 -> recordunique: equality/1 -35.38%, ordered/1 -87.29%,
-// between/1 -32.31%, exclusion/1 -4.44%, zero additional allocations.
-// Five interleaved 1s pairs show composite/100 +0.74%, lossy/16 +0.56%.
-// These small adverse signals remain under profile investigation.
-// Exact sources and raw samples: docs/atomic-dictionary-search.md.
+// M1 Max, Go1.27.3, GOMAXPROCS=1/GOGC=100, three balanced500ms rounds:
+// flat0997375 -> denseunion: Composite1004.074->1.198ms(-70.6%),
+// Lossy1003.718->0.852ms(-77.1%), all18 public leaves faster.
+// Composite1001492->1390 allocations; Lossy100751->649.
+// Exact frozen sources, commands and samples: docs/atomic-dictionary-search.md.
 // Public Search captures one immutable view for the complete request batch.
 func BenchmarkSyncPublicSearch(b *testing.B) {
 	for _, mode := range []string{"equality", "ordered", "between", "composite", "exclusion", "lossy"} {

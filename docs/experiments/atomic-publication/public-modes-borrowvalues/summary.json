@@ -1,0 +1,308 @@
+{
+  "BenchmarkSyncPublicSearch/between/1": {
+    "flat": {
+      "ns/op": 11914.0,
+      "B/op": 9369.0,
+      "allocs/op": 4.0
+    },
+    "coldsource": {
+      "ns/op": 7936.0,
+      "B/op": 8217.0,
+      "allocs/op": 2.0
+    },
+    "borrowvalues": {
+      "ns/op": 7881.0,
+      "B/op": 8217.0,
+      "allocs/op": 2.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/between/100": {
+    "flat": {
+      "ns/op": 4242784.0,
+      "B/op": 498583.0,
+      "allocs/op": 277.0
+    },
+    "coldsource": {
+      "ns/op": 3827283.0,
+      "B/op": 469762.0,
+      "allocs/op": 226.0
+    },
+    "borrowvalues": {
+      "ns/op": 3817054.0,
+      "B/op": 469762.0,
+      "allocs/op": 226.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/between/16": {
+    "flat": {
+      "ns/op": 1549789.0,
+      "B/op": 224701.0,
+      "allocs/op": 112.0
+    },
+    "coldsource": {
+      "ns/op": 1499212.0,
+      "B/op": 216631.0,
+      "allocs/op": 97.0
+    },
+    "borrowvalues": {
+      "ns/op": 1500098.0,
+      "B/op": 216631.0,
+      "allocs/op": 97.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/1": {
+    "flat": {
+      "ns/op": 12241.0,
+      "B/op": 8713.0,
+      "allocs/op": 8.0
+    },
+    "coldsource": {
+      "ns/op": 7026.0,
+      "B/op": 496.0,
+      "allocs/op": 6.0
+    },
+    "borrowvalues": {
+      "ns/op": 7021.0,
+      "B/op": 496.0,
+      "allocs/op": 6.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/100": {
+    "flat": {
+      "ns/op": 4087632.0,
+      "B/op": 560371.0,
+      "allocs/op": 1492.0
+    },
+    "coldsource": {
+      "ns/op": 4122469.0,
+      "B/op": 560379.0,
+      "allocs/op": 1492.0
+    },
+    "borrowvalues": {
+      "ns/op": 4097236.0,
+      "B/op": 560379.0,
+      "allocs/op": 1492.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/16": {
+    "flat": {
+      "ns/op": 1519094.0,
+      "B/op": 220066.0,
+      "allocs/op": 152.0
+    },
+    "coldsource": {
+      "ns/op": 1532330.0,
+      "B/op": 220069.0,
+      "allocs/op": 152.0
+    },
+    "borrowvalues": {
+      "ns/op": 1537686.0,
+      "B/op": 220068.0,
+      "allocs/op": 152.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/1": {
+    "flat": {
+      "ns/op": 230.0,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "coldsource": {
+      "ns/op": 143.4,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "borrowvalues": {
+      "ns/op": 142.7,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/100": {
+    "flat": {
+      "ns/op": 34798.0,
+      "B/op": 9463.0,
+      "allocs/op": 80.0
+    },
+    "coldsource": {
+      "ns/op": 28693.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    },
+    "borrowvalues": {
+      "ns/op": 28499.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/16": {
+    "flat": {
+      "ns/op": 6486.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    },
+    "coldsource": {
+      "ns/op": 5557.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    },
+    "borrowvalues": {
+      "ns/op": 5536.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/1": {
+    "flat": {
+      "ns/op": 1188.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    },
+    "coldsource": {
+      "ns/op": 1136.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    },
+    "borrowvalues": {
+      "ns/op": 1127.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/100": {
+    "flat": {
+      "ns/op": 74791.0,
+      "B/op": 36169.0,
+      "allocs/op": 312.0
+    },
+    "coldsource": {
+      "ns/op": 70671.0,
+      "B/op": 36170.0,
+      "allocs/op": 312.0
+    },
+    "borrowvalues": {
+      "ns/op": 70381.0,
+      "B/op": 36170.0,
+      "allocs/op": 312.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/16": {
+    "flat": {
+      "ns/op": 17009.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    },
+    "coldsource": {
+      "ns/op": 16240.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    },
+    "borrowvalues": {
+      "ns/op": 16158.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/1": {
+    "flat": {
+      "ns/op": 10083.0,
+      "B/op": 8705.0,
+      "allocs/op": 8.0
+    },
+    "coldsource": {
+      "ns/op": 5076.0,
+      "B/op": 488.0,
+      "allocs/op": 6.0
+    },
+    "borrowvalues": {
+      "ns/op": 5066.0,
+      "B/op": 488.0,
+      "allocs/op": 6.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/100": {
+    "flat": {
+      "ns/op": 3714740.0,
+      "B/op": 519637.0,
+      "allocs/op": 751.0
+    },
+    "coldsource": {
+      "ns/op": 3719293.0,
+      "B/op": 519637.0,
+      "allocs/op": 751.0
+    },
+    "borrowvalues": {
+      "ns/op": 3737719.0,
+      "B/op": 519637.0,
+      "allocs/op": 751.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/16": {
+    "flat": {
+      "ns/op": 1483419.0,
+      "B/op": 219377.0,
+      "allocs/op": 133.0
+    },
+    "coldsource": {
+      "ns/op": 1489931.0,
+      "B/op": 219379.0,
+      "allocs/op": 133.0
+    },
+    "borrowvalues": {
+      "ns/op": 1482439.0,
+      "B/op": 219378.0,
+      "allocs/op": 133.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/1": {
+    "flat": {
+      "ns/op": 4730.0,
+      "B/op": 1152.0,
+      "allocs/op": 2.0
+    },
+    "coldsource": {
+      "ns/op": 601.0,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "borrowvalues": {
+      "ns/op": 600.0,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/100": {
+    "flat": {
+      "ns/op": 466732.0,
+      "B/op": 116449.0,
+      "allocs/op": 236.0
+    },
+    "coldsource": {
+      "ns/op": 79590.0,
+      "B/op": 1224.0,
+      "allocs/op": 36.0
+    },
+    "borrowvalues": {
+      "ns/op": 79720.0,
+      "B/op": 1224.0,
+      "allocs/op": 36.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/16": {
+    "flat": {
+      "ns/op": 76629.0,
+      "B/op": 19021.0,
+      "allocs/op": 51.0
+    },
+    "coldsource": {
+      "ns/op": 13729.0,
+      "B/op": 584.0,
+      "allocs/op": 19.0
+    },
+    "borrowvalues": {
+      "ns/op": 13608.0,
+      "B/op": 584.0,
+      "allocs/op": 19.0
+    }
+  }
+}

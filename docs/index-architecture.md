@@ -325,7 +325,7 @@ The immutable ID view can attach a compact directory of pointers to frozen
 once before indexing fixed arrays; writer edits invalidate only its own directory.
 Full pages share data; a short final page may copy at most 255 values. Sparse
 vectors retain checked zero-default lookup. See the [pilot](atomic-publication-pilot.md)
-for the measured cost that motivated this currently unaccepted mitigation.
+for the earlier cost that motivated this mitigation; [final validation](atomic-publication-validation.md) records its corrected performance.
 
 The [dictionary/Search investigation](atomic-dictionary-search.md) records
 component and public unique-key regressions and their ongoing correction.
@@ -334,12 +334,30 @@ allocated capacities, read directories and bounded tail metadata from heap total
 
 The [retained-page census](paged-storage-census.md) measures actual capacities
 and shared native/published storage. A 5M-ID retained control increases complete
-Index heap by 0.3034%. [Released-input controls](atomic-released-input-controls.md)
-reproduce an adverse unchanged-update Search p99; atomic publication remains
-under investigation rather than accepted on the strength of the kept-input pilot.
+Index heap by 0.2846% in the latest adaptive-offset control. [Released-input controls](atomic-released-input-controls.md)
+initially reproduced an adverse unchanged-update Search p99. The later
+[final validation](atomic-publication-validation.md) corrects that signal across
+the complete released-input matrix and records the maintenance heap trade-off.
 
 An unobserved one-condition public request can use the existing complete-plan
 cost model and candidate filters despite owning a Local context. The request
 flag is cleared before pooling. Batch requests and observed contexts keep their
 prior cache policy. The focused result and remaining gates are recorded in
 [released-input controls](atomic-released-input-controls.md).
+
+
+For bounded Between sources, a temporary2KiB dense membership accumulator
+avoids repeatedly merging growing array containers. It is enabled only with
+at most16 blocks, at least2,048 indexed memberships, at least8 selected postings
+and IDs below16,384. The result owns ordinary Roaring data; temporary memory
+is not retained by contexts or published views. Larger/sparse sources keep their
+prepared block walk. [Measured public controls](atomic-dictionary-search.md)
+cover the correction; the accumulator currently escapes during FromDense.
+
+
+Final publication checks pass functional/race/lint, cumulative changed-line
+coverage97.31%, pinned-view consistency and historical-root reclamation.
+The [validation report](atomic-publication-validation.md) separates ordinary
+updates, reader-only work, global maintenance and sampled peak heap. Atomic
+publication eliminates Search's writer-mutex dependency; it does not eliminate
+GC pauses, allocation or the overlap of old/new data during large maintenance.

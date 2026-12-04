@@ -1,0 +1,6 @@
+--- a/bitmap_pool_test.go
++++ b/bitmap_pool_test.go
+@@ -27 +27,2 @@
+-		result := appendBitmapValues(bits, versionedVectorFrom(values), nil)
++		storage := versionedVectorFrom(values)
++		result := appendBitmapValues(bits, &storage, nil)

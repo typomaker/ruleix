@@ -64,6 +64,9 @@ func (v *versionedVector[T]) mutable(index uint32) *T {
 	if uint64(index) >= v.view().length {
 		panic("ruleix: mutable vector index out of range")
 	}
+	if v.view().isFlat() {
+		return &v.edit().flatPage().items[index]
+	}
 	page := v.edit().editPage(index >> vectorPageBits)
 	offset := int(index & (vectorPageSize - 1))
 	page.items = growVectorSlice(page.items, offset+1, vectorPageSize)

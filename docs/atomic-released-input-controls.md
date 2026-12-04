@@ -1,5 +1,8 @@
 # Released-input immutable-publication controls
 
+Latest integrated outcome: [final validation](atomic-publication-validation.md).
+Earlier adverse checkpoints below are preserved with their exact sources.
+
 The frozen `recordunique` candidate is identified by its complete source hashes
 and binary hash in the raw evidence. The matched flat baseline is 0997375.
 Go 1.27.3, Darwin/arm64, M1 Max 64GB, GOMAXPROCS=4, GOGC=100,
@@ -167,3 +170,33 @@ cloned candidate containers. CPU union2by2 previously accounts for10.29s in
 that pair; compare complete normalized reports rather than equating raw sample
 counts across different throughputs.
 [Matched commands and CPU/allocation reports](experiments/atomic-publication/coldsource-released-profiles/).
+
+
+## Final bounded-union candidate: full released-input matrix
+
+Three balanced process pairs compare frozen flat0997375 with finaltrial
+(runtime equivalent to denseunion with a helper rename and benchmark-only
+history control). Go1.27.3, Darwin/arm64 M1 Max64GB, GOMAXPROCS=4/GOGC=100,
+5M original IDs plus probe, released input, three Search readers,25ms interval,
+100 updates per leaf. All18 leaves share one fixture per process; cases reset
+the first256 IDs. These short windows are not extreme-tail certification.
+
+| Patch/operation | Flat Search p99 us | Candidate us | Calls/s ratio |
+| --- | ---: | ---: | ---: |
+| 1 changed | 12,059 | 2,228 | 3.28 |
+| 1 unchanged | 7,078 | 2,228 | 3.12 |
+| 1 deletion cycle | 8,651 | 2,687 | 2.87 |
+| 16 changed | 9,699 | 2,556 | 2.87 |
+| 16 unchanged | 7,209 | 2,556 | 2.78 |
+| 16 deletion cycle | 10,486 | 2,621 | 2.88 |
+| 256 changed | 9,699 | 2,687 | 2.88 |
+| 256 unchanged | 7,864 | 2,556 | 2.76 |
+| 256 deletion cycle | 11,796 | 2,818 | 2.86 |
+
+Every reader leaf improves p99 and throughput. Maxima and raw sample counts
+remain available, as do isolated writer time and whole reader/writer allocation
+windows. Greater candidate Search counts preclude interpreting a single run
+maximum as an equal-quantile latency comparison. Long kept-input and previous
+candidate comparisons, reader-only controls, and maintenance/memory checks
+are recorded separately before final acceptance.
+[Full raw results and per-case summaries](experiments/atomic-publication/final-matrix-released-5m/).

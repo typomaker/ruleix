@@ -1,0 +1,48 @@
+File: flatids.test
+Type: cpu
+Time: 2026-12-04 08:31:16 MSK
+Duration: 2.58s, Total samples = 2.12s (82.19%)
+Showing nodes accounting for 2s, 94.34% of 2.12s total
+Dropped 59 nodes (cum <= 0.01s)
+Showing top 40 nodes out of 116
+      flat  flat%   sum%        cum   cum%
+     0.63s 29.72% 29.72%      0.63s 29.72%  github.com/RoaringBitmap/roaring/v2.union2by2
+     0.41s 19.34% 49.06%      0.41s 19.34%  runtime.madvise
+     0.15s  7.08% 56.13%      0.47s 22.17%  runtime.pcvalue
+     0.12s  5.66% 61.79%      0.15s  7.08%  runtime.step
+     0.10s  4.72% 66.51%      0.10s  4.72%  runtime.(*moduledata).textAddr
+     0.08s  3.77% 70.28%      0.08s  3.77%  github.com/RoaringBitmap/roaring/v2.localintersect2by2
+     0.07s  3.30% 73.58%      0.07s  3.30%  runtime.(*mspan).specialFindSplicePoint (inline)
+     0.05s  2.36% 75.94%      0.05s  2.36%  runtime.acquirem (inline)
+     0.04s  1.89% 77.83%      0.04s  1.89%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.04s  1.89% 79.72%      0.04s  1.89%  runtime.findfunc
+     0.03s  1.42% 81.13%      0.03s  1.42%  runtime.readvarint (inline)
+     0.02s  0.94% 82.08%      0.08s  3.77%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.02s  0.94% 83.02%      0.02s  0.94%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.02s  0.94% 83.96%      0.16s  7.55%  runtime.(*unwinder).resolveInternal
+     0.02s  0.94% 84.91%      0.04s  1.89%  runtime.(*unwinder).symPC
+     0.02s  0.94% 85.85%      0.09s  4.25%  runtime.addspecial
+     0.02s  0.94% 86.79%      0.12s  5.66%  runtime.funcInfo.entry (inline)
+     0.02s  0.94% 87.74%      0.02s  0.94%  runtime.kevent
+     0.02s  0.94% 88.68%      0.02s  0.94%  runtime.markrootSpans
+     0.02s  0.94% 89.62%      0.02s  0.94%  runtime.memmove
+     0.02s  0.94% 90.57%      0.02s  0.94%  runtime.releasem (inline)
+     0.02s  0.94% 91.51%      1.18s 55.66%  runtime.systemstack
+     0.01s  0.47% 91.98%      0.26s 12.26%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1 (inline)
+     0.01s  0.47% 92.45%      0.91s 42.92%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+     0.01s  0.47% 92.92%      0.79s 37.26%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).walk
+     0.01s  0.47% 93.40%      0.43s 20.28%  runtime.(*mheap).allocSpan
+     0.01s  0.47% 93.87%      0.03s  1.42%  runtime.(*timers).check
+     0.01s  0.47% 94.34%      0.22s 10.38%  runtime.mallocgcSmallScanNoHeaderSC3
+         0     0% 94.34%      0.18s  8.49%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0% 94.34%      0.18s  8.49%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).And
+         0     0% 94.34%      0.05s  2.36%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndAny
+         0     0% 94.34%      0.26s 12.26%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+         0     0% 94.34%      0.23s 10.85%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+         0     0% 94.34%      0.04s  1.89%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).contains
+         0     0% 94.34%      0.17s  8.02%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+         0     0% 94.34%      0.08s  3.77%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iand
+         0     0% 94.34%      0.08s  3.77%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iandArray (inline)
+         0     0% 94.34%      0.75s 35.38%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0% 94.34%      0.75s 35.38%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+         0     0% 94.34%      0.26s 12.26%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iterate (inline)

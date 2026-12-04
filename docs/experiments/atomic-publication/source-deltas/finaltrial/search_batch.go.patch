@@ -1,0 +1,7 @@
+--- a/search_batch.go
++++ b/search_batch.go
+@@ -254,0 +255 @@
++	storedIDs := ix.borrowValues()
+@@ -260 +261 @@
+-				found[row] = append(found[row], ix.values.get(id))
++				found[row] = append(found[row], storedIDs.get(id))

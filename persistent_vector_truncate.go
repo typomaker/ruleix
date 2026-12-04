@@ -8,6 +8,10 @@ func (e *vectorEditor[T]) Truncate(length uint64) {
 	if length == e.view.length {
 		return
 	}
+	if e.view.isFlat() {
+		e.truncateFlat(length)
+		return
+	}
 	if length == 0 {
 		e.view = persistentVector[T]{}
 		return

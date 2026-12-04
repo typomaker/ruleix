@@ -1,0 +1,23 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkSyncPublicSearch/equality/1       	 2627300	       229.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSyncPublicSearch/equality/16      	   95188	      6626 ns/op	    2224 B/op	      26 allocs/op
+BenchmarkSyncPublicSearch/equality/100     	   16557	     36970 ns/op	    9464 B/op	      80 allocs/op
+BenchmarkSyncPublicSearch/ordered/1        	  127562	      4725 ns/op	    1152 B/op	       2 allocs/op
+BenchmarkSyncPublicSearch/ordered/16       	    7570	     76834 ns/op	   19021 B/op	      51 allocs/op
+BenchmarkSyncPublicSearch/ordered/100      	    1279	    469857 ns/op	  116445 B/op	     236 allocs/op
+BenchmarkSyncPublicSearch/between/1        	   50924	     11744 ns/op	    9369 B/op	       4 allocs/op
+BenchmarkSyncPublicSearch/between/16       	     384	   1563209 ns/op	  224700 B/op	     111 allocs/op
+BenchmarkSyncPublicSearch/between/100      	     140	   4244663 ns/op	  498585 B/op	     277 allocs/op
+BenchmarkSyncPublicSearch/composite/1      	   49082	     12229 ns/op	    8713 B/op	       8 allocs/op
+BenchmarkSyncPublicSearch/composite/16     	     394	   1522394 ns/op	  220068 B/op	     152 allocs/op
+BenchmarkSyncPublicSearch/composite/100    	     145	   4112903 ns/op	  560379 B/op	    1492 allocs/op
+BenchmarkSyncPublicSearch/exclusion/1      	  535221	      1173 ns/op	     976 B/op	      11 allocs/op
+BenchmarkSyncPublicSearch/exclusion/16     	   36187	     16777 ns/op	   10225 B/op	      99 allocs/op
+BenchmarkSyncPublicSearch/exclusion/100    	    8036	     75160 ns/op	   36169 B/op	     312 allocs/op
+BenchmarkSyncPublicSearch/lossy/1          	   58962	     10108 ns/op	    8705 B/op	       8 allocs/op
+BenchmarkSyncPublicSearch/lossy/16         	     405	   1479565 ns/op	  219377 B/op	     133 allocs/op
+BenchmarkSyncPublicSearch/lossy/100        	     160	   3703491 ns/op	  519637 B/op	     751 allocs/op
+PASS

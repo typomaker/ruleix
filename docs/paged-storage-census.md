@@ -77,3 +77,36 @@ bucket overhead). Record read tails add24,576 bytes; their directories add40.
 Whole heap includes allocator effects; these structural numbers are not added
 to it. Initial fill (empty Build, Upsert and Sync together) is10.015/10.116s,
 5,769,432,392/5,424,825,768 allocated bytes. This is not empty Build latency.
+
+## Five-million-key dictionary control
+
+The frozen adaptiveoffsets binary measures native Go maps and paged dictionaries
+separately, uint64 and16-byte UUID keys,5M unique keys each. Three interleaved
+exact-leaf process pairs per type; GOMAXPROCS=4,GOGC=100,default GOMEMLIMIT,
+`-benchtime=1x -benchmem`. Retained deltas follow two collections and include
+allocator effects; temporary census follows the heap sample.
+[Exact commands, source identity and samples](experiments/atomic-publication/adaptive-dictionary-storage/).
+
+| Retained dictionary bytes | Native | Paged |
+| --- | ---: | ---: |
+| uint64 | 151,328,056 | 111,863,688 |
+| UUID | 178,590,920 | 201,517,064 |
+
+The UUID table retains about12.84% more than the native control. The production
+0.2846% whole-Index result must not be generalized to this unique-key layout.
+Paged UUID backing capacity is176,160,768 bytes; its complete retained heap is
+201,517,064 bytes. The4,096 full256-group data pages each contain43,008 bytes,
+so allocator page rounding is a specific remaining investigation. The uint64
+backing capacity is109,051,904 bytes. Neither structural size nor a presumed
+allocator mechanism replaces matched heap profiles or a measured correction.
+No universal retained-byte bound is claimed from the production fixture alone.
+
+
+Final integrated two-pair whole-Index control measures307,144,108/308,015,640
+bytes (+871,532,+0.2838%). After128 actual256-ID publications and collections,
+final heap is308,050,628 bytes with no historical growth. Ordinary observed
+extra peak is0.540/0.897/6.114MB for patches1/16/256. These do not bound global
+maintenance: sampled compaction with readers and1.717GB input-kept initial heap
+has2.545GB median observed extra heap versus1.693GB for flat. Data sharing
+prevents a permanent full Index clone; temporary work/GC headroom and active
+versions can still be large. [Final protocols and raw measurements](atomic-publication-validation.md).

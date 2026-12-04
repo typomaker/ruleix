@@ -1,0 +1,48 @@
+File: batchfilter.test
+Type: cpu
+Time: 2026-12-04 08:31:11 MSK
+Duration: 4.90s, Total samples = 4.03s (82.26%)
+Showing nodes accounting for 3.71s, 92.06% of 4.03s total
+Dropped 100 nodes (cum <= 0.02s)
+Showing top 40 nodes out of 129
+      flat  flat%   sum%        cum   cum%
+     1.62s 40.20% 40.20%      1.62s 40.20%  github.com/RoaringBitmap/roaring/v2.union2by2
+     0.94s 23.33% 63.52%      0.94s 23.33%  runtime.madvise
+     0.19s  4.71% 68.24%      0.19s  4.71%  runtime.kevent
+     0.16s  3.97% 72.21%      0.19s  4.71%  runtime.step
+     0.15s  3.72% 75.93%      0.48s 11.91%  runtime.pcvalue
+     0.07s  1.74% 77.67%      0.07s  1.74%  runtime.acquirem (inline)
+     0.06s  1.49% 79.16%      0.06s  1.49%  github.com/RoaringBitmap/roaring/v2.localintersect2by2
+     0.06s  1.49% 80.65%      0.06s  1.49%  runtime.(*moduledata).textAddr
+     0.05s  1.24% 81.89%      0.05s  1.24%  runtime.(*mspan).specialFindSplicePoint (inline)
+     0.04s  0.99% 82.88%      0.05s  1.24%  runtime.findfunc
+     0.04s  0.99% 83.87%      0.04s  0.99%  runtime.memmove
+     0.04s  0.99% 84.86%      0.04s  0.99%  runtime.scanblock
+     0.04s  0.99% 85.86%      0.65s 16.13%  runtime.tracebackPCs
+     0.03s  0.74% 86.60%      0.03s  0.74%  runtime.(*spanSet).push
+     0.03s  0.74% 87.34%      0.18s  4.47%  runtime.(*unwinder).resolveInternal
+     0.03s  0.74% 88.09%      0.03s  0.74%  runtime.readvarint (inline)
+     0.02s   0.5% 88.59%      0.03s  0.74%  runtime.(*gcControllerState).assignWaitingGCWorker
+     0.02s   0.5% 89.08%      0.05s  1.24%  runtime.(*sweepLocked).sweep
+     0.02s   0.5% 89.58%      0.24s  5.96%  runtime.(*unwinder).next
+     0.02s   0.5% 90.07%      0.08s  1.99%  runtime.funcInfo.entry (inline)
+     0.01s  0.25% 90.32%      0.19s  4.71%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).collectValidatedCandidates.func1
+     0.01s  0.25% 90.57%      2.66s 66.00%  github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]
+     0.01s  0.25% 90.82%      0.03s  0.74%  runtime.(*timer).unlockAndRun
+     0.01s  0.25% 91.07%      0.04s  0.99%  runtime.(*timers).check
+     0.01s  0.25% 91.32%      0.05s  1.24%  runtime.bgsweep
+     0.01s  0.25% 91.56%      0.06s  1.49%  runtime.mallocgcSmallScanNoHeader
+     0.01s  0.25% 91.81%      0.09s  2.23%  runtime.schedule
+     0.01s  0.25% 92.06%      0.03s  0.74%  runtime.stkbucket
+         0     0% 92.06%      0.15s  3.72%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0% 92.06%      0.09s  2.23%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).And
+         0     0% 92.06%      1.30s 32.26%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndAny
+         0     0% 92.06%      0.19s  4.71%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+         0     0% 92.06%      0.19s  4.71%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1 (inline)
+         0     0% 92.06%      0.87s 21.59%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0% 92.06%      0.23s  5.71%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+         0     0% 92.06%      0.13s  3.23%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+         0     0% 92.06%      0.06s  1.49%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iand
+         0     0% 92.06%      0.06s  1.49%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iandArray (inline)
+         0     0% 92.06%      1.74s 43.18%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0% 92.06%      1.74s 43.18%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray

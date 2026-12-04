@@ -2,7 +2,6 @@ package ruleix
 
 import (
 	"testing"
-	"unsafe"
 
 	"github.com/stretchr/testify/require"
 )
@@ -16,11 +15,11 @@ func TestPagedStorageCensusDeduplicatesPublishedPages(t *testing.T) {
 	}
 	require.NoError(t, ix.Upsert(ids, rows))
 	stats := ix.TestPagedStorageCensus()
-	require.Equal(t, uint64(2), stats["paged-id-pages"])
+	require.Equal(t, uint64(1), stats["paged-id-pages"])
 	require.Equal(t, uint64(2), stats["paged-record-pages"])
 	require.Positive(t, stats["native-offset-maps"])
-	require.Equal(t, uint64(2*unsafe.Sizeof((*[vectorPageSize]int)(nil))), stats["paged-id-read-directory-B"])
-	require.Equal(t, uint64(unsafe.Sizeof([vectorPageSize]int{})), stats["paged-id-read-tail-B"])
+	require.Zero(t, stats["paged-id-read-directory-B"])
+	require.Zero(t, stats["paged-id-read-tail-B"])
 	require.Equal(t, uint64(300), stats["paged-id-data-capacity"])
 	require.Equal(t, uint64(300), stats["paged-id-data-length"])
 	require.Zero(t, stats["paged-id-editor-B"])

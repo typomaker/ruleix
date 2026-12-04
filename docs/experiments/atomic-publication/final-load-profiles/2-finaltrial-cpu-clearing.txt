@@ -1,0 +1,39 @@
+File: finaltrial.test
+Type: cpu
+Time: 2026-12-04 09:18:55 MSK
+Duration: 11.74s, Total samples = 12.42s (105.82%)
+Active filters:
+   focus=memclrNoHeapPointers
+Showing nodes accounting for 0.47s, 3.78% of 12.42s total
+Showing top 30 nodes out of 55
+      flat  flat%   sum%        cum   cum%
+     0.47s  3.78%  3.78%      0.47s  3.78%  runtime.memclrNoHeapPointers
+         0     0%  3.78%      0.45s  3.62%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).Upsert
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).finishWriterPublication
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).inverseAfterUpsert.func1
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).maintainInverse
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).rebuildInverse
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).rebuildInverse.func1
+         0     0%  3.78%      0.03s  0.24%  github.com/typomaker/ruleix.(*betweenRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).mutateSelected
+         0     0%  3.78%      0.03s  0.24%  github.com/typomaker/ruleix.(*betweenRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).prepareMutation
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int]).mutateSelected
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int]).prepareMutation
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[2]string,go.shape.[2]string]).prepareMutation
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.bool,go.shape.bool]).membershipComponents
+         0     0%  3.78%      0.05s   0.4%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.uint8,go.shape.uint8]).prepareMutation
+         0     0%  3.78%      0.10s  0.81%  github.com/typomaker/ruleix.(*indexMutation[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).prepare
+         0     0%  3.78%      0.10s  0.81%  github.com/typomaker/ruleix.(*indexMutation[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).prepare.func1
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*membershipPageBuilder).add
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.(*membershipPageBuilder).flush
+         0     0%  3.78%      0.03s  0.24%  github.com/typomaker/ruleix.(*orderedRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).mutateSelected
+         0     0%  3.78%      0.16s  1.29%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.[16]uint8]).Set
+         0     0%  3.78%      0.16s  1.29%  github.com/typomaker/ruleix.(*versionedVector[go.shape.[16]uint8]).set
+         0     0%  3.78%      0.03s  0.24%  github.com/typomaker/ruleix.addMutableOrdered[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.buildMembershipColumn
+         0     0%  3.78%      0.16s  1.29%  github.com/typomaker/ruleix.growVectorSlice[go.shape.[16]uint8] (inline)
+         0     0%  3.78%      0.03s  0.24%  github.com/typomaker/ruleix.mutateSelectedOrdered[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+         0     0%  3.78%      0.03s  0.24%  github.com/typomaker/ruleix.updateMutableOrdered[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.visitMembershipComponents[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  3.78%      0.01s 0.081%  github.com/typomaker/ruleix.visitMembershipComponents[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1].func1
+         0     0%  3.78%      0.11s  0.89%  github.com/typomaker/ruleix.visitPostingOwners[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  3.78%      0.11s  0.89%  github.com/typomaker/ruleix.visitPostingOwners[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1].func1

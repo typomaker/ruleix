@@ -1,0 +1,24 @@
+--- /dev/null
++++ b/between_boundary_union.go
+@@ -0,0 +1,21 @@
++package ruleix
++
++import "github.com/RoaringBitmap/roaring/v2"
++
++// A wide side otherwise repeatedly merges growing array containers. Aggregate
++// a bounded collection lazily once. Large dictionaries retain their prepared
++// block walk and small sources retain the established path.
++func addBetweenBoundaryUnion[T, V any](side betweenSearchSide[T, V], dst *roaring.Bitmap) bool {
++	index := &side.rule.index
++	if !side.value.ok || len(index.blocks) == 0 || len(index.blocks) > 16 ||
++		len(index.blockPrefix) == 0 || index.blockPrefix[len(index.blocks)] < 2048 {
++		return false
++	}
++	var inline [orderedBlockSize + 17]*roaring.Bitmap
++	postings := side.rule.appendMatchingBitmaps(side.value, inline[:0])
++	if len(postings) < 4 {
++		return false
++	}
++	dst.Or(roaring.FastOr(postings...))
++	return true
++}

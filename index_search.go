@@ -39,13 +39,13 @@ func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
 	if pool.observeRuntime && ix.rootMetrics != nil {
 		if root, ok := root.(*allRule[C]); ok {
 			metrics := pool.rootInspectorObserver(ix.rootMetrics)
-			searchAllMatches(root, ix.values, pool, exclusions, value, dst, ix.rootMetrics)
+			searchAllMatches(root, ix.borrowValues(), pool, exclusions, value, dst, ix.rootMetrics)
 			metrics.observeCardinality(uint64(len(*dst) - before))
 			return len(*dst) != before
 		}
 	}
 	if all, ok := root.(*allRule[C]); ok {
-		searchAllMatches(all, ix.values, pool, exclusions, value, dst, nil)
+		searchAllMatches(all, ix.borrowValues(), pool, exclusions, value, dst, nil)
 		return len(*dst) != before
 	}
 	bits := pool.get()
@@ -57,7 +57,7 @@ func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
 		bits.AndNot(excluded)
 		pool.put(excluded)
 	}
-	*dst = appendPoolBitmapValues(bits, ix.values, *dst, pool)
+	*dst = appendPoolBitmapValues(bits, ix.borrowValues(), *dst, pool)
 	if pool.observeRuntime && ix.rootMetrics != nil {
 		pool.rootInspectorObserver(ix.rootMetrics).observeCardinality(uint64(len(*dst) - before))
 	}
@@ -67,7 +67,7 @@ func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
 //nolint:gocognit // The specialized execution branches avoid allocations in hot paths.
 func searchAllMatches[C any, ID comparable](
 	root *allRule[C],
-	values versionedVector[ID],
+	values *searchValues[ID],
 	pool *bitmapPool,
 	exclusions []exclusionRule[C],
 	value C,

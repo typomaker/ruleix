@@ -1,0 +1,23 @@
+{
+  "orders": [
+    [
+      "flatmemory",
+      "finalmemory"
+    ],
+    [
+      "finalmemory",
+      "flatmemory"
+    ]
+  ],
+  "patterns": [
+    "^BenchmarkResourceSyncMaintenance$/^5000000$/^compaction$/^(isolated|readers)$",
+    "^BenchmarkLossyPrecisionMaintenance$/^(isolated|readers)$"
+  ],
+  "env": {
+    "GOMAXPROCS": "4",
+    "GOGC": "100",
+    "RULEIX_RESOURCE_SIZE": "5000000",
+    "RULEIX_MAINTENANCE_MEMORY": "1"
+  },
+  "note": "Memory-only sampling/forced-GC controls; do not use their Search/operation times as ordinary latency measurements. Same benchmark-only overlays over each runtime."
+}

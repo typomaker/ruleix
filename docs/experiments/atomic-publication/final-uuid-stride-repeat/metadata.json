@@ -1,0 +1,28 @@
+{
+  "orders": [
+    [
+      "flatunique",
+      "finaltrial"
+    ],
+    [
+      "finaltrial",
+      "flatunique"
+    ],
+    [
+      "flatunique",
+      "finaltrial"
+    ]
+  ],
+  "args": [
+    "-test.run=^$",
+    "-test.bench=^BenchmarkPublicUniqueSearch$/^uuid$/^5000000$/^stride$",
+    "-test.benchtime=2s",
+    "-test.benchmem"
+  ],
+  "env": {
+    "GOMAXPROCS": "1",
+    "GOGC": "100",
+    "RULEIX_RESOURCE_SIZE": "5000000"
+  },
+  "reason": "Repeat the small +0.1% median UUID-stride signal from two initial pairs before classifying it; identical frozen binaries."
+}

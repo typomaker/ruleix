@@ -1,0 +1,18 @@
+--- a/persistent_vector.go
++++ b/persistent_vector.go
+@@ -36,0 +37,3 @@
++	if v.isFlat() {
++		return v.flatValues()[index]
++	}
+@@ -45,0 +49,6 @@
++	if v.isFlat() {
++		if number == 0 {
++			return &v.root.pages[0]
++		}
++		return nil
++	}
+@@ -88,0 +98,4 @@
++	if e.view.isFlat() {
++		e.setFlat(index, value)
++		return
++	}

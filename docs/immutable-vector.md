@@ -76,3 +76,27 @@ The correction requires functional/race checks, a deduplicated array census,
 matched retained heap/CPU/allocation controls and repeated public Search tails.
 Census now counts the full capacity of inline header arrays, including unused
 headers, and deduplicates shared value arrays independently of copied headers.
+
+## Bounded flat ID storage trial
+
+Only the Index ID table opts into a flat data array up to64KiB. A reserved
+height tag distinguishes it from the ordinary radix tree. Its one storage
+header owns the complete array. The first changed write copies that bounded
+array; a larger index promotes into the paged tree and releases its private
+flat representation. Old active read versions retain their own prior array.
+Generic equality-record and key-group vector layouts remain unchanged.
+
+The read view prepares a pointer-only accessor that borrows either this flat
+array or the existing page directory. It does not retain a second ID copy.
+Published views still contain no editor. Full functional tests pass15.730s,
+root statement coverage94.9%, changed executable lines142/142 (100%). Full
+race passes180.682s. The source frozen before later benchmark-only additions
+is identified by the flatids manifest; [public timing comparisons](atomic-dictionary-search.md) are recorded separately.
+
+Repeated fixed-value IDs can avoid an identical assignment. Strings, floats,
+complex values and interfaces preserve replacement behavior: equal strings
+can refer to different backing allocations, and equal floating values can
+have different sign bits. A type classifier admits only safe fixed values,
+pointer identities, and arrays/structs composed of them. Tests preserve the
+latest string backing and negative-zero representation after a changed rule.
+This optimization does not retain raw constraints or a second per-ID store.

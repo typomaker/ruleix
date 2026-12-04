@@ -1,5 +1,8 @@
 # Dictionary and unique-key Search investigation
 
+Latest integrated outcome: [final validation](atomic-publication-validation.md).
+Earlier adverse checkpoints below are preserved with their exact sources.
+
 The public atomic candidate remains under investigation. Its production-tail
 improvement does not excuse a regression on a one-result equality query. Raw
 sources, source hashes, commands, normal samples and matched CPU/allocation
@@ -217,3 +220,107 @@ comparison with the subsequent inline-header representation.
 
 Archived objdump transcripts normalize trailing whitespace only; instruction
 addresses, opcodes and operands remain unchanged.
+
+The next correction borrows the ID vector through a pointer from the request's
+already pinned immutable view. Previously a56-byte adapter was passed by value
+through Search helpers; the original flat slice was24 bytes. This removes that
+specific header-copy work without copying ID data, changing result order or
+adding a retained key representation. Assembly and matched public controls are
+required before attributing the remaining small batch differences to it.
+
+ARM64 assembly confirms specific eliminated argument work: SearchAllMatches'
+frame shrinks from784 to688 bytes for int/int, and800 to704 bytes for the
+actual three-int public batch constraint. Adapter argument stores/copies are
+removed. [Exact split transcripts](experiments/atomic-publication/borrowed-values-assembly/)
+identify both binaries and commands. This demonstrates removed work, without
+yet establishing the end-to-end batch timing difference. Full tests16.240s,
+root94.8%, changed lines6/6 against2ecdac3, compatible lint0; full race176.416s PASS.
+
+
+The bounded flat-ID follow-up retains a flat slice only up to64KiB and then
+promotes to shared pages. A prepared read accessor borrows that same storage;
+there is no duplicate ID array. Full tests15.730s, root94.9%, changed executable
+lines142/142 covered, full race180.682s and compatible lint0. Three balanced
+500ms public rounds still show adverse Composite/Lossy batch signals, so this
+is not an acceptance claim. [Pointer controls](experiments/atomic-publication/public-modes-borrowvalues/)
+and [bounded flat controls](experiments/atomic-publication/public-modes-flatids/)
+retain the exact samples and manifests.
+
+A bounded GOGC=off diagnostic keeps GOMAXPROCS=1 and runs three balanced
+one-second pairs of flat0997375 and frozen flatids. Median differences are
+Composite16 +2.46%, Composite100 +2.03%, Lossy16 +1.58%, Lossy100 +1.01%.
+Allocations match exactly. Thus GC alone does not explain the adverse signal;
+this does not establish a different cause or recommend disabling GC.
+[Commands and raw diagnostic samples](experiments/atomic-publication/nogc-batch/).
+
+
+An attempted extension of request-scoped cold filtering to every unobserved
+public batch is corrected by retaining the single-query gate. Composite100
+smoke time rose from roughly4.1ms to10.86ms. Matched ABBA CPU and allocation
+profiles (300 fixed iterations, rate1, GOMAXPROCS=1/GOGC=100) locate the added
+work: AndAny adds71,864KiB directly and207,610KiB cumulatively in one candidate
+profile, with28,219KiB in appendMatchingBitmaps' callback and117,054KiB in
+newArrayContainerCapacity. The control allocates169,690KiB total versus386,210KiB.
+Filtering bypasses reusable materialized operand results and repeatedly builds
+candidate intersections. Restricting it back to single-query requests removes
+that added path for batches; no batch-wide filtering is retained.
+[Exact trial sources, profiles and commands](experiments/atomic-publication/batchfilter-profiles/).
+
+Three balanced500ms pure-Roaring controls use identical existing benchmark
+source in frozen flat and flatids binaries. For uniform16 postings, sequential
+medians are235,088/235,236ns and FastOr77,995/78,160ns; at64 postings they are
+134,157/135,050ns and58,199/58,375ns. The small cross-binary difference also
+exists without Ruleix lookup, but does not conclusively attribute the complete
+public regression. The clear aggregation cost motivates a bounded partial-block
+Between union trial. [All raw controls](experiments/atomic-publication/pure-or-control/)
+and [runner](experiments/atomic-publication/run-ruleix-pure-or.py).
+
+
+Two bounded aggregation corrections are measured next. Partial-boundary FastOr
+smoke leaves Composite100 at4.131ms and adds3 allocations; it excludes fragments
+larger than64, although native blocks can contain128 items. A whole-side trial
+covers those fragments but reaches4.267ms/796,089B/1,668 allocations versus
+roughly4.1ms/559KiB/1,489. Matched ABBA CPU/rate1 allocation profiles at300 fixed
+Composite100 iterations show exactly119,572KiB in arrayContainer.iorArray for
+both: FastOr does not remove that work. Its lazyIorArray delegates to iorArray
+in pinned Roaring2.26.0. Cloning rises26,955 to84,923KiB; the initial81-pointer
+inline buffer also spills on128-item fragments (10,347KiB callback allocation).
+The next correction uses a145-pointer bounded list and an ephemeral2KiB dense
+membership accumulator for IDs below16,384, then creates the ordinary owned
+Roaring result. Large dictionaries/high IDs keep the existing walk. This is a
+mitigation trial, not an accepted performance claim.
+[Matched reports](experiments/atomic-publication/blockunion-profiles/).
+
+
+The dense mitigation corrects the open public-batch signal in three balanced
+500ms rounds (flat0997375, frozen flatids, frozen denseunion), Go1.27.3,
+M1 Max/Darwin-arm64, GOMAXPROCS=1/GOGC=100. Every one of18 public leaves is faster
+than flat; allocation counts are unchanged or lower. Representative medians:
+
+| Public Search | Flat ns | Dense ns | Change | Flat/dense allocations |
+| --- | ---: | ---: | ---: | ---: |
+| Between16 | 1,555,921 | 303,468 | -80.5% | 112/60 |
+| Between100 | 4,234,262 | 892,217 | -78.9% | 277/125 |
+| Composite16 | 1,524,856 | 341,344 | -77.6% | 152/115 |
+| Composite100 | 4,074,438 | 1,198,438 | -70.6% | 1,492/1,390 |
+| Lossy16 | 1,479,565 | 301,485 | -79.6% | 133/96 |
+| Lossy100 | 3,718,435 | 852,132 | -77.1% | 751/649 |
+
+Composite100 bytes fall560,379 to397,897; Lossy100519,637 to357,167.
+The helper copies membership bits into2KiB temporary storage only for
+bounded sources; it owns the final Roaring data and retains no second posting
+layout. Predicate controls verify both comparison directions, missing bounds,
+high-ID fallback, existing destination contents and unchanged source postings.
+The following renamed helper has identical runtime logic. Broader production
+and maintenance gates remain separate.
+[All samples, parameters and source identities](experiments/atomic-publication/public-modes-denseunion/).
+
+
+Matched ABBA CPU/rate1 allocation profiles confirm the dense trial removes the
+119,572KiB arrayContainer.iorArray allocation stack seen in the preceding
+candidate. Total recorded allocation falls169,695 to121,893KiB in the first
+pair. FromDense owns57,968KiB of final data; the temporary accumulator itself
+allocates15,050KiB across the fixed300 iterations. It is not retained and is
+not claimed stack-only: passing it to FromDense escapes under this compiler.
+The runtime source comment is corrected accordingly; no executable change.
+[Matched reports](experiments/atomic-publication/denseunion-profiles/).

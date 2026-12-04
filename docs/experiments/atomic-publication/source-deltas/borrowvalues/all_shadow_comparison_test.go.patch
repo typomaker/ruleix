@@ -1,0 +1,5 @@
+--- a/all_shadow_comparison_test.go
++++ b/all_shadow_comparison_test.go
+@@ -225 +225 @@
+-	result := appendBitmapValues(bits, index.values, []ID(nil))
++	result := appendBitmapValues(bits, &index.values, []ID(nil))

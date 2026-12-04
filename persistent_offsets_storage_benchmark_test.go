@@ -9,7 +9,10 @@ import (
 
 // Measure dictionary storage separately from public Search and complete Index
 // memory. Use GOMAXPROCS=4, -benchtime=1x, benchmem, and interleaved exact leaves.
-// New 5M-key retained-space control: results pending.
+// Three interleaved exact-leaf pairs, native/paged retained bytes:
+// uint64 151,328,056/111,863,688; UUID 178,590,920/201,517,064.
+// UUID page backing rounding is an open memory cost; production whole-Index
+// memory is a different control. See docs/paged-storage-census.md.
 func BenchmarkPersistentOffsetsStorage(b *testing.B) {
 	b.Run("uint64", func(b *testing.B) {
 		benchmarkOffsetsStorage(b, func(n uint32) uint64 { return uint64(n) * 0x9e3779b97f4a7c15 })

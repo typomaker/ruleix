@@ -29,6 +29,10 @@ func (ix *Index[C, ID]) captureReadView() *Index[C, ID] {
 		observedExclusions: cloner.cloneExclusions(ix.observedExclusions),
 		localInspectors:    cloneInspectorBindings(ix.localInspectors), readOwner: ix.searchOwner(),
 	}
+	view.readValues = view.values.searchValues()
+	if ix.readOwner == nil {
+		ix.readValues = view.readValues
+	}
 	view.bindDirectEquality()
 	return view
 }

@@ -1,0 +1,400 @@
+TEXT github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int](SB) /Users/albertsultanov/Project/ruleix/index_search.go
+  index_search.go:68		0x101b74b60		f9400b90		MOVD 16(R28), R16
+  index_search.go:68		0x101b74b64		d10a83f1		SUB $672, RSP, R17
+  index_search.go:68		0x101b74b68		eb10023f		CMP R16, R17
+  index_search.go:68		0x101b74b6c		540065e9		BLS 815(PC)
+  index_search.go:68		0x101b74b70		d10c83f4		SUB $800, RSP, R20
+  index_search.go:68		0x101b74b74		a93ffa9d		STP (R29, R30), -8(R20)
+  index_search.go:68		0x101b74b78		9100029f		MOVD R20, RSP
+  index_search.go:68		0x101b74b7c		d10023fd		SUB $8, RSP, R29
+  index_search.go:78		0x101b74b80		f9019fe0		MOVD R0, 824(RSP)
+  index_search.go:78		0x101b74b84		f901a3e1		MOVD R1, 832(RSP)
+  index_search.go:78		0x101b74b88		f901c3e9		MOVD R9, 896(RSP)
+  index_search.go:78		0x101b74b8c		f9007bef		MOVD R15, 240(RSP)
+  index_search.go:78		0x101b74b90		f90077ee		MOVD R14, 232(RSP)
+  index_search.go:78		0x101b74b94		f901cfec		MOVD R12, 920(RSP)
+  index_search.go:78		0x101b74b98		f901c7ea		MOVD R10, 904(RSP)
+  index_search.go:78		0x101b74b9c		f901cbeb		MOVD R11, 912(RSP)
+  index_search.go:78		0x101b74ba0		f90073ed		MOVD R13, 224(RSP)
+  index_search.go:68		0x101b74ba4		910d23fb		ADD $840, RSP, R27
+  index_search.go:68		0x101b74ba8		a9000f62		STP (R2, R3), (R27)
+  index_search.go:68		0x101b74bac		390d63e4		MOVB R4, 856(RSP)
+  index_search.go:68		0x101b74bb0		910d83fb		ADD $864, RSP, R27
+  index_search.go:68		0x101b74bb4		a9001b65		STP (R5, R6), (R27)
+  index_search.go:68		0x101b74bb8		910dc3fb		ADD $880, RSP, R27
+  index_search.go:68		0x101b74bbc		a9002367		STP (R7, R8), (R27)
+  index_search.go:77		0x101b74bc0		f94197f0		MOVD 808(RSP), R16
+  index_search.go:77		0x101b74bc4		a9404e11		LDP (R16), (R17, R19)
+  index_search.go:77		0x101b74bc8		f9009bf1		MOVD R17, 304(RSP)
+  index_search.go:77		0x101b74bcc		f9004ff3		MOVD R19, 152(RSP)
+  index_search.go:77		0x101b74bd0		f9400a14		MOVD 16(R16), R20
+  index_search.go:77		0x101b74bd4		f90053f4		MOVD R20, 160(RSP)
+  index_search.go:78		0x101b74bd8		b50003eb		CBNZ R11, 31(PC)
+  index_search.go:79		0x101b74bdc		f9400006		MOVD (R0), R6
+  index_search.go:79		0x101b74be0		aa0103e0		MOVD R1, R0
+  index_search.go:79		0x101b74be4		aa0603e1		MOVD R6, R1
+  index_search.go:79		0x101b74be8		aa0903e2		MOVD R9, R2
+  index_search.go:79		0x101b74bec		aa0d03e3		MOVD R13, R3
+  index_search.go:79		0x101b74bf0		aa0e03e4		MOVD R14, R4
+  index_search.go:79		0x101b74bf4		aa0f03e5		MOVD R15, R5
+  index_search.go:79		0x101b74bf8		94003ae6		CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).loadLocalQueryResult(SB)
+  index_search.go:79		0x101b74bfc		b4000120		CBZ R0, 9(PC)
+  index_search.go:80		0x101b74c00		a9419003		LDP 24(R0), (R3, R4)
+  index_search.go:80		0x101b74c04		f9007be4		MOVD R4, 240(RSP)
+  index_search.go:80		0x101b74c08		f9018be3		MOVD R3, 784(RSP)
+  index_search.go:80		0x101b74c0c		aa1f03e0		MOVD ZR, R0
+  index_search.go:80		0x101b74c10		f94053e1		MOVD 160(RSP), R1
+  index_search.go:80		0x101b74c14		f9409be2		MOVD 304(RSP), R2
+  index_search.go:80		0x101b74c18		f9404fe5		MOVD 152(RSP), R5
+  index_search.go:80		0x101b74c1c		140002dc		JMP 732(PC)
+  index_search.go:110		0x101b74c20		f9419fe0		MOVD 824(RSP), R0
+  index_search.go:100		0x101b74c24		f941a3e1		MOVD 832(RSP), R1
+  index_search.go:87		0x101b74c28		f941c3e9		MOVD 896(RSP), R9
+  index_search.go:176		0x101b74c2c		f941c7ea		MOVD 904(RSP), R10
+  index_search.go:87		0x101b74c30		f941cbeb		MOVD 912(RSP), R11
+  index_search.go:176		0x101b74c34		f941cfec		MOVD 920(RSP), R12
+  index_search.go:110		0x101b74c38		f94073ed		MOVD 224(RSP), R13
+  index_search.go:110		0x101b74c3c		f94077ee		MOVD 232(RSP), R14
+  index_search.go:110		0x101b74c40		f9407bef		MOVD 240(RSP), R15
+  index_search.go:89		0x101b74c44		f94197f0		MOVD 808(RSP), R16
+  index_search.go:118		0x101b74c48		f9409bf1		MOVD 304(RSP), R17
+  index_search.go:118		0x101b74c4c		f9404ff3		MOVD 152(RSP), R19
+  index_search.go:118		0x101b74c50		f94053f4		MOVD 160(RSP), R20
+  index_search.go:87		0x101b74c54		3980013b		MOVB (R9), R27
+  index_search.go:87		0x101b74c58		b5000a6b		CBNZ R11, 83(PC)
+  index_search.go:87		0x101b74c5c		f9405d25		MOVD 184(R9), R5
+  index_search.go:87		0x101b74c60		b4000a25		CBZ R5, 81(PC)
+  index_search.go:87		0x101b74c64		f94000b5		MOVD (R5), R21
+  index_search.go:87		0x101b74c68		b40009f5		CBZ R21, 79(PC)
+  index_search.go:87		0x101b74c6c		3943e135		MOVBU 248(R9), R21
+  index_search.go:87		0x101b74c70		370009b5		TBNZ $0, R21, 77(PC)
+  index_search.go:88		0x101b74c74		394140b5		MOVBU 80(R5), R21
+  index_search.go:88		0x101b74c78		710022bf		CMPW $8, R21
+  index_search.go:88		0x101b74c7c		54000068		BHI 3(PC)
+  index_search.go:88		0x101b74c80		39418435		MOVBU 97(R1), R21
+  index_search.go:88		0x101b74c84		14000002		JMP 2(PC)
+  index_search.go:88		0x101b74c88		aa1f03f5		MOVD ZR, R21
+  index_search.go:89		0x101b74c8c		36000435		TBZ $0, R21, 33(PC)
+  index_search.go:88		0x101b74c90		39023ff5		MOVB R21, 143(RSP)
+  index_search.go:89		0x101b74c94		f9400800		MOVD 16(R0), R0
+  index_search.go:89		0x101b74c98		910d23fb		ADD $840, RSP, R27
+  index_search.go:89		0x101b74c9c		a9402367		LDP (R27), (R7, R8)
+  index_search.go:89		0x101b74ca0		910d83fb		ADD $864, RSP, R27
+  index_search.go:89		0x101b74ca4		a9402f6a		LDP (R27), (R10, R11)
+  index_search.go:89		0x101b74ca8		910dc3fb		ADD $880, RSP, R27
+  index_search.go:89		0x101b74cac		a940476c		LDP (R27), (R12, R17)
+  index_search.go:89		0x101b74cb0		394d63f3		MOVBU 856(RSP), R19
+  index_search.go:89		0x101b74cb4		91020126		ADD $128, R9, R6
+  index_search.go:89		0x101b74cb8		aa0d03e2		MOVD R13, R2
+  index_search.go:89		0x101b74cbc		aa0e03e3		MOVD R14, R3
+  index_search.go:89		0x101b74cc0		aa0f03e4		MOVD R15, R4
+  index_search.go:89		0x101b74cc4		aa1303e9		MOVD R19, R9
+  index_search.go:89		0x101b74cc8		aa1103ed		MOVD R17, R13
+  index_search.go:89		0x101b74ccc		aa1003ee		MOVD R16, R14
+  index_search.go:89		0x101b74cd0		940005f8		CALL github.com/typomaker/ruleix.appendNarrowCandidateMaskMatches[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int](SB)
+  index_search.go:89		0x101b74cd4		37000620		TBNZ $0, R0, 49(PC)
+  index_search.go:92		0x101b74cd8		f9419fe0		MOVD 824(RSP), R0
+  index_search.go:100		0x101b74cdc		f941a3e1		MOVD 832(RSP), R1
+  index_search.go:101		0x101b74ce0		f941c3e9		MOVD 896(RSP), R9
+  index_search.go:176		0x101b74ce4		f941c7ea		MOVD 904(RSP), R10
+  index_search.go:107		0x101b74ce8		f941cbeb		MOVD 912(RSP), R11
+  index_search.go:176		0x101b74cec		f941cfec		MOVD 920(RSP), R12
+  index_search.go:110		0x101b74cf0		f94073ed		MOVD 224(RSP), R13
+  index_search.go:110		0x101b74cf4		f94077ee		MOVD 232(RSP), R14
+  index_search.go:110		0x101b74cf8		f9407bef		MOVD 240(RSP), R15
+  index_search.go:92		0x101b74cfc		f94197f0		MOVD 808(RSP), R16
+  index_search.go:118		0x101b74d00		f9409bf1		MOVD 304(RSP), R17
+  index_search.go:118		0x101b74d04		f9404ff3		MOVD 152(RSP), R19
+  index_search.go:118		0x101b74d08		f94053f4		MOVD 160(RSP), R20
+  index_search.go:92		0x101b74d0c		39423ff5		MOVBU 143(RSP), R21
+  index_search.go:92		0x101b74d10		370004b5		TBNZ $0, R21, 37(PC)
+  index_search.go:92		0x101b74d14		f9400c00		MOVD 24(R0), R0
+  index_search.go:92		0x101b74d18		910d23fb		ADD $840, RSP, R27
+  index_search.go:92		0x101b74d1c		a9401f66		LDP (R27), (R6, R7)
+  index_search.go:92		0x101b74d20		910d83fb		ADD $864, RSP, R27
+  index_search.go:92		0x101b74d24		a9402b71		LDP (R27), (R17, R10)
+  index_search.go:92		0x101b74d28		910dc3fb		ADD $880, RSP, R27
+  index_search.go:92		0x101b74d2c		a940336b		LDP (R27), (R11, R12)
+  index_search.go:92		0x101b74d30		394d63e8		MOVBU 856(RSP), R8
+  index_search.go:92		0x101b74d34		aa0d03e2		MOVD R13, R2
+  index_search.go:92		0x101b74d38		aa0e03e3		MOVD R14, R3
+  index_search.go:92		0x101b74d3c		aa0f03e4		MOVD R15, R4
+  index_search.go:92		0x101b74d40		aa0903e5		MOVD R9, R5
+  index_search.go:92		0x101b74d44		aa1103e9		MOVD R17, R9
+  index_search.go:92		0x101b74d48		aa1003ed		MOVD R16, R13
+  index_search.go:92		0x101b74d4c		940004f1		CALL github.com/typomaker/ruleix.appendCandidateMaskMatches[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int](SB)
+  index_search.go:92		0x101b74d50		370001e0		TBNZ $0, R0, 15(PC)
+  index_search.go:110		0x101b74d54		f9419fe0		MOVD 824(RSP), R0
+  index_search.go:100		0x101b74d58		f941a3e1		MOVD 832(RSP), R1
+  index_search.go:101		0x101b74d5c		f941c3e9		MOVD 896(RSP), R9
+  index_search.go:176		0x101b74d60		f941c7ea		MOVD 904(RSP), R10
+  index_search.go:107		0x101b74d64		f941cbeb		MOVD 912(RSP), R11
+  index_search.go:176		0x101b74d68		f941cfec		MOVD 920(RSP), R12
+  index_search.go:110		0x101b74d6c		f94073ed		MOVD 224(RSP), R13
+  index_search.go:110		0x101b74d70		f94077ee		MOVD 232(RSP), R14
+  index_search.go:110		0x101b74d74		f9407bef		MOVD 240(RSP), R15
+  index_search.go:118		0x101b74d78		f94197f0		MOVD 808(RSP), R16
+  index_search.go:118		0x101b74d7c		f9409bf1		MOVD 304(RSP), R17
+  index_search.go:118		0x101b74d80		f9404ff3		MOVD 152(RSP), R19
+  index_search.go:118		0x101b74d84		f94053f4		MOVD 160(RSP), R20
+  index_search.go:92		0x101b74d88		14000007		JMP 7(PC)
+  index_search.go:93		0x101b74d8c		a97ffbfd		LDP -8(RSP), (R29, R30)
+  index_search.go:93		0x101b74d90		910c83ff		ADD $800, RSP, RSP
+  index_search.go:93		0x101b74d94		d65f03c0		RET
+  index_search.go:90		0x101b74d98		a97ffbfd		LDP -8(RSP), (R29, R30)
+  index_search.go:90		0x101b74d9c		910c83ff		ADD $800, RSP, RSP
+  index_search.go:90		0x101b74da0		d65f03c0		RET
+  index_search.go:96		0x101b74da4		910563e6		ADD $344, RSP, R6
+  index_search.go:96		0x101b74da8		b27e03f5		ORR $4, ZR, R21
+  index_search.go:96		0x101b74dac		a8817cdf		STP.P (ZR, ZR), 16(R6)
+  index_search.go:96		0x101b74db0		a8817cdf		STP.P (ZR, ZR), 16(R6)
+  index_search.go:96		0x101b74db4		a8817cdf		STP.P (ZR, ZR), 16(R6)
+  index_search.go:96		0x101b74db8		a8817cdf		STP.P (ZR, ZR), 16(R6)
+  index_search.go:96		0x101b74dbc		d10006b5		SUB $1, R21, R21
+  index_search.go:96		0x101b74dc0		b5ffff75		CBNZ R21, -5(PC)
+  index_search.go:97		0x101b74dc4		f9005fff		MOVD ZR, 184(RSP)
+  index_search.go:100		0x101b74dc8		f9400427		MOVD 8(R1), R7
+  index_search.go:100		0x101b74dcc		f10020ff		CMP $8, R7
+  index_search.go:100		0x101b74dd0		5400008c		BGT 4(PC)
+  index_search.go:100		0x101b74dd4		b9406435		MOVWU 100(R1), R21
+  index_search.go:100		0x101b74dd8		710102bf		CMPW $64, R21
+  index_search.go:100		0x101b74ddc		540002a9		BLS 21(PC)
+  index_search.go:101		0x101b74de0		aa0903e0		MOVD R9, R0
+  index_search.go:101		0x101b74de4		aa0703e1		MOVD R7, R1
+  index_search.go:101		0x101b74de8		979d953e		CALL github.com/typomaker/ruleix.(*bitmapPool).getRanked(SB)
+  index_search.go:102		0x101b74dec		a9401c06		LDP (R0), (R6, R7)
+  index_search.go:102		0x101b74df0		f9400808		MOVD 16(R0), R8
+  index_search.go:110		0x101b74df4		f941a3e1		MOVD 832(RSP), R1
+  index_search.go:106		0x101b74df8		f941c3e9		MOVD 896(RSP), R9
+  index_search.go:176		0x101b74dfc		f941c7ea		MOVD 904(RSP), R10
+  index_search.go:107		0x101b74e00		f941cbeb		MOVD 912(RSP), R11
+  index_search.go:176		0x101b74e04		f941cfec		MOVD 920(RSP), R12
+  index_search.go:110		0x101b74e08		f94073ed		MOVD 224(RSP), R13
+  index_search.go:110		0x101b74e0c		f94077ee		MOVD 232(RSP), R14
+  index_search.go:110		0x101b74e10		f9407bef		MOVD 240(RSP), R15
+  index_search.go:118		0x101b74e14		f94197f0		MOVD 808(RSP), R16
+  index_search.go:118		0x101b74e18		f9409bf1		MOVD 304(RSP), R17
+  index_search.go:118		0x101b74e1c		f9404ff3		MOVD 152(RSP), R19
+  index_search.go:118		0x101b74e20		f94053f4		MOVD 160(RSP), R20
+  index_search.go:106		0x101b74e24		aa0003e2		MOVD R0, R2
+  index_search.go:110		0x101b74e28		f9419fe0		MOVD 824(RSP), R0
+  index_search.go:102		0x101b74e2c		14000004		JMP 4(PC)
+  index_search.go:106		0x101b74e30		aa1f03e2		MOVD ZR, R2
+  index_search.go:96		0x101b74e34		910563e6		ADD $344, RSP, R6
+  index_search.go:96		0x101b74e38		b27d03e8		ORR $8, ZR, R8
+  index_search.go:106		0x101b74e3c		f9013be2		MOVD R2, 624(RSP)
+  index_search.go:106		0x101b74e40		f9405d35		MOVD 184(R9), R21
+  index_search.go:106		0x101b74e44		b4000155		CBZ R21, 10(PC)
+  index_search.go:106		0x101b74e48		f9403936		MOVD 112(R9), R22
+  index_search.go:106		0x101b74e4c		b5000116		CBNZ R22, 8(PC)
+  index_search.go:107		0x101b74e50		b50000eb		CBNZ R11, 7(PC)
+  index_search.go:107		0x101b74e54		3943e136		MOVBU 248(R9), R22
+  index_search.go:107		0x101b74e58		370000b6		TBNZ $0, R22, 5(PC)
+  index_search.go:107		0x101b74e5c		f9404c36		MOVD 152(R1), R22
+  index_search.go:107		0x101b74e60		b5000076		CBNZ R22, 3(PC)
+  index_search.go:108		0x101b74e64		d2f00016		MOVD $-9223372036854775808, R22
+  index_search.go:108		0x101b74e68		f90026b6		MOVD R22, 72(R21)
+  index_search.go:106		0x101b74e6c		f900abe6		MOVD R6, 336(RSP)
+  index_search.go:106		0x101b74e70		f90057e7		MOVD R7, 168(RSP)
+  index_search.go:106		0x101b74e74		f9005be8		MOVD R8, 176(RSP)
+  index_search.go:110		0x101b74e78		f940000a		MOVD (R0), R10
+  index_search.go:110		0x101b74e7c		aa0103e0		MOVD R1, R0
+  index_search.go:110		0x101b74e80		aa0a03e1		MOVD R10, R1
+  index_search.go:110		0x101b74e84		aa0d03e2		MOVD R13, R2
+  index_search.go:110		0x101b74e88		aa0e03e3		MOVD R14, R3
+  index_search.go:110		0x101b74e8c		aa0f03e4		MOVD R15, R4
+  index_search.go:110		0x101b74e90		aa0903e5		MOVD R9, R5
+  index_search.go:110		0x101b74e94		94004667		CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).rankChildren(SB)
+  index_search.go:111		0x101b74e98		f941c3e5		MOVD 896(RSP), R5
+  index_search.go:111		0x101b74e9c		f9405ca9		MOVD 184(R5), R9
+  index_search.go:111		0x101b74ea0		b40000c9		CBZ R9, 6(PC)
+  index_search.go:111		0x101b74ea4		f940252b		MOVD 72(R9), R11
+  index_search.go:111		0x101b74ea8		d2f0000c		MOVD $-9223372036854775808, R12
+  index_search.go:111		0x101b74eac		eb0c017f		CMP R12, R11
+  index_search.go:111		0x101b74eb0		54000041		BNE 2(PC)
+  index_search.go:112		0x101b74eb4		f900253f		MOVD ZR, 72(R9)
+  index_search.go:114		0x101b74eb8		36002fc0		TBZ $0, R0, 382(PC)
+  index_search.go:114		0x101b74ebc		f94057e0		MOVD 168(RSP), R0
+  index_search.go:114		0x101b74ec0		b4002f80		CBZ R0, 380(PC)
+  index_search.go:121		0x101b74ec4		f941cbe1		MOVD 912(RSP), R1
+  index_search.go:121		0x101b74ec8		b5000401		CBNZ R1, 32(PC)
+  index_search.go:121		0x101b74ecc		f9405cab		MOVD 184(R5), R11
+  index_search.go:121		0x101b74ed0		b400036b		CBZ R11, 27(PC)
+  index_search.go:122		0x101b74ed4		f940abe6		MOVD 336(RSP), R6
+  index_search.go:122		0x101b74ed8		f94004c7		MOVD 8(R6), R7
+  index_search.go:122		0x101b74edc		f10020ff		CMP $8, R7
+  index_search.go:122		0x101b74ee0		540000a8		BHI 5(PC)
+  index_search.go:122		0x101b74ee4		f941a3eb		MOVD 832(RSP), R11
+  index_search.go:122		0x101b74ee8		3941856c		MOVBU 97(R11), R12
+  index_search.go:121		0x101b74eec		3600032c		TBZ $0, R12, 25(PC)
+  index_search.go:121		0x101b74ef0		14000002		JMP 2(PC)
+  index_search.go:123		0x101b74ef4		f941a3eb		MOVD 832(RSP), R11
+  index_search.go:123		0x101b74ef8		f9419fea		MOVD 824(RSP), R10
+  index_search.go:123		0x101b74efc		f9400141		MOVD (R10), R1
+  index_search.go:123		0x101b74f00		f94008c8		MOVD 16(R6), R8
+  index_search.go:123		0x101b74f04		394060c9		MOVBU 24(R6), R9
+  index_search.go:123		0x101b74f08		f94000c6		MOVD (R6), R6
+  index_search.go:123		0x101b74f0c		aa0b03e0		MOVD R11, R0
+  index_search.go:123		0x101b74f10		aa0503e2		MOVD R5, R2
+  index_search.go:123		0x101b74f14		f94073e3		MOVD 224(RSP), R3
+  index_search.go:123		0x101b74f18		f94077e4		MOVD 232(RSP), R4
+  index_search.go:123		0x101b74f1c		f9407be5		MOVD 240(RSP), R5
+  index_search.go:123		0x101b74f20		94003340		CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).rememberCandidateMask(SB)
+  index_search.go:148		0x101b74f24		f94057e0		MOVD 168(RSP), R0
+  index_search.go:176		0x101b74f28		f941cbe1		MOVD 912(RSP), R1
+  index_search.go:130		0x101b74f2c		f941c3e5		MOVD 896(RSP), R5
+  index_search.go:130		0x101b74f30		f940abe6		MOVD 336(RSP), R6
+  index_search.go:129		0x101b74f34		f941a3eb		MOVD 832(RSP), R11
+  index_search.go:123		0x101b74f38		14000006		JMP 6(PC)
+  index_search.go:130		0x101b74f3c		f940abe6		MOVD 336(RSP), R6
+  index_search.go:129		0x101b74f40		f941a3eb		MOVD 832(RSP), R11
+  index_search.go:121		0x101b74f44		14000003		JMP 3(PC)
+  index_search.go:130		0x101b74f48		f940abe6		MOVD 336(RSP), R6
+  index_search.go:129		0x101b74f4c		f941a3eb		MOVD 832(RSP), R11
+  index_search.go:129		0x101b74f50		b940656c		MOVWU 100(R11), R12
+  index_search.go:129		0x101b74f54		340008cc		CBZW R12, 70(PC)
+  index_search.go:130		0x101b74f58		f9402cad		MOVD 88(R5), R13
+  index_search.go:130		0x101b74f5c		b40000ad		CBZ R13, 5(PC)
+  index_search.go:130		0x101b74f60		f94000cd		MOVD (R6), R13
+  index_search.go:131		0x101b74f64		b400006d		CBZ R13, 3(PC)
+  index_search.go:148		0x101b74f68		f9405be2		MOVD 176(RSP), R2
+  index_search.go:131		0x101b74f6c		14000041		JMP 65(PC)
+  index_search.go:133		0x101b74f70		f9413be2		MOVD 624(RSP), R2
+  index_search.go:133		0x101b74f74		b4000562		CBZ R2, 43(PC)
+  index_search.go:134		0x101b74f78		9100fd8c		ADD $63, R12, R12
+  index_search.go:134		0x101b74f7c		d3467d8c		UBFX $6, R12, $26, R12
+  index_search.go:135		0x101b74f80		f940144d		MOVD 40(R2), R13
+  index_search.go:135		0x101b74f84		eb0c01bf		CMP R12, R13
+  index_search.go:135		0x101b74f88		540001ab		BLT 13(PC)
+  index_search.go:138		0x101b74f8c		f900104c		MOVD R12, 32(R2)
+  index_search.go:139		0x101b74f90		b400042c		CBZ R12, 33(PC)
+  index_search.go:139		0x101b74f94		d37df181		LSL $3, R12, R1
+  index_search.go:139		0x101b74f98		f9400c40		MOVD 24(R2), R0
+  index_search.go:139		0x101b74f9c		979461c1		CALL runtime.memclrNoHeapPointers(SB)
+  index_search.go:143		0x101b74fa0		f94057e0		MOVD 168(RSP), R0
+  index_search.go:176		0x101b74fa4		f941cbe1		MOVD 912(RSP), R1
+  index_search.go:141		0x101b74fa8		f9413be2		MOVD 624(RSP), R2
+  index_search.go:148		0x101b74fac		f941c3e5		MOVD 896(RSP), R5
+  index_search.go:143		0x101b74fb0		f940abe6		MOVD 336(RSP), R6
+  index_search.go:143		0x101b74fb4		f941a3eb		MOVD 832(RSP), R11
+  index_search.go:139		0x101b74fb8		14000017		JMP 23(PC)
+  index_search.go:134		0x101b74fbc		f9004bec		MOVD R12, 144(RSP)
+  index_search.go:136		0x101b74fc0		f00194c0		ADRP 53063680(PC), R0
+  index_search.go:136		0x101b74fc4		91330000		ADD $3264, R0, R0
+  index_search.go:136		0x101b74fc8		aa0c03e1		MOVD R12, R1
+  index_search.go:136		0x101b74fcc		aa0103e2		MOVD R1, R2
+  index_search.go:136		0x101b74fd0		97944d24		CALL runtime.makeslice(SB)
+  index_search.go:136		0x101b74fd4		f9404be3		MOVD 144(RSP), R3
+  index_search.go:136		0x101b74fd8		f9413be4		MOVD 624(RSP), R4
+  index_search.go:136		0x101b74fdc		a9020c83		STP (R3, R3), 32(R4)
+  index_search.go:136		0x101b74fe0		d001defb		ADRP 62775296(PC), R27
+  index_search.go:136		0x101b74fe4		b941d363		MOVWU 464(R27), R3
+  index_search.go:136		0x101b74fe8		34000083		CBZW R3, 4(PC)
+  index_search.go:136		0x101b74fec		f9400c8b		MOVD 24(R4), R11
+  index_search.go:136		0x101b74ff0		979460e0		CALL runtime.gcWriteBarrier2(SB)
+  index_search.go:136		0x101b74ff4		a9002f20		STP (R0, R11), (R25)
+  index_search.go:136		0x101b74ff8		f9000c80		MOVD R0, 24(R4)
+  index_search.go:143		0x101b74ffc		f94057e0		MOVD 168(RSP), R0
+  index_search.go:176		0x101b75000		f941cbe1		MOVD 912(RSP), R1
+  index_search.go:141		0x101b75004		aa0403e2		MOVD R4, R2
+  index_search.go:148		0x101b75008		f941c3e5		MOVD 896(RSP), R5
+  index_search.go:143		0x101b7500c		f940abe6		MOVD 336(RSP), R6
+  index_search.go:143		0x101b75010		f941a3eb		MOVD 832(RSP), R11
+  index_search.go:141		0x101b75014		a941a448		LDP 24(R2), (R8, R9)
+  index_search.go:141		0x101b75018		f940144a		MOVD 40(R2), R10
+  index_search.go:141		0x101b7501c		14000004		JMP 4(PC)
+  index_search.go:141		0x101b75020		b24003e9		ORR $1, ZR, R9
+  index_search.go:141		0x101b75024		b24003ea		ORR $1, ZR, R10
+  index_search.go:97		0x101b75028		9102e3e8		ADD $184, RSP, R8
+  index_search.go:143		0x101b7502c		f9419fec		MOVD 824(RSP), R12
+  index_search.go:143		0x101b75030		f9400181		MOVD (R12), R1
+  index_search.go:143		0x101b75034		f94073e2		MOVD 224(RSP), R2
+  index_search.go:143		0x101b75038		f94077e3		MOVD 232(RSP), R3
+  index_search.go:143		0x101b7503c		f9407be4		MOVD 240(RSP), R4
+  index_search.go:143		0x101b75040		aa0603e5		MOVD R6, R5
+  index_search.go:143		0x101b75044		aa0003e6		MOVD R0, R6
+  index_search.go:143		0x101b75048		f9405be7		MOVD 176(RSP), R7
+  index_search.go:143		0x101b7504c		aa0b03e0		MOVD R11, R0
+  index_search.go:143		0x101b75050		94003d9c		CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).deduplicateEqualityClasses(SB)
+  index_search.go:148		0x101b75054		f941c3e5		MOVD 896(RSP), R5
+  index_search.go:149		0x101b75058		f941a3eb		MOVD 832(RSP), R11
+  index_search.go:148		0x101b7505c		aa0003e6		MOVD R0, R6
+  index_search.go:148		0x101b75060		aa0103e0		MOVD R1, R0
+  index_search.go:176		0x101b75064		f941cbe1		MOVD 912(RSP), R1
+  index_search.go:143		0x101b75068		14000002		JMP 2(PC)
+  index_search.go:148		0x101b7506c		f9405be2		MOVD 176(RSP), R2
+  index_search.go:148		0x101b75070		f9005be2		MOVD R2, 176(RSP)
+  index_search.go:148		0x101b75074		f900abe6		MOVD R6, 336(RSP)
+  index_search.go:148		0x101b75078		f90057e0		MOVD R0, 168(RSP)
+  index_search.go:148		0x101b7507c		3943e4ac		MOVBU 249(R5), R12
+  index_search.go:148		0x101b75080		360005cc		TBZ $0, R12, 46(PC)
+  index_search.go:148		0x101b75084		f100041f		CMP $1, R0
+  index_search.go:148		0x101b75088		5400058d		BLE 44(PC)
+  index_search.go:148		0x101b7508c		f94000cc		MOVD (R6), R12
+  index_search.go:148		0x101b75090		b500054c		CBNZ R12, 42(PC)
+  index_search.go:149		0x101b75094		f9419fe5		MOVD 824(RSP), R5
+  index_search.go:149		0x101b75098		f94000a1		MOVD (R5), R1
+  index_search.go:149		0x101b7509c		aa0003e3		MOVD R0, R3
+  index_search.go:149		0x101b750a0		aa0203e4		MOVD R2, R4
+  index_search.go:149		0x101b750a4		aa0b03e0		MOVD R11, R0
+  index_search.go:149		0x101b750a8		aa0603e2		MOVD R6, R2
+  index_search.go:149		0x101b750ac		94003499		CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).selectInitialBitmapSource(SB)
+  index_search.go:150		0x101b750b0		f940abe6		MOVD 336(RSP), R6
+  index_search.go:150		0x101b750b4		a9401cc5		LDP (R6), (R5, R7)
+  index_search.go:150		0x101b750b8		f94008c8		MOVD 16(R6), R8
+  index_search.go:150		0x101b750bc		394060c9		MOVBU 24(R6), R9
+  index_search.go:150		0x101b750c0		f94057e4		MOVD 168(RSP), R4
+  index_search.go:150		0x101b750c4		eb04001f		CMP R4, R0
+  index_search.go:150		0x101b750c8		540034e2		BCS 423(PC)
+  index_search.go:150		0x101b750cc		8b0014cb		ADD R0<<5, R6, R11
+  index_search.go:150		0x101b750d0		a940356c		LDP (R11), (R12, R13)
+  index_search.go:150		0x101b750d4		f940096e		MOVD 16(R11), R14
+  index_search.go:150		0x101b750d8		3940616f		MOVBU 24(R11), R15
+  index_search.go:150		0x101b750dc		a900b8cd		STP (R13, R14), 8(R6)
+  index_search.go:150		0x101b750e0		390060cf		MOVB R15, 24(R6)
+  index_search.go:150		0x101b750e4		b001defb		ADRP 62771200(PC), R27
+  index_search.go:150		0x101b750e8		b941d36d		MOVWU 464(R27), R13
+  index_search.go:150		0x101b750ec		3400008d		CBZW R13, 4(PC)
+  index_search.go:150		0x101b750f0		f94000cd		MOVD (R6), R13
+  index_search.go:150		0x101b750f4		9794609f		CALL runtime.gcWriteBarrier2(SB)
+  index_search.go:150		0x101b750f8		a900372c		STP (R12, R13), (R25)
+  index_search.go:150		0x101b750fc		f90000cc		MOVD R12, (R6)
+  index_search.go:150		0x101b75100		a900a167		STP (R7, R8), 8(R11)
+  index_search.go:150		0x101b75104		39006169		MOVB R9, 24(R11)
+  index_search.go:150		0x101b75108		b001defb		ADRP 62771200(PC), R27
+  index_search.go:150		0x101b7510c		b941d36c		MOVWU 464(R27), R12
+  index_search.go:150		0x101b75110		3400008c		CBZW R12, 4(PC)
+  index_search.go:150		0x101b75114		f940016c		MOVD (R11), R12
+  index_search.go:150		0x101b75118		97946096		CALL runtime.gcWriteBarrier2(SB)
+  index_search.go:150		0x101b7511c		a9003325		STP (R5, R12), (R25)
+  index_search.go:150		0x101b75120		f9000165		MOVD R5, (R11)
+  index_search.go:152		0x101b75124		aa0403e0		MOVD R4, R0
+  index_search.go:176		0x101b75128		f941cbe1		MOVD 912(RSP), R1
+  index_search.go:156		0x101b7512c		f9405be2		MOVD 176(RSP), R2
+  index_search.go:156		0x101b75130		f941c3e5		MOVD 896(RSP), R5
+  index_search.go:156		0x101b75134		f941a3eb		MOVD 832(RSP), R11
+  index_search.go:152		0x101b75138		b4003140		CBZ R0, 394(PC)
+  index_search.go:152		0x101b7513c		f94004cc		MOVD 8(R6), R12
+  index_search.go:152		0x101b75140		f100219f		CMP $8, R12
+  index_search.go:155		0x101b75144		54000088		BHI 4(PC)
+  index_search.go:161		0x101b75148		aa1f03e3		MOVD ZR, R3
+  index_search.go:161		0x101b7514c		aa1f03e4		MOVD ZR, R4
+  index_search.go:155		0x101b75150		1400001a		JMP 26(PC)
+  index_search.go:156		0x101b75154		f9419fe7		MOVD 824(RSP), R7
+  index_search.go:156		0x101b75158		f94000e1		MOVD (R7), R1
+  index_search.go:156		0x101b7515c		aa0603e3		MOVD R6, R3
+  index_search.go:156		0x101b75160		aa0003e4		MOVD R0, R4
+  index_search.go:156		0x101b75164		aa0b03e0		MOVD R11, R0
+  index_search.go:148		0x101b75168		aa0203e6		MOVD R2, R6
+  index_search.go:156		0x101b7516c		aa0503e2		MOVD R5, R2
+  index_search.go:156		0x101b75170		aa0603e5		MOVD R6, R5
+  index_search.go:156		0x101b75174		94003a23		CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).loadLocalResult(SB)
+  index_search.go:157		0x101b75178		b4000060		CBZ R0, 3(PC)
+  index_search.go:157		0x101b7517c		aa1f03e1		MOVD ZR, R1
+  index_search.go:157		0x101b75180		14000006		JMP 6(PC)
+  index_search.go:156		0x101b75184		f90137e0		MOVD R0, 616(RSP)
+  index_search.go:158		0x101b75188		f941c3e0		MOVD 896(RSP), R0
+  index_search.go:158		0x101b7518c		979d93d9		CALL github.com/typomaker/ruleix.(*bitmapPool).get(SB)
+  index_search.go:158		0x101b75190		aa0003e1		MOVD R0, R1
+  index_search.go:161		0x101b75194		f94137e0		MOVD 616(RSP), R0
+  index_search.go:161		0x101b75198		f9405be2		MOVD 176(RSP), R2

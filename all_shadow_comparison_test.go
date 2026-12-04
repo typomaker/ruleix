@@ -222,7 +222,8 @@ func materializeAllOracle[C any, ID comparable](index *Index[C, ID], value C) []
 		bits.AndNot(excluded)
 		pool.put(excluded)
 	}
-	result := appendBitmapValues(bits, index.values, []ID(nil))
+	readValues := index.values.searchValues()
+	result := appendBitmapValues(bits, &readValues, []ID(nil))
 	pool.put(bits)
 	return result
 }

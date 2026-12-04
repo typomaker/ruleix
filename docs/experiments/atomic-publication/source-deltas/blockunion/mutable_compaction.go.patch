@@ -1,0 +1,5 @@
+--- a/mutable_compaction.go
++++ b/mutable_compaction.go
+@@ -136 +136 @@
+-	var values versionedVector[ID]
++	values := newIndexValues[ID]()

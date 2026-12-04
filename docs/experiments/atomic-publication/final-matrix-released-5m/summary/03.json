@@ -1,0 +1,53 @@
+{
+  "case": "BenchmarkResourceProductionContention/5000000/1/delete-cycle/readers-4",
+  "versions": {
+    "flat": {
+      "ns/op": 24858792.0,
+      "busy-gc-cycles": 16.0,
+      "busy-gc-stop-total-us": 1764.0,
+      "busy-search-calls/s": 483.3,
+      "busy-search-max-us": 12259.0,
+      "busy-search-over20us": 1205.0,
+      "busy-search-p50-us": 6029.0,
+      "busy-search-p99-us": 8651.0,
+      "busy-search-p999-us": 12321.0,
+      "fixture-live-heap-B": 307117864.0,
+      "idle-search-calls/s": 508.4,
+      "idle-search-max-us": 6282.0,
+      "idle-search-over20us": 54.0,
+      "idle-search-p50-us": 5898.0,
+      "idle-search-p99-us": 6291.0,
+      "idle-search-p999-us": 6291.0,
+      "updates/s": 40.23,
+      "upsert-max-us": 13179.0,
+      "upsert-p50-us": 8389.0,
+      "upsert-p99-us": 12583.0,
+      "B/op": 48846173.0,
+      "allocs/op": 16771.0
+    },
+    "finaltrial": {
+      "ns/op": 24824389.0,
+      "busy-gc-cycles": 5.0,
+      "busy-gc-stop-total-us": 717.4,
+      "busy-search-calls/s": 1385.0,
+      "busy-search-max-us": 5287.0,
+      "busy-search-over20us": 3439.0,
+      "busy-search-p50-us": 2163.0,
+      "busy-search-p99-us": 2687.0,
+      "busy-search-p999-us": 4456.0,
+      "fixture-live-heap-B": 308052512.0,
+      "idle-search-calls/s": 1395.0,
+      "idle-search-max-us": 2318.0,
+      "idle-search-over20us": 144.0,
+      "idle-search-p50-us": 2163.0,
+      "idle-search-p99-us": 2294.0,
+      "idle-search-p999-us": 2359.0,
+      "updates/s": 40.28,
+      "upsert-max-us": 6213.0,
+      "upsert-p50-us": 5505.0,
+      "upsert-p99-us": 5898.0,
+      "B/op": 15659178.0,
+      "allocs/op": 13993.0
+    }
+  }
+}

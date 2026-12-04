@@ -24,7 +24,8 @@ func TestAppendBitmapValuesSupportsScalarAndBatchIteration(t *testing.T) {
 	for _, size := range []int{manyIteratorCardinalityThreshold - 1, manyIteratorCardinalityThreshold + 1} {
 		bits := roaring.New()
 		bits.AddRange(0, uint64(size))
-		result := appendBitmapValues(bits, versionedVectorFrom(values), nil)
+		storage := versionedVectorFrom(values).searchValues()
+		result := appendBitmapValues(bits, &storage, nil)
 		require.Len(t, result, size)
 		require.Equal(t, 0, result[0])
 		require.Equal(t, (size-1)*2, result[size-1])

@@ -129,3 +129,13 @@ One-query cold-source correction: full functional coverage15.454s/root94.8%,
 changed lines163/165 (98.79%), lint0, focused race5.028s (count3). The matched
 three-pair released-input control reduces Search p99 from7.078 to2.163ms.
 Profiles and broader acceptance remain separate; this is a measured checkpoint.
+
+
+Final integrated validation passes all functional packages (root94.9% statement
+coverage), full race178.674s, compatible lint0 and cumulative changed executable
+lines3,694/3,796=97.31% from dd85351. The small public-batch regression is
+corrected; all18 public leaves improve versus flat0997375, and all9 production
+update-reader p99 cases improve at5M. Retained Index grows0.2838%; collected
+history does not grow after128 publications. Global compaction can require
+substantially more temporary heap with available readers; the accepted trial
+makes no universal near1x peak claim. [Exact final controls](atomic-publication-validation.md).

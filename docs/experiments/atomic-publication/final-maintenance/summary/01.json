@@ -1,0 +1,31 @@
+{
+  "case": "BenchmarkLossyPrecisionMaintenance/readers-4",
+  "versions": {
+    "finaltrial": {
+      "ns/op": 3465021021.0,
+      "changed-precision-components": 1.0,
+      "maintenance-search-calls/s": 496652.0,
+      "maintenance-search-max-us": 4270.5,
+      "maintenance-search-over20us": 3449.0,
+      "maintenance-search-p50-us": 5.119,
+      "maintenance-search-p99-us": 7.679,
+      "maintenance-search-p999-us": 60.93,
+      "precision-update-us": 3465021.0,
+      "B/op": 947321780.0,
+      "allocs/op": 11736001.0
+    },
+    "flatfinal": {
+      "ns/op": 3213991625.5,
+      "changed-precision-components": 1.0,
+      "maintenance-search-calls/s": 415.75,
+      "maintenance-search-max-us": 3203366.0,
+      "maintenance-search-over20us": 111.0,
+      "maintenance-search-p50-us": 11.004999999999999,
+      "maintenance-search-p99-us": 430.1,
+      "maintenance-search-p999-us": 3221225.0,
+      "precision-update-us": 3213991.5,
+      "B/op": 107999316.0,
+      "allocs/op": 1118779.5
+    }
+  }
+}

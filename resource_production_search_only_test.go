@@ -11,19 +11,17 @@ import (
 	"time"
 )
 
-// Three pairs be8ddaf/0842cdc, released: regular p99 6.816/6.947ms,
-// shuffled 9.175/9.437ms; shuffled nogc 8.651/8.651ms. Search gates remain open.
-// See docs/inverse-column-evidence.md for exact controls and live heap deltas.
-// M1 Max, Go1.27.3, GOMAXPROCS=4, RULEIX_RESOURCE_SIZE=5000000, -benchtime=1x.
+// Two balanced flat0997375/finaltrial pairs,5M rows,three readers,two seconds:
+// regular released p99 7.209/2.163ms; shuffled9.700/4.391ms;
+// regular kept10.355/1.934ms; shuffled29.229/3.441ms. GOGC=100,
+// GOMAXPROCS=4, M1 Max, Go1.27.3, RULEIX_RESOURCE_SIZE=5000000,1x.
+// Exact sources/commands and allocation results: docs/atomic-publication-validation.md.
 // RULEIX_RESOURCE_SHUFFLE=1 enables paired PCG(17,29) input shuffling.
-// Select one exact default/nogc/released leaf per process; each lasts two seconds.
+// Select exact default/nogc/released leaves; each reader window lasts two seconds.
 // nogc is a bounded diagnostic, not a production recommendation or memory gate.
 // released keeps normal GC and drops fixture input after index construction.
-// Primed cbe3a52/aggregate delta, 3 pairs: kept-input p99 11.010/11.272ms,
-// released 8.126/7.471ms; allocation about 4.02MB/call on both. Kept-input
-// differences remain open; see docs/ordered-aggregate-deltas.md for exact controls.
-// RULEIX_RESOURCE_PRIME_UPDATES=1 publishes 32 patch16 replacements before
-// measurement, checking the post-update layout with no concurrent writer.
+// RULEIX_RESOURCE_PRIME_UPDATES=1 publishes32 patch16 replacements before
+// measurement; the latest controls above leave this disabled.
 // RULEIX_UPSERT_PROFILE optionally profiles only the reader window; use
 // -memprofilerate=16384 and subtract alloc-before from alloc-after.
 func BenchmarkResourceProductionSearchOnly(b *testing.B) {

@@ -1,0 +1,6 @@
+--- a/search_materialization_test.go
++++ b/search_materialization_test.go
+@@ -26 +26,2 @@
+-				require.Equal(t, want, appendBitmapValues(bits, versionedVectorFrom(values), dst))
++				storage := versionedVectorFrom(values)
++				require.Equal(t, want, appendBitmapValues(bits, &storage, dst))

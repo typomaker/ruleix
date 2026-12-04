@@ -1,0 +1,14 @@
+{
+  "go": "go1.27.3 darwin/arm64",
+  "baseline_binary": "coldsource.test",
+  "candidate_binary": "borrowvalues.test",
+  "manifests": [
+    "coldsource-sources.json",
+    "borrowvalues-sources.json"
+  ],
+  "commands": [
+    "go tool objdump -s 'searchAllMatches\\[go.shape.int,go.shape.int\\]$' BINARY",
+    "go tool objdump -s 'searchAllMatches.*_test.key int;.*_test.lower int;.*_test.upper int' BINARY"
+  ],
+  "notes": "Raw instruction lines split at400, repeated TEXT header for later parts; only trailing whitespace normalized. Numeric arguments are frame allocation, not performance timings."
+}

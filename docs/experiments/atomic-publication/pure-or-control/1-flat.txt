@@ -1,0 +1,41 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkBitmapOrStrategies/Uniform/Postings4/Sequential         	   93964	      6588 ns/op	   16544 B/op	      10 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings4/FastOr             	  108385	      5394 ns/op	   16624 B/op	      11 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings4/HeapOr             	   62419	     10518 ns/op	   49976 B/op	      38 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings16/Sequential        	    2619	    235088 ns/op	   62416 B/op	      16 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings16/FastOr            	    7774	     77960 ns/op	   16624 B/op	      11 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings16/HeapOr            	    2244	    263782 ns/op	  249560 B/op	     170 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings64/Sequential        	    4401	    134995 ns/op	   60112 B/op	      18 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings64/FastOr            	   10000	     58415 ns/op	   16624 B/op	      11 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings64/HeapOr            	    1125	    530517 ns/op	  674392 B/op	     698 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings64/ParOr2            	    9018	     62762 ns/op	   33656 B/op	      27 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings64/ParOr4            	    9439	     62539 ns/op	   33656 B/op	      27 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings64/ParOr8            	    9712	     63041 ns/op	   33656 B/op	      27 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings256/Sequential       	    3552	    178763 ns/op	   61040 B/op	      21 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings256/FastOr           	    4252	    140704 ns/op	   76384 B/op	      22 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings256/HeapOr           	     643	    973639 ns/op	 1128792 B/op	    2810 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings256/ParOr2           	    8464	     70560 ns/op	   33656 B/op	      27 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings256/ParOr4           	    9325	     68505 ns/op	   33656 B/op	      27 allocs/op
+BenchmarkBitmapOrStrategies/Uniform/Postings256/ParOr8           	    8857	     68426 ns/op	   33656 B/op	      27 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings4/Sequential          	 3416580	       176.3 ns/op	     120 B/op	       8 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings4/FastOr              	 2998742	       197.2 ns/op	     200 B/op	       9 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings4/HeapOr              	  728508	       793.0 ns/op	     664 B/op	      30 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings16/Sequential         	 2062786	       290.6 ns/op	     120 B/op	       8 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings16/FastOr             	 1853868	       322.8 ns/op	     200 B/op	       9 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings16/HeapOr             	  155252	      3755 ns/op	    2872 B/op	     126 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings64/Sequential         	 1000000	       685.8 ns/op	     120 B/op	       8 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings64/FastOr             	  984062	       790.4 ns/op	     200 B/op	       9 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings64/HeapOr             	   40147	     14566 ns/op	   11704 B/op	     510 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings64/ParOr2             	  281864	      2018 ns/op	     792 B/op	      21 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings64/ParOr4             	  256466	      2296 ns/op	     792 B/op	      21 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings64/ParOr8             	  211562	      2747 ns/op	     792 B/op	      21 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings256/Sequential        	  346317	      1876 ns/op	     120 B/op	       8 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings256/FastOr            	  290100	      2364 ns/op	     200 B/op	       9 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings256/HeapOr            	   10000	     59134 ns/op	   47288 B/op	    2046 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings256/ParOr2            	  130034	      4592 ns/op	     792 B/op	      21 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings256/ParOr4            	  123024	      4890 ns/op	     792 B/op	      21 allocs/op
+BenchmarkBitmapOrStrategies/Skewed/Postings256/ParOr8            	  111996	      5340 ns/op	     792 B/op	      21 allocs/op
+PASS

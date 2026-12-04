@@ -225,7 +225,9 @@ func (ix *Index[C, ID]) Upsert(ids []ID, constraints [][]C) error {
 			delete(ix.slots, id)
 			continue
 		}
-		ix.values.set(entry.slot, id)
+		if !ix.stableIDs || ix.values.get(entry.slot) != id {
+			ix.values.set(entry.slot, id)
+		}
 		ix.slots[id] = entry.slot
 		ix.live.Add(entry.slot)
 		ix.touched.Add(entry.slot)

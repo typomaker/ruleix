@@ -1,0 +1,8 @@
+--- a/builder.go
++++ b/builder.go
+@@ -46,0 +47,2 @@
++	readValues         searchValues[ID]
++	stableIDs          bool
+@@ -75 +77 @@
+-	ix := &Index[C, ID]{root: state, mutable: true,
++	ix := &Index[C, ID]{root: state, mutable: true, values: newIndexValues[ID](), stableIDs: canReuseIDValue[ID](),

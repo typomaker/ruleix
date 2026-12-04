@@ -1,0 +1,6 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkPersistentOffsetsStorage/uint64/paged-4   	       1	 852254042 ns/op	   1048576 dictionary-data-capacity	 109051904 dictionary-data-capacity-B	   1048542 dictionary-data-length	       512.0 dictionary-node-directory-B	      3640 dictionary-node-header-B	        65.00 dictionary-nodes	    131072 dictionary-page-header-B	      4096 dictionary-pages	        80.00 dictionary-root-B	     32768 paged-offset-read-directory-B	         1.000 paged-owner-token-B	         1.000 paged-owner-tokens	 111863800 retained-map-B	219677584 B/op	   10932 allocs/op
+PASS

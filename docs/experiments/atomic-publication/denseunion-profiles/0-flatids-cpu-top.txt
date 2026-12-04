@@ -1,0 +1,47 @@
+File: flatids.test
+Type: cpu
+Time: 2026-12-04 08:45:52 MSK
+Duration: 2.50s, Total samples = 1.96s (78.33%)
+Showing nodes accounting for 1.94s, 98.98% of 1.96s total
+Showing top 40 nodes out of 185
+      flat  flat%   sum%        cum   cum%
+     0.57s 29.08% 29.08%      0.57s 29.08%  github.com/RoaringBitmap/roaring/v2.union2by2
+     0.43s 21.94% 51.02%      0.43s 21.94%  runtime.madvise
+     0.11s  5.61% 56.63%      0.31s 15.82%  runtime.pcvalue
+     0.10s  5.10% 61.73%      0.10s  5.10%  runtime.(*mspan).specialFindSplicePoint (inline)
+     0.09s  4.59% 66.33%      0.09s  4.59%  runtime.kevent
+     0.09s  4.59% 70.92%      0.11s  5.61%  runtime.step
+     0.06s  3.06% 73.98%      0.06s  3.06%  runtime.(*moduledata).textAddr
+     0.05s  2.55% 76.53%      0.05s  2.55%  github.com/RoaringBitmap/roaring/v2.localintersect2by2
+     0.04s  2.04% 78.57%      0.10s  5.10%  runtime.funcInfo.entry (inline)
+     0.03s  1.53% 80.10%      0.03s  1.53%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.03s  1.53% 81.63%      0.03s  1.53%  runtime.save_g
+     0.02s  1.02% 82.65%      0.02s  1.02%  gogo
+     0.02s  1.02% 83.67%      0.02s  1.02%  internal/runtime/atomic.(*UnsafePointer).StoreNoWB (inline)
+     0.02s  1.02% 84.69%      0.02s  1.02%  runtime.execute
+     0.02s  1.02% 85.71%      0.02s  1.02%  runtime.readvarint (inline)
+     0.02s  1.02% 86.73%      0.02s  1.02%  runtime.tryDeferToSpanScan
+     0.01s  0.51% 87.24%      0.01s  0.51%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).hasNext
+     0.01s  0.51% 87.76%      0.24s 12.24%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).collectValidatedCandidates.func1
+     0.01s  0.51% 88.27%      0.01s  0.51%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).reuseLocalPlan
+     0.01s  0.51% 88.78%      0.18s  9.18%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).storeLocalResult
+     0.01s  0.51% 89.29%      0.01s  0.51%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).estimateCardinality
+     0.01s  0.51% 89.80%      0.01s  0.51%  runtime.(*gcControllerState).releaseNextGCMarkWorker
+     0.01s  0.51% 90.31%      0.01s  0.51%  runtime.(*mLockProfile).store (inline)
+     0.01s  0.51% 90.82%      0.01s  0.51%  runtime.(*mspan).init
+     0.01s  0.51% 91.33%      0.03s  1.53%  runtime.(*sweepLocked).sweep
+     0.01s  0.51% 91.84%      0.01s  0.51%  runtime.(*unwinder).initAt
+     0.01s  0.51% 92.35%      0.13s  6.63%  runtime.(*unwinder).resolveInternal
+     0.01s  0.51% 92.86%      0.01s  0.51%  runtime.acquirem (inline)
+     0.01s  0.51% 93.37%      0.02s  1.02%  runtime.findObject
+     0.01s  0.51% 93.88%      0.01s  0.51%  runtime.findfunc
+     0.01s  0.51% 94.39%      0.01s  0.51%  runtime.freeSomeWbufs.func1
+     0.01s  0.51% 94.90%      0.01s  0.51%  runtime.funcdata (inline)
+     0.01s  0.51% 95.41%      0.02s  1.02%  runtime.gcDrainN
+     0.01s  0.51% 95.92%      0.01s  0.51%  runtime.gcShouldScheduleWorker
+     0.01s  0.51% 96.43%      0.01s  0.51%  runtime.lock2
+     0.01s  0.51% 96.94%      0.01s  0.51%  runtime.markrootSpans
+     0.01s  0.51% 97.45%      0.01s  0.51%  runtime.memclrNoHeapPointers
+     0.01s  0.51% 97.96%      0.01s  0.51%  runtime.memmove
+     0.01s  0.51% 98.47%      0.16s  8.16%  runtime.newInlineUnwinder
+     0.01s  0.51% 98.98%      0.01s  0.51%  runtime.spanHasSpecials (inline)

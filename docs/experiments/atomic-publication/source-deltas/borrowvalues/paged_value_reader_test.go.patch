@@ -1,0 +1,5 @@
+--- a/paged_value_reader_test.go
++++ b/paged_value_reader_test.go
+@@ -40 +40 @@
+-		result := appendBitmapValues(bits, values, storage[:0])
++		result := appendBitmapValues(bits, &values, storage[:0])

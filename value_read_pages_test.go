@@ -48,16 +48,16 @@ func TestReadPageMaterializationMatchesCheckedReader(t *testing.T) {
 	for i := 0; i < 9000; i++ {
 		writer.append(i * 3)
 	}
-	checked := writer.freeze()
-	cached := writer.freezeForReads()
+	checked := writer.freeze().searchValues()
+	cached := writer.freezeForReads().searchValues()
 	for _, count := range []int{0, 64, 4096, 8500} {
 		bits := roaring.New()
 		bits.AddRange(0, uint64(count))
-		want := appendBitmapValues(bits, checked, nil)
-		require.Equal(t, want, appendBitmapValues(bits, cached, nil))
-		reused := appendBitmapValues(bits, checked, make([]int, 0, count))
-		require.Equal(t, reused, appendBitmapValues(bits, cached, make([]int, 0, count)))
+		want := appendBitmapValues(bits, &checked, nil)
+		require.Equal(t, want, appendBitmapValues(bits, &cached, nil))
+		reused := appendBitmapValues(bits, &checked, make([]int, 0, count))
+		require.Equal(t, reused, appendBitmapValues(bits, &cached, make([]int, 0, count)))
 	}
 	invalid := roaring.BitmapOf(9000)
-	require.Panics(t, func() { appendBitmapValues(invalid, cached, nil) })
+	require.Panics(t, func() { appendBitmapValues(invalid, &cached, nil) })
 }

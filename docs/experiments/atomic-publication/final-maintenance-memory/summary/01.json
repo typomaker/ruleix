@@ -1,0 +1,39 @@
+{
+  "case": "BenchmarkLossyPrecisionMaintenance/readers-4",
+  "versions": {
+    "flatmemory": {
+      "ns/op": 3993173667.0,
+      "changed-precision-components": 1.0,
+      "maintenance-after-heap-B": 701828.0,
+      "maintenance-before-heap-B": 718460.0,
+      "maintenance-observed-peak-extra-B": 12257308.0,
+      "maintenance-retained-change-B": -16632.0,
+      "maintenance-search-calls/s": 308.75,
+      "maintenance-search-max-us": 3984643.5,
+      "maintenance-search-over20us": 110.0,
+      "maintenance-search-p50-us": 11.135,
+      "maintenance-search-p99-us": 290.8,
+      "maintenance-search-p999-us": 4026532.0,
+      "precision-update-us": 3993173.5,
+      "B/op": 107159632.0,
+      "allocs/op": 1117914.5
+    },
+    "finalmemory": {
+      "ns/op": 3490852083.5,
+      "changed-precision-components": 1.0,
+      "maintenance-after-heap-B": 719628.0,
+      "maintenance-before-heap-B": 734668.0,
+      "maintenance-observed-peak-extra-B": 15035136.0,
+      "maintenance-retained-change-B": -15040.0,
+      "maintenance-search-calls/s": 492543.5,
+      "maintenance-search-max-us": 3092.0,
+      "maintenance-search-over20us": 3787.5,
+      "maintenance-search-p50-us": 5.119,
+      "maintenance-search-p99-us": 7.807,
+      "maintenance-search-p999-us": 87.03999999999999,
+      "precision-update-us": 3490851.5,
+      "B/op": 946996336.0,
+      "allocs/op": 11727958.5
+    }
+  }
+}

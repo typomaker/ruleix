@@ -6,6 +6,9 @@ func (v persistentVector[T]) pointer(index uint32) *T {
 	if uint64(index) >= v.length {
 		panic("ruleix: persistent vector index out of range")
 	}
+	if v.isFlat() {
+		return &v.flatValues()[index]
+	}
 	page := v.page(index >> vectorPageBits)
 	if page == nil || int(index&(vectorPageSize-1)) >= len(page.items) {
 		return nil

@@ -252,12 +252,13 @@ func (ix *Index[C, ID]) searchBatchGroup(
 	default:
 		batchOperandMasks(root, values, rows, ids, masks, anchor, strategy, work)
 	}
+	storedIDs := ix.borrowValues()
 	matched := false
 	for i, row := range rows {
 		for mask := masks[i]; mask != 0; mask &= mask - 1 {
 			id := ids[bits.TrailingZeros64(mask)]
 			if !isExcluded(ix.exclusions, values[row], id, local.pool) {
-				found[row] = append(found[row], ix.values.get(id))
+				found[row] = append(found[row], storedIDs.get(id))
 				matched = true
 			}
 		}

@@ -23,7 +23,8 @@ func TestAppendWideBitmapValuesPreservesPrefixAndOrder(t *testing.T) {
 				}
 				dst := make([][2]int, 1, 1+spare)
 				dst[0] = prefix
-				require.Equal(t, want, appendBitmapValues(bits, versionedVectorFrom(values), dst))
+				storage := versionedVectorFrom(values).searchValues()
+				require.Equal(t, want, appendBitmapValues(bits, &storage, dst))
 				require.Equal(t, uint64(count), bits.GetCardinality())
 			})
 		}

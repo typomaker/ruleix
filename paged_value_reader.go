@@ -16,6 +16,9 @@ func (r *pagedValueReader[T]) get(index uint32) T {
 	if uint64(index) >= r.view.length {
 		panic("ruleix: paged value reader index out of range")
 	}
+	if r.view.isFlat() {
+		return r.view.flatValues()[index]
+	}
 	number := index >> vectorPageBits
 	if r.number != number {
 		r.page, r.number = r.view.page(number), number

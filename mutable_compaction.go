@@ -133,7 +133,7 @@ func (ix *Index[C, ID]) compactSlots() {
 	ix.root, ix.observedRoot = nil, nil
 	ix.exclusions, ix.observedExclusions = nil, nil
 	c := &idCompaction{slots: make([]uint32, ix.values.Len()), seen: make(map[*roaring.Bitmap]*roaring.Bitmap)}
-	var values versionedVector[ID]
+	values := newIndexValues[ID]()
 	clear(ix.slots)
 	var counts []uint32
 	if ix.trackEntries {

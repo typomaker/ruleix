@@ -12,8 +12,8 @@ func TestPooledReadPagesMaterializeAndReleaseSource(t *testing.T) {
 	for i := 0; i < 10000; i++ {
 		writer.append(i * 3)
 	}
-	checked := writer.freeze()
-	cached := writer.freezeForReads()
+	checked := writer.freeze().searchValues()
+	cached := writer.freezeForReads().searchValues()
 	pool := &bitmapPool{local: make([]localNodeCache, 1)}
 	for _, count := range []int{0, 64, 4096, 8500} {
 		for _, sparse := range []bool{false, true} {
@@ -24,16 +24,16 @@ func TestPooledReadPagesMaterializeAndReleaseSource(t *testing.T) {
 				bits.Add(9999)
 			}
 			for _, capacity := range []int{0, count} {
-				want := appendBitmapValues(bits, checked, make([]int, 0, capacity))
-				got := appendPoolBitmapValues(bits, cached, make([]int, 0, capacity), pool)
+				want := appendBitmapValues(bits, &checked, make([]int, 0, capacity))
+				got := appendPoolBitmapValues(bits, &cached, make([]int, 0, capacity), pool)
 				require.Equal(t, want, got)
 				if pool.readScratch != nil {
 					require.Equal(t, roaring.ManyIntIterator{}, pool.readScratch.iterator)
 				}
-				require.Equal(t, want, appendPoolBitmapValues(bits, checked, make([]int, 0, capacity), pool))
+				require.Equal(t, want, appendPoolBitmapValues(bits, &checked, make([]int, 0, capacity), pool))
 			}
 		}
 	}
 	invalid := roaring.BitmapOf(10000)
-	require.Panics(t, func() { appendPoolBitmapValues(invalid, cached, nil, pool) })
+	require.Panics(t, func() { appendPoolBitmapValues(invalid, &cached, nil, pool) })
 }

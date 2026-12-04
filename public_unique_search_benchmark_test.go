@@ -9,13 +9,12 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// Public one-result Search complements component dictionary controls. Select
-// RULEIX_RESOURCE_SIZE=1000000 or 5000000 and one exact leaf; use GOMAXPROCS=1
-// with benchmem, 1s per leaf, GOGC=100 and three balanced process orders.
-// Flat 0997375 / frozen recordunique, 5M keys, ns: uint64 hot 60.94/21.17,
-// stride 395.6/197.3; UUID hot 72.89/29.97, stride 420.1/397.6, all zero alloc.
-// At 1M the same four paths improve; docs/atomic-dictionary-search.md records
-// exact sources, matched controls and profiles. Other Search gates remain open.
+// Public one-result Search complements component dictionary controls.5M keys,
+// M1 Max/Go1.27.3,GOMAXPROCS=1/GOGC=100,two balanced1s process pairs:
+// flat0997375/finaltrial ns: uint64 hot60.605/21.345,stride400/203.35;
+// UUID hot72.56/29.98. All zero alloc. An initial UUID-stride +0.1% median
+// does not reproduce in three balanced exact-leaf2s pairs:418.6/406ns.
+// Exact sources, commands and samples: docs/atomic-publication-validation.md.
 // Keep construction and forced collections outside the Search timing window.
 func BenchmarkPublicUniqueSearch(b *testing.B) {
 	b.Run("uint64", func(b *testing.B) {

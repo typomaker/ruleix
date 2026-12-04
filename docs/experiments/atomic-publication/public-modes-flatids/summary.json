@@ -1,0 +1,308 @@
+{
+  "BenchmarkSyncPublicSearch/between/1": {
+    "flat": {
+      "ns/op": 11846.0,
+      "B/op": 9369.0,
+      "allocs/op": 4.0
+    },
+    "borrowvalues": {
+      "ns/op": 7964.0,
+      "B/op": 8217.0,
+      "allocs/op": 2.0
+    },
+    "flatids": {
+      "ns/op": 7780.0,
+      "B/op": 8217.0,
+      "allocs/op": 2.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/between/100": {
+    "flat": {
+      "ns/op": 4228209.0,
+      "B/op": 498584.0,
+      "allocs/op": 277.0
+    },
+    "borrowvalues": {
+      "ns/op": 3830249.0,
+      "B/op": 469777.0,
+      "allocs/op": 227.0
+    },
+    "flatids": {
+      "ns/op": 3780561.0,
+      "B/op": 469774.0,
+      "allocs/op": 227.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/between/16": {
+    "flat": {
+      "ns/op": 1555758.0,
+      "B/op": 224701.0,
+      "allocs/op": 112.0
+    },
+    "borrowvalues": {
+      "ns/op": 1502994.0,
+      "B/op": 216631.0,
+      "allocs/op": 97.0
+    },
+    "flatids": {
+      "ns/op": 1495895.0,
+      "B/op": 216626.0,
+      "allocs/op": 97.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/1": {
+    "flat": {
+      "ns/op": 12367.0,
+      "B/op": 8713.0,
+      "allocs/op": 8.0
+    },
+    "borrowvalues": {
+      "ns/op": 7041.0,
+      "B/op": 496.0,
+      "allocs/op": 6.0
+    },
+    "flatids": {
+      "ns/op": 6970.0,
+      "B/op": 496.0,
+      "allocs/op": 6.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/100": {
+    "flat": {
+      "ns/op": 4075199.0,
+      "B/op": 560371.0,
+      "allocs/op": 1492.0
+    },
+    "borrowvalues": {
+      "ns/op": 4114688.0,
+      "B/op": 560379.0,
+      "allocs/op": 1492.0
+    },
+    "flatids": {
+      "ns/op": 4127268.0,
+      "B/op": 560372.0,
+      "allocs/op": 1492.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/16": {
+    "flat": {
+      "ns/op": 1517499.0,
+      "B/op": 220066.0,
+      "allocs/op": 152.0
+    },
+    "borrowvalues": {
+      "ns/op": 1532339.0,
+      "B/op": 220067.0,
+      "allocs/op": 152.0
+    },
+    "flatids": {
+      "ns/op": 1540026.0,
+      "B/op": 220069.0,
+      "allocs/op": 152.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/1": {
+    "flat": {
+      "ns/op": 229.5,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "borrowvalues": {
+      "ns/op": 142.8,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "flatids": {
+      "ns/op": 129.2,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/100": {
+    "flat": {
+      "ns/op": 34705.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    },
+    "borrowvalues": {
+      "ns/op": 28472.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    },
+    "flatids": {
+      "ns/op": 27347.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/16": {
+    "flat": {
+      "ns/op": 6414.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    },
+    "borrowvalues": {
+      "ns/op": 5532.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    },
+    "flatids": {
+      "ns/op": 5378.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/1": {
+    "flat": {
+      "ns/op": 1187.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    },
+    "borrowvalues": {
+      "ns/op": 1119.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    },
+    "flatids": {
+      "ns/op": 1096.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/100": {
+    "flat": {
+      "ns/op": 74447.0,
+      "B/op": 36169.0,
+      "allocs/op": 312.0
+    },
+    "borrowvalues": {
+      "ns/op": 70126.0,
+      "B/op": 36170.0,
+      "allocs/op": 312.0
+    },
+    "flatids": {
+      "ns/op": 69285.0,
+      "B/op": 36170.0,
+      "allocs/op": 312.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/16": {
+    "flat": {
+      "ns/op": 16786.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    },
+    "borrowvalues": {
+      "ns/op": 16083.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    },
+    "flatids": {
+      "ns/op": 15902.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/1": {
+    "flat": {
+      "ns/op": 10070.0,
+      "B/op": 8705.0,
+      "allocs/op": 8.0
+    },
+    "borrowvalues": {
+      "ns/op": 5080.0,
+      "B/op": 488.0,
+      "allocs/op": 6.0
+    },
+    "flatids": {
+      "ns/op": 5041.0,
+      "B/op": 488.0,
+      "allocs/op": 6.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/100": {
+    "flat": {
+      "ns/op": 3704708.0,
+      "B/op": 519637.0,
+      "allocs/op": 751.0
+    },
+    "borrowvalues": {
+      "ns/op": 3736053.0,
+      "B/op": 519624.0,
+      "allocs/op": 751.0
+    },
+    "flatids": {
+      "ns/op": 3733813.0,
+      "B/op": 519637.0,
+      "allocs/op": 751.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/16": {
+    "flat": {
+      "ns/op": 1478496.0,
+      "B/op": 219377.0,
+      "allocs/op": 133.0
+    },
+    "borrowvalues": {
+      "ns/op": 1491502.0,
+      "B/op": 219378.0,
+      "allocs/op": 133.0
+    },
+    "flatids": {
+      "ns/op": 1503039.0,
+      "B/op": 219378.0,
+      "allocs/op": 133.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/1": {
+    "flat": {
+      "ns/op": 4758.0,
+      "B/op": 1152.0,
+      "allocs/op": 2.0
+    },
+    "borrowvalues": {
+      "ns/op": 605.0,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "flatids": {
+      "ns/op": 643.6,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/100": {
+    "flat": {
+      "ns/op": 462002.0,
+      "B/op": 116447.0,
+      "allocs/op": 236.0
+    },
+    "borrowvalues": {
+      "ns/op": 79665.0,
+      "B/op": 1224.0,
+      "allocs/op": 36.0
+    },
+    "flatids": {
+      "ns/op": 66827.0,
+      "B/op": 1224.0,
+      "allocs/op": 36.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/16": {
+    "flat": {
+      "ns/op": 76350.0,
+      "B/op": 19021.0,
+      "allocs/op": 51.0
+    },
+    "borrowvalues": {
+      "ns/op": 13719.0,
+      "B/op": 584.0,
+      "allocs/op": 19.0
+    },
+    "flatids": {
+      "ns/op": 12006.0,
+      "B/op": 584.0,
+      "allocs/op": 19.0
+    }
+  }
+}

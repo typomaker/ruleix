@@ -9,11 +9,12 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// First baseline: 5M rows, patch 16 observed extra peak 9,362,392 B;
-// patch 256: 24,336,408 B. Single samples, not peak bounds. Use GOMAXPROCS=4,
-// RULEIX_RESOURCE_SIZE=5000000, one exact batch and -benchtime=1x.
+// Two balanced flat0997375/finaltrial memory-only pairs,5M rows:
+// observed extra peak bytes, patches1/16/256: flat463992/812272/5672968,
+// final539736/897088/6113528. Observed samples are not peak bounds.
+// Use GOMAXPROCS=4/GOGC=100, RULEIX_RESOURCE_SIZE=5000000 and -benchtime=1x.
 // Heap sampling is a separate memory diagnostic, never a latency comparison.
-// Protocol and results: docs/resource-update-implementation.md.
+// Exact controls: docs/atomic-publication-validation.md.
 func BenchmarkResourceProductionRefreshPeak(b *testing.B) {
 	for _, size := range resourceBenchmarkSizes(b) {
 		b.Run(fmt.Sprint(size), func(b *testing.B) {

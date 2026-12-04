@@ -1,0 +1,12 @@
+--- a/paged_storage_census_validation_test.go
++++ b/paged_storage_census_validation_test.go
+@@ -5 +4,0 @@
+-	"unsafe"
+@@ -19 +18 @@
+-	require.Equal(t, uint64(2), stats["paged-id-pages"])
++	require.Equal(t, uint64(1), stats["paged-id-pages"])
+@@ -22,2 +21,2 @@
+-	require.Equal(t, uint64(2*unsafe.Sizeof((*[vectorPageSize]int)(nil))), stats["paged-id-read-directory-B"])
+-	require.Equal(t, uint64(unsafe.Sizeof([vectorPageSize]int{})), stats["paged-id-read-tail-B"])
++	require.Zero(t, stats["paged-id-read-directory-B"])
++	require.Zero(t, stats["paged-id-read-tail-B"])

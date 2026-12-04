@@ -291,6 +291,9 @@ func (r *betweenRule[T, V]) estimateSide(rule *orderedRule[T, V], v T) uint64 {
 // addSide starts with an empty destination owned by Between.
 func (r *betweenRule[T, V]) addSide(side betweenSearchSide[T, V], dst *roaring.Bitmap) {
 	if r.compact == nil {
+		if addBetweenDenseUnion(side, dst) {
+			return
+		}
 		side.rule.addMatches(side.value, dst)
 		return
 	}

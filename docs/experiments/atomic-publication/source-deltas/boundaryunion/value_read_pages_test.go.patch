@@ -1,0 +1,19 @@
+--- a/value_read_pages_test.go
++++ b/value_read_pages_test.go
+@@ -51,2 +51,2 @@
+-	checked := writer.freeze()
+-	cached := writer.freezeForReads()
++	checked := writer.freeze().searchValues()
++	cached := writer.freezeForReads().searchValues()
+@@ -56,4 +56,4 @@
+-		want := appendBitmapValues(bits, checked, nil)
+-		require.Equal(t, want, appendBitmapValues(bits, cached, nil))
+-		reused := appendBitmapValues(bits, checked, make([]int, 0, count))
+-		require.Equal(t, reused, appendBitmapValues(bits, cached, make([]int, 0, count)))
++		want := appendBitmapValues(bits, &checked, nil)
++		require.Equal(t, want, appendBitmapValues(bits, &cached, nil))
++		reused := appendBitmapValues(bits, &checked, make([]int, 0, count))
++		require.Equal(t, reused, appendBitmapValues(bits, &cached, make([]int, 0, count)))
+@@ -62 +62 @@
+-	require.Panics(t, func() { appendBitmapValues(invalid, cached, nil) })
++	require.Panics(t, func() { appendBitmapValues(invalid, &cached, nil) })

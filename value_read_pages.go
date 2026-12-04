@@ -5,6 +5,9 @@ package ruleix
 // Only a short final page may need a bounded copy; full pages remain shared.
 func (v *versionedVector[T]) freezeForReads() versionedVector[T] {
 	v.freeze()
+	if v.frozen.isFlat() {
+		return v.freeze()
+	}
 	if v.readPages != nil || v.frozen.length == 0 {
 		return v.freeze()
 	}

@@ -1,0 +1,7 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkResourceProductionSearchOnly/5000000/default-4 	       1	2004291334 ns/op	         2.000 gc-cycles	       192.2 gc-stop-total-us	1716831864 live-heap-B	   4022623 reader-B/call	       508.4 search-calls/s	     31384 search-max-us	      1019 search-over20us	      5636 search-p50-us	     11534 search-p99-us	     12845 search-p999-us	4099052760 B/op	 1267133 allocs/op
+BenchmarkResourceProductionSearchOnly/5000000/released-4         	       1	2002213542 ns/op	        13.00 gc-cycles	      1553 gc-stop-total-us	 307485008 live-heap-B	   4022691 reader-B/call	       531.9 search-calls/s	     11050 search-max-us	      1065 search-over20us	      5636 search-p50-us	      7209 search-p99-us	     10748 search-p999-us	4284165568 B/op	 1324747 allocs/op
+PASS

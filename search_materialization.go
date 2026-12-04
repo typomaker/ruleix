@@ -129,7 +129,7 @@ func buildAllExclusions[C any](
 func appendBitmapAllMatches[ID comparable](
 	rankedChildren []rankedBitmap,
 	excluded *roaring.Bitmap,
-	values versionedVector[ID],
+	values *searchValues[ID],
 	pool *bitmapPool,
 	result []ID,
 ) []ID {
@@ -169,7 +169,7 @@ func appendBitmapAllMatches[ID comparable](
 // decoding IDs in batches.
 const manyIteratorCardinalityThreshold = 4 << 10
 
-func appendBitmapValues[ID comparable](bits *roaring.Bitmap, values versionedVector[ID], result []ID) []ID {
+func appendBitmapValues[ID comparable](bits *roaring.Bitmap, values *searchValues[ID], result []ID) []ID {
 	if values.readPages != nil && !bits.IsEmpty() && uint64(bits.Maximum()) < values.frozen.length {
 		return appendReadPageValues(bits, values.readPages, result)
 	}
@@ -209,7 +209,7 @@ func appendScannedAllMatches[C any, ID comparable](
 	exclusions []exclusionRule[C],
 	excluded *roaring.Bitmap,
 	value C,
-	values versionedVector[ID],
+	values *searchValues[ID],
 	pool *bitmapPool,
 	result []ID,
 ) []ID {

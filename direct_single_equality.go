@@ -35,10 +35,10 @@ func (ix *Index[C, ID]) searchDirectEquality(value C, dst *[]ID) bool {
 	before := len(*dst)
 	if set.small != nil {
 		for _, id := range set.small {
-			*dst = append(*dst, ix.values.get(id))
+			*dst = append(*dst, ix.readValues.get(id))
 		}
 	} else {
-		*dst = append(*dst, ix.values.get(set.single))
+		*dst = append(*dst, ix.readValues.get(set.single))
 	}
 	return len(*dst) != before
 }
@@ -47,6 +47,6 @@ func (ix *Index[C, ID]) searchDirectEqualityBitmap(bits *roaring.Bitmap, dst *[]
 	context := ix.batchContext()
 	defer context.close()
 	before := len(*dst)
-	*dst = appendPoolBitmapValues(bits, ix.values, *dst, context.pool)
+	*dst = appendPoolBitmapValues(bits, ix.borrowValues(), *dst, context.pool)
 	return len(*dst) != before
 }

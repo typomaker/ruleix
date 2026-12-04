@@ -1,0 +1,35 @@
+{
+  "case": "BenchmarkResourceSyncMaintenance/5000000/no-retirement/readers-4",
+  "versions": {
+    "finaltrial": {
+      "ns/op": 50789063.0,
+      "live-IDs": 5000001.0,
+      "maintenance-gc-cycles": 0.0,
+      "maintenance-search-calls/s": 1635.5,
+      "maintenance-search-max-us": 2796.5,
+      "maintenance-search-over20us": 86.0,
+      "maintenance-search-p50-us": 1802.0,
+      "maintenance-search-p99-us": 2818.0,
+      "maintenance-search-p999-us": 2818.0,
+      "slots": 5000001.0,
+      "sync-us": 50789.0,
+      "B/op": 37330456.0,
+      "allocs/op": 31543.0
+    },
+    "flatfinal": {
+      "ns/op": 52537125.0,
+      "live-IDs": 5000001.0,
+      "maintenance-gc-cycles": 0.0,
+      "maintenance-search-calls/s": 51.334999999999994,
+      "maintenance-search-max-us": 58366.0,
+      "maintenance-search-over20us": 3.0,
+      "maintenance-search-p50-us": 59244.5,
+      "maintenance-search-p99-us": 59244.5,
+      "maintenance-search-p999-us": 59244.5,
+      "slots": 5000001.0,
+      "sync-us": 52536.5,
+      "B/op": 85298124.0,
+      "allocs/op": 13929.5
+    }
+  }
+}

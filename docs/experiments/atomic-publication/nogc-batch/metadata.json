@@ -1,0 +1,27 @@
+{
+  "diagnostic": "bounded GC-disabled control; not production configuration",
+  "env": {
+    "GOGC": "off",
+    "GOMAXPROCS": "1"
+  },
+  "args": [
+    "-test.run=^$",
+    "-test.bench=^BenchmarkSyncPublicSearch$/^(composite|lossy)$/^(16|100)$",
+    "-test.benchtime=1s",
+    "-test.benchmem"
+  ],
+  "orders": [
+    [
+      "flat",
+      "flatids"
+    ],
+    [
+      "flatids",
+      "flat"
+    ],
+    [
+      "flat",
+      "flatids"
+    ]
+  ]
+}

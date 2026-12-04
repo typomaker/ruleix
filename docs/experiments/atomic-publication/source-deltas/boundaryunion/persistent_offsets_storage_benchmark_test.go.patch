@@ -1,0 +1,8 @@
+--- a/persistent_offsets_storage_benchmark_test.go
++++ b/persistent_offsets_storage_benchmark_test.go
+@@ -12 +12,4 @@
+-// New 5M-key retained-space control: results pending.
++// Three interleaved exact-leaf pairs, native/paged retained bytes:
++// uint64 151,328,056/111,863,688; UUID 178,590,920/201,517,064.
++// UUID page backing rounding is an open memory cost; production whole-Index
++// memory is a different control. See docs/paged-storage-census.md.

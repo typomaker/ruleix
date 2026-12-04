@@ -37,7 +37,8 @@ func TestPagedSmallBitmapMaterializationHasNoScratchAllocation(t *testing.T) {
 	bits := roaring.BitmapOf(1, 255, 256, 700, 999)
 	storage := make([]int, 0, 5)
 	allocations := testing.AllocsPerRun(100, func() {
-		result := appendBitmapValues(bits, values, storage[:0])
+		readValues := values.searchValues()
+		result := appendBitmapValues(bits, &readValues, storage[:0])
 		if len(result) != 5 || result[4] != 1998 {
 			panic("incorrect paged materialization")
 		}

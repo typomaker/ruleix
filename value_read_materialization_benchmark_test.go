@@ -22,7 +22,7 @@ func BenchmarkReadPageMaterialization(b *testing.B) {
 		id[0], id[1] = byte(n), byte(n>>8)
 		writer.append(id)
 	}
-	values := writer.freezeForReads()
+	values := writer.freezeForReads().searchValues()
 	for _, size := range []int{4, 16, 64, 256, 1024, 4096} {
 		b.Run(fmt.Sprint(size), func(b *testing.B) {
 			bits := roaring.New()
@@ -31,7 +31,7 @@ func BenchmarkReadPageMaterialization(b *testing.B) {
 			}
 			for _, mode := range []string{"pooled", "iterate"} {
 				b.Run(mode, func(b *testing.B) {
-					benchmarkReadPageMode(b, values, bits, size, mode)
+					benchmarkReadPageMode(b, &values, bits, size, mode)
 				})
 			}
 		})
@@ -39,7 +39,7 @@ func BenchmarkReadPageMaterialization(b *testing.B) {
 }
 
 func benchmarkReadPageMode(
-	b *testing.B, values versionedVector[[16]byte], bits *roaring.Bitmap, size int, mode string,
+	b *testing.B, values *searchValues[[16]byte], bits *roaring.Bitmap, size int, mode string,
 ) {
 	result := make([][16]byte, 0, size)
 	pool := &bitmapPool{local: make([]localNodeCache, 1)}

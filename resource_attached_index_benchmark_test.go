@@ -9,14 +9,14 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// Three interleaved flat0997375/adaptiveoffsets pairs, regular retained Index:
-// 307,146,712/308,020,712 B (+0.2846%); initial fill10.015/10.116s,
-// 5,769,432,392/5,424,825,768 B allocated. Fill includes Build,Upsert and Sync;
-// it does not measure empty Build alone. Fill-time cause remains unestablished.
-// M1 Max, Go1.27.3, GOMAXPROCS=4, GOGC=100, default GOMEMLIMIT,
+// Two balanced flat0997375/finaltrial pairs, regular retained Index:
+// 307,144,108/308,015,640 B (+0.2838%); initial fill9.945/10.517s,
+// 5,769,432,376/5,424,863,872 B allocated. Fill includes Build,Upsert and Sync;
+// it does not measure empty Build alone. Matched load profiles are separate.
+// M1 Max, Go1.27.3, GOMAXPROCS=4/GOGC=100, default GOMEMLIMIT,
 // RULEIX_RESOURCE_SIZE=5000000, one regular leaf, -benchtime=1x.
 // Input remains alive; two GCs precede each delta. Census runs after heap sampling.
-// See docs/paged-storage-census.md for exact controls and structural capacity.
+// Exact controls: docs/atomic-publication-validation.md and paged-storage-census.md.
 func BenchmarkResourceAttachedIndex(b *testing.B) {
 	for _, size := range resourceBenchmarkSizes(b) {
 		b.Run(fmt.Sprint(size), func(b *testing.B) {

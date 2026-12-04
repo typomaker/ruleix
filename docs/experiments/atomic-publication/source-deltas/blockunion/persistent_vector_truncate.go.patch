@@ -1,0 +1,7 @@
+--- a/persistent_vector_truncate.go
++++ b/persistent_vector_truncate.go
+@@ -8,0 +9,4 @@
++		return
++	}
++	if e.view.isFlat() {
++		e.truncateFlat(length)

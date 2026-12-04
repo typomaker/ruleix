@@ -1,0 +1,7 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkLossyPrecisionMaintenance/isolated-4         	       1	3967055500 ns/op	         1.000 changed-precision-components	    696416 maintenance-after-heap-B	    713632 maintenance-before-heap-B	  10411008 maintenance-observed-peak-extra-B	    -17216 maintenance-retained-change-B	   3967055 precision-update-us	95123080 B/op	 1107370 allocs/op
+BenchmarkLossyPrecisionMaintenance/readers-4          	       1	3980739375 ns/op	         1.000 changed-precision-components	    704952 maintenance-after-heap-B	    721656 maintenance-before-heap-B	  12193896 maintenance-observed-peak-extra-B	    -16704 maintenance-retained-change-B	       321.2 maintenance-search-calls/s	   3971751 maintenance-search-max-us	       111.0 maintenance-search-over20us	        11.52 maintenance-search-p50-us	       303.1 maintenance-search-p99-us	   4026532 maintenance-search-p999-us	   3980739 precision-update-us	107569488 B/op	 1118246 allocs/op
+PASS

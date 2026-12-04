@@ -117,7 +117,7 @@ func appendCandidateMaskMatches[T any, ID comparable](
 	r *allRule[T],
 	v T,
 	pool *bitmapPool,
-	values versionedVector[ID],
+	values *searchValues[ID],
 	dst *[]ID,
 ) bool {
 	m := pool.candidateMask
@@ -158,7 +158,7 @@ func appendNarrowCandidateMaskMatches[T any, ID comparable](
 	v T,
 	m *localCandidateMask,
 	state *localAllIntersection,
-	values versionedVector[ID],
+	values *searchValues[ID],
 	dst *[]ID,
 ) bool {
 	posting := r.children[m.first].(candidateMaskSource[T]).candidateMaskPosting(v)

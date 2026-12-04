@@ -1,5 +1,8 @@
 # Atomic publication: public API pilot
 
+Latest integrated outcome: [final validation](atomic-publication-validation.md).
+Earlier adverse checkpoints below are preserved with their exact sources.
+
 This is an investigation checkpoint, not performance acceptance. Raw normal
 benchmark results, source manifests, run settings and matched profile summaries
 are under [experiments/atomic-publication](experiments/atomic-publication/).

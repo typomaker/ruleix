@@ -1,0 +1,8 @@
+--- a/value_read_materialization_benchmark_test.go
++++ b/value_read_materialization_benchmark_test.go
+@@ -34 +34 @@
+-					benchmarkReadPageMode(b, values, bits, size, mode)
++					benchmarkReadPageMode(b, &values, bits, size, mode)
+@@ -42 +42 @@
+-	b *testing.B, values versionedVector[[16]byte], bits *roaring.Bitmap, size int, mode string,
++	b *testing.B, values *versionedVector[[16]byte], bits *roaring.Bitmap, size int, mode string,

@@ -33,7 +33,8 @@ func TestColdAllSourceUsesReadyPostingWithoutMaterializingEstimatedOperand(t *te
 	pool := newLocalBitmapPool(1)
 	pool.singleQuery = true
 	found := []int{-1}
-	searchAllMatches(root, versionedVectorFrom(values), pool, nil, 0, &found, nil)
+	storage := versionedVectorFrom(values).searchValues()
+	searchAllMatches(root, &storage, pool, nil, 0, &found, nil)
 	require.Equal(t, append([]int{-1}, values[:90]...), found)
 	require.Zero(t, narrow.searchCalls)
 	require.Equal(t, 1, narrow.filters)

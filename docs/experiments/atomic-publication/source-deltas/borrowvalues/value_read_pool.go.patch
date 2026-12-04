@@ -1,0 +1,5 @@
+--- a/value_read_pool.go
++++ b/value_read_pool.go
+@@ -13 +13 @@
+-	bits *roaring.Bitmap, values versionedVector[ID], result []ID, pool *bitmapPool,
++	bits *roaring.Bitmap, values *versionedVector[ID], result []ID, pool *bitmapPool,
