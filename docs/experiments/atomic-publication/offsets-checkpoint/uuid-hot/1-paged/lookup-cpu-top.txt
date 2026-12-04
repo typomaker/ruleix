@@ -1,0 +1,24 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:17:36 MSK
+Duration: 10.44s, Total samples = 8.87s (84.98%)
+Active filters:
+   focus=benchmarkOffsetsLookupWindow
+Showing nodes accounting for 3.02s, 34.05% of 8.87s total
+      flat  flat%   sum%        cum   cum%
+     0.59s  6.65%  6.65%      1.58s 17.81%  github.com/typomaker/ruleix.persistentOffsets[go.shape.[16]uint8].find
+     0.43s  4.85% 11.50%      0.94s 10.60%  github.com/typomaker/ruleix.persistentOffsets[go.shape.[16]uint8].group (inline)
+     0.36s  4.06% 15.56%      2.69s 30.33%  github.com/typomaker/ruleix.persistentOffsets[go.shape.[16]uint8].Get
+     0.33s  3.72% 19.28%      3.02s 34.05%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.[16]uint8]
+     0.26s  2.93% 22.21%      0.26s  2.93%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }].page (inline)
+     0.25s  2.82% 25.03%      0.51s  5.75%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }].pointer
+     0.23s  2.59% 27.62%      0.36s  4.06%  internal/runtime/maps.MemHash
+     0.18s  2.03% 29.65%      0.54s  6.09%  runtime.memhash128
+     0.15s  1.69% 31.34%      0.69s  7.78%  hash/maphash.comparableHash[go.shape.[16]uint8]
+     0.13s  1.47% 32.81%      0.13s  1.47%  internal/runtime/maps.memHashAES
+     0.06s  0.68% 33.48%      0.75s  8.46%  hash/maphash.Comparable[go.shape.[16]uint8] (inline)
+     0.05s  0.56% 34.05%      0.05s  0.56%  github.com/typomaker/ruleix.offsetByteMatches (inline)
+         0     0% 34.05%      3.02s 34.05%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.[16]uint8].func1.1
+         0     0% 34.05%      0.36s  4.06%  runtime.memhash (inline)
+         0     0% 34.05%      3.02s 34.05%  testing.(*B).launch
+         0     0% 34.05%      3.02s 34.05%  testing.(*B).runN

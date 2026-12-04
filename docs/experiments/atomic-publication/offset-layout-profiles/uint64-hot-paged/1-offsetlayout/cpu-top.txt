@@ -1,0 +1,43 @@
+File: offsetlayout.test
+Type: cpu
+Time: 2026-12-04 04:43:49 MSK
+Duration: 9.52s, Total samples = 8.19s (86.02%)
+Showing nodes accounting for 7.86s, 95.97% of 8.19s total
+Dropped 47 nodes (cum <= 0.04s)
+Showing top 35 nodes out of 36
+      flat  flat%   sum%        cum   cum%
+     1.55s 18.93% 18.93%      2.29s 27.96%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.uint64]).find
+     1.28s 15.63% 34.55%      4.27s 52.14%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.uint64]).Set
+     1.06s 12.94% 47.50%      1.51s 18.44%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.quartets [4]github.com/typomaker/ruleix.offsetQuartet[go.shape.uint64] }]).Set
+     0.59s  7.20% 54.70%      0.59s  7.20%  github.com/typomaker/ruleix.(*offsetGroup[go.shape.uint64]).firstControl (inline)
+     0.54s  6.59% 61.29%      0.54s  6.59%  runtime.madvise
+     0.52s  6.35% 67.64%      2.81s 34.31%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.uint64]
+     0.42s  5.13% 72.77%      0.42s  5.13%  runtime.pthread_cond_signal
+     0.37s  4.52% 77.29%      2.29s 27.96%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.uint64]).Get
+     0.29s  3.54% 80.83%      0.32s  3.91%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.quartets [4]github.com/typomaker/ruleix.offsetQuartet[go.shape.uint64] }]).editPage
+     0.20s  2.44% 83.27%      0.78s  9.52%  hash/maphash.comparableHash[go.shape.uint64]
+     0.20s  2.44% 85.71%      0.37s  4.52%  internal/runtime/maps.MemHash64
+     0.17s  2.08% 87.79%      0.95s 11.60%  hash/maphash.Comparable[go.shape.uint64] (inline)
+     0.17s  2.08% 89.87%      0.17s  2.08%  internal/runtime/maps.memHash64AES
+     0.15s  1.83% 91.70%      0.58s  7.08%  runtime.memhash64
+     0.10s  1.22% 92.92%      0.10s  1.22%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.quartets [4]github.com/typomaker/ruleix.offsetQuartet[go.shape.uint64] }]).requireOpen (inline)
+     0.07s  0.85% 93.77%      0.07s  0.85%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.uint64]).current (inline)
+     0.07s  0.85% 94.63%      0.12s  1.47%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.uint64]).group (inline)
+     0.06s  0.73% 95.36%      0.06s  0.73%  runtime.readUnaligned64 (inline)
+     0.02s  0.24% 95.60%      7.14s 87.18%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.uint64].func1.1
+     0.02s  0.24% 95.85%      0.05s  0.61%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.quartets [4]github.com/typomaker/ruleix.offsetQuartet[go.shape.uint64] }].pointer
+     0.01s  0.12% 95.97%      0.43s  5.25%  runtime.semawakeup
+         0     0% 95.97%      0.51s  6.23%  runtime.(*mheap).alloc.func1
+         0     0% 95.97%      0.51s  6.23%  runtime.(*mheap).allocSpan
+         0     0% 95.97%      0.45s  5.49%  runtime.gopreempt_m (inline)
+         0     0% 95.97%      0.48s  5.86%  runtime.goschedImpl
+         0     0% 95.97%      0.45s  5.49%  runtime.morestack
+         0     0% 95.97%      0.45s  5.49%  runtime.newstack
+         0     0% 95.97%      0.43s  5.25%  runtime.notewakeup
+         0     0% 95.97%      0.45s  5.49%  runtime.startm
+         0     0% 95.97%      0.50s  6.11%  runtime.sysUsed (inline)
+         0     0% 95.97%      0.50s  6.11%  runtime.sysUsedOS (inline)
+         0     0% 95.97%      0.57s  6.96%  runtime.systemstack
+         0     0% 95.97%      0.46s  5.62%  runtime.wakep
+         0     0% 95.97%      6.36s 77.66%  testing.(*B).launch
+         0     0% 95.97%      0.78s  9.52%  testing.(*B).run1.func1

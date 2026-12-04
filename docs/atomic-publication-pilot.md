@@ -152,3 +152,44 @@ The zero-context format avoids whitespace artifacts when storing Go patches in
 Git. Check every source against its manifest before building. The committed
 materializer adds only formatting and benchmark-comment changes to the frozen
 pooled source; future timing controls must freeze their own exact build again.
+
+A further balanced three-version series (flat/locked/pooled, pooled/flat/locked,
+locked/pooled/flat, 1s per composite/16 and lossy/16 leaf) gives respectively
+1.526/1.542/1.527 ms and 1.490/1.509/1.493 ms. Pooled differences from flat shrink
+to +0.06% and +0.24%. Thus the earlier +2.45% lossy signal is not stable across
+comparable series. This does not establish a cause or reject the experiment;
+the small signal and standalone dictionary/unique-key controls remain open.
+
+## Committed checkpoint at 5M constraints
+
+Repeat the original production protocol with exact committed 88990cd versus
+flat 0997375 and initial atomic 17aaa23. Three balanced orders
+flat/atomic/checkpoint, checkpoint/flat/atomic, atomic/checkpoint/flat; 1000 updates
+at 25ms arrival spacing, three readers, patch16 changed, input kept, GOMAXPROCS=4,
+GOGC=100, default GOMEMLIMIT. Source manifests, SHA256 binaries, exact commands,
+metrics and raw logs are in `public-checkpoint-patch16`.
+
+| Median across processes | Flat | Atomic 17aaa23 | Checkpoint 88990cd |
+| --- | ---: | ---: | ---: |
+| Search p50, ms | 5.767 | 5.767 | 5.767 |
+| Search p99, ms | 20.447 | 8.651 | 8.651 |
+| Search p999, ms | 31.457 | 19.923 | 16.777 |
+| Run maximum Search, ms | 35.577 | 32.534 | 36.351 |
+| Search calls/s | 487.5 | 506.0 | 511.1 |
+| Upsert p50 under readers, ms | 5.374 | 1.049 | 1.245 |
+| Upsert p99 under readers, ms | 12.321 | 28.836 | 30.409 |
+
+Checkpoint Search p99 improves 57.7% and throughput 4.8% with equal p50. The
+median run maximum does not improve; rare pauses remain. One flat run reaches
+52.607ms, while checkpoint runs reach 35.316–36.372ms; these maxima do not prove
+a tail ceiling. Upsert p99 worsens substantially despite the better median.
+Total GC stop time is only 3.297/2.871/2.804ms over each roughly 25-second window
+(flat/atomic/checkpoint medians), so it must not be equated to an individual
+30ms writer delay. Concurrent GC/assist and scheduler effects require attribution;
+no specific cause is established by cycle counts or total pause counters.
+
+Concurrent allocation traffic is approximately 2 GB/s in all variants, mostly
+reader work; it is not isolated Upsert allocation. Fixture heap includes input,
+so still does not establish retained-index or shared-version memory cost. Isolated
+writer, released-input, detailed paged capacities, longer idle controls, remaining
+patch sizes/operations and standalone unique-key paths remain required.

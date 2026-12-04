@@ -1,0 +1,8 @@
+--- a/read_view_index.go
++++ b/read_view_index.go
+@@ -25 +25 @@
+-	return &Index[C, ID]{
++	view := &Index[C, ID]{
+@@ -31,0 +32,2 @@
++	view.bindDirectEquality()
++	return view

@@ -1,0 +1,24 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:27:45 MSK
+Duration: 9.83s, Total samples = 8.49s (86.40%)
+Active filters:
+   focus=benchmarkOffsetsLookupWindow
+Showing nodes accounting for 3.19s, 37.57% of 8.49s total
+      flat  flat%   sum%        cum   cum%
+     0.77s  9.07%  9.07%      3.19s 37.57%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.uint64]
+     0.77s  9.07% 18.14%      1.59s 18.73%  github.com/typomaker/ruleix.persistentOffsets[go.shape.uint64].find
+     0.40s  4.71% 22.85%      0.79s  9.31%  github.com/typomaker/ruleix.persistentOffsets[go.shape.uint64].group (inline)
+     0.28s  3.30% 26.15%      2.42s 28.50%  github.com/typomaker/ruleix.persistentOffsets[go.shape.uint64].Get
+     0.24s  2.83% 28.98%      0.39s  4.59%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.uint64; github.com/typomaker/ruleix.offsets [16]uint32 }].pointer
+     0.21s  2.47% 31.45%      0.29s  3.42%  internal/runtime/maps.MemHash64
+     0.17s  2.00% 33.45%      0.51s  6.01%  hash/maphash.comparableHash[go.shape.uint64]
+     0.15s  1.77% 35.22%      0.15s  1.77%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.uint64; github.com/typomaker/ruleix.offsets [16]uint32 }].page (inline)
+     0.08s  0.94% 36.16%      0.08s  0.94%  internal/runtime/maps.memHash64AES
+     0.04s  0.47% 36.63%      0.55s  6.48%  hash/maphash.Comparable[go.shape.uint64] (inline)
+     0.03s  0.35% 36.98%      0.03s  0.35%  github.com/typomaker/ruleix.offsetByteMatches (inline)
+     0.03s  0.35% 37.34%      0.34s  4.00%  runtime.memhash64
+     0.02s  0.24% 37.57%      0.02s  0.24%  runtime.readUnaligned64 (inline)
+         0     0% 37.57%      3.19s 37.57%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.uint64].func1.1
+         0     0% 37.57%      3.19s 37.57%  testing.(*B).launch
+         0     0% 37.57%      3.19s 37.57%  testing.(*B).runN

@@ -6,25 +6,32 @@ import (
 )
 
 const (
-	offsetGroupSlots = 16
-	offsetGroupLoad  = 14
+	offsetGroupSlots = 8
+	offsetGroupLoad  = 7
 	offsetDeleted    = 255
 )
 
 // Keys occur only in group pages; the directory contains no duplicate key map.
 // Frozen groups and their directory paths are shared between read versions.
 type persistentOffsets[K comparable] struct {
-	groups  persistentVector[offsetGroup[K]]
-	seed    maphash.Seed
-	count   uint64
-	deleted uint64
-	mask    uint32
+	groups    persistentVector[offsetGroup[K]]
+	seed      maphash.Seed
+	count     uint64
+	deleted   uint64
+	mask      uint32
+	readPages []*[vectorPageSize]offsetGroup[K]
 }
 
 type offsetGroup[K comparable] struct {
-	control [2]uint64
-	keys    [offsetGroupSlots]K
-	offsets [offsetGroupSlots]uint32
+	control  [1]uint64
+	quartets [offsetGroupSlots / 4]offsetQuartet[K]
+}
+
+// Four keys share offsets without per-entry alignment padding, including odd-sized keys.
+// This keeps a successful key and its offset closer without growing the group.
+type offsetQuartet[K comparable] struct {
+	keys    [4]K
+	offsets [4]uint32
 }
 
 type offsetPosition struct {
@@ -36,7 +43,7 @@ type offsetPosition struct {
 
 func (v persistentOffsets[K]) Len() uint64 { return v.count }
 
-func (v persistentOffsets[K]) Get(key K) (uint32, bool) {
+func (v *persistentOffsets[K]) Get(key K) (uint32, bool) {
 	if v.count == 0 {
 		return 0, false
 	}
@@ -44,33 +51,36 @@ func (v persistentOffsets[K]) Get(key K) (uint32, bool) {
 	return position.offset, position.found
 }
 
-func (v persistentOffsets[K]) group(number uint32) *offsetGroup[K] {
+func (v *persistentOffsets[K]) group(number uint32) *offsetGroup[K] {
 	if uint64(number) >= v.groups.length {
 		return nil
 	}
 	return v.groups.pointer(number)
 }
 
-func (v persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPosition {
+func (v *persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPosition {
 	number := uint32(hash>>7) & v.mask
 	tag := uint8(hash&127) + 1
 	var deleted offsetPosition
 	seenDeleted := false
 	for step := uint32(1); ; step++ {
-		group := v.group(number)
+		var group *offsetGroup[K]
+		if v.readPages != nil && uint64(number) < v.groups.length {
+			group = &v.readPages[number>>vectorPageBits][uint8(number)]
+		} else {
+			group = v.group(number)
+		}
 		if group == nil {
-			if seenDeleted {
-				return deleted
-			}
-			return offsetPosition{group: number}
+			return offsetVacancy(number, 0, deleted, seenDeleted)
 		}
 		for word, control := range group.control {
 			matches := offsetByteMatches(control, tag)
 			for matches != 0 {
 				byteIndex := uint8(bits.TrailingZeros64(matches) / 8)
 				slot := uint8(word*8) + byteIndex
-				if uint8(control>>(byteIndex*8)) == tag && group.keys[slot] == key {
-					return offsetPosition{group: number, slot: slot, found: true, offset: group.offsets[slot]}
+				quartet := &group.quartets[slot/4]
+				if uint8(control>>(byteIndex*8)) == tag && quartet.keys[slot%4] == key {
+					return offsetPosition{group: number, slot: slot, found: true, offset: quartet.offsets[slot%4]}
 				}
 				matches &= matches - 1
 			}
@@ -81,10 +91,7 @@ func (v persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPositi
 			}
 		}
 		if slot, found := group.firstControl(0); found {
-			if seenDeleted {
-				return deleted
-			}
-			return offsetPosition{group: number, slot: slot}
+			return offsetVacancy(number, slot, deleted, seenDeleted)
 		}
 		number = (number + step) & v.mask
 	}
@@ -132,10 +139,18 @@ func (v persistentOffsets[K]) Range(visit func(K, uint32) bool) {
 		}
 		for slot := range uint8(offsetGroupSlots) {
 			if control := group.controlAt(slot); control != 0 && control != offsetDeleted {
-				if !visit(group.keys[slot], group.offsets[slot]) {
+				quartet := &group.quartets[slot/4]
+				if !visit(quartet.keys[slot%4], quartet.offsets[slot%4]) {
 					return
 				}
 			}
 		}
 	}
+}
+
+func offsetVacancy(group uint32, slot uint8, deleted offsetPosition, seenDeleted bool) offsetPosition {
+	if seenDeleted {
+		return deleted
+	}
+	return offsetPosition{group: group, slot: slot}
 }

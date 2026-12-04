@@ -1,0 +1,9 @@
+--- a/equality_index.go
++++ b/equality_index.go
+@@ -139 +139,5 @@
+-	return equalityIndex[V]{offsets: i.offsets.readonly(), sets: i.sets.freeze(),
++	sets := i.sets.freeze()
++	if sets.Len() >= 4096 {
++		sets = sets.freezeForReads()
++	}
++	return equalityIndex[V]{offsets: i.offsets.readonly(), sets: sets,

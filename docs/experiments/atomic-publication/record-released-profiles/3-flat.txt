@@ -1,0 +1,6 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkResourceProductionContention/5000000/256/unchanged/readers-4         	    1000	  24978166 ns/op	       160.0 busy-gc-cycles	     18546 busy-gc-stop-total-us	       492.6 busy-search-calls/s	     33241 busy-search-max-us	     12304 busy-search-over20us	      6029 busy-search-p50-us	      7733 busy-search-p99-us	     10748 busy-search-p999-us	 308860120 fixture-live-heap-B	       503.7 idle-search-calls/s	      6327 idle-search-max-us	        51.00 idle-search-over20us	      5898 idle-search-p50-us	      6423 idle-search-p99-us	      6423 idle-search-p999-us	        40.03 updates/s	      6849 upsert-max-us	      1147 upsert-p50-us	      2621 upsert-p99-us	49996578 B/op	   17016 allocs/op
+PASS

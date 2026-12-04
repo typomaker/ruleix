@@ -1,0 +1,121 @@
+{
+  "env": {
+    "GOMAXPROCS": "1",
+    "GOGC": "100",
+    "GOMEMLIMIT": null
+  },
+  "runs": [
+    {
+      "stem": "composite-100-0-flat",
+      "command": [
+        "/tmp/ruleix-atomic-trial/flat.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkSyncPublicSearch$/^composite$/^100$",
+        "-test.benchtime=5s",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/composite-100-0-flat.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/composite-100-0-flat.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "eb58d35e49c204d61f2169cd02094307a17196c8e735f26d78baee3d4982cc98"
+    },
+    {
+      "stem": "composite-100-1-recordunique",
+      "command": [
+        "/tmp/ruleix-atomic-trial/recordunique.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkSyncPublicSearch$/^composite$/^100$",
+        "-test.benchtime=5s",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/composite-100-1-recordunique.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/composite-100-1-recordunique.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "790919fb2751ffad0971edbca865bb65c1b1711076b00734b065f735f0780ba2"
+    },
+    {
+      "stem": "composite-100-2-recordunique",
+      "command": [
+        "/tmp/ruleix-atomic-trial/recordunique.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkSyncPublicSearch$/^composite$/^100$",
+        "-test.benchtime=5s",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/composite-100-2-recordunique.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/composite-100-2-recordunique.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "790919fb2751ffad0971edbca865bb65c1b1711076b00734b065f735f0780ba2"
+    },
+    {
+      "stem": "composite-100-3-flat",
+      "command": [
+        "/tmp/ruleix-atomic-trial/flat.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkSyncPublicSearch$/^composite$/^100$",
+        "-test.benchtime=5s",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/composite-100-3-flat.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/composite-100-3-flat.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "eb58d35e49c204d61f2169cd02094307a17196c8e735f26d78baee3d4982cc98"
+    },
+    {
+      "stem": "lossy-16-0-flat",
+      "command": [
+        "/tmp/ruleix-atomic-trial/flat.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkSyncPublicSearch$/^lossy$/^16$",
+        "-test.benchtime=5s",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/lossy-16-0-flat.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/lossy-16-0-flat.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "eb58d35e49c204d61f2169cd02094307a17196c8e735f26d78baee3d4982cc98"
+    },
+    {
+      "stem": "lossy-16-1-recordunique",
+      "command": [
+        "/tmp/ruleix-atomic-trial/recordunique.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkSyncPublicSearch$/^lossy$/^16$",
+        "-test.benchtime=5s",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/lossy-16-1-recordunique.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/lossy-16-1-recordunique.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "790919fb2751ffad0971edbca865bb65c1b1711076b00734b065f735f0780ba2"
+    },
+    {
+      "stem": "lossy-16-2-recordunique",
+      "command": [
+        "/tmp/ruleix-atomic-trial/recordunique.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkSyncPublicSearch$/^lossy$/^16$",
+        "-test.benchtime=5s",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/lossy-16-2-recordunique.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/lossy-16-2-recordunique.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "790919fb2751ffad0971edbca865bb65c1b1711076b00734b065f735f0780ba2"
+    },
+    {
+      "stem": "lossy-16-3-flat",
+      "command": [
+        "/tmp/ruleix-atomic-trial/flat.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkSyncPublicSearch$/^lossy$/^16$",
+        "-test.benchtime=5s",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/lossy-16-3-flat.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-mode-profiles/lossy-16-3-flat.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "eb58d35e49c204d61f2169cd02094307a17196c8e735f26d78baee3d4982cc98"
+    }
+  ]
+}

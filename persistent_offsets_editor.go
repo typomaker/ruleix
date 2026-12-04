@@ -12,6 +12,7 @@ func (v persistentOffsets[K]) Edit() *offsetsEditor[K] {
 	if v.count == 0 {
 		v = persistentOffsets[K]{seed: maphash.MakeSeed()}
 	}
+	v.readPages = nil
 	return &offsetsEditor[K]{view: v, groups: v.groups.Edit()}
 }
 
@@ -30,10 +31,13 @@ func (e *offsetsEditor[K]) current() persistentOffsets[K] {
 func (e *offsetsEditor[K]) Freeze() persistentOffsets[K] {
 	e.requireOpen()
 	e.compact()
+	e.prepareReadStorage()
 	view := e.view
 	view.groups = e.groups.Freeze()
 	if view.count == 0 {
 		view = persistentOffsets[K]{}
+	} else {
+		view.prepareReadPages()
 	}
 	e.view, e.groups, e.closed = persistentOffsets[K]{}, nil, true
 	return view
@@ -63,7 +67,8 @@ func (e *offsetsEditor[K]) Set(key K, offset uint32) {
 			e.view.deleted--
 		}
 	}
-	group.keys[position.slot], group.offsets[position.slot] = key, offset
+	quartet := &group.quartets[position.slot/4]
+	quartet.keys[position.slot%4], quartet.offsets[position.slot%4] = key, offset
 	group.setControl(position.slot, uint8(hash&127)+1)
 	e.groups.Set(position.group, group)
 }
@@ -80,7 +85,8 @@ func (e *offsetsEditor[K]) Delete(key K) bool {
 	}
 	group := *view.group(position.group)
 	var zero K
-	group.keys[position.slot], group.offsets[position.slot] = zero, 0
+	quartet := &group.quartets[position.slot/4]
+	quartet.keys[position.slot%4], quartet.offsets[position.slot%4] = zero, 0
 	group.setControl(position.slot, offsetDeleted)
 	e.groups.Set(position.group, group)
 	e.view.count--

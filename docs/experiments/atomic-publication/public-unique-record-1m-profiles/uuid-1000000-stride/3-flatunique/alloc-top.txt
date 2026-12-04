@@ -1,0 +1,36 @@
+File: flatunique.test
+Type: alloc_space
+Time: 2026-12-04 05:58:17 MSK
+Showing nodes accounting for 1601.16MB, 99.37% of 1611.26MB total
+Dropped 76 nodes (cum <= 8.06MB)
+      flat  flat%   sum%        cum   cum%
+  741.66MB 46.03% 46.03%   741.66MB 46.03%  github.com/typomaker/ruleix.planResolvedEqualityMutation[go.shape.[16]uint8]
+  343.07MB 21.29% 67.32%   343.07MB 21.29%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).add
+  283.67MB 17.61% 84.93%  1025.33MB 63.64%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).prepareMutation
+   93.69MB  5.81% 90.74%    93.69MB  5.81%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).planUpsert
+   57.31MB  3.56% 94.30%  1566.92MB 97.25%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).Upsert
+   41.98MB  2.61% 96.90%  1608.90MB 99.85%  github.com/typomaker/ruleix_test.buildPublicUniqueIndex[go.shape.[16]uint8]
+   39.75MB  2.47% 99.37%    39.75MB  2.47%  github.com/typomaker/ruleix.(*membershipStream).add
+    0.04MB 0.0022% 99.37%    41.33MB  2.57%  github.com/typomaker/ruleix.buildMembershipColumn
+         0     0% 99.37%    41.33MB  2.57%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).finishWriterPublication
+         0     0% 99.37%    41.33MB  2.57%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).inverseAfterUpsert.func1
+         0     0% 99.37%    41.33MB  2.57%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).maintainInverse
+         0     0% 99.37%    41.33MB  2.57%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).rebuildInverse
+         0     0% 99.37%    41.33MB  2.57%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).rebuildInverse.func1
+         0     0% 99.37%    41.33MB  2.57%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).membershipComponents
+         0     0% 99.37%    39.75MB  2.47%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).membershipComponents.func1
+         0     0% 99.37%   343.07MB 21.29%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).prepareMutation.func4
+         0     0% 99.37%   343.07MB 21.29%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).assign
+         0     0% 99.37%  1025.33MB 63.64%  github.com/typomaker/ruleix.(*indexMutation[go.shape.[16]uint8]).prepare
+         0     0% 99.37%  1025.33MB 63.64%  github.com/typomaker/ruleix.(*indexMutation[go.shape.[16]uint8]).prepare.func1
+         0     0% 99.37%   343.07MB 21.29%  github.com/typomaker/ruleix.(*indexMutation[go.shape.[16]uint8]).visit
+         0     0% 99.37%    39.75MB  2.47%  github.com/typomaker/ruleix.emitEqualityMemberships[go.shape.[16]uint8]
+         0     0% 99.37%   343.07MB 21.29%  github.com/typomaker/ruleix.equalityMutationPlan[go.shape.[16]uint8].apply
+         0     0% 99.37%   741.66MB 46.03%  github.com/typomaker/ruleix.planSelectedEqualityMutation[go.shape.[16]uint8]
+         0     0% 99.37%    41.33MB  2.57%  github.com/typomaker/ruleix.visitMembershipComponents[go.shape.[16]uint8]
+         0     0% 99.37%    41.33MB  2.57%  github.com/typomaker/ruleix.visitMembershipComponents[go.shape.[16]uint8].func1
+         0     0% 99.37%  1066.66MB 66.20%  github.com/typomaker/ruleix.visitPostingOwners[go.shape.[16]uint8]
+         0     0% 99.37%  1066.66MB 66.20%  github.com/typomaker/ruleix.visitPostingOwners[go.shape.[16]uint8].func1
+         0     0% 99.37%  1608.97MB 99.86%  github.com/typomaker/ruleix_test.benchmarkPublicUniqueSearch[go.shape.[16]uint8].func1
+         0     0% 99.37%  1608.99MB 99.86%  testing.(*B).run1.func1
+         0     0% 99.37%  1609.01MB 99.86%  testing.(*B).runN

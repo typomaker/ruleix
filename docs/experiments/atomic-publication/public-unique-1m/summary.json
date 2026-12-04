@@ -1,0 +1,70 @@
+{
+  "BenchmarkPublicUniqueSearch/uint64/1000000/hot": {
+    "flatunique": {
+      "ns/op": 60.63,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "checkpointunique": {
+      "ns/op": 67.83,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "offsetsmall": {
+      "ns/op": 60.83,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkPublicUniqueSearch/uint64/1000000/stride": {
+    "flatunique": {
+      "ns/op": 337.8,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "checkpointunique": {
+      "ns/op": 380.3,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "offsetsmall": {
+      "ns/op": 339.1,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkPublicUniqueSearch/uuid/1000000/hot": {
+    "flatunique": {
+      "ns/op": 72.14,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "checkpointunique": {
+      "ns/op": 80.12,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "offsetsmall": {
+      "ns/op": 75.95,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkPublicUniqueSearch/uuid/1000000/stride": {
+    "flatunique": {
+      "ns/op": 363.2,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "checkpointunique": {
+      "ns/op": 448.2,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "offsetsmall": {
+      "ns/op": 395.8,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  }
+}

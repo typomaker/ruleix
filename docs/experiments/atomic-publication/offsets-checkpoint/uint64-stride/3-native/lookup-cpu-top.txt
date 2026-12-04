@@ -1,0 +1,19 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:17:24 MSK
+Duration: 3.85s, Total samples = 3.21s (83.40%)
+Active filters:
+   focus=benchmarkOffsetsLookupWindow
+Showing nodes accounting for 2.04s, 63.55% of 3.21s total
+Dropped 1 node (cum <= 0.02s)
+      flat  flat%   sum%        cum   cum%
+     1.36s 42.37% 42.37%      2.05s 63.86%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.uint64]
+     0.24s  7.48% 49.84%      0.49s 15.26%  runtime.mapaccess2_fast64
+     0.20s  6.23% 56.07%      0.20s  6.23%  github.com/typomaker/ruleix.BenchmarkPersistentOffsetsLookup.func1.1
+     0.11s  3.43% 59.50%      0.11s  3.43%  internal/runtime/maps.bitset.removeFirst (inline)
+     0.10s  3.12% 62.62%      0.10s  3.12%  internal/runtime/maps.ctrlGroupMatchEmpty (inline)
+     0.03s  0.93% 63.55%      0.03s  0.93%  internal/runtime/maps.memHash64AES
+         0     0% 63.55%      2.05s 63.86%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.uint64].func1.1
+         0     0% 63.55%      0.10s  3.12%  internal/runtime/maps.ctrlGroup.matchEmpty (inline)
+         0     0% 63.55%      2.05s 63.86%  testing.(*B).launch
+         0     0% 63.55%      2.05s 63.86%  testing.(*B).runN

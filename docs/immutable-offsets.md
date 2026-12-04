@@ -1,5 +1,9 @@
 # Immutable key-to-offset dictionary foundation
 
+
+This is the historical collection-foundation checkpoint. Native integration and
+subsequent corrections are tracked in [atomic publication](atomic-search-publication.md)
+and the [dictionary/Search investigation](atomic-dictionary-search.md).
 This standalone component supports the approved
 [immutable publication plan](immutable-publication-plan.md). It is not yet
 connected to native equality dictionaries or public Search. No lookup speed or
@@ -58,3 +62,26 @@ retained/peak memory has not been measured, so no budget is asserted for it.
 Final foundation checks: full tests 13.301s (root statement coverage 94.5%),
 collection race 3.408s, lint zero issues, changed executable lines 284/290
 (97.93%), and diff checks pass. These gates do not prove native integration.
+
+## Adaptive small-dictionary correction trial
+
+The current versioned adapter starts with a native Go map. Read-only publication
+seals that map and returns a distinct box; the writer clones it on its first
+subsequent change. Missing-key deletion does not clone. Above1,024 entries it
+moves keys into paged storage and releases the private map. At512 entries or
+less, publication may move the compacted dictionary back to a native map and
+release its paged root. The thresholds provide hysteresis. The initial reserve
+hint is cleared after promotion so historical large reservations do not return.
+
+This retains one key representation per versioned box. A reader can temporarily
+pin a prior representation, but no permanent second reverse-key dictionary is
+added. Native map bucket overhead is measured through whole-Index retained heap;
+logical entry counts alone do not measure it. Large dictionaries still clone
+only affected pages, rather than a five-million-key native map.
+
+Tests cover both transitions, values and counts, iteration, missing/existing
+key deletion, old-view preservation and concurrent reads during repeated
+small-map writes/publications. Full checks pass15.214s (root94.8%), full race
+176.080s, compatible lint zero issues; changed executable lines156/158 (98.73%).
+The later benchmark signature wrap is formatting only. Timings and memory
+acceptance remain open under [released-input controls](atomic-released-input-controls.md).

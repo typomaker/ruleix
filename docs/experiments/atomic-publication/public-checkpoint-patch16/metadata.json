@@ -1,0 +1,65 @@
+{
+  "versions": {
+    "flat": {
+      "revision": "0997375e89683d20a1ae2f3af2fae313cbeb710f",
+      "manifest": "../flat-sources.json",
+      "binary_sha256": "eb58d35e49c204d61f2169cd02094307a17196c8e735f26d78baee3d4982cc98",
+      "binary_bytes": 139060498
+    },
+    "atomic": {
+      "revision": "17aaa231689984bd71afddd8c0d7a5902fad26ca",
+      "manifest": "../atomic-sources.json",
+      "binary_sha256": "da40df69a07498e29e9600b0b1bc1bcf57e3a6a7ad9fb57747d402713a6913f3",
+      "binary_bytes": 147025042
+    },
+    "checkpoint": {
+      "revision": "88990cd75c3fc0f39869c62793926209a95af29c",
+      "manifest": "../checkpoint-sources.json",
+      "binary_sha256": "193cb344e93ee97ca28290aa63796be336da807afa2f4ac15a42821ef6db1cd8",
+      "binary_bytes": 147111730
+    }
+  },
+  "go": "go version go1.27.3 darwin/arm64",
+  "go_env": [
+    "darwin",
+    "arm64",
+    "",
+    "auto"
+  ],
+  "runtime_env": {
+    "GOGC": null,
+    "GOMEMLIMIT": null,
+    "GOMAXPROCS": null
+  },
+  "build_command": "go test -c -o /tmp/ruleix-atomic-trial/{version}.test .",
+  "note": "Exact committed Git archives; no workspace staged changes; same installed Go compiler; controls are built before any timing.",
+  "started_at": "2026-12-04T01:08:47.577822+00:00",
+  "case": "5000000/16/changed/readers",
+  "iterations": 1000,
+  "samples": 3,
+  "orders": [
+    [
+      "flat",
+      "atomic",
+      "checkpoint"
+    ],
+    [
+      "checkpoint",
+      "flat",
+      "atomic"
+    ],
+    [
+      "atomic",
+      "checkpoint",
+      "flat"
+    ]
+  ],
+  "benchmark_env": {
+    "GOMAXPROCS": "4",
+    "GOGC": "100",
+    "GOMEMLIMIT": null,
+    "RULEIX_RESOURCE_SIZE": "5000000",
+    "RULEIX_RESOURCE_INTERVAL": "25ms",
+    "RULEIX_RESOURCE_REQUIRE_PROBE": "0"
+  }
+}

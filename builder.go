@@ -43,6 +43,7 @@ type Index[C any, ID comparable] struct {
 	sourceFingerprints map[*roaring.Bitmap]bitmapSourceState
 	writers            sync.Mutex
 	sourceRegistry     *bitmapSourceRegistry
+	directEquality     directEqualitySource[C]
 }
 
 // localContext keeps per-node cached results for one batch.

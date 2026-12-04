@@ -1,0 +1,26 @@
+--- a/persistent_vector.go
++++ b/persistent_vector.go
+@@ -23 +23 @@
+-	pages    []*vectorPage[T]
++	pages    []vectorPage[T]
+@@ -57 +57,5 @@
+-	return node.pages[number&(vectorBranchSize-1)]
++	page := &node.pages[number&(vectorBranchSize-1)]
++	if page.owner == nil {
++		return nil
++	}
++	return page
+@@ -101 +105 @@
+-		pages:    append([]*vectorPage[T](nil), node.pages...)}
++		pages:    append([]vectorPage[T](nil), node.pages...)}
+@@ -121,7 +125,3 @@
+-	page := node.pages[position]
+-	if page == nil {
+-		page = &vectorPage[T]{owner: e.token}
+-		node.pages[position] = page
+-	} else if page.owner != e.token {
+-		page = &vectorPage[T]{owner: e.token, items: append([]T(nil), page.items...)}
+-		node.pages[position] = page
++	page := &node.pages[position]
++	if page.owner != e.token {
++		*page = vectorPage[T]{owner: e.token, items: append([]T(nil), page.items...)}

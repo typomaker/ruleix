@@ -1,0 +1,36 @@
+{
+  "BenchmarkSyncPublicSearch/composite/16": {
+    "flat": {
+      "ns/op": 1525989.0,
+      "B/op": 220065.0,
+      "allocs/op": 152.0
+    },
+    "locked": {
+      "ns/op": 1541654.0,
+      "B/op": 220066.0,
+      "allocs/op": 152.0
+    },
+    "pooled": {
+      "ns/op": 1526865.0,
+      "B/op": 220064.0,
+      "allocs/op": 152.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/16": {
+    "flat": {
+      "ns/op": 1489606.0,
+      "B/op": 219378.0,
+      "allocs/op": 133.0
+    },
+    "locked": {
+      "ns/op": 1509451.0,
+      "B/op": 219377.0,
+      "allocs/op": 133.0
+    },
+    "pooled": {
+      "ns/op": 1493131.0,
+      "B/op": 219378.0,
+      "allocs/op": 133.0
+    }
+  }
+}

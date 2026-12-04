@@ -142,6 +142,13 @@ func searchAllMatches[C any, ID comparable](
 		}
 		rankedChildren = root.deduplicateEqualityClasses(value, rankedChildren, checked)
 	}
+	// A cold estimated operand can cost more to materialize than acquiring a
+	// broader ready posting and filtering it. Reuse the existing complete-plan
+	// cost model for an unobserved one-query request; batches retain cache reuse.
+	if pool.singleQuery && len(rankedChildren) > 1 && rankedChildren[0].bits == nil {
+		first := root.selectInitialBitmapSource(rankedChildren)
+		rankedChildren[0], rankedChildren[first] = rankedChildren[first], rankedChildren[0]
+	}
 	initiallyBroad := rankedChildren[0].card > allCandidateScanLimit
 	var candidates *roaring.Bitmap
 	var cachedResult *localAllResult

@@ -1,0 +1,308 @@
+{
+  "BenchmarkSyncPublicSearch/between/1": {
+    "flat": {
+      "ns/op": 11933.0,
+      "B/op": 9369.0,
+      "allocs/op": 4.0
+    },
+    "checkpoint": {
+      "ns/op": 7974.0,
+      "B/op": 8217.0,
+      "allocs/op": 2.0
+    },
+    "recordunique": {
+      "ns/op": 8077.0,
+      "B/op": 8217.0,
+      "allocs/op": 2.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/between/100": {
+    "flat": {
+      "ns/op": 4219894.0,
+      "B/op": 498583.0,
+      "allocs/op": 277.0
+    },
+    "checkpoint": {
+      "ns/op": 3819387.0,
+      "B/op": 469770.0,
+      "allocs/op": 227.0
+    },
+    "recordunique": {
+      "ns/op": 3831593.0,
+      "B/op": 469760.0,
+      "allocs/op": 226.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/between/16": {
+    "flat": {
+      "ns/op": 1558300.0,
+      "B/op": 224701.0,
+      "allocs/op": 112.0
+    },
+    "checkpoint": {
+      "ns/op": 1500692.0,
+      "B/op": 216631.0,
+      "allocs/op": 97.0
+    },
+    "recordunique": {
+      "ns/op": 1500698.0,
+      "B/op": 216627.0,
+      "allocs/op": 97.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/1": {
+    "flat": {
+      "ns/op": 12323.0,
+      "B/op": 8713.0,
+      "allocs/op": 8.0
+    },
+    "checkpoint": {
+      "ns/op": 12233.0,
+      "B/op": 8713.0,
+      "allocs/op": 8.0
+    },
+    "recordunique": {
+      "ns/op": 12257.0,
+      "B/op": 8713.0,
+      "allocs/op": 8.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/100": {
+    "flat": {
+      "ns/op": 4063420.0,
+      "B/op": 560371.0,
+      "allocs/op": 1492.0
+    },
+    "checkpoint": {
+      "ns/op": 4139477.0,
+      "B/op": 560386.0,
+      "allocs/op": 1492.0
+    },
+    "recordunique": {
+      "ns/op": 4114816.0,
+      "B/op": 560379.0,
+      "allocs/op": 1492.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/16": {
+    "flat": {
+      "ns/op": 1526426.0,
+      "B/op": 220068.0,
+      "allocs/op": 152.0
+    },
+    "checkpoint": {
+      "ns/op": 1524947.0,
+      "B/op": 220068.0,
+      "allocs/op": 152.0
+    },
+    "recordunique": {
+      "ns/op": 1529903.0,
+      "B/op": 220065.0,
+      "allocs/op": 152.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/1": {
+    "flat": {
+      "ns/op": 230.9,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "checkpoint": {
+      "ns/op": 160.7,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "recordunique": {
+      "ns/op": 149.2,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/100": {
+    "flat": {
+      "ns/op": 34724.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    },
+    "checkpoint": {
+      "ns/op": 29444.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    },
+    "recordunique": {
+      "ns/op": 29314.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/16": {
+    "flat": {
+      "ns/op": 6504.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    },
+    "checkpoint": {
+      "ns/op": 5741.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    },
+    "recordunique": {
+      "ns/op": 5673.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/1": {
+    "flat": {
+      "ns/op": 1194.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    },
+    "checkpoint": {
+      "ns/op": 1172.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    },
+    "recordunique": {
+      "ns/op": 1141.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/100": {
+    "flat": {
+      "ns/op": 74640.0,
+      "B/op": 36168.0,
+      "allocs/op": 312.0
+    },
+    "checkpoint": {
+      "ns/op": 72244.0,
+      "B/op": 36169.0,
+      "allocs/op": 312.0
+    },
+    "recordunique": {
+      "ns/op": 70909.0,
+      "B/op": 36169.0,
+      "allocs/op": 312.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/16": {
+    "flat": {
+      "ns/op": 16924.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    },
+    "checkpoint": {
+      "ns/op": 16934.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    },
+    "recordunique": {
+      "ns/op": 16255.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/1": {
+    "flat": {
+      "ns/op": 10108.0,
+      "B/op": 8705.0,
+      "allocs/op": 8.0
+    },
+    "checkpoint": {
+      "ns/op": 10041.0,
+      "B/op": 8705.0,
+      "allocs/op": 8.0
+    },
+    "recordunique": {
+      "ns/op": 9991.0,
+      "B/op": 8705.0,
+      "allocs/op": 8.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/100": {
+    "flat": {
+      "ns/op": 3715778.0,
+      "B/op": 519628.0,
+      "allocs/op": 751.0
+    },
+    "checkpoint": {
+      "ns/op": 3739559.0,
+      "B/op": 519628.0,
+      "allocs/op": 751.0
+    },
+    "recordunique": {
+      "ns/op": 3772723.0,
+      "B/op": 519637.0,
+      "allocs/op": 751.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/16": {
+    "flat": {
+      "ns/op": 1485056.0,
+      "B/op": 219377.0,
+      "allocs/op": 133.0
+    },
+    "checkpoint": {
+      "ns/op": 1494276.0,
+      "B/op": 219378.0,
+      "allocs/op": 133.0
+    },
+    "recordunique": {
+      "ns/op": 1493286.0,
+      "B/op": 219378.0,
+      "allocs/op": 133.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/1": {
+    "flat": {
+      "ns/op": 4761.0,
+      "B/op": 1152.0,
+      "allocs/op": 2.0
+    },
+    "checkpoint": {
+      "ns/op": 603.1,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "recordunique": {
+      "ns/op": 605.3,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/100": {
+    "flat": {
+      "ns/op": 465651.0,
+      "B/op": 116448.0,
+      "allocs/op": 236.0
+    },
+    "checkpoint": {
+      "ns/op": 79753.0,
+      "B/op": 1224.0,
+      "allocs/op": 36.0
+    },
+    "recordunique": {
+      "ns/op": 80562.0,
+      "B/op": 1224.0,
+      "allocs/op": 36.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/16": {
+    "flat": {
+      "ns/op": 76420.0,
+      "B/op": 19022.0,
+      "allocs/op": 51.0
+    },
+    "checkpoint": {
+      "ns/op": 13607.0,
+      "B/op": 584.0,
+      "allocs/op": 19.0
+    },
+    "recordunique": {
+      "ns/op": 13527.0,
+      "B/op": 584.0,
+      "allocs/op": 19.0
+    }
+  }
+}

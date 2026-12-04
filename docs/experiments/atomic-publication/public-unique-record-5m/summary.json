@@ -1,0 +1,70 @@
+{
+  "BenchmarkPublicUniqueSearch/uint64/5000000/hot": {
+    "flatunique": {
+      "ns/op": 60.94,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "directunique": {
+      "ns/op": 30.82,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "recordunique": {
+      "ns/op": 21.17,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkPublicUniqueSearch/uint64/5000000/stride": {
+    "flatunique": {
+      "ns/op": 395.6,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "directunique": {
+      "ns/op": 344.6,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "recordunique": {
+      "ns/op": 197.3,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkPublicUniqueSearch/uuid/5000000/hot": {
+    "flatunique": {
+      "ns/op": 72.89,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "directunique": {
+      "ns/op": 40.04,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "recordunique": {
+      "ns/op": 29.97,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkPublicUniqueSearch/uuid/5000000/stride": {
+    "flatunique": {
+      "ns/op": 420.1,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "directunique": {
+      "ns/op": 484.7,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "recordunique": {
+      "ns/op": 397.6,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  }
+}

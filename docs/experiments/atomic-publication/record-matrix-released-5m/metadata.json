@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-12-04T03:15:37.148765+00:00",
+  "versions": {
+    "flat": "flat-sources.json",
+    "recordunique": "recordunique-sources.json"
+  },
+  "env": {
+    "GOMAXPROCS": "4",
+    "GOGC": "100",
+    "GOMEMLIMIT": null,
+    "RULEIX_RESOURCE_SIZE": "5000000",
+    "RULEIX_RESOURCE_INTERVAL": "25ms",
+    "RULEIX_RESOURCE_REQUIRE_PROBE": "0",
+    "RULEIX_RESOURCE_RELEASE_INPUT": "1"
+  },
+  "orders": [
+    [
+      "flat",
+      "recordunique"
+    ],
+    [
+      "recordunique",
+      "flat"
+    ],
+    [
+      "flat",
+      "recordunique"
+    ]
+  ],
+  "case": "BenchmarkResourceProductionContention/5000000/{1,16,256}/{changed,unchanged,delete-cycle}/{isolated,readers}",
+  "benchtime": "100x",
+  "note": "Shared fixture per process; all18leaves; input released before leaves; coarse distributions, not extreme-tail certification."
+}

@@ -42,11 +42,12 @@ func syncBenchmarkData() ([]syncBenchmarkValue, []int) {
 	return values, ids
 }
 
-// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, three balanced 300ms rounds:
-// flat 0997375 -> pooled source manifest: equality/1 228.8 -> 162.6 ns;
-// ordered/1 4.738 -> 0.603 us, 2 -> 0 allocs. Five interleaved 1s pairs
-// still show lossy/16 1.466 -> 1.502 ms; investigation remains open.
-// Exact sources, commands, profiles and all modes: docs/atomic-publication-pilot.md.
+// M1 Max, Go1.27.3, GOMAXPROCS=1, GOGC=100, three balanced 500ms rounds:
+// flat0997375 -> recordunique: equality/1 -35.38%, ordered/1 -87.29%,
+// between/1 -32.31%, exclusion/1 -4.44%, zero additional allocations.
+// Five interleaved 1s pairs show composite/100 +0.74%, lossy/16 +0.56%.
+// These small adverse signals remain under profile investigation.
+// Exact sources and raw samples: docs/atomic-dictionary-search.md.
 // Public Search captures one immutable view for the complete request batch.
 func BenchmarkSyncPublicSearch(b *testing.B) {
 	for _, mode := range []string{"equality", "ordered", "between", "composite", "exclusion", "lossy"} {

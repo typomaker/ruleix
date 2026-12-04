@@ -1,0 +1,13 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkPersistentOffsetsLookup/uint64/hot/native-4         	223898749	         5.347 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPersistentOffsetsLookup/uint64/hot/paged-4          	76691811	        15.99 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPersistentOffsetsLookup/uint64/stride/native-4      	23158198	        50.80 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPersistentOffsetsLookup/uint64/stride/paged-4       	 8502763	       136.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPersistentOffsetsLookup/uuid/hot/native-4           	133053009	         9.043 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPersistentOffsetsLookup/uuid/hot/paged-4            	90505702	        13.05 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPersistentOffsetsLookup/uuid/stride/native-4        	 7573911	       148.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkPersistentOffsetsLookup/uuid/stride/paged-4         	 8130512	       141.9 ns/op	       0 B/op	       0 allocs/op
+PASS

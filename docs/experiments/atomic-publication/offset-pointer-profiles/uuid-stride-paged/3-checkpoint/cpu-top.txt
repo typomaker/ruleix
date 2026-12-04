@@ -1,0 +1,43 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:29:30 MSK
+Duration: 8.01s, Total samples = 6.80s (84.89%)
+Showing nodes accounting for 6.56s, 96.47% of 6.80s total
+Dropped 50 nodes (cum <= 0.03s)
+Showing top 35 nodes out of 42
+      flat  flat%   sum%        cum   cum%
+     2.47s 36.32% 36.32%      4.07s 59.85%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.[16]uint8]).Set
+     0.84s 12.35% 48.68%      2.55s 37.50%  github.com/typomaker/ruleix.persistentOffsets[go.shape.[16]uint8].find
+     0.84s 12.35% 61.03%      1.26s 18.53%  github.com/typomaker/ruleix.persistentOffsets[go.shape.[16]uint8].group (inline)
+     0.50s  7.35% 68.38%      0.50s  7.35%  github.com/typomaker/ruleix.(*offsetGroup[go.shape.[16]uint8]).firstControl (inline)
+     0.33s  4.85% 73.24%      0.42s  6.18%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }].pointer
+     0.31s  4.56% 77.79%      0.51s  7.50%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }]).Set
+     0.29s  4.26% 82.06%      0.29s  4.26%  runtime.madvise
+     0.20s  2.94% 85.00%      0.20s  2.94%  runtime.pthread_cond_signal
+     0.11s  1.62% 86.62%      0.19s  2.79%  runtime.memhash128
+     0.10s  1.47% 88.09%      0.13s  1.91%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }]).editPage
+     0.09s  1.32% 89.41%      0.09s  1.32%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }].page (inline)
+     0.08s  1.18% 90.59%      0.08s  1.18%  github.com/typomaker/ruleix.BenchmarkPersistentOffsetsLookup.func2.1
+     0.07s  1.03% 91.62%      6.15s 90.44%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.[16]uint8].func1.1
+     0.06s  0.88% 92.50%      0.25s  3.68%  hash/maphash.comparableHash[go.shape.[16]uint8]
+     0.06s  0.88% 93.38%      0.06s  0.88%  internal/runtime/maps.memHashAES
+     0.05s  0.74% 94.12%      0.30s  4.41%  hash/maphash.Comparable[go.shape.[16]uint8] (inline)
+     0.04s  0.59% 94.71%      1.91s 28.09%  github.com/typomaker/ruleix.persistentOffsets[go.shape.[16]uint8].Get
+     0.04s  0.59% 95.29%      0.04s  0.59%  runtime.kevent
+     0.04s  0.59% 95.88%      0.04s  0.59%  runtime.pthread_mutex_lock
+     0.02s  0.29% 96.18%      1.95s 28.68%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.[16]uint8]
+     0.02s  0.29% 96.47%      0.08s  1.18%  internal/runtime/maps.MemHash
+         0     0% 96.47%      0.04s  0.59%  github.com/typomaker/ruleix.growVectorSlice[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }] (inline)
+         0     0% 96.47%      0.30s  4.41%  runtime.(*mheap).alloc.func1
+         0     0% 96.47%      0.29s  4.26%  runtime.(*mheap).allocSpan
+         0     0% 96.47%      0.04s  0.59%  runtime.gcStart.func4
+         0     0% 96.47%      0.26s  3.82%  runtime.gopreempt_m (inline)
+         0     0% 96.47%      0.27s  3.97%  runtime.goschedImpl
+         0     0% 96.47%      0.08s  1.18%  runtime.memhash (inline)
+         0     0% 96.47%      0.26s  3.82%  runtime.morestack
+         0     0% 96.47%      0.04s  0.59%  runtime.netpoll
+         0     0% 96.47%      0.26s  3.82%  runtime.newstack
+         0     0% 96.47%      0.24s  3.53%  runtime.notewakeup
+         0     0% 96.47%      0.24s  3.53%  runtime.semawakeup
+         0     0% 96.47%      0.04s  0.59%  runtime.startTheWorldWithSema
+         0     0% 96.47%      0.25s  3.68%  runtime.startm

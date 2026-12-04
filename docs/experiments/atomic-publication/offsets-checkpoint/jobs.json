@@ -1,0 +1,258 @@
+[
+  {
+    "case": "uint64/hot",
+    "version": "native",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/0-native",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uint64$/^hot$/^native$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/0-native/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/0-native/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uint64/hot",
+    "version": "paged",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/1-paged",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uint64$/^hot$/^paged$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/1-paged/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/1-paged/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uint64/hot",
+    "version": "paged",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/2-paged",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uint64$/^hot$/^paged$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/2-paged/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/2-paged/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uint64/hot",
+    "version": "native",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/3-native",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uint64$/^hot$/^native$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/3-native/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-hot/3-native/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uint64/stride",
+    "version": "native",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/0-native",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uint64$/^stride$/^native$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/0-native/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/0-native/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uint64/stride",
+    "version": "paged",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/1-paged",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uint64$/^stride$/^paged$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/1-paged/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/1-paged/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uint64/stride",
+    "version": "paged",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/2-paged",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uint64$/^stride$/^paged$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/2-paged/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/2-paged/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uint64/stride",
+    "version": "native",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/3-native",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uint64$/^stride$/^native$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/3-native/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uint64-stride/3-native/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/hot",
+    "version": "native",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/0-native",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uuid$/^hot$/^native$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/0-native/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/0-native/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/hot",
+    "version": "paged",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/1-paged",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uuid$/^hot$/^paged$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/1-paged/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/1-paged/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/hot",
+    "version": "paged",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/2-paged",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uuid$/^hot$/^paged$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/2-paged/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/2-paged/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/hot",
+    "version": "native",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/3-native",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uuid$/^hot$/^native$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/3-native/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-hot/3-native/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/stride",
+    "version": "native",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/0-native",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uuid$/^stride$/^native$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/0-native/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/0-native/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/stride",
+    "version": "paged",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/1-paged",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uuid$/^stride$/^paged$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/1-paged/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/1-paged/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/stride",
+    "version": "paged",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/2-paged",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uuid$/^stride$/^paged$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/2-paged/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/2-paged/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/stride",
+    "version": "native",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/3-native",
+    "command": [
+      "/tmp/ruleix-atomic-trial/checkpoint.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPersistentOffsetsLookup$/^uuid$/^stride$/^native$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/3-native/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/offsets-checkpoint/uuid-stride/3-native/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  }
+]

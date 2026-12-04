@@ -1,0 +1,9 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkSyncPublicSearch/composite/16      	     799	   1498599 ns/op	  220064 B/op	     152 allocs/op
+BenchmarkSyncPublicSearch/composite/100     	     295	   4093460 ns/op	  560377 B/op	    1492 allocs/op
+BenchmarkSyncPublicSearch/lossy/16          	     814	   1479257 ns/op	  219378 B/op	     133 allocs/op
+BenchmarkSyncPublicSearch/lossy/100         	     322	   3718929 ns/op	  519631 B/op	     751 allocs/op
+PASS

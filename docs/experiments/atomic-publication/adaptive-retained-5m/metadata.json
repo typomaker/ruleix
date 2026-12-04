@@ -1,0 +1,30 @@
+{
+  "started_at": "2026-12-04T04:03:31.470417+00:00",
+  "versions": {
+    "flat": "flat-sources.json",
+    "adaptiveoffsets": "adaptiveoffsets-sources.json"
+  },
+  "env": {
+    "GOMAXPROCS": "4",
+    "GOGC": "100",
+    "GOMEMLIMIT": null,
+    "RULEIX_RESOURCE_SIZE": "5000000"
+  },
+  "orders": [
+    [
+      "flat",
+      "adaptiveoffsets"
+    ],
+    [
+      "adaptiveoffsets",
+      "flat"
+    ],
+    [
+      "flat",
+      "adaptiveoffsets"
+    ]
+  ],
+  "case": "BenchmarkResourceAttachedIndex/5000000/regular",
+  "benchtime": "1x",
+  "note": "Input-kept heap delta; page census after heap sample. RSS monitoring includes construction/input."
+}

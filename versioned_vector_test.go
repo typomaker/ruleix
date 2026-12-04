@@ -58,7 +58,7 @@ func versionedVectorTestCapacity[T any](values versionedVector[T]) int {
 			total += count(child)
 		}
 		for _, page := range node.pages {
-			if page != nil {
+			if page.owner != nil {
 				total += cap(page.items)
 			}
 		}

@@ -1,0 +1,48 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:17:24 MSK
+Duration: 3.85s, Total samples = 3.21s (83.40%)
+Showing nodes accounting for 3.12s, 97.20% of 3.21s total
+Dropped 47 nodes (cum <= 0.02s)
+Showing top 40 nodes out of 50
+      flat  flat%   sum%        cum   cum%
+     1.36s 42.37% 42.37%      2.05s 63.86%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.uint64]
+     0.47s 14.64% 57.01%      0.83s 25.86%  runtime.mapassign_fast64
+     0.25s  7.79% 64.80%      0.25s  7.79%  internal/runtime/maps.(*Map).directoryIndex (inline)
+     0.24s  7.48% 72.27%      0.49s 15.26%  runtime.mapaccess2_fast64
+     0.23s  7.17% 79.44%      0.23s  7.17%  github.com/typomaker/ruleix.BenchmarkPersistentOffsetsLookup.func1.1
+     0.14s  4.36% 83.80%      0.14s  4.36%  runtime.pthread_cond_signal
+     0.11s  3.43% 87.23%      0.11s  3.43%  internal/runtime/maps.bitset.removeFirst (inline)
+     0.10s  3.12% 90.34%      0.10s  3.12%  internal/runtime/maps.ctrlGroupMatchEmpty (inline)
+     0.06s  1.87% 92.21%      0.06s  1.87%  internal/runtime/maps.probeSeq.next (inline)
+     0.04s  1.25% 93.46%      0.04s  1.25%  runtime.madvise
+     0.03s  0.93% 94.39%      0.03s  0.93%  internal/runtime/maps.(*groupReference).key (inline)
+     0.03s  0.93% 95.33%      0.03s  0.93%  internal/runtime/maps.memHash64AES
+     0.02s  0.62% 95.95%      2.96s 92.21%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.uint64].func1.1
+     0.02s  0.62% 96.57%      0.02s  0.62%  internal/runtime/maps.(*groupsReference).group (inline)
+     0.02s  0.62% 97.20%      0.02s  0.62%  runtime.kevent
+         0     0% 97.20%      0.03s  0.93%  internal/runtime/maps.(*table).reset
+         0     0% 97.20%      0.03s  0.93%  internal/runtime/maps.NewMap
+         0     0% 97.20%      0.10s  3.12%  internal/runtime/maps.ctrlGroup.matchEmpty (inline)
+         0     0% 97.20%      0.02s  0.62%  internal/runtime/maps.newGroups (inline)
+         0     0% 97.20%      0.03s  0.93%  internal/runtime/maps.newTable
+         0     0% 97.20%      0.02s  0.62%  internal/runtime/maps.newarray
+         0     0% 97.20%      0.04s  1.25%  runtime.(*mheap).alloc.func1
+         0     0% 97.20%      0.04s  1.25%  runtime.(*mheap).allocSpan
+         0     0% 97.20%      0.02s  0.62%  runtime.callers
+         0     0% 97.20%      0.02s  0.62%  runtime.callers.func1
+         0     0% 97.20%      0.02s  0.62%  runtime.gcStart.func4
+         0     0% 97.20%      0.14s  4.36%  runtime.gopreempt_m (inline)
+         0     0% 97.20%      0.15s  4.67%  runtime.goschedImpl
+         0     0% 97.20%      0.02s  0.62%  runtime.mProf_Malloc
+         0     0% 97.20%      0.03s  0.93%  runtime.makemap
+         0     0% 97.20%      0.02s  0.62%  runtime.mallocgc
+         0     0% 97.20%      0.02s  0.62%  runtime.mallocgcSmallNoscan
+         0     0% 97.20%      0.14s  4.36%  runtime.morestack
+         0     0% 97.20%      0.02s  0.62%  runtime.netpoll
+         0     0% 97.20%      0.02s  0.62%  runtime.newInlineUnwinder
+         0     0% 97.20%      0.02s  0.62%  runtime.newarray
+         0     0% 97.20%      0.15s  4.67%  runtime.newstack
+         0     0% 97.20%      0.15s  4.67%  runtime.notewakeup
+         0     0% 97.20%      0.02s  0.62%  runtime.profilealloc
+         0     0% 97.20%      0.15s  4.67%  runtime.semawakeup

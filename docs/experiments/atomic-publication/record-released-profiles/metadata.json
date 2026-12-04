@@ -1,0 +1,68 @@
+{
+  "env": {
+    "GOMAXPROCS": "4",
+    "GOGC": "100",
+    "GOMEMLIMIT": null,
+    "RULEIX_RESOURCE_SIZE": "5000000",
+    "RULEIX_RESOURCE_INTERVAL": "25ms",
+    "RULEIX_RESOURCE_RELEASE_INPUT": "1"
+  },
+  "runs": [
+    {
+      "version": "flat",
+      "command": [
+        "/tmp/ruleix-atomic-trial/flat.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkResourceProductionContention$/^5000000$/^256$/^unchanged$/^readers$",
+        "-test.benchtime=1000x",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-released-profiles/0-flat.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-released-profiles/0-flat.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "eb58d35e49c204d61f2169cd02094307a17196c8e735f26d78baee3d4982cc98"
+    },
+    {
+      "version": "recordunique",
+      "command": [
+        "/tmp/ruleix-atomic-trial/recordunique.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkResourceProductionContention$/^5000000$/^256$/^unchanged$/^readers$",
+        "-test.benchtime=1000x",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-released-profiles/1-recordunique.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-released-profiles/1-recordunique.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "790919fb2751ffad0971edbca865bb65c1b1711076b00734b065f735f0780ba2"
+    },
+    {
+      "version": "recordunique",
+      "command": [
+        "/tmp/ruleix-atomic-trial/recordunique.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkResourceProductionContention$/^5000000$/^256$/^unchanged$/^readers$",
+        "-test.benchtime=1000x",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-released-profiles/2-recordunique.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-released-profiles/2-recordunique.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "790919fb2751ffad0971edbca865bb65c1b1711076b00734b065f735f0780ba2"
+    },
+    {
+      "version": "flat",
+      "command": [
+        "/tmp/ruleix-atomic-trial/flat.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkResourceProductionContention$/^5000000$/^256$/^unchanged$/^readers$",
+        "-test.benchtime=1000x",
+        "-test.benchmem",
+        "-test.cpuprofile=/tmp/ruleix-atomic-trial/results/record-released-profiles/3-flat.cpu",
+        "-test.memprofile=/tmp/ruleix-atomic-trial/results/record-released-profiles/3-flat.alloc",
+        "-test.memprofilerate=16384"
+      ],
+      "binary_sha256": "eb58d35e49c204d61f2169cd02094307a17196c8e735f26d78baee3d4982cc98"
+    }
+  ]
+}

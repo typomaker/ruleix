@@ -1,0 +1,13 @@
+File: offsetlayout.test
+Type: alloc_space
+Time: 2026-12-04 04:45:15 MSK
+Showing nodes accounting for 1710.85MB, 99.82% of 1714MB total
+Dropped 102 nodes (cum <= 8.57MB)
+      flat  flat%   sum%        cum   cum%
+ 1710.85MB 99.82% 99.82%  1710.85MB 99.82%  github.com/typomaker/ruleix.growVectorSlice[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.quartets [4]github.com/typomaker/ruleix.offsetQuartet[go.shape.[16]uint8] }] (inline)
+         0     0% 99.82%  1711.38MB 99.85%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.[16]uint8]).Set
+         0     0% 99.82%  1711.38MB 99.85%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.quartets [4]github.com/typomaker/ruleix.offsetQuartet[go.shape.[16]uint8] }]).Set
+         0     0% 99.82%  1711.51MB 99.85%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.[16]uint8].func1.1
+         0     0% 99.82%  1368.87MB 79.86%  testing.(*B).launch
+         0     0% 99.82%   342.75MB 20.00%  testing.(*B).run1.func1
+         0     0% 99.82%  1711.63MB 99.86%  testing.(*B).runN

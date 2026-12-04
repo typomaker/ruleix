@@ -1,0 +1,8 @@
+--- a/resource_production_contention_test.go
++++ b/resource_production_contention_test.go
+@@ -64,0 +65,5 @@
++// Atomic checkpoint 88990cd vs flat0997375, same fixture/env, three balanced
++// rounds/1000 writes/25ms: Search p50 5.767/5.767ms, p99 20.447/8.651ms,
++// p999 31.457/16.777ms; throughput 487.5/511.1 calls/s. Median run maximum
++// 35.577/36.351ms and Upsert p99 12.321/30.409ms remain adverse/open.
++// This is a checkpoint, not acceptance: docs/atomic-publication-pilot.md.

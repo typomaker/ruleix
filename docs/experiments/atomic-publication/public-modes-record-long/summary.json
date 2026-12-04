@@ -1,0 +1,50 @@
+{
+  "BenchmarkSyncPublicSearch/composite/100": {
+    "flat": {
+      "ns/op": 4078964.0,
+      "B/op": 560388.0,
+      "allocs/op": 1492.0
+    },
+    "recordunique": {
+      "ns/op": 4109219.0,
+      "B/op": 560383.0,
+      "allocs/op": 1492.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/16": {
+    "flat": {
+      "ns/op": 1498844.0,
+      "B/op": 220065.0,
+      "allocs/op": 152.0
+    },
+    "recordunique": {
+      "ns/op": 1510541.0,
+      "B/op": 220065.0,
+      "allocs/op": 152.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/100": {
+    "flat": {
+      "ns/op": 3714394.0,
+      "B/op": 519632.0,
+      "allocs/op": 751.0
+    },
+    "recordunique": {
+      "ns/op": 3732986.0,
+      "B/op": 519634.0,
+      "allocs/op": 751.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/16": {
+    "flat": {
+      "ns/op": 1479444.0,
+      "B/op": 219377.0,
+      "allocs/op": 133.0
+    },
+    "recordunique": {
+      "ns/op": 1487768.0,
+      "B/op": 219378.0,
+      "allocs/op": 133.0
+    }
+  }
+}

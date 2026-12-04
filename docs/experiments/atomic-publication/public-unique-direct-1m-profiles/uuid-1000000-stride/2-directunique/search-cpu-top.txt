@@ -1,0 +1,31 @@
+File: directunique.test
+Type: cpu
+Time: 2026-12-04 05:32:30 MSK
+Duration: 4.13s, Total samples = 3.62s (87.72%)
+Active filters:
+   focus=searchBatch
+Showing nodes accounting for 2.04s, 56.35% of 3.62s total
+Dropped 7 nodes (cum <= 0.02s)
+      flat  flat%   sum%        cum   cum%
+     0.57s 15.75% 15.75%      1.20s 33.15%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.[16]uint8]).Get
+     0.54s 14.92% 30.66%      1.74s 48.07%  github.com/typomaker/ruleix.(*versionedOffsets[go.shape.[16]uint8]).get
+     0.32s  8.84% 39.50%      0.32s  8.84%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.[16]uint8]).find
+     0.20s  5.52% 45.03%      0.29s  8.01%  hash/maphash.comparableHash[go.shape.[16]uint8]
+     0.13s  3.59% 48.62%      1.90s 52.49%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).get
+     0.05s  1.38% 50.00%      0.05s  1.38%  internal/runtime/maps.memHashAES
+     0.04s  1.10% 51.10%      2.10s 58.01%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).searchBatch
+     0.04s  1.10% 52.21%      0.06s  1.66%  runtime.getitab
+     0.02s  0.55% 52.76%      2.05s 56.63%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).searchDirectEquality
+     0.02s  0.55% 53.31%      1.94s 53.59%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).concreteMatchSet
+     0.02s  0.55% 53.87%      0.02s  0.55%  github.com/typomaker/ruleix.(*versionedVector[go.shape.uint32]).get
+     0.02s  0.55% 54.42%      0.31s  8.56%  hash/maphash.Comparable[go.shape.[16]uint8] (inline)
+     0.02s  0.55% 54.97%      0.07s  1.93%  internal/runtime/maps.MemHash
+     0.02s  0.55% 55.52%      0.02s  0.55%  runtime.(*itabTableType).find
+     0.02s  0.55% 56.08%      0.09s  2.49%  runtime.memhash128
+     0.01s  0.28% 56.35%      0.03s  0.83%  github.com/typomaker/ruleix.(*versionedVector[go.shape.struct { github.com/typomaker/ruleix.single uint32; github.com/typomaker/ruleix.handle github.com/typomaker/ruleix.postingHandle; github.com/typomaker/ruleix.small []uint32; github.com/typomaker/ruleix.bits *github.com/RoaringBitmap/roaring/v2.Bitmap; github.com/typomaker/ruleix.source github.com/typomaker/ruleix.physicalSourceID; github.com/typomaker/ruleix.class uint32 }]).at
+         0     0% 56.35%      2.10s 58.01%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).Search (inline)
+         0     0% 56.35%      2.10s 58.01%  github.com/typomaker/ruleix_test.benchmarkPublicUniqueSearch[go.shape.[16]uint8].func1.1
+         0     0% 56.35%      0.06s  1.66%  runtime.assertE2I2
+         0     0% 56.35%      0.07s  1.93%  runtime.memhash (inline)
+         0     0% 56.35%      2.10s 58.01%  testing.(*B).run1.func1
+         0     0% 56.35%      2.10s 58.01%  testing.(*B).runN

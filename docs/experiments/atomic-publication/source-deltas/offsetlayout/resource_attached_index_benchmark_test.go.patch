@@ -1,0 +1,34 @@
+--- a/resource_attached_index_benchmark_test.go
++++ b/resource_attached_index_benchmark_test.go
+@@ -7,0 +8,2 @@
++
++	"github.com/typomaker/ruleix"
+@@ -41,8 +43 @@
+-					stats := ix.TestResourceCensus()
+-					b.ReportMetric(float64(stats.ConcreteMemberships), "concrete-memberships")
+-					b.ReportMetric(float64(stats.Postings), "logical-postings")
+-					if census, ok := any(ix).(interface{ TestAttachedMembershipCensus() map[string]uint64 }); ok {
+-						for metric, value := range census.TestAttachedMembershipCensus() {
+-							b.ReportMetric(float64(value), metric)
+-						}
+-					}
++					reportResourceAttachedStorage(b, ix)
+@@ -56,0 +52,18 @@
++
++func reportResourceAttachedStorage(
++	b *testing.B, ix *ruleix.Index[productionBenchmarkConstraint, productionBenchmarkID],
++) {
++	stats := ix.TestResourceCensus()
++	b.ReportMetric(float64(stats.ConcreteMemberships), "concrete-memberships")
++	b.ReportMetric(float64(stats.Postings), "logical-postings")
++	if census, ok := any(ix).(interface{ TestAttachedMembershipCensus() map[string]uint64 }); ok {
++		for metric, value := range census.TestAttachedMembershipCensus() {
++			b.ReportMetric(float64(value), metric)
++		}
++	}
++	if census, ok := any(ix).(interface{ TestPagedStorageCensus() map[string]uint64 }); ok {
++		for metric, value := range census.TestPagedStorageCensus() {
++			b.ReportMetric(float64(value), metric)
++		}
++	}
++}

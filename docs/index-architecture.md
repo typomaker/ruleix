@@ -326,3 +326,20 @@ once before indexing fixed arrays; writer edits invalidate only its own director
 Full pages share data; a short final page may copy at most 255 values. Sparse
 vectors retain checked zero-default lookup. See the [pilot](atomic-publication-pilot.md)
 for the measured cost that motivated this currently unaccepted mitigation.
+
+The [dictionary/Search investigation](atomic-dictionary-search.md) records
+component and public unique-key regressions and their ongoing correction.
+The [paged storage census](paged-storage-census.md) distinguishes shared data,
+allocated capacities, read directories and bounded tail metadata from heap totals.
+
+The [retained-page census](paged-storage-census.md) measures actual capacities
+and shared native/published storage. A 5M-ID retained control increases complete
+Index heap by 0.3034%. [Released-input controls](atomic-released-input-controls.md)
+reproduce an adverse unchanged-update Search p99; atomic publication remains
+under investigation rather than accepted on the strength of the kept-input pilot.
+
+An unobserved one-condition public request can use the existing complete-plan
+cost model and candidate filters despite owning a Local context. The request
+flag is cleared before pooling. Batch requests and observed contexts keep their
+prior cache policy. The focused result and remaining gates are recorded in
+[released-input controls](atomic-released-input-controls.md).

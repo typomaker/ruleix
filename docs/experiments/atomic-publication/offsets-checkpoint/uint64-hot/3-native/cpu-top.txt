@@ -1,0 +1,48 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:17:01 MSK
+Duration: 4.56s, Total samples = 3.84s (84.16%)
+Showing nodes accounting for 3.79s, 98.70% of 3.84s total
+Dropped 22 nodes (cum <= 0.02s)
+Showing top 40 nodes out of 53
+      flat  flat%   sum%        cum   cum%
+     1.28s 33.33% 33.33%      1.84s 47.92%  runtime.mapaccess2_fast64
+     0.51s 13.28% 46.61%      2.35s 61.20%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.uint64]
+     0.49s 12.76% 59.38%      1.01s 26.30%  runtime.mapassign_fast64
+     0.48s 12.50% 71.88%      0.48s 12.50%  internal/runtime/maps.(*Map).directoryIndex (inline)
+     0.26s  6.77% 78.65%      0.26s  6.77%  runtime.pthread_cond_signal
+     0.20s  5.21% 83.85%      0.20s  5.21%  internal/runtime/maps.memHash64AES
+     0.11s  2.86% 86.72%      0.11s  2.86%  internal/runtime/maps.(*groupsReference).group (inline)
+     0.08s  2.08% 88.80%      0.08s  2.08%  internal/runtime/maps.(*Map).Used (inline)
+     0.07s  1.82% 90.62%      0.07s  1.82%  runtime.madvise
+     0.06s  1.56% 92.19%      0.06s  1.56%  internal/runtime/maps.(*groupReference).key (inline)
+     0.06s  1.56% 93.75%      0.06s  1.56%  internal/runtime/maps.probeSeq.next (inline)
+     0.05s  1.30% 95.05%      0.05s  1.30%  runtime.kevent
+     0.04s  1.04% 96.09%      0.04s  1.04%  internal/runtime/maps.ctrlGroupMatchH2 (inline)
+     0.02s  0.52% 96.61%      0.02s  0.52%  github.com/typomaker/ruleix.BenchmarkPersistentOffsetsLookup.func1.1
+     0.02s  0.52% 97.14%      3.42s 89.06%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.uint64].func1.1
+     0.02s  0.52% 97.66%      0.02s  0.52%  internal/runtime/maps.(*ctrlGroup).get (inline)
+     0.02s  0.52% 98.18%      0.06s  1.56%  internal/runtime/maps.ctrlGroup.matchH2 (inline)
+     0.02s  0.52% 98.70%      0.02s  0.52%  runtime.pthread_kill
+         0     0% 98.70%      0.02s  0.52%  internal/runtime/maps.(*table).reset
+         0     0% 98.70%      0.02s  0.52%  internal/runtime/maps.NewMap
+         0     0% 98.70%      0.02s  0.52%  internal/runtime/maps.newTable
+         0     0% 98.70%      0.05s  1.30%  runtime.(*mheap).alloc.func1
+         0     0% 98.70%      0.05s  1.30%  runtime.(*mheap).allocSpan
+         0     0% 98.70%      0.02s  0.52%  runtime.(*pageAlloc).scavenge.func1
+         0     0% 98.70%      0.02s  0.52%  runtime.(*pageAlloc).scavengeOne
+         0     0% 98.70%      0.02s  0.52%  runtime.findRunnable
+         0     0% 98.70%      0.02s  0.52%  runtime.gcBgMarkWorker.func2
+         0     0% 98.70%      0.02s  0.52%  runtime.gcDrain
+         0     0% 98.70%      0.02s  0.52%  runtime.gcDrainMarkWorkerIdle (inline)
+         0     0% 98.70%      0.03s  0.78%  runtime.gcStart.func4
+         0     0% 98.70%      0.26s  6.77%  runtime.gopreempt_m (inline)
+         0     0% 98.70%      0.27s  7.03%  runtime.goschedImpl
+         0     0% 98.70%      0.02s  0.52%  runtime.makemap
+         0     0% 98.70%      0.02s  0.52%  runtime.mcall
+         0     0% 98.70%      0.26s  6.77%  runtime.morestack
+         0     0% 98.70%      0.05s  1.30%  runtime.netpoll
+         0     0% 98.70%      0.26s  6.77%  runtime.newstack
+         0     0% 98.70%      0.26s  6.77%  runtime.notewakeup
+         0     0% 98.70%      0.02s  0.52%  runtime.preemptM
+         0     0% 98.70%      0.02s  0.52%  runtime.schedule

@@ -1,0 +1,461 @@
+--- /dev/null
++++ b/offset_read_pages.go
+@@ -0,0 +1,22 @@
++package ruleix
++
++// Only full existing allocations are cached: no keys are copied to create a
++// directory. Small or sparse maps retain their ordinary radix lookup path.
++func (v *persistentOffsets[K]) prepareReadPages() {
++	count := (v.groups.length + vectorPageSize - 1) >> vectorPageBits
++	if count == 0 {
++		return
++	}
++	for i := uint64(0); i < count; i++ {
++		page := v.groups.page(uint32(i))
++		if page == nil || cap(page.items) < vectorPageSize {
++			return
++		}
++	}
++	pages := make([]*[vectorPageSize]offsetGroup[K], count)
++	for i := range pages {
++		page := v.groups.page(uint32(i))
++		pages[i] = (*[vectorPageSize]offsetGroup[K])(page.items[:vectorPageSize])
++	}
++	v.readPages = pages
++}
+--- /dev/null
++++ b/offset_read_pages_test.go
+@@ -0,0 +1,60 @@
++package ruleix
++
++import (
++	"testing"
++	"unsafe"
++
++	"github.com/stretchr/testify/require"
++)
++
++func TestOffsetReadPagesShareDataAndKeepPublishedLookups(t *testing.T) {
++	edit := (persistentOffsets[int]{}).Edit()
++	edit.Reserve(5000)
++	for i := range 5000 {
++		edit.Set(i, uint32(i))
++	}
++	first := edit.Freeze()
++	require.Len(t, first.readPages, 2)
++	require.Same(t, &first.groups.page(0).items[0], &first.readPages[0][0])
++	changed := first.Edit()
++	require.Nil(t, changed.view.readPages)
++	changed.Set(100, 999)
++	current := changed.current()
++	value, found := current.Get(100)
++	require.True(t, found)
++	require.Equal(t, uint32(999), value)
++	old, found := first.Get(100)
++	require.True(t, found)
++	require.Equal(t, uint32(100), old)
++	second := changed.Freeze()
++	require.NotEmpty(t, second.readPages)
++	value, found = second.Get(100)
++	require.True(t, found)
++	require.Equal(t, uint32(999), value)
++	_, found = second.Get(-1)
++	require.False(t, found)
++}
++
++func TestOffsetReadPagesSkipSparseAndShortAllocations(t *testing.T) {
++	var empty persistentOffsets[int]
++	empty.prepareReadPages()
++	require.Nil(t, empty.readPages)
++	groups := (persistentVector[offsetGroup[int]]{}).Edit()
++	groups.Set(2000, offsetGroup[int]{})
++	sparse := persistentOffsets[int]{groups: groups.Freeze()}
++	sparse.prepareReadPages()
++	require.Nil(t, sparse.readPages)
++	short := persistentOffsets[int]{groups: versionedVectorFrom([]offsetGroup[int]{{}}).frozen}
++	short.prepareReadPages()
++	require.Nil(t, short.readPages)
++}
++
++func TestOffsetQuartetsKeepKeyStorageCompact(t *testing.T) {
++	require.Equal(t, uintptr(208), unsafe.Sizeof(offsetGroup[uint64]{}))
++	require.Equal(t, uintptr(336), unsafe.Sizeof(offsetGroup[[16]byte]{}))
++	require.Equal(t, uintptr(336), unsafe.Sizeof(offsetGroup[string]{}))
++	require.Equal(t, uintptr(144), unsafe.Sizeof(offsetGroup[uint32]{}))
++	require.Equal(t, uintptr(112), unsafe.Sizeof(offsetGroup[uint16]{}))
++	require.Equal(t, uintptr(96), unsafe.Sizeof(offsetGroup[uint8]{}))
++	require.Equal(t, uintptr(128), unsafe.Sizeof(offsetGroup[[3]byte]{}))
++}
+--- /dev/null
++++ b/paged_storage_census_test.go
+@@ -0,0 +1,106 @@
++package ruleix
++
++import "unsafe"
++
++// Counts unique owned capacities, not logical lengths. Go allocator rounding,
++// user-owned key backing storage and unrelated maps/bitmaps require heap census.
++type pagedStorageCensus struct {
++	seen  map[any]bool
++	stats map[string]uint64
++}
++
++func (c *pagedStorageCensus) claim(object any) bool {
++	if c.seen[object] {
++		return false
++	}
++	c.seen[object] = true
++	return true
++}
++
++func censusVectorNode[T any](c *pagedStorageCensus, prefix string, node *vectorNode[T]) {
++	if node == nil || !c.claim(node) {
++		return
++	}
++	c.stats[prefix+"nodes"]++
++	c.stats[prefix+"node-header-B"] += uint64(unsafe.Sizeof(*node))
++	c.stats[prefix+"node-directory-B"] += uint64(cap(node.children)+cap(node.pages)) * uint64(unsafe.Sizeof(node))
++	censusVectorToken(c, node.owner)
++	for _, child := range node.children {
++		censusVectorNode(c, prefix, child)
++	}
++	for _, page := range node.pages {
++		if page == nil || !c.claim(page) {
++			continue
++		}
++		c.stats[prefix+"pages"]++
++		c.stats[prefix+"page-header-B"] += uint64(unsafe.Sizeof(*page))
++		c.stats[prefix+"data-capacity-B"] += uint64(cap(page.items)) * uint64(unsafe.Sizeof(*new(T)))
++		c.stats[prefix+"data-length"] += uint64(len(page.items))
++		c.stats[prefix+"data-capacity"] += uint64(cap(page.items))
++		censusVectorToken(c, page.owner)
++	}
++}
++
++func censusVectorToken(c *pagedStorageCensus, token *vectorEditToken) {
++	if token != nil && c.claim(token) {
++		c.stats["paged-owner-tokens"]++
++		c.stats["paged-owner-token-B"] += uint64(unsafe.Sizeof(*token))
++	}
++}
++
++func censusVersionedVector[T any](c *pagedStorageCensus, prefix string, values *versionedVector[T]) {
++	censusVectorNode(c, prefix, values.frozen.root)
++	if values.editor != nil {
++		if c.claim(values.editor) {
++			c.stats[prefix+"editor-B"] += uint64(unsafe.Sizeof(*values.editor))
++		}
++		censusVectorToken(c, values.editor.token)
++		censusVectorNode(c, prefix, values.editor.view.root)
++	}
++	if len(values.readPages) == 0 {
++		return
++	}
++	if c.claim(&values.readPages[0]) {
++		c.stats[prefix+"read-directory-B"] += uint64(cap(values.readPages)) * uint64(unsafe.Sizeof(values.readPages[0]))
++	}
++	for i, array := range values.readPages {
++		page := values.frozen.page(uint32(i))
++		if &array[0] != &page.items[0] && c.claim(array) {
++			c.stats[prefix+"read-tail-B"] += uint64(unsafe.Sizeof(*array))
++		}
++	}
++}
++
++func censusEqualityStorage[K comparable](c *pagedStorageCensus, index *equalityIndex[K]) {
++	censusVersionedVector(c, "paged-record-", &index.sets)
++	offsets := index.offsets
++	if offsets == nil {
++		return
++	}
++	if c.claim(offsets) {
++		c.stats["paged-offset-box-B"] += uint64(unsafe.Sizeof(*offsets))
++	}
++	censusVectorNode(c, "paged-offset-", offsets.frozen.groups.root)
++	censusOffsetReadDirectory(c, &offsets.frozen)
++	if editor := offsets.editor; editor != nil {
++		if c.claim(editor) {
++			c.stats["paged-offset-editor-B"] += uint64(unsafe.Sizeof(*editor))
++		}
++		censusVectorNode(c, "paged-offset-", editor.view.groups.root)
++		censusOffsetReadDirectory(c, &editor.view)
++		if editor.groups != nil {
++			if c.claim(editor.groups) {
++				c.stats["paged-offset-vector-editor-B"] += uint64(unsafe.Sizeof(*editor.groups))
++			}
++			censusVectorNode(c, "paged-offset-", editor.groups.view.root)
++			censusVectorToken(c, editor.groups.token)
++		}
++	}
++}
++
++func censusOffsetReadDirectory[K comparable](c *pagedStorageCensus, values *persistentOffsets[K]) {
++	if len(values.readPages) != 0 && c.claim(&values.readPages[0]) {
++		c.stats["paged-offset-read-directory-B"] += uint64(cap(values.readPages)) *
++			uint64(unsafe.Sizeof(values.readPages[0]))
++	}
++}
+--- /dev/null
++++ b/paged_storage_census_validation_test.go
+@@ -0,0 +1,54 @@
++package ruleix
++
++import (
++	"testing"
++	"unsafe"
++
++	"github.com/stretchr/testify/require"
++)
++
++func TestPagedStorageCensusDeduplicatesPublishedPages(t *testing.T) {
++	ix, err := New[syncConstraint, int](Include(syncA)).Build()
++	require.NoError(t, err)
++	ids, rows := make([]int, 300), make([][]syncConstraint, 300)
++	for i := range ids {
++		ids[i], rows[i] = i, []syncConstraint{{a: i}}
++	}
++	require.NoError(t, ix.Upsert(ids, rows))
++	stats := ix.TestPagedStorageCensus()
++	require.Equal(t, uint64(2), stats["paged-id-pages"])
++	require.Equal(t, uint64(2), stats["paged-record-pages"])
++	require.Positive(t, stats["paged-offset-pages"])
++	require.Equal(t, uint64(2*unsafe.Sizeof((*[vectorPageSize]int)(nil))), stats["paged-id-read-directory-B"])
++	require.Equal(t, uint64(unsafe.Sizeof([vectorPageSize]int{})), stats["paged-id-read-tail-B"])
++	require.Equal(t, uint64(300), stats["paged-id-data-capacity"])
++	require.Equal(t, uint64(300), stats["paged-id-data-length"])
++	require.Zero(t, stats["paged-id-editor-B"])
++	require.Positive(t, stats["published-index-header-B"])
++	require.Positive(t, stats["request-read-scratch-B"])
++}
++
++func TestPagedStorageCensusIncludesPrivateAndSharedRoots(t *testing.T) {
++	var values versionedVector[int]
++	for i := range 300 {
++		values.append(i)
++	}
++	old := values.freezeForReads()
++	values.set(0, -1)
++	c := &pagedStorageCensus{seen: make(map[any]bool), stats: make(map[string]uint64)}
++	censusVersionedVector(c, "test-", &values)
++	censusVersionedVector(c, "test-", &old)
++	require.Equal(t, uint64(3), c.stats["test-pages"])
++	require.Equal(t, uint64(576), c.stats["test-data-capacity"])
++	require.Positive(t, c.stats["test-editor-B"])
++	require.Equal(t, uint64(2), c.stats["paged-owner-tokens"])
++	before := c.stats["test-data-capacity-B"]
++	censusVersionedVector(c, "test-", &old)
++	require.Equal(t, before, c.stats["test-data-capacity-B"])
++	var index equalityIndex[int]
++	index.offsets = newVersionedOffsets[int](100)
++	index.offsets.put(3, 10)
++	censusEqualityStorage(c, &index)
++	require.Positive(t, c.stats["paged-offset-vector-editor-B"])
++	require.Positive(t, c.stats["paged-offset-data-capacity-B"])
++}
+--- /dev/null
++++ b/paged_storage_index_census_test.go
+@@ -0,0 +1,62 @@
++package ruleix
++
++import "unsafe"
++
++func (ix *Index[C, ID]) TestPagedStorageCensus() map[string]uint64 {
++	ix.writers.Lock()
++	defer ix.writers.Unlock()
++	c := &pagedStorageCensus{seen: make(map[any]bool), stats: make(map[string]uint64)}
++	censusVersionedVector(c, "paged-id-", &ix.values)
++	seen := make(map[Rule[C]]bool)
++	var visit func(Rule[C])
++	visit = func(rule Rule[C]) {
++		if rule == nil || seen[rule] {
++			return
++		}
++		seen[rule] = true
++		switch r := rule.(type) {
++		case *allRule[C]:
++			for _, child := range r.children {
++				visit(child)
++			}
++		case *strictEqualityAntonymRule[C]:
++			for _, child := range r.rules {
++				visit(child)
++			}
++		case *inspectRule[C]:
++			visit(r.child)
++		case *inspectedRuntimeRule[C]:
++			visit(r.child)
++		case *inspectionDetailsRule[C]:
++			visit(r.child)
++		case *lossyRule[C]:
++			visit(r.child)
++		case *streamingAdaptiveLeaf[C]:
++			visit(r.child)
++		default:
++			if leaf, ok := rule.(interface{ testPagedStorage(*pagedStorageCensus) }); ok {
++				leaf.testPagedStorage(c)
++			}
++		}
++	}
++	visit(ix.writeRoot)
++	visit(ix.root)
++	visit(ix.observedRoot)
++	if view := ix.published.Load(); view != nil {
++		c.stats["published-index-header-B"] = uint64(unsafe.Sizeof(*view))
++		censusVersionedVector(c, "paged-id-", &view.values)
++		visit(view.root)
++		visit(view.observedRoot)
++	}
++	c.stats["request-pool-header-B"] = uint64(unsafe.Sizeof(plainLocalBitmapPool{}))
++	c.stats["request-read-scratch-B"] = uint64(unsafe.Sizeof(bitmapReadScratch{}))
++	return c.stats
++}
++
++func (r *eqRule[T, V, K]) testPagedStorage(c *pagedStorageCensus) {
++	censusEqualityStorage(c, &r.values)
++}
++
++func (r *notRule[T, V]) testPagedStorage(c *pagedStorageCensus) {
++	censusEqualityStorage(c, &r.values)
++}
+--- a/persistent_offsets.go
++++ b/persistent_offsets.go
+@@ -17,5 +17,6 @@
+-	groups  persistentVector[offsetGroup[K]]
+-	seed    maphash.Seed
+-	count   uint64
+-	deleted uint64
+-	mask    uint32
++	groups    persistentVector[offsetGroup[K]]
++	seed      maphash.Seed
++	count     uint64
++	deleted   uint64
++	mask      uint32
++	readPages []*[vectorPageSize]offsetGroup[K]
+@@ -25,3 +26,9 @@
+-	control [2]uint64
+-	keys    [offsetGroupSlots]K
+-	offsets [offsetGroupSlots]uint32
++	control  [2]uint64
++	quartets [offsetGroupSlots / 4]offsetQuartet[K]
++}
++
++// Four keys share offsets without per-entry alignment padding, including odd-sized keys.
++// This keeps a successful key and its offset closer without growing the group.
++type offsetQuartet[K comparable] struct {
++	keys    [4]K
++	offsets [4]uint32
+@@ -39 +46 @@
+-func (v persistentOffsets[K]) Get(key K) (uint32, bool) {
++func (v *persistentOffsets[K]) Get(key K) (uint32, bool) {
+@@ -47 +54 @@
+-func (v persistentOffsets[K]) group(number uint32) *offsetGroup[K] {
++func (v *persistentOffsets[K]) group(number uint32) *offsetGroup[K] {
+@@ -54 +61 @@
+-func (v persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPosition {
++func (v *persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPosition {
+@@ -60 +67,6 @@
+-		group := v.group(number)
++		var group *offsetGroup[K]
++		if v.readPages != nil && uint64(number) < v.groups.length {
++			group = &v.readPages[number>>vectorPageBits][uint8(number)]
++		} else {
++			group = v.group(number)
++		}
+@@ -62,4 +74 @@
+-			if seenDeleted {
+-				return deleted
+-			}
+-			return offsetPosition{group: number}
++			return offsetVacancy(number, 0, deleted, seenDeleted)
+@@ -72,2 +81,3 @@
+-				if uint8(control>>(byteIndex*8)) == tag && group.keys[slot] == key {
+-					return offsetPosition{group: number, slot: slot, found: true, offset: group.offsets[slot]}
++				quartet := &group.quartets[slot/4]
++				if uint8(control>>(byteIndex*8)) == tag && quartet.keys[slot%4] == key {
++					return offsetPosition{group: number, slot: slot, found: true, offset: quartet.offsets[slot%4]}
+@@ -84,4 +94 @@
+-			if seenDeleted {
+-				return deleted
+-			}
+-			return offsetPosition{group: number, slot: slot}
++			return offsetVacancy(number, slot, deleted, seenDeleted)
+@@ -135 +142,2 @@
+-				if !visit(group.keys[slot], group.offsets[slot]) {
++				quartet := &group.quartets[slot/4]
++				if !visit(quartet.keys[slot%4], quartet.offsets[slot%4]) {
+@@ -141,0 +150,7 @@
++
++func offsetVacancy(group uint32, slot uint8, deleted offsetPosition, seenDeleted bool) offsetPosition {
++	if seenDeleted {
++		return deleted
++	}
++	return offsetPosition{group: group, slot: slot}
++}
+--- a/persistent_offsets_editor.go
++++ b/persistent_offsets_editor.go
+@@ -14,0 +15 @@
++	v.readPages = nil
+@@ -36,0 +38,2 @@
++	} else {
++		view.prepareReadPages()
+@@ -66 +69,2 @@
+-	group.keys[position.slot], group.offsets[position.slot] = key, offset
++	quartet := &group.quartets[position.slot/4]
++	quartet.keys[position.slot%4], quartet.offsets[position.slot%4] = key, offset
+@@ -83 +87,2 @@
+-	group.keys[position.slot], group.offsets[position.slot] = zero, 0
++	quartet := &group.quartets[position.slot/4]
++	quartet.keys[position.slot%4], quartet.offsets[position.slot%4] = zero, 0
+--- a/resource_attached_index_benchmark_test.go
++++ b/resource_attached_index_benchmark_test.go
+@@ -7,0 +8,2 @@
++
++	"github.com/typomaker/ruleix"
+@@ -41,8 +43 @@
+-					stats := ix.TestResourceCensus()
+-					b.ReportMetric(float64(stats.ConcreteMemberships), "concrete-memberships")
+-					b.ReportMetric(float64(stats.Postings), "logical-postings")
+-					if census, ok := any(ix).(interface{ TestAttachedMembershipCensus() map[string]uint64 }); ok {
+-						for metric, value := range census.TestAttachedMembershipCensus() {
+-							b.ReportMetric(float64(value), metric)
+-						}
+-					}
++					reportResourceAttachedStorage(b, ix)
+@@ -56,0 +52,18 @@
++
++func reportResourceAttachedStorage(
++	b *testing.B, ix *ruleix.Index[productionBenchmarkConstraint, productionBenchmarkID],
++) {
++	stats := ix.TestResourceCensus()
++	b.ReportMetric(float64(stats.ConcreteMemberships), "concrete-memberships")
++	b.ReportMetric(float64(stats.Postings), "logical-postings")
++	if census, ok := any(ix).(interface{ TestAttachedMembershipCensus() map[string]uint64 }); ok {
++		for metric, value := range census.TestAttachedMembershipCensus() {
++			b.ReportMetric(float64(value), metric)
++		}
++	}
++	if census, ok := any(ix).(interface{ TestPagedStorageCensus() map[string]uint64 }); ok {
++		for metric, value := range census.TestPagedStorageCensus() {
++			b.ReportMetric(float64(value), metric)
++		}
++	}
++}
+--- a/resource_production_contention_test.go
++++ b/resource_production_contention_test.go
+@@ -64,0 +65,5 @@
++// Atomic checkpoint 88990cd vs flat0997375, same fixture/env, three balanced
++// rounds/1000 writes/25ms: Search p50 5.767/5.767ms, p99 20.447/8.651ms,
++// p999 31.457/16.777ms; throughput 487.5/511.1 calls/s. Median run maximum
++// 35.577/36.351ms and Upsert p99 12.321/30.409ms remain adverse/open.
++// This is a checkpoint, not acceptance: docs/atomic-publication-pilot.md.
+--- a/versioned_offsets.go
++++ b/versioned_offsets.go
+@@ -38 +38,7 @@
+-func (v *versionedOffsets[K]) get(key K) (uint32, bool) { return v.view().Get(key) }
++func (v *versionedOffsets[K]) get(key K) (uint32, bool) {
++	if v.editor != nil {
++		view := v.editor.current()
++		return view.Get(key)
++	}
++	return v.frozen.Get(key)
++}

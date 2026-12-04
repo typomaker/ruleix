@@ -1,0 +1,45 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:18:12 MSK
+Duration: 8.21s, Total samples = 7.10s (86.53%)
+Showing nodes accounting for 6.86s, 96.62% of 7.10s total
+Dropped 53 nodes (cum <= 0.04s)
+      flat  flat%   sum%        cum   cum%
+     2.47s 34.79% 34.79%      4.21s 59.30%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.[16]uint8]).Set
+     1.07s 15.07% 49.86%      1.51s 21.27%  github.com/typomaker/ruleix.persistentOffsets[go.shape.[16]uint8].group (inline)
+     0.83s 11.69% 61.55%      2.81s 39.58%  github.com/typomaker/ruleix.persistentOffsets[go.shape.[16]uint8].find
+     0.50s  7.04% 68.59%      0.50s  7.04%  github.com/typomaker/ruleix.(*offsetGroup[go.shape.[16]uint8]).firstControl (inline)
+     0.37s  5.21% 73.80%      0.44s  6.20%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }].pointer
+     0.36s  5.07% 78.87%      0.36s  5.07%  runtime.pthread_cond_signal
+     0.29s  4.08% 82.96%      0.57s  8.03%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }]).Set
+     0.21s  2.96% 85.92%      0.21s  2.96%  runtime.madvise
+     0.17s  2.39% 88.31%      0.19s  2.68%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }]).editPage
+     0.09s  1.27% 89.58%      6.41s 90.28%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.[16]uint8].func1.1
+     0.07s  0.99% 90.56%      0.19s  2.68%  runtime.memhash128
+     0.06s  0.85% 91.41%      0.06s  0.85%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }].page (inline)
+     0.06s  0.85% 92.25%      0.29s  4.08%  hash/maphash.Comparable[go.shape.[16]uint8] (inline)
+     0.06s  0.85% 93.10%      0.11s  1.55%  internal/runtime/maps.MemHash
+     0.05s   0.7% 93.80%      0.05s   0.7%  github.com/typomaker/ruleix.BenchmarkPersistentOffsetsLookup.func2.1
+     0.05s   0.7% 94.51%      0.05s   0.7%  internal/runtime/maps.memHashAES
+     0.04s  0.56% 95.07%      0.04s  0.56%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }]).requireOpen (inline)
+     0.04s  0.56% 95.63%      0.23s  3.24%  hash/maphash.comparableHash[go.shape.[16]uint8]
+     0.03s  0.42% 96.06%      2.04s 28.73%  github.com/typomaker/ruleix.persistentOffsets[go.shape.[16]uint8].Get
+     0.02s  0.28% 96.34%      2.08s 29.30%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.[16]uint8]
+     0.01s  0.14% 96.48%      0.42s  5.92%  runtime.goschedImpl
+     0.01s  0.14% 96.62%      0.12s  1.69%  runtime.memhash (inline)
+         0     0% 96.62%      0.05s   0.7%  github.com/typomaker/ruleix.growVectorSlice[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }] (inline)
+         0     0% 96.62%      0.22s  3.10%  runtime.(*mheap).alloc.func1
+         0     0% 96.62%      0.22s  3.10%  runtime.(*mheap).allocSpan
+         0     0% 96.62%      0.41s  5.77%  runtime.gopreempt_m (inline)
+         0     0% 96.62%      0.40s  5.63%  runtime.morestack
+         0     0% 96.62%      0.41s  5.77%  runtime.newstack
+         0     0% 96.62%      0.37s  5.21%  runtime.notewakeup
+         0     0% 96.62%      0.37s  5.21%  runtime.semawakeup
+         0     0% 96.62%      0.38s  5.35%  runtime.startm
+         0     0% 96.62%      0.21s  2.96%  runtime.sysUsed (inline)
+         0     0% 96.62%      0.21s  2.96%  runtime.sysUsedOS (inline)
+         0     0% 96.62%      0.30s  4.23%  runtime.systemstack
+         0     0% 96.62%      0.40s  5.63%  runtime.wakep
+         0     0% 96.62%      5.52s 77.75%  testing.(*B).launch
+         0     0% 96.62%      0.89s 12.54%  testing.(*B).run1.func1
+         0     0% 96.62%      6.41s 90.28%  testing.(*B).runN

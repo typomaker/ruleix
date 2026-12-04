@@ -1,0 +1,100 @@
+--- /dev/null
++++ b/paged_storage_census_test.go
+@@ -0,0 +1,97 @@
++package ruleix
++
++import "unsafe"
++
++// Counts unique owned capacities, not logical lengths. Go allocator rounding,
++// user-owned key backing storage and unrelated maps/bitmaps require heap census.
++type pagedStorageCensus struct {
++	seen  map[any]bool
++	stats map[string]uint64
++}
++
++func (c *pagedStorageCensus) claim(object any) bool {
++	if c.seen[object] {
++		return false
++	}
++	c.seen[object] = true
++	return true
++}
++
++func censusVectorNode[T any](c *pagedStorageCensus, prefix string, node *vectorNode[T]) {
++	if node == nil || !c.claim(node) {
++		return
++	}
++	c.stats[prefix+"nodes"]++
++	c.stats[prefix+"node-header-B"] += uint64(unsafe.Sizeof(*node))
++	c.stats[prefix+"node-directory-B"] += uint64(cap(node.children)+cap(node.pages)) * uint64(unsafe.Sizeof(node))
++	censusVectorToken(c, node.owner)
++	for _, child := range node.children {
++		censusVectorNode(c, prefix, child)
++	}
++	for _, page := range node.pages {
++		if page == nil || !c.claim(page) {
++			continue
++		}
++		c.stats[prefix+"pages"]++
++		c.stats[prefix+"page-header-B"] += uint64(unsafe.Sizeof(*page))
++		c.stats[prefix+"data-capacity-B"] += uint64(cap(page.items)) * uint64(unsafe.Sizeof(*new(T)))
++		c.stats[prefix+"data-length"] += uint64(len(page.items))
++		c.stats[prefix+"data-capacity"] += uint64(cap(page.items))
++		censusVectorToken(c, page.owner)
++	}
++}
++
++func censusVectorToken(c *pagedStorageCensus, token *vectorEditToken) {
++	if token != nil && c.claim(token) {
++		c.stats["paged-owner-tokens"]++
++		c.stats["paged-owner-token-B"] += uint64(unsafe.Sizeof(*token))
++	}
++}
++
++func censusVersionedVector[T any](c *pagedStorageCensus, prefix string, values *versionedVector[T]) {
++	censusVectorNode(c, prefix, values.frozen.root)
++	if values.editor != nil {
++		if c.claim(values.editor) {
++			c.stats[prefix+"editor-B"] += uint64(unsafe.Sizeof(*values.editor))
++		}
++		censusVectorToken(c, values.editor.token)
++		censusVectorNode(c, prefix, values.editor.view.root)
++	}
++	if len(values.readPages) == 0 {
++		return
++	}
++	if c.claim(&values.readPages[0]) {
++		c.stats[prefix+"read-directory-B"] += uint64(cap(values.readPages)) * uint64(unsafe.Sizeof(values.readPages[0]))
++	}
++	for i, array := range values.readPages {
++		page := values.frozen.page(uint32(i))
++		if &array[0] != &page.items[0] && c.claim(array) {
++			c.stats[prefix+"read-tail-B"] += uint64(unsafe.Sizeof(*array))
++		}
++	}
++}
++
++func censusEqualityStorage[K comparable](c *pagedStorageCensus, index *equalityIndex[K]) {
++	censusVersionedVector(c, "paged-record-", &index.sets)
++	offsets := index.offsets
++	if offsets == nil {
++		return
++	}
++	if c.claim(offsets) {
++		c.stats["paged-offset-box-B"] += uint64(unsafe.Sizeof(*offsets))
++	}
++	censusVectorNode(c, "paged-offset-", offsets.frozen.groups.root)
++	if editor := offsets.editor; editor != nil {
++		if c.claim(editor) {
++			c.stats["paged-offset-editor-B"] += uint64(unsafe.Sizeof(*editor))
++		}
++		censusVectorNode(c, "paged-offset-", editor.view.groups.root)
++		if editor.groups != nil {
++			if c.claim(editor.groups) {
++				c.stats["paged-offset-vector-editor-B"] += uint64(unsafe.Sizeof(*editor.groups))
++			}
++			censusVectorNode(c, "paged-offset-", editor.groups.view.root)
++			censusVectorToken(c, editor.groups.token)
++		}
++	}
++}

@@ -1,0 +1,48 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:18:05 MSK
+Duration: 6.88s, Total samples = 5.90s (85.72%)
+Showing nodes accounting for 5.78s, 97.97% of 5.90s total
+Dropped 38 nodes (cum <= 0.03s)
+Showing top 40 nodes out of 46
+      flat  flat%   sum%        cum   cum%
+     2.62s 44.41% 44.41%      2.85s 48.31%  runtime.mapassign
+     1.47s 24.92% 69.32%      2.34s 39.66%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.[16]uint8]
+     0.32s  5.42% 74.75%      0.32s  5.42%  github.com/typomaker/ruleix.BenchmarkPersistentOffsetsLookup.func2.1
+     0.31s  5.25% 80.00%      0.70s 11.86%  runtime.mapaccess2
+     0.25s  4.24% 84.24%      0.25s  4.24%  runtime.pthread_cond_signal
+     0.17s  2.88% 87.12%      0.17s  2.88%  runtime.memequal128
+     0.15s  2.54% 89.66%      5.54s 93.90%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.[16]uint8].func1.1
+     0.13s  2.20% 91.86%      0.13s  2.20%  internal/runtime/maps.(*groupReference).ctrls (inline)
+     0.08s  1.36% 93.22%      0.12s  2.03%  internal/runtime/maps.MemHash
+     0.05s  0.85% 94.07%      0.05s  0.85%  runtime.memmove
+     0.04s  0.68% 94.75%      0.04s  0.68%  internal/runtime/maps.memHashAES
+     0.04s  0.68% 95.42%      0.04s  0.68%  runtime.madvise
+     0.03s  0.51% 95.93%      0.03s  0.51%  internal/runtime/maps.(*ctrlGroup).setEmpty (inline)
+     0.03s  0.51% 96.44%      0.03s  0.51%  runtime.pthread_cond_wait
+     0.03s  0.51% 96.95%      0.08s  1.36%  runtime.typedmemmove
+     0.02s  0.34% 97.29%      0.10s  1.69%  internal/runtime/maps.typedmemmove
+     0.02s  0.34% 97.63%      0.14s  2.37%  runtime.memhash128
+     0.01s  0.17% 97.80%      0.05s  0.85%  internal/runtime/maps.(*table).reset
+     0.01s  0.17% 97.97%      0.26s  4.41%  runtime.notewakeup
+         0     0% 97.97%      0.05s  0.85%  internal/runtime/maps.NewMap
+         0     0% 97.97%      0.05s  0.85%  internal/runtime/maps.newTable
+         0     0% 97.97%      0.03s  0.51%  runtime.(*mheap).alloc.func1
+         0     0% 97.97%      0.03s  0.51%  runtime.(*mheap).allocSpan
+         0     0% 97.97%      0.03s  0.51%  runtime.findRunnable
+         0     0% 97.97%      0.27s  4.58%  runtime.gopreempt_m (inline)
+         0     0% 97.97%      0.28s  4.75%  runtime.goschedImpl
+         0     0% 97.97%      0.03s  0.51%  runtime.mPark (inline)
+         0     0% 97.97%      0.05s  0.85%  runtime.makemap
+         0     0% 97.97%      0.04s  0.68%  runtime.mcall
+         0     0% 97.97%      0.12s  2.03%  runtime.memhash (inline)
+         0     0% 97.97%      0.26s  4.41%  runtime.morestack
+         0     0% 97.97%      0.27s  4.58%  runtime.newstack
+         0     0% 97.97%      0.03s  0.51%  runtime.notesleep
+         0     0% 97.97%      0.03s  0.51%  runtime.park_m
+         0     0% 97.97%      0.03s  0.51%  runtime.schedule
+         0     0% 97.97%      0.03s  0.51%  runtime.semasleep
+         0     0% 97.97%      0.25s  4.24%  runtime.semawakeup
+         0     0% 97.97%      0.26s  4.41%  runtime.startm
+         0     0% 97.97%      0.03s  0.51%  runtime.stopm
+         0     0% 97.97%      0.03s  0.51%  runtime.sysUsed (inline)

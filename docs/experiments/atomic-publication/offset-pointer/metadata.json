@@ -1,0 +1,28 @@
+{
+  "started_at": "2026-12-04T01:22:39.727533+00:00",
+  "versions": {
+    "checkpoint": "/tmp/ruleix-atomic-trial/checkpoint-source.json",
+    "offsetpointer": "/tmp/ruleix-atomic-trial/offsetpointer-source.json"
+  },
+  "env": {
+    "GOMAXPROCS": "4",
+    "GOGC": "100",
+    "GOMEMLIMIT": null
+  },
+  "benchtime": "1s",
+  "samples": 3,
+  "orders": [
+    [
+      "checkpoint",
+      "offsetpointer"
+    ],
+    [
+      "offsetpointer",
+      "checkpoint"
+    ],
+    [
+      "checkpoint",
+      "offsetpointer"
+    ]
+  ]
+}

@@ -1,0 +1,45 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:18:29 MSK
+Duration: 6.77s, Total samples = 5.71s (84.35%)
+Showing nodes accounting for 5.61s, 98.25% of 5.71s total
+Dropped 29 nodes (cum <= 0.03s)
+      flat  flat%   sum%        cum   cum%
+     2.70s 47.29% 47.29%      2.99s 52.36%  runtime.mapassign
+     1.30s 22.77% 70.05%      2.09s 36.60%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.[16]uint8]
+     0.30s  5.25% 75.31%      0.57s  9.98%  runtime.mapaccess2
+     0.28s  4.90% 80.21%      0.28s  4.90%  runtime.pthread_cond_signal
+     0.27s  4.73% 84.94%      0.27s  4.73%  github.com/typomaker/ruleix.BenchmarkPersistentOffsetsLookup.func2.1
+     0.16s  2.80% 87.74%      5.30s 92.82%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.[16]uint8].func1.1
+     0.10s  1.75% 89.49%      0.10s  1.75%  runtime.memequal128
+     0.08s  1.40% 90.89%      0.08s  1.40%  internal/runtime/maps.(*groupReference).ctrls (inline)
+     0.06s  1.05% 91.94%      0.06s  1.05%  runtime.memmove
+     0.05s  0.88% 92.82%      0.07s  1.23%  internal/runtime/maps.MemHash
+     0.05s  0.88% 93.70%      0.14s  2.45%  internal/runtime/maps.typedmemmove
+     0.05s  0.88% 94.57%      0.05s  0.88%  runtime.madvise
+     0.05s  0.88% 95.45%      0.12s  2.10%  runtime.memhash128
+     0.04s   0.7% 96.15%      0.04s   0.7%  runtime.kevent
+     0.03s  0.53% 96.67%      0.03s  0.53%  internal/abi.(*MapType).IndirectElem (inline)
+     0.03s  0.53% 97.20%      0.03s  0.53%  internal/abi.(*MapType).IndirectKey (inline)
+     0.03s  0.53% 97.72%      0.03s  0.53%  internal/runtime/maps.(*Map).directoryIndex (inline)
+     0.03s  0.53% 98.25%      0.09s  1.58%  runtime.typedmemmove
+         0     0% 98.25%      0.05s  0.88%  runtime.(*mheap).alloc.func1
+         0     0% 98.25%      0.05s  0.88%  runtime.(*mheap).allocSpan
+         0     0% 98.25%      0.04s   0.7%  runtime.gcStart.func4
+         0     0% 98.25%      0.29s  5.08%  runtime.gopreempt_m (inline)
+         0     0% 98.25%      0.29s  5.08%  runtime.goschedImpl
+         0     0% 98.25%      0.07s  1.23%  runtime.memhash (inline)
+         0     0% 98.25%      0.29s  5.08%  runtime.morestack
+         0     0% 98.25%      0.04s   0.7%  runtime.netpoll
+         0     0% 98.25%      0.29s  5.08%  runtime.newstack
+         0     0% 98.25%      0.28s  4.90%  runtime.notewakeup
+         0     0% 98.25%      0.28s  4.90%  runtime.semawakeup
+         0     0% 98.25%      0.04s   0.7%  runtime.startTheWorldWithSema
+         0     0% 98.25%      0.28s  4.90%  runtime.startm
+         0     0% 98.25%      0.05s  0.88%  runtime.sysUsed (inline)
+         0     0% 98.25%      0.05s  0.88%  runtime.sysUsedOS (inline)
+         0     0% 98.25%      0.10s  1.75%  runtime.systemstack
+         0     0% 98.25%      0.28s  4.90%  runtime.wakep
+         0     0% 98.25%      4.64s 81.26%  testing.(*B).launch
+         0     0% 98.25%      0.66s 11.56%  testing.(*B).run1.func1
+         0     0% 98.25%      5.30s 92.82%  testing.(*B).runN

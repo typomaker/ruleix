@@ -1,0 +1,43 @@
+File: offsetsmall.test
+Type: cpu
+Time: 2026-12-04 05:05:27 MSK
+Duration: 4.07s, Total samples = 3.53s (86.73%)
+Showing nodes accounting for 3.06s, 86.69% of 3.53s total
+Dropped 76 nodes (cum <= 0.02s)
+Showing top 35 nodes out of 146
+      flat  flat%   sum%        cum   cum%
+     0.48s 13.60% 13.60%      0.51s 14.45%  sync.(*Pool).Put
+     0.43s 12.18% 25.78%      1.85s 52.41%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).Search (inline)
+     0.27s  7.65% 33.43%      0.31s  8.78%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.[16]uint8]).find
+     0.17s  4.82% 38.24%      1.42s 40.23%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).searchBatch
+     0.16s  4.53% 42.78%      0.34s  9.63%  github.com/typomaker/ruleix.planResolvedEqualityMutation[go.shape.[16]uint8]
+     0.15s  4.25% 47.03%      0.54s 15.30%  github.com/typomaker/ruleix.appendSingleEquality[go.shape.[16]uint8,go.shape.uint32]
+     0.15s  4.25% 51.27%      0.15s  4.25%  runtime.madvise
+     0.11s  3.12% 54.39%      0.11s  3.12%  github.com/typomaker/ruleix_test.BenchmarkPublicUniqueSearch.func2.1
+     0.09s  2.55% 56.94%      0.14s  3.97%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).planUpsert
+     0.09s  2.55% 59.49%      0.09s  2.55%  runtime.bulkBarrierPreWrite
+     0.08s  2.27% 61.76%      0.08s  2.27%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.08s  2.27% 64.02%      0.08s  2.27%  runtime.(*mspan).init
+     0.08s  2.27% 66.29%      0.08s  2.27%  runtime.memmove
+     0.07s  1.98% 68.27%      2.03s 57.51%  github.com/typomaker/ruleix_test.benchmarkPublicUniqueSearch[go.shape.[16]uint8].func1.1
+     0.07s  1.98% 70.25%      0.07s  1.98%  runtime.memclrNoHeapPointers
+     0.07s  1.98% 72.24%      0.15s  4.25%  runtime.scanObject
+     0.06s  1.70% 73.94%      0.06s  1.70%  github.com/typomaker/ruleix.(*versionedVector[go.shape.uint32]).get
+     0.05s  1.42% 75.35%      0.05s  1.42%  sync.(*Pool).pin
+     0.03s  0.85% 76.20%      0.03s  0.85%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.03s  0.85% 77.05%      0.65s 18.41%  github.com/typomaker/ruleix.(*localContext[go.shape.[16]uint8,go.shape.uint32]).close
+     0.03s  0.85% 77.90%      0.03s  0.85%  github.com/typomaker/ruleix.(*offsetGroup[go.shape.[16]uint8]).firstControl (inline)
+     0.03s  0.85% 78.75%      0.12s  3.40%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.[16]uint8]).Set
+     0.03s  0.85% 79.60%      0.33s  9.35%  github.com/typomaker/ruleix.equalityMutationPlan[go.shape.[16]uint8].apply
+     0.03s  0.85% 80.45%      0.04s  1.13%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.single uint32; github.com/typomaker/ruleix.handle github.com/typomaker/ruleix.postingHandle; github.com/typomaker/ruleix.small []uint32; github.com/typomaker/ruleix.bits *github.com/RoaringBitmap/roaring/v2.Bitmap; github.com/typomaker/ruleix.source github.com/typomaker/ruleix.physicalSourceID; github.com/typomaker/ruleix.class uint32 }].pointer
+     0.03s  0.85% 81.30%      0.04s  1.13%  runtime.mapaccess2
+     0.03s  0.85% 82.15%      0.03s  0.85%  runtime.typePointers.next
+     0.02s  0.57% 82.72%      0.57s 16.15%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).searchSingle
+     0.02s  0.57% 83.29%      0.02s  0.57%  github.com/typomaker/ruleix.updateBitmapOffset
+     0.02s  0.57% 83.85%      0.02s  0.57%  internal/runtime/maps.probeSeq.next
+     0.02s  0.57% 84.42%      0.04s  1.13%  runtime.assertE2I2
+     0.02s  0.57% 84.99%      0.02s  0.57%  runtime.bulkBarrierPreWriteSrcOnly
+     0.02s  0.57% 85.55%      0.03s  0.85%  runtime.greyobject
+     0.02s  0.57% 86.12%      0.02s  0.57%  runtime.tryDeferToSpanScan
+     0.01s  0.28% 86.40%      0.06s  1.70%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+     0.01s  0.28% 86.69%      0.04s  1.13%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getIndex

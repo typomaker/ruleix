@@ -1,0 +1,43 @@
+{
+  "go": "go version go1.27.3 darwin/arm64",
+  "go_env": [
+    "darwin",
+    "arm64",
+    "",
+    "auto"
+  ],
+  "runtime_env": {
+    "GOGC": null,
+    "GOMEMLIMIT": null,
+    "GOMAXPROCS": null
+  },
+  "build_command": "go test -c -o /tmp/ruleix-atomic-trial/{version}.test .",
+  "note": "Exact committed Git archives; no workspace staged changes; same installed Go compiler; controls are built before any timing.",
+  "started_at": "2026-12-04T03:27:36.382121+00:00",
+  "case": "5000000/256/unchanged/readers",
+  "iterations": 1000,
+  "samples": 3,
+  "orders": [
+    [
+      "flat",
+      "recordunique"
+    ],
+    [
+      "recordunique",
+      "flat"
+    ],
+    [
+      "flat",
+      "recordunique"
+    ]
+  ],
+  "benchmark_env": {
+    "GOMAXPROCS": "4",
+    "GOGC": "100",
+    "GOMEMLIMIT": null,
+    "RULEIX_RESOURCE_SIZE": "5000000",
+    "RULEIX_RESOURCE_INTERVAL": "25ms",
+    "RULEIX_RESOURCE_REQUIRE_PROBE": "0",
+    "RULEIX_RESOURCE_RELEASE_INPUT": "1"
+  }
+}

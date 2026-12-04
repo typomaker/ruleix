@@ -1,0 +1,42 @@
+File: offsetsmall.test
+Type: alloc_space
+Time: 2026-12-04 05:05:27 MSK
+Showing nodes accounting for 1526.46MB, 99.32% of 1536.84MB total
+Dropped 79 nodes (cum <= 7.68MB)
+Showing top 35 nodes out of 46
+      flat  flat%   sum%        cum   cum%
+  741.68MB 48.26% 48.26%   741.68MB 48.26%  github.com/typomaker/ruleix.planResolvedEqualityMutation[go.shape.[16]uint8]
+  282.81MB 18.40% 66.66%  1024.49MB 66.66%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).prepareMutation
+  180.40MB 11.74% 78.40%   180.40MB 11.74%  github.com/typomaker/ruleix.growVectorSlice[go.shape.struct { github.com/typomaker/ruleix.control [1]uint64; github.com/typomaker/ruleix.quartets [2]github.com/typomaker/ruleix.offsetQuartet[go.shape.[16]uint8] }] (inline)
+  101.48MB  6.60% 85.00%   101.48MB  6.60%  github.com/typomaker/ruleix.growVectorSlice[go.shape.struct { github.com/typomaker/ruleix.single uint32; github.com/typomaker/ruleix.handle github.com/typomaker/ruleix.postingHandle; github.com/typomaker/ruleix.small []uint32; github.com/typomaker/ruleix.bits *github.com/RoaringBitmap/roaring/v2.Bitmap; github.com/typomaker/ruleix.source github.com/typomaker/ruleix.physicalSourceID; github.com/typomaker/ruleix.class uint32 }] (inline)
+   93.69MB  6.10% 91.10%    93.69MB  6.10%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).planUpsert
+   41.98MB  2.73% 93.83%  1534.40MB 99.84%  github.com/typomaker/ruleix_test.buildPublicUniqueIndex[go.shape.[16]uint8]
+   39.72MB  2.58% 96.41%    39.72MB  2.58%  github.com/typomaker/ruleix.(*membershipStream).add
+   36.58MB  2.38% 98.80%  1492.42MB 97.11%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).Upsert
+    8.10MB  0.53% 99.32%     8.10MB  0.53%  github.com/typomaker/ruleix.growVectorSlice[go.shape.uint32] (inline)
+    0.04MB 0.0024% 99.32%    41.18MB  2.68%  github.com/typomaker/ruleix.buildMembershipColumn
+         0     0% 99.32%    41.21MB  2.68%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).finishWriterPublication
+         0     0% 99.32%    41.18MB  2.68%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).inverseAfterUpsert.func1
+         0     0% 99.32%    41.18MB  2.68%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).maintainInverse
+         0     0% 99.32%    41.18MB  2.68%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).rebuildInverse
+         0     0% 99.32%    41.18MB  2.68%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).rebuildInverse.func1
+         0     0% 99.32%    41.18MB  2.68%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).membershipComponents
+         0     0% 99.32%    39.72MB  2.58%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).membershipComponents.func1
+         0     0% 99.32%   282.16MB 18.36%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).prepareMutation.func4
+         0     0% 99.32%   282.16MB 18.36%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).add
+         0     0% 99.32%   282.16MB 18.36%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).assign
+         0     0% 99.32%  1024.49MB 66.66%  github.com/typomaker/ruleix.(*indexMutation[go.shape.[16]uint8]).prepare
+         0     0% 99.32%  1024.49MB 66.66%  github.com/typomaker/ruleix.(*indexMutation[go.shape.[16]uint8]).prepare.func1
+         0     0% 99.32%   282.16MB 18.36%  github.com/typomaker/ruleix.(*indexMutation[go.shape.[16]uint8]).visit
+         0     0% 99.32%   180.46MB 11.74%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.[16]uint8]).Set
+         0     0% 99.32%   180.46MB 11.74%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.[16]uint8]).rebuild
+         0     0% 99.32%   180.46MB 11.74%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.[16]uint8]).rebuild.func1
+         0     0% 99.32%   180.46MB 11.74%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [1]uint64; github.com/typomaker/ruleix.quartets [2]github.com/typomaker/ruleix.offsetQuartet[go.shape.[16]uint8] }]).Set
+         0     0% 99.32%   101.70MB  6.62%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.single uint32; github.com/typomaker/ruleix.handle github.com/typomaker/ruleix.postingHandle; github.com/typomaker/ruleix.small []uint32; github.com/typomaker/ruleix.bits *github.com/RoaringBitmap/roaring/v2.Bitmap; github.com/typomaker/ruleix.source github.com/typomaker/ruleix.physicalSourceID; github.com/typomaker/ruleix.class uint32 }]).Set
+         0     0% 99.32%     8.28MB  0.54%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.uint32]).Set
+         0     0% 99.32%   180.46MB 11.74%  github.com/typomaker/ruleix.(*versionedOffsets[go.shape.[16]uint8]).put
+         0     0% 99.32%    39.72MB  2.58%  github.com/typomaker/ruleix.(*versionedVector[go.shape.struct { github.com/typomaker/ruleix.single uint32; github.com/typomaker/ruleix.handle github.com/typomaker/ruleix.postingHandle; github.com/typomaker/ruleix.small []uint32; github.com/typomaker/ruleix.bits *github.com/RoaringBitmap/roaring/v2.Bitmap; github.com/typomaker/ruleix.source github.com/typomaker/ruleix.physicalSourceID; github.com/typomaker/ruleix.class uint32 }]).all.func1 (inline)
+         0     0% 99.32%   101.70MB  6.62%  github.com/typomaker/ruleix.(*versionedVector[go.shape.struct { github.com/typomaker/ruleix.single uint32; github.com/typomaker/ruleix.handle github.com/typomaker/ruleix.postingHandle; github.com/typomaker/ruleix.small []uint32; github.com/typomaker/ruleix.bits *github.com/RoaringBitmap/roaring/v2.Bitmap; github.com/typomaker/ruleix.source github.com/typomaker/ruleix.physicalSourceID; github.com/typomaker/ruleix.class uint32 }]).append
+         0     0% 99.32%   101.70MB  6.62%  github.com/typomaker/ruleix.(*versionedVector[go.shape.struct { github.com/typomaker/ruleix.single uint32; github.com/typomaker/ruleix.handle github.com/typomaker/ruleix.postingHandle; github.com/typomaker/ruleix.small []uint32; github.com/typomaker/ruleix.bits *github.com/RoaringBitmap/roaring/v2.Bitmap; github.com/typomaker/ruleix.source github.com/typomaker/ruleix.physicalSourceID; github.com/typomaker/ruleix.class uint32 }]).set
+         0     0% 99.32%     8.28MB  0.54%  github.com/typomaker/ruleix.(*versionedVector[go.shape.uint32]).set
+         0     0% 99.32%    39.72MB  2.58%  github.com/typomaker/ruleix.emitEqualityMemberships[go.shape.[16]uint8]

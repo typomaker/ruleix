@@ -1,0 +1,46 @@
+File: flatunique.test
+Type: cpu
+Time: 2026-12-04 05:05:15 MSK
+Duration: 3.83s, Total samples = 3.21s (83.86%)
+Active filters:
+   focus=searchBatch
+Showing nodes accounting for 1.85s, 57.63% of 3.21s total
+      flat  flat%   sum%        cum   cum%
+     0.32s  9.97%  9.97%      1.85s 57.63%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).searchBatch
+     0.15s  4.67% 14.64%      0.80s 24.92%  github.com/typomaker/ruleix.appendSingleEquality[go.shape.[16]uint8,go.shape.uint32]
+     0.12s  3.74% 18.38%      0.44s 13.71%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).get (inline)
+     0.10s  3.12% 21.50%      0.90s 28.04%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).searchSingle
+     0.10s  3.12% 24.61%      0.27s  8.41%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+     0.10s  3.12% 27.73%      0.32s  9.97%  runtime.mapaccess2
+     0.10s  3.12% 30.84%      0.15s  4.67%  sync.(*Pool).Put
+     0.09s  2.80% 33.64%      0.09s  2.80%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.07s  2.18% 35.83%      0.13s  4.05%  runtime.memhash128
+     0.07s  2.18% 38.01%      0.07s  2.18%  sync.(*Pool).pin
+     0.06s  1.87% 39.88%      0.13s  4.05%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).batchContext
+     0.05s  1.56% 41.43%      0.05s  1.56%  github.com/typomaker/ruleix.(*bitmapPool).flushInspectorMetrics
+     0.05s  1.56% 42.99%      0.55s 17.13%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).concreteMatchSet
+     0.05s  1.56% 44.55%      0.10s  3.12%  runtime.assertE2I2
+     0.05s  1.56% 46.11%      0.07s  2.18%  sync.(*Pool).Get
+     0.04s  1.25% 47.35%      0.46s 14.33%  github.com/typomaker/ruleix.(*localContext[go.shape.[16]uint8,go.shape.uint32]).close
+     0.04s  1.25% 48.60%      0.04s  1.25%  runtime.(*itabTableType).find
+     0.03s  0.93% 49.53%      0.05s  1.56%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).equalityKey (inline)
+     0.03s  0.93% 50.47%      0.03s  0.93%  internal/runtime/maps.(*Iter).Init
+     0.03s  0.93% 51.40%      0.03s  0.93%  internal/runtime/maps.(*groupsReference).group (inline)
+     0.03s  0.93% 52.34%      0.06s  1.87%  internal/runtime/maps.MemHash
+     0.03s  0.93% 53.27%      0.03s  0.93%  internal/runtime/maps.memHashAES
+     0.03s  0.93% 54.21%      0.03s  0.93%  sync/atomic.(*Int32).Add (inline)
+     0.02s  0.62% 54.83%      0.02s  0.62%  github.com/typomaker/ruleix.Include[go.shape.[16]uint8,go.shape.[16]uint8].func1
+     0.02s  0.62% 55.45%      0.02s  0.62%  internal/runtime/maps.ctrlGroup.matchH2 (inline)
+     0.02s  0.62% 56.07%      0.02s  0.62%  internal/runtime/maps.h2 (inline)
+     0.01s  0.31% 56.39%      0.01s  0.31%  github.com/typomaker/ruleix_test.buildPublicUniqueIndex[go.shape.[16]uint8].func1
+     0.01s  0.31% 56.70%      0.01s  0.31%  internal/runtime/maps.(*Map).directoryAt (inline)
+     0.01s  0.31% 57.01%      0.05s  1.56%  runtime.getitab
+     0.01s  0.31% 57.32%      0.01s  0.31%  runtime.memequal128
+     0.01s  0.31% 57.63%      0.02s  0.62%  sync.(*RWMutex).RUnlock
+         0     0% 57.63%      1.85s 57.63%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).Search (inline)
+         0     0% 57.63%      1.85s 57.63%  github.com/typomaker/ruleix_test.benchmarkPublicUniqueSearch[go.shape.[16]uint8].func1.1
+         0     0% 57.63%      0.03s  0.93%  runtime.mapIterStart
+         0     0% 57.63%      0.06s  1.87%  runtime.memhash (inline)
+         0     0% 57.63%      0.02s  0.62%  sync.(*RWMutex).RLock (inline)
+         0     0% 57.63%      1.85s 57.63%  testing.(*B).run1.func1
+         0     0% 57.63%      1.85s 57.63%  testing.(*B).runN

@@ -1,0 +1,22 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:17:09 MSK
+Duration: 7.51s, Total samples = 6.45s (85.93%)
+Active filters:
+   focus=benchmarkOffsetsLookupWindow
+Showing nodes accounting for 2.16s, 33.49% of 6.45s total
+Dropped 2 nodes (cum <= 0.03s)
+      flat  flat%   sum%        cum   cum%
+     1.19s 18.45% 18.45%      1.46s 22.64%  github.com/typomaker/ruleix.persistentOffsets[go.shape.uint64].find
+     0.59s  9.15% 27.60%      2.17s 33.64%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.uint64]
+     0.18s  2.79% 30.39%      0.20s  3.10%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.uint64; github.com/typomaker/ruleix.offsets [16]uint32 }].pointer
+     0.05s  0.78% 31.16%      0.25s  3.88%  github.com/typomaker/ruleix.persistentOffsets[go.shape.uint64].group (inline)
+     0.05s  0.78% 31.94%      0.06s  0.93%  hash/maphash.comparableHash[go.shape.uint64]
+     0.04s  0.62% 32.56%      1.56s 24.19%  github.com/typomaker/ruleix.persistentOffsets[go.shape.uint64].Get
+     0.02s  0.31% 32.87%      0.02s  0.31%  github.com/typomaker/ruleix.BenchmarkPersistentOffsetsLookup.func1.1
+     0.02s  0.31% 33.18%      0.02s  0.31%  github.com/typomaker/ruleix.offsetByteMatches (inline)
+     0.02s  0.31% 33.49%      0.02s  0.31%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.uint64; github.com/typomaker/ruleix.offsets [16]uint32 }].page (inline)
+         0     0% 33.49%      2.17s 33.64%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.uint64].func1.1
+         0     0% 33.49%      0.06s  0.93%  hash/maphash.Comparable[go.shape.uint64] (inline)
+         0     0% 33.49%      2.17s 33.64%  testing.(*B).launch
+         0     0% 33.49%      2.17s 33.64%  testing.(*B).runN

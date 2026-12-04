@@ -1,0 +1,74 @@
+--- a/persistent_offsets.go
++++ b/persistent_offsets.go
+@@ -17,5 +17,6 @@
+-	groups  persistentVector[offsetGroup[K]]
+-	seed    maphash.Seed
+-	count   uint64
+-	deleted uint64
+-	mask    uint32
++	groups    persistentVector[offsetGroup[K]]
++	seed      maphash.Seed
++	count     uint64
++	deleted   uint64
++	mask      uint32
++	readPages []*[vectorPageSize]offsetGroup[K]
+@@ -25,3 +26,9 @@
+-	control [2]uint64
+-	keys    [offsetGroupSlots]K
+-	offsets [offsetGroupSlots]uint32
++	control  [2]uint64
++	quartets [offsetGroupSlots / 4]offsetQuartet[K]
++}
++
++// Four keys share offsets without per-entry alignment padding, including odd-sized keys.
++// This keeps a successful key and its offset closer without growing the group.
++type offsetQuartet[K comparable] struct {
++	keys    [4]K
++	offsets [4]uint32
+@@ -39 +46 @@
+-func (v persistentOffsets[K]) Get(key K) (uint32, bool) {
++func (v *persistentOffsets[K]) Get(key K) (uint32, bool) {
+@@ -47 +54 @@
+-func (v persistentOffsets[K]) group(number uint32) *offsetGroup[K] {
++func (v *persistentOffsets[K]) group(number uint32) *offsetGroup[K] {
+@@ -54 +61 @@
+-func (v persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPosition {
++func (v *persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPosition {
+@@ -60 +67,6 @@
+-		group := v.group(number)
++		var group *offsetGroup[K]
++		if v.readPages != nil && uint64(number) < v.groups.length {
++			group = &v.readPages[number>>vectorPageBits][uint8(number)]
++		} else {
++			group = v.group(number)
++		}
+@@ -62,4 +74 @@
+-			if seenDeleted {
+-				return deleted
+-			}
+-			return offsetPosition{group: number}
++			return offsetVacancy(number, 0, deleted, seenDeleted)
+@@ -72,2 +81,3 @@
+-				if uint8(control>>(byteIndex*8)) == tag && group.keys[slot] == key {
+-					return offsetPosition{group: number, slot: slot, found: true, offset: group.offsets[slot]}
++				quartet := &group.quartets[slot/4]
++				if uint8(control>>(byteIndex*8)) == tag && quartet.keys[slot%4] == key {
++					return offsetPosition{group: number, slot: slot, found: true, offset: quartet.offsets[slot%4]}
+@@ -84,4 +94 @@
+-			if seenDeleted {
+-				return deleted
+-			}
+-			return offsetPosition{group: number, slot: slot}
++			return offsetVacancy(number, slot, deleted, seenDeleted)
+@@ -135 +142,2 @@
+-				if !visit(group.keys[slot], group.offsets[slot]) {
++				quartet := &group.quartets[slot/4]
++				if !visit(quartet.keys[slot%4], quartet.offsets[slot%4]) {
+@@ -141,0 +150,7 @@
++
++func offsetVacancy(group uint32, slot uint8, deleted offsetPosition, seenDeleted bool) offsetPosition {
++	if seenDeleted {
++		return deleted
++	}
++	return offsetPosition{group: group, slot: slot}
++}

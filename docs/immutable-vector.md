@@ -58,3 +58,21 @@ added afterward and are excluded from these frozen vector measurements.
 Final foundation checks: full tests 13.301s (root statement coverage 94.5%),
 collection race 3.408s, lint zero issues, changed executable lines 284/290
 (97.93%), and diff checks pass. These gates do not prove native integration.
+
+## Inline-header correction trial
+
+The current working trial embeds page headers in each leaf directory instead
+of allocating one object per page. Node copying clones those headers; unchanged
+value arrays remain shared and the page's ownership token still decides whether
+to copy an array before writing. A missing header has no owner. Truncation
+clears removed inline headers just as it previously cleared page pointers.
+Internal page-header addresses may change with a copied/grown directory;
+borrowed record pointers still point into value arrays, never header storage.
+
+This targets the extra object/indirection cost exposed by paged native storage.
+On the 5M-ID fixture the prior census counts 19,532 separate page-header objects.
+It is not yet a demonstrated cause of the released-input Search p99 difference.
+The correction requires functional/race checks, a deduplicated array census,
+matched retained heap/CPU/allocation controls and repeated public Search tails.
+Census now counts the full capacity of inline header arrays, including unused
+headers, and deduplicates shared value arrays independently of copied headers.

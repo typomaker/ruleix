@@ -22,7 +22,12 @@ func (v *versionedVector[T]) get(index uint32) T {
 	}
 	return v.view().Get(index)
 }
+
+// at borrows read-only storage; writers use mutable or set.
 func (v *versionedVector[T]) at(index uint32) *T {
+	if v.readPages != nil && uint64(index) < v.frozen.length {
+		return &v.readPages[index>>vectorPageBits][uint8(index)]
+	}
 	return v.view().pointer(index)
 }
 

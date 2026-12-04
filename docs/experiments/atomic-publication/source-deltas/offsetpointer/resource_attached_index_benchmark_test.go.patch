@@ -1,0 +1,8 @@
+--- a/resource_attached_index_benchmark_test.go
++++ b/resource_attached_index_benchmark_test.go
+@@ -48,0 +49,5 @@
++					if census, ok := any(ix).(interface{ TestPagedStorageCensus() map[string]uint64 }); ok {
++						for metric, value := range census.TestPagedStorageCensus() {
++							b.ReportMetric(float64(value), metric)
++						}
++					}

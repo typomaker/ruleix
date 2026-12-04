@@ -1,0 +1,41 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkReadPageMaterialization/4/pooled  	20991772	        28.75 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/4/pooled  	20906712	        28.75 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/4/pooled  	20708191	        28.78 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/4/iterate 	28375725	        21.54 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/4/iterate 	28071488	        21.39 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/4/iterate 	28992919	        21.38 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/16/pooled 	13971168	        43.90 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/16/pooled 	13446558	        44.04 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/16/pooled 	13594382	        44.16 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/16/iterate         	 9727908	        61.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/16/iterate         	 9961922	        60.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/16/iterate         	 9735182	        61.07 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/64/pooled          	 5679391	       105.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/64/pooled          	 5686102	       105.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/64/pooled          	 5713800	       105.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/64/iterate         	 2691364	       223.7 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/64/iterate         	 2725993	       221.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/64/iterate         	 2666253	       224.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/256/pooled         	 1676007	       358.6 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/256/pooled         	 1668025	       359.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/256/pooled         	 1668438	       359.8 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/256/iterate        	  713824	       853.2 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/256/iterate        	  705595	       856.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/256/iterate        	  692870	       854.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/1024/pooled        	  460364	      1310 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/1024/pooled        	  455719	      1303 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/1024/pooled        	  470968	      1296 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/1024/iterate       	  182004	      3334 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/1024/iterate       	  176992	      3350 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/1024/iterate       	  177985	      3409 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/4096/pooled        	  105055	      5709 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/4096/pooled        	  103978	      5727 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/4096/pooled        	  104568	      5741 ns/op	       0 B/op	       0 allocs/op
+BenchmarkReadPageMaterialization/4096/iterate       	   99386	      5985 ns/op	    1152 B/op	       2 allocs/op
+BenchmarkReadPageMaterialization/4096/iterate       	  101109	      5982 ns/op	    1152 B/op	       2 allocs/op
+BenchmarkReadPageMaterialization/4096/iterate       	  100600	      5987 ns/op	    1152 B/op	       2 allocs/op
+PASS

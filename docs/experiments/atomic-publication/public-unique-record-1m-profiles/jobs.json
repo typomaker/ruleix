@@ -1,0 +1,130 @@
+[
+  {
+    "case": "uuid/1000000/hot",
+    "version": "flatunique",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/0-flatunique",
+    "command": [
+      "/tmp/ruleix-atomic-trial/flatunique.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPublicUniqueSearch$/^uuid$/^1000000$/^hot$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/0-flatunique/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/0-flatunique/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/1000000/hot",
+    "version": "recordunique",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/1-recordunique",
+    "command": [
+      "/tmp/ruleix-atomic-trial/recordunique.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPublicUniqueSearch$/^uuid$/^1000000$/^hot$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/1-recordunique/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/1-recordunique/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/1000000/hot",
+    "version": "recordunique",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/2-recordunique",
+    "command": [
+      "/tmp/ruleix-atomic-trial/recordunique.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPublicUniqueSearch$/^uuid$/^1000000$/^hot$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/2-recordunique/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/2-recordunique/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/1000000/hot",
+    "version": "flatunique",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/3-flatunique",
+    "command": [
+      "/tmp/ruleix-atomic-trial/flatunique.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPublicUniqueSearch$/^uuid$/^1000000$/^hot$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/3-flatunique/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-hot/3-flatunique/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/1000000/stride",
+    "version": "flatunique",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/0-flatunique",
+    "command": [
+      "/tmp/ruleix-atomic-trial/flatunique.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPublicUniqueSearch$/^uuid$/^1000000$/^stride$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/0-flatunique/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/0-flatunique/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/1000000/stride",
+    "version": "recordunique",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/1-recordunique",
+    "command": [
+      "/tmp/ruleix-atomic-trial/recordunique.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPublicUniqueSearch$/^uuid$/^1000000$/^stride$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/1-recordunique/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/1-recordunique/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/1000000/stride",
+    "version": "recordunique",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/2-recordunique",
+    "command": [
+      "/tmp/ruleix-atomic-trial/recordunique.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPublicUniqueSearch$/^uuid$/^1000000$/^stride$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/2-recordunique/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/2-recordunique/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "uuid/1000000/stride",
+    "version": "flatunique",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/3-flatunique",
+    "command": [
+      "/tmp/ruleix-atomic-trial/flatunique.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkPublicUniqueSearch$/^uuid$/^1000000$/^stride$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/3-flatunique/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/public-unique-record-1m/uuid-1000000-stride/3-flatunique/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  }
+]

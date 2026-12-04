@@ -67,8 +67,12 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 		return false
 	}
 	ix = ix.currentReadView()
+	if len(conditions) == 1 && strategy == batchTyped && work == nil && ix.directEquality != nil {
+		return ix.searchDirectEquality(conditions[0], &found[0])
+	}
 	context := ix.batchContext()
 	local := &context
+	local.pool.singleQuery = len(conditions) == 1 && !local.pool.observeRuntime
 	defer local.close()
 	if len(conditions) == 1 {
 		return ix.searchSingle(conditions[0], &found[0], local, work)

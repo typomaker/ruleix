@@ -1,0 +1,13 @@
+File: checkpoint.test
+Type: alloc_space
+Time: 2026-12-04 04:17:47 MSK
+Showing nodes accounting for 2055.45MB, 99.84% of 2058.79MB total
+Dropped 101 nodes (cum <= 10.29MB)
+      flat  flat%   sum%        cum   cum%
+ 2055.45MB 99.84% 99.84%  2055.45MB 99.84%  github.com/typomaker/ruleix.growVectorSlice[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }] (inline)
+         0     0% 99.84%  2056.26MB 99.88%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.[16]uint8]).Set
+         0     0% 99.84%  2056.26MB 99.88%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }]).Set
+         0     0% 99.84%  2056.26MB 99.88%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.[16]uint8].func1.1
+         0     0% 99.84%  1711.23MB 83.12%  testing.(*B).launch
+         0     0% 99.84%   345.08MB 16.76%  testing.(*B).run1.func1
+         0     0% 99.84%  2056.32MB 99.88%  testing.(*B).runN

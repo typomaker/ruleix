@@ -136,6 +136,10 @@ func (i *equalityIndex[V]) mutableGet(value V) *equalitySet {
 
 func (i *equalityIndex[V]) readonly() equalityIndex[V] {
 	i.prepareSources(nil, false)
-	return equalityIndex[V]{offsets: i.offsets.readonly(), sets: i.sets.freeze(),
+	sets := i.sets.freeze()
+	if sets.Len() >= 32 {
+		sets = sets.freezeForReads()
+	}
+	return equalityIndex[V]{offsets: i.offsets.readonly(), sets: sets,
 		keys: i.keys, count: i.count, bitmapReady: true, payloadsPrepared: true}
 }

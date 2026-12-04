@@ -1,0 +1,260 @@
+--- /dev/null
++++ b/paged_storage_census_test.go
+@@ -0,0 +1,97 @@
++package ruleix
++
++import "unsafe"
++
++// Counts unique owned capacities, not logical lengths. Go allocator rounding,
++// user-owned key backing storage and unrelated maps/bitmaps require heap census.
++type pagedStorageCensus struct {
++	seen  map[any]bool
++	stats map[string]uint64
++}
++
++func (c *pagedStorageCensus) claim(object any) bool {
++	if c.seen[object] {
++		return false
++	}
++	c.seen[object] = true
++	return true
++}
++
++func censusVectorNode[T any](c *pagedStorageCensus, prefix string, node *vectorNode[T]) {
++	if node == nil || !c.claim(node) {
++		return
++	}
++	c.stats[prefix+"nodes"]++
++	c.stats[prefix+"node-header-B"] += uint64(unsafe.Sizeof(*node))
++	c.stats[prefix+"node-directory-B"] += uint64(cap(node.children)+cap(node.pages)) * uint64(unsafe.Sizeof(node))
++	censusVectorToken(c, node.owner)
++	for _, child := range node.children {
++		censusVectorNode(c, prefix, child)
++	}
++	for _, page := range node.pages {
++		if page == nil || !c.claim(page) {
++			continue
++		}
++		c.stats[prefix+"pages"]++
++		c.stats[prefix+"page-header-B"] += uint64(unsafe.Sizeof(*page))
++		c.stats[prefix+"data-capacity-B"] += uint64(cap(page.items)) * uint64(unsafe.Sizeof(*new(T)))
++		c.stats[prefix+"data-length"] += uint64(len(page.items))
++		c.stats[prefix+"data-capacity"] += uint64(cap(page.items))
++		censusVectorToken(c, page.owner)
++	}
++}
++
++func censusVectorToken(c *pagedStorageCensus, token *vectorEditToken) {
++	if token != nil && c.claim(token) {
++		c.stats["paged-owner-tokens"]++
++		c.stats["paged-owner-token-B"] += uint64(unsafe.Sizeof(*token))
++	}
++}
++
++func censusVersionedVector[T any](c *pagedStorageCensus, prefix string, values *versionedVector[T]) {
++	censusVectorNode(c, prefix, values.frozen.root)
++	if values.editor != nil {
++		if c.claim(values.editor) {
++			c.stats[prefix+"editor-B"] += uint64(unsafe.Sizeof(*values.editor))
++		}
++		censusVectorToken(c, values.editor.token)
++		censusVectorNode(c, prefix, values.editor.view.root)
++	}
++	if len(values.readPages) == 0 {
++		return
++	}
++	if c.claim(&values.readPages[0]) {
++		c.stats[prefix+"read-directory-B"] += uint64(cap(values.readPages)) * uint64(unsafe.Sizeof(values.readPages[0]))
++	}
++	for i, array := range values.readPages {
++		page := values.frozen.page(uint32(i))
++		if &array[0] != &page.items[0] && c.claim(array) {
++			c.stats[prefix+"read-tail-B"] += uint64(unsafe.Sizeof(*array))
++		}
++	}
++}
++
++func censusEqualityStorage[K comparable](c *pagedStorageCensus, index *equalityIndex[K]) {
++	censusVersionedVector(c, "paged-record-", &index.sets)
++	offsets := index.offsets
++	if offsets == nil {
++		return
++	}
++	if c.claim(offsets) {
++		c.stats["paged-offset-box-B"] += uint64(unsafe.Sizeof(*offsets))
++	}
++	censusVectorNode(c, "paged-offset-", offsets.frozen.groups.root)
++	if editor := offsets.editor; editor != nil {
++		if c.claim(editor) {
++			c.stats["paged-offset-editor-B"] += uint64(unsafe.Sizeof(*editor))
++		}
++		censusVectorNode(c, "paged-offset-", editor.view.groups.root)
++		if editor.groups != nil {
++			if c.claim(editor.groups) {
++				c.stats["paged-offset-vector-editor-B"] += uint64(unsafe.Sizeof(*editor.groups))
++			}
++			censusVectorNode(c, "paged-offset-", editor.groups.view.root)
++			censusVectorToken(c, editor.groups.token)
++		}
++	}
++}
+--- /dev/null
++++ b/paged_storage_census_validation_test.go
+@@ -0,0 +1,54 @@
++package ruleix
++
++import (
++	"testing"
++	"unsafe"
++
++	"github.com/stretchr/testify/require"
++)
++
++func TestPagedStorageCensusDeduplicatesPublishedPages(t *testing.T) {
++	ix, err := New[syncConstraint, int](Include(syncA)).Build()
++	require.NoError(t, err)
++	ids, rows := make([]int, 300), make([][]syncConstraint, 300)
++	for i := range ids {
++		ids[i], rows[i] = i, []syncConstraint{{a: i}}
++	}
++	require.NoError(t, ix.Upsert(ids, rows))
++	stats := ix.TestPagedStorageCensus()
++	require.Equal(t, uint64(2), stats["paged-id-pages"])
++	require.Equal(t, uint64(2), stats["paged-record-pages"])
++	require.Positive(t, stats["paged-offset-pages"])
++	require.Equal(t, uint64(2*unsafe.Sizeof((*[vectorPageSize]int)(nil))), stats["paged-id-read-directory-B"])
++	require.Equal(t, uint64(unsafe.Sizeof([vectorPageSize]int{})), stats["paged-id-read-tail-B"])
++	require.Equal(t, uint64(300), stats["paged-id-data-capacity"])
++	require.Equal(t, uint64(300), stats["paged-id-data-length"])
++	require.Zero(t, stats["paged-id-editor-B"])
++	require.Positive(t, stats["published-index-header-B"])
++	require.Positive(t, stats["request-read-scratch-B"])
++}
++
++func TestPagedStorageCensusIncludesPrivateAndSharedRoots(t *testing.T) {
++	var values versionedVector[int]
++	for i := range 300 {
++		values.append(i)
++	}
++	old := values.freezeForReads()
++	values.set(0, -1)
++	c := &pagedStorageCensus{seen: make(map[any]bool), stats: make(map[string]uint64)}
++	censusVersionedVector(c, "test-", &values)
++	censusVersionedVector(c, "test-", &old)
++	require.Equal(t, uint64(3), c.stats["test-pages"])
++	require.Equal(t, uint64(576), c.stats["test-data-capacity"])
++	require.Positive(t, c.stats["test-editor-B"])
++	require.Equal(t, uint64(2), c.stats["paged-owner-tokens"])
++	before := c.stats["test-data-capacity-B"]
++	censusVersionedVector(c, "test-", &old)
++	require.Equal(t, before, c.stats["test-data-capacity-B"])
++	var index equalityIndex[int]
++	index.offsets = newVersionedOffsets[int](100)
++	index.offsets.put(3, 10)
++	censusEqualityStorage(c, &index)
++	require.Positive(t, c.stats["paged-offset-vector-editor-B"])
++	require.Positive(t, c.stats["paged-offset-data-capacity-B"])
++}
+--- /dev/null
++++ b/paged_storage_index_census_test.go
+@@ -0,0 +1,62 @@
++package ruleix
++
++import "unsafe"
++
++func (ix *Index[C, ID]) TestPagedStorageCensus() map[string]uint64 {
++	ix.writers.Lock()
++	defer ix.writers.Unlock()
++	c := &pagedStorageCensus{seen: make(map[any]bool), stats: make(map[string]uint64)}
++	censusVersionedVector(c, "paged-id-", &ix.values)
++	seen := make(map[Rule[C]]bool)
++	var visit func(Rule[C])
++	visit = func(rule Rule[C]) {
++		if rule == nil || seen[rule] {
++			return
++		}
++		seen[rule] = true
++		switch r := rule.(type) {
++		case *allRule[C]:
++			for _, child := range r.children {
++				visit(child)
++			}
++		case *strictEqualityAntonymRule[C]:
++			for _, child := range r.rules {
++				visit(child)
++			}
++		case *inspectRule[C]:
++			visit(r.child)
++		case *inspectedRuntimeRule[C]:
++			visit(r.child)
++		case *inspectionDetailsRule[C]:
++			visit(r.child)
++		case *lossyRule[C]:
++			visit(r.child)
++		case *streamingAdaptiveLeaf[C]:
++			visit(r.child)
++		default:
++			if leaf, ok := rule.(interface{ testPagedStorage(*pagedStorageCensus) }); ok {
++				leaf.testPagedStorage(c)
++			}
++		}
++	}
++	visit(ix.writeRoot)
++	visit(ix.root)
++	visit(ix.observedRoot)
++	if view := ix.published.Load(); view != nil {
++		c.stats["published-index-header-B"] = uint64(unsafe.Sizeof(*view))
++		censusVersionedVector(c, "paged-id-", &view.values)
++		visit(view.root)
++		visit(view.observedRoot)
++	}
++	c.stats["request-pool-header-B"] = uint64(unsafe.Sizeof(plainLocalBitmapPool{}))
++	c.stats["request-read-scratch-B"] = uint64(unsafe.Sizeof(bitmapReadScratch{}))
++	return c.stats
++}
++
++func (r *eqRule[T, V, K]) testPagedStorage(c *pagedStorageCensus) {
++	censusEqualityStorage(c, &r.values)
++}
++
++func (r *notRule[T, V]) testPagedStorage(c *pagedStorageCensus) {
++	censusEqualityStorage(c, &r.values)
++}
+--- a/persistent_offsets.go
++++ b/persistent_offsets.go
+@@ -39 +39 @@
+-func (v persistentOffsets[K]) Get(key K) (uint32, bool) {
++func (v *persistentOffsets[K]) Get(key K) (uint32, bool) {
+@@ -47 +47 @@
+-func (v persistentOffsets[K]) group(number uint32) *offsetGroup[K] {
++func (v *persistentOffsets[K]) group(number uint32) *offsetGroup[K] {
+@@ -54 +54 @@
+-func (v persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPosition {
++func (v *persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPosition {
+--- a/resource_attached_index_benchmark_test.go
++++ b/resource_attached_index_benchmark_test.go
+@@ -48,0 +49,5 @@
++					if census, ok := any(ix).(interface{ TestPagedStorageCensus() map[string]uint64 }); ok {
++						for metric, value := range census.TestPagedStorageCensus() {
++							b.ReportMetric(float64(value), metric)
++						}
++					}
+--- a/resource_production_contention_test.go
++++ b/resource_production_contention_test.go
+@@ -64,0 +65,5 @@
++// Atomic checkpoint 88990cd vs flat0997375, same fixture/env, three balanced
++// rounds/1000 writes/25ms: Search p50 5.767/5.767ms, p99 20.447/8.651ms,
++// p999 31.457/16.777ms; throughput 487.5/511.1 calls/s. Median run maximum
++// 35.577/36.351ms and Upsert p99 12.321/30.409ms remain adverse/open.
++// This is a checkpoint, not acceptance: docs/atomic-publication-pilot.md.
+--- a/versioned_offsets.go
++++ b/versioned_offsets.go
+@@ -38 +38,7 @@
+-func (v *versionedOffsets[K]) get(key K) (uint32, bool) { return v.view().Get(key) }
++func (v *versionedOffsets[K]) get(key K) (uint32, bool) {
++	if v.editor != nil {
++		view := v.editor.current()
++		return view.Get(key)
++	}
++	return v.frozen.Get(key)
++}

@@ -232,7 +232,7 @@ func (r *allRule[T]) candidateValidationScore(candidates uint64, ranked rankedBi
 }
 
 func (r *allRule[T]) filterCandidates(index int, value T, dst *roaring.Bitmap, pool *bitmapPool) bool {
-	if pool.local != nil {
+	if pool.local != nil && !pool.singleQuery {
 		return false
 	}
 	filter := r.childExecution(index).filter

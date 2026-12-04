@@ -20,7 +20,7 @@ type vectorEditToken struct{ marker byte }
 type vectorNode[T any] struct {
 	owner    *vectorEditToken
 	children []*vectorNode[T]
-	pages    []*vectorPage[T]
+	pages    []vectorPage[T]
 }
 
 type vectorPage[T any] struct {
@@ -54,7 +54,11 @@ func (v persistentVector[T]) page(number uint32) *vectorPage[T] {
 	if node == nil || int(number&(vectorBranchSize-1)) >= len(node.pages) {
 		return nil
 	}
-	return node.pages[number&(vectorBranchSize-1)]
+	page := &node.pages[number&(vectorBranchSize-1)]
+	if page.owner == nil {
+		return nil
+	}
+	return page
 }
 
 func (v persistentVector[T]) Edit() *vectorEditor[T] {
@@ -98,7 +102,7 @@ func (e *vectorEditor[T]) editNode(node *vectorNode[T]) *vectorNode[T] {
 	}
 	return &vectorNode[T]{owner: e.token,
 		children: append([]*vectorNode[T](nil), node.children...),
-		pages:    append([]*vectorPage[T](nil), node.pages...)}
+		pages:    append([]vectorPage[T](nil), node.pages...)}
 }
 
 func (e *vectorEditor[T]) editPage(number uint32) *vectorPage[T] {
@@ -118,13 +122,9 @@ func (e *vectorEditor[T]) editPage(number uint32) *vectorPage[T] {
 	}
 	position := int(number & (vectorBranchSize - 1))
 	node.pages = growVectorSlice(node.pages, position+1, vectorBranchSize)
-	page := node.pages[position]
-	if page == nil {
-		page = &vectorPage[T]{owner: e.token}
-		node.pages[position] = page
-	} else if page.owner != e.token {
-		page = &vectorPage[T]{owner: e.token, items: append([]T(nil), page.items...)}
-		node.pages[position] = page
+	page := &node.pages[position]
+	if page.owner != e.token {
+		*page = vectorPage[T]{owner: e.token, items: append([]T(nil), page.items...)}
 	}
 	return page
 }

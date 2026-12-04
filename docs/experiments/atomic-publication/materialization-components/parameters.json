@@ -1,0 +1,9 @@
+{
+  "binary": "materializationcontrol.test",
+  "source": "smallrecord production plus history/materialization controls",
+  "command": "GOMAXPROCS=1 GOGC=100 materializationcontrol.test -test.run=^$ -test.bench=^BenchmarkReadPageMaterialization$ -test.benchtime=500ms -test.benchmem -test.count=3",
+  "note": "Within-process control, grouped repeats, not a drift-controlled public regression result",
+  "binary_sha256": "f09d8dcf7732561aaf14b74029e6c3358aa2f936607ad4a92cf4199ffad24bf1",
+  "source_manifest": "../materializationcontrol-sources.json",
+  "go": "go version go1.27.3 darwin/arm64"
+}

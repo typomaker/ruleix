@@ -1,0 +1,27 @@
+File: recordunique.test
+Type: cpu
+Time: 2026-12-04 05:58:05 MSK
+Duration: 3.92s, Total samples = 3.32s (84.70%)
+Active filters:
+   focus=searchBatch
+Showing nodes accounting for 1.87s, 56.33% of 3.32s total
+      flat  flat%   sum%        cum   cum%
+     0.82s 24.70% 24.70%      0.82s 24.70%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.[16]uint8]).find
+     0.54s 16.27% 40.96%      0.54s 16.27%  github.com/typomaker/ruleix.(*versionedVector[go.shape.struct { github.com/typomaker/ruleix.single uint32; github.com/typomaker/ruleix.handle github.com/typomaker/ruleix.postingHandle; github.com/typomaker/ruleix.small []uint32; github.com/typomaker/ruleix.bits *github.com/RoaringBitmap/roaring/v2.Bitmap; github.com/typomaker/ruleix.source github.com/typomaker/ruleix.physicalSourceID; github.com/typomaker/ruleix.class uint32 }]).at
+     0.17s  5.12% 46.08%      1.84s 55.42%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).searchDirectEquality
+     0.13s  3.92% 50.00%      0.13s  3.92%  github.com/typomaker/ruleix.(*versionedVector[go.shape.uint32]).get
+     0.05s  1.51% 51.51%      0.94s 28.31%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.[16]uint8]).Get
+     0.04s  1.20% 52.71%      1.53s 46.08%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).get
+     0.03s   0.9% 53.61%      1.87s 56.33%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).searchBatch
+     0.03s   0.9% 54.52%      0.04s  1.20%  internal/runtime/maps.MemHash
+     0.02s   0.6% 55.12%      0.07s  2.11%  hash/maphash.comparableHash[go.shape.[16]uint8]
+     0.01s   0.3% 55.42%      1.54s 46.39%  github.com/typomaker/ruleix.(*eqRule[go.shape.[16]uint8,go.shape.[16]uint8,go.shape.[16]uint8]).concreteMatchSet
+     0.01s   0.3% 55.72%      0.95s 28.61%  github.com/typomaker/ruleix.(*versionedOffsets[go.shape.[16]uint8]).get
+     0.01s   0.3% 56.02%      0.01s   0.3%  internal/runtime/maps.memHashAES
+     0.01s   0.3% 56.33%      0.05s  1.51%  runtime.memhash128
+         0     0% 56.33%      1.87s 56.33%  github.com/typomaker/ruleix.(*Index[go.shape.[16]uint8,go.shape.uint32]).Search (inline)
+         0     0% 56.33%      1.87s 56.33%  github.com/typomaker/ruleix_test.benchmarkPublicUniqueSearch[go.shape.[16]uint8].func1.1
+         0     0% 56.33%      0.07s  2.11%  hash/maphash.Comparable[go.shape.[16]uint8] (inline)
+         0     0% 56.33%      0.04s  1.20%  runtime.memhash (inline)
+         0     0% 56.33%      1.87s 56.33%  testing.(*B).run1.func1
+         0     0% 56.33%      1.87s 56.33%  testing.(*B).runN

@@ -1,0 +1,5 @@
+--- a/all_execution.go
++++ b/all_execution.go
+@@ -235 +235 @@
+-	if pool.local != nil {
++	if pool.local != nil && !pool.singleQuery {

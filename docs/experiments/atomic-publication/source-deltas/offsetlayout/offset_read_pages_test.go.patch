@@ -1,0 +1,63 @@
+--- /dev/null
++++ b/offset_read_pages_test.go
+@@ -0,0 +1,60 @@
++package ruleix
++
++import (
++	"testing"
++	"unsafe"
++
++	"github.com/stretchr/testify/require"
++)
++
++func TestOffsetReadPagesShareDataAndKeepPublishedLookups(t *testing.T) {
++	edit := (persistentOffsets[int]{}).Edit()
++	edit.Reserve(5000)
++	for i := range 5000 {
++		edit.Set(i, uint32(i))
++	}
++	first := edit.Freeze()
++	require.Len(t, first.readPages, 2)
++	require.Same(t, &first.groups.page(0).items[0], &first.readPages[0][0])
++	changed := first.Edit()
++	require.Nil(t, changed.view.readPages)
++	changed.Set(100, 999)
++	current := changed.current()
++	value, found := current.Get(100)
++	require.True(t, found)
++	require.Equal(t, uint32(999), value)
++	old, found := first.Get(100)
++	require.True(t, found)
++	require.Equal(t, uint32(100), old)
++	second := changed.Freeze()
++	require.NotEmpty(t, second.readPages)
++	value, found = second.Get(100)
++	require.True(t, found)
++	require.Equal(t, uint32(999), value)
++	_, found = second.Get(-1)
++	require.False(t, found)
++}
++
++func TestOffsetReadPagesSkipSparseAndShortAllocations(t *testing.T) {
++	var empty persistentOffsets[int]
++	empty.prepareReadPages()
++	require.Nil(t, empty.readPages)
++	groups := (persistentVector[offsetGroup[int]]{}).Edit()
++	groups.Set(2000, offsetGroup[int]{})
++	sparse := persistentOffsets[int]{groups: groups.Freeze()}
++	sparse.prepareReadPages()
++	require.Nil(t, sparse.readPages)
++	short := persistentOffsets[int]{groups: versionedVectorFrom([]offsetGroup[int]{{}}).frozen}
++	short.prepareReadPages()
++	require.Nil(t, short.readPages)
++}
++
++func TestOffsetQuartetsKeepKeyStorageCompact(t *testing.T) {
++	require.Equal(t, uintptr(208), unsafe.Sizeof(offsetGroup[uint64]{}))
++	require.Equal(t, uintptr(336), unsafe.Sizeof(offsetGroup[[16]byte]{}))
++	require.Equal(t, uintptr(336), unsafe.Sizeof(offsetGroup[string]{}))
++	require.Equal(t, uintptr(144), unsafe.Sizeof(offsetGroup[uint32]{}))
++	require.Equal(t, uintptr(112), unsafe.Sizeof(offsetGroup[uint16]{}))
++	require.Equal(t, uintptr(96), unsafe.Sizeof(offsetGroup[uint8]{}))
++	require.Equal(t, uintptr(128), unsafe.Sizeof(offsetGroup[[3]byte]{}))
++}

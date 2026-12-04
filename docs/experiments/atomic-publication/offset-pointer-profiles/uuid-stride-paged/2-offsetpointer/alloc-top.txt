@@ -1,0 +1,13 @@
+File: offsetpointer.test
+Type: alloc_space
+Time: 2026-12-04 04:29:30 MSK
+Showing nodes accounting for 1713.93MB, 99.83% of 1716.83MB total
+Dropped 90 nodes (cum <= 8.58MB)
+      flat  flat%   sum%        cum   cum%
+ 1713.93MB 99.83% 99.83%  1713.93MB 99.83%  github.com/typomaker/ruleix.growVectorSlice[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }] (inline)
+         0     0% 99.83%  1714.40MB 99.86%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.[16]uint8]).Set
+         0     0% 99.83%  1714.40MB 99.86%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }]).Set
+         0     0% 99.83%  1714.40MB 99.86%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.[16]uint8].func1.1
+         0     0% 99.83%  1372.06MB 79.92%  testing.(*B).launch
+         0     0% 99.83%   342.46MB 19.95%  testing.(*B).run1.func1
+         0     0% 99.83%  1714.53MB 99.87%  testing.(*B).runN

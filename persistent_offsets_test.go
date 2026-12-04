@@ -199,7 +199,7 @@ func TestPersistentOffsetsReclaimsHistoricalCapacity(t *testing.T) {
 	}
 	next := changed.Freeze()
 	require.Equal(t, uint64(100), next.Len())
-	require.Equal(t, uint32(7), next.mask)
+	require.Equal(t, uint32(15), next.mask)
 	require.Greater(t, original.mask, next.mask)
 	for n := 4900; n < 5000; n++ {
 		value, found := next.Get(n)

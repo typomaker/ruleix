@@ -1,0 +1,25 @@
+--- /dev/null
++++ b/offset_read_pages.go
+@@ -0,0 +1,22 @@
++package ruleix
++
++// Only full existing allocations are cached: no keys are copied to create a
++// directory. Small or sparse maps retain their ordinary radix lookup path.
++func (v *persistentOffsets[K]) prepareReadPages() {
++	count := (v.groups.length + vectorPageSize - 1) >> vectorPageBits
++	if count == 0 {
++		return
++	}
++	for i := uint64(0); i < count; i++ {
++		page := v.groups.page(uint32(i))
++		if page == nil || cap(page.items) < vectorPageSize {
++			return
++		}
++	}
++	pages := make([]*[vectorPageSize]offsetGroup[K], count)
++	for i := range pages {
++		page := v.groups.page(uint32(i))
++		pages[i] = (*[vectorPageSize]offsetGroup[K])(page.items[:vectorPageSize])
++	}
++	v.readPages = pages
++}

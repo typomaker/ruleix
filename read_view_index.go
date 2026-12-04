@@ -22,13 +22,15 @@ func (ix *Index[C, ID]) searchOwner() *Index[C, ID] {
 // view is visible. Construct explicitly: an Index contains used mutexes/pools.
 func (ix *Index[C, ID]) captureReadView() *Index[C, ID] {
 	cloner := &ruleReadCloner[C]{}
-	return &Index[C, ID]{
+	view := &Index[C, ID]{
 		root: cloner.clone(ix.root), observedRoot: cloner.clone(ix.observedRoot),
 		rootMetrics: ix.rootMetrics, nodes: ix.nodes, values: ix.values.freezeForReads(),
 		exclusions:         cloner.cloneExclusions(ix.exclusions),
 		observedExclusions: cloner.cloneExclusions(ix.observedExclusions),
 		localInspectors:    cloneInspectorBindings(ix.localInspectors), readOwner: ix.searchOwner(),
 	}
+	view.bindDirectEquality()
+	return view
 }
 
 func cloneInspectorBindings(source [][]*inspectorRuntime) [][]*inspectorRuntime {

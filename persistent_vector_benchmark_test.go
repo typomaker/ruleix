@@ -71,16 +71,17 @@ func vectorStorageCensus[T any](node *vectorNode[T]) (nodes, pages, capacity uin
 		return 0, 0, 0
 	}
 	nodes = 1
-	capacity = uint64(unsafe.Sizeof(*node)) + uint64(cap(node.children)+cap(node.pages))*uint64(unsafe.Sizeof(node))
+	capacity = uint64(unsafe.Sizeof(*node)) + uint64(cap(node.children))*uint64(unsafe.Sizeof(node)) +
+		uint64(cap(node.pages))*uint64(unsafe.Sizeof(vectorPage[T]{}))
 	for _, child := range node.children {
 		n, p, c := vectorStorageCensus(child)
 		nodes, pages, capacity = nodes+n, pages+p, capacity+c
 	}
 	for _, page := range node.pages {
-		if page != nil {
+		if page.owner != nil {
 			pages++
 			var value T
-			capacity += uint64(unsafe.Sizeof(*page)) + uint64(cap(page.items))*uint64(unsafe.Sizeof(value))
+			capacity += uint64(cap(page.items)) * uint64(unsafe.Sizeof(value))
 		}
 	}
 	return nodes, pages, capacity

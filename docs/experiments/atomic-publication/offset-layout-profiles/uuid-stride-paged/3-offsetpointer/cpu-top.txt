@@ -1,0 +1,43 @@
+File: offsetpointer.test
+Type: cpu
+Time: 2026-12-04 04:45:24 MSK
+Duration: 8.11s, Total samples = 6.96s (85.86%)
+Showing nodes accounting for 6.82s, 97.99% of 6.96s total
+Dropped 47 nodes (cum <= 0.03s)
+Showing top 35 nodes out of 43
+      flat  flat%   sum%        cum   cum%
+     2.31s 33.19% 33.19%      4.19s 60.20%  github.com/typomaker/ruleix.(*offsetsEditor[go.shape.[16]uint8]).Set
+     1.58s 22.70% 55.89%      2.29s 32.90%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.[16]uint8]).find
+     0.63s  9.05% 64.94%         2s 28.74%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.[16]uint8]
+     0.49s  7.04% 71.98%      0.49s  7.04%  github.com/typomaker/ruleix.(*offsetGroup[go.shape.[16]uint8]).firstControl (inline)
+     0.31s  4.45% 76.44%      0.31s  4.45%  runtime.madvise
+     0.29s  4.17% 80.60%      0.29s  4.17%  runtime.pthread_cond_signal
+     0.24s  3.45% 84.05%      0.56s  8.05%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }]).Set
+     0.18s  2.59% 86.64%      0.20s  2.87%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }]).editPage
+     0.10s  1.44% 88.07%      0.24s  3.45%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.[16]uint8]).group (inline)
+     0.10s  1.44% 89.51%      0.22s  3.16%  hash/maphash.Comparable[go.shape.[16]uint8] (inline)
+     0.09s  1.29% 90.80%      1.35s 19.40%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.[16]uint8]).Get
+     0.07s  1.01% 91.81%      6.31s 90.66%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.[16]uint8].func1.1
+     0.07s  1.01% 92.82%      0.07s  1.01%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }].page (inline)
+     0.07s  1.01% 93.82%      0.14s  2.01%  github.com/typomaker/ruleix.persistentVector[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }].pointer
+     0.06s  0.86% 94.68%      0.07s  1.01%  github.com/typomaker/ruleix.BenchmarkPersistentOffsetsLookup.func2.1
+     0.06s  0.86% 95.55%      0.10s  1.44%  internal/runtime/maps.MemHash
+     0.05s  0.72% 96.26%      0.05s  0.72%  github.com/typomaker/ruleix.(*vectorEditor[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }]).requireOpen (inline)
+     0.05s  0.72% 96.98%      0.05s  0.72%  runtime.memclrNoHeapPointers
+     0.04s  0.57% 97.56%      0.04s  0.57%  internal/runtime/maps.memHashAES
+     0.01s  0.14% 97.70%      0.12s  1.72%  hash/maphash.comparableHash[go.shape.[16]uint8]
+     0.01s  0.14% 97.84%      0.11s  1.58%  runtime.memhash128
+     0.01s  0.14% 97.99%      0.30s  4.31%  runtime.wakep
+         0     0% 97.99%      0.07s  1.01%  github.com/typomaker/ruleix.growVectorSlice[go.shape.struct { github.com/typomaker/ruleix.control [2]uint64; github.com/typomaker/ruleix.keys [16]go.shape.[16]uint8; github.com/typomaker/ruleix.offsets [16]uint32 }] (inline)
+         0     0% 97.99%      0.31s  4.45%  runtime.(*mheap).alloc.func1
+         0     0% 97.99%      0.31s  4.45%  runtime.(*mheap).allocSpan
+         0     0% 97.99%      0.26s  3.74%  runtime.gopreempt_m (inline)
+         0     0% 97.99%      0.26s  3.74%  runtime.goschedImpl
+         0     0% 97.99%      0.06s  0.86%  runtime.makeslice
+         0     0% 97.99%      0.06s  0.86%  runtime.mallocgc
+         0     0% 97.99%      0.06s  0.86%  runtime.mallocgcLarge
+         0     0% 97.99%      0.05s  0.72%  runtime.memclrNoHeapPointersChunked
+         0     0% 97.99%      0.10s  1.44%  runtime.memhash (inline)
+         0     0% 97.99%      0.26s  3.74%  runtime.morestack
+         0     0% 97.99%      0.26s  3.74%  runtime.newstack
+         0     0% 97.99%      0.29s  4.17%  runtime.notewakeup

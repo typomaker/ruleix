@@ -1,0 +1,11 @@
+--- a/persistent_offsets.go
++++ b/persistent_offsets.go
+@@ -39 +39 @@
+-func (v persistentOffsets[K]) Get(key K) (uint32, bool) {
++func (v *persistentOffsets[K]) Get(key K) (uint32, bool) {
+@@ -47 +47 @@
+-func (v persistentOffsets[K]) group(number uint32) *offsetGroup[K] {
++func (v *persistentOffsets[K]) group(number uint32) *offsetGroup[K] {
+@@ -54 +54 @@
+-func (v persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPosition {
++func (v *persistentOffsets[K]) find(key K, hash uint64, insert bool) offsetPosition {

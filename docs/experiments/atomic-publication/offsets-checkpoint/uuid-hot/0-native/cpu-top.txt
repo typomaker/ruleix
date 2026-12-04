@@ -1,0 +1,42 @@
+File: checkpoint.test
+Type: cpu
+Time: 2026-12-04 04:17:28 MSK
+Duration: 8.30s, Total samples = 7.08s (85.35%)
+Showing nodes accounting for 6.98s, 98.59% of 7.08s total
+Dropped 45 nodes (cum <= 0.04s)
+      flat  flat%   sum%        cum   cum%
+     3.24s 45.76% 45.76%      3.61s 50.99%  runtime.mapassign
+     0.94s 13.28% 59.04%      2.37s 33.47%  runtime.mapaccess2
+     0.37s  5.23% 64.27%      0.74s 10.45%  internal/runtime/maps.MemHash
+     0.37s  5.23% 69.49%      0.37s  5.23%  internal/runtime/maps.memHashAES
+     0.36s  5.08% 74.58%      2.73s 38.56%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.[16]uint8]
+     0.31s  4.38% 78.95%      0.31s  4.38%  runtime.pthread_cond_signal
+     0.24s  3.39% 82.34%      0.98s 13.84%  runtime.memhash128
+     0.19s  2.68% 85.03%      6.66s 94.07%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.[16]uint8].func1.1
+     0.18s  2.54% 87.57%      0.18s  2.54%  internal/abi.(*MapType).IndirectKey (inline)
+     0.18s  2.54% 90.11%      0.18s  2.54%  runtime.memequal128
+     0.15s  2.12% 92.23%      0.15s  2.12%  internal/runtime/maps.(*Map).directoryIndex (inline)
+     0.11s  1.55% 93.79%      0.11s  1.55%  internal/abi.(*MapType).IndirectElem (inline)
+     0.10s  1.41% 95.20%      0.10s  1.41%  github.com/typomaker/ruleix.BenchmarkPersistentOffsetsLookup.func2.1
+     0.08s  1.13% 96.33%      0.08s  1.13%  runtime.memmove
+     0.06s  0.85% 97.18%      0.06s  0.85%  runtime.madvise
+     0.06s  0.85% 98.02%      0.14s  1.98%  runtime.typedmemmove
+     0.04s  0.56% 98.59%      0.18s  2.54%  internal/runtime/maps.typedmemmove
+         0     0% 98.59%      0.04s  0.56%  runtime.(*mheap).alloc.func1
+         0     0% 98.59%      0.04s  0.56%  runtime.(*mheap).allocSpan
+         0     0% 98.59%      0.29s  4.10%  runtime.gopreempt_m (inline)
+         0     0% 98.59%      0.30s  4.24%  runtime.goschedImpl
+         0     0% 98.59%      0.04s  0.56%  runtime.mcall
+         0     0% 98.59%      0.74s 10.45%  runtime.memhash (inline)
+         0     0% 98.59%      0.29s  4.10%  runtime.morestack
+         0     0% 98.59%      0.29s  4.10%  runtime.newstack
+         0     0% 98.59%      0.31s  4.38%  runtime.notewakeup
+         0     0% 98.59%      0.31s  4.38%  runtime.semawakeup
+         0     0% 98.59%      0.31s  4.38%  runtime.startm
+         0     0% 98.59%      0.04s  0.56%  runtime.sysUsed (inline)
+         0     0% 98.59%      0.04s  0.56%  runtime.sysUsedOS (inline)
+         0     0% 98.59%      0.10s  1.41%  runtime.systemstack
+         0     0% 98.59%      0.31s  4.38%  runtime.wakep
+         0     0% 98.59%      5.93s 83.76%  testing.(*B).launch
+         0     0% 98.59%      0.73s 10.31%  testing.(*B).run1.func1
+         0     0% 98.59%      6.66s 94.07%  testing.(*B).runN

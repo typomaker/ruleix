@@ -111,3 +111,21 @@ and memory acceptance is still pending.
 The [public API pilot](atomic-publication-pilot.md) records the first balanced
 production contention comparison and isolated Search regressions, with matched
 profiles. Performance acceptance remains open while materialization is corrected.
+
+The history reclamation test now exercises 128 actual Upsert publications and
+Sync compaction with the Index owner and every borrowed/recycled pool kept
+strongly alive. After two collections, all 129 weak historical view pointers
+are cleared and only the 16 refreshed IDs remain live. This supplements the
+older manual-graph/context check; it does not replace large-fixture peak and
+retained-heap history measurements. Focused checks pass (1.941s).
+
+The adaptive-offset and inline-page working correction passes full normal
+coverage15.214s (root94.8%), full race176.080s, compatible Go1.26 lint with
+zero issues, and changed executable-line coverage156/158 (98.73%). Those checks
+verify correctness/synchronization and do not close the open Search-tail or
+memory/maintenance performance gates.
+
+One-query cold-source correction: full functional coverage15.454s/root94.8%,
+changed lines163/165 (98.79%), lint0, focused race5.028s (count3). The matched
+three-pair released-input control reduces Search p99 from7.078 to2.163ms.
+Profiles and broader acceptance remain separate; this is a measured checkpoint.

@@ -1,0 +1,21 @@
+File: offsetlayout.test
+Type: cpu
+Time: 2026-12-04 04:43:59 MSK
+Duration: 9.52s, Total samples = 8.28s (86.97%)
+Active filters:
+   focus=benchmarkOffsetsLookupWindow
+Showing nodes accounting for 3.01s, 36.35% of 8.28s total
+      flat  flat%   sum%        cum   cum%
+     1.10s 13.29% 13.29%      1.13s 13.65%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.uint64]).find
+     0.59s  7.13% 20.41%      2.48s 29.95%  github.com/typomaker/ruleix.(*persistentOffsets[go.shape.uint64]).Get
+     0.53s  6.40% 26.81%      3.01s 36.35%  github.com/typomaker/ruleix.benchmarkOffsetsLookupWindow[go.shape.uint64]
+     0.21s  2.54% 29.35%      0.66s  7.97%  hash/maphash.comparableHash[go.shape.uint64]
+     0.20s  2.42% 31.76%      0.34s  4.11%  internal/runtime/maps.MemHash64
+     0.14s  1.69% 33.45%      0.14s  1.69%  internal/runtime/maps.memHash64AES
+     0.10s  1.21% 34.66%      0.76s  9.18%  hash/maphash.Comparable[go.shape.uint64] (inline)
+     0.07s  0.85% 35.51%      0.45s  5.43%  runtime.memhash64
+     0.04s  0.48% 35.99%      0.04s  0.48%  runtime.readUnaligned64 (inline)
+     0.03s  0.36% 36.35%      0.03s  0.36%  github.com/typomaker/ruleix.offsetByteMatches (inline)
+         0     0% 36.35%      3.01s 36.35%  github.com/typomaker/ruleix.benchmarkOffsetsLookup[go.shape.uint64].func1.1
+         0     0% 36.35%      3.01s 36.35%  testing.(*B).launch
+         0     0% 36.35%      3.01s 36.35%  testing.(*B).runN

@@ -1,0 +1,26 @@
+{
+  "started_at": "2026-12-04T01:27:45.200644+00:00",
+  "versions": {
+    "checkpoint": "88990cd75c3fc0f39869c62793926209a95af29c",
+    "offsetpointer": "manifest offsetpointer-source.json"
+  },
+  "orders": [
+    "checkpoint",
+    "offsetpointer",
+    "offsetpointer",
+    "checkpoint"
+  ],
+  "env": {
+    "GOMAXPROCS": "4",
+    "GOGC": "100",
+    "GOMEMLIMIT": null
+  },
+  "benchtime": "2s",
+  "memprofilerate": 16384,
+  "cases": [
+    "uint64/hot/paged",
+    "uuid/hot/paged",
+    "uuid/stride/paged"
+  ],
+  "note": "Diagnostic includes construction; focused lookup CPU reports exclude fixture stacks."
+}

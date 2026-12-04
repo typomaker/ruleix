@@ -5,13 +5,18 @@ import (
 	"math/rand/v2"
 	"runtime"
 	"testing"
+
+	"github.com/typomaker/ruleix"
 )
 
-// Three pairs be8ddaf/0842cdc: regular Index 304.505/307.041MB, shuffled
-// 314.361/354.231MB; initial fill 8.542/10.184s and 11.377/15.650s.
-// M1 Max, Go1.27.3, GOMAXPROCS=4, RULEIX_RESOURCE_SIZE=5000000, -benchtime=1x.
-// See docs/inverse-column-evidence.md for exact bytes and open Search gates.
-// This measures the complete Index, unlike the independent codec delta probe.
+// Three interleaved flat0997375/adaptiveoffsets pairs, regular retained Index:
+// 307,146,712/308,020,712 B (+0.2846%); initial fill10.015/10.116s,
+// 5,769,432,392/5,424,825,768 B allocated. Fill includes Build,Upsert and Sync;
+// it does not measure empty Build alone. Fill-time cause remains unestablished.
+// M1 Max, Go1.27.3, GOMAXPROCS=4, GOGC=100, default GOMEMLIMIT,
+// RULEIX_RESOURCE_SIZE=5000000, one regular leaf, -benchtime=1x.
+// Input remains alive; two GCs precede each delta. Census runs after heap sampling.
+// See docs/paged-storage-census.md for exact controls and structural capacity.
 func BenchmarkResourceAttachedIndex(b *testing.B) {
 	for _, size := range resourceBenchmarkSizes(b) {
 		b.Run(fmt.Sprint(size), func(b *testing.B) {
@@ -38,19 +43,30 @@ func BenchmarkResourceAttachedIndex(b *testing.B) {
 					if after.HeapAlloc >= before.HeapAlloc {
 						b.ReportMetric(float64(after.HeapAlloc-before.HeapAlloc), "retained-index-B")
 					}
-					stats := ix.TestResourceCensus()
-					b.ReportMetric(float64(stats.ConcreteMemberships), "concrete-memberships")
-					b.ReportMetric(float64(stats.Postings), "logical-postings")
-					if census, ok := any(ix).(interface{ TestAttachedMembershipCensus() map[string]uint64 }); ok {
-						for metric, value := range census.TestAttachedMembershipCensus() {
-							b.ReportMetric(float64(value), metric)
-						}
-					}
+					reportResourceAttachedStorage(b, ix)
 					runtime.KeepAlive(ix)
 					runtime.KeepAlive(rows)
 					runtime.KeepAlive(ids)
 				})
 			}
 		})
+	}
+}
+
+func reportResourceAttachedStorage(
+	b *testing.B, ix *ruleix.Index[productionBenchmarkConstraint, productionBenchmarkID],
+) {
+	stats := ix.TestResourceCensus()
+	b.ReportMetric(float64(stats.ConcreteMemberships), "concrete-memberships")
+	b.ReportMetric(float64(stats.Postings), "logical-postings")
+	if census, ok := any(ix).(interface{ TestAttachedMembershipCensus() map[string]uint64 }); ok {
+		for metric, value := range census.TestAttachedMembershipCensus() {
+			b.ReportMetric(float64(value), metric)
+		}
+	}
+	if census, ok := any(ix).(interface{ TestPagedStorageCensus() map[string]uint64 }); ok {
+		for metric, value := range census.TestPagedStorageCensus() {
+			b.ReportMetric(float64(value), metric)
+		}
 	}
 }

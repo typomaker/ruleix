@@ -1,0 +1,55 @@
+File: recordunique.test
+Type: cpu
+Time: 2026-12-04 06:32:05 MSK
+Duration: 36.92s, Total samples = 74.27s (201.15%)
+Active filters:
+   focus=searchBatch
+Showing nodes accounting for 31.63s, 42.59% of 74.27s total
+Dropped 206 nodes (cum <= 0.37s)
+Showing top 45 nodes out of 116
+      flat  flat%   sum%        cum   cum%
+    11.66s 15.70% 15.70%     11.66s 15.70%  github.com/RoaringBitmap/roaring/v2.union2by2
+     2.68s  3.61% 19.31%      3.14s  4.23%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).loadData (inline)
+     1.91s  2.57% 21.88%      1.91s  2.57%  runtime.usleep
+     1.81s  2.44% 24.32%      1.84s  2.48%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).iorArray
+     1.77s  2.38% 26.70%      1.78s  2.40%  github.com/RoaringBitmap/roaring/v2.orCardSliceGo (inline)
+     1.31s  1.76% 28.46%      1.31s  1.76%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     1.30s  1.75% 30.21%      1.30s  1.75%  runtime.memmove
+     1.13s  1.52% 31.74%      6.49s  8.74%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).matchesChildID
+     0.70s  0.94% 32.68%      7.19s  9.68%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).matchesValidatedCandidate
+     0.62s  0.83% 33.51%      1.76s  2.37%  runtime.pcvalue
+     0.54s  0.73% 34.24%      0.73s  0.98%  runtime.step
+     0.52s   0.7% 34.94%      7.93s 10.68%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).collectValidatedCandidates.func1
+     0.51s  0.69% 35.63%      0.51s  0.69%  runtime.asyncPreempt
+     0.33s  0.44% 36.07%      2.34s  3.15%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.31s  0.42% 36.49%      1.37s  1.84%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[3]int]).each
+     0.30s   0.4% 36.89%      0.30s   0.4%  runtime.memclrNoHeapPointers
+     0.30s   0.4% 37.30%      0.30s   0.4%  runtime.pthread_cond_wait
+     0.28s  0.38% 37.67%      0.28s  0.38%  github.com/RoaringBitmap/roaring/v2.(*runContainer16).searchRange
+     0.27s  0.36% 38.04%      0.58s  0.78%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.[3]int]).walk
+     0.26s  0.35% 38.39%      1.07s  1.44%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int]).each
+     0.25s  0.34% 38.72%         1s  1.35%  runtime.(*mheap).allocSpan
+     0.22s   0.3% 39.02%      0.22s   0.3%  github.com/typomaker/ruleix.observeCandidateCheck[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+     0.21s  0.28% 39.30%      0.63s  0.85%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).walk
+     0.19s  0.26% 39.56%      0.20s  0.27%  runtime.(*fixalloc).alloc
+     0.19s  0.26% 39.81%      0.19s  0.26%  runtime.readvarint (inline)
+     0.18s  0.24% 40.06%      0.18s  0.24%  github.com/typomaker/ruleix.(*allRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).childExecution
+     0.17s  0.23% 40.29%      1.48s  1.99%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getContainer (inline)
+     0.15s   0.2% 40.49%      0.25s  0.34%  runtime.(*mheap).initSpan
+     0.15s   0.2% 40.69%      2.34s  3.15%  runtime.tracebackPCs
+     0.14s  0.19% 40.88%      0.67s   0.9%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.bool,go.shape.bool]).matchesID
+     0.13s  0.18% 41.05%      0.99s  1.33%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.uint8,go.shape.uint8]).matchesID
+     0.12s  0.16% 41.21%      0.40s  0.54%  github.com/RoaringBitmap/roaring/v2.(*runContainer16).contains
+     0.12s  0.16% 41.38%      1.13s  1.52%  runtime.(*mheap).alloc.func1
+     0.11s  0.15% 41.52%      1.18s  1.59%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int]).matchesID
+     0.11s  0.15% 41.67%      0.88s  1.18%  runtime.(*unwinder).resolveInternal
+     0.10s  0.13% 41.81%      0.29s  0.39%  runtime.(*mheap).allocMSpanLocked
+     0.09s  0.12% 41.93%      1.46s  1.97%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[3]int]).matchesID
+     0.08s  0.11% 42.04%     22.75s 30.63%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+     0.08s  0.11% 42.14%      0.21s  0.28%  runtime.goschedImpl
+     0.06s 0.081% 42.22%      0.45s  0.61%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[3]int]).matchesID.func1
+     0.06s 0.081% 42.31%      0.23s  0.31%  runtime.funcInfo.entry (inline)
+     0.06s 0.081% 42.39%      6.83s  9.20%  runtime.mallocgcSmallNoscan
+     0.06s 0.081% 42.47%      0.29s  0.39%  runtime.newstack
+     0.05s 0.067% 42.53%      0.49s  0.66%  github.com/typomaker/ruleix.(*equalitySet).contains
+     0.04s 0.054% 42.59%      3.25s  4.38%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndAny

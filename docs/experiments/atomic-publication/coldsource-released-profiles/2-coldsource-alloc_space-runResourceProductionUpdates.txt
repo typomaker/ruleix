@@ -1,0 +1,54 @@
+File: coldsource.test
+Type: alloc_space
+Time: 2026-12-04 07:19:09 MSK
+Active filters:
+   focus=runResourceProductionUpdates
+Showing nodes accounting for 481.27MB, 1.96% of 24502.56MB total
+Dropped 32 nodes (cum <= 122.51MB)
+Showing top 45 nodes out of 47
+      flat  flat%   sum%        cum   cum%
+  137.47MB  0.56%  0.56%   142.29MB  0.58%  github.com/typomaker/ruleix.planNumericEqualityMutation[go.shape.[16]uint8]
+   83.41MB  0.34%   0.9%   240.78MB  0.98%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8,go.shape.[16]uint8]).prepareMutation
+   62.77MB  0.26%  1.16%    63.98MB  0.26%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).planUpsert
+   40.69MB  0.17%  1.32%    68.95MB  0.28%  github.com/typomaker/ruleix.(*orderedRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).mutateSelected
+   26.07MB  0.11%  1.43%    26.07MB  0.11%  github.com/typomaker/ruleix.unchangedSelectedOrdered[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+   15.87MB 0.065%  1.49%    29.10MB  0.12%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[3]int]).mutateSelected
+   15.06MB 0.061%  1.56%    15.06MB 0.061%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+   13.67MB 0.056%  1.61%    13.71MB 0.056%  github.com/typomaker/ruleix.selectEqualityOffsets[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8].func1
+   13.23MB 0.054%  1.67%    13.23MB 0.054%  github.com/typomaker/ruleix.unchangedSelectedOrdered[go.shape.[3]int]
+   12.81MB 0.052%  1.72%    12.81MB 0.052%  github.com/typomaker/ruleix.unchangedSelectedOrdered[go.shape.int]
+    9.98MB 0.041%  1.76%    12.72MB 0.052%  github.com/typomaker/ruleix.planNumericEqualityMutation[go.shape.string]
+    8.69MB 0.035%  1.79%    14.39MB 0.059%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.uint8,go.shape.uint8]).prepareMutation
+    8.61MB 0.035%  1.83%    22.39MB 0.091%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.string,go.shape.string]).prepareMutation
+    8.07MB 0.033%  1.86%    20.89MB 0.085%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int]).mutateSelected
+    6.15MB 0.025%  1.89%    10.04MB 0.041%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int,go.shape.int]).prepareMutation
+    4.17MB 0.017%  1.90%     6.63MB 0.027%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.bool,go.shape.bool]).prepareMutation
+    3.89MB 0.016%  1.92%     3.89MB 0.016%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).insertNewKeyValueAt (inline)
+    3.39MB 0.014%  1.93%     3.39MB 0.014%  github.com/RoaringBitmap/roaring/v2.newArrayContainer (inline)
+    2.28MB 0.0093%  1.94%     3.38MB 0.014%  github.com/typomaker/ruleix.(*eqRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[2]string,go.shape.[2]string]).prepareMutation
+    1.51MB 0.0062%  1.95%   421.07MB  1.72%  github.com/typomaker/ruleix.(*indexMutation[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).prepare.func1
+    1.40MB 0.0057%  1.96%   422.47MB  1.72%  github.com/typomaker/ruleix.visitPostingOwners[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1].func1
+    0.77MB 0.0032%  1.96%     3.14MB 0.013%  github.com/typomaker/ruleix.planNumericEqualityMutation[go.shape.uint8]
+    0.33MB 0.0013%  1.96%    29.75MB  0.12%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[3]int]).prepareMutation
+    0.24MB 0.00096%  1.96%    21.41MB 0.087%  github.com/typomaker/ruleix.(*compareByRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.int]).prepareMutation
+    0.20MB 0.00083%  1.96%    13.92MB 0.057%  github.com/typomaker/ruleix.selectEqualityOffsets[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]
+    0.17MB 0.0007%  1.96%    70.77MB  0.29%  github.com/typomaker/ruleix.(*betweenRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).prepareMutation
+    0.13MB 0.00051%  1.96%    69.08MB  0.28%  github.com/typomaker/ruleix.(*betweenRule[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).mutateSelected
+    0.11MB 0.00045%  1.96%   422.58MB  1.72%  github.com/typomaker/ruleix.(*indexMutation[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]).prepare
+    0.11MB 0.00045%  1.96%    26.18MB  0.11%  github.com/typomaker/ruleix.mutateSelectedOrdered[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]
+    0.02MB 6.4e-05%  1.96%    12.82MB 0.052%  github.com/typomaker/ruleix.mutateSelectedOrdered[go.shape.int]
+         0     0%  1.96%    22.34MB 0.091%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0%  1.96%    15.79MB 0.064%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+         0     0%  1.96%    15.79MB 0.064%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1 (inline)
+         0     0%  1.96%    15.79MB 0.064%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iterate (inline)
+         0     0%  1.96%   486.57MB  1.99%  github.com/typomaker/ruleix.(*Index[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1,go.shape.[16]uint8]).Upsert
+         0     0%  1.96%    13.23MB 0.054%  github.com/typomaker/ruleix.mutateSelectedOrdered[go.shape.[3]int]
+         0     0%  1.96%   142.29MB  0.58%  github.com/typomaker/ruleix.planSelectedEqualityMutation[go.shape.[16]uint8]
+         0     0%  1.96%    12.72MB 0.052%  github.com/typomaker/ruleix.planSelectedEqualityMutation[go.shape.string]
+         0     0%  1.96%     3.14MB 0.013%  github.com/typomaker/ruleix.planSelectedEqualityMutation[go.shape.uint8]
+         0     0%  1.96%     9.20MB 0.038%  github.com/typomaker/ruleix.prepareWildcardMutation
+         0     0%  1.96%    21.17MB 0.086%  github.com/typomaker/ruleix.unchangedEqualityMembership
+         0     0%  1.96%   422.47MB  1.72%  github.com/typomaker/ruleix.visitPostingOwners[go.shape.17e2eefcf92d78d127fc4089f32ad04bf455331108e51c6973df1a5a8f2ac5d1]
+         0     0%  1.96%   486.57MB  1.99%  github.com/typomaker/ruleix_test.benchmarkResourceProductionMatrix.func1.1
+         0     0%  1.96%   486.57MB  1.99%  github.com/typomaker/ruleix_test.benchmarkResourceProductionUpdate
+         0     0%  1.96%   486.57MB  1.99%  github.com/typomaker/ruleix_test.runResourceProductionUpdates

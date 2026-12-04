@@ -73,17 +73,28 @@ func TestReadViewsShareContextPoolsAndTelemetryWithOwner(t *testing.T) {
 	ix, err := New[syncConstraint, int](Inspect(&inspector, Include(syncA))).Build()
 	require.NoError(t, err)
 	first := ix.captureReadView()
+	observedPool := newLocalBitmapPool(first.nodes, first.localInspectors)
+	ix.observedLocals.New = func() any { return observedPool }
+	first.observedLocals.New = func() any { panic("read view used a private observed pool") }
 	ix.localTelemetry.Store(63)
 	context := first.batchContext()
+	require.Same(t, observedPool, context.pool)
 	require.True(t, context.observed)
 	require.Equal(t, uint64(64), ix.localTelemetry.Load())
 	pool := context.pool
 	context.close()
 	require.Nil(t, context.index)
 	require.Nil(t, context.pool)
-	require.Same(t, pool, ix.observedLocals.Get())
+	// sync.Pool may discard an entry, including under race instrumentation.
+	if retained := ix.observedLocals.Get(); retained != nil {
+		require.Same(t, pool, retained)
+	}
 	second := ix.captureReadView()
+	plainPool := newLocalBitmapPool(second.nodes)
+	ix.locals.New = func() any { return plainPool }
+	second.locals.New = func() any { panic("read view used a private plain pool") }
 	context = second.batchContext()
+	require.Same(t, plainPool, context.pool)
 	require.False(t, context.observed)
 	require.Equal(t, uint64(65), ix.localTelemetry.Load())
 	require.Zero(t, first.localTelemetry.Load())
