@@ -33,6 +33,9 @@ updated only when a new canonical entry point is required.
   completion only when the user explicitly narrows the scope or progress is
   genuinely blocked under the rules below; in that case, state exactly what
   remains and why.
+- Develop every feature in its own dedicated branch created from `main`.
+- After a feature is fully implemented, all acceptance criteria are met, and
+  all required checks pass, merge its branch into `main`.
 - After fully completing each assigned task, create a Git commit containing all
   changes related to that task.
 - Before committing, run the appropriate checks and `git diff --check`.
