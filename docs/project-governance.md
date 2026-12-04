@@ -33,7 +33,15 @@ updated only when a new canonical entry point is required.
   completion only when the user explicitly narrows the scope or progress is
   genuinely blocked under the rules below; in that case, state exactly what
   remains and why.
-- Develop every feature in its own dedicated branch created from `main`.
+- Develop every feature in its own dedicated branch created from `main`, using
+  a separate Git worktree for that branch. Keep each feature's working files
+  isolated from other tasks.
+- Use task-specific directories for build outputs, temporary files, profiles,
+  and measurement results. Do not reuse or overwrite another task's artifacts.
+- Run benchmarks sequentially on the same machine across all tasks and
+  worktrees. Coordinate exclusive measurement runs so that benchmarks do not
+  overlap with other benchmarks or resource-intensive builds and tests. Git
+  worktrees isolate files, but do not isolate CPU or memory resources.
 - After a feature is fully implemented, all acceptance criteria are met, and
   all required checks pass, merge its branch into `main`.
 - After fully completing each assigned task, create a Git commit containing all
