@@ -8,6 +8,17 @@ Statuses are **accepted**, **rejected**, or **open**. Numbers are measurements
 only when an entry identifies a baseline and candidate; otherwise the entry is
 a design conclusion or hypothesis.
 
+## Compact ordered leaves: rejected adapter (2026-12-04)
+
+[Exact source, matched controls, CPU/allocation/live-heap profiles and corrections](ordered-small-postings.md)
+reject feeding native 1–32-slot ordered/CompareBy leaves into the existing bitmap
+executor. EQ-eight retained memory fell 14%, but Search rose 198.9 to 349.0 ns
+with 0 to 3 reported allocations after AddMany/AndAny mitigation. Preserving ready
+bitmaps restored zero allocations while increasing retained memory 37%.
+Production-shaped CompareBy postings are large, including at 5M rows, so no
+production benefit is claimed. Released production code remains unchanged;
+direct native consumers remain a separate unproven design, not a rejected idea.
+
 ## Accepted optimizations
 
 | Date | Name | Area | Decision and evidence |

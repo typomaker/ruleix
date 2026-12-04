@@ -1,0 +1,22 @@
+File: before-heap.test
+Type: alloc_objects
+Time: 2026-12-04 22:49:08 MSK
+Showing nodes accounting for 47689, 97.42% of 48953 total
+Dropped 150 nodes (cum <= 244)
+Showing top 15 nodes out of 56
+      flat  flat%   sum%        cum   cum%
+     18753 38.31% 38.31%      18753 38.31%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).clone
+      8194 16.74% 55.05%       8194 16.74%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).insertNewKeyValueAt (inline)
+      6215 12.70% 67.74%       6215 12.70%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+      4176  8.53% 76.27%       4176  8.53%  github.com/RoaringBitmap/roaring/v2.New (inline)
+      4097  8.37% 84.64%       4097  8.37%  github.com/RoaringBitmap/roaring/v2.newArrayContainer (inline)
+      4096  8.37% 93.01%      27892 56.98%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+       648  1.32% 94.33%        648  1.32%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+       441   0.9% 95.23%        441   0.9%  strings.genSplit
+       297  0.61% 95.84%      28190 57.59%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+       270  0.55% 96.39%        270  0.55%  regexp.makeOnePass.func1
+       248  0.51% 96.90%        248  0.51%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+       139  0.28% 97.18%       1194  2.44%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertItem
+        65  0.13% 97.32%       1131  2.31%  regexp.compile
+        37 0.076% 97.39%        383  0.78%  regexp/syntax.parse
+        13 0.027% 97.42%        331  0.68%  regexp.makeOnePass

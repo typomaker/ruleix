@@ -1,0 +1,22 @@
+File: before.test
+Type: cpu
+Time: 2026-12-04 22:38:41 MSK
+Duration: 6.68s, Total samples = 5630ms (84.29%)
+Showing nodes accounting for 3590ms, 63.77% of 5630ms total
+Dropped 97 nodes (cum <= 28.15ms)
+Showing top 14 nodes out of 142
+      flat  flat%   sum%        cum   cum%
+     790ms 14.03% 14.03%      790ms 14.03%  runtime.kevent
+     540ms  9.59% 23.62%     1240ms 22.02%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+     340ms  6.04% 29.66%      340ms  6.04%  runtime.madvise
+     330ms  5.86% 35.52%      330ms  5.86%  cmp.Compare[go.shape.int]
+     300ms  5.33% 40.85%      590ms 10.48%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).searchBlock
+     260ms  4.62% 45.47%      290ms  5.15%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).iorArray
+     260ms  4.62% 50.09%      260ms  4.62%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainerManyIterator).nextMany
+     190ms  3.37% 53.46%      190ms  3.37%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int].func1
+     120ms  2.13% 55.60%     3570ms 63.41%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).search
+     100ms  1.78% 57.37%      110ms  1.95%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).loadData (inline)
+     100ms  1.78% 59.15%      250ms  4.44%  github.com/typomaker/ruleix.(*localNodeCache).reset
+      90ms  1.60% 60.75%       90ms  1.60%  github.com/RoaringBitmap/roaring/v2.union2by2
+      90ms  1.60% 62.34%      110ms  1.95%  sync.(*Pool).pin
+      80ms  1.42% 63.77%      270ms  4.80%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1 (inline)

@@ -1,0 +1,22 @@
+File: bulk-heap.test
+Type: alloc_objects
+Time: 2026-12-04 22:49:08 MSK
+Showing nodes accounting for 304066, 98.98% of 307186 total
+Dropped 182 nodes (cum <= 1535)
+Showing top 15 nodes out of 43
+      flat  flat%   sum%        cum   cum%
+    156217 50.85% 50.85%     156217 50.85%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+    104098 33.89% 84.74%     104098 33.89%  github.com/RoaringBitmap/roaring/v2.newArrayContainer (inline)
+     18753  6.10% 90.85%      18753  6.10%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).clone
+      8196  2.67% 93.51%       8196  2.67%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).insertNewKeyValueAt (inline)
+      4176  1.36% 94.87%       4176  1.36%  github.com/RoaringBitmap/roaring/v2.New (inline)
+      4096  1.33% 96.21%       4096  1.33%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).ToArray
+      4096  1.33% 97.54%      27892  9.08%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+      4096  1.33% 98.87%       4096  1.33%  github.com/typomaker/ruleix.newEqualitySet (inline)
+       297 0.097% 98.97%      28190  9.18%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+        18 0.0059% 98.98%       8210  2.67%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).compactPostings
+         9 0.0029% 98.98%      55319 18.01%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+         6 0.002% 98.98%      55727 18.14%  github.com/typomaker/ruleix.BenchmarkOrderedSmall.func1
+         4 0.0013% 98.98%     250041 81.40%  github.com/typomaker/ruleix.BenchmarkOrderedSmall.func1.3
+         2 0.00065% 98.98%      18721  6.09%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).prepareSearch
+         2 0.00065% 98.98%     306500 99.78%  testing.(*B).runN

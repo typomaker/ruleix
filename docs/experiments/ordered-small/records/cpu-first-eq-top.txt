@@ -1,0 +1,28 @@
+File: first.test
+Type: cpu
+Time: 2026-12-04 22:43:25 MSK
+Duration: 2.82s, Total samples = 2480ms (87.93%)
+Showing nodes accounting for 1770ms, 71.37% of 2480ms total
+Dropped 20 nodes (cum <= 12.40ms)
+Showing top 20 nodes out of 80
+      flat  flat%   sum%        cum   cum%
+     630ms 25.40% 25.40%      630ms 25.40%  runtime.kevent
+     150ms  6.05% 31.45%      150ms  6.05%  cmp.Compare[go.shape.int]
+     120ms  4.84% 36.29%      310ms 12.50%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+     120ms  4.84% 41.13%      120ms  4.84%  runtime.madvise
+      70ms  2.82% 43.95%      200ms  8.06%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).searchBlock
+      60ms  2.42% 46.37%      560ms 22.58%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+      60ms  2.42% 48.79%       60ms  2.42%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).insertNewKeyValueAt (inline)
+      60ms  2.42% 51.21%       60ms  2.42%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int].func1
+      50ms  2.02% 53.23%      140ms  5.65%  github.com/typomaker/ruleix.(*localNodeCache).reset
+      50ms  2.02% 55.24%      100ms  4.03%  sync.(*Pool).Put
+      40ms  1.61% 56.85%       40ms  1.61%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getIndex
+      40ms  1.61% 58.47%       40ms  1.61%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getWritableContainerAtIndex
+      40ms  1.61% 60.08%       40ms  1.61%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).resize (inline)
+      40ms  1.61% 61.69%       40ms  1.61%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).hasNext
+      40ms  1.61% 63.31%       60ms  2.42%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).routedBlockFor
+      40ms  1.61% 64.92%       40ms  1.61%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).lookup
+      40ms  1.61% 66.53%       40ms  1.61%  internal/runtime/maps.(*Iter).Next
+      40ms  1.61% 68.15%      190ms  7.66%  runtime.growslice
+      40ms  1.61% 69.76%       50ms  2.02%  runtime.mallocgcTinySC2
+      40ms  1.61% 71.37%       90ms  3.63%  sync.(*Pool).Get

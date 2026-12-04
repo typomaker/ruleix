@@ -1,0 +1,9 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Build   	       5	   7230150 ns/op	 6366523 B/op	   67740 allocs/op
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Retained         	       5	   7586833 ns/op	   1182267 retained-B/op	 6366516 B/op	   67740 allocs/op
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Build             	       5	   7469658 ns/op	 6685528 B/op	   67912 allocs/op
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Retained          	       5	   7843633 ns/op	   1283850 retained-B/op	 6685524 B/op	   67912 allocs/op
+PASS

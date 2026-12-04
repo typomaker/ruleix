@@ -1,0 +1,28 @@
+File: bulk-heap.test
+Type: cpu
+Time: 2026-12-04 22:43:32 MSK
+Duration: 2.82s, Total samples = 2560ms (90.69%)
+Showing nodes accounting for 1970ms, 76.95% of 2560ms total
+Dropped 46 nodes (cum <= 12.80ms)
+Showing top 20 nodes out of 75
+      flat  flat%   sum%        cum   cum%
+     740ms 28.91% 28.91%      740ms 28.91%  runtime.kevent
+     210ms  8.20% 37.11%      210ms  8.20%  cmp.Compare[go.shape.int]
+     150ms  5.86% 42.97%      330ms 12.89%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+     150ms  5.86% 48.83%      350ms 13.67%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).searchBlock
+     120ms  4.69% 53.52%      120ms  4.69%  runtime.madvise
+      60ms  2.34% 55.86%       60ms  2.34%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).setContainerAtIndex (inline)
+      60ms  2.34% 58.20%       70ms  2.73%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).routedBlockFor
+      60ms  2.34% 60.55%       90ms  3.52%  sync.(*Pool).Get
+      50ms  1.95% 62.50%       70ms  2.73%  runtime.mallocgcTinySC2
+      40ms  1.56% 64.06%      530ms 20.70%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AddMany
+      40ms  1.56% 65.62%       40ms  1.56%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).insertNewKeyValueAt (inline)
+      40ms  1.56% 67.19%     1420ms 55.47%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).search
+      40ms  1.56% 68.75%      490ms 19.14%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).lookupItem
+      30ms  1.17% 69.92%       30ms  1.17%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).GetCardinality (inline)
+      30ms  1.17% 71.09%       30ms  1.17%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).hasNext (inline)
+      30ms  1.17% 72.27%     1250ms 48.83%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).search
+      30ms  1.17% 73.44%       80ms  3.12%  github.com/typomaker/ruleix.(*localNodeCache).reset
+      30ms  1.17% 74.61%      100ms  3.91%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).blockFor
+      30ms  1.17% 75.78%     1450ms 56.64%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+      30ms  1.17% 76.95%      180ms  7.03%  runtime.growslice

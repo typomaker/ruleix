@@ -8,7 +8,7 @@ revisions named below.
 Ruleix does not yet have a single aggregate release benchmark. Therefore the
 changelog must not imply that every release has an overall benchmark result.
 Once the benchmark is defined, each release should report its result here and
-link to this document.
+link to this document. The [2026-12-04 compact ordered-posting comparison](ordered-small-postings.md) records exact release-based checkpoints, paired CPU/allocation/live-heap profiles and 5M-row controls; a 14% small-control memory saving was rejected after EQ search regressed from 198.9 to 349.0 ns with added allocations despite mitigation.
 
 ## Measurement policy
 

@@ -1,0 +1,58 @@
+bulk-search
+before
+BenchmarkOrderedSmall/CompareBy=false/Slots=1/Search {'ns/op': 31914.0, 'B/op': 10756.0, 'allocs/op': 9.0}
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Search {'ns/op': 104709.0, 'B/op': 34190.0, 'allocs/op': 11.0}
+BenchmarkOrderedSmall/CompareBy=false/Slots=32/Search {'ns/op': 326590.0, 'B/op': 40976.0, 'allocs/op': 14.0}
+BenchmarkOrderedSmall/CompareBy=false/Slots=128/Search {'ns/op': 657252.0, 'B/op': 58009.0, 'allocs/op': 33.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=1/Search {'ns/op': 183.2, 'B/op': 0.0, 'allocs/op': 0.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Search {'ns/op': 198.9, 'B/op': 0.0, 'allocs/op': 0.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=32/Search {'ns/op': 266.6, 'B/op': 0.0, 'allocs/op': 0.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=128/Search {'ns/op': 491.0, 'B/op': 0.0, 'allocs/op': 0.0}
+bulk
+BenchmarkOrderedSmall/CompareBy=false/Slots=1/Search {'ns/op': 32103.0, 'B/op': 10732.0, 'allocs/op': 9.0}
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Search {'ns/op': 108350.0, 'B/op': 34400.0, 'allocs/op': 14.0}
+BenchmarkOrderedSmall/CompareBy=false/Slots=32/Search {'ns/op': 368444.0, 'B/op': 41966.0, 'allocs/op': 20.0}
+BenchmarkOrderedSmall/CompareBy=false/Slots=128/Search {'ns/op': 657458.0, 'B/op': 57996.0, 'allocs/op': 33.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=1/Search {'ns/op': 273.5, 'B/op': 32.0, 'allocs/op': 2.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Search {'ns/op': 349.0, 'B/op': 48.0, 'allocs/op': 3.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=32/Search {'ns/op': 533.5, 'B/op': 144.0, 'allocs/op': 5.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=128/Search {'ns/op': 488.4, 'B/op': 0.0, 'allocs/op': 0.0}
+bulk-control
+before
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Build {'ns/op': 7431775.0, 'B/op': 6366520.0, 'allocs/op': 67740.0}
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Retained {'ns/op': 7586833.0, 'retained-B/op': 1182267.0, 'B/op': 6366516.0, 'allocs/op': 67740.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Build {'ns/op': 7497717.0, 'B/op': 6685528.0, 'allocs/op': 67912.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Retained {'ns/op': 7843633.0, 'retained-B/op': 1283853.0, 'B/op': 6685524.0, 'allocs/op': 67912.0}
+bulk
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Build {'ns/op': 8090392.0, 'B/op': 6842020.0, 'allocs/op': 75950.0}
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Retained {'ns/op': 7813725.0, 'retained-B/op': 1002808.0, 'B/op': 6842017.0, 'allocs/op': 75950.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Build {'ns/op': 7996125.0, 'B/op': 7161076.0, 'allocs/op': 76122.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Retained {'ns/op': 8072458.0, 'retained-B/op': 1104614.0, 'B/op': 7161080.0, 'allocs/op': 76122.0}
+bulk-production
+before
+BenchmarkOrderedSmallProduction/Search100 {'ns/op': 710231.0, 'B/op': 363629.0, 'allocs/op': 332.0}
+bulk
+BenchmarkOrderedSmallProduction/Search100 {'ns/op': 716042.0, 'B/op': 363630.0, 'allocs/op': 332.0}
+cached-search
+before
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Search {'ns/op': 104706.0, 'B/op': 34214.0, 'allocs/op': 11.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Search {'ns/op': 198.6, 'B/op': 0.0, 'allocs/op': 0.0}
+cached
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Search {'ns/op': 105835.0, 'B/op': 34213.0, 'allocs/op': 11.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Search {'ns/op': 226.7, 'B/op': 0.0, 'allocs/op': 0.0}
+cached-retained
+before
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Retained {'ns/op': 7515471.0, 'retained-B/op': 1182268.5, 'B/op': 6366518.0, 'allocs/op': 67740.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Retained {'ns/op': 7786108.5, 'retained-B/op': 1283854.5, 'B/op': 6685526.0, 'allocs/op': 67912.0}
+cached
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Retained {'ns/op': 7922987.5, 'retained-B/op': 1657769.5, 'B/op': 6842017.0, 'allocs/op': 75950.0}
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Retained {'ns/op': 8304562.5, 'retained-B/op': 1759389.0, 'B/op': 7161078.0, 'allocs/op': 76122.0}
+5m
+before
+BenchmarkOrderedSmallProduction/Build {'ns/op': 5264699666.5, 'B/op': 974125880.0, 'allocs/op': 863158.0}
+BenchmarkOrderedSmallProduction/Search100 {'ns/op': 38704930.5, 'B/op': 32092197.0, 'allocs/op': 12389.0}
+BenchmarkOrderedSmallProduction/Retained {'ns/op': 5270259507.0, 'retained-B/op': 130423896.0, 'B/op': 974125896.0, 'allocs/op': 863159.0}
+bulk
+BenchmarkOrderedSmallProduction/Build {'ns/op': 5210254631.5, 'B/op': 974125973.0, 'allocs/op': 863158.0}
+BenchmarkOrderedSmallProduction/Search100 {'ns/op': 38600819.5, 'B/op': 32092199.5, 'allocs/op': 12389.0}
+BenchmarkOrderedSmallProduction/Retained {'ns/op': 5261103993.0, 'retained-B/op': 130423947.0, 'B/op': 974125973.0, 'allocs/op': 863158.0}

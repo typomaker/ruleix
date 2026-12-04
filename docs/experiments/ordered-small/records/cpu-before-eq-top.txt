@@ -1,0 +1,28 @@
+File: before-heap.test
+Type: cpu
+Time: 2026-12-04 22:43:19 MSK
+Duration: 2.82s, Total samples = 2540ms (90.22%)
+Showing nodes accounting for 1860ms, 73.23% of 2540ms total
+Dropped 14 nodes (cum <= 12.70ms)
+Showing top 20 nodes out of 51
+      flat  flat%   sum%        cum   cum%
+     370ms 14.57% 14.57%      370ms 14.57%  cmp.Compare[go.shape.int]
+     170ms  6.69% 21.26%      470ms 18.50%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).searchBlock
+     150ms  5.91% 27.17%      150ms  5.91%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int].func1
+     110ms  4.33% 31.50%      110ms  4.33%  sync.(*Pool).pin
+     100ms  3.94% 35.43%      190ms  7.48%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     100ms  3.94% 39.37%      170ms  6.69%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).routedBlockFor
+      90ms  3.54% 42.91%       90ms  3.54%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).hasNext (inline)
+      80ms  3.15% 46.06%      140ms  5.51%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).appendCopy
+      80ms  3.15% 49.21%     1960ms 77.17%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).search
+      80ms  3.15% 52.36%      160ms  6.30%  sync.(*Pool).Put
+      70ms  2.76% 55.12%     2490ms 98.03%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).searchBatch
+      70ms  2.76% 57.87%     1390ms 54.72%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).search
+      60ms  2.36% 60.24%      930ms 36.61%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).each
+      60ms  2.36% 62.60%      150ms  5.91%  sync.(*Pool).Get
+      50ms  1.97% 64.57%      240ms  9.45%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+      50ms  1.97% 66.54%       50ms  1.97%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).appendContainer (inline)
+      50ms  1.97% 68.50%      190ms  7.48%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).appendCopyMany (inline)
+      40ms  1.57% 70.08%      340ms 13.39%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+      40ms  1.57% 71.65%      350ms 13.78%  github.com/typomaker/ruleix.(*localContext[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).close
+      40ms  1.57% 73.23%      730ms 28.74%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).exact

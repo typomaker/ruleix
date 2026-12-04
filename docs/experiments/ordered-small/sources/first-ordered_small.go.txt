@@ -1,0 +1,96 @@
+package ruleix
+
+import "github.com/RoaringBitmap/roaring/v2"
+
+// Compact leaves keep aggregates in Roaring and reuse equality posting semantics.
+func (i *orderedIndex[V]) compactPostings() {
+	if i.small != nil {
+		return
+	}
+	count := 0
+	for _, b := range i.blocks {
+		for _, item := range b.items {
+			if item.bits != b.bits && item.bits.GetCardinality() <= equalityArrayLimit {
+				count++
+			}
+		}
+	}
+	if count < 256 {
+		return
+	}
+	i.small = make(map[*orderedItem[V]]*equalitySet, count)
+	for _, b := range i.blocks {
+		for _, item := range b.items {
+			if item.bits == b.bits || item.bits.GetCardinality() > equalityArrayLimit {
+				continue
+			}
+			ids := item.bits.ToArray()
+			if len(ids) == 0 {
+				continue
+			}
+			set := newEqualitySet(ids[0])
+			if len(ids) > 1 {
+				set.small = ids
+			}
+			i.small[item] = set
+			item.bits = nil
+		}
+	}
+}
+func (i *orderedIndex[V]) postingCardinality(item *orderedItem[V]) uint64 {
+	if item.bits != nil {
+		return item.bits.GetCardinality()
+	}
+	set := i.small[item]
+	if len(set.small) != 0 {
+		return uint64(len(set.small))
+	}
+	return 1
+}
+func (i *orderedIndex[V]) postingContains(item *orderedItem[V], id uint32) bool {
+	if item.bits != nil {
+		return item.bits.Contains(id)
+	}
+	return i.small[item].contains(id)
+}
+func (i *orderedIndex[V]) visitPosting(item *orderedItem[V], visit func(*roaring.Bitmap), small func(*equalitySet)) {
+	if item.bits != nil {
+		visit(item.bits)
+		return
+	}
+	small(i.small[item])
+}
+func (i *orderedIndex[V]) lookupItem(value V, ceiling bool) *orderedItem[V] {
+	if len(i.blocks) == 0 {
+		return nil
+	}
+	block := &i.blocks[i.blockFor(value)]
+	pos := i.searchBlock(block, value)
+	if pos == len(block.items) || !ceiling && i.compare(block.items[pos].value, value) != 0 {
+		return nil
+	}
+	return block.items[pos]
+}
+func (r *orderedRule[T, V]) compactOrdered() { r.index.compactPostings() }
+func (r *compareByRule[T, V]) compactOrdered() {
+	for op, index := range r.indexes {
+		if index != nil && !(op == int(OperatorEQ) && r.compactEQDisabled) {
+			index.compactPostings()
+		}
+	}
+}
+func compactOrderedRules[T any](r Rule[T]) {
+	if observed, ok := r.(*inspectedRuntimeRule[T]); ok {
+		compactOrderedRules(observed.child)
+		return
+	}
+	if all, ok := r.(*allRule[T]); ok {
+		for _, child := range all.children {
+			compactOrderedRules(child)
+		}
+		return
+	}
+	if compact, ok := r.(interface{ compactOrdered() }); ok {
+		compact.compactOrdered()
+	}
+}
