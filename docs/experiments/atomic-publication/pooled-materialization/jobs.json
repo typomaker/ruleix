@@ -1,0 +1,194 @@
+[
+  {
+    "case": "ordered/1",
+    "version": "flat",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/0-flat",
+    "command": [
+      "/tmp/ruleix-atomic-trial/flat.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^ordered$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/0-flat/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/0-flat/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "ordered/1",
+    "version": "readpages",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/1-readpages",
+    "command": [
+      "/tmp/ruleix-atomic-trial/readpages.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^ordered$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/1-readpages/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/1-readpages/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "ordered/1",
+    "version": "pooled",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/2-pooled",
+    "command": [
+      "/tmp/ruleix-atomic-trial/pooled.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^ordered$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/2-pooled/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/2-pooled/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "ordered/1",
+    "version": "pooled",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/3-pooled",
+    "command": [
+      "/tmp/ruleix-atomic-trial/pooled.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^ordered$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/3-pooled/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/3-pooled/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "ordered/1",
+    "version": "readpages",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/4-readpages",
+    "command": [
+      "/tmp/ruleix-atomic-trial/readpages.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^ordered$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/4-readpages/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/4-readpages/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "ordered/1",
+    "version": "flat",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/5-flat",
+    "command": [
+      "/tmp/ruleix-atomic-trial/flat.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^ordered$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/5-flat/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/ordered-1/5-flat/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "equality/1",
+    "version": "flat",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/0-flat",
+    "command": [
+      "/tmp/ruleix-atomic-trial/flat.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^equality$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/0-flat/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/0-flat/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "equality/1",
+    "version": "readpages",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/1-readpages",
+    "command": [
+      "/tmp/ruleix-atomic-trial/readpages.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^equality$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/1-readpages/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/1-readpages/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "equality/1",
+    "version": "pooled",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/2-pooled",
+    "command": [
+      "/tmp/ruleix-atomic-trial/pooled.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^equality$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/2-pooled/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/2-pooled/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "equality/1",
+    "version": "pooled",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/3-pooled",
+    "command": [
+      "/tmp/ruleix-atomic-trial/pooled.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^equality$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/3-pooled/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/3-pooled/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "equality/1",
+    "version": "readpages",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/4-readpages",
+    "command": [
+      "/tmp/ruleix-atomic-trial/readpages.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^equality$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/4-readpages/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/4-readpages/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  },
+  {
+    "case": "equality/1",
+    "version": "flat",
+    "folder": "/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/5-flat",
+    "command": [
+      "/tmp/ruleix-atomic-trial/flat.test",
+      "-test.run=^$",
+      "-test.bench=^BenchmarkSyncPublicSearch$/^equality$/^1$",
+      "-test.benchtime=2s",
+      "-test.benchmem",
+      "-test.count=1",
+      "-test.cpuprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/5-flat/cpu.pprof",
+      "-test.memprofile=/tmp/ruleix-atomic-trial/profiles/pooled-materialization/equality-1/5-flat/alloc.pprof",
+      "-test.memprofilerate=16384"
+    ]
+  }
+]

@@ -3,8 +3,9 @@ package ruleix
 // versionedVector is the native writer's adapter. Read views contain only a
 // frozen root; an editor is private to the next publication, never shared.
 type versionedVector[T any] struct {
-	frozen persistentVector[T]
-	editor *vectorEditor[T]
+	frozen    persistentVector[T]
+	editor    *vectorEditor[T]
+	readPages []*[vectorPageSize]T
 }
 
 func (v *versionedVector[T]) view() persistentVector[T] {
@@ -16,6 +17,9 @@ func (v *versionedVector[T]) view() persistentVector[T] {
 
 func (v *versionedVector[T]) Len() int { return int(v.view().length) }
 func (v *versionedVector[T]) get(index uint32) T {
+	if v.readPages != nil && uint64(index) < v.frozen.length {
+		return v.readPages[index>>vectorPageBits][uint8(index)]
+	}
 	return v.view().Get(index)
 }
 func (v *versionedVector[T]) at(index uint32) *T {
@@ -23,6 +27,7 @@ func (v *versionedVector[T]) at(index uint32) *T {
 }
 
 func (v *versionedVector[T]) edit() *vectorEditor[T] {
+	v.readPages = nil
 	if v.editor == nil {
 		v.editor = v.frozen.Edit()
 	}
@@ -72,7 +77,7 @@ func (v *versionedVector[T]) freeze() versionedVector[T] {
 		v.frozen = v.editor.Freeze()
 		v.editor = nil
 	}
-	return versionedVector[T]{frozen: v.frozen}
+	return versionedVector[T]{frozen: v.frozen, readPages: v.readPages}
 }
 
 func versionedVectorFrom[T any](items []T) versionedVector[T] {

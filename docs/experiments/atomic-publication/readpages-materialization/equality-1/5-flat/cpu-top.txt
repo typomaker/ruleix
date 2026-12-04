@@ -1,0 +1,39 @@
+File: flat.test
+Type: cpu
+Time: 2026-12-04 03:51:39 MSK
+Duration: 2.54s, Total samples = 2.11s (83.07%)
+Showing nodes accounting for 1.98s, 93.84% of 2.11s total
+Dropped 21 nodes (cum <= 0.01s)
+      flat  flat%   sum%        cum   cum%
+     0.75s 35.55% 35.55%      0.75s 35.55%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int].func1
+     0.46s 21.80% 57.35%      0.46s 21.80%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).hasNext (inline)
+     0.20s  9.48% 66.82%      0.95s 45.02%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1 (inline)
+     0.13s  6.16% 72.99%      1.62s 76.78%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+     0.08s  3.79% 76.78%      0.08s  3.79%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).next (inline)
+     0.07s  3.32% 80.09%      1.85s 87.68%  github.com/typomaker/ruleix.appendSingleEquality[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]
+     0.04s  1.90% 81.99%      2.03s 96.21%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+     0.04s  1.90% 83.89%      1.67s 79.15%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+     0.04s  1.90% 85.78%      0.05s  2.37%  runtime.getitab
+     0.04s  1.90% 87.68%      0.05s  2.37%  runtime.mapaccess2_fast64
+     0.03s  1.42% 89.10%      0.03s  1.42%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.02s  0.95% 90.05%      0.03s  1.42%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).batchContext
+     0.02s  0.95% 91.00%      0.07s  3.32%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+     0.02s  0.95% 91.94%      0.02s  0.95%  internal/runtime/maps.(*Iter).Next
+     0.01s  0.47% 92.42%      1.86s 88.15%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+     0.01s  0.47% 92.89%      0.05s  2.37%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+     0.01s  0.47% 93.36%      0.09s  4.27%  github.com/typomaker/ruleix.(*localContext[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).close
+     0.01s  0.47% 93.84%      0.05s  2.37%  runtime.schedule
+         0     0% 93.84%      1.49s 70.62%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iterate (inline)
+         0     0% 93.84%      2.03s 96.21%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search (inline)
+         0     0% 93.84%      0.05s  2.37%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).concreteMatchSet
+         0     0% 93.84%      2.03s 96.21%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1.1
+         0     0% 93.84%      0.05s  2.37%  runtime.assertE2I2
+         0     0% 93.84%      0.03s  1.42%  runtime.findRunnable
+         0     0% 93.84%      0.05s  2.37%  runtime.gopreempt_m (inline)
+         0     0% 93.84%      0.05s  2.37%  runtime.goschedImpl
+         0     0% 93.84%      0.02s  0.95%  runtime.mapIterStart
+         0     0% 93.84%      0.05s  2.37%  runtime.morestack
+         0     0% 93.84%      0.05s  2.37%  runtime.newstack
+         0     0% 93.84%      0.02s  0.95%  runtime/pprof.profileWriter
+         0     0% 93.84%      2.03s 96.21%  testing.(*B).run1.func1
+         0     0% 93.84%      2.03s 96.21%  testing.(*B).runN

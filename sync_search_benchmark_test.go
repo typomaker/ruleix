@@ -42,10 +42,12 @@ func syncBenchmarkData() ([]syncBenchmarkValue, []int) {
 	return values, ids
 }
 
-// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, three interleaved 200ms runs:
-// equality/1: 476.6 -> 234.8 ns, 2 -> 0 allocs; ordered/16: 182.8 -> 78.3 us.
-// Baseline/candidate revisions and all modes: docs/incremental-sync-evidence.md.
-// This benchmark includes the public Search lock and the request-owned context.
+// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, three balanced 300ms rounds:
+// flat 0997375 -> pooled source manifest: equality/1 228.8 -> 162.6 ns;
+// ordered/1 4.738 -> 0.603 us, 2 -> 0 allocs. Five interleaved 1s pairs
+// still show lossy/16 1.466 -> 1.502 ms; investigation remains open.
+// Exact sources, commands, profiles and all modes: docs/atomic-publication-pilot.md.
+// Public Search captures one immutable view for the complete request batch.
 func BenchmarkSyncPublicSearch(b *testing.B) {
 	for _, mode := range []string{"equality", "ordered", "between", "composite", "exclusion", "lossy"} {
 		b.Run(mode, func(b *testing.B) {

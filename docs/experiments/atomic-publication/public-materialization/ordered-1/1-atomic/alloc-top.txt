@@ -1,0 +1,24 @@
+File: atomic.test
+Type: alloc_space
+Time: 2026-12-04 03:43:18 MSK
+Showing nodes accounting for 218.55MB, 98.95% of 220.86MB total
+Dropped 128 nodes (cum <= 1.10MB)
+      flat  flat%   sum%        cum   cum%
+  192.73MB 87.26% 87.26%   217.07MB 98.28%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+   24.34MB 11.02% 98.28%    24.34MB 11.02%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).ManyIterator (inline)
+    1.13MB  0.51% 98.79%     1.13MB  0.51%  runtime/pprof.StartCPUProfile
+    0.25MB  0.12% 98.91%     1.23MB  0.56%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Upsert
+    0.09MB 0.043% 98.95%     1.34MB  0.61%  github.com/typomaker/ruleix_test.buildSyncBenchmarkIndex
+         0     0% 98.95%   217.11MB 98.30%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search (inline)
+         0     0% 98.95%   217.07MB 98.28%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+         0     0% 98.95%   217.11MB 98.30%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+         0     0% 98.95%   217.07MB 98.28%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+         0     0% 98.95%     1.45MB  0.66%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1
+         0     0% 98.95%   217.11MB 98.30%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1.1
+         0     0% 98.95%     1.20MB  0.54%  main.main
+         0     0% 98.95%     1.20MB  0.54%  runtime.main
+         0     0% 98.95%   218.64MB 98.99%  testing.(*B).run1.func1
+         0     0% 98.95%   218.64MB 98.99%  testing.(*B).runN
+         0     0% 98.95%     1.20MB  0.54%  testing.(*M).Run
+         0     0% 98.95%     1.14MB  0.52%  testing.(*M).before
+         0     0% 98.95%     1.13MB  0.51%  testing/internal/testdeps.TestDeps.StartCPUProfile

@@ -1,0 +1,18 @@
+File: atomic.test
+Type: alloc_space
+Time: 2026-12-04 03:43:20 MSK
+Showing nodes accounting for 229.37MB, 98.56% of 232.72MB total
+Dropped 115 nodes (cum <= 1.16MB)
+      flat  flat%   sum%        cum   cum%
+  204.70MB 87.96% 87.96%   228.95MB 98.38%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+   24.25MB 10.42% 98.38%    24.25MB 10.42%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).ManyIterator (inline)
+    0.32MB  0.14% 98.52%     1.32MB  0.57%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Upsert
+    0.09MB  0.04% 98.56%     1.49MB  0.64%  github.com/typomaker/ruleix_test.buildSyncBenchmarkIndex
+         0     0% 98.56%   228.98MB 98.39%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search (inline)
+         0     0% 98.56%   228.97MB 98.39%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+         0     0% 98.56%   228.98MB 98.39%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+         0     0% 98.56%   228.97MB 98.39%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+         0     0% 98.56%     1.62MB   0.7%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1
+         0     0% 98.56%   228.98MB 98.39%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1.1
+         0     0% 98.56%   230.62MB 99.10%  testing.(*B).run1.func1
+         0     0% 98.56%   230.63MB 99.10%  testing.(*B).runN

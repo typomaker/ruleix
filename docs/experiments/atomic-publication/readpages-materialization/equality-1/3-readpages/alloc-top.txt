@@ -1,0 +1,42 @@
+File: readpages.test
+Type: alloc_space
+Time: 2026-12-04 03:51:36 MSK
+Showing nodes accounting for 3.40MB, 94.69% of 3.59MB total
+Dropped 60 nodes (cum <= 0.02MB)
+Showing top 35 nodes out of 78
+      flat  flat%   sum%        cum   cum%
+    1.13MB 31.31% 31.31%     1.13MB 31.31%  runtime/pprof.StartCPUProfile
+    0.46MB 12.90% 44.21%     0.46MB 12.90%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).planUpsert
+    0.31MB  8.70% 52.91%     0.31MB  8.70%  compress/flate.(*fastGen).addBlock
+    0.26MB  7.17% 60.08%     0.49MB 13.57%  compress/flate.NewWriter (inline)
+    0.25MB  7.02% 67.10%     0.98MB 27.33%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Upsert
+    0.13MB  3.70% 70.80%     0.13MB  3.70%  compress/flate.newFastEnc (inline)
+    0.09MB  2.62% 73.41%     1.11MB 30.94%  github.com/typomaker/ruleix_test.buildSyncBenchmarkIndex
+    0.09MB  2.62% 76.03%     0.09MB  2.62%  github.com/typomaker/ruleix_test.syncBenchmarkData
+    0.08MB  2.18% 78.21%     0.13MB  3.55%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).prepareMutation
+    0.07MB  1.92% 80.13%     0.07MB  1.92%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+    0.06MB  1.77% 81.90%     0.23MB  6.39%  compress/flate.(*compressor).init
+    0.06MB  1.76% 83.66%     0.06MB  1.76%  regexp/syntax.(*compiler).inst (inline)
+    0.05MB  1.35% 85.01%     0.05MB  1.35%  regexp.onePassCopy
+    0.05MB  1.31% 86.33%     0.05MB  1.31%  runtime/pprof.allFrames
+    0.04MB  1.17% 87.50%     0.60MB 16.67%  runtime/pprof.(*profileBuilder).emitLocation
+    0.04MB  1.01% 88.50%     0.04MB  1.01%  github.com/typomaker/ruleix.buildMembershipColumn
+    0.04MB  0.99% 89.49%     0.04MB  0.99%  runtime/pprof.(*protobuf).varint (inline)
+    0.03MB  0.94% 90.43%     0.03MB  0.94%  runtime/pprof.(*profileBuilder).stringIndex (inline)
+    0.03MB  0.93% 91.36%     0.03MB  0.93%  compress/flate.newHuffmanEncoder (inline)
+    0.03MB  0.87% 92.23%     0.03MB  0.87%  testing.(*B).run1
+    0.02MB  0.55% 92.78%     0.02MB  0.55%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+    0.02MB  0.53% 93.32%     0.02MB  0.53%  runtime/pprof.(*protobuf).string
+    0.02MB  0.49% 93.81%     0.05MB  1.36%  github.com/typomaker/ruleix.planResolvedEqualityMutation[go.shape.int]
+    0.02MB  0.45% 94.25%     0.17MB  4.86%  testing.(*B).Run
+    0.02MB  0.44% 94.69%     1.20MB 33.49%  testing.(*M).Run
+         0     0% 94.69%     0.31MB  8.70%  compress/flate.(*Writer).Close (inline)
+         0     0% 94.69%     0.31MB  8.70%  compress/flate.(*compressor).close
+         0     0% 94.69%     0.31MB  8.70%  compress/flate.(*compressor).deflateFast
+         0     0% 94.69%     0.31MB  8.70%  compress/flate.(*fastEncL1).encode
+         0     0% 94.69%     0.03MB  0.93%  compress/flate.newHuffmanBitWriter
+         0     0% 94.69%     0.31MB  8.70%  compress/gzip.(*Writer).Close
+         0     0% 94.69%     0.49MB 13.57%  compress/gzip.(*Writer).Write
+         0     0% 94.69%     0.07MB  1.92%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0% 94.69%     0.02MB  0.55%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndNot
+         0     0% 94.69%     0.02MB  0.55%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getWritableContainerAtIndex

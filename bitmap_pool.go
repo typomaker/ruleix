@@ -7,6 +7,7 @@ import (
 )
 
 type bitmapPool struct {
+	readScratch    *bitmapReadScratch
 	pool           sync.Pool
 	rankedPool     sync.Pool
 	local          []localNodeCache

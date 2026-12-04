@@ -175,5 +175,5 @@ func TestLocalEmptyOperandResultFallback(t *testing.T) {
 func TestEmptyPreparationFitsExistingLayouts(t *testing.T) {
 	require.LessOrEqual(t, unsafe.Sizeof(allRule[int]{}), uintptr(160))
 	require.LessOrEqual(t, unsafe.Sizeof(localCandidateMask{}), uintptr(88))
-	require.LessOrEqual(t, unsafe.Sizeof(plainLocalBitmapPool{}), uintptr(336))
+	require.LessOrEqual(t, unsafe.Sizeof(plainLocalBitmapPool{}), uintptr(344))
 }

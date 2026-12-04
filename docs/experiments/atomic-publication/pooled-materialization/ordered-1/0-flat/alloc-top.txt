@@ -1,0 +1,15 @@
+File: flat.test
+Type: alloc_space
+Time: 2026-12-04 03:57:16 MSK
+Showing nodes accounting for 551.41MB, 99.30% of 555.32MB total
+Dropped 125 nodes (cum <= 2.78MB)
+      flat  flat%   sum%        cum   cum%
+  490.69MB 88.36% 88.36%   551.41MB 99.30%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+   60.72MB 10.93% 99.30%    60.72MB 10.93%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).ManyIterator (inline)
+         0     0% 99.30%   551.50MB 99.31%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search (inline)
+         0     0% 99.30%   551.44MB 99.30%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+         0     0% 99.30%   551.50MB 99.31%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+         0     0% 99.30%   551.44MB 99.30%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+         0     0% 99.30%   551.50MB 99.31%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1.1
+         0     0% 99.30%   553.25MB 99.63%  testing.(*B).run1.func1
+         0     0% 99.30%   553.25MB 99.63%  testing.(*B).runN

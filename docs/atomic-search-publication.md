@@ -107,3 +107,7 @@ publication/pinned-view race controls pass (2.710s), compatible lint reports zer
 issues and changed executable-line coverage is 30/30 (100%). The public atomic
 protocol's preceding complete race suite passed in 175.219s. Broader performance
 and memory acceptance is still pending.
+
+The [public API pilot](atomic-publication-pilot.md) records the first balanced
+production contention comparison and isolated Search regressions, with matched
+profiles. Performance acceptance remains open while materialization is corrected.

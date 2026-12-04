@@ -1,0 +1,218 @@
+{
+  "BenchmarkSyncPublicSearch/between/1": {
+    "flat": {
+      "ns/op": 12190.0,
+      "B/op": 9369.0,
+      "allocs/op": 4.0
+    },
+    "atomic": {
+      "ns/op": 19480.0,
+      "B/op": 9369.0,
+      "allocs/op": 4.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/between/100": {
+    "flat": {
+      "ns/op": 4269286.0,
+      "B/op": 498571.0,
+      "allocs/op": 277.0
+    },
+    "atomic": {
+      "ns/op": 4872119.0,
+      "B/op": 498599.0,
+      "allocs/op": 277.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/between/16": {
+    "flat": {
+      "ns/op": 1557344.0,
+      "B/op": 224701.0,
+      "allocs/op": 112.0
+    },
+    "atomic": {
+      "ns/op": 1676319.0,
+      "B/op": 224701.0,
+      "allocs/op": 112.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/1": {
+    "flat": {
+      "ns/op": 12275.0,
+      "B/op": 8713.0,
+      "allocs/op": 8.0
+    },
+    "atomic": {
+      "ns/op": 12333.0,
+      "B/op": 8713.0,
+      "allocs/op": 8.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/100": {
+    "flat": {
+      "ns/op": 4154898.0,
+      "B/op": 560393.0,
+      "allocs/op": 1492.0
+    },
+    "atomic": {
+      "ns/op": 4169627.0,
+      "B/op": 560386.0,
+      "allocs/op": 1492.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/composite/16": {
+    "flat": {
+      "ns/op": 1508495.0,
+      "B/op": 220070.0,
+      "allocs/op": 152.0
+    },
+    "atomic": {
+      "ns/op": 1535298.0,
+      "B/op": 220072.0,
+      "allocs/op": 152.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/1": {
+    "flat": {
+      "ns/op": 231.5,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    },
+    "atomic": {
+      "ns/op": 335.7,
+      "B/op": 0.0,
+      "allocs/op": 0.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/100": {
+    "flat": {
+      "ns/op": 34585.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    },
+    "atomic": {
+      "ns/op": 50541.0,
+      "B/op": 9464.0,
+      "allocs/op": 80.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/equality/16": {
+    "flat": {
+      "ns/op": 6568.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    },
+    "atomic": {
+      "ns/op": 9000.0,
+      "B/op": 2224.0,
+      "allocs/op": 26.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/1": {
+    "flat": {
+      "ns/op": 1147.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    },
+    "atomic": {
+      "ns/op": 1392.0,
+      "B/op": 976.0,
+      "allocs/op": 11.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/100": {
+    "flat": {
+      "ns/op": 76467.0,
+      "B/op": 36167.0,
+      "allocs/op": 312.0
+    },
+    "atomic": {
+      "ns/op": 93433.0,
+      "B/op": 36169.0,
+      "allocs/op": 312.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/exclusion/16": {
+    "flat": {
+      "ns/op": 16921.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    },
+    "atomic": {
+      "ns/op": 20572.0,
+      "B/op": 10225.0,
+      "allocs/op": 99.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/1": {
+    "flat": {
+      "ns/op": 9891.0,
+      "B/op": 8705.0,
+      "allocs/op": 8.0
+    },
+    "atomic": {
+      "ns/op": 10505.0,
+      "B/op": 8705.0,
+      "allocs/op": 8.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/100": {
+    "flat": {
+      "ns/op": 3723505.0,
+      "B/op": 519627.0,
+      "allocs/op": 751.0
+    },
+    "atomic": {
+      "ns/op": 3747227.0,
+      "B/op": 519632.0,
+      "allocs/op": 751.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/lossy/16": {
+    "flat": {
+      "ns/op": 1489467.0,
+      "B/op": 219378.0,
+      "allocs/op": 133.0
+    },
+    "atomic": {
+      "ns/op": 1512038.0,
+      "B/op": 219377.0,
+      "allocs/op": 133.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/1": {
+    "flat": {
+      "ns/op": 4760.0,
+      "B/op": 1152.0,
+      "allocs/op": 2.0
+    },
+    "atomic": {
+      "ns/op": 11730.0,
+      "B/op": 1152.0,
+      "allocs/op": 2.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/100": {
+    "flat": {
+      "ns/op": 467288.0,
+      "B/op": 116448.0,
+      "allocs/op": 236.0
+    },
+    "atomic": {
+      "ns/op": 1194930.0,
+      "B/op": 116450.0,
+      "allocs/op": 236.0
+    }
+  },
+  "BenchmarkSyncPublicSearch/ordered/16": {
+    "flat": {
+      "ns/op": 77728.0,
+      "B/op": 19022.0,
+      "allocs/op": 51.0
+    },
+    "atomic": {
+      "ns/op": 192825.0,
+      "B/op": 19022.0,
+      "allocs/op": 51.0
+    }
+  }
+}

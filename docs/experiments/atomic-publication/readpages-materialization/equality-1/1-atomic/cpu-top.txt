@@ -1,0 +1,43 @@
+File: atomic.test
+Type: cpu
+Time: 2026-12-04 03:51:29 MSK
+Duration: 2.58s, Total samples = 2.10s (81.54%)
+Showing nodes accounting for 1.94s, 92.38% of 2.10s total
+Dropped 19 nodes (cum <= 0.01s)
+Showing top 35 nodes out of 36
+      flat  flat%   sum%        cum   cum%
+     0.59s 28.10% 28.10%      1.25s 59.52%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int].func1
+     0.56s 26.67% 54.76%      0.66s 31.43%  github.com/typomaker/ruleix.(*pagedValueReader[go.shape.int]).get
+     0.29s 13.81% 68.57%      0.29s 13.81%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).hasNext (inline)
+     0.10s  4.76% 73.33%      0.10s  4.76%  github.com/typomaker/ruleix.persistentVector[go.shape.int].page (inline)
+     0.08s  3.81% 77.14%      1.72s 81.90%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+     0.08s  3.81% 80.95%      1.33s 63.33%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1 (inline)
+     0.04s  1.90% 82.86%      2.03s 96.67%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+     0.04s  1.90% 84.76%      1.89s 90.00%  github.com/typomaker/ruleix.appendSingleEquality[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]
+     0.03s  1.43% 86.19%      0.03s  1.43%  runtime.getitab
+     0.02s  0.95% 87.14%      0.07s  3.33%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+     0.02s  0.95% 88.10%      0.06s  2.86%  github.com/typomaker/ruleix.(*versionedOffsets[go.shape.int]).get
+     0.02s  0.95% 89.05%      0.02s  0.95%  internal/runtime/maps.(*Iter).Next
+     0.01s  0.48% 89.52%      0.02s  0.95%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).batchContext
+     0.01s  0.48% 90.00%      0.07s  3.33%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int,go.shape.int]).concreteMatchSet
+     0.01s  0.48% 90.48%      1.74s 82.86%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+     0.01s  0.48% 90.95%      0.04s  1.90%  github.com/typomaker/ruleix.persistentOffsets[go.shape.int].Get
+     0.01s  0.48% 91.43%      2.04s 97.14%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1.1
+     0.01s  0.48% 91.90%      0.04s  1.90%  runtime.assertE2I2
+     0.01s  0.48% 92.38%      0.06s  2.86%  runtime.schedule
+         0     0% 92.38%      1.63s 77.62%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iterate (inline)
+         0     0% 92.38%      2.03s 96.67%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search (inline)
+         0     0% 92.38%      1.89s 90.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+         0     0% 92.38%      0.06s  2.86%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get
+         0     0% 92.38%      0.08s  3.81%  github.com/typomaker/ruleix.(*localContext[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).close
+         0     0% 92.38%      0.02s  0.95%  hash/maphash.Comparable[go.shape.int] (inline)
+         0     0% 92.38%      0.02s  0.95%  hash/maphash.comparableHash[go.shape.int]
+         0     0% 92.38%      0.02s  0.95%  runtime.(*timers).check
+         0     0% 92.38%      0.03s  1.43%  runtime.findRunnable
+         0     0% 92.38%      0.06s  2.86%  runtime.gopreempt_m (inline)
+         0     0% 92.38%      0.06s  2.86%  runtime.goschedImpl
+         0     0% 92.38%      0.03s  1.43%  runtime.mapIterStart
+         0     0% 92.38%      0.02s  0.95%  runtime.memhash64
+         0     0% 92.38%      0.06s  2.86%  runtime.morestack
+         0     0% 92.38%      0.06s  2.86%  runtime.newstack
+         0     0% 92.38%      2.04s 97.14%  testing.(*B).run1.func1

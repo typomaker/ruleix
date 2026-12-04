@@ -1,0 +1,162 @@
+--- a/read_view_index.go
++++ b/read_view_index.go
+@@ -27 +27 @@
+-		rootMetrics: ix.rootMetrics, nodes: ix.nodes, values: ix.values.freeze(),
++		rootMetrics: ix.rootMetrics, nodes: ix.nodes, values: ix.values.freezeForReads(),
+--- a/search_materialization.go
++++ b/search_materialization.go
+@@ -172,0 +173,3 @@
++	if values.readPages != nil && !bits.IsEmpty() && uint64(bits.Maximum()) < values.frozen.length {
++		return appendReadPageValues(bits, values.readPages, result)
++	}
+--- /dev/null
++++ b/value_read_materialization.go
+@@ -0,0 +1,30 @@
++package ruleix
++
++import "github.com/RoaringBitmap/roaring/v2"
++
++func appendReadPageValues[ID comparable](bits *roaring.Bitmap, pages []*[vectorPageSize]ID, result []ID) []ID {
++	if bits.GetCardinality() < manyIteratorCardinalityThreshold {
++		bits.Iterate(func(id uint32) bool {
++			result = append(result, pages[id>>vectorPageBits][uint8(id)])
++			return true
++		})
++		return result
++	}
++	iterator := bits.ManyIterator()
++	var ids [256]uint32
++	for count := iterator.NextMany(ids[:]); count != 0; count = iterator.NextMany(ids[:]) {
++		if cap(result)-len(result) >= count {
++			start := len(result)
++			result = result[:start+count]
++			chunk := result[start:]
++			for j, id := range ids[:count] {
++				chunk[j] = pages[id>>vectorPageBits][uint8(id)]
++			}
++			continue
++		}
++		for _, id := range ids[:count] {
++			result = append(result, pages[id>>vectorPageBits][uint8(id)])
++		}
++	}
++	return result
++}
+--- /dev/null
++++ b/value_read_pages.go
+@@ -0,0 +1,32 @@
++package ruleix
++
++// freezeForReads adds a compact directory of immutable data pages. It avoids
++// directory traversal and repeated slice bounds checks while materializing IDs.
++// Only a short final page may need a bounded copy; full pages remain shared.
++func (v *versionedVector[T]) freezeForReads() versionedVector[T] {
++	v.freeze()
++	if v.readPages != nil || v.frozen.length == 0 {
++		return v.freeze()
++	}
++	count := (v.frozen.length + vectorPageSize - 1) >> vectorPageBits
++	// Sparse vectors retain their ordinary zero-default lookup behavior.
++	for i := uint64(0); i < count; i++ {
++		page := v.frozen.page(uint32(i))
++		needed := min(uint64(vectorPageSize), v.frozen.length-i*vectorPageSize)
++		if page == nil || uint64(len(page.items)) < needed {
++			return v.freeze()
++		}
++	}
++	pages := make([]*[vectorPageSize]T, count)
++	for i := range pages {
++		page := v.frozen.page(uint32(i))
++		if cap(page.items) >= vectorPageSize {
++			pages[i] = (*[vectorPageSize]T)(page.items[:vectorPageSize])
++		} else {
++			pages[i] = new([vectorPageSize]T)
++			copy(pages[i][:], page.items)
++		}
++	}
++	v.readPages = pages
++	return v.freeze()
++}
+--- /dev/null
++++ b/value_read_pages_test.go
+@@ -0,0 +1,63 @@
++package ruleix
++
++import (
++	"testing"
++
++	"github.com/RoaringBitmap/roaring/v2"
++	"github.com/stretchr/testify/require"
++)
++
++func TestReadPagesPreservePublishedValues(t *testing.T) {
++	var writer versionedVector[int]
++	for i := 0; i < 600; i++ {
++		writer.append(i + 10)
++	}
++	first := writer.freezeForReads()
++	require.Len(t, first.readPages, 3)
++	require.Same(t, &first.frozen.page(0).items[0], &first.readPages[0][0])
++	require.Equal(t, first.readPages, writer.freezeForReads().readPages)
++	writer.set(0, -1)
++	require.Nil(t, writer.readPages)
++	*writer.mutable(256) = -2
++	second := writer.freezeForReads()
++	require.Equal(t, 10, first.get(0))
++	require.Equal(t, 266, first.get(256))
++	require.Equal(t, -1, second.get(0))
++	require.Equal(t, -2, second.get(256))
++	writer.truncate(1)
++	require.Nil(t, writer.readPages)
++	third := writer.freezeForReads()
++	require.Equal(t, -1, third.get(0))
++	require.Panics(t, func() { writer.get(1) })
++}
++
++func TestReadPagesEmptySparseAndShortTail(t *testing.T) {
++	var empty versionedVector[int]
++	require.Nil(t, empty.freezeForReads().readPages)
++	empty.grow(1000)
++	require.Nil(t, empty.freezeForReads().readPages)
++	require.Zero(t, empty.get(5))
++	short := versionedVectorFrom([]int{11, 12})
++	view := short.freezeForReads()
++	require.Equal(t, 12, view.get(1))
++	require.NotSame(t, &view.frozen.page(0).items[0], &view.readPages[0][0])
++}
++
++func TestReadPageMaterializationMatchesCheckedReader(t *testing.T) {
++	var writer versionedVector[int]
++	for i := 0; i < 9000; i++ {
++		writer.append(i * 3)
++	}
++	checked := writer.freeze()
++	cached := writer.freezeForReads()
++	for _, count := range []int{0, 64, 4096, 8500} {
++		bits := roaring.New()
++		bits.AddRange(0, uint64(count))
++		want := appendBitmapValues(bits, checked, nil)
++		require.Equal(t, want, appendBitmapValues(bits, cached, nil))
++		reused := appendBitmapValues(bits, checked, make([]int, 0, count))
++		require.Equal(t, reused, appendBitmapValues(bits, cached, make([]int, 0, count)))
++	}
++	invalid := roaring.BitmapOf(9000)
++	require.Panics(t, func() { appendBitmapValues(invalid, cached, nil) })
++}
+--- a/versioned_vector.go
++++ b/versioned_vector.go
+@@ -6,2 +6,3 @@
+-	frozen persistentVector[T]
+-	editor *vectorEditor[T]
++	frozen    persistentVector[T]
++	editor    *vectorEditor[T]
++	readPages []*[vectorPageSize]T
+@@ -18,0 +20,3 @@
++	if v.readPages != nil && uint64(index) < v.frozen.length {
++		return v.readPages[index>>vectorPageBits][uint8(index)]
++	}
+@@ -25,0 +30 @@
++	v.readPages = nil
+@@ -75 +80 @@
+-	return versionedVector[T]{frozen: v.frozen}
++	return versionedVector[T]{frozen: v.frozen, readPages: v.readPages}

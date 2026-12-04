@@ -1,0 +1,37 @@
+File: pooled.test
+Type: alloc_space
+Time: 2026-12-04 03:59:37 MSK
+Showing nodes accounting for 328.23MB, 98.48% of 333.29MB total
+Dropped 169 nodes (cum <= 1.67MB)
+      flat  flat%   sum%        cum   cum%
+  233.46MB 70.05% 70.05%   233.46MB 70.05%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+   91.44MB 27.44% 97.48%    91.44MB 27.44%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+    1.98MB  0.59% 98.08%     1.98MB  0.59%  github.com/RoaringBitmap/roaring/v2.newArrayContainerCapacity (inline)
+    0.99MB   0.3% 98.37%   324.86MB 97.47%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+    0.26MB 0.078% 98.45%     1.67MB   0.5%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Upsert
+    0.09MB 0.028% 98.48%     1.92MB  0.58%  github.com/typomaker/ruleix_test.buildSyncBenchmarkIndex
+    0.02MB 0.0047% 98.48%   329.02MB 98.72%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1.1
+         0     0% 98.48%    91.42MB 27.43%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).And
+         0     0% 98.48%    87.99MB 26.40%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AndAny
+         0     0% 98.48%   235.47MB 70.65%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0% 98.48%   233.46MB 70.05%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0% 98.48%     1.98MB  0.59%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).or
+         0     0% 98.48%     1.98MB  0.59%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).orArray
+         0     0% 98.48%   235.43MB 70.64%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+         0     0% 98.48%    91.42MB 27.43%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getWritableContainerAtIndex
+         0     0% 98.48%      329MB 98.71%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search (inline)
+         0     0% 98.48%   328.91MB 98.69%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+         0     0% 98.48%      329MB 98.71%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+         0     0% 98.48%   328.30MB 98.50%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]).intersectRankedInOrderObserved
+         0     0% 98.48%   235.43MB 70.64%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).addSide
+         0     0% 98.48%    87.99MB 26.40%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).intersectSide
+         0     0% 98.48%   323.42MB 97.04%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBitmaps
+         0     0% 98.48%   323.42MB 97.04%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchUncached (inline)
+         0     0% 98.48%   235.43MB 70.64%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).walk
+         0     0% 98.48%   235.43MB 70.64%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).addMatches
+         0     0% 98.48%   328.91MB 98.69%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]
+         0     0% 98.48%   328.30MB 98.50%  github.com/typomaker/ruleix.prepareRankedAllCandidates[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int }]
+         0     0% 98.48%   328.91MB 98.69%  github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]
+         0     0% 98.48%     2.06MB  0.62%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1
+         0     0% 98.48%   331.14MB 99.36%  testing.(*B).run1.func1
+         0     0% 98.48%   331.14MB 99.36%  testing.(*B).runN

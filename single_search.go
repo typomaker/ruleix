@@ -12,7 +12,7 @@ func (ix *Index[C, ID]) searchSingle(value C, dst *[]ID, local *localContext[C, 
 			searchAllMatches(root, ix.values, local.pool, ix.exclusions, value, dst, nil)
 			return len(*dst) != before
 		}
-		if matched, supported := appendSingleEquality(ix.root, value, ix.values, dst); supported {
+		if matched, supported := appendSingleEquality(ix.root, value, ix.values, dst, local.pool); supported {
 			return matched
 		}
 	}
@@ -23,7 +23,7 @@ func (ix *Index[C, ID]) searchSingle(value C, dst *[]ID, local *localContext[C, 
 // the immutable posting is already the complete ordered result; read it under
 // the Search lock without copying it through scratch and a cold query cache.
 func appendSingleEquality[C any, ID comparable](
-	root Rule[C], value C, values versionedVector[ID], dst *[]ID,
+	root Rule[C], value C, values versionedVector[ID], dst *[]ID, pool *bitmapPool,
 ) (bool, bool) {
 	source, ok := root.(interface {
 		sharedWildcard() *roaring.Bitmap
@@ -38,7 +38,7 @@ func appendSingleEquality[C any, ID comparable](
 	}
 	before := len(*dst)
 	if set.bits != nil {
-		*dst = appendBitmapValues(set.bits, values, *dst)
+		*dst = appendPoolBitmapValues(set.bits, values, *dst, pool)
 	} else if set.small != nil {
 		for _, id := range set.small {
 			*dst = append(*dst, values.get(id))

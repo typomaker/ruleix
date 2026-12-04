@@ -1,0 +1,42 @@
+File: atomic.test
+Type: cpu
+Time: 2026-12-04 03:43:15 MSK
+Duration: 2.47s, Total samples = 2s (80.91%)
+Showing nodes accounting for 2s, 100% of 2s total
+Showing top 35 nodes out of 98
+      flat  flat%   sum%        cum   cum%
+     0.57s 28.50% 28.50%      0.58s 29.00%  github.com/typomaker/ruleix.(*pagedValueReader[go.shape.int]).get
+     0.40s 20.00% 48.50%      1.24s 62.00%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+     0.29s 14.50% 63.00%      0.29s 14.50%  runtime.madvise
+     0.24s 12.00% 75.00%      0.24s 12.00%  runtime.kevent
+     0.17s  8.50% 83.50%      0.17s  8.50%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).nextMany
+     0.04s  2.00% 85.50%      0.06s  3.00%  runtime.scanblock
+     0.03s  1.50% 87.00%      0.06s  3.00%  runtime.markrootSpans
+     0.02s  1.00% 88.00%      0.02s  1.00%  runtime.execute
+     0.02s  1.00% 89.00%      0.02s  1.00%  runtime.findfunc
+     0.02s  1.00% 90.00%      0.02s  1.00%  runtime.nanotime1
+     0.02s  1.00% 91.00%      0.03s  1.50%  runtime.pcvalue
+     0.01s   0.5% 91.50%      0.18s  9.00%  github.com/RoaringBitmap/roaring/v2.(*manyIntIterator).NextMany
+     0.01s   0.5% 92.00%      1.26s 63.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+     0.01s   0.5% 92.50%      0.01s   0.5%  github.com/typomaker/ruleix.(*bitmapPool).get
+     0.01s   0.5% 93.00%      0.01s   0.5%  internal/runtime/atomic.(*Uint64).Add (inline)
+     0.01s   0.5% 93.50%      0.01s   0.5%  runtime.(*mspan).countAlloc
+     0.01s   0.5% 94.00%      0.01s   0.5%  runtime.(*pageAlloc).free
+     0.01s   0.5% 94.50%      0.01s   0.5%  runtime.(*timers).adjust
+     0.01s   0.5% 95.00%      0.01s   0.5%  runtime.acquirem (inline)
+     0.01s   0.5% 95.50%      0.01s   0.5%  runtime.alignDown (inline)
+     0.01s   0.5% 96.00%      0.01s   0.5%  runtime.bool2int (inline)
+     0.01s   0.5% 96.50%      0.14s  7.00%  runtime.gcBgMarkWorker
+     0.01s   0.5% 97.00%      0.14s  7.00%  runtime.gcBgMarkWorker.func2
+     0.01s   0.5% 97.50%      0.01s   0.5%  runtime.heapArenaOf (inline)
+     0.01s   0.5% 98.00%      0.11s  5.50%  runtime.markroot
+     0.01s   0.5% 98.50%      0.01s   0.5%  runtime.mutexSampleContention (inline)
+     0.01s   0.5% 99.00%      0.01s   0.5%  runtime.step
+     0.01s   0.5% 99.50%      0.03s  1.50%  runtime.tryDeferToSpanScan
+     0.01s   0.5%   100%      0.01s   0.5%  runtime.typePointers.next
+         0     0%   100%      0.01s   0.5%  gcWriteBarrier
+         0     0%   100%      0.01s   0.5%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).ManyIterator (inline)
+         0     0%   100%      1.26s 63.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search
+         0     0%   100%      1.26s 63.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+         0     0%   100%      1.26s 63.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+         0     0%   100%      0.01s   0.5%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search

@@ -1,0 +1,43 @@
+File: flat.test
+Type: cpu
+Time: 2026-12-04 03:51:24 MSK
+Duration: 2.54s, Total samples = 2.13s (83.97%)
+Showing nodes accounting for 2s, 93.90% of 2.13s total
+Dropped 45 nodes (cum <= 0.01s)
+Showing top 35 nodes out of 45
+      flat  flat%   sum%        cum   cum%
+     0.86s 40.38% 40.38%      0.86s 40.38%  runtime.kevent
+     0.47s 22.07% 62.44%      0.47s 22.07%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).nextMany
+     0.40s 18.78% 81.22%      0.95s 44.60%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+     0.20s  9.39% 90.61%      0.20s  9.39%  runtime.madvise
+     0.02s  0.94% 91.55%      0.02s  0.94%  runtime.(*spanSet).pop
+     0.02s  0.94% 92.49%      0.02s  0.94%  runtime.bgscavenge
+     0.01s  0.47% 92.96%      0.99s 46.48%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+     0.01s  0.47% 93.43%      0.02s  0.94%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).replace
+     0.01s  0.47% 93.90%      0.05s  2.35%  runtime.mallocgcSmallNoscan
+         0     0% 93.90%      0.47s 22.07%  github.com/RoaringBitmap/roaring/v2.(*manyIntIterator).NextMany
+         0     0% 93.90%      0.99s 46.48%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search (inline)
+         0     0% 93.90%      0.98s 46.01%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+         0     0% 93.90%      0.98s 46.01%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+         0     0% 93.90%      0.03s  1.41%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+         0     0% 93.90%      0.99s 46.48%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1.1
+         0     0% 93.90%      0.02s  0.94%  runtime.(*mcache).nextFree
+         0     0% 93.90%      0.02s  0.94%  runtime.(*mcache).refill
+         0     0% 93.90%      0.02s  0.94%  runtime.(*mcentral).cacheSpan
+         0     0% 93.90%      0.21s  9.86%  runtime.(*mheap).alloc.func1
+         0     0% 93.90%      0.21s  9.86%  runtime.(*mheap).allocSpan
+         0     0% 93.90%      0.02s  0.94%  runtime.(*mheap).nextSpanForSweep
+         0     0% 93.90%      0.02s  0.94%  runtime.bgsweep
+         0     0% 93.90%      0.02s  0.94%  runtime.callers
+         0     0% 93.90%      0.02s  0.94%  runtime.callers.func1
+         0     0% 93.90%      0.31s 14.55%  runtime.gcMarkTermination.func3
+         0     0% 93.90%      0.55s 25.82%  runtime.gcStart.func4
+         0     0% 93.90%      0.02s  0.94%  runtime.gopreempt_m (inline)
+         0     0% 93.90%      0.02s  0.94%  runtime.goschedImpl
+         0     0% 93.90%      0.02s  0.94%  runtime.mProf_Malloc
+         0     0% 93.90%      0.07s  3.29%  runtime.mallocgc
+         0     0% 93.90%      0.02s  0.94%  runtime.morestack
+         0     0% 93.90%      0.86s 40.38%  runtime.netpoll
+         0     0% 93.90%      0.07s  3.29%  runtime.newobject
+         0     0% 93.90%      0.02s  0.94%  runtime.newstack
+         0     0% 93.90%      0.02s  0.94%  runtime.pcvalue

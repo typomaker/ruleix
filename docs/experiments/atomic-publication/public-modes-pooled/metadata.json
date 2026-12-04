@@ -1,0 +1,55 @@
+{
+  "versions": {
+    "flat": {
+      "manifest": "../flat-sources.json"
+    },
+    "readpages": {
+      "manifest": "../readpages-sources.json"
+    },
+    "pooled": {
+      "manifest": "../pooled-sources.json"
+    }
+  },
+  "go": "go version go1.27.3 darwin/arm64",
+  "go_env": [
+    "darwin",
+    "arm64",
+    "",
+    "auto"
+  ],
+  "runtime_env": {
+    "GOGC": null,
+    "GOMEMLIMIT": null,
+    "GOMAXPROCS": null
+  },
+  "build_command": "go test -c -o /tmp/ruleix-atomic-trial/{version}.test .",
+  "note": "Exact committed Git archives; no workspace staged changes; same installed Go compiler; controls are built before any timing.",
+  "started_at": "2026-12-04T00:55:30.110463+00:00",
+  "case": "5000000/16/changed/readers",
+  "iterations": 1000,
+  "samples": 3,
+  "orders": [
+    [
+      "flat",
+      "readpages",
+      "pooled"
+    ],
+    [
+      "pooled",
+      "flat",
+      "readpages"
+    ],
+    [
+      "readpages",
+      "pooled",
+      "flat"
+    ]
+  ],
+  "benchmark_env": {
+    "GOMAXPROCS": "1",
+    "GOGC": "100",
+    "GOMEMLIMIT": null
+  },
+  "benchmark": "BenchmarkSyncPublicSearch",
+  "benchtime": "300ms"
+}

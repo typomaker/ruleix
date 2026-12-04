@@ -1,0 +1,43 @@
+File: flat.test
+Type: cpu
+Time: 2026-12-04 03:51:11 MSK
+Duration: 2.57s, Total samples = 2.07s (80.46%)
+Showing nodes accounting for 1.98s, 95.65% of 2.07s total
+Dropped 23 nodes (cum <= 0.01s)
+Showing top 35 nodes out of 66
+      flat  flat%   sum%        cum   cum%
+     0.86s 41.55% 41.55%      0.86s 41.55%  runtime.kevent
+     0.40s 19.32% 60.87%      0.40s 19.32%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).nextMany
+     0.40s 19.32% 80.19%      0.91s 43.96%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+     0.17s  8.21% 88.41%      0.17s  8.21%  runtime.madvise
+     0.02s  0.97% 89.37%      0.02s  0.97%  runtime.acquirem (inline)
+     0.02s  0.97% 90.34%      0.02s  0.97%  runtime.markrootSpans
+     0.02s  0.97% 91.30%      0.02s  0.97%  runtime.memclrNoHeapPointers
+     0.02s  0.97% 92.27%      0.03s  1.45%  runtime.tryDeferToSpanScan
+     0.01s  0.48% 92.75%      0.95s 45.89%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+     0.01s  0.48% 93.24%      0.02s  0.97%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).walk
+     0.01s  0.48% 93.72%      0.02s  0.97%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).reset
+     0.01s  0.48% 94.20%      0.18s  8.70%  runtime.(*mheap).alloc.func1
+     0.01s  0.48% 94.69%      0.03s  1.45%  runtime.bulkBarrierPreWrite
+     0.01s  0.48% 95.17%      0.02s  0.97%  runtime.scanObject
+     0.01s  0.48% 95.65%      0.02s  0.97%  runtime.scanObjectsSmall
+         0     0% 95.65%      0.03s  1.45%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).ManyIterator (inline)
+         0     0% 95.65%      0.40s 19.32%  github.com/RoaringBitmap/roaring/v2.(*manyIntIterator).NextMany
+         0     0% 95.65%         1s 48.31%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search (inline)
+         0     0% 95.65%         1s 48.31%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+         0     0% 95.65%      0.96s 46.38%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+         0     0% 95.65%      0.04s  1.93%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+         0     0% 95.65%      0.04s  1.93%  github.com/typomaker/ruleix.(*localContext[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).close
+         0     0% 95.65%      0.02s  0.97%  github.com/typomaker/ruleix.(*localNodeCache).reset
+         0     0% 95.65%      0.02s  0.97%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).addMatches
+         0     0% 95.65%      0.02s  0.97%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+         0     0% 95.65%         1s 48.31%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1.1
+         0     0% 95.65%      0.02s  0.97%  runtime.(*mcache).nextFree
+         0     0% 95.65%      0.02s  0.97%  runtime.(*mcache).refill
+         0     0% 95.65%      0.02s  0.97%  runtime.(*mcentral).cacheSpan
+         0     0% 95.65%      0.02s  0.97%  runtime.(*mcentral).grow
+         0     0% 95.65%      0.17s  8.21%  runtime.(*mheap).allocSpan
+         0     0% 95.65%      0.02s  0.97%  runtime.(*unwinder).next
+         0     0% 95.65%      0.02s  0.97%  runtime.(*wbBuf).get1 (inline)
+         0     0% 95.65%      0.02s  0.97%  runtime.callers
+         0     0% 95.65%      0.02s  0.97%  runtime.callers.func1

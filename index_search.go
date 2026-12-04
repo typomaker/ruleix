@@ -57,7 +57,7 @@ func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
 		bits.AndNot(excluded)
 		pool.put(excluded)
 	}
-	*dst = appendBitmapValues(bits, ix.values, *dst)
+	*dst = appendPoolBitmapValues(bits, ix.values, *dst, pool)
 	if pool.observeRuntime && ix.rootMetrics != nil {
 		pool.rootInspectorObserver(ix.rootMetrics).observeCardinality(uint64(len(*dst) - before))
 	}
@@ -183,7 +183,7 @@ func searchAllMatches[C any, ID comparable](
 				if excluded != nil {
 					candidates.AndNot(excluded)
 				}
-				result = appendBitmapValues(candidates, values, result)
+				result = appendPoolBitmapValues(candidates, values, result, pool)
 			}
 			if candidates != nil {
 				pool.put(candidates)

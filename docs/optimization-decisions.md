@@ -488,4 +488,4 @@ and public p99 signals remain adverse/open; no broad acceptance is claimed.
 
 [Class reuse](equality-class-reuse.md) lowers hold p50/p99 10.0%/7.9%; [trace](dirty-source-search-profiles.md) Search gates stay open.
 The approved [immutable publication trial](immutable-publication-plan.md) has standalone [vectors](immutable-vector.md)
-and [key dictionaries](immutable-offsets.md); [native pages](paged-native-integration.md) and [ordered header isolation](ordered-header-publication.md)/[atomic Search candidate](atomic-search-publication.md) passes functional/page-ownership checks; production latency/memory gates remain open.
+and [key dictionaries](immutable-offsets.md); [native pages](paged-native-integration.md) and [ordered header isolation](ordered-header-publication.md)/[atomic Search candidate](atomic-search-publication.md) passes functional/page-ownership checks; the [public pilot](atomic-publication-pilot.md) improves contention p99 but exposes isolated Search regressions under investigation.

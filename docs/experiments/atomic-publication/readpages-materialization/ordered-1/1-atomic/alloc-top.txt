@@ -1,0 +1,23 @@
+File: atomic.test
+Type: alloc_space
+Time: 2026-12-04 03:51:16 MSK
+Showing nodes accounting for 220.41MB, 98.92% of 222.81MB total
+Dropped 129 nodes (cum <= 1.11MB)
+      flat  flat%   sum%        cum   cum%
+  194.48MB 87.28% 87.28%   219.19MB 98.37%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+   24.71MB 11.09% 98.37%    24.71MB 11.09%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).ManyIterator (inline)
+    1.13MB   0.5% 98.88%     1.13MB   0.5%  runtime/pprof.StartCPUProfile
+    0.09MB 0.042% 98.92%     1.23MB  0.55%  github.com/typomaker/ruleix_test.buildSyncBenchmarkIndex
+         0     0% 98.92%   219.22MB 98.39%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search (inline)
+         0     0% 98.92%   219.19MB 98.37%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+         0     0% 98.92%   219.22MB 98.39%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+         0     0% 98.92%   219.19MB 98.37%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+         0     0% 98.92%     1.39MB  0.62%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1
+         0     0% 98.92%   219.22MB 98.39%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1.1
+         0     0% 98.92%     1.20MB  0.54%  main.main
+         0     0% 98.92%     1.20MB  0.54%  runtime.main
+         0     0% 98.92%   220.67MB 99.04%  testing.(*B).run1.func1
+         0     0% 98.92%   220.67MB 99.04%  testing.(*B).runN
+         0     0% 98.92%     1.20MB  0.54%  testing.(*M).Run
+         0     0% 98.92%     1.14MB  0.51%  testing.(*M).before
+         0     0% 98.92%     1.13MB   0.5%  testing/internal/testdeps.TestDeps.StartCPUProfile

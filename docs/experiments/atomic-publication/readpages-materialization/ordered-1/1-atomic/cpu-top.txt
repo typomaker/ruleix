@@ -1,0 +1,43 @@
+File: atomic.test
+Type: cpu
+Time: 2026-12-04 03:51:13 MSK
+Duration: 2.53s, Total samples = 2.12s (83.87%)
+Showing nodes accounting for 2.04s, 96.23% of 2.12s total
+Dropped 21 nodes (cum <= 0.01s)
+Showing top 35 nodes out of 47
+      flat  flat%   sum%        cum   cum%
+     0.61s 28.77% 28.77%      1.39s 65.57%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+     0.59s 27.83% 56.60%      0.61s 28.77%  github.com/typomaker/ruleix.(*pagedValueReader[go.shape.int]).get
+     0.33s 15.57% 72.17%      0.33s 15.57%  runtime.madvise
+     0.25s 11.79% 83.96%      0.25s 11.79%  runtime.kevent
+     0.12s  5.66% 89.62%      0.12s  5.66%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).nextMany
+     0.03s  1.42% 91.04%      0.03s  1.42%  runtime.markrootSpans
+     0.03s  1.42% 92.45%      0.05s  2.36%  runtime.scanblock
+     0.02s  0.94% 93.40%      0.14s  6.60%  github.com/RoaringBitmap/roaring/v2.(*manyIntIterator).NextMany
+     0.02s  0.94% 94.34%      0.03s  1.42%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).walk
+     0.02s  0.94% 95.28%      0.02s  0.94%  runtime.spanOf (inline)
+     0.01s  0.47% 95.75%      0.02s  0.94%  gcWriteBarrier
+     0.01s  0.47% 96.23%      0.08s  3.77%  runtime.gcDrain
+         0     0% 96.23%      0.02s  0.94%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).ManyIterator (inline)
+         0     0% 96.23%      1.43s 67.45%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).Search (inline)
+         0     0% 96.23%      1.42s 66.98%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+         0     0% 96.23%      1.43s 67.45%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchBatch
+         0     0% 96.23%      1.42s 66.98%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).searchSingle
+         0     0% 96.23%      0.03s  1.42%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).addMatches
+         0     0% 96.23%      0.03s  1.42%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix_test.key int; github.com/typomaker/ruleix_test.lower int; github.com/typomaker/ruleix_test.upper int },go.shape.int]).search
+         0     0% 96.23%      1.43s 67.45%  github.com/typomaker/ruleix_test.BenchmarkSyncPublicSearch.func1.1
+         0     0% 96.23%      0.33s 15.57%  runtime.(*mheap).alloc.func1
+         0     0% 96.23%      0.33s 15.57%  runtime.(*mheap).allocSpan
+         0     0% 96.23%      0.02s  0.94%  runtime.(*sweepLocked).sweep
+         0     0% 96.23%      0.03s  1.42%  runtime.bgsweep
+         0     0% 96.23%      0.02s  0.94%  runtime.deductAssistCredit
+         0     0% 96.23%      0.02s  0.94%  runtime.findObject
+         0     0% 96.23%      0.02s  0.94%  runtime.gcAssistAlloc
+         0     0% 96.23%      0.02s  0.94%  runtime.gcAssistAlloc.func2
+         0     0% 96.23%      0.02s  0.94%  runtime.gcAssistAlloc1
+         0     0% 96.23%      0.08s  3.77%  runtime.gcBgMarkWorker
+         0     0% 96.23%      0.08s  3.77%  runtime.gcBgMarkWorker.func2
+         0     0% 96.23%      0.08s  3.77%  runtime.gcDrainMarkWorkerFractional (inline)
+         0     0% 96.23%      0.02s  0.94%  runtime.gcDrainN
+         0     0% 96.23%      0.04s  1.89%  runtime.gcMarkTermination.func3
+         0     0% 96.23%      0.21s  9.91%  runtime.gcStart.func4

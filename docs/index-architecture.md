@@ -319,3 +319,10 @@ candidate. Publication freezes after handle installation; unchanged canonical
 bindings and classes retain their record pages. Production-shaped Search,
 allocation, memory and reclamation gates remain open.
 The independent [single-wide cache experiment](single-wide-search.md) is parked.
+
+The immutable ID view can attach a compact directory of pointers to frozen
+256-value pages at publication. Materialization validates the bitmap maximum
+once before indexing fixed arrays; writer edits invalidate only its own directory.
+Full pages share data; a short final page may copy at most 255 values. Sparse
+vectors retain checked zero-default lookup. See the [pilot](atomic-publication-pilot.md)
+for the measured cost that motivated this currently unaccepted mitigation.

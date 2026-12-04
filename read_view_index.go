@@ -24,7 +24,7 @@ func (ix *Index[C, ID]) captureReadView() *Index[C, ID] {
 	cloner := &ruleReadCloner[C]{}
 	return &Index[C, ID]{
 		root: cloner.clone(ix.root), observedRoot: cloner.clone(ix.observedRoot),
-		rootMetrics: ix.rootMetrics, nodes: ix.nodes, values: ix.values.freeze(),
+		rootMetrics: ix.rootMetrics, nodes: ix.nodes, values: ix.values.freezeForReads(),
 		exclusions:         cloner.cloneExclusions(ix.exclusions),
 		observedExclusions: cloner.cloneExclusions(ix.observedExclusions),
 		localInspectors:    cloneInspectorBindings(ix.localInspectors), readOwner: ix.searchOwner(),

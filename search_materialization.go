@@ -148,7 +148,7 @@ func appendBitmapAllMatches[ID comparable](
 		if excluded != nil {
 			bits.AndNot(excluded)
 		}
-		result = appendBitmapValues(bits, values, result)
+		result = appendPoolBitmapValues(bits, values, result, pool)
 		pool.put(bits)
 		return result
 	}
@@ -160,7 +160,7 @@ func appendBitmapAllMatches[ID comparable](
 	if excluded != nil {
 		bits.AndNot(excluded)
 	}
-	result = appendBitmapValues(bits, values, result)
+	result = appendPoolBitmapValues(bits, values, result, pool)
 	return result
 }
 
@@ -170,6 +170,9 @@ func appendBitmapAllMatches[ID comparable](
 const manyIteratorCardinalityThreshold = 4 << 10
 
 func appendBitmapValues[ID comparable](bits *roaring.Bitmap, values versionedVector[ID], result []ID) []ID {
+	if values.readPages != nil && !bits.IsEmpty() && uint64(bits.Maximum()) < values.frozen.length {
+		return appendReadPageValues(bits, values.readPages, result)
+	}
 	reader := values.reader()
 	if bits.GetCardinality() < manyIteratorCardinalityThreshold {
 		bits.Iterate(func(id uint32) bool {
