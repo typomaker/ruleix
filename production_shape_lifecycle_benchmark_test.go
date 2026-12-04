@@ -28,10 +28,10 @@ import (
 func BenchmarkProductionShapeLossySearch(b *testing.B) {
 	constraints, ids := productionBenchmarkData()
 	var inspector ruleix.Inspector
-	_, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](ruleix.Inspect(
+	_, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](ruleix.Inspect(
 		&inspector,
 		ruleix.Lossy(productionBenchmarkSchema(), ruleix.MemoryLimit(^uint64(0))),
-	)), zipFixture(constraints, ids))
+	)).Build(ruleix.Zip(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -40,9 +40,9 @@ func BenchmarkProductionShapeLossySearch(b *testing.B) {
 		b.Fatal("exact production memory usage is unavailable")
 	}
 	budget := exactBytes / 2
-	index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		ruleix.Lossy(productionBenchmarkSchema(), ruleix.MemoryLimit(budget)),
-	), zipFixture(constraints, ids))
+	).Build(ruleix.Zip(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -141,7 +141,7 @@ func BenchmarkProductionShapeLocalAfterSequentialBuilds(b *testing.B) {
 	built := 0
 	for _, generation := range [...]int{1, 2, 4, 8, 16, 32, 64} {
 		for built < generation {
-			next, err := buildFixture(builder, zipFixture(constraints, ids))
+			next, err := builder.Build(ruleix.Zip(constraints, ids))
 			if err != nil {
 				b.Fatal(err)
 			}
@@ -191,9 +191,9 @@ func BenchmarkProductionShapeLocalAfterSequentialBuilds(b *testing.B) {
 //	go test -run '^$' -bench '^BenchmarkProductionShapeExactCacheEntryHit/' -benchmem -benchtime=1s -count=7 .
 func BenchmarkProductionShapeExactCacheEntryHit(b *testing.B) {
 	constraints, ids := productionBenchmarkData()
-	index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkSchema(),
-	), zipFixture(constraints, ids))
+	).Build(ruleix.Zip(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}
@@ -234,9 +234,9 @@ func BenchmarkProductionShapeExactCacheEntryHit(b *testing.B) {
 //	go test -run '^$' -bench '^BenchmarkProductionShapeLocalClose$' -benchmem -benchtime=1s -count=5 .
 func BenchmarkProductionShapeLocalClose(b *testing.B) {
 	constraints, ids := productionBenchmarkData()
-	index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkSchema(),
-	), zipFixture(constraints, ids))
+	).Build(ruleix.Zip(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}

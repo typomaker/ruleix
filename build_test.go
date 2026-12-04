@@ -18,27 +18,27 @@ func buildSchema() ruleix.Rule[buildConstraint] {
 	return ruleix.CompareBy(ruleix.GetterFromPointer(func(v buildConstraint) *int { return &v.value }), ruleix.GetterFromPointer(func(v buildConstraint) *ruleix.Operator { return v.operator }), func(a, b int) int { return a - b })
 }
 
-func TestUpsertRejectsDifferentLengths(t *testing.T) {
-	ix, err := ruleix.New[int, string](ruleix.Include(func(v int) (int, bool) { return v, true })).Build()
-	require.NoError(t, err)
-	require.Error(t, ix.Upsert([]string{"one"}, [][]int{{1}, {2}}))
+func TestZipPanicsForDifferentLengths(t *testing.T) {
+	require.PanicsWithValue(t, "ruleix: cannot zip 2 constraints with 1 IDs", func() {
+		ruleix.Zip([]int{1, 2}, []string{"one"})
+	})
 }
 
 func TestBuilderCreatesIndependentIndexes(t *testing.T) {
 	builder := ruleix.New[buildConstraint, string](buildSchema())
 
-	firstEntries := zipFixture(
+	firstEntries := ruleix.Zip(
 		[]buildConstraint{{value: 10, operator: ptr(ruleix.OperatorGTE)}},
 		[]string{"first"},
 	)
-	first, err := buildFixture(builder, firstEntries)
+	first, err := builder.Build(firstEntries)
 	require.NoError(t, err)
 
-	secondEntries := zipFixture(
+	secondEntries := ruleix.Zip(
 		[]buildConstraint{{value: 20, operator: ptr(ruleix.OperatorGTE)}},
 		[]string{"second"},
 	)
-	second, err := buildFixture(builder, secondEntries)
+	second, err := builder.Build(secondEntries)
 	require.NoError(t, err)
 
 	var got []string
@@ -58,18 +58,18 @@ func TestSchemaBuildsIndependentIndexes(t *testing.T) {
 		buildSchema(),
 	)
 
-	firstEntries := zipFixture(
+	firstEntries := ruleix.Zip(
 		[]buildConstraint{{value: 10, operator: ptr(ruleix.OperatorEQ)}},
 		[]string{"first"},
 	)
-	first, err := buildFixture(ruleix.New[buildConstraint, string](schema), firstEntries)
+	first, err := ruleix.New[buildConstraint, string](schema).Build(firstEntries)
 	require.NoError(t, err)
 
-	secondEntries := zipFixture(
+	secondEntries := ruleix.Zip(
 		[]buildConstraint{{value: 20, operator: ptr(ruleix.OperatorEQ)}},
 		[]string{"second"},
 	)
-	second, err := buildFixture(ruleix.New[buildConstraint, string](schema), secondEntries)
+	second, err := ruleix.New[buildConstraint, string](schema).Build(secondEntries)
 	require.NoError(t, err)
 
 	var got []string
@@ -88,8 +88,8 @@ func TestSchemaBuildsIndependentIndexes(t *testing.T) {
 }
 
 func TestBuiltIndexSupportsConcurrentSearch(t *testing.T) {
-	entries := zipFixture([]buildConstraint{{value: 10, operator: ptr(ruleix.OperatorGTE)}}, []int{1})
-	ix, err := buildFixture(ruleix.New[buildConstraint, int](buildSchema()), entries)
+	entries := ruleix.Zip([]buildConstraint{{value: 10, operator: ptr(ruleix.OperatorGTE)}}, []int{1})
+	ix, err := ruleix.New[buildConstraint, int](buildSchema()).Build(entries)
 	require.NoError(t, err)
 
 	var wg sync.WaitGroup
@@ -108,7 +108,7 @@ func TestBuiltIndexSupportsConcurrentSearch(t *testing.T) {
 	wg.Wait()
 }
 
-func TestGroupedFixtureAssignsStableIDs(t *testing.T) {
+func TestBuildConsumesInputOnceAndAssignsStableIDs(t *testing.T) {
 	schema := ruleix.Include(func(v int) (int, bool) { return v, true })
 	consumed := 0
 	entries := func(yield func(int, string) bool) {
@@ -123,50 +123,36 @@ func TestGroupedFixtureAssignsStableIDs(t *testing.T) {
 		}
 	}
 
-	index, err := buildFixture(ruleix.New[int, string](schema), entries)
+	index, err := ruleix.New[int, string](schema).Build(entries)
 	require.NoError(t, err)
-	require.Equal(t, 3, consumed, "fixture must consume the input exactly once")
+	require.Equal(t, 3, consumed, "Build must consume the input exactly once")
 
 	var got []string
 	index.SearchOne(30, &got)
 	require.Equal(t, []string{"first"}, got, "Build must preserve assigned internal IDs")
 }
 
-func TestUpsertExtractsConstraintDataBeforeReturning(t *testing.T) {
+func TestBuildDoesNotRetainConstraintsUntilInputIsConsumed(t *testing.T) {
 	type mutableConstraint struct{ value int }
 	get := func(v *mutableConstraint) (int, bool) { return v.value, true }
-	ix, err := ruleix.New[*mutableConstraint, int](ruleix.Lossy(ruleix.Include(get), ruleix.MemoryLimit(1<<20))).Build()
-	require.NoError(t, err)
 	reused := &mutableConstraint{}
-	for value := 1; value <= 3; value++ {
-		reused.value = value
-		require.NoError(t, ix.Upsert([]int{value}, [][]*mutableConstraint{{reused}}))
+	entries := func(yield func(*mutableConstraint, int) bool) {
+		for value := 1; value <= 3; value++ {
+			reused.value = value
+			if !yield(reused, value) {
+				return
+			}
+		}
 	}
+
+	index, err := ruleix.New[*mutableConstraint, int](
+		ruleix.Lossy(ruleix.Include(get), ruleix.MemoryLimit(1<<20)),
+	).Build(entries)
+	require.NoError(t, err)
+
 	for value := 1; value <= 3; value++ {
 		var got []int
-		ix.SearchOne(&mutableConstraint{value: value}, &got)
+		index.SearchOne(&mutableConstraint{value: value}, &got)
 		require.Equal(t, []int{value}, got)
-	}
-}
-
-func TestConcurrentEmptyBuildsAreIndependent(t *testing.T) {
-	builder := ruleix.New[int, int](ruleix.Include(func(v int) (int, bool) { return v, true }))
-	indexes := make([]*ruleix.Index[int, int], 8)
-	var wg sync.WaitGroup
-	for n := range indexes {
-		wg.Add(1)
-		go func(n int) {
-			defer wg.Done()
-			ix, err := builder.Build()
-			require.NoError(t, err)
-			require.NoError(t, ix.Upsert([]int{n}, [][]int{{n}}))
-			indexes[n] = ix
-		}(n)
-	}
-	wg.Wait()
-	for n, ix := range indexes {
-		found := make([][]int, 1)
-		ix.Search([]int{n}, found)
-		require.Equal(t, []int{n}, found[0])
 	}
 }

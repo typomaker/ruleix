@@ -23,7 +23,7 @@ func TestShortBatchUsesProvedSourceForEveryCondition(t *testing.T) {
 		rows = append(rows, batchShortValue{1, i, true})
 		ids = append(ids, i)
 	}
-	index, err := buildFixture(New[batchShortValue, int](batchShortSchema()), zipFixture(rows, ids))
+	index, err := New[batchShortValue, int](batchShortSchema()).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	conditions := make([]batchShortValue, 15)
 	for i := range conditions {
@@ -53,9 +53,7 @@ func TestShortBatchUsesProvedSourceForEveryCondition(t *testing.T) {
 	}
 	// A sampled root must keep its observed kernel, regardless of the proof.
 	var inspector Inspector
-	observed, err := buildFixture(
-		New[batchShortValue, int](Inspect(&inspector, batchShortSchema())),
-		zipFixture(rows, ids))
+	observed, err := New[batchShortValue, int](Inspect(&inspector, batchShortSchema())).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	observed.localTelemetry.Store(63)
 	var work batchWork
@@ -74,7 +72,7 @@ func TestShortBatchProofRejectsUnboundedAndWildcardSources(t *testing.T) {
 				ids = append(ids, len(ids))
 			}
 		}
-		index, err := buildFixture(New[batchShortValue, int](batchShortSchema()), zipFixture(rows, ids))
+		index, err := New[batchShortValue, int](batchShortSchema()).Build(Zip(rows, ids))
 		require.NoError(t, err)
 		values := []batchShortValue{{2, 3, true}, {4, 5, true}, {6, 7, true}, {8, 9, true}, {10, 11, true}}
 		var work batchWork
@@ -94,7 +92,7 @@ func TestShortBatchProofRejectsUnboundedAndWildcardSources(t *testing.T) {
 
 func TestShortBatchProofIsOwnedByPublishedBuild(t *testing.T) {
 	builder := New[batchShortValue, int](batchShortSchema())
-	first, err := buildFixture(builder, zipFixture([]batchShortValue{{1, 1, true}, {2, 2, true}}, []int{7, 8}))
+	first, err := builder.Build(Zip([]batchShortValue{{1, 1, true}, {2, 2, true}}, []int{7, 8}))
 	require.NoError(t, err)
 	var rows []batchShortValue
 	var ids []int
@@ -104,7 +102,7 @@ func TestShortBatchProofIsOwnedByPublishedBuild(t *testing.T) {
 			ids = append(ids, len(ids))
 		}
 	}
-	second, err := buildFixture(builder, zipFixture(rows, ids))
+	second, err := builder.Build(Zip(rows, ids))
 	require.NoError(t, err)
 	values := []batchShortValue{{1, 1, true}, {1, 1, true}, {1, 1, true}, {2, 2, true}, {2, 2, true}}
 	oldFound, newFound := make([][]int, 5), make([][]int, 5)
@@ -122,7 +120,7 @@ func TestShortBatchWildcardCannotProveCapacity(t *testing.T) {
 		rows[i] = batchShortValue{i, 0, i != 0}
 		ids[i] = i
 	}
-	index, err := buildFixture(New[batchShortValue, int](batchShortSchema()), zipFixture(rows, ids))
+	index, err := New[batchShortValue, int](batchShortSchema()).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	values := make([]batchShortValue, 5)
 	for i := range values {
@@ -143,7 +141,7 @@ func TestShortBatchEmptyProofRequiresEveryOffer(t *testing.T) {
 		rows = append(rows, batchShortValue{1, i, true})
 		ids = append(ids, i)
 	}
-	index, err := buildFixture(New[batchShortValue, int](batchShortSchema()), zipFixture(rows, ids))
+	index, err := New[batchShortValue, int](batchShortSchema()).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	modes := []string{"all-other-empty", "first-other-empty", "all-anchor-empty", "first-anchor-empty", "missing-field"}
 	for _, mode := range modes {
@@ -179,7 +177,7 @@ func TestShortBatchConcurrentEmptyAndMatchingCalls(t *testing.T) {
 		rows[i] = batchShortValue{1, i, true}
 		ids[i] = i
 	}
-	index, err := buildFixture(New[batchShortValue, int](batchShortSchema()), zipFixture(rows, ids))
+	index, err := New[batchShortValue, int](batchShortSchema()).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	errors := make(chan bool, 8)
 	var workers sync.WaitGroup

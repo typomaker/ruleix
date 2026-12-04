@@ -1,6 +1,0 @@
---- a/search_batch.go
-+++ b/search_batch.go
-@@ -69,0 +70,3 @@
-+	if len(conditions) == 1 && strategy == batchTyped && work == nil && ix.directEquality != nil {
-+		return ix.searchDirectEquality(conditions[0], &found[0])
-+	}

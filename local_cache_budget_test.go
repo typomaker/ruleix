@@ -33,7 +33,7 @@ func TestLocalAllResultCacheMatchesExactQueryBeforeChildLookup(t *testing.T) {
 		}
 		ids[id] = id
 	}
-	index, err := buildFixture(New[constraint, int](schema), zipFixture(constraints, ids))
+	index, err := New[constraint, int](schema).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	local := index.TestLocal()
 	t.Cleanup(local.Close)

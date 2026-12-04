@@ -121,12 +121,11 @@ func (r *allRule[T]) collectBuildStatistics(stats []nodeBuildStatistics) {
 		child.collectBuildStatistics(stats)
 	}
 }
-func (r *allRule[T]) prepareSearch() { r.prepareSearchWith(nil) }
-func (r *allRule[T]) prepareSearchWith(prepared *bitmapSearchPreparation) {
+func (r *allRule[T]) prepareSearch() {
 	r.queryKeyProviders = r.queryKeyProviders[:0]
 	hasQueryKeyGroup := false
 	for _, child := range r.children {
-		prepareRuleSearchWith(child, prepared)
+		prepareRuleSearch(child)
 		if _, ok := child.(localQueryKeyProviderGroup[T]); ok {
 			hasQueryKeyGroup = true
 		}

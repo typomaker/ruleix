@@ -24,10 +24,10 @@ func verifyLossySuperset[T any, ID comparable](
 	requireLossy bool,
 ) {
 	t.Helper()
-	exact, err := buildFixture(New[T, ID](exactRule), zipFixture(constraints, ids))
+	exact, err := New[T, ID](exactRule).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	var inspector Inspector
-	approximate, err := buildFixture(New[T, ID](Inspect(&inspector, lossyRule)), zipFixture(constraints, ids))
+	approximate, err := New[T, ID](Inspect(&inspector, lossyRule)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	if requireLossy {
 		require.Equal(
@@ -187,12 +187,12 @@ func TestLossyEqualityNeverDropsExactMatches(t *testing.T) {
 		ids[i] = i
 	}
 	constraints[0].present = false
-	exact, err := buildFixture(New[lossyConstraint, int](Include(get)), zipFixture(constraints, ids))
+	exact, err := New[lossyConstraint, int](Include(get)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	var inspector Inspector
-	approximate, err := buildFixture(New[lossyConstraint, int](
+	approximate, err := New[lossyConstraint, int](
 		Inspect(&inspector, Lossy(Include(get), MemoryLimit(5000))),
-	), zipFixture(constraints, ids))
+	).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	for i := 0; i < len(constraints); i += 37 {
 		var want, got []int
@@ -214,13 +214,11 @@ func TestLossyOrderedNeverDropsExactMatches(t *testing.T) {
 		ids[i] = i
 	}
 	constraints[0].present = false
-	exact, err := buildFixture(
-		New[lossyConstraint, int](GreaterOrEqual(get, cmp.Compare[int64])),
-		zipFixture(constraints, ids))
+	exact, err := New[lossyConstraint, int](GreaterOrEqual(get, cmp.Compare[int64])).Build(Zip(constraints, ids))
 	require.NoError(t, err)
-	approximate, err := buildFixture(New[lossyConstraint, int](
+	approximate, err := New[lossyConstraint, int](
 		Lossy(GreaterOrEqual(get, cmp.Compare[int64]), MemoryLimit(5000)),
-	), zipFixture(constraints, ids))
+	).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	for q := int64(-1100); q <= 1100; q += 53 {
 		query := lossyConstraint{minimum: q, present: true}

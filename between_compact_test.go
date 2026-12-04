@@ -52,7 +52,7 @@ func TestBetweenCompactionKeepsSharedSingletons(t *testing.T) {
 			cmp.Compare[int],
 		)
 	}
-	index, err := buildFixture(New[betweenIDFixture, int](All(makeRule(), makeRule())), zipFixture(stored, ids))
+	index, err := New[betweenIDFixture, int](All(makeRule(), makeRule())).Build(Zip(stored, ids))
 	if err != nil {
 		t.Fatal(err)
 	}

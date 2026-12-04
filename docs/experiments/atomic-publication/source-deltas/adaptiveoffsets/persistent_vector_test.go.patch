@@ -1,6 +1,0 @@
---- a/persistent_vector_test.go
-+++ b/persistent_vector_test.go
-@@ -57 +57,2 @@
--	require.Same(t, first.page(1), second.page(1))
-+	require.NotSame(t, first.page(1), second.page(1), "copied directory owns its inline headers")
-+	require.Same(t, &first.page(1).items[0], &second.page(1).items[0], "untouched data stays shared")

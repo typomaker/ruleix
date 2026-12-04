@@ -39,8 +39,8 @@ func Example_multiColumnRules() {
 	}
 	ids := []string{"gold-de", "all-de", "global"}
 
-	entries := zipFixture(constraints, ids)
-	index, err := buildFixture(ruleix.New[targetingConstraint, string](schema), entries)
+	entries := ruleix.Zip(constraints, ids)
+	index, err := ruleix.New[targetingConstraint, string](schema).Build(entries)
 	if err != nil {
 		panic(err)
 	}
@@ -68,7 +68,7 @@ func ExampleIndex_Search() {
 	}
 	pointer := func(value int) *int { return &value }
 
-	entries := zipFixture(
+	entries := ruleix.Zip(
 		[]constraint{
 			{},
 			{store: pointer(10)},
@@ -77,10 +77,10 @@ func ExampleIndex_Search() {
 		},
 		[]string{"global", "store", "region-20", "region-30"},
 	)
-	index, err := buildFixture(ruleix.New[constraint, string](ruleix.All(
+	index, err := ruleix.New[constraint, string](ruleix.All(
 		ruleix.Include(ruleix.GetterFromPointer(func(c constraint) *int { return c.store })),
 		ruleix.Include(ruleix.GetterFromPointer(func(c constraint) *int { return c.region })),
-	)), entries)
+	)).Build(entries)
 	if err != nil {
 		panic(err)
 	}

@@ -1,9 +1,0 @@
---- a/search_batch.go
-+++ b/search_batch.go
-@@ -69,0 +70,6 @@
-+	if len(conditions) == 1 && strategy == batchTyped && work == nil &&
-+		ix.rootMetrics == nil && ix.localInspectors == nil && len(ix.exclusions) == 0 {
-+		if matched, supported := ix.searchDirectEquality(conditions[0], &found[0]); supported {
-+			return matched
-+		}
-+	}

@@ -18,7 +18,6 @@ const equalityArrayLimit = 32
 // representation sorted for binary duplicate checks and Roaring conversion.
 type equalitySet struct {
 	single uint32
-	handle postingHandle
 	small  []uint32
 	bits   *roaring.Bitmap
 	source physicalSourceID
@@ -27,12 +26,102 @@ type equalitySet struct {
 
 func newEqualitySet(id uint32) *equalitySet { return &equalitySet{single: id} }
 
+type equalityIndex[V comparable] struct {
+	offsets map[V]uint32
+	sets    []equalitySet
+	keys    [3]V
+	count   uint8
+	hint    int
+}
+
+func newEqualityIndex[V comparable](capacity int) equalityIndex[V] {
+	return equalityIndex[V]{sets: make([]equalitySet, 0, capacity), hint: capacity}
+}
+
+func (i *equalityIndex[V]) get(value V) *equalitySet {
+	if i.offsets == nil {
+		for index := range int(i.count) {
+			if i.keys[index] == value {
+				return &i.sets[index]
+			}
+		}
+		return nil
+	}
+	offset, ok := i.offsets[value]
+	if !ok {
+		return nil
+	}
+	return &i.sets[offset]
+}
+
+func (i *equalityIndex[V]) add(value V, id uint32) {
+	if set := i.get(value); set != nil {
+		set.add(id)
+		return
+	}
+	if i.offsets == nil && i.count < uint8(len(i.keys)) {
+		i.keys[i.count] = value
+		i.count++
+		i.sets = append(i.sets, equalitySet{single: id})
+		return
+	}
+	if i.offsets == nil {
+		capacity := i.hint
+		if capacity < len(i.keys)+1 {
+			capacity = len(i.keys) + 1
+		}
+		i.offsets = make(map[V]uint32, capacity)
+		for index := range int(i.count) {
+			i.offsets[i.keys[index]] = uint32(index)
+		}
+	}
+	i.sets = append(i.sets, equalitySet{single: id})
+	i.offsets[value] = uint32(len(i.sets) - 1)
+}
+
+func (i *equalityIndex[V]) addBitmap(value V, id uint32) {
+	if set := i.get(value); set != nil {
+		if set.bits == nil {
+			bits := roaring.New()
+			set.addTo(bits)
+			set.bits, set.small = bits, nil
+		}
+		set.bits.Add(id)
+		return
+	}
+	i.addSet(value, &equalitySet{bits: roaring.BitmapOf(id)})
+}
+
+// addSet publishes a complete posting under an already transformed key.
+// Collisions merge into the same equalitySet, just like repeated exact keys.
+func (i *equalityIndex[V]) addSet(value V, incoming *equalitySet) {
+	if set := i.get(value); set != nil {
+		incoming.addToSet(set)
+		return
+	}
+	if i.offsets == nil && i.count < uint8(len(i.keys)) {
+		i.keys[i.count] = value
+		i.count++
+		i.sets = append(i.sets, incoming.clone())
+		return
+	}
+	if i.offsets == nil {
+		capacity := max(i.hint, len(i.keys)+1)
+		i.offsets = make(map[V]uint32, capacity)
+		for index := range int(i.count) {
+			i.offsets[i.keys[index]] = uint32(index)
+		}
+	}
+	i.sets = append(i.sets, incoming.clone())
+	i.offsets[value] = uint32(len(i.sets) - 1)
+}
+
 func (s *equalitySet) clone() equalitySet {
 	clone := *s
 	clone.source, clone.class = 0, 0
 	clone.small = slices.Clone(s.small)
 	if s.bits != nil {
-		clone.bits = snapshotPosting(s.bits)
+		clone.bits = s.bits.Clone()
 	}
 	return clone
 }
@@ -40,12 +129,12 @@ func (s *equalitySet) clone() equalitySet {
 func (i *equalityIndex[V]) visit(visit func(V, *equalitySet)) {
 	if i.offsets == nil {
 		for index := range int(i.count) {
-			visit(i.keys[index], i.sets.at(uint32(index)))
+			visit(i.keys[index], &i.sets[index])
 		}
 		return
 	}
-	for key, offset := range i.offsets.all() {
-		visit(key, i.sets.at(offset))
+	for key, offset := range i.offsets {
+		visit(key, &i.sets[offset])
 	}
 }
 
@@ -154,28 +243,30 @@ func (s *equalitySet) contains(id uint32) bool {
 	return s.single == id
 }
 
-func (s *equalitySet) internBitmaps(interner *bitmapInterner, ready ...bool) {
+func (s *equalitySet) prepareSearch() {
 	if s.bits != nil {
-		s.source = interner.internSource(&s.bits, ready...)
+		prepareBitmapForSearch(s.bits)
+	}
+}
+func (s *equalitySet) internBitmaps(interner *bitmapInterner) {
+	if s.bits != nil {
+		s.source = interner.internSource(&s.bits)
 	}
 }
 
 type eqRule[T any, V comparable, K comparable] struct {
-	nodeID           nodeID
-	universeReady    bool
-	wildcardPrepared bool
-	get              Getter[T, V]
-	wildcard         *roaring.Bitmap
-	wildcardSource   physicalSourceID
-	wildcardClass    uint32
-	codec            equalityCodec[V]
-	quantizer        equalityQuantizer
-	encode           func(V, equalityQuantizer) K
-	coarsen          func(K, equalityQuantizer) K
-	less             func(K, K) bool
-	firstGeneration  func(*eqRule[T, V, K]) (uint64, Rule[T], bool)
-	values           equalityIndex[K]
-	universeCount    uint64
+	nodeID          nodeID
+	get             Getter[T, V]
+	wildcard        *roaring.Bitmap
+	wildcardSource  physicalSourceID
+	wildcardClass   uint32
+	codec           equalityCodec[V]
+	quantizer       equalityQuantizer
+	encode          func(V, equalityQuantizer) K
+	coarsen         func(K, equalityQuantizer) K
+	less            func(K, K) bool
+	firstGeneration func(*eqRule[T, V, K]) (uint64, Rule[T], bool)
+	values          equalityIndex[K]
 }
 
 func (r *eqRule[T, V, K]) runtimeNodeID() nodeID { return r.nodeID }
@@ -204,11 +295,8 @@ func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics)
 }
 func (*eqRule[T, V, K]) validate(T) error { return nil }
 func (r *eqRule[T, V, K]) insert(v T, id uint32) {
-	r.universeReady = false
 	value, ok := r.get(v)
 	if !ok {
-		r.wildcardPrepared = false
-		r.wildcardSource, r.wildcardClass = 0, 0
 		r.wildcard.Add(id)
 		return
 	}
@@ -290,12 +378,9 @@ func (r *eqRule[T, V, K]) addMatches(value optionalValue[V], dst *roaring.Bitmap
 }
 func (r *eqRule[T, V, K]) sharedWildcard() *roaring.Bitmap { return r.wildcard }
 func (r *eqRule[T, V, K]) equalityUniverseCardinality() uint64 {
-	if r.universeReady {
-		return r.universeCount
-	}
 	total := r.wildcard.GetCardinality()
-	for i := range r.values.sets.indices() {
-		total += r.values.sets.at(uint32(i)).cardinality()
+	for i := range r.values.sets {
+		total += r.values.sets[i].cardinality()
 	}
 	return total
 }
@@ -327,8 +412,8 @@ func (r *eqRule[T, V, K]) concreteMatchSet(value T) *equalitySet {
 }
 func (r *eqRule[T, V, K]) visitEqualityResultBitmaps(visit func(*roaring.Bitmap)) {
 	visit(r.wildcard)
-	for i := range r.values.sets.indices() {
-		if bits := r.values.sets.get(uint32(i)).bits; bits != nil {
+	for i := range r.values.sets {
+		if bits := r.values.sets[i].bits; bits != nil {
 			visit(bits)
 		}
 	}
@@ -371,10 +456,41 @@ func (r *eqRule[T, V, K]) intersectConcreteMatches(v T, dst *roaring.Bitmap, poo
 func (*eqRule[T, V, K]) exclude(T, *roaring.Bitmap, *bitmapPool) {}
 func (r *eqRule[T, V, K]) optimize(total uint64) Rule[T] {
 	if r.wildcard.GetCardinality() == total {
-		return newMatchAllRule[T](r.wildcard, r.wildcardPrepared)
+		return newMatchAllRule[T](r.wildcard)
 	}
 	return r
 }
 func (r *eqRule[T, V, K]) collectBuildStatistics(stats []nodeBuildStatistics) {
-	stats[r.nodeID].equalityValues = r.values.sets.Len()
+	stats[r.nodeID].equalityValues = len(r.values.sets)
+}
+func (r *eqRule[T, V, K]) prepareSearch() {
+	prepareBitmapForSearch(r.wildcard)
+	for i := range r.values.sets {
+		r.values.sets[i].prepareSearch()
+	}
+}
+func (r *eqRule[T, V, K]) internBitmaps(interner *bitmapInterner) {
+	r.wildcardSource = interner.internSource(&r.wildcard)
+	for i := range r.values.sets {
+		r.values.sets[i].internBitmaps(interner)
+	}
+}
+func (r *eqRule[T, V, K]) equalitySourceCount() int { return 1 + len(r.values.sets) }
+func (r *eqRule[T, V, K]) visitEqualitySources(visit func(equalitySourcePair)) {
+	visit(equalitySourcePair{wildcard: r.wildcardSource})
+	for i := range r.values.sets {
+		set := r.values.sets[i]
+		if set.source != 0 {
+			visit(equalitySourcePair{wildcard: r.wildcardSource, posting: set.source})
+		}
+	}
+}
+func (r *eqRule[T, V, K]) assignEqualityClasses(classes map[equalitySourcePair]uint32) {
+	r.wildcardClass = classes[equalitySourcePair{wildcard: r.wildcardSource}]
+	for i := range r.values.sets {
+		set := &r.values.sets[i]
+		if set.source != 0 {
+			set.class = classes[equalitySourcePair{wildcard: r.wildcardSource, posting: set.source}]
+		}
+	}
 }

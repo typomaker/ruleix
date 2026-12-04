@@ -1,9 +1,0 @@
---- a/versioned_vector.go
-+++ b/versioned_vector.go
-@@ -24,0 +25,2 @@
-+
-+// at borrows read-only storage; writers use mutable or set.
-@@ -25,0 +28,3 @@
-+	if v.readPages != nil && uint64(index) < v.frozen.length {
-+		return &v.readPages[index>>vectorPageBits][uint8(index)]
-+	}

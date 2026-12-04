@@ -7,9 +7,8 @@ import (
 )
 
 func TestSearchReportsNewMatches(t *testing.T) {
-	index, err := buildFixture(
-		New[batchShortValue, int](batchShortSchema()),
-		zipFixture([]batchShortValue{{1, 1, true}, {2, 2, true}}, []int{11, 22}))
+	index, err := New[batchShortValue, int](batchShortSchema()).Build(
+		Zip([]batchShortValue{{1, 1, true}, {2, 2, true}}, []int{11, 22}))
 	require.NoError(t, err)
 	for _, length := range []int{0, 1, 5, 8, 15, 16, 100, 129, 300} {
 		for _, position := range []string{"none", "first", "last", "all"} {

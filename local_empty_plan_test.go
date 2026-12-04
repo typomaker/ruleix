@@ -12,7 +12,7 @@ func TestLocalEmptyPlanTransitions(t *testing.T) {
 		Include(func(v query) (int, bool) { return v.left, true }),
 		Include(func(v query) (int, bool) { return v.right, true }),
 	)
-	index, err := buildFixture(New[query, int](schema), zipFixture([]query{{1, 2}, {2, 1}}, []int{10, 20}))
+	index, err := New[query, int](schema).Build(Zip([]query{{1, 2}, {2, 1}}, []int{10, 20}))
 	require.NoError(t, err)
 	root, ok := index.root.(*allRule[query])
 	require.True(t, ok)

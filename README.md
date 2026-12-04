@@ -14,7 +14,7 @@ WHERE (store_id = $1 OR store_id IS NULL)
 ```
 
 In a stored rule, a missing value acts as a wildcard. Ruleix compiles these
-rules into a mutable index and combines precomputed candidate sets instead
+rules into an immutable index and combines precomputed candidate sets instead
 of scanning every rule for every query.
 
 ## Features
@@ -23,7 +23,7 @@ of scanning every rule for every query.
 - Equality, exclusion, ordered, interval, and stored-operator filters.
 - Conjunctions with `All`, including direct access to nested fields.
 - Unique results in first-insertion order.
-- Concurrent search and in-place updates without rebuilding the complete index.
+- Immutable indexes that support concurrent searches.
 - Batch search with one internally managed cache context per request.
 - Memory-bounded conservative indexes through `Lossy`.
 - Opt-in build and sampled runtime diagnostics through `Inspect`.
@@ -74,15 +74,12 @@ func main() {
 	}
 	ids := []string{"de-orders-over-100", "all-de", "global"}
 
-	index, err := ruleix.New[Constraint, string](schema).Build()
+	index, err := ruleix.New[Constraint, string](schema).Build(
+		ruleix.Zip(constraints, ids),
+	)
 	if err != nil {
 		panic(err)
 	}
-
- batches := make([][]Constraint, len(constraints))
- for i, constraint := range constraints { batches[i] = []Constraint{constraint} }
- if err := index.Upsert(ids, batches); err != nil { panic(err) }
- if err := index.Sync(); err != nil { panic(err) }
 
 	minimum150 := 150
 	query := Constraint{Country: &countryDE, MinimumTotal: &minimum150}
@@ -128,35 +125,24 @@ operator is ignored; the operator belongs to each stored constraint.
 
 ## Building an index
 
-`New` returns a reusable schema builder. `Build()` validates the schema and
-creates an independent empty index. Initial population and later updates use
-the same methods:
+`New` returns a reusable builder. `Build` consumes an `iter.Seq2` of constraints
+and external IDs. `Zip` is a convenience for parallel slices and panics when
+their lengths differ.
 
 ```go
-index, err := ruleix.New[Constraint, string](schema).Build()
-if err != nil { return err }
-
-if err := index.Upsert(ids, constraintSets); err != nil { return err }
-if err := index.Sync(); err != nil { return err }
+builder := ruleix.New[Constraint, string](schema)
+index, err := builder.Build(ruleix.Zip(constraints, ids))
 ```
 
-`Upsert(ids, constraintSets)` accepts one complete constraint set per ID. It
-immediately inserts or replaces each ID; an empty or nil set deletes that ID.
-Repeated IDs are processed in order, with the last operation winning. Input
-lengths must match. A failed batch leaves indexed contents unchanged.
+Keep the builder when periodically rebuilding the same schema. Each successful
+call returns an independent immutable index; earlier indexes remain valid. Do
+not call `Build` concurrently on the same builder without external
+synchronization. A failed build does not publish partial state or prevent a
+later build.
 
-Every nonempty entry is marked with the next synchronization generation.
-`Sync()` removes all IDs not upserted since the preceding synchronization and
-advances that generation. Calling `Sync()` twice without intervening upserts
-clears the index. Do not call it after an incomplete or failed source read.
-Already applied updates and explicit deletions remain visible after a source
-failure; there is no whole-cycle rollback.
-
-Concurrent `Upsert`, `Sync`, and `Search` calls are synchronized internally.
-Wait for all loading workers and check their errors before calling `Sync()`.
-An upsert applied after synchronization belongs to the next generation.
-Replacement preserves insertion order; deletion followed by insertion moves an
-ID to the end. See [the complete synchronization contract](docs/incremental-sync.md).
+When the same external ID appears more than once, its constraints are combined
+under that ID. Search returns the ID at most once, ordered by its first
+insertion.
 
 ## Searching
 
@@ -181,8 +167,7 @@ appends at least one match across the batch, and `false` otherwise, including
 empty batches. Existing destination contents do not count. Every condition is
 processed even after a match. Inner destination backing arrays must not overlap.
 
-An `Index` supports concurrent searches and updates with independent outputs.
-One Search call holds a read lock across its complete batch.
+An `Index` is immutable and safe for concurrent calls with independent outputs.
 Each call acquires one private cache context and releases it on return; there is
 no public `Local` lifecycle. Related conditions can share postings and checks.
 See [batch search](docs/search-batch.md) for execution and fallback details and
@@ -207,25 +192,24 @@ bounded := ruleix.Lossy(
 The exact representation is retained when it fits. Under pressure, Ruleix
 selects a coarser conservative representation: search may return false
 positives but never omit an exact match. `MemoryLimit` applies to Ruleix's
-deterministic retained accounting, not transient heap use or process RSS. Upsert
-returns an error when no supported representation can satisfy the limit; Build
-rejects invalid policies and impossible empty representations.
+deterministic retained accounting, not transient heap use or process RSS. Build
+returns an error when no supported representation can satisfy the limit.
 
 See [the Lossy index contract](docs/lossy-index.md) for supported value types,
 nested limits, accounting, and precision behavior.
 
 ## Diagnostics
 
-Wrap a rule with `Inspect` to observe the current indexed representation:
+Wrap a rule with `Inspect` to observe the representation selected by `Build`:
 
 ```go
 var inspector ruleix.Inspector
 observed := ruleix.Inspect(&inspector, bounded)
-index, err := ruleix.New[Constraint, string](observed).Build()
+index, err := ruleix.New[Constraint, string](observed).Build(entries)
 snapshot := inspector.Snapshot()
 ```
 
-Snapshots describe the latest successful operation and low-priority sampled runtime
+Snapshots describe the latest successful build and low-priority sampled runtime
 metrics. They are diagnostics, not exact workload accounting. Shared `Index`
 searches use the plain search tree unless their internal context is sampled. See the
 [inspection API contract](docs/inspect-api.md) for availability and sampling

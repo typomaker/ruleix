@@ -86,15 +86,14 @@ func BenchmarkLossyAllSelectiveOrderedPlanning(b *testing.B) {
 
 func TestLossyPolicyValidation(t *testing.T) {
 	get := func(v lossyConstraint) (string, bool) { return v.name, true }
-	empty := zipFixture([]lossyConstraint{}, []int{})
-	_, err := buildFixture(New[lossyConstraint, int](Lossy(Include(get))), empty)
+	empty := Zip([]lossyConstraint{}, []int{})
+	_, err := New[lossyConstraint, int](Lossy(Include(get))).Build(empty)
 	require.Error(t, err)
 	require.Contains(t, err.Error(), "MemoryLimit")
-	_, err = buildFixture(New[lossyConstraint, int](Lossy(Include(get), MemoryLimit(1), MemoryLimit(2))), empty)
+	_, err = New[lossyConstraint, int](Lossy(Include(get), MemoryLimit(1), MemoryLimit(2))).Build(empty)
 	require.Error(t, err)
 	require.Contains(t, err.Error(), "exactly one")
-	_, err = buildFixture(
-		New[lossyConstraint, int](Lossy(All(Lossy(Include(get), MemoryLimit(100))), MemoryLimit(100))), empty)
+	_, err = New[lossyConstraint, int](Lossy(All(Lossy(Include(get), MemoryLimit(100))), MemoryLimit(100))).Build(empty)
 	require.NoError(t, err)
 }
 
@@ -107,9 +106,9 @@ func TestNestedLossyPoliciesRespectInnerAndOuterCaps(t *testing.T) {
 		ids[i] = i
 	}
 	var exact Inspector
-	_, err := buildFixture(New[lossyConstraint, int](
+	_, err := New[lossyConstraint, int](
 		Inspect(&exact, Lossy(Include(get), MemoryLimit(math.MaxUint64))),
-	), zipFixture(constraints, ids))
+	).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	exactUsage, ok := exact.Snapshot().MemoryUsage()
 	require.True(t, ok)
@@ -129,7 +128,7 @@ func TestNestedLossyPoliciesRespectInnerAndOuterCaps(t *testing.T) {
 				Inspect(&inner, Lossy(Include(get), MemoryLimit(tc.inner))),
 				MemoryLimit(tc.outer),
 			))
-			index, err := buildFixture(New[lossyConstraint, int](schema), zipFixture(constraints, ids))
+			index, err := New[lossyConstraint, int](schema).Build(Zip(constraints, ids))
 			require.NoError(t, err)
 			innerUsage, ok := inner.Snapshot().MemoryUsage()
 			require.True(t, ok)
@@ -152,9 +151,9 @@ func TestNestedLossyPoliciesRespectInnerAndOuterCaps(t *testing.T) {
 func TestNestedLossyImpossibleBudgetReportsPolicyPath(t *testing.T) {
 	get := func(v lossyConstraint) (string, bool) { return v.name, v.present }
 	constraints := []lossyConstraint{{name: "one", present: true}}
-	_, err := buildFixture(New[lossyConstraint, int](Lossy(All(
+	_, err := New[lossyConstraint, int](Lossy(All(
 		Lossy(Include(get), MemoryLimit(1)),
-	), MemoryLimit(math.MaxUint64))), zipFixture(constraints, []int{1}))
+	), MemoryLimit(math.MaxUint64))).Build(Zip(constraints, []int{1}))
 	require.Error(t, err)
 	require.Contains(t, err.Error(), "Lossy/child/All[0]")
 	require.Contains(t, err.Error(), "cannot fit")
@@ -170,15 +169,15 @@ func TestLossyAllNeverDropsExactMatches(t *testing.T) {
 		constraints[i] = lossyConstraint{name: fmt.Sprintf("customer-%d", i), minimum: int64(i - 1000), present: true}
 		ids[i] = i
 	}
-	exact, err := buildFixture(New[lossyConstraint, int](
+	exact, err := New[lossyConstraint, int](
 		All(Include(name), GreaterOrEqual(minimum, cmp.Compare[int64])),
-	), zipFixture(constraints, ids))
+	).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	var inspector Inspector
-	approximate, err := buildFixture(New[lossyConstraint, int](Inspect(&inspector, Lossy(
+	approximate, err := New[lossyConstraint, int](Inspect(&inspector, Lossy(
 		All(Include(name), GreaterOrEqual(minimum, cmp.Compare[int64])),
 		MemoryLimit(16000),
-	))), zipFixture(constraints, ids))
+	))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	for i := 0; i < 100; i++ {
 		query := lossyConstraint{name: fmt.Sprintf("customer-%d", i*19), minimum: int64(i*23 - 1000), present: true}
@@ -248,13 +247,13 @@ func TestLossyCompositeProductionValueTypesNeverDropExactMatches(t *testing.T) {
 		),
 	}
 	for ruleIndex, exactRule := range rules {
-		exact, err := buildFixture(New[constraint, int](exactRule), zipFixture(constraints, ids))
+		exact, err := New[constraint, int](exactRule).Build(Zip(constraints, ids))
 		require.NoError(t, err)
 		var inspector Inspector
-		approximate, err := buildFixture(New[constraint, int](Inspect(
+		approximate, err := New[constraint, int](Inspect(
 			&inspector,
 			Lossy(rules[ruleIndex], MemoryLimit(2048)),
-		)), zipFixture(constraints, ids))
+		)).Build(Zip(constraints, ids))
 		require.NoError(t, err)
 		_, modeAvailable := inspector.Snapshot().MemoryUsage()
 		require.True(t, modeAvailable)
@@ -329,10 +328,10 @@ func TestLossyCompareByKeysNeverDropAnyOperatorMatch(t *testing.T) {
 func TestLossyAllRetainsExactChildrenWhenCompositeFits(t *testing.T) {
 	get := func(v lossyConstraint) (string, bool) { return v.name, true }
 	var inspector Inspector
-	_, err := buildFixture(New[lossyConstraint, int](Inspect(&inspector, Lossy(
+	_, err := New[lossyConstraint, int](Inspect(&inspector, Lossy(
 		All(Include(get), Include(get)),
 		MemoryLimit(1<<20),
-	))), zipFixture([]lossyConstraint{{name: "a"}, {name: "b"}}, []int{1, 2}))
+	))).Build(Zip([]lossyConstraint{{name: "a"}, {name: "b"}}, []int{1, 2}))
 	require.NoError(t, err)
 	snapshot := inspector.Snapshot()
 	require.Equal(t, RuleModeExact, snapshot.Mode())
@@ -352,10 +351,10 @@ func TestLossyAllRedistributesBudgetForMinimumViableChildren(t *testing.T) {
 	}
 
 	var inspector Inspector
-	index, err := buildFixture(New[lossyConstraint, int](Inspect(&inspector, Lossy(
+	index, err := New[lossyConstraint, int](Inspect(&inspector, Lossy(
 		All(Include(stable), Include(unique)),
 		MemoryLimit(12000),
-	))), zipFixture(constraints, ids))
+	))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 
 	var matches []int

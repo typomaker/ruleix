@@ -6,15 +6,13 @@ import "github.com/RoaringBitmap/roaring/v2"
 // Compare defines an ordering for values used by ordered filters. It returns a
 // negative number when a < b, zero when a == b, and a positive number when
 // a > b. Compare must define a stable, transitive total order for every value
-// supplied during Upsert and Search. The standard library's cmp.Compare is
+// supplied during Build and Search. The standard library's cmp.Compare is
 // suitable for ordered types.
 type Compare[V any] func(a, b V) int
 
 // Getter returns a value and reports whether it is present. A missing value is
 // interpreted as a wildcard by filters. The boolean keeps zero values distinct
-// from missing values without requiring pointers or heap allocations. Getters
-// may be called repeatedly and concurrently by Search and update preparation;
-// callbacks must synchronize shared mutable state and keep indexed keys stable.
+// from missing values without requiring pointers or heap allocations.
 type Getter[T, V any] func(T) (V, bool)
 
 // GetterFromPointer adapts an old pointer getter during migration. New schemas
@@ -233,7 +231,18 @@ func removeExclusionRules[T any](rule Rule[T], universe *roaring.Bitmap) Rule[T]
 	}
 }
 
-func prepareRuleSearch[T any](rule Rule[T]) { prepareRuleSearchWith(rule, nil) }
+func prepareRuleSearch[T any](rule Rule[T]) {
+	if finalizer, ok := any(rule).(buildFinalizer); ok {
+		finalizer.finalizeBuild()
+	}
+	if observed, ok := rule.(*inspectedRuntimeRule[T]); ok {
+		prepareRuleSearch(observed.child)
+		return
+	}
+	if preparer, ok := rule.(ruleSearchPreparer); ok {
+		preparer.prepareSearch()
+	}
+}
 
 // prepareBitmapForSearch enables cheap sharing of immutable posting-list
 // containers. Clone marks every existing container copy-on-write up front;
@@ -251,10 +260,7 @@ func optimizeRule[T any](rule Rule[T], total uint64) Rule[T] {
 	return rule
 }
 
-type matchAllRule[T any] struct {
-	bits     *roaring.Bitmap
-	prepared bool
-}
+type matchAllRule[T any] struct{ bits *roaring.Bitmap }
 
 func (*matchAllRule[T]) rule()                                                 {}
 func (r *matchAllRule[T]) newState(*nodeIDAllocator, *buildStatistics) Rule[T] { return r }
@@ -269,26 +275,16 @@ func (r *matchAllRule[T]) search(_ T, dst *roaring.Bitmap, _ *bitmapPool)      {
 func (*matchAllRule[T]) exclude(T, *roaring.Bitmap, *bitmapPool)               {}
 func (*matchAllRule[T]) collectBuildStatistics([]nodeBuildStatistics)          {}
 func (*matchAllRule[T]) inspectionStrategy() string                            { return "match-all" }
-func (r *matchAllRule[T]) prepareSearch()                                      { r.prepareSearchWith(nil) }
-func (r *matchAllRule[T]) prepareSearchWith(prepared *bitmapSearchPreparation) {
-	if !r.prepared {
-		prepareBitmapForSearchWith(r.bits, prepared)
-		r.prepared = true
-	}
-}
-func (r *matchAllRule[T]) internBitmaps(interner *bitmapInterner) {
-	interner.intern(&r.bits, r.prepared)
-	r.prepared = true
-}
+func (r *matchAllRule[T]) prepareSearch()                                      { prepareBitmapForSearch(r.bits) }
+func (r *matchAllRule[T]) internBitmaps(interner *bitmapInterner)              { interner.intern(&r.bits) }
 
-func newMatchAllRule[T any](bits *roaring.Bitmap, ready ...bool) Rule[T] {
-	return &matchAllRule[T]{bits: bits, prepared: firstReady(ready)}
+func newMatchAllRule[T any](bits *roaring.Bitmap) Rule[T] {
+	return &matchAllRule[T]{bits: bits}
 }
 
 type nodeID uint32
 
 type nodeIDAllocator struct {
-	mutable    bool
 	repeatedID bool
 	next       nodeID
 	canonical  map[any]any

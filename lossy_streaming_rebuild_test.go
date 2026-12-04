@@ -52,14 +52,14 @@ func TestLossyEqualityStreamingRoundsKeysWithoutDroppingIDs(t *testing.T) {
 	rule.rebuildEqualityNext()
 	require.Equal(t, uint32(16), rule.quantizer.level)
 	seen := roaring.New()
-	for index := range rule.values.sets.indices() {
-		rule.values.sets.at(uint32(index)).addTo(seen)
+	for index := range rule.values.sets {
+		rule.values.sets[index].addTo(seen)
 	}
 	if seen.GetCardinality() != 4 {
 		t.Fatalf("rebuild retained %d IDs, want 4", seen.GetCardinality())
 	}
-	if rule.values.sets.Len() != 2 {
-		t.Fatalf("rebuild produced %d keys, want 2", rule.values.sets.Len())
+	if len(rule.values.sets) != 2 {
+		t.Fatalf("rebuild produced %d keys, want 2", len(rule.values.sets))
 	}
 }
 
@@ -275,7 +275,7 @@ func TestLossyStreamingRechecksBudgetAndDowngradesRemainingExactLeaves(t *testin
 		MemoryLimit(limit),
 	))
 	checkpoints, pressured := 0, 0
-	index, _, err := buildIndexPhysicalAliases(schema, zipFixture(constraints, ids), false, nil, buildOptions{
+	index, _, err := buildIndexPhysicalAliases(schema, Zip(constraints, ids), false, nil, buildOptions{
 		compilePhysicalAliases: true,
 		enableStreaming:        true,
 		observeWorkingUsage: func(usage, target uint64) {

@@ -58,14 +58,14 @@ func TestBuildCanonicalizesRepeatedExactAllChildren(t *testing.T) {
 					for i := range children {
 						children[i] = shared
 					}
-					index, err := buildFixture(New[canonicalConstraint, int](All(children...)), zipFixture(constraints, ids))
+					index, err := New[canonicalConstraint, int](All(children...)).Build(Zip(constraints, ids))
 					require.NoError(t, err)
 					require.Equal(t, 1, index.nodes)
 					_, remainsAll := index.root.(*allRule[canonicalConstraint])
 					require.False(t, remainsAll)
 
 					var want, got []int
-					single, err := buildFixture(New[canonicalConstraint, int](shared), zipFixture(constraints, ids))
+					single, err := New[canonicalConstraint, int](shared).Build(Zip(constraints, ids))
 					require.NoError(t, err)
 					single.SearchOne(constraints[1], &want)
 					index.SearchOne(constraints[1], &got)
@@ -130,9 +130,7 @@ func TestCanonicalOperationIDsNeverAliasIndependentOpaqueRules(t *testing.T) {
 func TestBuildCanonicalizesRepeatedChildrenThroughNestedAll(t *testing.T) {
 	shared := Include(func(v canonicalConstraint) (int, bool) { return v.value, true })
 	constraints, ids := canonicalEntries()
-	index, err := buildFixture(
-		New[canonicalConstraint, int](All(All(shared, shared), shared)),
-		zipFixture(constraints, ids))
+	index, err := New[canonicalConstraint, int](All(All(shared, shared), shared)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	require.Equal(t, 1, index.nodes)
 	_, remainsAll := index.root.(*allRule[canonicalConstraint])
@@ -142,9 +140,7 @@ func TestBuildCanonicalizesRepeatedChildrenThroughNestedAll(t *testing.T) {
 func TestBuildDoesNotCanonicalizeSimilarIndependentRules(t *testing.T) {
 	getter := func(v canonicalConstraint) (int, bool) { return v.value, true }
 	constraints, ids := canonicalEntries()
-	index, err := buildFixture(
-		New[canonicalConstraint, int](All(Include(getter), Include(getter))),
-		zipFixture(constraints, ids))
+	index, err := New[canonicalConstraint, int](All(Include(getter), Include(getter))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	require.Equal(t, 2, index.nodes)
 	require.IsType(t, &allRule[canonicalConstraint]{}, index.root)
@@ -154,10 +150,10 @@ func TestBuildCanonicalizationPreservesSeparateInspectSites(t *testing.T) {
 	shared := Include(func(v canonicalConstraint) (int, bool) { return v.value, true })
 	var first, second Inspector
 	constraints, ids := canonicalEntries()
-	index, err := buildFixture(New[canonicalConstraint, int](All(
+	index, err := New[canonicalConstraint, int](All(
 		Inspect(&first, shared),
 		Inspect(&second, shared),
-	)), zipFixture(constraints, ids))
+	)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	require.Equal(t, 1, index.nodes)
 	require.Equal(t, uint64(len(constraints)), first.Snapshot().EntryCount())

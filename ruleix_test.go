@@ -63,8 +63,8 @@ func buildZip[C any, ID comparable](
 	ids []ID,
 ) *ruleix.Index[C, ID] {
 	t.Helper()
-	entries := zipFixture(constraints, ids)
-	ix, err := buildFixture(ruleix.New[C, ID](schema), entries)
+	entries := ruleix.Zip(constraints, ids)
+	ix, err := ruleix.New[C, ID](schema).Build(entries)
 	require.NoError(t, err)
 	return ix
 }
@@ -199,19 +199,17 @@ func TestCompareByAllOperators(t *testing.T) {
 
 func TestCompareByRejectsInvalidInsertedOperator(t *testing.T) {
 	invalid := ruleix.Operator(255)
-	_, err := buildFixture(
-		ruleix.New[CustomerOrderCount, string](ruleix.CompareBy(ruleix.GetterFromPointer(func(c CustomerOrderCount) *int { return &c.Total }), ruleix.GetterFromPointer(func(c CustomerOrderCount) *ruleix.Operator { return c.Operator }), cmp.Compare[int])),
-		zipFixture([]CustomerOrderCount{{Operator: &invalid, Total: 5}}, []string{"invalid"}))
-	require.EqualError(t, err, "ruleix: ID row 0 constraint 0: ruleix: unsupported operator 255")
+	_, err := ruleix.New[CustomerOrderCount, string](ruleix.CompareBy(ruleix.GetterFromPointer(func(c CustomerOrderCount) *int { return &c.Total }), ruleix.GetterFromPointer(func(c CustomerOrderCount) *ruleix.Operator { return c.Operator }), cmp.Compare[int])).Build(ruleix.Zip([]CustomerOrderCount{{Operator: &invalid, Total: 5}}, []string{"invalid"}))
+	require.EqualError(t, err, "ruleix: entry 0: ruleix: unsupported operator 255")
 }
 
 func TestCompareByRejectsMissingInsertedOperator(t *testing.T) {
-	_, err := buildFixture(ruleix.New[CustomerOrderCount, string](ruleix.CompareBy(
+	_, err := ruleix.New[CustomerOrderCount, string](ruleix.CompareBy(
 		ruleix.GetterFromPointer(func(c CustomerOrderCount) *int { return &c.Total }),
 		ruleix.GetterFromPointer(func(c CustomerOrderCount) *ruleix.Operator { return c.Operator }),
 		cmp.Compare[int],
-	)), zipFixture([]CustomerOrderCount{{Total: 5}}, []string{"missing-operator"}))
-	require.EqualError(t, err, "ruleix: ID row 0 constraint 0: ruleix: CompareBy operator is nil")
+	)).Build(ruleix.Zip([]CustomerOrderCount{{Total: 5}}, []string{"missing-operator"}))
+	require.EqualError(t, err, "ruleix: entry 0: ruleix: CompareBy operator is nil")
 }
 
 func TestBetweenNestedWildcard(t *testing.T) {

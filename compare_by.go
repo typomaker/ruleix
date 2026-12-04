@@ -9,7 +9,7 @@ import (
 
 // CompareBy evaluates the operator stored in each inserted rule against the
 // concrete value supplied to Search. The query-side operator is ignored. A missing
-// stored value is a wildcard and its operator is not validated. Upsert returns
+// stored value is a wildcard and its operator is not validated. Build returns
 // an error when a non-wildcard rule has no operator or an unsupported operator.
 //
 // For example, a stored value with OperatorGTE and value 5 matches a query
@@ -29,22 +29,18 @@ func CompareBy[T any, V any](
 }
 
 type compareByRule[T any, V any] struct {
-	nodeID           nodeID
-	wildcardPrepared bool
-	value            Getter[T, V]
-	operator         Getter[T, Operator]
-	compare          Compare[V]
-	wildcard         *roaring.Bitmap
-	indexes          [5]*orderedIndex[V]
-	hints            [5]orderedBuildStatistics
-	build            *compareByBuildState
-	equalityLookup   orderedEqualityLookup[V]
+	nodeID         nodeID
+	value          Getter[T, V]
+	operator       Getter[T, Operator]
+	compare        Compare[V]
+	wildcard       *roaring.Bitmap
+	indexes        [5]*orderedIndex[V]
+	hints          [5]orderedBuildStatistics
+	build          *compareByBuildState
+	equalityLookup orderedEqualityLookup[V]
 }
 
-type compareByBuildState struct {
-	quantized [5]bool
-	mutable   bool
-}
+type compareByBuildState struct{ quantized [5]bool }
 type orderedEqualityLookup[V any] func(*orderedIndex[V], V) *roaring.Bitmap
 
 type compareByOperatorMetadata struct {
@@ -121,7 +117,7 @@ func (r *compareByRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatist
 		compare:        r.compare,
 		wildcard:       roaring.New(),
 		hints:          hints.node(id).compareBy,
-		build:          &compareByBuildState{mutable: ids.mutable},
+		build:          &compareByBuildState{},
 		equalityLookup: exactOrderedEquality[V],
 	}
 }
@@ -141,7 +137,6 @@ func (r *compareByRule[T, V]) validate(v T) error {
 func (r *compareByRule[T, V]) insert(v T, id uint32) {
 	value, ok := r.value(v)
 	if !ok {
-		r.wildcardPrepared = false
 		r.wildcard.Add(id)
 		return
 	}
@@ -167,11 +162,7 @@ func (r *compareByRule[T, V]) equalityBits(value V) *roaring.Bitmap {
 	return lookup(index, value)
 }
 
-func (r *compareByRule[T, V]) finalizeBuild() {
-	if r.build == nil || !r.build.mutable {
-		r.build = nil
-	}
-}
+func (r *compareByRule[T, V]) finalizeBuild() { r.build = nil }
 func (r *compareByRule[T, V]) each(v T, visit func(*roaring.Bitmap)) {
 	value, ok := r.value(v)
 	visit(r.wildcard)
@@ -323,7 +314,7 @@ func (r *compareByRule[T, V]) filterCandidates(v T, dst *roaring.Bitmap, _ *bitm
 func (*compareByRule[T, V]) exclude(T, *roaring.Bitmap, *bitmapPool) {}
 func (r *compareByRule[T, V]) optimize(total uint64) Rule[T] {
 	if r.wildcard.GetCardinality() == total {
-		return newMatchAllRule[T](r.wildcard, r.wildcardPrepared)
+		return newMatchAllRule[T](r.wildcard)
 	}
 	return r
 }
@@ -334,22 +325,17 @@ func (r *compareByRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics
 		}
 	}
 }
-func (r *compareByRule[T, V]) prepareSearch() { r.prepareSearchWith(nil) }
-func (r *compareByRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
-	if !r.wildcardPrepared {
-		prepareBitmapForSearchWith(r.wildcard, prepared)
-		r.wildcardPrepared = true
-	}
+func (r *compareByRule[T, V]) prepareSearch() {
+	prepareBitmapForSearch(r.wildcard)
 	for _, index := range r.indexes {
 		if index != nil {
-			index.prepareSearchWith(prepared)
-			index.prepareRangeSearchWith(prepared)
+			index.prepareSearch()
+			index.prepareRangeSearch()
 		}
 	}
 }
 func (r *compareByRule[T, V]) internBitmaps(interner *bitmapInterner) {
-	interner.intern(&r.wildcard, r.wildcardPrepared)
-	r.wildcardPrepared = true
+	interner.intern(&r.wildcard)
 	for _, index := range r.indexes {
 		if index != nil {
 			index.internBitmaps(interner)

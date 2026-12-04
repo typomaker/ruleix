@@ -1,7 +1,0 @@
---- a/index_mutation.go
-+++ b/index_mutation.go
-@@ -228 +228,3 @@
--		ix.values.set(entry.slot, id)
-+		if !ix.stableIDs || ix.values.get(entry.slot) != id {
-+			ix.values.set(entry.slot, id)
-+		}

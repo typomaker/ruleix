@@ -20,11 +20,6 @@ type orderedIndex[V any] struct {
 	routing            orderedRouting
 	buildAccounting    orderedBuildAccounting
 	accountingValid    bool
-	metadataPrepared   bool
-	rangesPrepared     bool
-	bitmapsPrepared    bool
-	headersShared      bool
-	singletons         map[*orderedItem[V]][]uint32
 }
 
 type orderedBuildAccounting struct {
@@ -84,50 +79,27 @@ func (i *orderedIndex[V]) buildStatistics() orderedBuildStatistics {
 	}
 	return statistics
 }
-func (i *orderedIndex[V]) prepareSearch() { i.prepareSearchWith(nil) }
-func (i *orderedIndex[V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
-	if prepared == nil || !prepared.reuse || !i.metadataPrepared {
-		i.prepareRouting()
-		i.blockPrefix = make([]uint64, len(i.blocks)+1)
-		for bi, block := range i.blocks {
-			i.blockPrefix[bi+1] = i.blockPrefix[bi] + block.bits.GetCardinality()
-		}
-		i.metadataPrepared = true
-	}
-	privateBlocks := false
+func (i *orderedIndex[V]) prepareSearch() {
+	i.prepareRouting()
+	i.blockPrefix = make([]uint64, len(i.blocks)+1)
 	for blockIndex := range i.blocks {
 		block := &i.blocks[blockIndex]
-		// Rebinding an aggregate must not write an old read view's header.
-		if len(block.items) == 1 && block.bits != block.items[0].bits {
-			i.detachBlockHeaders(&privateBlocks)
-			block = &i.blocks[blockIndex]
+		i.blockPrefix[blockIndex+1] = i.blockPrefix[blockIndex] + block.bits.GetCardinality()
+		// A one-value block's aggregate is identical to its only posting list.
+		// Share the immutable bitmap instead of retaining two copies after Build.
+		if len(block.items) == 1 {
 			block.bits = block.items[0].bits
 		}
-		if i.bitmapsPrepared {
-			continue
-		}
-		prepareBitmapForSearchWith(block.bits, prepared)
+		prepareBitmapForSearch(block.bits)
 		for _, item := range block.items {
-			if item.bits != nil && item.bits != block.bits {
-				prepareBitmapForSearchWith(item.bits, prepared)
+			if item.bits != block.bits {
+				prepareBitmapForSearch(item.bits)
 			}
 		}
 	}
-	i.bitmapsPrepared = true
 }
 
-func (i *orderedIndex[V]) prepareRangeSearch() { i.prepareRangeSearchWith(nil) }
-func (i *orderedIndex[V]) prepareRangeSearchWith(prepared *bitmapSearchPreparation) {
-	if prepared != nil && prepared.reuse && i.rangesPrepared {
-		// Runtime interning may rebind equal payloads after detached preparation.
-		// Keep the legacy accounting invalidation without rebuilding the ranges.
-		if len(i.rangeBlocks) != 0 {
-			i.accountingValid = false
-		}
-		return
-	}
-	i.rangesPrepared = true
-	i.rangeBlocks = nil
+func (i *orderedIndex[V]) prepareRangeSearch() {
 	if len(i.blocks) < orderedRangeBlockSize*2 {
 		return
 	}
@@ -258,12 +230,20 @@ func (i *orderedIndex[V]) estimateCardinality(value V, ascending, inclusive bool
 	}
 	return n
 }
+func (i *orderedIndex[V]) internBitmaps(interner *bitmapInterner) {
+	for blockIndex := range i.blocks {
+		block := &i.blocks[blockIndex]
+		interner.intern(&block.bits)
+		for _, item := range block.items {
+			interner.intern(&item.bits)
+		}
+	}
+}
 func (i *orderedIndex[V]) insert(value V, id uint32) {
 	i.insertWithDuplicateCheck(value, id, false)
 }
 
 func (i *orderedIndex[V]) insertWithDuplicateCheck(value V, id uint32, repeatedID bool) {
-	i.bitmapsPrepared = false
 	i.accountingValid = false
 	if len(i.blocks) != 0 {
 		blockIndex := i.blockFor(value)
@@ -286,7 +266,7 @@ func (i *orderedIndex[V]) insertWithDuplicateCheck(value V, id uint32, repeatedI
 func (i *orderedIndex[V]) detachSharedBlockAggregates() {
 	for block := range i.blocks {
 		if len(i.blocks[block].items) == 1 && i.blocks[block].bits == i.blocks[block].items[0].bits {
-			i.blocks[block].bits = snapshotPosting(i.blocks[block].bits)
+			i.blocks[block].bits = i.blocks[block].bits.Clone()
 		}
 	}
 }
@@ -302,7 +282,6 @@ func (i *orderedIndex[V]) insertOrdered(value V, id uint32, dir direction, quant
 // outward-rounded boundary. Search publication still uses the ordinary
 // ordered blocks, aggregates and routing built by prepareSearch.
 func (i *orderedIndex[V]) insertPosting(value V, bits *roaring.Bitmap) {
-	i.bitmapsPrepared = false
 	if bits == nil {
 		return
 	}
@@ -328,13 +307,10 @@ func (i *orderedIndex[V]) insertPosting(value V, bits *roaring.Bitmap) {
 }
 
 func (i *orderedIndex[V]) cloneBuild() orderedIndex[V] {
-	if len(i.singletons) != 0 {
-		return i.cloneCompactBuild()
-	}
 	clone := newOrderedIndex(i.compare)
 	for _, block := range i.blocks {
 		for _, item := range block.items {
-			clone.insertPosting(item.value, snapshotPosting(item.bits))
+			clone.insertPosting(item.value, item.bits.Clone())
 		}
 	}
 	return clone

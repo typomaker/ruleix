@@ -75,11 +75,11 @@ func TestNestedLossyPolicyShapesRespectEveryLocalCap(t *testing.T) {
 	name, minimum, maximum, _ := nestedLossyGetters()
 
 	var probe [3]Inspector
-	_, err := buildFixture(New[nestedLossyConstraint, int](Lossy(All(
+	_, err := New[nestedLossyConstraint, int](Lossy(All(
 		Inspect(&probe[0], Include(name)),
 		Inspect(&probe[1], GreaterOrEqual(minimum, cmp.Compare[int64])),
 		Inspect(&probe[2], LessOrEqual(maximum, cmp.Compare[int64])),
-	), MemoryLimit(math.MaxUint64))), zipFixture(constraints, ids))
+	), MemoryLimit(math.MaxUint64))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	exact := [3]uint64{}
 	for i := range probe {
@@ -146,7 +146,7 @@ func TestNestedLossyPolicyShapesRespectEveryLocalCap(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			var leaves [3]Inspector
 			var outer Inspector
-			_, err := buildFixture(New[nestedLossyConstraint, int](tc.build(&leaves, &outer)), zipFixture(constraints, ids))
+			_, err := New[nestedLossyConstraint, int](tc.build(&leaves, &outer)).Build(Zip(constraints, ids))
 			require.NoError(t, err)
 			outerSnapshot := snapshotNestedLossy(t, outer)
 			require.LessOrEqual(t, outerSnapshot.usage, tc.outer)
@@ -169,8 +169,8 @@ func TestInspectReportsAncestorConstrainedLossyLimit(t *testing.T) {
 	name, _, _, _ := nestedLossyGetters()
 
 	var exact Inspector
-	_, err := buildFixture(New[nestedLossyConstraint, int](Inspect(&exact,
-		Lossy(Include(name), MemoryLimit(math.MaxUint64)))), zipFixture(constraints, ids))
+	_, err := New[nestedLossyConstraint, int](Inspect(&exact,
+		Lossy(Include(name), MemoryLimit(math.MaxUint64)))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	exactUsage := snapshotNestedLossy(t, exact).usage
 
@@ -180,7 +180,7 @@ func TestInspectReportsAncestorConstrainedLossyLimit(t *testing.T) {
 	rule := Inspect(&outer, Lossy(
 		Inspect(&inner, Lossy(Include(name), MemoryLimit(innerLimit))),
 		MemoryLimit(outerLimit)))
-	_, err = buildFixture(New[nestedLossyConstraint, int](rule), zipFixture(constraints, ids))
+	_, err = New[nestedLossyConstraint, int](rule).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 
 	innerSnapshot := snapshotNestedLossy(t, inner)
@@ -209,13 +209,13 @@ func TestNestedLossyRandomizedSupersetAndDeterministicDiagnostics(t *testing.T) 
 			name, minimum, maximum, threshold := nestedLossyGetters()
 			exactRule := All(Include(name), GreaterOrEqual(minimum, cmp.Compare[int64]),
 				LessOrEqual(maximum, cmp.Compare[int64]), Greater(threshold, cmp.Compare[int64]))
-			exactIndex, err := buildFixture(New[nestedLossyConstraint, int](exactRule), zipFixture(constraints, ids))
+			exactIndex, err := New[nestedLossyConstraint, int](exactRule).Build(Zip(constraints, ids))
 			require.NoError(t, err)
 
 			var probe Inspector
-			_, err = buildFixture(New[nestedLossyConstraint, int](
+			_, err = New[nestedLossyConstraint, int](
 				Inspect(&probe, Lossy(exactRule, MemoryLimit(math.MaxUint64))),
-			), zipFixture(constraints, ids))
+			).Build(Zip(constraints, ids))
 			require.NoError(t, err)
 			exactUsage := snapshotNestedLossy(t, probe).usage
 			limit := exactUsage
@@ -232,7 +232,7 @@ func TestNestedLossyRandomizedSupersetAndDeterministicDiagnostics(t *testing.T) 
 					Inspect(&leaves[2], LessOrEqual(maximum, cmp.Compare[int64]))), MemoryLimit(exactUsage)))
 				rule := Inspect(&outer, Lossy(All(middleRule,
 					Inspect(&leaves[3], Greater(threshold, cmp.Compare[int64]))), MemoryLimit(limit)))
-				approximate, err := buildFixture(New[nestedLossyConstraint, int](rule), zipFixture(constraints, ids))
+				approximate, err := New[nestedLossyConstraint, int](rule).Build(Zip(constraints, ids))
 				require.NoError(t, err)
 				current := make([]nestedLossySnapshot, 0, 7)
 				for i := range leaves {

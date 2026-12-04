@@ -20,11 +20,11 @@ func TestLossyTimeTerminalPressureNeverDropsExactMatches(t *testing.T) {
 		ids[index] = index
 	}
 
-	exact, err := buildFixture(New[constraint, int](GreaterOrEqual(get, time.Time.Compare)), zipFixture(constraints, ids))
+	exact, err := New[constraint, int](GreaterOrEqual(get, time.Time.Compare)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
-	approximate, err := buildFixture(New[constraint, int](
+	approximate, err := New[constraint, int](
 		Lossy(GreaterOrEqual(get, time.Time.Compare), MemoryLimit(2048)),
-	), zipFixture(constraints, ids))
+	).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 
 	for _, day := range []int{-1, 0, 127, 255, 511, 512} {

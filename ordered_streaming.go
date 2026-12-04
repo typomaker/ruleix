@@ -31,15 +31,12 @@ func (r *orderedRule[T, V]) prepareStreamingNext() (uint64, func(), bool) {
 	next := rebuildSelectedOrderedBoundaryInto(
 		&r.index, r.dir, selected, r.takeRebuildBlocks(),
 	)
-	previousShared := r.index.headersShared
 	details := (&orderedRule[T, V]{index: next, wildcard: r.wildcard}).
 		refreshedStreamingDetails(inspectionDetails{})
 	return details.MemoryUsageBytes, func() {
 		previous := r.index.blocks
 		r.index = next
-		if !previousShared {
-			r.rebuildBlocks = recycleOrderedBlocks(previous)
-		}
+		r.rebuildBlocks = recycleOrderedBlocks(previous)
 		r.markBuildQuantized()
 	}, true
 }
@@ -56,8 +53,8 @@ func (r *orderedRule[T, V]) prepareStreamingFirstGeneration() (uint64, Rule[T], 
 	}
 	candidate := &orderedRule[T, V]{
 		nodeID: r.nodeID, get: r.get, compare: r.compare, dir: r.dir, inclusive: r.inclusive,
-		wildcard: r.wildcard, wildcardPrepared: r.wildcardPrepared, index: newOrderedIndex(r.compare),
-		build: &orderedRuleBuildState{quantized: true, mutable: r.build != nil && r.build.mutable},
+		wildcard: r.wildcard, index: newOrderedIndex(r.compare),
+		build: &orderedRuleBuildState{quantized: true},
 	}
 	candidate.index = rebuildOrderedBoundaries(&r.index, r.dir)
 	details := candidate.refreshedStreamingDetails(inspectionDetails{})

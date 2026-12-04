@@ -12,7 +12,7 @@ func (local *localContext[C, ID]) close() {
 		return
 	}
 	local.requireOpen()
-	index := local.index.searchOwner()
+	index := local.index
 	local.pool.resetLocal()
 	if local.observed {
 		index.observedLocals.Put(local.pool)
@@ -39,13 +39,13 @@ func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
 	if pool.observeRuntime && ix.rootMetrics != nil {
 		if root, ok := root.(*allRule[C]); ok {
 			metrics := pool.rootInspectorObserver(ix.rootMetrics)
-			searchAllMatches(root, ix.borrowValues(), pool, exclusions, value, dst, ix.rootMetrics)
+			searchAllMatches(root, ix.values, pool, exclusions, value, dst, ix.rootMetrics)
 			metrics.observeCardinality(uint64(len(*dst) - before))
 			return len(*dst) != before
 		}
 	}
 	if all, ok := root.(*allRule[C]); ok {
-		searchAllMatches(all, ix.borrowValues(), pool, exclusions, value, dst, nil)
+		searchAllMatches(all, ix.values, pool, exclusions, value, dst, nil)
 		return len(*dst) != before
 	}
 	bits := pool.get()
@@ -57,7 +57,7 @@ func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
 		bits.AndNot(excluded)
 		pool.put(excluded)
 	}
-	*dst = appendPoolBitmapValues(bits, ix.borrowValues(), *dst, pool)
+	*dst = appendBitmapValues(bits, ix.values, *dst)
 	if pool.observeRuntime && ix.rootMetrics != nil {
 		pool.rootInspectorObserver(ix.rootMetrics).observeCardinality(uint64(len(*dst) - before))
 	}
@@ -67,7 +67,7 @@ func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
 //nolint:gocognit // The specialized execution branches avoid allocations in hot paths.
 func searchAllMatches[C any, ID comparable](
 	root *allRule[C],
-	values *searchValues[ID],
+	values []ID,
 	pool *bitmapPool,
 	exclusions []exclusionRule[C],
 	value C,
@@ -78,7 +78,7 @@ func searchAllMatches[C any, ID comparable](
 	if len(exclusions) == 0 {
 		if cached := root.loadLocalQueryResult(pool, value); cached != nil {
 			for _, id := range cached.ids {
-				result = append(result, values.get(id))
+				result = append(result, values[id])
 			}
 			*dst = result
 			return
@@ -142,13 +142,6 @@ func searchAllMatches[C any, ID comparable](
 		}
 		rankedChildren = root.deduplicateEqualityClasses(value, rankedChildren, checked)
 	}
-	// A cold estimated operand can cost more to materialize than acquiring a
-	// broader ready posting and filtering it. Reuse the existing complete-plan
-	// cost model for an unobserved one-query request; batches retain cache reuse.
-	if pool.singleQuery && len(rankedChildren) > 1 && rankedChildren[0].bits == nil {
-		first := root.selectInitialBitmapSource(rankedChildren)
-		rankedChildren[0], rankedChildren[first] = rankedChildren[first], rankedChildren[0]
-	}
 	initiallyBroad := rankedChildren[0].card > allCandidateScanLimit
 	var candidates *roaring.Bitmap
 	var cachedResult *localAllResult
@@ -180,7 +173,7 @@ func searchAllMatches[C any, ID comparable](
 		if candidates != nil || cachedResult != nil {
 			if cachedResult != nil && excluded == nil {
 				for _, id := range cachedResult.ids {
-					result = append(result, values.get(id))
+					result = append(result, values[id])
 				}
 			} else {
 				if cachedResult != nil {
@@ -190,7 +183,7 @@ func searchAllMatches[C any, ID comparable](
 				if excluded != nil {
 					candidates.AndNot(excluded)
 				}
-				result = appendPoolBitmapValues(candidates, values, result, pool)
+				result = appendBitmapValues(candidates, values, result)
 			}
 			if candidates != nil {
 				pool.put(candidates)

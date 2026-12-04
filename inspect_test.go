@@ -53,10 +53,10 @@ func TestInspectReportsAllRangePruning(t *testing.T) {
 	}
 
 	var inspector Inspector
-	index, err := buildFixture(New[constraint, int](Inspect(&inspector, All(
+	index, err := New[constraint, int](Inspect(&inspector, All(
 		Include(func(v constraint) (int, bool) { return v.left, true }),
 		Include(func(v constraint) (int, bool) { return v.right, true }),
-	))), zipFixture(constraints, ids))
+	))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 
 	var matches []int
@@ -80,11 +80,11 @@ func TestInspectReportsAdaptiveEmptyBeforeLaterAllRangePruning(t *testing.T) {
 	}
 
 	var inspector Inspector
-	index, err := buildFixture(New[constraint, int](Inspect(&inspector, All(
+	index, err := New[constraint, int](Inspect(&inspector, All(
 		Include(func(v constraint) (int, bool) { return v.first, true }),
 		Include(func(v constraint) (int, bool) { return v.second, true }),
 		Include(func(v constraint) (int, bool) { return v.third, true }),
-	))), zipFixture(constraints, ids))
+	))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 
 	var matches []int
@@ -97,10 +97,10 @@ func TestInspectReportsAdaptiveEmptyBeforeLaterAllRangePruning(t *testing.T) {
 func TestInspectDoesNotEnableLocalRangePruning(t *testing.T) {
 	type constraint struct{ first, second int }
 	var inspector Inspector
-	index, err := buildFixture(New[constraint, int](Inspect(&inspector, All(
+	index, err := New[constraint, int](Inspect(&inspector, All(
 		Include(func(v constraint) (int, bool) { return v.first, true }),
 		Include(func(v constraint) (int, bool) { return v.second, true }),
-	))), zipFixture(
+	))).Build(Zip(
 		[]constraint{
 			{first: 1, second: 10}, {first: 1, second: 11},
 			{first: 2, second: 20}, {first: 2, second: 21},
@@ -142,9 +142,9 @@ func TestInspectIsTransparentAndReportsCompiledStrategy(t *testing.T) {
 	constraints := []inspectConstraint{{country: "DE", tier: "gold"}, {country: "DE"}, {tier: "silver"}}
 	ids := []string{"first", "second", "third"}
 
-	inspectedIndex, err := buildFixture(inspected, zipFixture(constraints, ids))
+	inspectedIndex, err := inspected.Build(Zip(constraints, ids))
 	require.NoError(t, err)
-	plainIndex, err := buildFixture(plain, zipFixture(constraints, ids))
+	plainIndex, err := plain.Build(Zip(constraints, ids))
 	require.NoError(t, err)
 
 	for _, query := range []inspectConstraint{{country: "DE", tier: "gold"}, {country: "US", tier: "silver"}, {}} {
@@ -183,10 +183,10 @@ func TestInspectReportsCommonEqualityStrategy(t *testing.T) {
 				ids[i] = i
 			}
 
-			_, err := buildFixture(New[inspectConstraint, int](Inspect(
+			_, err := New[inspectConstraint, int](Inspect(
 				&inspector,
 				Include(func(v inspectConstraint) (string, bool) { return v.country, true }),
-			)), zipFixture(constraints, ids))
+			)).Build(Zip(constraints, ids))
 			require.NoError(t, err)
 			require.Equal(t, RuleModeExact, inspector.Snapshot().Mode())
 			require.Equal(t, tt.strategy, inspector.Snapshot().Strategy())
@@ -204,18 +204,18 @@ func TestInspectLifecycleTracksLatestSuccessfulBuild(t *testing.T) {
 	))
 	require.False(t, inspector.Snapshot().Bound())
 
-	_, err := buildFixture(builder, zipFixture([]inspectConstraint{{country: "DE"}}, []string{"one"}))
+	_, err := builder.Build(Zip([]inspectConstraint{{country: "DE"}}, []string{"one"}))
 	require.NoError(t, err)
 	require.True(t, inspector.Snapshot().Bound())
 	require.Equal(t, uint64(1), inspector.Snapshot().EntryCount())
 	first := inspector.Snapshot()
 
-	_, err = buildFixture(builder, nil)
+	_, err = builder.Build(nil)
 	require.EqualError(t, err, "ruleix: nil entry sequence")
 	require.Equal(t, uint64(1), inspector.Snapshot().EntryCount())
 
 	constraints := []inspectConstraint{{country: "DE"}, {country: "US"}}
-	_, err = buildFixture(builder, zipFixture(constraints, []string{"one", "two"}))
+	_, err = builder.Build(Zip(constraints, []string{"one", "two"}))
 	require.NoError(t, err)
 	require.Equal(t, uint64(2), inspector.Snapshot().EntryCount())
 	require.Equal(t, uint64(1), first.EntryCount(), "a captured snapshot remains on its build generation")
@@ -223,10 +223,10 @@ func TestInspectLifecycleTracksLatestSuccessfulBuild(t *testing.T) {
 
 func TestInspectReportsCumulativeLocalCacheMetrics(t *testing.T) {
 	var inspector Inspector
-	index, err := buildFixture(New[inspectConstraint, string](Inspect(
+	index, err := New[inspectConstraint, string](Inspect(
 		&inspector,
 		Include(func(v inspectConstraint) (string, bool) { return v.country, true }),
-	)), zipFixture(
+	)).Build(Zip(
 		[]inspectConstraint{{country: "DE"}, {country: "US"}, {country: "FR"}},
 		[]string{"one", "two", "three"},
 	))
@@ -254,10 +254,10 @@ func TestInspectReportsCumulativeLocalCacheMetrics(t *testing.T) {
 
 func TestInspectSamplesTelemetryWithoutInstrumentingOrdinarySearches(t *testing.T) {
 	var inspector Inspector
-	index, err := buildFixture(New[inspectConstraint, string](Inspect(
+	index, err := New[inspectConstraint, string](Inspect(
 		&inspector,
 		Include(func(v inspectConstraint) (string, bool) { return v.country, true }),
-	)), zipFixture([]inspectConstraint{{country: "DE"}}, []string{"one"}))
+	)).Build(Zip([]inspectConstraint{{country: "DE"}}, []string{"one"}))
 	require.NoError(t, err)
 
 	var dst []string
@@ -281,11 +281,11 @@ func TestInspectSamplesTelemetryWithoutInstrumentingOrdinarySearches(t *testing.
 func TestInspectKeepsRetiredCacheExpansionCounterAtZero(t *testing.T) {
 	type interval struct{ from, until int }
 	var inspector Inspector
-	index, err := buildFixture(New[interval, int](Inspect(&inspector, Between(
+	index, err := New[interval, int](Inspect(&inspector, Between(
 		func(v interval) (int, bool) { return v.from, true },
 		func(v interval) (int, bool) { return v.until, true },
 		cmp.Compare[int],
-	))), zipFixture(
+	))).Build(Zip(
 		[]interval{{from: 0, until: 100}},
 		[]int{1},
 	))
@@ -331,7 +331,7 @@ func TestInspectRejectsOneInspectorOnMultipleRules(t *testing.T) {
 		inspected,
 		inspected,
 	)
-	_, err := buildFixture(New[inspectConstraint, string](schema), zipFixture([]inspectConstraint{{}}, []string{"one"}))
+	_, err := New[inspectConstraint, string](schema).Build(Zip([]inspectConstraint{{}}, []string{"one"}))
 	require.EqualError(t, err, "ruleix: one Inspector cannot inspect multiple rules")
 	require.False(t, inspector.Snapshot().Bound())
 }
@@ -362,7 +362,7 @@ func TestInspectMethodsAreSafeDuringRepeatedBuilds(t *testing.T) {
 		}
 	}()
 	for size := 1; size <= 10; size++ {
-		_, err := buildFixture(builder, func(yield func(inspectConstraint, string) bool) {
+		_, err := builder.Build(func(yield func(inspectConstraint, string) bool) {
 			for i := range size {
 				yield(inspectConstraint{country: fmt.Sprint(i)}, fmt.Sprint(i))
 				yield(inspectConstraint{country: fmt.Sprint(i)}, fmt.Sprint(i))
@@ -387,10 +387,10 @@ func TestInspectReportsLossyRepresentationStatistics(t *testing.T) {
 	constraints[0].present = false
 
 	var inspector Inspector
-	_, err := buildFixture(New[lossyConstraint, int](Inspect(
+	_, err := New[lossyConstraint, int](Inspect(
 		&inspector,
 		Lossy(Include(get), MemoryLimit(5000)),
-	)), zipFixture(constraints, ids))
+	)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 
 	snapshot := inspector.Snapshot()
@@ -403,8 +403,9 @@ func TestInspectReportsLossyRepresentationStatistics(t *testing.T) {
 	items, ok := snapshot.ItemCount()
 	require.True(t, ok)
 	require.Equal(t, uint64(2000), items)
-	_, ok = snapshot.DistinctValueCount()
-	require.False(t, ok, "mutable lossy state does not retain original exact keys")
+	distinct, ok := snapshot.DistinctValueCount()
+	require.True(t, ok)
+	require.Equal(t, uint64(1999), distinct)
 	granularity, ok := snapshot.Granularity()
 	require.True(t, ok)
 	require.NotZero(t, granularity)
@@ -415,10 +416,10 @@ func TestInspectReportsLossyRepresentationStatistics(t *testing.T) {
 func TestInspectReportsExactSelectionWithinLossyBudget(t *testing.T) {
 	get := func(v inspectConstraint) (string, bool) { return v.country, v.country != "" }
 	var inspector Inspector
-	_, err := buildFixture(New[inspectConstraint, string](Lossy(
+	_, err := New[inspectConstraint, string](Lossy(
 		Inspect(&inspector, Include(get)),
 		MemoryLimit(1000),
-	)), zipFixture(
+	)).Build(Zip(
 		[]inspectConstraint{{country: "DE"}, {country: "US"}, {}},
 		[]string{"one", "two", "three"},
 	))
@@ -453,10 +454,10 @@ func TestInspectReportsLossyOrderedStatistics(t *testing.T) {
 	constraints[0].present = false
 
 	var inspector Inspector
-	_, err := buildFixture(New[lossyConstraint, int](Inspect(
+	_, err := New[lossyConstraint, int](Inspect(
 		&inspector,
 		Lossy(GreaterOrEqual(get, cmp.Compare[int64]), MemoryLimit(5000)),
-	)), zipFixture(constraints, ids))
+	)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	snapshot := inspector.Snapshot()
 	require.Equal(t, RuleModeLossy, snapshot.Mode())

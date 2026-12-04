@@ -1,7 +1,0 @@
-goos: darwin
-goarch: arm64
-pkg: github.com/typomaker/ruleix
-cpu: Apple M1 Max
-BenchmarkResourceSyncMaintenance/5000000/compaction/isolated-4         	       1	1885635833 ns/op	   2000001 live-IDs	1637196952 maintenance-after-heap-B	1716841800 maintenance-before-heap-B	         4.000 maintenance-gc-cycles	 180935384 maintenance-observed-peak-extra-B	 -79644848 maintenance-retained-change-B	   2000001 slots	   1885635 sync-us	180934616 B/op	  526177 allocs/op
-BenchmarkResourceSyncMaintenance/5000000/compaction/readers-4          	       1	1828852666 ns/op	   2000001 live-IDs	1637199928 maintenance-after-heap-B	1716842760 maintenance-before-heap-B	         5.000 maintenance-gc-cycles	1693306712 maintenance-observed-peak-extra-B	 -79642832 maintenance-retained-change-B	       415.5 maintenance-search-calls/s	   1166709 maintenance-search-max-us	       761.0 maintenance-search-over20us	      2163 maintenance-search-p50-us	     19399 maintenance-search-p99-us	   1174405 maintenance-search-p999-us	   2000001 slots	   1828852 sync-us	2628665960 B/op	 1970719 allocs/op
-PASS

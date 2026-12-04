@@ -76,22 +76,20 @@ const (
 )
 
 type orderedRule[T any, V any] struct {
-	nodeID           nodeID
-	wildcardPrepared bool
-	get              Getter[T, V]
-	compare          Compare[V]
-	dir              direction
-	inclusive        bool
-	wildcard         *roaring.Bitmap
-	index            orderedIndex[V]
-	build            *orderedRuleBuildState
-	rebuildBlocks    []orderedBlock[V]
+	nodeID        nodeID
+	get           Getter[T, V]
+	compare       Compare[V]
+	dir           direction
+	inclusive     bool
+	wildcard      *roaring.Bitmap
+	index         orderedIndex[V]
+	build         *orderedRuleBuildState
+	rebuildBlocks []orderedBlock[V]
 }
 
-// orderedRuleBuildState tracks insertion precision. Mutable indexes retain it
-// across updates; immutable test controls discard it before publication.
+// orderedRuleBuildState contains precision-controller state needed only while
+// Build is still accepting values. It is removed before the rule is published.
 type orderedRuleBuildState struct {
-	mutable    bool
 	quantized  bool
 	repeatedID *bool
 }
@@ -116,7 +114,7 @@ func orderedIndexLossyAccounting[V any](index *orderedIndex[V], wildcard *roarin
 ) {
 	memory = uint64(24) + bitmapBytes(wildcard)
 	items = wildcard.GetCardinality()
-	all = snapshotPosting(wildcard)
+	all = wildcard.Clone()
 	if index == nil {
 		return memory, items, 0, all
 	}
@@ -124,9 +122,9 @@ func orderedIndexLossyAccounting[V any](index *orderedIndex[V], wildcard *roarin
 		memory += bitmapBytes(block.bits) + 8
 		all.Or(block.bits)
 		for _, item := range block.items {
-			items += orderedPostingCardinality(item.bits)
+			items += item.bits.GetCardinality()
 			distinct++
-			memory += comparableValueBytes(item.value) + 8 + orderedPostingBytes(item.bits)
+			memory += comparableValueBytes(item.value) + 8 + bitmapBytes(item.bits)
 		}
 	}
 	for _, block := range index.rangeBlocks {
@@ -172,8 +170,8 @@ func orderedBlockBuildAccounting[V any](block orderedBlock[V]) orderedBuildAccou
 		accounting.memory += bitmapBytes(block.bits) + 8
 	}
 	for _, item := range block.items {
-		accounting.memory += comparableValueBytes(item.value) + 8 + orderedPostingBytes(item.bits)
-		accounting.items += orderedPostingCardinality(item.bits)
+		accounting.memory += comparableValueBytes(item.value) + 8 + bitmapBytes(item.bits)
+		accounting.items += item.bits.GetCardinality()
 	}
 	return accounting
 }
@@ -218,10 +216,7 @@ func (r *orderedRule[T, V]) canonicalDescriptor() canonicalRuleDescriptor {
 func (r *orderedRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatistics) Rule[T] {
 	id := ids.allocate()
 	state := r.newStateWithID(id, hints.node(id).ordered)
-	state.build.mutable = ids.mutable
-	if !ids.mutable {
-		state.build.repeatedID = &ids.repeatedID
-	}
+	state.build.repeatedID = &ids.repeatedID
 	return state
 }
 func (r *orderedRule[T, V]) newStateWithID(id nodeID, hint orderedBuildStatistics) *orderedRule[T, V] {
@@ -234,7 +229,6 @@ func (*orderedRule[T, V]) validate(T) error { return nil }
 func (r *orderedRule[T, V]) insert(v T, id uint32) {
 	value, ok := r.get(v)
 	if !ok {
-		r.wildcardPrepared = false
 		r.wildcard.Add(id)
 		return
 	}
@@ -246,11 +240,8 @@ func (r *orderedRule[T, V]) insert(v T, id uint32) {
 }
 
 func (r *orderedRule[T, V]) finalizeBuild() {
-	r.rebuildBlocks = nil
-	if r.build != nil && r.build.mutable {
-		return
-	}
 	r.build = nil
+	r.rebuildBlocks = nil
 }
 
 func (r *orderedRule[T, V]) cardinality(v T, _ *bitmapPool) uint64 {
@@ -365,23 +356,18 @@ func (r *orderedRule[T, V]) filterCandidates(v T, dst *roaring.Bitmap, _ *bitmap
 func (*orderedRule[T, V]) exclude(T, *roaring.Bitmap, *bitmapPool) {}
 func (r *orderedRule[T, V]) optimize(total uint64) Rule[T] {
 	if r.wildcard.GetCardinality() == total {
-		return newMatchAllRule[T](r.wildcard, r.wildcardPrepared)
+		return newMatchAllRule[T](r.wildcard)
 	}
 	return r
 }
 func (r *orderedRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics) {
 	stats[r.nodeID].ordered = r.index.buildStatistics()
 }
-func (r *orderedRule[T, V]) prepareSearch() { r.prepareSearchWith(nil) }
-func (r *orderedRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
-	if !r.wildcardPrepared {
-		prepareBitmapForSearchWith(r.wildcard, prepared)
-		r.wildcardPrepared = true
-	}
-	r.index.prepareSearchWith(prepared)
+func (r *orderedRule[T, V]) prepareSearch() {
+	prepareBitmapForSearch(r.wildcard)
+	r.index.prepareSearch()
 }
 func (r *orderedRule[T, V]) internBitmaps(interner *bitmapInterner) {
-	interner.intern(&r.wildcard, r.wildcardPrepared)
-	r.wildcardPrepared = true
+	interner.intern(&r.wildcard)
 	r.index.internBitmaps(interner)
 }

@@ -15,7 +15,7 @@ func buildGenerated[C any, ID comparable](
 	entry func(int) (C, ID),
 ) *ruleix.Index[C, ID] {
 	b.Helper()
-	ix, err := buildFixture(ruleix.New[C, ID](schema), func(yield func(C, ID) bool) {
+	ix, err := ruleix.New[C, ID](schema).Build(func(yield func(C, ID) bool) {
 		for n := 0; n < count; n++ {
 			value, id := entry(n)
 			if !yield(value, id) {

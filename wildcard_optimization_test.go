@@ -12,9 +12,9 @@ func optimizationPointer[T any](value T) *T { return &value }
 
 func TestBuildOptimizesWildcardRoot(t *testing.T) {
 	type constraint struct{ value *int }
-	index, err := buildFixture(
-		New[constraint, int](Include(GetterFromPointer(func(value constraint) *int { return value.value }))),
-		zipFixture([]constraint{{}, {}}, []int{1, 2}))
+	index, err := New[constraint, int](Include(GetterFromPointer(func(value constraint) *int { return value.value }))).Build(
+		Zip([]constraint{{}, {}}, []int{1, 2}),
+	)
 	require.NoError(t, err)
 	require.IsType(t, &matchAllRule[constraint]{}, index.root)
 
@@ -31,7 +31,7 @@ func TestBuildRemovesWildcardChildrenFromAll(t *testing.T) {
 		Include(GetterFromPointer(func(value constraint) *int { return value.concrete })),
 	)
 	one, two := 1, 2
-	index, err := buildFixture(New[constraint, int](schema), zipFixture(
+	index, err := New[constraint, int](schema).Build(Zip(
 		[]constraint{{concrete: &one}, {concrete: &two}},
 		[]int{1, 2},
 	))
@@ -46,12 +46,10 @@ func TestBuildRemovesWildcardChildrenFromAll(t *testing.T) {
 func TestBuildKeepsUnaryEqualityOnIntegerKeys(t *testing.T) {
 	type constraint struct{ value *bool }
 	falseValue, trueValue := false, true
-	index, err := buildFixture(
-		New[constraint, int](Include(GetterFromPointer(func(value constraint) *bool { return value.value }))),
-		zipFixture(
-			[]constraint{{value: &falseValue}, {}, {value: &falseValue}},
-			[]int{1, 2, 3},
-		))
+	index, err := New[constraint, int](Include(GetterFromPointer(func(value constraint) *bool { return value.value }))).Build(Zip(
+		[]constraint{{value: &falseValue}, {}, {value: &falseValue}},
+		[]int{1, 2, 3},
+	))
 	require.NoError(t, err)
 	require.IsType(t, &eqRule[constraint, bool, bool]{}, index.root)
 
@@ -75,12 +73,10 @@ func TestBuildKeepsUnaryEqualityOnIntegerKeys(t *testing.T) {
 func TestBuildKeepsBinaryEqualityOnIntegerKeys(t *testing.T) {
 	type constraint struct{ value *bool }
 	falseValue, trueValue := false, true
-	index, err := buildFixture(
-		New[constraint, int](Include(GetterFromPointer(func(value constraint) *bool { return value.value }))),
-		zipFixture(
-			[]constraint{{value: &falseValue}, {value: &trueValue}, {}},
-			[]int{1, 2, 3},
-		))
+	index, err := New[constraint, int](Include(GetterFromPointer(func(value constraint) *bool { return value.value }))).Build(Zip(
+		[]constraint{{value: &falseValue}, {value: &trueValue}, {}},
+		[]int{1, 2, 3},
+	))
 	require.NoError(t, err)
 	require.IsType(t, &eqRule[constraint, bool, bool]{}, index.root)
 
@@ -101,12 +97,10 @@ func TestBuildKeepsBinaryEqualityOnIntegerKeys(t *testing.T) {
 func TestBuildKeepsTernaryEqualityOnIntegerKeys(t *testing.T) {
 	type constraint struct{ value *int }
 	one, two, three, missing := 1, 2, 3, 4
-	index, err := buildFixture(
-		New[constraint, int](Include(GetterFromPointer(func(value constraint) *int { return value.value }))),
-		zipFixture(
-			[]constraint{{value: &one}, {value: &two}, {value: &three}, {}},
-			[]int{1, 2, 3, 4},
-		))
+	index, err := New[constraint, int](Include(GetterFromPointer(func(value constraint) *int { return value.value }))).Build(Zip(
+		[]constraint{{value: &one}, {value: &two}, {value: &three}, {}},
+		[]int{1, 2, 3, 4},
+	))
 	require.NoError(t, err)
 	require.IsType(t, &eqRule[constraint, int, int]{}, index.root)
 
@@ -132,12 +126,10 @@ func TestBuildKeepsTernaryEqualityOnIntegerKeys(t *testing.T) {
 func TestBuildKeepsQuaternaryEqualityOnIntegerKeys(t *testing.T) {
 	type constraint struct{ value *int }
 	values := [5]int{1, 2, 3, 4, 5}
-	index, err := buildFixture(
-		New[constraint, int](Include(GetterFromPointer(func(value constraint) *int { return value.value }))),
-		zipFixture(
-			[]constraint{{value: &values[0]}, {value: &values[1]}, {value: &values[2]}, {value: &values[3]}, {}},
-			[]int{1, 2, 3, 4, 5},
-		))
+	index, err := New[constraint, int](Include(GetterFromPointer(func(value constraint) *int { return value.value }))).Build(Zip(
+		[]constraint{{value: &values[0]}, {value: &values[1]}, {value: &values[2]}, {value: &values[3]}, {}},
+		[]int{1, 2, 3, 4, 5},
+	))
 	require.NoError(t, err)
 	require.IsType(t, &eqRule[constraint, int, int]{}, index.root)
 
@@ -156,9 +148,9 @@ func TestBuildKeepsQuaternaryEqualityOnIntegerKeys(t *testing.T) {
 func TestBuildKeepsFiveValueEqualityMapBacked(t *testing.T) {
 	type constraint struct{ value int }
 	constraints := []constraint{{1}, {2}, {3}, {4}, {5}}
-	index, err := buildFixture(New[constraint, int](Include(func(value constraint) (int, bool) {
+	index, err := New[constraint, int](Include(func(value constraint) (int, bool) {
 		return value.value, true
-	})), zipFixture(constraints, []int{1, 2, 3, 4, 5}))
+	})).Build(Zip(constraints, []int{1, 2, 3, 4, 5}))
 	require.NoError(t, err)
 	rule := index.root.(*eqRule[constraint, int, int])
 	require.NotNil(t, rule.values.offsets)
@@ -166,9 +158,7 @@ func TestBuildKeepsFiveValueEqualityMapBacked(t *testing.T) {
 
 func TestBuildOptimizesWildcardBetween(t *testing.T) {
 	type constraint struct{ from, until *int }
-	index, err := buildFixture(
-		New[constraint, int](Between(GetterFromPointer(func(value constraint) *int { return value.from }), GetterFromPointer(func(value constraint) *int { return value.until }), cmp.Compare[int])),
-		zipFixture([]constraint{{}, {}}, []int{1, 2}))
+	index, err := New[constraint, int](Between(GetterFromPointer(func(value constraint) *int { return value.from }), GetterFromPointer(func(value constraint) *int { return value.until }), cmp.Compare[int])).Build(Zip([]constraint{{}, {}}, []int{1, 2}))
 	require.NoError(t, err)
 	require.IsType(t, &matchAllRule[constraint]{}, index.root)
 
@@ -181,7 +171,7 @@ func TestBuildKeepsWildcardExcludeWithConcreteExclusions(t *testing.T) {
 	type constraint struct{ excluded *int }
 	schema := Exclude(GetterFromPointer(func(value constraint) *int { return value.excluded }))
 	excluded := 42
-	index, err := buildFixture(New[constraint, int](schema), zipFixture(
+	index, err := New[constraint, int](schema).Build(Zip(
 		[]constraint{{}, {excluded: &excluded}, {}},
 		[]int{1, 1, 2},
 	))
@@ -196,13 +186,13 @@ func TestBuildKeepsWildcardExcludeWithConcreteExclusions(t *testing.T) {
 	require.Equal(t, []int{2}, matches)
 }
 
-func TestMutableIndexRetainsLogicalLeavesAfterWildcardOptimization(t *testing.T) {
+func TestBuildCollectsStatisticsBeforeWildcardOptimization(t *testing.T) {
 	type constraint struct{ value *int }
 	builder := New[constraint, int](Include(GetterFromPointer(func(value constraint) *int { return value.value })))
-	ix, err := buildFixture(builder, zipFixture([]constraint{{}, {}}, []int{1, 2}))
+	_, err := builder.Build(Zip([]constraint{{}, {}}, []int{1, 2}))
 	require.NoError(t, err)
-	require.IsType(t, &eqRule[constraint, int, int]{}, ix.writeRoot)
-	require.Equal(t, 2, int(ix.live.GetCardinality()))
+	require.Len(t, builder.hints.nodes, 1)
+	require.Equal(t, 2, builder.hints.uniqueIDs)
 }
 
 func TestAllSharesInternedPartialEqualityWildcards(t *testing.T) {
@@ -221,9 +211,7 @@ func TestAllSharesInternedPartialEqualityWildcards(t *testing.T) {
 		{left: &four, right: &four},
 		{left: &five, right: &five},
 	}
-	index, err := buildFixture(
-		New[constraint, int](schema),
-		zipFixture(constraints, []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}))
+	index, err := New[constraint, int](schema).Build(Zip(constraints, []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}))
 	require.NoError(t, err)
 	root := index.root.(*allRule[constraint])
 	left := root.children[0].(*eqRule[constraint, int, int])
@@ -251,7 +239,7 @@ func TestAllStoresIDsOnlyForDuplicateEqualityBitmaps(t *testing.T) {
 		Include(GetterFromPointer(func(value constraint) *int { return value.right })),
 	)
 	one, two := 1, 2
-	index, err := buildFixture(New[constraint, int](schema), zipFixture(
+	index, err := New[constraint, int](schema).Build(Zip(
 		[]constraint{{left: &one}, {right: &two}, {left: &two, right: &one}},
 		[]int{0, 1, 2},
 	))
@@ -276,7 +264,7 @@ func TestAllChecksInternedEqualityPostingOnce(t *testing.T) {
 		constraints[i] = constraint{left: &one, right: &one}
 		ids[i] = i
 	}
-	index, err := buildFixture(New[constraint, int](schema), zipFixture(constraints, ids))
+	index, err := New[constraint, int](schema).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	root := index.root.(*allRule[constraint])
 	require.Equal(t, uint32(2), root.equalityClassCount) // empty wildcard and concrete posting
@@ -309,7 +297,7 @@ func TestAllDeduplicatesOnlyMatchingWildcardPostingPair(t *testing.T) {
 		constraints = append(constraints, constraint{left: &one, right: &two})
 		ids = append(ids, i)
 	}
-	index, err := buildFixture(New[constraint, int](schema), zipFixture(constraints, ids))
+	index, err := New[constraint, int](schema).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	root := index.root.(*allRule[constraint])
 

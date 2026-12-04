@@ -77,9 +77,7 @@ func TestProductionBatchMatchesLocal(t *testing.T) {
 		t.Skip("set RULEIX_PRODUCTION_DUMP to compare the supplied full index")
 	}
 	rows, ids := loadProductionDumpBenchmarkTB(t)
-	index, err := buildFixture(
-		ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()),
-		zipFixture(rows, ids))
+	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
 	require.NoError(t, err)
 	for _, mode := range []string{
 		"mixed", "zero", "storezero", "slotzero", "intersectzero", "alternating",
@@ -115,9 +113,7 @@ func loadProductionDumpBenchmarkTB(t testing.TB) ([]productionDumpConstraint, []
 // See docs/search-batch.md and its pinned fixtures for all parameters/results.
 func BenchmarkProductionBatch(b *testing.B) {
 	rows, ids := loadProductionDumpBenchmark(b)
-	index, err := buildFixture(
-		ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()),
-		zipFixture(rows, ids))
+	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
 	require.NoError(b, err)
 	for _, mode := range []string{
 		"mixed", "zero", "storezero", "slotzero", "intersectzero", "alternating",

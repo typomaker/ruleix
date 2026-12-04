@@ -300,9 +300,9 @@ func productionBenchmarkQuery(day int) productionBenchmarkConstraint {
 // Local 227.9 ns/op, 0 B/op, 0 allocs/op.
 func BenchmarkProductionShapeSearch(b *testing.B) {
 	constraints, ids := productionBenchmarkData()
-	index, err := buildFixture(ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
+	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkSchema(),
-	), zipFixture(constraints, ids))
+	).Build(ruleix.Zip(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}

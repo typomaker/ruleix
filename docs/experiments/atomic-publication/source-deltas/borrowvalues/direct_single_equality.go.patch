@@ -1,5 +1,0 @@
---- a/direct_single_equality.go
-+++ b/direct_single_equality.go
-@@ -50 +50 @@
--	*dst = appendPoolBitmapValues(bits, ix.values, *dst, context.pool)
-+	*dst = appendPoolBitmapValues(bits, &ix.values, *dst, context.pool)

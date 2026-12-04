@@ -34,9 +34,9 @@ func TestInspectReportsCommonCompoundStrategyForLossyMode(t *testing.T) {
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
 			var inspector Inspector
-			_, err := buildFixture(New[constraint, int](Inspect(&inspector, Lossy(
+			_, err := New[constraint, int](Inspect(&inspector, Lossy(
 				test.rule, MemoryLimit(8192),
-			))), zipFixture(constraints, ids))
+			))).Build(Zip(constraints, ids))
 			require.NoError(t, err)
 			snapshot := inspector.Snapshot()
 			require.Equal(t, RuleModeLossy, snapshot.Mode())
@@ -50,10 +50,10 @@ func TestInspectReportsCommonCompoundStrategyForLossyMode(t *testing.T) {
 
 func TestInspectReportsRuntimeExecutionMetrics(t *testing.T) {
 	var inspector Inspector
-	index, err := buildFixture(New[inspectConstraint, string](Inspect(&inspector, All(
+	index, err := New[inspectConstraint, string](Inspect(&inspector, All(
 		Include(func(v inspectConstraint) (string, bool) { return v.country, v.country != "" }),
 		Include(func(v inspectConstraint) (string, bool) { return v.country, true }),
-	))), zipFixture(
+	))).Build(Zip(
 		[]inspectConstraint{{country: "DE"}, {country: "US"}, {}},
 		[]string{"one", "two", "three"},
 	))
@@ -118,10 +118,10 @@ func TestInspectorSnapshotStorageDefaults(t *testing.T) {
 func TestInspectCountsCandidateChecksWithoutBitmapSearch(t *testing.T) {
 	type constraint struct{ selective, broad string }
 	var broad Inspector
-	index, err := buildFixture(New[constraint, int](All(
+	index, err := New[constraint, int](All(
 		Include(func(v constraint) (string, bool) { return v.selective, true }),
 		Inspect(&broad, Include(func(v constraint) (string, bool) { return v.broad, true })),
-	)), zipFixture(
+	)).Build(Zip(
 		[]constraint{
 			{selective: "one", broad: "yes"},
 			{selective: "one", broad: "yes"},

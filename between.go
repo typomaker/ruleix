@@ -83,10 +83,7 @@ func (r *betweenRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatistic
 	hint := hints.node(id)
 	from := r.from.newStateWithID(id, hint.between[0])
 	until := r.until.newStateWithID(id, hint.between[1])
-	from.build.mutable, until.build.mutable = ids.mutable, ids.mutable
-	if !ids.mutable {
-		from.build.repeatedID, until.build.repeatedID = &ids.repeatedID, &ids.repeatedID
-	}
+	from.build.repeatedID, until.build.repeatedID = &ids.repeatedID, &ids.repeatedID
 	return &betweenRule[T, V]{nodeID: id, from: from, until: until}
 }
 func (*betweenRule[T, V]) validate(T) error { return nil }
@@ -254,7 +251,7 @@ func (r *betweenRule[T, V]) searchUncached(v T, dst *roaring.Bitmap, pool *bitma
 func (*betweenRule[T, V]) exclude(T, *roaring.Bitmap, *bitmapPool) {}
 func (r *betweenRule[T, V]) optimize(total uint64) Rule[T] {
 	if r.from.wildcard.GetCardinality() == total && r.until.wildcard.GetCardinality() == total {
-		return newMatchAllRule[T](r.from.wildcard, r.from.wildcardPrepared)
+		return newMatchAllRule[T](r.from.wildcard)
 	}
 	return r
 }
@@ -263,11 +260,10 @@ func (r *betweenRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics) 
 	statistics.between[0] = r.from.index.buildStatistics()
 	statistics.between[1] = r.until.index.buildStatistics()
 }
-func (r *betweenRule[T, V]) prepareSearch() { r.prepareSearchWith(nil) }
-func (r *betweenRule[T, V]) prepareSearchWith(prepared *bitmapSearchPreparation) {
+func (r *betweenRule[T, V]) prepareSearch() {
 	if r.compact == nil {
-		r.from.prepareSearchWith(prepared)
-		r.until.prepareSearchWith(prepared)
+		r.from.prepareSearch()
+		r.until.prepareSearch()
 	}
 }
 func (r *betweenRule[T, V]) internBitmaps(interner *bitmapInterner) {

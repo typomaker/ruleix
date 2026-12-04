@@ -1,6 +1,0 @@
---- a/search_cold_source_test.go
-+++ b/search_cold_source_test.go
-@@ -36 +36,2 @@
--	searchAllMatches(root, versionedVectorFrom(values), pool, nil, 0, &found, nil)
-+	storage := versionedVectorFrom(values)
-+	searchAllMatches(root, &storage, pool, nil, 0, &found, nil)

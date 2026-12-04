@@ -1,8 +1,0 @@
-goos: darwin
-goarch: arm64
-pkg: ruleixcomparison
-cpu: Apple M1 Max
-BenchmarkReleaseSyncComparison
-    benchmark_test.go:66: backend=current method=sync initial-digest=62716c3c49782b2df99767e50d0ca994fdf63af89b857ab4ce278a3edcbc0d8e final-digest=2931a08fb02de5e878f0f18a3544302de226926f57bff2e847f7c3236490fc6b
-BenchmarkReleaseSyncComparison-4   	       1	2013189583 ns/op	1639481312 after-heap-B	1717793936 before-heap-B	   5308335 excluded-feed-us	   2000001 final-IDs	 229981744 final-index-over-fixture-B	   2013189 final-phase-us	1409499568 fixture-heap-B	 308271400 initial-index-over-fixture-B	1717770968 loaded-heap-B	         0 operation-gc-cycles	   2013189 operation-us	261740376 B/op	  595032 allocs/op
-PASS

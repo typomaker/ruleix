@@ -1,9 +1,0 @@
---- a/value_read_pool.go
-+++ b/value_read_pool.go
-@@ -13 +13 @@
--	bits *roaring.Bitmap, values versionedVector[ID], result []ID, pool *bitmapPool,
-+	bits *roaring.Bitmap, values *searchValues[ID], result []ID, pool *bitmapPool,
-@@ -14,0 +15,3 @@
-+	if values.flat != nil {
-+		return appendPoolFlatBitmapValues(bits, values.flat, result, pool)
-+	}

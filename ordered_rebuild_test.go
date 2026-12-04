@@ -241,7 +241,7 @@ func TestStreamingOrderedNeighborRebuildKeepsLowEdgeMatches(t *testing.T) {
 	constraints, ids := lossyDifferentialData()
 	get := func(value lossyDifferentialConstraint) (int, bool) { return value.value, value.valuePresent }
 	index, _, err := buildIndexPhysicalAliases(
-		Lossy(Less(get, cmp.Compare[int]), MemoryLimit(16<<10)), zipFixture(constraints, ids),
+		Lossy(Less(get, cmp.Compare[int]), MemoryLimit(16<<10)), Zip(constraints, ids),
 		false, nil, buildOptions{compilePhysicalAliases: true, enableStreaming: true},
 	)
 	require.NoError(t, err)
@@ -259,13 +259,11 @@ func TestComparatorBoundaryStreamingBuildRespectsHardLimit(t *testing.T) {
 		ids[id] = id
 	}
 	get := func(value boundaryFixture) (boundaryFixture, bool) { return value, true }
-	exact, err := buildFixture(
-		New[boundaryFixture, int](GreaterOrEqual(get, compareBoundaryFixture)),
-		zipFixture(constraints, ids))
+	exact, err := New[boundaryFixture, int](GreaterOrEqual(get, compareBoundaryFixture)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	var inspector Inspector
-	lossy, err := buildFixture(New[boundaryFixture, int](Inspect(&inspector,
-		Lossy(GreaterOrEqual(get, compareBoundaryFixture), MemoryLimit(limit)))), zipFixture(constraints, ids))
+	lossy, err := New[boundaryFixture, int](Inspect(&inspector,
+		Lossy(GreaterOrEqual(get, compareBoundaryFixture), MemoryLimit(limit)))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	usage, ok := inspector.Snapshot().MemoryUsage()
 	require.True(t, ok)

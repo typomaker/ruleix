@@ -98,7 +98,7 @@ func buildBetweenIDFixture(
 	index, _, err := buildIndexPhysicalAliases(All(
 		Include(func(v betweenIDFixture) (int, bool) { return v.category, true }),
 		between,
-	), zipFixture(stored, ids), false, nil, buildOptions{
+	), Zip(stored, ids), false, nil, buildOptions{
 		compilePhysicalAliases: true, compileStrictAntonyms: true, enableStreaming: true, disableBetweenCompaction: !compact,
 	})
 	if err != nil {

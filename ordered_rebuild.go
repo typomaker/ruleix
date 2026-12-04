@@ -41,20 +41,15 @@ func bestOrderedMerge[V any](index *orderedIndex[V], _ direction) (orderedMergeC
 	// TODO: Compare build-only merge depth for new edge keys and a quality floor
 	// that can make an otherwise impossible hard limit fail explicitly.
 	var previous *orderedItem[V]
-	var previousID uint32
 	previousPosition := -1
 	position := 0
 	best := orderedMergeCandidate{position: -1}
 	for _, block := range index.blocks {
-		for pi, current := range block.items {
-			var currentID uint32
-			if current.bits == nil {
-				currentID = index.singletons[block.items[0]][pi]
-			}
+		for _, current := range block.items {
 			if previous != nil {
-				cardinality := orderedPostingCardinality(previous.bits) + orderedPostingCardinality(current.bits) -
-					compactIntersection(previous, previousID, current, currentID)
-				footprint := orderedPostingBytes(previous.bits) + orderedPostingBytes(current.bits)
+				cardinality := previous.bits.GetCardinality() + current.bits.GetCardinality() -
+					previous.bits.AndCardinality(current.bits)
+				footprint := bitmapBytes(previous.bits) + bitmapBytes(current.bits)
 				if best.position < 0 || cardinality < best.cardinality ||
 					cardinality == best.cardinality && footprint > best.postingFootprint {
 					best = orderedMergeCandidate{
@@ -62,7 +57,7 @@ func bestOrderedMerge[V any](index *orderedIndex[V], _ direction) (orderedMergeC
 					}
 				}
 			}
-			previous, previousPosition, previousID = current, position, currentID
+			previous, previousPosition = current, position
 			position++
 		}
 	}
@@ -94,9 +89,6 @@ func rebuildSelectedOrderedBoundary[V any](
 func rebuildSelectedOrderedBoundaryInto[V any](
 	index *orderedIndex[V], dir direction, selected orderedMergeCandidate, blocks []orderedBlock[V],
 ) orderedIndex[V] {
-	if hydrated := index.hydrateMergeBlocks(selected.position); hydrated != index {
-		return rebuildSelectedOrderedBoundaryInto(hydrated, dir, selected, blocks)
-	}
 	currentAccounting := orderedQuantizedBuildAccounting(index)
 	next := *index
 	if cap(blocks) < len(index.blocks) {
@@ -106,8 +98,6 @@ func rebuildSelectedOrderedBoundaryInto[V any](
 	}
 	copy(blocks, index.blocks)
 	next.blocks = blocks
-	next.headersShared = false
-	next.metadataPrepared, next.rangesPrepared = false, false
 	next.blockPrefix = nil
 	next.rangeBlocks = nil
 	next.routing = orderedRouting{}
@@ -119,9 +109,8 @@ func rebuildSelectedOrderedBoundaryInto[V any](
 	if dir == lessThan {
 		boundary = right.value
 	}
-	bits := snapshotPosting(left.bits)
+	bits := left.bits.Clone()
 	bits.Or(right.bits)
-	preparePrivatePosting(bits)
 	merged := &orderedItem[V]{value: boundary, bits: bits}
 
 	if leftBlock == rightBlock {
@@ -199,6 +188,5 @@ func aggregateOrderedItems[V any](items []*orderedItem[V]) *roaring.Bitmap {
 	for _, item := range items {
 		bits.Or(item.bits)
 	}
-	preparePrivatePosting(bits)
 	return bits
 }

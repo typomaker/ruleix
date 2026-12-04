@@ -24,20 +24,18 @@ func TestBuildInternsEqualPostingBitmaps(t *testing.T) {
 		}
 	}
 
-	index, err := buildFixture(
-		New[constraint, int](All(Include(getLeft), Include(getRight))),
-		zipFixture(constraints, ids))
+	index, err := New[constraint, int](All(Include(getLeft), Include(getRight))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	root := index.root.(*allRule[constraint])
 	left := root.children[0].(*eqRule[constraint, int, int])
 	right := root.children[1].(*eqRule[constraint, int, int])
 	require.Same(t, left.wildcard, right.wildcard)
-	require.Same(t, left.values.sets.get(uint32(0)).bits, right.values.sets.get(uint32(0)).bits)
+	require.Same(t, left.values.sets[0].bits, right.values.sets[0].bits)
 	require.NotZero(t, left.wildcardSource)
 	require.Equal(t, left.wildcardSource, right.wildcardSource)
-	require.NotZero(t, left.values.sets.get(uint32(0)).source)
-	require.Equal(t, left.values.sets.get(uint32(0)).source, right.values.sets.get(uint32(0)).source)
-	require.NotEqual(t, left.wildcardSource, left.values.sets.get(uint32(0)).source)
+	require.NotZero(t, left.values.sets[0].source)
+	require.Equal(t, left.values.sets[0].source, right.values.sets[0].source)
+	require.NotEqual(t, left.wildcardSource, left.values.sets[0].source)
 
 	var matches []int
 	index.SearchOne(constraint{left: &concrete, right: &concrete}, &matches)
@@ -63,10 +61,6 @@ func TestBitmapInternerAssignsIDsAfterCollisionCheckedEquality(t *testing.T) {
 	require.NotEqual(t, firstID, collisionID)
 	require.Equal(t, collisionID, equalCollisionID)
 	require.Same(t, collision, equalCollision)
-	// Repeated aliases retain identity in both the primary and collision slot.
-	alias, collisionAlias := first, collision
-	require.Equal(t, firstID, interner.internSourceWithFingerprint(&alias, fingerprint))
-	require.Equal(t, collisionID, interner.internSourceWithFingerprint(&collisionAlias, fingerprint))
 }
 
 func TestPhysicalSourceIDsAreBuildScoped(t *testing.T) {

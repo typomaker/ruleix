@@ -60,7 +60,7 @@ func checkBatchAgainstLocal[T any](t *testing.T, index *Index[T, int], condition
 
 func TestSearchBatchContract(t *testing.T) {
 	schema := Include(func(v int) (int, bool) { return v, true })
-	index, err := buildFixture(New[int, int](schema), zipFixture([]int{2, 1, 2}, []int{9, 3, 8}))
+	index, err := New[int, int](schema).Build(Zip([]int{2, 1, 2}, []int{9, 3, 8}))
 	require.NoError(t, err)
 	require.False(t, index.Search(nil, nil))
 	found := [][]int{{99}}
@@ -81,7 +81,7 @@ func TestSearchBatchDifferential(t *testing.T) {
 					}
 					ids[i] = (i * 17) % 301
 				}
-				index, err := buildFixture(New[batchFixture, int](batchSchema(lossy)), zipFixture(rows, ids))
+				index, err := New[batchFixture, int](batchSchema(lossy)).Build(Zip(rows, ids))
 				require.NoError(t, err)
 				for _, length := range []int{0, 1, 4, 16, 100, 129, 300} {
 					queries := make([]batchFixture, length)
@@ -107,7 +107,7 @@ func TestSearchBatchWideAndExclusions(t *testing.T) {
 		ids[i] = i
 	}
 	schema := All(batchSchema(false), Exclude(func(v batchFixture) (int, bool) { return v.slot, true }))
-	index, err := buildFixture(New[batchFixture, int](schema), zipFixture(rows, ids))
+	index, err := New[batchFixture, int](schema).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	queries := make([]batchFixture, 100)
 	for i := range queries {
@@ -128,7 +128,7 @@ func TestSearchBatchSixtyFourCandidatesAndWildcards(t *testing.T) {
 		rows[i] = batchFixture{group: 7 + i/64, store: i % 3, slot: i % 4, from: i % 9, until: 20 + i%11, missing: missing}
 		ids[i] = 1000 - i
 	}
-	index, err := buildFixture(New[batchFixture, int](batchSchema(false)), zipFixture(rows, ids))
+	index, err := New[batchFixture, int](batchSchema(false)).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	queries := make([]batchFixture, 128)
 	for i := range queries {
@@ -165,7 +165,7 @@ func TestSearchBatchComparatorValuesAndRootFallback(t *testing.T) {
 		All(Include(func(v query) (int, bool) { return v.group, true }), Greater(get, compare)),
 		Greater(get, compare), All[query](),
 	} {
-		index, err := buildFixture(New[query, int](schema), zipFixture(rows, ids))
+		index, err := New[query, int](schema).Build(Zip(rows, ids))
 		require.NoError(t, err)
 		queries := []query{{1, []int{1}}, {1, []int{2}}, {1, nil}, {2, []int{4}}}
 		checkBatchAgainstLocal(t, index, queries)
@@ -178,7 +178,7 @@ func TestSearchBatchManyOperands(t *testing.T) {
 		rules = append(rules, Include(func(v batchFixture) (int, bool) { return v.group + offset, true }))
 	}
 	rows := []batchFixture{{group: 1}, {group: 2}, {group: 3}}
-	index, err := buildFixture(New[batchFixture, int](All(rules...)), zipFixture(rows, []int{7, 8, 9}))
+	index, err := New[batchFixture, int](All(rules...)).Build(Zip(rows, []int{7, 8, 9}))
 	require.NoError(t, err)
 	queries := make([]batchFixture, 100)
 	for i := range queries {
@@ -193,7 +193,7 @@ func TestSearchBatchConcurrent(t *testing.T) {
 		rows[i] = batchFixture{group: i / 8, store: i % 3, slot: i % 4, from: i % 10, until: 30}
 		ids[i] = i
 	}
-	index, err := buildFixture(New[batchFixture, int](batchSchema(false)), zipFixture(rows, ids))
+	index, err := New[batchFixture, int](batchSchema(false)).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	queries := make([]batchFixture, 100)
 	want := make([][]int, len(queries))
@@ -241,7 +241,7 @@ func TestSearchBatchMixedWideGroupFallback(t *testing.T) {
 		rows[i] = batchFixture{group: group, from: i % 5, until: 30, missing: 2 | 4}
 		ids[i] = i
 	}
-	index, err := buildFixture(New[batchFixture, int](batchSchema(false)), zipFixture(rows, ids))
+	index, err := New[batchFixture, int](batchSchema(false)).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	queries := make([]batchFixture, 100)
 	for i := range queries {
@@ -264,7 +264,7 @@ func TestSearchBatchOpaqueQueryKeys(t *testing.T) {
 	rows := []batchFixture{{group: 1, store: 1}, {group: 1, store: 2}, {group: 2, store: 3}}
 	schema := All(Include(func(v batchFixture) (int, bool) { return v.group, true }),
 		&batchOpaqueRule{Include(func(v batchFixture) (int, bool) { return v.store, true })})
-	index, err := buildFixture(New[batchFixture, int](schema), zipFixture(rows, []int{3, 2, 1}))
+	index, err := New[batchFixture, int](schema).Build(Zip(rows, []int{3, 2, 1}))
 	require.NoError(t, err)
 	queries := []batchFixture{{group: 1, store: 1}, {group: 1, store: 2}, {group: 1, store: 4}}
 	checkBatchAgainstLocal(t, index, queries)
@@ -274,7 +274,7 @@ func TestSearchBatchObservedLocalFallback(t *testing.T) {
 	var inspector Inspector
 	schema := Inspect(&inspector, batchSchema(false))
 	rows := []batchFixture{{group: 1, store: 2, slot: 3, from: 0, until: 30}}
-	index, err := buildFixture(New[batchFixture, int](schema), zipFixture(rows, []int{42}))
+	index, err := New[batchFixture, int](schema).Build(Zip(rows, []int{42}))
 	require.NoError(t, err)
 	query := batchFixture{group: 1, store: 2, slot: 3, from: 15, until: 15}
 	index.localTelemetry.Store(63)
@@ -289,7 +289,7 @@ func TestSearchBatchShortWideEmptyProof(t *testing.T) {
 		rows[i] = batchFixture{group: i / 64, from: i % 11, until: 20 + i%13, missing: 2 | 4}
 		ids[i] = i
 	}
-	index, err := buildFixture(New[batchFixture, int](batchSchema(false)), zipFixture(rows, ids))
+	index, err := New[batchFixture, int](batchSchema(false)).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	queries := make([]batchFixture, 16)
 	for i := range queries {
@@ -309,7 +309,7 @@ func TestSearchBatchNativePerOfferExclusions(t *testing.T) {
 		ids[i] = i
 	}
 	schema := All(batchSchema(false), Exclude(func(v batchFixture) (int, bool) { return v.slot, true }))
-	index, err := buildFixture(New[batchFixture, int](schema), zipFixture(rows, ids))
+	index, err := New[batchFixture, int](schema).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	queries := make([]batchFixture, 100)
 	for i := range queries {

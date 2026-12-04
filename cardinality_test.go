@@ -52,8 +52,8 @@ func TestAllMaterializesFiltersInEstimatedCardinalityOrder(t *testing.T) {
 		},
 		order: &order,
 	}
-	entries := zipFixture([]int{0}, []string{"match"})
-	ix, err := buildFixture(New[int, string](All[int](left, right)), entries)
+	entries := Zip([]int{0}, []string{"match"})
+	ix, err := New[int, string](All[int](left, right)).Build(entries)
 	require.NoError(t, err)
 
 	var dst []string

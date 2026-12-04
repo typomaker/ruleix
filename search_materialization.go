@@ -129,7 +129,7 @@ func buildAllExclusions[C any](
 func appendBitmapAllMatches[ID comparable](
 	rankedChildren []rankedBitmap,
 	excluded *roaring.Bitmap,
-	values *searchValues[ID],
+	values []ID,
 	pool *bitmapPool,
 	result []ID,
 ) []ID {
@@ -148,7 +148,7 @@ func appendBitmapAllMatches[ID comparable](
 		if excluded != nil {
 			bits.AndNot(excluded)
 		}
-		result = appendPoolBitmapValues(bits, values, result, pool)
+		result = appendBitmapValues(bits, values, result)
 		pool.put(bits)
 		return result
 	}
@@ -160,7 +160,7 @@ func appendBitmapAllMatches[ID comparable](
 	if excluded != nil {
 		bits.AndNot(excluded)
 	}
-	result = appendPoolBitmapValues(bits, values, result, pool)
+	result = appendBitmapValues(bits, values, result)
 	return result
 }
 
@@ -169,14 +169,10 @@ func appendBitmapAllMatches[ID comparable](
 // decoding IDs in batches.
 const manyIteratorCardinalityThreshold = 4 << 10
 
-func appendBitmapValues[ID comparable](bits *roaring.Bitmap, values *searchValues[ID], result []ID) []ID {
-	if values.readPages != nil && !bits.IsEmpty() && uint64(bits.Maximum()) < values.frozen.length {
-		return appendReadPageValues(bits, values.readPages, result)
-	}
-	reader := values.reader()
+func appendBitmapValues[ID comparable](bits *roaring.Bitmap, values []ID, result []ID) []ID {
 	if bits.GetCardinality() < manyIteratorCardinalityThreshold {
 		bits.Iterate(func(id uint32) bool {
-			result = append(result, reader.get(id))
+			result = append(result, values[id])
 			return true
 		})
 		return result
@@ -185,19 +181,8 @@ func appendBitmapValues[ID comparable](bits *roaring.Bitmap, values *searchValue
 	iterator := bits.ManyIterator()
 	var ids [256]uint32
 	for count := iterator.NextMany(ids[:]); count != 0; count = iterator.NextMany(ids[:]) {
-		// Reused destinations already have room. Extend once per decoded chunk
-		// instead of checking append capacity for every matching ID.
-		if cap(result)-len(result) >= count {
-			start := len(result)
-			result = result[:start+count]
-			chunk := result[start:]
-			for j, id := range ids[:count] {
-				chunk[j] = reader.get(id)
-			}
-			continue
-		}
 		for _, id := range ids[:count] {
-			result = append(result, reader.get(id))
+			result = append(result, values[id])
 		}
 	}
 	return result
@@ -209,7 +194,7 @@ func appendScannedAllMatches[C any, ID comparable](
 	exclusions []exclusionRule[C],
 	excluded *roaring.Bitmap,
 	value C,
-	values *searchValues[ID],
+	values []ID,
 	pool *bitmapPool,
 	result []ID,
 ) []ID {
@@ -232,7 +217,7 @@ func appendScannedAllMatches[C any, ID comparable](
 			}
 		}
 		if matches {
-			result = append(result, values.get(id))
+			result = append(result, values[id])
 		}
 		return true
 	})

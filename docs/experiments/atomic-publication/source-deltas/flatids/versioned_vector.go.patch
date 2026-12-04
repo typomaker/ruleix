@@ -1,6 +1,0 @@
---- a/versioned_vector.go
-+++ b/versioned_vector.go
-@@ -66,0 +67,3 @@
-+	if v.view().isFlat() {
-+		return &v.edit().flatPage().items[index]
-+	}

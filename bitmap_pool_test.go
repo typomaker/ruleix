@@ -24,8 +24,7 @@ func TestAppendBitmapValuesSupportsScalarAndBatchIteration(t *testing.T) {
 	for _, size := range []int{manyIteratorCardinalityThreshold - 1, manyIteratorCardinalityThreshold + 1} {
 		bits := roaring.New()
 		bits.AddRange(0, uint64(size))
-		storage := versionedVectorFrom(values).searchValues()
-		result := appendBitmapValues(bits, &storage, nil)
+		result := appendBitmapValues(bits, values, nil)
 		require.Len(t, result, size)
 		require.Equal(t, 0, result[0])
 		require.Equal(t, (size-1)*2, result[size-1])
@@ -122,7 +121,7 @@ func BenchmarkBitmapPoolParallelSearch(b *testing.B) {
 		}
 		ids[id] = id
 	}
-	index, err := buildFixture(New[bitmapPoolBenchmarkConstraint, int](schema), zipFixture(constraints, ids))
+	index, err := New[bitmapPoolBenchmarkConstraint, int](schema).Build(Zip(constraints, ids))
 	if err != nil {
 		b.Fatal(err)
 	}

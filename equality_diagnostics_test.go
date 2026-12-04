@@ -27,10 +27,10 @@ type equalityDiagnosticProvider interface {
 }
 
 func (r *eqRule[T, V, K]) equalityDiagnostic() EqualityDiagnostic {
-	postings := make([]uint64, r.values.sets.Len())
+	postings := make([]uint64, len(r.values.sets))
 	var items, squared uint64
-	for i := range r.values.sets.indices() {
-		cardinality := r.values.sets.at(uint32(i)).cardinality()
+	for i := range r.values.sets {
+		cardinality := r.values.sets[i].cardinality()
 		postings[i] = cardinality
 		items += cardinality
 		squared += cardinality * cardinality
@@ -80,7 +80,7 @@ func EqualityDiagnostics[C any, ID comparable](index *Index[C, ID]) []EqualityDi
 func StrictEqualityAntonymPairsForTest[C any, ID comparable](
 	index *Index[C, ID],
 ) []StrictEqualityAntonymPair {
-	total := uint64(index.values.Len())
+	total := uint64(len(index.values))
 	var pairs []StrictEqualityAntonymPair
 	var walk func(Rule[C])
 	walk = func(rule Rule[C]) {

@@ -115,10 +115,10 @@ func TestAllFiltersCandidatesThroughOrderedRule(t *testing.T) {
 		constraints[id] = constraint{group: id % 7, value: id}
 		ids[id] = id
 	}
-	index, err := buildFixture(ruleix.New[constraint, int](ruleix.All(
+	index, err := ruleix.New[constraint, int](ruleix.All(
 		ruleix.Include(func(value constraint) (int, bool) { return value.group, true }),
 		ruleix.GreaterOrEqual(func(value constraint) (int, bool) { return value.value, true }, cmp.Compare[int]),
-	)), zipFixture(constraints, ids))
+	)).Build(ruleix.Zip(constraints, ids))
 	if err != nil {
 		t.Fatal(err)
 	}

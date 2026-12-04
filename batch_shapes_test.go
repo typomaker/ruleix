@@ -18,7 +18,7 @@ func BenchmarkBatchShapes(b *testing.B) {
 				rows[i] = batchFixture{group: i / candidates, from: i % 11, until: 20 + i%13, missing: 2 | 4}
 				ids[i] = i * 17
 			}
-			index, err := buildFixture(New[batchFixture, int](batchSchema(false)), zipFixture(rows, ids))
+			index, err := New[batchFixture, int](batchSchema(false)).Build(Zip(rows, ids))
 			require.NoError(b, err)
 			for _, mode := range []string{"common", "diverse", "empty"} {
 				b.Run(mode, func(b *testing.B) {

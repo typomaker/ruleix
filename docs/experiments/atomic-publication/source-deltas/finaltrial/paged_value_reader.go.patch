@@ -1,6 +1,0 @@
---- a/paged_value_reader.go
-+++ b/paged_value_reader.go
-@@ -18,0 +19,3 @@
-+	if r.view.isFlat() {
-+		return r.view.flatValues()[index]
-+	}

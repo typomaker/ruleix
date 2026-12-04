@@ -47,7 +47,7 @@ func TestEqualityModeBelongsToBuildPolicy(t *testing.T) {
 }
 
 func equalityGenerationShape(rule *eqRule[streamingEqualityFixture, string, uint64]) []uint64 {
-	keys := make([]uint64, 0, rule.values.sets.Len())
+	keys := make([]uint64, 0, len(rule.values.sets))
 	rule.values.visit(func(key uint64, _ *equalitySet) { keys = append(keys, key) })
 	slices.Sort(keys)
 	return keys

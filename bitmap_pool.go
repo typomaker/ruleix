@@ -7,7 +7,6 @@ import (
 )
 
 type bitmapPool struct {
-	readScratch    *bitmapReadScratch
 	pool           sync.Pool
 	rankedPool     sync.Pool
 	local          []localNodeCache
@@ -20,7 +19,6 @@ type bitmapPool struct {
 	rootRuntime    *inspectorRuntime
 	rootObserver   inspectorRuntimeObserver
 	observeRuntime bool
-	singleQuery    bool
 }
 
 // Both layouts allocate the context and its mode-specific storage together.
@@ -177,7 +175,6 @@ func (p *bitmapPool) rootInspectorObserver(runtime *inspectorRuntime) inspectorR
 	return p.inspectorObserver(runtime)
 }
 func (p *bitmapPool) resetLocal() {
-	p.singleQuery = false
 	p.partial = localAllIntersection{}
 	if p.candidateMask != nil {
 		*p.candidateMask = localCandidateMask{}

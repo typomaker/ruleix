@@ -70,7 +70,7 @@ func (r *betweenRule[T, V]) prepareStreamingNext() (uint64, func(), bool) {
 	var replacement *orderedRule[T, V]
 	clone := *selected
 	clone.index = rebuildSelectedOrderedBoundary(&selected.index, selected.dir, candidate)
-	clone.build = &orderedRuleBuildState{quantized: true, mutable: selected.build != nil && selected.build.mutable}
+	clone.build = &orderedRuleBuildState{quantized: true}
 	replacement = &clone
 	usage = clone.refreshedStreamingDetails(inspectionDetails{}).MemoryUsageBytes
 	other := r.until

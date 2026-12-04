@@ -30,7 +30,7 @@ func buildIdentityABIndex[C any, ID comparable](
 	ids []ID,
 ) identityABIndex[C, ID] {
 	t.Helper()
-	index, _, err := buildIndexPhysicalAliases(schema, zipFixture(constraints, ids), false, nil, buildOptions{
+	index, _, err := buildIndexPhysicalAliases(schema, Zip(constraints, ids), false, nil, buildOptions{
 		compilePhysicalAliases: mode == identityIntegrated,
 		enableStreaming:        true,
 	})
@@ -151,9 +151,9 @@ func TestIntegratedIdentityCompilesDenseEqualityClassOrdinals(t *testing.T) {
 				equality := child.(*eqRule[identityABConstraint, int, int])
 				require.NotZero(t, equality.wildcardClass)
 				classes[equality.wildcardClass] = struct{}{}
-				for i := range equality.values.sets.indices() {
-					require.NotZero(t, equality.values.sets.get(uint32(i)).class)
-					classes[equality.values.sets.get(uint32(i)).class] = struct{}{}
+				for i := range equality.values.sets {
+					require.NotZero(t, equality.values.sets[i].class)
+					classes[equality.values.sets[i].class] = struct{}{}
 				}
 			}
 			require.Len(t, classes, int(root.equalityClassCount))

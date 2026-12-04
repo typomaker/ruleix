@@ -14,7 +14,7 @@ func TestLocalEmptyHintsStayIndependentAcrossConcurrentLocals(t *testing.T) {
 		Include(func(v query) (int, bool) { return v.left, true }),
 		Include(func(v query) (int, bool) { return v.right, true }),
 	)
-	index, err := buildFixture(New[query, int](schema), zipFixture([]query{{1, 1}}, []int{7}))
+	index, err := New[query, int](schema).Build(Zip([]query{{1, 1}}, []int{7}))
 	require.NoError(t, err)
 	const workers = 8
 	errors := make(chan error, workers)

@@ -15,7 +15,7 @@ type finalizedOrderedFixture struct {
 
 func finalizedOrderedValue(value finalizedOrderedFixture) (int, bool) { return value.value, true }
 
-func TestMutableIndexRetainsOrderedPrecisionControllerState(t *testing.T) {
+func TestBuildRemovesOrderedPrecisionControllerState(t *testing.T) {
 	constraints := make([]finalizedOrderedFixture, 128)
 	ids := make([]int, len(constraints))
 	for i := range constraints {
@@ -23,20 +23,20 @@ func TestMutableIndexRetainsOrderedPrecisionControllerState(t *testing.T) {
 		ids[i] = i
 	}
 
-	exact, err := buildFixture(New[finalizedOrderedFixture, int](
+	exact, err := New[finalizedOrderedFixture, int](
 		GreaterOrEqual(finalizedOrderedValue, cmp.Compare[int]),
-	), zipFixture(constraints, ids))
+	).Build(Zip(constraints, ids))
 	require.NoError(t, err)
-	require.True(t, exact.root.(*orderedRule[finalizedOrderedFixture, int]).build.mutable)
+	require.Nil(t, exact.root.(*orderedRule[finalizedOrderedFixture, int]).build)
 
-	approximate, err := buildFixture(New[finalizedOrderedFixture, int](Lossy(
+	approximate, err := New[finalizedOrderedFixture, int](Lossy(
 		GreaterOrEqual(finalizedOrderedValue, cmp.Compare[int]), MemoryLimit(1024),
-	)), zipFixture(constraints, ids))
+	)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
-	require.True(t, approximate.root.(*orderedRule[finalizedOrderedFixture, int]).build.mutable)
+	require.Nil(t, approximate.root.(*orderedRule[finalizedOrderedFixture, int]).build)
 }
 
-func TestMutableIndexRetainsBetweenAndCompareByPrecisionState(t *testing.T) {
+func TestBuildFinalizesBetweenAndCompareByPrecisionState(t *testing.T) {
 	constraints := make([]finalizedOrderedFixture, 128)
 	ids := make([]int, len(constraints))
 	for i := range constraints {
@@ -44,22 +44,22 @@ func TestMutableIndexRetainsBetweenAndCompareByPrecisionState(t *testing.T) {
 		ids[i] = i
 	}
 
-	betweenIndex, err := buildFixture(New[finalizedOrderedFixture, int](Lossy(
+	betweenIndex, err := New[finalizedOrderedFixture, int](Lossy(
 		Between(finalizedOrderedValue, finalizedOrderedValue, cmp.Compare[int]), MemoryLimit(2048),
-	)), zipFixture(constraints, ids))
+	)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	between := betweenIndex.root.(*betweenRule[finalizedOrderedFixture, int])
-	require.True(t, between.from.build.mutable)
-	require.True(t, between.until.build.mutable)
+	require.Nil(t, between.from.build)
+	require.Nil(t, between.until.build)
 
-	compareIndex, err := buildFixture(New[finalizedOrderedFixture, int](Lossy(CompareBy(
+	compareIndex, err := New[finalizedOrderedFixture, int](Lossy(CompareBy(
 		finalizedOrderedValue,
 		func(value finalizedOrderedFixture) (Operator, bool) { return value.operator, true },
 		cmp.Compare[int],
-	), MemoryLimit(1024))), zipFixture(constraints, ids))
+	), MemoryLimit(1024))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	comparison := compareIndex.root.(*compareByRule[finalizedOrderedFixture, int])
-	require.True(t, comparison.build.mutable)
+	require.Nil(t, comparison.build)
 	require.NotNil(t, comparison.equalityLookup)
 
 	var matches []int

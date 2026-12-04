@@ -1,6 +1,0 @@
---- a/persistent_vector_pointer.go
-+++ b/persistent_vector_pointer.go
-@@ -8,0 +9,3 @@
-+	if v.isFlat() {
-+		return &v.flatValues()[index]
-+	}

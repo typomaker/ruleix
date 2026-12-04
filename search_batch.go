@@ -10,8 +10,8 @@ import (
 // first-insertion ID order and existing destination elements. The outer slices
 // must have equal lengths; a mismatch panics before any result is changed.
 // Search returns whether this call appended any matches. Existing destination
-// contents do not count. Empty batches return false. Each call reads one immutable version.
-// Search does not acquire the writer lock. Callers must not concurrently mutate inputs
+// contents do not count. Empty batches return false. Each call owns its context.
+// Callers must not concurrently mutate inputs
 // or destinations, and destination backing arrays must not overlap.
 func (ix *Index[C, ID]) Search(conditions []C, found [][]ID) bool {
 	return ix.searchBatch(conditions, found, batchTyped, nil)
@@ -66,17 +66,9 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	if len(conditions) == 0 {
 		return false
 	}
-	ix = ix.currentReadView()
-	if len(conditions) == 1 && strategy == batchTyped && work == nil && ix.directEquality != nil {
-		return ix.searchDirectEquality(conditions[0], &found[0])
-	}
 	context := ix.batchContext()
 	local := &context
-	local.pool.singleQuery = len(conditions) == 1 && !local.pool.observeRuntime
 	defer local.close()
-	if len(conditions) == 1 {
-		return ix.searchSingle(conditions[0], &found[0], local, work)
-	}
 	// Build-proved sources avoid speculative planning for 5–15 conditions.
 	// Other short shapes keep the established kernel; context and destinations
 	// are already valid for the complete request.
@@ -252,13 +244,12 @@ func (ix *Index[C, ID]) searchBatchGroup(
 	default:
 		batchOperandMasks(root, values, rows, ids, masks, anchor, strategy, work)
 	}
-	storedIDs := ix.borrowValues()
 	matched := false
 	for i, row := range rows {
 		for mask := masks[i]; mask != 0; mask &= mask - 1 {
 			id := ids[bits.TrailingZeros64(mask)]
 			if !isExcluded(ix.exclusions, values[row], id, local.pool) {
-				found[row] = append(found[row], storedIDs.get(id))
+				found[row] = append(found[row], ix.values[id])
 				matched = true
 			}
 		}

@@ -1,7 +1,0 @@
---- a/read_view_index.go
-+++ b/read_view_index.go
-@@ -31,0 +32,4 @@
-+	view.readValues = view.values.searchValues()
-+	if ix.readOwner == nil {
-+		ix.readValues = view.readValues
-+	}

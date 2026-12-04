@@ -21,16 +21,16 @@ func (r *eqRule[T, V, K]) applyPackedEqualityMask(
 	child int,
 	state *localAllIntersection,
 ) uint64 {
-	if (state.projecting && state.ids[child]&projectionDisabled != 0) || r.coarsen != nil || r.values.sets.Len() > 4095 {
+	if (state.projecting && state.ids[child]&projectionDisabled != 0) || r.coarsen != nil || len(r.values.sets) > 4095 {
 		return r.applyCandidateMask(v, ids, mask)
 	}
 	var set *equalitySet
 	var ordinal uint16
 	value, present := r.get(v)
 	if present && r.values.offsets != nil {
-		if offset, ok := r.values.offsets.get(r.equalityKey(value)); ok {
+		if offset, ok := r.values.offsets[r.equalityKey(value)]; ok {
 			ordinal = uint16(offset + 1)
-			set = r.values.sets.at(offset)
+			set = &r.values.sets[offset]
 		}
 	}
 	if present && r.values.offsets == nil {
@@ -38,7 +38,7 @@ func (r *eqRule[T, V, K]) applyPackedEqualityMask(
 		for offset := range int(r.values.count) {
 			if r.values.keys[offset] == key {
 				ordinal = uint16(offset + 1)
-				set = r.values.sets.at(uint32(offset))
+				set = &r.values.sets[offset]
 				break
 			}
 		}
