@@ -361,3 +361,14 @@ The [validation report](atomic-publication-validation.md) separates ordinary
 updates, reader-only work, global maintenance and sampled peak heap. Atomic
 publication eliminates Search's writer-mutex dependency; it does not eliminate
 GC pauses, allocation or the overlap of old/new data during large maintenance.
+
+
+The [v0.10.1 full-rebuild comparison](release-sync-comparison.md) establishes a
+different memory baseline from mutable0997375. Current5M collected state is
+about308MB above the shared fixture versus130MB for the released immutable
+Index; after60% retirement,230MB versus100MB. The native slots map and reverse
+bookkeeping are persistent update support absent from the released Index.
+Compaction clears/reuses the slots table rather than allocating a smaller map.
+Avoiding a complete published-data clone does not imply lower total retained
+RAM than a released immutable Index, or a cheaper full refresh. Public feeding
+must be included when comparing a complete Upsert+Sync cycle with iterator Build.

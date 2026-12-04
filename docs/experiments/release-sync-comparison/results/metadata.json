@@ -1,0 +1,90 @@
+{
+  "started_at": "2026-12-04T07:52:46.225348+00:00",
+  "host": "M1 Max64GB Darwin/arm64",
+  "go": "go1.27.3",
+  "size": 5000000,
+  "feed_batch": 4096,
+  "orders": [
+    [
+      [
+        "rebuild",
+        "release"
+      ],
+      [
+        "sync",
+        "current"
+      ],
+      [
+        "cycle",
+        "current"
+      ]
+    ],
+    [
+      [
+        "cycle",
+        "current"
+      ],
+      [
+        "sync",
+        "current"
+      ],
+      [
+        "rebuild",
+        "release"
+      ]
+    ]
+  ],
+  "controls": [
+    [
+      60,
+      0,
+      0
+    ],
+    [
+      60,
+      0,
+      1
+    ],
+    [
+      60,
+      1,
+      0
+    ],
+    [
+      60,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1
+    ]
+  ],
+  "env": {
+    "GOMAXPROCS": "4",
+    "GOGC": "100",
+    "GOMEMLIMIT": null
+  },
+  "sampling": "250us memory-only; normal latency measured separately",
+  "revisions": {
+    "release": "a859f9d15e8ff98575d0e7ae4bb2c77fb46491c4",
+    "current": "c665d9c66eeb56e879e5886d837554dc611fba19"
+  },
+  "note": "Sequential children; no other benchmark/build/test/lint/profile job overlaps. Old release Index retained until swap, Builder warm. Current sync excludes separately recorded public feed; cycle includes feed."
+}

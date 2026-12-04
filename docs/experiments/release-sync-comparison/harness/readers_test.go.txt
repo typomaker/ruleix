@@ -1,0 +1,79 @@
+package comparison
+
+import (
+	"github.com/typomaker/ruleix"
+	"slices"
+	"sync"
+	"sync/atomic"
+	"time"
+)
+
+type comparisonIndex = ruleix.Index[productionBenchmarkConstraint, productionBenchmarkID]
+
+type comparisonReaders struct {
+	stop    chan struct{}
+	joined  sync.WaitGroup
+	invalid atomic.Bool
+	stats   [3]contentionHistogram
+	started time.Time
+}
+
+func startComparisonReaders(holder *atomic.Pointer[comparisonIndex], query productionBenchmarkConstraint, expected []productionBenchmarkID) *comparisonReaders {
+	r := &comparisonReaders{stop: make(chan struct{})}
+	ready := make(chan struct{}, len(r.stats))
+	start := make(chan struct{})
+	for worker := range r.stats {
+		r.joined.Add(1)
+		go func(worker int) {
+			defer r.joined.Done()
+			queries := []productionBenchmarkConstraint{query}
+			found := [][]productionBenchmarkID{make([]productionBenchmarkID, 0, len(expected))}
+			ready <- struct{}{}
+			<-start
+			for {
+				select {
+				case <-r.stop:
+					return
+				default:
+				}
+				found[0] = found[0][:0]
+				before := time.Now()
+				holder.Load().Search(queries, found)
+				r.stats[worker].add(time.Since(before))
+				if !slices.Equal(found[0], expected) {
+					r.invalid.Store(true)
+				}
+			}
+		}(worker)
+	}
+	for range r.stats {
+		<-ready
+	}
+	r.started = time.Now()
+	close(start)
+	return r
+}
+
+func (r *comparisonReaders) finish() (contentionHistogram, float64, bool) {
+	close(r.stop)
+	r.joined.Wait()
+	var combined contentionHistogram
+	for n := range r.stats {
+		combined.merge(&r.stats[n])
+	}
+	return combined, time.Since(r.started).Seconds(), !r.invalid.Load()
+}
+
+func sampleComparisonHeap(peak *atomic.Uint64, done, joined chan struct{}) {
+	defer close(joined)
+	ticker := time.NewTicker(250 * time.Microsecond)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-done:
+			return
+		case <-ticker.C:
+			updateComparisonHeap(peak)
+		}
+	}
+}

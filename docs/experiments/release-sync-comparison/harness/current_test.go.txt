@@ -1,0 +1,60 @@
+package comparison
+
+import (
+	"fmt"
+	"github.com/typomaker/ruleix"
+	"time"
+)
+
+const backendName = "current"
+
+type comparisonBackend struct {
+	index *ruleix.Index[productionBenchmarkConstraint, productionBenchmarkID]
+}
+
+func newComparisonBackend(rows []productionBenchmarkConstraint, ids []productionBenchmarkID) (*comparisonBackend, error) {
+	ix, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](productionBenchmarkSchema()).Build()
+	if err != nil {
+		return nil, err
+	}
+	backend := &comparisonBackend{index: ix}
+	sets := make([][]productionBenchmarkConstraint, len(rows))
+	for n := range sets {
+		sets[n] = rows[n : n+1]
+	}
+	if err = ix.Upsert(ids, sets); err != nil {
+		return nil, err
+	}
+	if err = ix.Sync(); err != nil {
+		return nil, err
+	}
+	return backend, nil
+}
+
+func (s *comparisonBackend) feed(rows []productionBenchmarkConstraint, ids []productionBenchmarkID) error {
+	sets := make([][]productionBenchmarkConstraint, 4096)
+	for start := 0; start < len(rows); start += len(sets) {
+		end := min(start+len(sets), len(rows))
+		for n := start; n < end; n++ {
+			sets[n-start] = rows[n : n+1]
+		}
+		if err := s.index.Upsert(ids[start:end], sets[:end-start]); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (s *comparisonBackend) apply(method string, rows []productionBenchmarkConstraint, ids []productionBenchmarkID) (time.Duration, error) {
+	if method != "sync" && method != "cycle" {
+		return 0, fmt.Errorf("invalid current method %q", method)
+	}
+	if method == "cycle" {
+		if err := s.feed(rows, ids); err != nil {
+			return 0, err
+		}
+	}
+	start := time.Now()
+	err := s.index.Sync()
+	return time.Since(start), err
+}

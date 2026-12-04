@@ -1,0 +1,47 @@
+package comparison
+
+import (
+	"fmt"
+	"github.com/typomaker/ruleix"
+	"iter"
+	"time"
+)
+
+const backendName = "release"
+
+type comparisonBackend struct {
+	index   *ruleix.Index[productionBenchmarkConstraint, productionBenchmarkID]
+	builder *ruleix.Builder[productionBenchmarkConstraint, productionBenchmarkID]
+}
+
+func comparisonEntries(rows []productionBenchmarkConstraint, ids []productionBenchmarkID) iter.Seq2[productionBenchmarkConstraint, productionBenchmarkID] {
+	return func(yield func(productionBenchmarkConstraint, productionBenchmarkID) bool) {
+		for n, row := range rows {
+			if !yield(row, ids[n]) {
+				return
+			}
+		}
+	}
+}
+
+func newComparisonBackend(rows []productionBenchmarkConstraint, ids []productionBenchmarkID) (*comparisonBackend, error) {
+	builder := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](productionBenchmarkSchema())
+	ix, err := builder.Build(comparisonEntries(rows, ids))
+	return &comparisonBackend{index: ix, builder: builder}, err
+}
+
+func (*comparisonBackend) feed([]productionBenchmarkConstraint, []productionBenchmarkID) error {
+	return fmt.Errorf("release only supports full rebuild")
+}
+
+func (s *comparisonBackend) apply(method string, rows []productionBenchmarkConstraint, ids []productionBenchmarkID) (time.Duration, error) {
+	if method != "rebuild" {
+		return 0, fmt.Errorf("invalid release method %q", method)
+	}
+	start := time.Now()
+	ix, err := s.builder.Build(comparisonEntries(rows, ids))
+	if err == nil {
+		s.index = ix
+	}
+	return time.Since(start), err
+}

@@ -1,5 +1,10 @@
 # Immutable publication: final validation controls
 
+Baseline clarification: this report's+0.2838% retained-index figure compares
+with mutable0997375. The later [v0.10.1 release/full-rebuild comparison](release-sync-comparison.md)
+finds materially higher current retained RAM and slower complete refresh; it
+must be consulted before interpreting this as a release-relative memory saving.
+
 This report separates final candidate evidence from the earlier architecture
 checkpoints. The approved scope is in [the plan](immutable-publication-plan.md).
 The baseline is flat0997375; finaltrial is the frozen working candidate based

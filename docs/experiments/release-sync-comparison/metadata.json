@@ -1,0 +1,91 @@
+{
+  "go": "go version go1.27.3 darwin/arm64",
+  "versions": {
+    "release": {
+      "revision": "a859f9d15e8ff98575d0e7ae4bb2c77fb46491c4",
+      "source": "/tmp/ruleix-release-sync-compare/sources/release",
+      "harness": "/tmp/ruleix-release-sync-compare/harness/release",
+      "build_command": [
+        "go",
+        "test",
+        "-c",
+        "-o",
+        "/tmp/ruleix-release-sync-compare/release.test"
+      ],
+      "harness_hashes": {
+        "go.mod": "07e109cbd91164418b8170addd818521a0ea57e0ae8bd7a1beffaefc7d323111",
+        "histogram_test.go": "843f209b3d6e69229619965a6cd406a050ab5d8e6bb70a34350ae2a49406b221",
+        "fixture_test.go": "3f53daa31ed0f3b13cebec7281e68a3bb17d7f937645273108394b7391d1f0c0",
+        "go.sum": "d671496efb7bedc0f040492bd5938c0ac494d106d16a96aedf89a5f7de138afb",
+        "backend_test.go": "aba6092f2266fc1cb266970026723e2916523dd33005d328094a0033d947e951",
+        "readers_test.go": "6a171510f9329a3e539536ed3b228e7071825d8faca294f483dc29f64ea503e5",
+        "benchmark_test.go": "188d7368e6ed3789d294ae9b4797b599b9ebf8f7192501df382590f91ce5851a"
+      },
+      "module_graph": [
+        "ruleixcomparison",
+        "github.com/RoaringBitmap/roaring/v2 v2.26.0",
+        "github.com/bits-and-blooms/bitset v1.24.4",
+        "github.com/davecgh/go-spew v1.1.1",
+        "github.com/google/uuid v1.6.0",
+        "github.com/mdempsky/unconvert v0.0.0-20250216222326-4a038b3d31f5",
+        "github.com/mschoch/smat v0.2.0",
+        "github.com/pmezard/go-difflib v1.0.0",
+        "github.com/stretchr/testify v1.11.1",
+        "github.com/typomaker/ruleix v0.0.0 => /tmp/ruleix-release-sync-compare/sources/release",
+        "golang.org/x/mod v0.23.0",
+        "golang.org/x/sync v0.11.0",
+        "golang.org/x/sys v0.30.0",
+        "golang.org/x/text v0.22.0",
+        "golang.org/x/tools v0.30.0",
+        "gopkg.in/yaml.v3 v3.0.1"
+      ],
+      "binary_sha256": "97d333df03388ae2c7800212a7f8cc40a600f1c34428455ab17c038a80518953",
+      "dependency_verification": "go mod verify: all modules verified",
+      "race_binary_sha256": "e22e4610ba1b09b515935df8b0f1f1d0ddf6b9436d58cf81095459bd30b06c42"
+    },
+    "current": {
+      "revision": "c665d9c66eeb56e879e5886d837554dc611fba19",
+      "source": "/tmp/ruleix-release-sync-compare/sources/current",
+      "harness": "/tmp/ruleix-release-sync-compare/harness/current",
+      "build_command": [
+        "go",
+        "test",
+        "-c",
+        "-o",
+        "/tmp/ruleix-release-sync-compare/current.test"
+      ],
+      "harness_hashes": {
+        "go.mod": "86ed17f21b7afc5693d1e67054773798da394741176d0e0dc668ee94d665930f",
+        "histogram_test.go": "843f209b3d6e69229619965a6cd406a050ab5d8e6bb70a34350ae2a49406b221",
+        "fixture_test.go": "3f53daa31ed0f3b13cebec7281e68a3bb17d7f937645273108394b7391d1f0c0",
+        "go.sum": "d671496efb7bedc0f040492bd5938c0ac494d106d16a96aedf89a5f7de138afb",
+        "backend_test.go": "e0a5971ccbf1bef05525efb350c9896189dea12df29ce63efe07bdc24d07ac02",
+        "readers_test.go": "6a171510f9329a3e539536ed3b228e7071825d8faca294f483dc29f64ea503e5",
+        "benchmark_test.go": "188d7368e6ed3789d294ae9b4797b599b9ebf8f7192501df382590f91ce5851a"
+      },
+      "module_graph": [
+        "ruleixcomparison",
+        "github.com/RoaringBitmap/roaring/v2 v2.26.0",
+        "github.com/bits-and-blooms/bitset v1.24.4",
+        "github.com/davecgh/go-spew v1.1.1",
+        "github.com/google/uuid v1.6.0",
+        "github.com/mdempsky/unconvert v0.0.0-20250216222326-4a038b3d31f5",
+        "github.com/mschoch/smat v0.2.0",
+        "github.com/pmezard/go-difflib v1.0.0",
+        "github.com/stretchr/testify v1.11.1",
+        "github.com/typomaker/ruleix v0.0.0 => /tmp/ruleix-release-sync-compare/sources/current",
+        "golang.org/x/mod v0.23.0",
+        "golang.org/x/sync v0.11.0",
+        "golang.org/x/sys v0.30.0",
+        "golang.org/x/text v0.22.0",
+        "golang.org/x/tools v0.30.0",
+        "gopkg.in/yaml.v3 v3.0.1"
+      ],
+      "binary_sha256": "0923a43c9d144e65b6e5a0fb165ed9350eb471ca64f3182f1178269aa4857fef",
+      "dependency_verification": "go mod verify: all modules verified",
+      "race_binary_sha256": "673dd29762e40accc821d3bb44c60172bf8ac7888b1663755a8dcb80307a164e"
+    }
+  },
+  "fixture_origin": "current production_shape_benchmark_test.go before benchmark functions, shared by both binaries",
+  "remote_latest_tag": "v0.10.1; peeled ref verified with git ls-remote --tags origin; GitHub releases API is unavailable without authentication"
+}
