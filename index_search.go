@@ -164,9 +164,17 @@ func searchAllMatches[C any, ID comparable](
 		}
 		rankedChildren = root.deduplicateEqualityClasses(value, rankedChildren, checked)
 	}
+	//nolint:nestif // Keep kernel dispatch and borrowed-buffer release together.
 	if root.native && !pool.observeRuntime && root.executionCounters == nil &&
 		rankedChildren[0].card <= allCandidateScanLimit {
-		if result, ok := appendNativeRanked(root, value, rankedChildren, pool, exclusions, values, result); ok {
+		// Dispatch here to avoid reserving the ordinary kernel's frame for the deferred path.
+		var handled bool
+		if len(rankedChildren) > 2 && rankedChildren[0].lazy {
+			result, handled = appendNativeLazyRanked(root, value, rankedChildren, pool, exclusions, values, result)
+		} else {
+			result, handled = appendNativeRanked(root, value, rankedChildren, pool, exclusions, values, result)
+		}
+		if handled {
 			root.releaseRanked(pool, rankedChildren)
 			if buffer != nil {
 				pool.putRanked(buffer)

@@ -2,11 +2,11 @@ package ruleix
 
 import "github.com/RoaringBitmap/roaring/v2"
 
-// Acquire the next smallest operand first. A rejection avoids sorting the
-// unreached tail. Once any ID survives that check, sort the tail once instead
-// of repeatedly selecting minima. Both paths preserve the original order.
+// Filter the whole small ID group by the next smallest operand. If survivors
+// remain, sort the tail once and use a plain validation loop. This avoids
+// per-ID sorting state while retaining the original cardinality check order.
 //
-//nolint:gocognit // Keep rejection and the one-time tail sort in one allocation-free kernel.
+//nolint:gocognit // Keep bounded filtering and survivor validation in one allocation-free kernel.
 func appendNativeLazyRanked[C any, ID comparable](
 	root *allRule[C], value C, ranked []rankedBitmap, pool *bitmapPool,
 	exclusions []exclusionRule[C], values []ID, result []ID,
@@ -16,19 +16,41 @@ func appendNativeLazyRanked[C any, ID comparable](
 	if !ok {
 		return result, false
 	}
+	selectNextNativeOperand(ranked[1:])
+	first := ranked[1]
+	var survivors [allCandidateScanLimit]uint32
+	passed := survivors[:0]
+	//nolint:nestif // Keep ready bitmap and native posting lanes together for bounded filtering.
+	if first.bits != nil {
+		for _, id := range ids {
+			if first.bits.Contains(id) {
+				passed = append(passed, id)
+			}
+		}
+	} else {
+		posting, wildcard, ready := resolveNativePosting(root.children[first.childIdx], value, pool)
+		for _, id := range ids {
+			var matched bool
+			if ready {
+				matched = (wildcard != nil && wildcard.Contains(id)) || posting.contains(id)
+			} else {
+				matched = root.matchesChildID(first.childIdx, value, id, pool)
+			}
+			if matched {
+				passed = append(passed, id)
+			}
+		}
+	}
+	if len(passed) == 0 {
+		return result, true
+	}
+	sortNativeOperandTail(ranked[2:])
 	var resolved [8]nativePosting
 	var wildcards [8]*roaring.Bitmap
 	var checked, ready [8]bool
-	selectNextNativeOperand(ranked[1:])
-	ordered := false
-	for _, id := range ids {
+	for _, id := range passed {
 		accepted := true
-		for pos := range ranked[1:] {
-			if pos > 0 && !ordered {
-				sortNativeOperandTail(ranked[2:])
-				ordered = true
-			}
-			remaining := ranked[pos+1]
+		for pos, remaining := range ranked[2:] {
 			if remaining.bits != nil {
 				if !remaining.bits.Contains(id) {
 					accepted = false

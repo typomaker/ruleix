@@ -147,3 +147,13 @@ The shared wide fixture now also runs as a normal public correctness test.
 A separate test-only bitmap prefix model records the additional allocation and
 retention needed for a newly allocated boundary prefix. It is not integrated
 into production. The native-prefix correction above reuses existing storage.
+
+The `ea77218` -> `9c314dc` adaptive candidate restores small native controls
+(AllEQ -4.39%, AllAlias -3.25%), but the wide positive fixture remains slower
+(+2.65% against the already slower parent). Paired profiles are retained.
+A further correction filters all small source IDs against the first remaining
+operand before sorting any tail. Survivors then use a plain validation loop
+with no per-operand sorting-state branch. The caller dispatches directly to
+this kernel, avoiding a second ordinary-kernel frame and argument forwarding.
+Targeted tests cover public fixtures, native wildcard postings, unsupported
+source fallback, stable output and selective rejection. Compatible lint passes.

@@ -26,7 +26,7 @@ func TestLazyNativeRankingPreservesRejectionOrder(t *testing.T) {
 	require.True(t, ranked[0].lazy)
 	require.Equal(t, 1, ranked[1].childIdx)
 	values := []int{100, 101, 102, 103, 104, 105, 106, 107, 108, 109}
-	result, ok := appendNativeRanked(root, 0, ranked[:], pool, nil, values, nil)
+	result, ok := appendNativeLazyRanked(root, 0, ranked[:], pool, nil, values, nil)
 	require.True(t, ok)
 	require.Equal(t, []int{101}, result)
 	require.Equal(t, 2, reject.matchIDCalls)
@@ -70,4 +70,27 @@ func TestLazyPublicMinimumFixture(t *testing.T) {
 			require.Equal(t, []int{0}, found[0])
 		}
 	}
+}
+
+func TestLazyNativeRankingHandlesNativeWildcardPostings(t *testing.T) {
+	rows, ids := nativeConsumerData("Wildcard", 1)
+	index, err := New[nativeConsumerFixture, int](nativeConsumerSchema("Wildcard")).Build(Zip(rows, ids))
+	require.NoError(t, err)
+	root := &allRule[nativeConsumerFixture]{children: []Rule[nativeConsumerFixture]{index.root, index.root}}
+	context := index.batchContext(1)
+	defer context.close()
+	ranked := []rankedBitmap{
+		{bits: roaring.BitmapOf(97, 500, 700), card: 3, childIdx: 0, lazy: true},
+		{card: ^uint64(0), childIdx: 1},
+	}
+	result, ok := appendNativeLazyRanked(root, nativeConsumerFixture{a: 500}, ranked, context.pool, nil, index.values, nil)
+	require.True(t, ok)
+	require.Equal(t, []int{97, 500}, result)
+}
+
+func TestLazyNativeRankingRetainsUnsupportedSourceFallback(t *testing.T) {
+	root := &allRule[int]{children: []Rule[int]{&countingRule{ids: []uint32{0}}}}
+	result, ok := appendNativeLazyRanked(root, 0, []rankedBitmap{{card: 1}}, newLocalBitmapPool(0), nil, []int{0}, nil)
+	require.False(t, ok)
+	require.Nil(t, result)
 }
