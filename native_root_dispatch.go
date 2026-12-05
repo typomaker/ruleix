@@ -3,6 +3,7 @@ package ruleix
 const (
 	nativeDirectRootFlag uint8 = 1 << iota
 	nativeBatchBitmapFlag
+	nativeDirectAllRootFlag
 )
 
 // Native execution publishes an immutable root. Cache only its dispatch facts,
@@ -10,6 +11,8 @@ const (
 func (ix *Index[C, ID]) prepareNativeRootDispatch() {
 	ix.nativeRootFlags = 0
 	switch ix.root.(type) {
+	case *allRule[C]:
+		ix.nativeRootFlags = nativeDirectRootFlag | nativeDirectAllRootFlag
 	case *inspectedRuntimeRule[C], *inspectionDetailsRule[C], *lossyRule[C]:
 	default:
 		ix.nativeRootFlags = nativeDirectRootFlag

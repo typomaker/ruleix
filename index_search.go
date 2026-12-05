@@ -31,6 +31,12 @@ func (local *localContext[C, ID]) requireOpen() {
 }
 
 func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
+	// Build proves this root needs neither observation nor wrapper dispatch.
+	if ix.nativeRootFlags&nativeDirectAllRootFlag != 0 {
+		before := len(*dst)
+		searchAllMatches(ix.root.(*allRule[C]), ix.values, pool, ix.exclusions, value, dst, nil)
+		return len(*dst) != before
+	}
 	if ix.native && !pool.isNativeBatch() {
 		return ix.searchNative(value, dst, pool)
 	}
