@@ -267,12 +267,12 @@ func (ix *Index[C, ID]) searchBatchGroup(
 		batchOperandMasks(root, values, rows, ids, masks, anchor, strategy, work)
 	}
 	// Keep exclusions at the output edge and append in internal insertion order.
-	// An empty exclusion list still calls the helper today; the audit tests its cost.
+	// Empty exclusion lists need no helper call or condition-value transfer.
 	matched := false
 	for i, row := range rows {
 		for mask := masks[i]; mask != 0; mask &= mask - 1 {
 			id := ids[bits.TrailingZeros64(mask)]
-			if !isExcluded(ix.exclusions, values[row], id, local.pool) {
+			if len(ix.exclusions) == 0 || !isExcluded(ix.exclusions, values[row], id, local.pool) {
 				found[row] = append(found[row], ix.values[id])
 				matched = true
 			}

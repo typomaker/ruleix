@@ -290,3 +290,8 @@ follow-up work, with no global experiment rejected from latency alone.
 Production edits add rationale comments only; executable tokens and compiler
 directives remain equivalent. The maintained report includes suitable/unsuitable
 cases, evidence limits, paired results and source/verification identities.
+
+## Skip empty batch exclusions (2026-12-06)
+
+Accepted an explicit empty-slice short-circuit before the per-ID exclusion helper. Six paired adaptive controls reproduce targeted mask gains without an established mixed-production speedup. Exclusions, observation, output order and context lifetime remain unchanged; full tests/vet/lint pass and changed executable coverage is 100%.
+See the [candidate report](dispatch-candidates.md) for source identities, measurements, limits and verification.

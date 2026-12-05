@@ -1,0 +1,51 @@
+{
+  "purpose": "Calibration only, excluded from acceptance",
+  "runs": [
+    {
+      "command": [
+        "/private/tmp/ruleix-dispatch-candidates/empty-exclusions/pair/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDispatchAudit$/^eq\\-repeat$/^5$|^BenchmarkDispatchAudit$/^eq\\-repeat$/^100$|^BenchmarkDispatchAudit$/^eq\\-unique\\-miss$/^100$|^BenchmarkDispatchAudit$/^compact\\-repeat$/^100$|^BenchmarkDispatchAudit$/^source\\-64$/^100$|^BenchmarkDispatchAudit$/^excluded$/^100$|^BenchmarkDispatchAudit$/^wildcard$/^100$|^BenchmarkDispatchAudit$/^native\\-eq$/^100$|^BenchmarkDispatchAudit$/^native\\-gte\\-small$/^100$|^BenchmarkProductionBatch$/^Fresh$/^mixed$/^100$|^BenchmarkProductionBatch$/^Fresh$/^zero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^unrelated$/^100$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^1$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^5$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^15$",
+        "-test.benchtime=100x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "baseline.txt",
+      "started": 1796508975.33894,
+      "seconds": 3.0032482147216797,
+      "loadavg_start": [
+        4.63037109375,
+        4.802734375,
+        5.1796875
+      ],
+      "loadavg_end": [
+        4.57958984375,
+        4.7890625,
+        5.17236328125
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-dispatch-candidates/empty-exclusions/pair/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDispatchAudit$/^eq\\-repeat$/^5$|^BenchmarkDispatchAudit$/^eq\\-repeat$/^100$|^BenchmarkDispatchAudit$/^eq\\-unique\\-miss$/^100$|^BenchmarkDispatchAudit$/^compact\\-repeat$/^100$|^BenchmarkDispatchAudit$/^source\\-64$/^100$|^BenchmarkDispatchAudit$/^excluded$/^100$|^BenchmarkDispatchAudit$/^wildcard$/^100$|^BenchmarkDispatchAudit$/^native\\-eq$/^100$|^BenchmarkDispatchAudit$/^native\\-gte\\-small$/^100$|^BenchmarkProductionBatch$/^Fresh$/^mixed$/^100$|^BenchmarkProductionBatch$/^Fresh$/^zero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^unrelated$/^100$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^1$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^5$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^15$",
+        "-test.benchtime=100x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "candidate.txt",
+      "started": 1796508978.386271,
+      "seconds": 2.010101079940796,
+      "loadavg_start": [
+        4.57958984375,
+        4.7890625,
+        5.17236328125
+      ],
+      "loadavg_end": [
+        4.57958984375,
+        4.7890625,
+        5.17236328125
+      ]
+    }
+  ]
+}
