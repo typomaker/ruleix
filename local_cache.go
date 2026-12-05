@@ -38,14 +38,14 @@ func (p *localAllIntersection) candidates(first rankedBitmap, remaining []ranked
 	var right *roaring.Bitmap
 	best := ^uint64(0)
 	for _, child := range remaining {
-		if child.bits == nil || child.owned || child.bits == first.bits {
+		if child.bits == nil || child.isOwned() || child.bits == first.bits {
 			continue
 		}
 		if child.card < best {
 			right, best = child.bits, child.card
 		}
 	}
-	if right == nil || first.owned {
+	if right == nil || first.isOwned() {
 		return nil
 	}
 	if p.left != first.bits || p.right != right {

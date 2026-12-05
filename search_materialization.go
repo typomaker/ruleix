@@ -34,7 +34,7 @@ func prepareRankedAllCandidates[C any](
 	root.children[rankedChildren[0].childIdx].search(value, bits, pool)
 	rankedChildren[0].bits = bits
 	rankedChildren[0].card = bits.GetCardinality()
-	rankedChildren[0].owned = true
+	rankedChildren[0].flags = rankedOwnedFlag
 	if rankedChildren[0].card <= allCandidateScanLimit {
 		if root.directIDComplete {
 			return true
@@ -96,7 +96,7 @@ func materializeRankedAfterFirst[C any](
 		root.children[rankedChildren[i].childIdx].search(value, bits, pool)
 		rankedChildren[i].bits = bits
 		rankedChildren[i].card = bits.GetCardinality()
-		rankedChildren[i].owned = true
+		rankedChildren[i].flags = rankedOwnedFlag
 		if bits.IsEmpty() {
 			return false
 		}

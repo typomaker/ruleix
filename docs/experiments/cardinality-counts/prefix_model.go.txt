@@ -1,10 +1,9 @@
 package ruleix
 
 import (
- "cmp"
- "runtime"
- "sort"
- "testing"
+	"cmp"
+	"runtime"
+	"testing"
 )
 
 var countPrefixSink uint64
@@ -12,58 +11,100 @@ var countPrefixSink uint64
 // A diagnostic alternative for bitmap boundary blocks, not production code.
 // Prefix storage is deliberately visible to allocation/retention accounting.
 func modelBitmapPrefix(index *orderedIndex[int]) []uint64 {
- items:=index.blocks[0].items
- sums:=make([]uint64,len(items)+1)
- for i,item:=range items {sums[i+1]=sums[i]+item.bits.GetCardinality()}
- return sums
+	items := index.blocks[0].items
+	sums := make([]uint64, len(items)+1)
+	for i, item := range items {
+		sums[i+1] = sums[i] + item.bits.GetCardinality()
+	}
+	return sums
 }
 
 func modelBitmapIndex() orderedIndex[int] {
- index:=newOrderedIndex(cmp.Compare[int])
- for key:=range 64 {for container:=range 32 {index.insert(key,uint32(container<<16|key))}}
- index.prepareSearch()
- return index
+	index := newOrderedIndex(cmp.Compare[int])
+	for key := range 64 {
+		for container := range 32 {
+			index.insert(key, uint32(container<<16|key))
+		}
+	}
+	index.prepareSearch()
+	return index
+}
+
+// Keep routing, comparisons and whole-block arithmetic identical in both lanes.
+func modelBitmapEstimate(index *orderedIndex[int], sums []uint64, value int) uint64 {
+	block := index.blockFor(value)
+	items := index.blocks[block].items
+	lo, hi := 0, len(items)
+	for lo < hi {
+		mid := int(uint(lo+hi) >> 1)
+		if index.compare(items[mid].value, value) < 0 {
+			lo = mid + 1
+		} else {
+			hi = mid
+		}
+	}
+	var count uint64
+	if sums == nil {
+		count = index.boundaryCardinality(block, lo, len(items))
+	} else {
+		count = sums[len(items)] - sums[lo]
+	}
+	return count + index.blockPrefix[len(index.blocks)] - index.blockPrefix[block+1]
 }
 
 func BenchmarkBitmapPrefixModel(b *testing.B) {
- index:=modelBitmapIndex()
- for _,prefix:=range []bool{false,true} {
-  name:="LeafSum"
-  if prefix {name="Prefix"}
-  b.Run(name,func(b *testing.B){
-   var sums []uint64
-   if prefix {sums=modelBitmapPrefix(&index)}
-   b.ReportAllocs()
-   b.ResetTimer()
-   for range b.N {
-    if sums==nil {countPrefixSink=index.estimateCardinality(31,true,true)} else {
-     items:=index.blocks[0].items
-     lo:=sort.Search(len(items),func(i int)bool{return items[i].value>=31})
-     countPrefixSink=sums[len(items)]-sums[lo]
-    }
-   }
-  })
- }
+	index := modelBitmapIndex()
+	for _, prefix := range []bool{false, true} {
+		name := "LeafSum"
+		if prefix {
+			name = "Prefix"
+		}
+		b.Run(name, func(b *testing.B) {
+			var sums []uint64
+			if prefix {
+				sums = modelBitmapPrefix(&index)
+			}
+			b.ReportAllocs()
+			b.ResetTimer()
+			for range b.N {
+				countPrefixSink = modelBitmapEstimate(&index, sums, 31)
+			}
+			b.StopTimer()
+			if countPrefixSink != 1056 {
+				b.Fatal("model count differs from the scalar fixture")
+			}
+
+		})
+	}
 }
 
 func BenchmarkBitmapPrefixStorage(b *testing.B) {
- index:=modelBitmapIndex()
- for _,prefix:=range []bool{false,true} {
-  name:="NoMetadata"
-  if prefix {name="Prefix"}
-  b.Run(name,func(b *testing.B){
-   held:=make([][]uint64,b.N)
-   runtime.GC();runtime.GC()
-   var before,after runtime.MemStats
-   runtime.ReadMemStats(&before)
-   b.ReportAllocs()
-   b.ResetTimer()
-   for i:=range held {if prefix {held[i]=modelBitmapPrefix(&index)}}
-   b.StopTimer()
-   runtime.GC();runtime.GC();runtime.ReadMemStats(&after)
-   b.ReportMetric(float64(int64(after.HeapAlloc)-int64(before.HeapAlloc))/float64(b.N),"retained-B/block")
-   runtime.KeepAlive(held)
-   runtime.KeepAlive(index)
-  })
- }
+	index := modelBitmapIndex()
+	for _, prefix := range []bool{false, true} {
+		name := "NoMetadata"
+		if prefix {
+			name = "Prefix"
+		}
+		b.Run(name, func(b *testing.B) {
+			held := make([][]uint64, b.N)
+			runtime.GC()
+			runtime.GC()
+			var before, after runtime.MemStats
+			runtime.ReadMemStats(&before)
+			b.ReportAllocs()
+			b.ResetTimer()
+			for i := range held {
+				if prefix {
+					held[i] = modelBitmapPrefix(&index)
+				}
+			}
+			b.StopTimer()
+			runtime.GC()
+			runtime.GC()
+			runtime.ReadMemStats(&after)
+			b.ReportMetric(float64(int64(after.HeapAlloc)-int64(before.HeapAlloc))/float64(b.N), "retained-B/block")
+			runtime.KeepAlive(held)
+			runtime.KeepAlive(index)
+		})
+	}
 }

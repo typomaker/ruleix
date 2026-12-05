@@ -169,7 +169,7 @@ func searchAllMatches[C any, ID comparable](
 		rankedChildren[0].card <= allCandidateScanLimit {
 		// Dispatch here to avoid reserving the ordinary kernel's frame for the deferred path.
 		var handled bool
-		if len(rankedChildren) > 2 && rankedChildren[0].lazy {
+		if len(rankedChildren) > 2 && rankedChildren[0].isDeferred() {
 			result, handled = appendNativeLazyRanked(root, value, rankedChildren, pool, exclusions, values, result)
 		} else {
 			result, handled = appendNativeRanked(root, value, rankedChildren, pool, exclusions, values, result)

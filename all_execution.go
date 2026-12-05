@@ -93,16 +93,16 @@ func (r *allRule[T]) intersectRankedInOrderObserved(
 				pool.put(bits)
 				dst.Clear()
 				for j := range rankedChildren {
-					if rankedChildren[j].owned {
+					if rankedChildren[j].isOwned() {
 						pool.put(rankedChildren[j].bits)
-						rankedChildren[j].owned = false
+						rankedChildren[j].flags = 0
 					}
 				}
 				return false
 			}
 			rankedChildren[i].bits = bits
 			rankedChildren[i].card = card
-			rankedChildren[i].owned = true
+			rankedChildren[i].flags = rankedOwnedFlag
 		}
 		// Conservative or unavailable estimates can put a genuinely small result
 		// on the bitmap path. Once a child has been materialized, reuse its measured
@@ -131,9 +131,9 @@ func (r *allRule[T]) intersectRankedInOrderObserved(
 			}
 			dst.Clear()
 			for j := range rankedChildren {
-				if rankedChildren[j].owned {
+				if rankedChildren[j].isOwned() {
 					pool.put(rankedChildren[j].bits)
-					rankedChildren[j].owned = false
+					rankedChildren[j].flags = 0
 				}
 			}
 			return false
@@ -144,9 +144,9 @@ func (r *allRule[T]) intersectRankedInOrderObserved(
 		}
 		if dst.IsEmpty() {
 			for j := range rankedChildren {
-				if rankedChildren[j].owned {
+				if rankedChildren[j].isOwned() {
 					pool.put(rankedChildren[j].bits)
-					rankedChildren[j].owned = false
+					rankedChildren[j].flags = 0
 				}
 			}
 			return false
@@ -195,7 +195,7 @@ func (r *allRule[T]) materializeUnsupportedRemaining(v T, pool *bitmapPool, rema
 		r.children[remaining[i].childIdx].search(v, bits, pool)
 		remaining[i].bits = bits
 		remaining[i].card = bits.GetCardinality()
-		remaining[i].owned = true
+		remaining[i].flags = rankedOwnedFlag
 		if bits.IsEmpty() {
 			return false
 		}
@@ -332,7 +332,7 @@ func (r *allRule[T]) collectSharedWildcards( //nolint:gocognit
 				rankedChildren[j].card = card
 			}
 		}
-		rankedChildren[i].owned = true
+		rankedChildren[i].flags = rankedOwnedFlag
 	}
 
 	// Every member of a group now points at the already-combined result
@@ -434,7 +434,7 @@ func (r *allRule[T]) deduplicateEqualityResults( //nolint:gocognit,nestif
 
 func (*allRule[T]) releaseRanked(pool *bitmapPool, rankedChildren []rankedBitmap) {
 	for _, child := range rankedChildren {
-		if child.bits != nil && child.owned {
+		if child.bits != nil && child.isOwned() {
 			pool.put(child.bits)
 		}
 	}

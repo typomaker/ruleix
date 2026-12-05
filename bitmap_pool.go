@@ -112,8 +112,7 @@ type rankedBitmap struct {
 	bits     *roaring.Bitmap
 	card     uint64
 	childIdx int
-	owned    bool
-	lazy     bool
+	flags    uint8
 }
 
 type rankedBitmapBuffer struct {

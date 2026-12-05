@@ -157,3 +157,19 @@ with no per-operand sorting-state branch. The caller dispatches directly to
 this kernel, avoiding a second ordinary-kernel frame and argument forwarding.
 Targeted tests cover public fixtures, native wildcard postings, unsupported
 source fallback, stable output and selective rejection. Compatible lint passes.
+
+`24bdba9` still slows the positive fixture versus `15952ff` by 4.91%, while
+rejecting improves 9.27%. Paired profiles and bounded assembly were collected.
+The two-bool ranked record keeps Sizeof 32 but changes aggregate argument /
+swap lowering: the candidate has separate ownership/deferred byte moves and
+bulk temporary/write-barrier moves in the inlined tail sort. The correction
+packs both markers into the original ownership byte. Owned materialization
+replaces the native marker; borrowed deferred postings must never be released.
+Full tests/examples and compatible lint pass; ownership, byte offset and size
+invariants are checked. Measurement is required before attributing the full
+time difference to this lowering change.
+
+The bitmap prefix model now shares routing, comparator calls and block-prefix
+arithmetic between both lanes and checks the scalar count. Storage accounting
+isolates the additional backing array; the model has no private production
+input and is not an implemented Index feature.

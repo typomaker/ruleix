@@ -23,7 +23,7 @@ func TestLazyNativeRankingPreservesRejectionOrder(t *testing.T) {
 	pool.searchFlags = singleQueryFlag
 	ranked := make([]rankedBitmap, len(children))
 	require.True(t, root.rankChildren(0, pool, ranked[:]))
-	require.True(t, ranked[0].lazy)
+	require.True(t, ranked[0].isDeferred())
 	require.Equal(t, 1, ranked[1].childIdx)
 	values := []int{100, 101, 102, 103, 104, 105, 106, 107, 108, 109}
 	result, ok := appendNativeLazyRanked(root, 0, ranked[:], pool, nil, values, nil)
@@ -42,6 +42,7 @@ func TestLazyNativeRankingUsesExistingBufferPadding(t *testing.T) {
 		owned    bool
 	}
 	require.Equal(t, unsafe.Sizeof(previous{}), unsafe.Sizeof(rankedBitmap{}))
+	require.Equal(t, unsafe.Offsetof(previous{}.owned), unsafe.Offsetof(rankedBitmap{}.flags))
 }
 
 func TestSingleSourceKeepsBroadAndObservedPlansSorted(t *testing.T) {
@@ -80,7 +81,7 @@ func TestLazyNativeRankingHandlesNativeWildcardPostings(t *testing.T) {
 	context := index.batchContext(1)
 	defer context.close()
 	ranked := []rankedBitmap{
-		{bits: roaring.BitmapOf(97, 500, 700), card: 3, childIdx: 0, lazy: true},
+		{bits: roaring.BitmapOf(97, 500, 700), card: 3, childIdx: 0, flags: rankedDeferredFlag},
 		{card: ^uint64(0), childIdx: 1},
 	}
 	result, ok := appendNativeLazyRanked(root, nativeConsumerFixture{a: 500}, ranked, context.pool, nil, index.values, nil)
@@ -93,4 +94,17 @@ func TestLazyNativeRankingRetainsUnsupportedSourceFallback(t *testing.T) {
 	result, ok := appendNativeLazyRanked(root, 0, []rankedBitmap{{card: 1}}, newLocalBitmapPool(0), nil, []int{0}, nil)
 	require.False(t, ok)
 	require.Nil(t, result)
+}
+
+func TestRankedFlagsKeepBorrowedNativePostingsImmutable(t *testing.T) {
+	bits := roaring.BitmapOf(1, 2)
+	ranked := []rankedBitmap{{bits: bits, flags: rankedDeferredFlag}}
+	require.False(t, ranked[0].isOwned())
+	require.True(t, ranked[0].isDeferred())
+	root := &allRule[int]{}
+	root.releaseRanked(newBitmapPool(), ranked)
+	require.Equal(t, []uint32{1, 2}, bits.ToArray())
+	ranked[0].flags = rankedOwnedFlag
+	require.True(t, ranked[0].isOwned())
+	require.False(t, ranked[0].isDeferred())
 }

@@ -199,7 +199,7 @@ func TestAllUsesWarmOrderedLocalBitmapsDuringPlanning(t *testing.T) {
 	require.True(t, root.rankChildren(query, local.pool, ranked))
 	for _, child := range ranked {
 		require.NotNil(t, child.bits)
-		require.False(t, child.owned)
+		require.False(t, child.isOwned())
 	}
 	pool := local.pool
 	local.Close()

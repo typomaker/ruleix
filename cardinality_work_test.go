@@ -144,7 +144,7 @@ func TestAllEmptyUnsupportedOperandStopsCandidateChecks(t *testing.T) {
 	require.Zero(t, probe.matchIDCalls)
 	require.Zero(t, r.executionCounters.containsChecks)
 	require.Equal(t, 1, empty.child.searchCalls)
-	require.True(t, remaining[1].owned)
+	require.True(t, remaining[1].isOwned())
 	r.releaseRanked(pool, remaining)
 }
 

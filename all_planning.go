@@ -320,7 +320,7 @@ func (r *allRule[T]) storeLocalResult(
 		return
 	}
 	for _, child := range rankedChildren {
-		if child.bits == nil || child.owned {
+		if child.bits == nil || child.isOwned() {
 			return
 		}
 	}
