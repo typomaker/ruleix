@@ -67,33 +67,37 @@ func (r *allRule[T]) rankChildren(
 				if bits, found := provider.lookupCachedBitmap(v, pool); found {
 					rankedChildren[i].bits = bits
 					rankedChildren[i].card = bits.GetCardinality()
-					if rankedChildren[i].card == 0 {
-						return false
-					}
-					if rankedChildren[i].card == 1 && r.directIDComplete {
-						if complete, empty := r.checkSingletonTail(v, pool, rankedChildren, i+1); complete {
-							if empty {
-								return false
+					if rankedChildren[i].card <= 1 {
+						if rankedChildren[i].card == 0 {
+							return false
+						}
+						if r.directIDComplete {
+							if complete, empty := r.checkSingletonTail(v, pool, rankedChildren[i+1:]); complete {
+								if empty {
+									return false
+								}
+								break
 							}
-							break
 						}
 					}
 					continue
 				}
 			}
 			if estimate, ok := estimateCardinalityForPlan(child, v, pool); ok {
-				if estimate == 0 {
-					return false
-				}
 				rankedChildren[i].card = estimate
 				// Preserve cheap boundary/cache empty proofs before skipping
 				// counts that cannot improve a singleton source.
-				if estimate == 1 && r.directIDComplete {
-					if complete, empty := r.checkSingletonTail(v, pool, rankedChildren, i+1); complete {
-						if empty {
-							return false
+				if estimate <= 1 {
+					if estimate == 0 {
+						return false
+					}
+					if r.directIDComplete {
+						if complete, empty := r.checkSingletonTail(v, pool, rankedChildren[i+1:]); complete {
+							if empty {
+								return false
+							}
+							break
 						}
-						break
 					}
 				}
 			} else if checker, ok := child.(cardinalityZeroChecker[T]); ok && checker.isCardinalityZero(v) {

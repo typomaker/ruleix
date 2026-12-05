@@ -39,18 +39,19 @@ func (r *betweenRule[T, V]) isBoundaryCardinalityZero(v T) bool {
 // An unsupported representation keeps full ranking, including native cached
 // cardinalities that do not have a corresponding cached bitmap.
 func (r *allRule[T]) checkSingletonTail(
-	v T, pool *bitmapPool, ranked []rankedBitmap, start int,
+	v T, pool *bitmapPool, ranked []rankedBitmap,
 ) (complete, empty bool) {
-	for i := start; i < len(r.children); i++ {
+	for i := range ranked {
 		if ranked[i].card != ^uint64(0) {
 			continue
 		}
-		checker, ok := unwrapExecutionRule(r.children[i]).(boundaryCardinalityZeroChecker[T])
+		childIdx := ranked[i].childIdx
+		checker, ok := unwrapExecutionRule(r.children[childIdx]).(boundaryCardinalityZeroChecker[T])
 		if !ok {
 			return false, false
 		}
 		if pool.local != nil {
-			if provider := r.childExecution(i).cached; provider != nil {
+			if provider := r.childExecution(childIdx).cached; provider != nil {
 				if bits, found := provider.lookupCachedBitmap(v, pool); found {
 					ranked[i].bits, ranked[i].card = bits, bits.GetCardinality()
 					if ranked[i].card == 0 {

@@ -40,8 +40,11 @@ def main():
             print(f"{name}: {before:g} -> {after:g} ns/op ({delta:+.2f}%)")
         elif before != after:
             print(f"{name}: {before:g} -> {after:g} {unit}")
-    target = args.directory / (args.suite + "-summary.json")
-    target.write_text("[\n" + ",\n".join(json.dumps(row) for row in report) + "\n]\n")
+    chunks = [report[i:i + 400] for i in range(0, len(report), 400)]
+    for index, chunk in enumerate(chunks):
+        suffix = "" if len(chunks) == 1 else f"-{index}"
+        target = args.directory / (args.suite + "-summary" + suffix + ".json")
+        target.write_text("[\n" + ",\n".join(json.dumps(row) for row in chunk) + "\n]\n")
 
 
 if __name__ == "__main__":

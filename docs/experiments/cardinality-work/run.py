@@ -14,6 +14,7 @@ import time
 SUITES = {
     "focused": ("^BenchmarkCardinalityWork$", "500ms"),
     "ordering": ("^BenchmarkCardinalityNarrowOrder$", "500ms"),
+    "ordering-review": ("^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$", "1s"),
     "between-review": ("^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$", "1s"),
     "production-review": ("^BenchmarkProductionShape(LossySearch|Search)$", "1s"),
     "controls": (
@@ -24,6 +25,7 @@ SUITES = {
         "200ms",
     ),
     "native": ("^BenchmarkNativeConsumers$", "100ms"),
+    "native-allocation-review": ("^BenchmarkNativeConsumers$/(AllRange|CompareGTE)$/Slots=(8|32)$/Batch=100$/Unique=true$", "64x"),
     "memory": ("^BenchmarkProductionShapeLocalRetainedMemory$", "64x"),
 }
 
@@ -54,6 +56,8 @@ def main():
     pattern, duration = SUITES[args.suite]
     binaries = {"baseline": args.baseline.resolve(), "candidate": args.candidate.resolve()}
     env = dict(os.environ, GOMAXPROCS="1")
+    if args.suite == "native-allocation-review":
+        env["GOGC"] = "off"
     with open("/private/tmp/ruleix-benchmark.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         assert_idle()
@@ -65,6 +69,7 @@ def main():
             "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
             "suite": args.suite,
             "GOMAXPROCS": 1,
+            "GOGC": env.get("GOGC", "default"),
             "runs": [],
         }
         order = ["baseline", "candidate", "candidate", "baseline", "baseline", "candidate"] * args.cycles

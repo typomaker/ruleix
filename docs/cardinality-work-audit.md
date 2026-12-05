@@ -77,7 +77,7 @@ each schema position, cached singleton sources, continued ranking for a
 smaller positive bound, and cleanup after an unsupported empty operand.
 
 `go test ./... -coverprofile=coverage.out` passed, including examples. Root
-statement coverage is 93.2%; changed executable-line coverage is 55/55 (100%).
+statement coverage is 93.2%; changed executable-line coverage is 62/62 (100%).
 Final benchmark, profile, retention, vet and differential results are pending.
 
 ## Corrected singleton experiment
@@ -130,3 +130,21 @@ contexts, holding each until after two GCs. CPU/allocation profiles use the
 focused suite at 500 ms per case with `-test.cpuprofile` and
 `-test.memprofile`, independently for each binary. Timing under profiling is
 not used as a paired latency result.
+
+## Broad-path mitigation under verification
+
+Longer A/B/B/A/A/B repeats (two cycles, one second per case) reproduced
+1.8-2.2% slower eight/sixteen-candidate late-empty controls at `c9a7fdc`
+versus its parent `32fc88e`. Paired two-second CPU profiles were collected.
+Assembly inspection showed the `[2]int` All ranking frame growing from
+240 to 256 bytes with a different prologue after adding the boundary helper.
+That layout change is an attribution lead, not proof by itself. The next
+mitigation removes the helper's redundant start-index argument and combines
+zero/singleton guards so ordinary bounds need only one comparison. Paired
+repeats and assembly checks must establish its actual effect.
+
+The full native matrix also exposed allocation-count rounding at very small
+adaptive iteration counts (14 versus 15 operations in one case). Fixed
+64-operation controls with GC disabled are required before attributing these
+differences to the candidate. No allocation regression is accepted on this
+basis; paired allocation profiles remain part of the investigation.

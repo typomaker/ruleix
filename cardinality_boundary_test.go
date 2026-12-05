@@ -73,17 +73,17 @@ func TestSingletonTailKeepsEmptyProofsAndFallback(t *testing.T) {
 		r := &allRule[int]{children: []Rule[int]{tail}}
 		r.prepareSearch()
 		ranked := []rankedBitmap{{card: ^uint64(0)}}
-		complete, empty := r.checkSingletonTail(0, newLocalBitmapPool(0), ranked, 0)
+		complete, empty := r.checkSingletonTail(0, newLocalBitmapPool(0), ranked)
 		require.True(t, complete)
 		require.Equal(t, bits.IsEmpty(), empty)
 		require.Same(t, bits, ranked[0].bits)
 	}
 	unsupported := &costlyEstimateRule{child: &countingRule{ids: []uint32{1}}}
 	r := &allRule[int]{children: []Rule[int]{unsupported}}
-	complete, empty := r.checkSingletonTail(0, newBitmapPool(), []rankedBitmap{{card: ^uint64(0)}}, 0)
+	complete, empty := r.checkSingletonTail(0, newBitmapPool(), []rankedBitmap{{card: ^uint64(0)}})
 	require.False(t, complete)
 	require.False(t, empty)
-	complete, empty = r.checkSingletonTail(0, newBitmapPool(), []rankedBitmap{{card: 9}}, 0)
+	complete, empty = r.checkSingletonTail(0, newBitmapPool(), []rankedBitmap{{card: 9}})
 	require.True(t, complete)
 	require.False(t, empty)
 }
