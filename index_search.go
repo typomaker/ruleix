@@ -37,6 +37,8 @@ func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
 		searchAllMatches(ix.root.(*allRule[C]), ix.values, pool, ix.exclusions, value, dst, nil)
 		return len(*dst) != before
 	}
+	// Native execution avoids result bitmaps; broad ordered batches may instead
+	// materialize once per repeated key. Inspector wrappers use the paths below.
 	if ix.native && !pool.isNativeBatch() {
 		return ix.searchNative(value, dst, pool)
 	}
@@ -96,6 +98,8 @@ func searchAllMatches[C any, ID comparable](
 	metrics *inspectorRuntime,
 ) {
 	result := *dst
+	// Whole-result reuse is safe only for the same query proof and no exclusions.
+	// Candidate-mask reuse separately verifies posting identity on every offer.
 	if len(exclusions) == 0 {
 		if cached := root.loadLocalQueryResult(pool, value); cached != nil {
 			for _, id := range cached.ids {
@@ -193,6 +197,8 @@ func searchAllMatches[C any, ID comparable](
 			return
 		}
 	}
+	// Small candidates favor direct validation; broad sets favor intersection.
+	// Estimates may narrow during materialization, so dispatch is reconsidered.
 	initiallyBroad := rankedChildren[0].card > allCandidateScanLimit
 	var candidates *roaring.Bitmap
 	var cachedResult *localAllResult

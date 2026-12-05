@@ -1,0 +1,39 @@
+{
+  "target_max_mean_time_ns": 150000000,
+  "cap": 20000,
+  "rule": "Same count for both routes, slowest pilot sets count; no fixed million-call suites.",
+  "groups": {
+    "20000": [
+      [
+        "native-gte-small",
+        16
+      ]
+    ],
+    "5000": [
+      [
+        "native-gte-small",
+        100
+      ],
+      [
+        "native-gte-unique",
+        16
+      ]
+    ],
+    "2000": [
+      [
+        "native-gte-repeat",
+        16
+      ]
+    ],
+    "200": [
+      [
+        "native-gte-repeat",
+        100
+      ],
+      [
+        "native-gte-unique",
+        100
+      ]
+    ]
+  }
+}

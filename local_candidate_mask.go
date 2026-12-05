@@ -20,6 +20,10 @@ type candidateMaskOperand[T any] interface {
 	applyPackedEqualityMask(T, []uint32, uint64, int, *localAllIntersection) uint64
 }
 
+// The 8-child ceiling belongs to the Local uint8 operand plan, not uint64
+// candidate capacity. Batch admission currently reuses this proof and can
+// conservatively reject otherwise suitable 9-child roots; see the dispatch audit.
+// Eq and smallBetween are currently the only candidateMaskOperand implementers.
 func (r *allRule[T]) prepareNarrowMaskOperands() {
 	r.shortBatchAnchor = 0
 	if len(r.children) < 2 || len(r.children) > 8 {

@@ -1,0 +1,28 @@
+{
+  "purpose": "Iteration calibration only, not paired acceptance latency.",
+  "runs": [
+    {
+      "command": [
+        "/private/tmp/ruleix-batch-dispatch-audit/v2-no-boundary-reuse/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDispatchAudit$/^compact\\-repeat$/^100$|^BenchmarkDispatchAudit$/^compact\\-varied$/^100$|^BenchmarkDispatchAudit$/^compact\\-unique$/^100$|^BenchmarkDispatchAudit$/^source\\-64$/^100$",
+        "-test.benchtime=100x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "candidate.txt",
+      "started": 1796507147.309248,
+      "seconds": 0.6669771671295166,
+      "loadavg_start": [
+        5.52783203125,
+        5.13818359375,
+        4.7939453125
+      ],
+      "loadavg_end": [
+        5.52783203125,
+        5.13818359375,
+        4.7939453125
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+// Run with: go run tokens.go BASELINE_SOURCE CURRENT_CHECKOUT
+// Compare production tokens and compiler/build directives after comment edits.
+package main
+
+import (
+ "crypto/sha256"
+ "encoding/json"
+ "fmt"
+ "go/scanner"
+ "go/token"
+ "os"
+ "path/filepath"
+ "strings"
+)
+
+type identity struct { Tokens, Directives string }
+func digest(path string) identity {
+ data, err := os.ReadFile(path); if err != nil { panic(err) }
+ var s scanner.Scanner
+ set := token.NewFileSet()
+ s.Init(set.AddFile(path, -1, len(data)), data, func(p token.Position, msg string) { panic(msg) }, scanner.ScanComments)
+ var tokens, directives strings.Builder
+ for {
+  _, kind, literal := s.Scan()
+  if kind == token.EOF { break }
+  if kind == token.COMMENT {
+   if strings.HasPrefix(literal,"//go:") || strings.HasPrefix(literal,"// +build") || strings.HasPrefix(literal,"//line ") || strings.HasPrefix(literal,"/*line ") {
+    fmt.Fprintln(&directives,literal)
+   }
+   continue
+  }
+  fmt.Fprintf(&tokens,"%s:%d:%s\n",kind,len(literal),literal)
+ }
+ return identity{fmt.Sprintf("%x",sha256.Sum256([]byte(tokens.String()))),fmt.Sprintf("%x",sha256.Sum256([]byte(directives.String())))}
+}
+func main() {
+ if len(os.Args)!=3 { panic("expected baseline source and current checkout") }
+ names,err:=filepath.Glob(filepath.Join(os.Args[1],"*.go")); if err!=nil {panic(err)}
+ files:=map[string]identity{}
+ for _,path:=range names {
+  name:=filepath.Base(path)
+  if strings.HasSuffix(name,"_test.go") {
+   if name=="dispatch_audit_test.go" && digest(path)!=digest(filepath.Join(os.Args[2],name)) {panic("synthetic fixture body changed")}
+   continue
+  }
+  before:=digest(path); after:=digest(filepath.Join(os.Args[2],name))
+  if before!=after {panic("executable tokens or directives changed: "+name)}
+  files[name]=before
+ }
+ output:=map[string]any{"production_revision":"78c08691d46c7bd71521de9e0650b320d720cafe","equivalent":true,"synthetic_fixture_equivalent":true,"files":files,"scope":"Root production Go files; tokens ignore ordinary comments/positions, directives compared separately."}
+ if err:=json.NewEncoder(os.Stdout).Encode(output);err!=nil {panic(err)}
+}

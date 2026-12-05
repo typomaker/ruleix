@@ -4,6 +4,9 @@ import "github.com/RoaringBitmap/roaring/v2"
 
 // Standalone broad batches emit cached results directly. Estimate only a miss,
 // and keep bounded selections on the native path without materializing a bitmap.
+// Repeated broad keys amortize materialization; unique/small keys can lose to
+// direct native execution. A miss currently captures the key and estimates again;
+// a small result then falls back and may repeat the estimate (dispatch audit).
 type nativeBatchBitmapSource[T any] interface {
 	nativeBatchBitmap(T, *bitmapPool) (*roaring.Bitmap, bool)
 }

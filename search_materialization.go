@@ -167,6 +167,8 @@ func appendBitmapAllMatches[ID comparable](
 // Below this size Iterate avoids an iterator allocation and its callback cost
 // is lower than the batch setup. Wide results benefit substantially from
 // decoding IDs in batches.
+// This heuristic is retained from prior iterator controls; the dispatch audit
+// does not establish a fresh optimum at the 4096-ID boundary.
 const manyIteratorCardinalityThreshold = 4 << 10
 
 func appendBitmapValues[ID comparable](bits *roaring.Bitmap, values []ID, result []ID) []ID {

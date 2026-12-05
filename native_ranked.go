@@ -2,6 +2,9 @@ package ruleix
 
 import "github.com/RoaringBitmap/roaring/v2"
 
+// Resolve each small native operand only after a candidate reaches it.
+// Ready bitmap membership avoids another getter; unsupported/wide operand slots
+// retain direct matching. See docs/batch-dispatch-audit.md for routing limits.
 func appendNativeRanked[C any, ID comparable](
 	root *allRule[C], value C, ranked []rankedBitmap, pool *bitmapPool,
 	exclusions []exclusionRule[C], values []ID, result []ID,

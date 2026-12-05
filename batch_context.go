@@ -2,6 +2,9 @@ package ruleix
 
 // batchContext acquires a request-owned context without allocating its handle.
 func (ix *Index[C, ID]) batchContext(conditionCount int) localContext[C, ID] {
+	// One context owns the entire request, including Local fallbacks. Sampling
+	// preserves inspector behavior; observed pools must not leak into fast masks.
+	// Reset/close bounds all query keys and cached results to this lifetime.
 	localOrdinal := ix.localTelemetry.Add(1)
 	sampled := localOrdinal%64 == 0
 	observed := (ix.rootMetrics != nil || ix.localInspectors != nil) && sampled

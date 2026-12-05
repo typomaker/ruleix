@@ -17,6 +17,9 @@ func (ix *Index[C, ID]) Search(conditions []C, found [][]ID) bool {
 	return ix.searchBatch(conditions, found, batchTyped, nil)
 }
 
+// Public Search selects Typed. Common/Full/Staged/Lazy/Subgroups/Candidates
+// are test-selected experiments, not automatic production alternatives.
+// Routing rationale and counterexamples: docs/batch-dispatch-audit.md.
 type batchStrategy uint8
 
 const (
@@ -30,6 +33,8 @@ const (
 	batchTyped
 )
 
+// Width bounds request scratch; the candidate limit is a hard uint64 capacity,
+// not a performance threshold. Each group must independently satisfy it.
 const batchWidth = 128
 const batchCandidateLimit = 64
 
@@ -69,6 +74,8 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	context := ix.batchContext(len(conditions))
 	local := &context
 	// The factory initializes the request mode; only native batches replace it.
+	// Broad standalone native queries can reuse request-local bitmap results.
+	// Small or mostly unique keys can pay extra estimation/cache work instead.
 	if len(conditions) >= 16 && ix.native && !ix.nativeBounded && !ix.nativeEquality {
 		local.pool.searchFlags = nativeBatchFlag
 	}
@@ -76,6 +83,8 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	// Build-proved sources avoid speculative planning for 5–15 conditions.
 	// Other short shapes keep the established kernel; context and destinations
 	// are already valid for the complete request.
+	// Floors 5 and 16 are cost heuristics, not semantic requirements. The short
+	// path needs a Build-proved globally bounded anchor; see audit short controls.
 	if len(conditions) < 16 {
 		if len(conditions) >= 5 && strategy == batchTyped {
 			if root, ok := ix.root.(*allRule[C]); ok && root.shortBatchAnchor != 0 && !local.observed {
@@ -86,6 +95,8 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 		return batchLocalSearch(local, conditions, found, nil, work)
 	}
 	root, supported := ix.root.(*allRule[C])
+	// Incomplete direct matching needs bitmap execution; observed calls must
+	// visit instrumented kernels. Neither guard is a speed-only preference.
 	if strategy == batchLocal || !supported || !root.directIDComplete || local.observed {
 		return batchLocalSearch(local, conditions, found, nil, work)
 	}
@@ -129,6 +140,8 @@ func (ix *Index[C, ID]) searchBatchChunk(
 	root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, strategy batchStrategy, work *batchWork,
 ) bool {
 	anchor, source, card := batchAnchor(root, values[0], work)
+	// This first-offer check saves setup; it cannot bound other postings.
+	// Wildcards/Lossy anchors cannot supply the exact missing-key proof.
 	if anchor < 0 || card > batchCandidateLimit {
 		return batchLocalSearch(local, values, found, nil, work)
 	}
@@ -143,6 +156,8 @@ func (ix *Index[C, ID]) searchBatchChunk(
 	if work != nil {
 		work.peakScratchBytes = max(work.peakScratchBytes, uint64(unsafe.Sizeof(batchScratch{})))
 	}
+	// Legacy experiments require one common posting; Typed groups by exact
+	// identity instead. This switch is not reached via another public strategy.
 	if strategy != batchSubgroups && strategy != batchCandidates && strategy != batchTyped {
 		for _, posting := range postings[1:len(values)] {
 			if posting != postings[0] {
@@ -223,6 +238,7 @@ func (ix *Index[C, ID]) searchBatchGroup(
 	posting *equalitySet, anchor int, strategy batchStrategy, scratch *batchScratch, work *batchWork,
 ) bool {
 	card := posting.cardinality()
+	// Required even after the chunk check: a later query can have 65+ IDs.
 	if card > batchCandidateLimit {
 		return batchLocalSearch(local, values, found, rows, work)
 	}
@@ -240,6 +256,8 @@ func (ix *Index[C, ID]) searchBatchGroup(
 	for i := range len(rows) {
 		masks[i] = batchAllBits(len(ids))
 	}
+	// Only the Typed arm is selected by public Search; other arms retain
+	// controlled test comparisons. They are cleanup candidates, not fallbacks.
 	switch strategy {
 	case batchTyped:
 		batchTypedMasks(root, values, rows, ids, masks, anchor, work)
@@ -248,6 +266,8 @@ func (ix *Index[C, ID]) searchBatchGroup(
 	default:
 		batchOperandMasks(root, values, rows, ids, masks, anchor, strategy, work)
 	}
+	// Keep exclusions at the output edge and append in internal insertion order.
+	// An empty exclusion list still calls the helper today; the audit tests its cost.
 	matched := false
 	for i, row := range rows {
 		for mask := masks[i]; mask != 0; mask &= mask - 1 {

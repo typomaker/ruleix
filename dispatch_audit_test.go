@@ -223,9 +223,13 @@ func TestDispatchAuditCasesMatchScalar(t *testing.T) {
 	}
 }
 
-// Counts are chosen per case from an untimed pilot. The benchmark calls only
+// Counts are chosen per case from a separate calibration pilot. The benchmark calls only
 // public Search; it has no strategy bridge, per-call clock or timed counters.
-// Local host and final paired results are recorded in docs/batch-dispatch-audit.md.
+// Latest local: Go 1.27.3 darwin/arm64, GOMAXPROCS=1/GOGC=100, six paired
+// samples, <=20k calls/sample (adaptive; no per-call clocks). Default versus
+// no-Eq-reuse: eq-unique-miss/100 5475.5 -> 2415.5 ns, eq-repeat/100
+// 2873 -> 3103 ns; both 0 B/0 allocations. Exact source, counts, all alternatives
+// and production counterchecks: docs/batch-dispatch-audit.md.
 func BenchmarkDispatchAudit(b *testing.B) {
 	for _, c := range dispatchAuditCases() {
 		for _, length := range []int{2, 4, 5, 15, 16, 100} {

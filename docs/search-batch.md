@@ -282,3 +282,10 @@ anchors and schemas without a safe exact equality anchor deliberately retain
 Local execution. The adaptive planner uses proven representation capabilities,
 not a universally optimal cost model. The complete API migration remains a
 separate decision after production-like validation of this experimental method.
+
+The [current dispatch audit](batch-dispatch-audit.md) distinguishes hard guards
+from cost heuristics and test-only strategies, with inline source rationale,
+17 paired ablations and explicit suitable/unsuitable workloads. It identifies
+unique-key reuse, small-native, empty-exclusion and conservative eligibility
+counterexamples without changing production dispatch or overriding this study's
+ordinary-Between regression evidence.

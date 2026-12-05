@@ -1,0 +1,27 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-06 00:51:14 MSK
+Showing nodes accounting for 103083, 99.61% of 103487 total
+Dropped 13 nodes (cum <= 517)
+      flat  flat%   sum%        cum   cum%
+     32768 31.66% 31.66%      32768 31.66%  regexp.makeOnePass.func1
+     32768 31.66% 63.33%      32768 31.66%  testing.rewrite
+     16384 15.83% 79.16%      16384 15.83%  regexp/syntax.(*parser).collapse
+     16384 15.83% 94.99%      16384 15.83%  regexp/syntax.(*parser).maybeConcat
+      4096  3.96% 98.95%       4096  3.96%  regexp.newQueue (inline)
+       683  0.66% 99.61%      37547 36.28%  regexp.makeOnePass
+         0     0% 99.61%     103228 99.75%  github.com/typomaker/ruleix.BenchmarkDispatchAudit
+         0     0% 99.61%      70315 67.95%  regexp.Compile (inline)
+         0     0% 99.61%      70315 67.95%  regexp.compile
+         0     0% 99.61%      37547 36.28%  regexp.compileOnePass
+         0     0% 99.61%      16384 15.83%  regexp/syntax.(*parser).concat
+         0     0% 99.61%      16384 15.83%  regexp/syntax.(*parser).literal
+         0     0% 99.61%      16384 15.83%  regexp/syntax.(*parser).push
+         0     0% 99.61%      32768 31.66%  regexp/syntax.Parse (inline)
+         0     0% 99.61%      32768 31.66%  regexp/syntax.parse
+         0     0% 99.61%     103083 99.61%  testing.(*B).Run
+         0     0% 99.61%     103484   100%  testing.(*B).run1.func1
+         0     0% 99.61%     103484   100%  testing.(*B).runN
+         0     0% 99.61%     103083 99.61%  testing.(*matcher).fullName
+         0     0% 99.61%      70315 67.95%  testing.simpleMatch.matches
+         0     0% 99.61%      70315 67.95%  testing/internal/testdeps.TestDeps.MatchString

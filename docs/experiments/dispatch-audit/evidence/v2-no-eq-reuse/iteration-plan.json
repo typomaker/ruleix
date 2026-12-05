@@ -1,0 +1,35 @@
+{
+  "target_max_mean_time_ns": 150000000,
+  "cap": 20000,
+  "rule": "Same count for both routes, slowest pilot sets count; no fixed million-call suites.",
+  "groups": {
+    "20000": [
+      [
+        "eq-repeat",
+        100
+      ],
+      [
+        "eq-unique-miss",
+        100
+      ],
+      [
+        "eq-wide-repeat",
+        100
+      ],
+      [
+        "compact-unique-store-empty",
+        100
+      ],
+      [
+        "compact-unique-store-hit",
+        100
+      ]
+    ],
+    "10000": [
+      [
+        "eq-wide-unique",
+        100
+      ]
+    ]
+  }
+}

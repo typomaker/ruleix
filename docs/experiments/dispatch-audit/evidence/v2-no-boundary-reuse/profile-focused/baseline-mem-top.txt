@@ -1,0 +1,30 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-06 00:51:04 MSK
+Showing nodes accounting for 15161, 99.62% of 15219 total
+Dropped 15 nodes (cum <= 76)
+      flat  flat%   sum%        cum   cum%
+      5461 35.88% 35.88%       5461 35.88%  runtime/pprof.(*profileBuilder).emitLocation
+      4681 30.76% 66.64%       4681 30.76%  regexp/syntax.(*parser).newRegexp (inline)
+      4096 26.91% 93.55%       4096 26.91%  regexp/syntax.(*parser).maybeConcat
+       410  2.69% 96.25%        410  2.69%  regexp.onePassCopy
+       257  1.69% 97.94%        310  2.04%  github.com/typomaker/ruleix.dispatchAuditCases
+       256  1.68% 99.62%        256  1.68%  github.com/typomaker/ruleix.BenchmarkDispatchAudit.func1
+         0     0% 99.62%       9497 62.40%  github.com/typomaker/ruleix.BenchmarkDispatchAudit
+         0     0% 99.62%       9187 60.37%  regexp.Compile (inline)
+         0     0% 99.62%       9187 60.37%  regexp.compile
+         0     0% 99.62%        410  2.69%  regexp.compileOnePass
+         0     0% 99.62%       8777 57.67%  regexp/syntax.(*parser).literal
+         0     0% 99.62%       4096 26.91%  regexp/syntax.(*parser).push
+         0     0% 99.62%       8777 57.67%  regexp/syntax.Parse (inline)
+         0     0% 99.62%       8777 57.67%  regexp/syntax.parse
+         0     0% 99.62%       5461 35.88%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0% 99.62%       5465 35.91%  runtime/pprof.(*profileBuilder).build
+         0     0% 99.62%       5465 35.91%  runtime/pprof.profileWriter
+         0     0% 99.62%       9187 60.37%  testing.(*B).Run
+         0     0% 99.62%        256  1.68%  testing.(*B).launch
+         0     0% 99.62%       9497 62.40%  testing.(*B).run1.func1
+         0     0% 99.62%       9753 64.08%  testing.(*B).runN
+         0     0% 99.62%       9187 60.37%  testing.(*matcher).fullName
+         0     0% 99.62%       9187 60.37%  testing.simpleMatch.matches
+         0     0% 99.62%       9187 60.37%  testing/internal/testdeps.TestDeps.MatchString

@@ -1,0 +1,102 @@
+# Dispatch ablation results
+
+Default Typed versus one temporary ablation, same source and common fixture.
+Median of six process means per variant; negative delta favors the ablation.
+Calibration/profile timings excluded. Raw metrics include tails for production only.
+Synthetic unique keys are unique within a repeated request; see the fixture.
+
+| Ablation | Case | Calls/sample | Default ns | Alternative ns | Delta | B/op | Allocations |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| expensive-first | compact-unique/100 | 10000 | 10477.5 | 10194 | -2.71% | 0 → 0 | 0 → 0 |
+| expensive-first | compact-empty/100 | 20000 | 3752.5 | 2637.5 | -29.71% | 0 → 0 | 0 → 0 |
+| expensive-first | compact-repeat/100 | 20000 | 5080 | 5110 | +0.59% | 0 → 0 | 0 → 0 |
+| expensive-first | compact-unique-store-empty/100 | 20000 | 5494 | 2569 | -53.24% | 0 → 0 | 0 → 0 |
+| expensive-first | compact-unique-store-hit/100 | 20000 | 5449.5 | 7117.5 | +30.61% | 0 → 0 | 0 → 0 |
+| fixed-anchor | compact-unique/100 | 10000 | 10457.5 | 10413.5 | -0.42% | 0 → 0 | 0 → 0 |
+| fixed-anchor | eq-wide-unique/100 | 10000 | 11839.5 | 11875.5 | +0.30% | 0 → 0 | 0 → 0 |
+| fixed-anchor | compact-repeat/100 | 20000 | 5092 | 5064.5 | -0.54% | 0 → 0 | 0 → 0 |
+| fixed-anchor | eq-wide-repeat/100 | 20000 | 2651.5 | 2615 | -1.38% | 0 → 0 | 0 → 0 |
+| fixed-anchor | source-64/100 | 5000 | 16470 | 16341.5 | -0.78% | 0 → 0 | 0 → 0 |
+| generic-operands | compact-unique-store-empty/100 | 20000 | 5498 | 3980 | -27.61% | 0 → 0 | 0 → 0 |
+| generic-operands | eq-repeat/100 | 20000 | 2857.5 | 4695 | +64.30% | 0 → 0 | 0 → 0 |
+| generic-operands | eq-unique-miss/100 | 20000 | 5487.5 | 3980 | -27.47% | 0 → 0 | 0 → 0 |
+| generic-operands | compact-repeat/100 | 5000 | 5121.5 | 21992.5 | +329.42% | 0 → 0 | 0 → 0 |
+| generic-operands | compact-unique/100 | 5000 | 10474 | 23730.5 | +126.57% | 0 → 0 | 0 → 0 |
+| local | eq-repeat/100 | 10000 | 2849.5 | 8187 | +187.31% | 0 → 624 | 0 → 8 |
+| local | eq-unique-miss/100 | 10000 | 5485.5 | 9384 | +71.07% | 0 → 624 | 0 → 8 |
+| local | nine-repeat/100 | 2000 | 53737.5 | 53980.5 | +0.45% | 688 → 688 | 8 → 8 |
+| local | ordinary-repeat/100 | 2000 | 49395.5 | 49776 | +0.77% | 6473 → 6472.5 | 214 → 214 |
+| local | wildcard/100 | 20000 | 7364.5 | 7328.5 | -0.49% | 1344 → 1344 | 23 → 23 |
+| local | source-64/100 | 5000 | 16462 | 9708 | -41.03% | 0 → 1664 | 0 → 25 |
+| no-anchor-reuse | tiny-groups-hit/100 | 2000 | 53054.5 | 53064.5 | +0.02% | 0 → 0 | 0 → 0 |
+| no-anchor-reuse | compact-repeat/100 | 20000 | 5140 | 5515.5 | +7.31% | 0 → 0 | 0 → 0 |
+| no-anchor-reuse | eq-repeat/100 | 20000 | 2855.5 | 3289.5 | +15.20% | 0 → 0 | 0 → 0 |
+| no-anchor-reuse | eq-wide-repeat/100 | 20000 | 2637 | 3080 | +16.80% | 0 → 0 | 0 → 0 |
+| no-boundary-reuse | compact-unique/100 | 10000 | 10450 | 7024.5 | -32.78% | 0 → 0 | 0 → 0 |
+| no-boundary-reuse | compact-varied/100 | 10000 | 7074.5 | 7664 | +8.33% | 0 → 0 | 0 → 0 |
+| no-boundary-reuse | compact-repeat/100 | 20000 | 5101 | 5500.5 | +7.83% | 0 → 0 | 0 → 0 |
+| no-boundary-reuse | source-64/100 | 5000 | 16370.5 | 22336.5 | +36.44% | 0 → 0 | 0 → 0 |
+| no-capability-guard | Production/Fresh/mixed/100 | 20000 | 15429 | 15512 | +0.54% | 0 → 0 | 0 → 0 |
+| no-capability-guard | excluded/100 | 2000 | 34775 | 21643.5 | -37.76% | 632 → 0 | 9 → 0 |
+| no-capability-guard | nine-repeat/100 | 2000 | 53829 | 12114 | -77.50% | 688 → 0 | 8 → 0 |
+| no-capability-guard | nine-unique-miss/100 | 2000 | 35770 | 5694 | -84.08% | 688 → 0 | 8 → 0 |
+| no-capability-guard | ordinary-repeat/100 | 2000 | 50531 | 22593.5 | -55.29% | 6473 → 0 | 214 → 0 |
+| no-empty-group | group-growth/100 | 10000 | 10849 | 10698.5 | -1.39% | 1760 → 1760 | 25 → 25 |
+| no-empty-group | tiny-groups-empty/100 | 2000 | 9211 | 43948.5 | +377.13% | 0 → 0 | 0 → 0 |
+| no-empty-group | tiny-groups-hit/100 | 2000 | 52895.5 | 49608 | -6.22% | 0 → 0 | 0 → 0 |
+| no-eq-reuse | Production/Fresh/mixed/100 | 20000 | 15507.5 | 28503.5 | +83.80% | 0 → 0 | 0 → 0 |
+| no-eq-reuse | eq-wide-unique/100 | 10000 | 11918 | 9060.5 | -23.98% | 0 → 0 | 0 → 0 |
+| no-eq-reuse | compact-unique-store-empty/100 | 20000 | 5454.5 | 2445.5 | -55.17% | 0 → 0 | 0 → 0 |
+| no-eq-reuse | compact-unique-store-hit/100 | 20000 | 5464 | 2450.5 | -55.15% | 0 → 0 | 0 → 0 |
+| no-eq-reuse | eq-repeat/100 | 20000 | 2873 | 3103 | +8.01% | 0 → 0 | 0 → 0 |
+| no-eq-reuse | eq-unique-miss/100 | 20000 | 5475.5 | 2415.5 | -55.89% | 0 → 0 | 0 → 0 |
+| no-eq-reuse | eq-wide-repeat/100 | 20000 | 2644 | 3213 | +21.52% | 0 → 0 | 0 → 0 |
+| no-exclusion-call | Production/Fresh/mixed/100 | 20000 | 15641.5 | 15342 | -1.91% | 0 → 0 | 0 → 0 |
+| no-exclusion-call | compact-repeat/100 | 20000 | 5086.5 | 4081.5 | -19.76% | 0 → 0 | 0 → 0 |
+| no-exclusion-call | eq-repeat/100 | 20000 | 2841 | 2363 | -16.83% | 0 → 0 | 0 → 0 |
+| no-exclusion-call | eq-unique-miss/100 | 20000 | 5467.5 | 5469.5 | +0.04% | 0 → 0 | 0 → 0 |
+| no-exclusion-call | source-64/100 | 5000 | 16429 | 8645.5 | -47.38% | 0 → 0 | 0 → 0 |
+| no-native-batch | native-gte-repeat/100 | 200 | 148512 | 346580 | +133.37% | 21186 → 284019 | 51 → 400 |
+| no-native-batch | native-gte-unique/100 | 200 | 355782 | 344858 | -3.07% | 235332 → 181374 | 653 → 314 |
+| no-native-batch | native-gte-repeat/16 | 2000 | 35838.5 | 55842 | +55.82% | 21187 → 45444 | 51 → 64 |
+| no-native-batch | native-gte-small/16 | 20000 | 3288 | 2594.5 | -21.09% | 0 → 0 | 0 → 0 |
+| no-native-batch | native-gte-small/100 | 5000 | 20534.5 | 16118 | -21.51% | 0 → 0 | 0 → 0 |
+| no-native-batch | native-gte-unique/16 | 5000 | 20393.5 | 17991.5 | -11.78% | 15027 → 8456 | 92 → 29 |
+| no-short | compact-repeat/15 | 20000 | 1188 | 3041 | +155.98% | 0 → 648 | 0 → 9 |
+| no-short | compact-repeat/16 | 20000 | 1270 | 1273.5 | +0.28% | 0 → 0 | 0 → 0 |
+| no-short | compact-repeat/5 | 20000 | 719.4 | 1889 | +162.58% | 0 → 648 | 0 → 9 |
+| no-short | compact-unique/15 | 20000 | 1564 | 3388 | +116.62% | 0 → 648 | 0 → 9 |
+| no-short | compact-unique/5 | 20000 | 817.05 | 1902.5 | +132.85% | 0 → 648 | 0 → 9 |
+| no-short | eq-repeat/15 | 20000 | 619.35 | 2032.5 | +228.17% | 0 → 624 | 0 → 8 |
+| no-short | eq-repeat/16 | 20000 | 679.8 | 668.5 | -1.66% | 0 → 0 | 0 → 0 |
+| no-short | eq-repeat/5 | 20000 | 360.5 | 1220 | +238.42% | 0 → 624 | 0 → 8 |
+| no-small-native | native-gte-small/16 | 20000 | 3302.5 | 2580 | -21.88% | 0 → 0 | 0 → 0 |
+| no-small-native | native-gte-small/2 | 20000 | 351.5 | 257.85 | -26.64% | 0 → 0 | 0 → 0 |
+| no-small-native | native-gte-small/100 | 5000 | 20303 | 16247.5 | -19.97% | 0 → 0 | 0 → 0 |
+| no-wildcard-merge | native-wildcard/100 | 2000 | 10893.5 | 34716.5 | +218.69% | 0 → 0 | 0 → 0 |
+| no-wildcard-merge | native-wildcard/2 | 20000 | 298.85 | 779.65 | +160.88% | 0 → 0 | 0 → 0 |
+| short-2 | Production/Repeated/mixed/15 | 20000 | 4137.5 | 4068.5 | -1.67% | 0 → 0 | 0 → 0 |
+| short-2 | Production/Repeated/mixed/5 | 20000 | 2835.5 | 2768.5 | -2.36% | 0 → 0 | 0 → 0 |
+| short-2 | compact-repeat/15 | 20000 | 1192 | 1187 | -0.42% | 0 → 0 | 0 → 0 |
+| short-2 | compact-repeat/2 | 20000 | 1375.5 | 581.55 | -57.72% | 648 → 0 | 9 → 0 |
+| short-2 | compact-repeat/4 | 20000 | 1788.5 | 665.2 | -62.81% | 648 → 0 | 9 → 0 |
+| short-2 | compact-repeat/5 | 20000 | 718.2 | 720.45 | +0.31% | 0 → 0 | 0 → 0 |
+| short-2 | eq-repeat/15 | 20000 | 620.2 | 617.2 | -0.48% | 0 → 0 | 0 → 0 |
+| short-2 | eq-repeat/16 | 20000 | 662.65 | 674.9 | +1.85% | 0 → 0 | 0 → 0 |
+| short-2 | eq-repeat/2 | 20000 | 922.95 | 282.4 | -69.40% | 624 → 0 | 8 → 0 |
+| short-2 | eq-repeat/4 | 20000 | 1102 | 334 | -69.69% | 624 → 0 | 8 → 0 |
+| short-2 | eq-repeat/5 | 20000 | 360.85 | 343.7 | -4.75% | 0 → 0 | 0 → 0 |
+| short-2 | eq-unique-miss/15 | 20000 | 577.7 | 575.7 | -0.35% | 0 → 0 | 0 → 0 |
+| short-2 | eq-unique-miss/2 | 20000 | 924.9 | 237.6 | -74.31% | 624 → 0 | 8 → 0 |
+| short-2 | eq-unique-miss/4 | 20000 | 1105.5 | 283.65 | -74.34% | 624 → 0 | 8 → 0 |
+| short-2 | eq-unique-miss/5 | 20000 | 318.35 | 318.5 | +0.05% | 0 → 0 | 0 → 0 |
+| specialized-only | compact-unique/100 | 10000 | 10442 | 10388 | -0.52% | 0 → 0 | 0 → 0 |
+| specialized-only | compact-repeat/100 | 20000 | 5109 | 5105.5 | -0.07% | 0 → 0 | 0 → 0 |
+| specialized-only | eq-repeat/100 | 20000 | 2869.5 | 2839 | -1.06% | 0 → 0 | 0 → 0 |
+| specialized-only | eq-unique-miss/100 | 20000 | 5457 | 5456 | -0.02% | 0 → 0 | 0 → 0 |
+| specialized-only | source-64/100 | 5000 | 16466.5 | 16407.5 | -0.36% | 0 → 0 | 0 → 0 |
+| typed-only | compact-unique/100 | 10000 | 10425.5 | 10433.5 | +0.08% | 0 → 0 | 0 → 0 |
+| typed-only | tiny-groups-hit/100 | 2000 | 52855 | 52367.5 | -0.92% | 0 → 0 | 0 → 0 |
+| typed-only | compact-repeat/100 | 20000 | 5100 | 5111 | +0.22% | 0 → 0 | 0 → 0 |
+| typed-only | eq-repeat/100 | 20000 | 2846.5 | 2887.5 | +1.44% | 0 → 0 | 0 → 0 |
+| typed-only | eq-unique-miss/100 | 20000 | 5462 | 5468.5 | +0.12% | 0 → 0 | 0 → 0 |

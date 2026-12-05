@@ -35,6 +35,8 @@ func (ix *Index[C, ID]) searchShortBatch(root *allRule[C], local *localContext[C
 	clear(scratch.used[:])
 	postings := scratch.postings[:len(values)]
 	source.batchPostings(values, postings, work)
+	// A first-row miss proves nothing about later rows. Return early only when
+	// every row has its own exact empty proof; mixed batches must keep searching.
 	if postings[0] == nil {
 		allEmpty := true
 		for _, posting := range postings {

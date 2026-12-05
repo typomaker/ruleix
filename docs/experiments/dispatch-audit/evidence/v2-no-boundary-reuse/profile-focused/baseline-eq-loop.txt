@@ -1,0 +1,100 @@
+Total: 920ms
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int,go.shape.int]).applyBatchMasks in /private/tmp/ruleix-batch-dispatch-audit/v2-specialized-only/baseline-src/batch_typed.go
+      70ms      130ms (flat, cum) 14.13% of Total
+         .          .     43:func (r *eqRule[T, V, K]) applyBatchMasks(
+         .          .     44:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .     45:) {
+         .          .     46:   var postings [batchWidth]*equalitySet
+         .          .     47:   var results [batchWidth]uint64
+         .          .     48:   if work != nil {
+         .          .     49:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     50:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(postings)+unsafe.Sizeof(results)))
+         .          .     51:   }
+         .          .     52:   count := 0
+         .          .     53:   var wildcard uint64
+         .          .     54:   for slot, id := range ids {
+         .       20ms     55:       if r.wildcard.Contains(id) {
+         .          .     56:           wildcard |= uint64(1) << slot
+         .          .     57:       }
+         .          .     58:   }
+      20ms       20ms     59:   for i, row := range rows {
+      10ms       10ms     60:       if masks[i] == 0 {
+         .          .     61:           continue
+         .          .     62:       }
+         .          .     63:       var posting *equalitySet
+      40ms       60ms     64:       if value, present := r.get(values[row]); present {
+         .       10ms     65:           posting = r.values.get(r.equalityKey(value))
+         .          .     66:       }
+         .          .     67:       class := count - 1
+         .          .     68:       for ; class >= 0; class-- {
+         .          .     69:           if postings[class] == posting {
+         .          .     70:               break
+         .          .     71:           }
+         .          .     72:       }
+         .          .     73:       if class < 0 {
+         .          .     74:           class = count
+         .          .     75:           count++
+         .          .     76:           postings[class] = posting
+         .       10ms     77:           results[class] = batchEqualityMask(posting, ids, wildcard)
+         .          .     78:           if work != nil {
+         .          .     79:               work.maskEvaluations++
+         .          .     80:           }
+         .          .     81:       }
+         .          .     82:       masks[i] &= results[class]
+ROUTINE ======================== github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).applyBatchMasks in /private/tmp/ruleix-batch-dispatch-audit/v2-specialized-only/baseline-src/batch_typed.go
+     320ms      660ms (flat, cum) 71.74% of Total
+         .          .     89:func (r *smallBetweenRule[T, V]) applyBatchMasks(
+         .          .     90:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .     91:) {
+         .          .     92:   var pairs [batchCandidateLimit]uint16
+         .          .     93:   var fromWild, untilWild uint64
+         .          .     94:   for slot, id := range ids {
+         .          .     95:       if uint64(id) < uint64(len(r.bounds.keys)) {
+         .          .     96:           pairs[slot] = r.bounds.values[r.bounds.keys[id]]
+         .          .     97:       }
+         .          .     98:       if r.from.wildcard.Contains(id) {
+         .          .     99:           fromWild |= uint64(1) << slot
+         .          .    100:       }
+         .          .    101:       if r.until.wildcard.Contains(id) {
+         .          .    102:           untilWild |= uint64(1) << slot
+         .          .    103:       }
+         .          .    104:   }
+      50ms       50ms    105:   var keys [batchWidth]uint32
+         .          .    106:   var results [batchWidth]uint64
+         .          .    107:   var previous betweenLocalQueryKey[V]
+         .          .    108:   if work != nil {
+         .          .    109:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .    110:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(pairs)+unsafe.Sizeof(keys)+
+         .          .    111:               unsafe.Sizeof(results)+unsafe.Sizeof(previous)))
+         .          .    112:   }
+         .          .    113:   var key uint32
+         .          .    114:   count := 0
+         .          .    115:   for i, row := range rows {
+         .          .    116:       if masks[i] == 0 {
+         .          .    117:           continue
+         .          .    118:       }
+      20ms       20ms    119:       from, hasFrom := r.from.get(values[row])
+      30ms       30ms    120:       until, hasUntil := r.until.get(values[row])
+         .          .    121:       same := count != 0 && previous.hasFrom == hasFrom && previous.hasUntil == hasUntil &&
+         .          .    122:           (!hasFrom || r.from.compare(from, previous.from) == 0) &&
+         .          .    123:           (!hasUntil || r.from.compare(until, previous.until) == 0)
+         .          .    124:       if !same {
+         .      280ms    125:           key = r.batchBoundaryKey(from, until, hasFrom, hasUntil)
+         .          .    126:           previous = betweenLocalQueryKey[V]{from: from, until: until, hasFrom: hasFrom, hasUntil: hasUntil}
+         .          .    127:       }
+      20ms       20ms    128:       class := count - 1
+      90ms       90ms    129:       for ; class >= 0; class-- {
+     110ms      110ms    130:           if keys[class] == key {
+         .          .    131:               break
+         .          .    132:           }
+         .          .    133:       }
+         .          .    134:       if class < 0 {
+         .          .    135:           class = count
+         .          .    136:           count++
+         .          .    137:           keys[class] = key
+         .       60ms    138:           results[class] = batchBoundMask(pairs[:len(ids)], key, fromWild, untilWild)
+         .          .    139:           if work != nil {
+         .          .    140:               work.maskEvaluations++
+         .          .    141:           }
+         .          .    142:       }
+         .          .    143:       masks[i] &= results[class]

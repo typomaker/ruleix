@@ -1,0 +1,42 @@
+File: candidate.test
+Type: cpu
+Time: 2026-12-06 00:51:53 MSK
+Duration: 869.31ms, Total samples = 650ms (74.77%)
+Showing nodes accounting for 650ms, 100% of 650ms total
+Showing top 35 nodes out of 42
+      flat  flat%   sum%        cum   cum%
+     450ms 69.23% 69.23%      450ms 69.23%  runtime.kevent
+     100ms 15.38% 84.62%      100ms 15.38%  runtime.madvise
+      40ms  6.15% 90.77%       40ms  6.15%  github.com/RoaringBitmap/roaring/v2.union2by2
+      30ms  4.62% 95.38%       30ms  4.62%  github.com/typomaker/ruleix.appendNativeValues[go.shape.int].func1
+      20ms  3.08% 98.46%       20ms  3.08%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).hasNext (inline)
+      10ms  1.54%   100%       10ms  1.54%  runtime.wbBufFlush1
+         0     0%   100%       10ms  1.54%  gcWriteBarrier
+         0     0%   100%       50ms  7.69%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+         0     0%   100%       30ms  4.62%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1 (inline)
+         0     0%   100%       40ms  6.15%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0%   100%       30ms  4.62%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0%   100%       30ms  4.62%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+         0     0%   100%       50ms  7.69%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iterate (inline)
+         0     0%   100%       10ms  1.54%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).or
+         0     0%   100%       10ms  1.54%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).orArray
+         0     0%   100%       40ms  6.15%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+         0     0%   100%      100ms 15.38%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).Search (inline)
+         0     0%   100%      100ms 15.38%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).search
+         0     0%   100%      100ms 15.38%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).searchBatch
+         0     0%   100%      100ms 15.38%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).searchNative
+         0     0%   100%       50ms  7.69%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).buildNativeQuery
+         0     0%   100%       50ms  7.69%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).nativeQuery
+         0     0%   100%       50ms  7.69%  github.com/typomaker/ruleix.(*nativeQuery).addBitmap
+         0     0%   100%       50ms  7.69%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).nativeRange
+         0     0%   100%       50ms  7.69%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).nativeRange.func2
+         0     0%   100%       50ms  7.69%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).walkBlockRange
+         0     0%   100%      100ms 15.38%  github.com/typomaker/ruleix.BenchmarkDispatchAudit.func1
+         0     0%   100%       50ms  7.69%  github.com/typomaker/ruleix.appendNativeValues[go.shape.int]
+         0     0%   100%      100ms 15.38%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]
+         0     0%   100%      100ms 15.38%  runtime.(*mheap).alloc.func1
+         0     0%   100%      100ms 15.38%  runtime.(*mheap).allocSpan
+         0     0%   100%      300ms 46.15%  runtime.gcMarkTermination.func3
+         0     0%   100%      150ms 23.08%  runtime.gcStart.func4
+         0     0%   100%      450ms 69.23%  runtime.netpoll
+         0     0%   100%      450ms 69.23%  runtime.startTheWorldWithSema

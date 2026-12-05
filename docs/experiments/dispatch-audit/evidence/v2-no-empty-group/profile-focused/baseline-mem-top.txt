@@ -1,0 +1,32 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-06 00:51:42 MSK
+Showing nodes accounting for 12722, 99.93% of 12731 total
+Dropped 15 nodes (cum <= 63)
+      flat  flat%   sum%        cum   cum%
+      4096 32.17% 32.17%      10008 78.61%  github.com/typomaker/ruleix.BenchmarkDispatchAudit
+      4096 32.17% 64.35%       4096 32.17%  regexp/syntax.(*parser).maybeConcat
+      2521 19.80% 84.15%       2521 19.80%  runtime/pprof.newProfileBuilder
+      1067  8.38% 92.53%       1151  9.04%  github.com/typomaker/ruleix.dispatchAuditCases
+       372  2.92% 95.45%        372  2.92%  regexp/syntax.(*compiler).inst (inline)
+       293  2.30% 97.75%        293  2.30%  regexp.onePassCopy
+       193  1.52% 99.27%        193  1.52%  github.com/typomaker/ruleix.BenchmarkDispatchAudit.func1
+        84  0.66% 99.93%         84  0.66%  github.com/typomaker/ruleix.dispatchAuditRows
+         0     0% 99.93%       4761 37.40%  regexp.Compile (inline)
+         0     0% 99.93%       4761 37.40%  regexp.compile
+         0     0% 99.93%        293  2.30%  regexp.compileOnePass
+         0     0% 99.93%        372  2.92%  regexp/syntax.(*compiler).compile
+         0     0% 99.93%        372  2.92%  regexp/syntax.(*compiler).rune
+         0     0% 99.93%       4096 32.17%  regexp/syntax.(*parser).op
+         0     0% 99.93%       4096 32.17%  regexp/syntax.(*parser).push
+         0     0% 99.93%        372  2.92%  regexp/syntax.Compile
+         0     0% 99.93%       4096 32.17%  regexp/syntax.Parse (inline)
+         0     0% 99.93%       4096 32.17%  regexp/syntax.parse
+         0     0% 99.93%       2525 19.83%  runtime/pprof.profileWriter
+         0     0% 99.93%       4761 37.40%  testing.(*B).Run
+         0     0% 99.93%        193  1.52%  testing.(*B).launch
+         0     0% 99.93%      10008 78.61%  testing.(*B).run1.func1
+         0     0% 99.93%      10201 80.13%  testing.(*B).runN
+         0     0% 99.93%       4761 37.40%  testing.(*matcher).fullName
+         0     0% 99.93%       4761 37.40%  testing.simpleMatch.matches
+         0     0% 99.93%       4761 37.40%  testing/internal/testdeps.TestDeps.MatchString

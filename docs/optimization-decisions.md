@@ -271,3 +271,22 @@ this aggregate comparison does not justify removing its guards or prove every
 individual threshold optimal. The user reduced the million-call target; 20,000
 calls resolve the large difference, while p99.9 remains exploratory. No runtime
 selection or algorithm is changed by this verification.
+
+## Search branch audit (2026-12-06)
+
+The [dispatch audit](batch-dispatch-audit.md) classifies public routes, hard
+correctness/ownership proofs, cost heuristics and test-only strategies. Seventeen
+archived ablations at `78c08691` / common fixture `f9ece41` use scalar oracles,
+adaptive counts capped at 20,000, six interleaved samples and focused profiles.
+Eq/boundary result-class reuse loses on sufficiently diverse keys but benefits
+repeated queries; globally disabling Eq reuse regresses fresh production.
+Local's eight-child mask proof is overly conservative for some batch roots;
+short widths 2–4 and small native queries expose other heuristic counterexamples.
+Empty exclusion helper calls are redundant on surviving mask IDs. Generic Typed
+operand fallback is currently unreachable under public Build proofs; six legacy
+strategies are test-selected, not automatic production choices. Their isolation
+is follow-up cleanup, not a measured runtime necessity. Findings remain targeted
+follow-up work, with no global experiment rejected from latency alone.
+Production edits add rationale comments only; executable tokens and compiler
+directives remain equivalent. The maintained report includes suitable/unsuitable
+cases, evidence limits, paired results and source/verification identities.

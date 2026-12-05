@@ -1,0 +1,13 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkDispatchAudit/eq-repeat/5             20000           409.6 ns/op         0 B/op          0 allocs/op
+BenchmarkDispatchAudit/eq-repeat/15            20000           624.1 ns/op         0 B/op          0 allocs/op
+BenchmarkDispatchAudit/eq-repeat/16            20000           681.4 ns/op         0 B/op          0 allocs/op
+BenchmarkDispatchAudit/compact-repeat/5        20000           717.5 ns/op         0 B/op          0 allocs/op
+BenchmarkDispatchAudit/compact-repeat/15       20000          1190 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/compact-repeat/16       20000          1281 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/compact-unique/5        20000           818.3 ns/op         0 B/op          0 allocs/op
+BenchmarkDispatchAudit/compact-unique/15       20000          1554 ns/op           0 B/op          0 allocs/op
+PASS

@@ -12,6 +12,9 @@ type batchMaskOperand[T any] interface {
 func batchTypedMasks[T any](
 	root *allRule[T], values []T, rows []int, ids []uint32, masks []uint64, anchor int, work *batchWork,
 ) {
+	// Equality first is a cost heuristic: cheap rejection can skip boundary work.
+	// An empty range can favor the reverse order; do not infer selectivity from
+	// operator type alone (docs/batch-dispatch-audit.md#operand-order).
 	for pass := range 2 {
 		for child, rule := range root.children {
 			_, cheap := rule.(candidateMaskSource[T])
@@ -21,6 +24,9 @@ func batchTypedMasks[T any](
 			if operand, ok := rule.(batchMaskOperand[T]); ok {
 				operand.applyBatchMasks(values, rows, ids, masks, work)
 			} else {
+				// Current public capability proofs admit only Eq/smallBetween, both
+				// specialized above. This compatibility arm serves direct helpers
+				// and future operands; it is not a second current public Typed route.
 				for i, row := range rows {
 					if masks[i] != 0 {
 						masks[i] = batchMask(root, child, values[row], ids, masks[i], work)
@@ -40,6 +46,8 @@ func batchTypedMasks[T any](
 
 // Posting identity is an exact operation-result key, including for Lossy
 // equality: equal pointers refer to the same immutable concrete result.
+// Reuse amortizes membership checks on repeated postings. Linear class search
+// can lose on many distinct postings, especially with just one candidate.
 func (r *eqRule[T, V, K]) applyBatchMasks(
 	values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
 ) {
@@ -86,6 +94,8 @@ func (r *eqRule[T, V, K]) applyBatchMasks(
 // A compiled Between dictionary turns arbitrary comparator values into exact
 // boundary positions. Position pairs are compact, collision-free result keys;
 // no raw query value is boxed or retained by this batch operation.
+// Repeated boundary pairs benefit even when raw values differ. Distinct pairs
+// pay a growing class scan; reuse is not universally cheaper than recomputation.
 func (r *smallBetweenRule[T, V]) applyBatchMasks(
 	values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
 ) {

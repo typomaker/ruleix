@@ -41,6 +41,8 @@ func (c *nativeCursor) advance(value uint32) {
 
 // Native leaves are merged into first-insertion slot order at the output edge.
 // Whole bitmap chunks stay on the existing ManyIterator path.
+// Singleton/list branches avoid merge setup; mixed fragments need deduplication
+// and ordered merging, not concatenation (docs/batch-dispatch-audit.md).
 //
 //nolint:gocognit // Explicit merge branches preserve the allocation-free small path and bitmap chunk fast path.
 func appendNativeValues[ID comparable](q *nativeQuery, values []ID, result []ID) []ID {

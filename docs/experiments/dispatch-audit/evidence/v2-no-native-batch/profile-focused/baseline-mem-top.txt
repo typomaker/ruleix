@@ -1,0 +1,37 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-06 00:51:52 MSK
+Showing nodes accounting for 1302731, 99.77% of 1305798 total
+Dropped 36 nodes (cum <= 6528)
+Showing top 30 nodes out of 41
+      flat  flat%   sum%        cum   cum%
+    431475 33.04% 33.04%     431475 33.04%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+    334640 25.63% 58.67%     334640 25.63%  github.com/RoaringBitmap/roaring/v2.newArrayContainerCapacity (inline)
+    299660 22.95% 81.62%     299660 22.95%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+    195366 14.96% 96.58%     195366 14.96%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).replace
+     32768  2.51% 99.09%      32768  2.51%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+      6554   0.5% 99.59%       6554   0.5%  github.com/RoaringBitmap/roaring/v2.New (inline)
+      2075  0.16% 99.75%      45315  3.47%  github.com/typomaker/ruleix.checkDispatchAudit
+       193 0.015% 99.77%    1304473 99.90%  github.com/typomaker/ruleix.BenchmarkDispatchAudit.func1
+         0     0% 99.77%      32768  2.51%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0% 99.77%     634300 48.58%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0% 99.77%     431475 33.04%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).RemoveRange
+         0     0% 99.77%     299660 22.95%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0% 99.77%     334640 25.63%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).or
+         0     0% 99.77%     334640 25.63%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).orArray
+         0     0% 99.77%     634300 48.58%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+         0     0% 99.77%     431475 33.04%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getWritableContainerAtIndex
+         0     0% 99.77%      39322  3.01%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).Build
+         0     0% 99.77%    1262883 96.71%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).Search (inline)
+         0     0% 99.77%    1262883 96.71%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).search
+         0     0% 99.77%    1262883 96.71%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).searchBatch
+         0     0% 99.77%      39322  3.01%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).insert
+         0     0% 99.77%    1261141 96.58%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).nativeBatchBitmap
+         0     0% 99.77%     580507 44.46%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).nativeQuery
+         0     0% 99.77%    1065775 81.62%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).searchMatches
+         0     0% 99.77%     580507 44.46%  github.com/typomaker/ruleix.(*nativeQuery).addBitmap
+         0     0% 99.77%     485268 37.16%  github.com/typomaker/ruleix.(*nativeQuery).materialize
+         0     0% 99.77%      39322  3.01%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insert (inline)
+         0     0% 99.77%      39322  3.01%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertOrdered
+         0     0% 99.77%      39322  3.01%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+         0     0% 99.77%     580507 44.46%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).nativeRange

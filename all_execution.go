@@ -70,6 +70,8 @@ func (r *allRule[T]) intersectRankedInOrderObserved(
 			if i == 1 {
 				dst.Or(rankedChildren[0].bits)
 			}
+			// Filtering avoids materializing a broad operand when the accumulated
+			// set is cheap to test. Its cost model must use the current intersection.
 			if shouldFilterCandidates(dst.GetSerializedSizeInBytes(), rankedChildren[i]) &&
 				r.filterCandidates(rankedChildren[i].childIdx, v, dst, pool) {
 				if dst.IsEmpty() {

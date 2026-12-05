@@ -1,0 +1,23 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-06 00:51:13 MSK
+Showing nodes accounting for 21863, 100% of 21870 total
+Dropped 14 nodes (cum <= 109)
+      flat  flat%   sum%        cum   cum%
+     16384 74.92% 74.92%      16384 74.92%  unicode/utf8.AppendRune (inline)
+      3277 14.98% 89.90%      21613 98.82%  regexp.compile
+      1366  6.25% 96.15%       1366  6.25%  regexp.makeOnePass
+       586  2.68% 98.82%        586  2.68%  regexp.onePassCopy
+       128  0.59% 99.41%        250  1.14%  github.com/typomaker/ruleix.dispatchAuditCases
+       122  0.56%   100%        122  0.56%  github.com/typomaker/ruleix.dispatchAuditRows
+         0     0%   100%      21863   100%  github.com/typomaker/ruleix.BenchmarkDispatchAudit
+         0     0%   100%      21613 98.82%  regexp.Compile (inline)
+         0     0%   100%       1952  8.93%  regexp.compileOnePass
+         0     0%   100%      16384 74.92%  regexp.onePassPrefix
+         0     0%   100%      16384 74.92%  strings.(*Builder).WriteRune
+         0     0%   100%      21613 98.82%  testing.(*B).Run
+         0     0%   100%      21863   100%  testing.(*B).run1.func1
+         0     0%   100%      21863   100%  testing.(*B).runN
+         0     0%   100%      21613 98.82%  testing.(*matcher).fullName
+         0     0%   100%      21613 98.82%  testing.simpleMatch.matches
+         0     0%   100%      21613 98.82%  testing/internal/testdeps.TestDeps.MatchString

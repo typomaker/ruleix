@@ -2,6 +2,10 @@ package ruleix
 
 import "github.com/RoaringBitmap/roaring/v2"
 
+// Route proofs, cost thresholds and unfavorable cases are catalogued in
+// docs/batch-dispatch-audit.md#ordinary-execution-after-fallback. Cached plans
+// are query-dependent; Build can freeze capabilities, not arbitrary estimates.
+//
 //nolint:gocognit // Ranking intentionally keeps the hot-path decisions in one pass.
 func (r *allRule[T]) rankChildren(
 	v T,

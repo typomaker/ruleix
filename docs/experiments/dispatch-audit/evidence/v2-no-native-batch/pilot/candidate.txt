@@ -1,0 +1,11 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkDispatchAudit/native-gte-small/16               100          2598 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/native-gte-small/100              100         16349 ns/op           1 B/op          0 allocs/op
+BenchmarkDispatchAudit/native-gte-repeat/16              100         59546 ns/op       45445 B/op         64 allocs/op
+BenchmarkDispatchAudit/native-gte-repeat/100             100        344170 ns/op      284019 B/op        400 allocs/op
+BenchmarkDispatchAudit/native-gte-unique/16              100         20019 ns/op        8458 B/op         29 allocs/op
+BenchmarkDispatchAudit/native-gte-unique/100             100        350367 ns/op      181374 B/op        314 allocs/op
+PASS

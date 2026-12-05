@@ -9,6 +9,8 @@ func (ix *Index[C, ID]) searchNative(value C, dst *[]ID, pool *bitmapPool) bool 
 	}
 	// Build keeps exclusions under All, whose kernel applies them.
 	//nolint:nestif // Dispatch ready bitmaps, singletons and native lists without constructing a result bitmap.
+	// Equality already owns immutable postings. Emit their native representation
+	// directly; a wildcard union must still preserve order and remove duplicates.
 	if ix.nativeEquality {
 		candidate, _ := root.(cachedNativeSource[C]).cachedNativeCandidate(value, pool, true)
 		if candidate.wildcard == nil || candidate.wildcard.IsEmpty() {
@@ -37,6 +39,8 @@ func (ix *Index[C, ID]) searchNative(value C, dst *[]ID, pool *bitmapPool) bool 
 		q.close(pool)
 		return len(*dst) != before
 	}
+	// Eight is the direct-scan cost crossover, not a result-size contract.
+	// Broad queries avoid enumerating every candidate into a temporary slice.
 	if estimate, ok := root.(cardinalityEstimator[C]); ok && estimate.estimateCardinality(value) <= allCandidateScanLimit {
 		q := root.(nativeQuerySource[C]).buildNativeSmallQuery(value, pool)
 		var inline [allCandidateScanLimit]uint32

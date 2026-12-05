@@ -5,6 +5,8 @@ import "github.com/RoaringBitmap/roaring/v2"
 // Filter the whole small ID group by the next smallest operand. If survivors
 // remain, sort the tail once and use a plain validation loop. This avoids
 // per-ID sorting state while retaining the original cardinality check order.
+// Rejection before the tail favors this route; survivors still pay tail sorting.
+// Admission is limited to narrow native deferred plans in index_search.go.
 //
 //nolint:gocognit // Keep bounded filtering and survivor validation in one allocation-free kernel.
 func appendNativeLazyRanked[C any, ID comparable](
