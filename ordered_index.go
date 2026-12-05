@@ -194,10 +194,7 @@ func (i *orderedIndex[V]) estimateCardinality(value V, ascending, inclusive bool
 				hi = mid
 			}
 		}
-		var n uint64
-		for pos := lo; pos < len(block.items); pos++ {
-			n += i.nativeCardinality(blockIndex, pos)
-		}
+		n := i.boundaryCardinality(blockIndex, lo, len(block.items))
 		if len(i.blockPrefix) == len(i.blocks)+1 {
 			n += i.blockPrefix[len(i.blocks)] - i.blockPrefix[blockIndex+1]
 		} else {
@@ -218,10 +215,7 @@ func (i *orderedIndex[V]) estimateCardinality(value V, ascending, inclusive bool
 			hi = mid
 		}
 	}
-	var n uint64
-	for pos := 0; pos < lo; pos++ {
-		n += i.nativeCardinality(blockIndex, pos)
-	}
+	n := i.boundaryCardinality(blockIndex, 0, lo)
 	if len(i.blockPrefix) == len(i.blocks)+1 {
 		n += i.blockPrefix[blockIndex]
 	} else {

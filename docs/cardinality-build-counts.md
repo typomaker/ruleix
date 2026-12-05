@@ -76,3 +76,21 @@ Layout tests compare against the original field layouts for scalar, string
 and UUID-sized types. Targeted immutable, range, Local and batch tests pass.
 The real dump's IDs fit one Roaring container; large multi-container gains
 must not be described as measured production gains.
+
+The `0160c16` -> `523108e` six-sample count diagnostics measure 532.15 ->
+2.2955 ns for 512-container equality, 2.9315 -> 2.2915 ns for one-container
+equality, and about 552 -> 3.62 ns for the wildcard count diagnostics. All
+remain allocation-free. Build: 607,619 B and 3,976 allocations on both sides;
+retained bytes/index 104,553 -> 104,554 (16 indexes/process, six samples).
+Build time +0.57% is unresolved. These are isolated diagnostics.
+
+## Boundary prefix candidate
+
+Monotone native ordered blocks already retain logical-value prefix counts.
+Planning now uses their difference, avoiding a descriptor loop. Native blocks
+without a prefix and bitmap blocks keep exact leaf summation, with the storage
+representation resolved once per boundary rather than once per leaf. No new
+prefix array is allocated. Boundary tests exhaust both directions and strict /
+inclusive edges for all three representations, including out-of-domain values.
+The ordinary bitmap prefix idea requires additional retained metadata; assess
+its storage explicitly before considering an additional index.
