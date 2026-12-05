@@ -17,6 +17,10 @@ SUITES = {
     "ordering-review": ("^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$", "1s"),
     "between-review": ("^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$", "1s"),
     "production-review": ("^BenchmarkProductionShape(LossySearch|Search)$", "1s"),
+    "flat-review": ("^BenchmarkAll$/^Flat$", "1s"),
+    "exclusion-review": ("^BenchmarkAllWithExclusions$/^Candidates10$/^Local$", "1s"),
+    "native-small-review": ("^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$", "1s"),
+    "native-wide-review": ("^BenchmarkNativeConsumers$/AllNative$/Slots=32$/Batch=1$/Unique=(false|true)$", "1s"),
     "controls": (
         "^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|"
         "AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|"

@@ -81,7 +81,7 @@ each schema position, cached singleton sources, continued ranking for a
 smaller positive bound, and cleanup after an unsupported empty operand.
 
 `go test ./... -coverprofile=coverage.out` passed, including examples. Root
-statement coverage is 93.2%; changed executable-line coverage is 71/71 (100%).
+statement coverage is 93.2%; changed executable-line coverage is 85/87 (97.7%).
 All correctness tests and vet passed for the preceding candidate. Final
 benchmark, profile and retained-memory comparisons remain in progress.
 
@@ -162,3 +162,26 @@ search now skips both bitmap-cache and cardinality-cache probes entirely.
 A focused test proves zero such calls without Local and preserves the
 cardinality-only cache fallback when Local is present. Final comparisons
 will determine whether these corrections remove the measured difference.
+
+## Final small-path corrections under verification
+
+Long one-second repeats left the standalone Index Between controls neutral,
+but exposed about 2.7-4.4% in hot Between Local controls and 3.1% for the
+one-slot aliased native conjunction. Separate CPU/allocation profiles cover
+the baseline, immediate parent `31fb948`, and `a4ce661`. The observed search
+allocation counts and retained-memory classes did not change. CPU samples
+include substantial runtime/GC activity; those profiles alone do not prove
+a source-level cause for every small latency difference.
+
+The next correction outlines costly child ranking from the shared ranking
+function, keeping the cheap-only path independent of its larger cold block.
+No estimate or execution decision changes in that move. This tests the hot
+code-footprint hypothesis rather than declaring it established.
+
+Between search also contained directly identifiable redundant work: it read
+both Local keys even for an uncached search, then recomputed both bounds in
+its bitmap executor. Local search loaded its cache, then called a helper that
+loaded/type-checked that same cache again. The correction delays Local-key
+reads until a Local exists and looks up the entry in the already-loaded cache.
+A getter-count test verifies two reads per uncached bound instead of three;
+a hit-accounting test preserves one hit, no miss and no admission on reuse.

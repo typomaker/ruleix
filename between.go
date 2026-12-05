@@ -159,11 +159,11 @@ func (r *betweenRule[T, V]) isCardinalityZero(v T) bool {
 	return r.from.isCardinalityZero(v) || r.until.isCardinalityZero(v)
 }
 func (r *betweenRule[T, V]) search(v T, dst *roaring.Bitmap, pool *bitmapPool) {
-	from, until := getOptional(r.from.get, v), getOptional(r.until.get, v)
 	if pool.local == nil {
 		r.searchUncached(v, dst, pool)
 		return
 	}
+	from, until := getOptional(r.from.get, v), getOptional(r.until.get, v)
 
 	node := &pool.local[int(r.nodeID)]
 	cache, _ := node.between.(*betweenCache[V])
@@ -171,8 +171,9 @@ func (r *betweenRule[T, V]) search(v T, dst *roaring.Bitmap, pool *bitmapPool) {
 		cache = newBetweenCache[V](pool, r.nodeID)
 		node.between = cache
 	}
-	if bits, found := r.lookupCachedBitmapFor(pool, from, until); found {
-		dst.Or(bits)
+	if entry := cache.find(from, until, r.from.compare); entry != nil {
+		cache.observers.hit()
+		dst.Or(entry.bits)
 		return
 	}
 	cache.observers.miss()

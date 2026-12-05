@@ -13,7 +13,7 @@ def main():
     parser.add_argument("--profile", type=Path, required=True)
     args = parser.parse_args()
     files = ["ordered.go", "compare_by.go", "all_execution.go",
-             "all_empty_ranking.go", "cardinality_boundary.go"]
+             "all_empty_ranking.go", "cardinality_boundary.go", "all_costly_ranking.go", "between.go"]
     coverage = {}
     for row in args.profile.read_text().splitlines()[1:]:
         match = re.match(r".*/([^/]+):(\d+)\.\d+,(\d+)\.\d+ (\d+) (\d+)", row)
