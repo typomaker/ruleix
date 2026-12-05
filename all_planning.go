@@ -70,7 +70,7 @@ func (r *allRule[T]) reuseLocalPlan(
 	}
 	firstCard := rankedChildren[0].card
 	if firstCard == ^uint64(0) {
-		estimate, ok := estimateCardinalityForPlan(r.children[rankedChildren[0].childIdx], v, pool)
+		estimate, ok := estimateCardinalityForPlan(r.children[rankedChildren[0].childIdx], v, pool, false)
 		if !ok || estimate == 0 {
 			return estimate != 0, ok
 		}

@@ -1,6 +1,7 @@
 package ruleix
 
 import (
+	"cmp"
 	"github.com/RoaringBitmap/roaring/v2"
 	"github.com/stretchr/testify/require"
 	"testing"
@@ -58,4 +59,33 @@ func TestCardinalityRefreshAcquiresLocalFacts(t *testing.T) {
 	ranked := []rankedBitmap{{card: 9}}
 	require.True(t, root.acquireRefreshedPlan(0, newLocalBitmapPool(0), ranked))
 	require.Equal(t, uint64(2), ranked[0].card)
+}
+
+func TestCardinalityMissDoesNotRepeatBitmapCacheLookup(t *testing.T) {
+	for _, between := range []bool{false, true} {
+		calls := 0
+		get := func(v int) (int, bool) { calls++; return v, true }
+		var rule Rule[int] = GreaterOrEqual(get, cmp.Compare[int])
+		want := 2
+		if between {
+			rule = Between(get, get, cmp.Compare[int])
+			want = 4
+		}
+		rule = rule.newState(&nodeIDAllocator{}, nil)
+		for id := range 32 {
+			rule.insert(id, uint32(id))
+		}
+		rule.(ruleSearchPreparer).prepareSearch()
+		root := &allRule[int]{children: []Rule[int]{rule}}
+		root.prepareSearch()
+		calls = 0
+		ranked := []rankedBitmap{{card: ^uint64(0)}}
+		pool := newLocalBitmapPool(1)
+		if !between {
+			pool.local[0].ordered = newValueBitmapCache[int](pool)
+		}
+		require.True(t, root.rankCostlyChildren(15, pool, ranked))
+		require.Equal(t, want, calls)
+		require.Equal(t, uint64(16), ranked[0].card)
+	}
 }

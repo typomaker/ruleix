@@ -102,7 +102,7 @@ func BenchmarkCardinalityCountBuild(b *testing.B) {
 		ids[i] = i
 	}
 	schema := func() Rule[[2]int] {
-		return All(Equal(func(v [2]int) (int, bool) { return v[0], true }), GreaterOrEqual(func(v [2]int) (int, bool) { return v[1], true }, cmp.Compare[int]))
+		return All(Include(func(v [2]int) (int, bool) { return v[0], true }), GreaterOrEqual(func(v [2]int) (int, bool) { return v[1], true }, cmp.Compare[int]))
 	}
 	b.Run("Build", func(b *testing.B) {
 		b.ReportAllocs()

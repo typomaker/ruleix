@@ -39,3 +39,20 @@ controls, all latency units, allocations, Build cost and retained memory.
 Record profiles and reasonable fixes for reproduced regressions. Run tests,
 vet/lint, >=90% changed executable line coverage, whitespace and file limits.
 Evidence and final conclusions will replace this investigation checkpoint.
+
+## First measurements and cache-miss experiment
+
+M1 Max, Go 1.27.3, GOMAXPROCS=1, GOGC=100. Six interleaved samples per
+variant, 500,000 calls, common fixture hashes in the prepared metadata:
+`360933d` versus `42b14cf` refresh planning: 118.35 -> 92.53 ns (-21.82%),
+zero allocations. This is a private planner diagnostic, not end-to-end search.
+The 200,000-call six-sample public short review found mixed/1 +0.76% and
+unrelated/5 +0.66% exploratory signals. Paired CPU/allocation profiles were
+collected. Extra fresh-slot clearing and layout are hypotheses; mitigation
+continues. The first source is not accepted as a final release.
+
+Ordered and Between use the same bitmap cache for their cached cardinality.
+A new capability skips a second lookup after a proven bitmap miss. CompareBy
+keeps the existing native count-only fallback. Getter counter tests use an
+existing empty cache, since an absent ordered cache returns before the getter.
+Targeted refresh, miss-count and wildcard batch correctness checks pass.

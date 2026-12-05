@@ -24,7 +24,7 @@ func (r *allRule[T]) acquireRefreshedPlan(v T, pool *bitmapPool, ranked []ranked
 		}
 	}
 	if ranked[0].card == ^uint64(0) {
-		if estimate, ok := estimateCardinalityForPlan(r.children[ranked[0].childIdx], v, pool); ok {
+		if estimate, ok := estimateCardinalityForPlan(r.children[ranked[0].childIdx], v, pool, false); ok {
 			ranked[0].card = estimate
 			return estimate != 0
 		}

@@ -6,6 +6,7 @@ func (r *allRule[T]) rankCostlyChildren(v T, pool *bitmapPool, rankedChildren []
 		if rankedChildren[i].card != ^uint64(0) {
 			continue
 		}
+		bitmapMiss := false
 		// Cache-aware ranking avoids copying acquired bitmap facts.
 		if pool.local != nil {
 			if provider := r.childExecution(i).cached; provider != nil {
@@ -27,9 +28,10 @@ func (r *allRule[T]) rankCostlyChildren(v T, pool *bitmapPool, rankedChildren []
 					}
 					continue
 				}
+				bitmapMiss = true
 			}
 		}
-		if estimate, ok := estimateCardinalityForPlan(child, v, pool); ok {
+		if estimate, ok := estimateCardinalityForPlan(child, v, pool, bitmapMiss); ok {
 			if estimate > 1 {
 				rankedChildren[i].card = estimate
 				continue
