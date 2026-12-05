@@ -1,0 +1,104 @@
+# Cardinality planning and redundant search work
+
+## Scope and baseline
+
+The audit starts at `8f7120744e2eac7c81fc9891939f60dd3738fb60`.
+It covers the shared All planner, native and bitmap candidate execution,
+Local caches, and the public single-condition and batch entry paths.
+After initially creating an isolated worktree, the owner requested work in
+the primary checkout. The feature branch is `codex/cardinality-work-audit`;
+pre-existing staged Roaring experiment changes are excluded from this task.
+
+## Existing ordering and safeguards
+
+The fresh All planner already checks immutable postings and cheap estimates
+before expensive ordered bounds, exits on a proven empty operand, and stably
+sorts known bounds. A cheap bound of at most eight avoids expensive estimates.
+Local can reuse an order and refresh it when the leading bound changes or a
+cached child becomes substantially more selective. The bitmap executor can
+reselect subsequent operations by estimated acquisition work and switch to
+direct candidate checks after narrowing.
+
+Global posting cardinality is an upper bound on survivors, not a measurement
+of overlap with the current candidates. The candidate-validation scoring
+function often ties after selecting the smallest source because the other
+global bounds exceed the remaining candidate count. Such a tie does not prove
+that schema order is optimal, but a smaller global bound cannot establish
+which equally sized or correlated posting rejects more of those candidates.
+Speculative overlap calculations would themselves perform search work.
+This task does not introduce an unmeasured overlap heuristic.
+
+## Changes under verification
+
+- Ordered and CompareBy planning bitmap hits reuse the result of the existing
+  observational cache probe instead of immediately traversing the same cache
+  again. One hit is recorded, speculative misses stay unrecorded, and no cache
+  admission or replacement policy changes.
+- After all cheap empty proofs have run, a costly bound or cached bitmap of
+  exactly one candidate stops subsequent costly ranking when every operand
+  supports direct ID matching. Other positive bounds cannot improve that
+  batch size. Bounds of two through eight keep ranking, so a later singleton
+  can still become the source. Unsupported-rule fallback retains its ranking.
+- A materialized unsupported operand proving emptiness ends candidate
+  validation immediately, clears the destination, and leaves owned operands
+  for the caller's existing release operation. It no longer allocates the
+  accepted bitmap or tests each candidate against the known empty bitmap.
+
+There are no new index or Local fields or persistent auxiliary structures.
+
+## Other apparent duplication
+
+After a bitmap-cache miss, planning may still ask for a cached cardinality.
+These are not interchangeable for every representation: CompareBy can retain
+a native leaf cardinality without owning a cached bitmap. Removing that
+fallback generically would discard useful information and can change source
+selection. A representation-specific combined probe would require separate
+workload evidence; no such experiment is selected here.
+
+`materializeRankedAfterFirst` supports underestimated custom/internal rules.
+Built-in cardinality bounds are conservative; reaching its fallback requires
+a supposedly small source to materialize more than eight IDs. It is not a
+demonstrated public-search bottleneck. Existing underestimated-rule tests
+remain part of validation.
+
+## Verification
+
+The new tests fail on the original code for duplicate cache comparisons and
+unnecessary costly estimates. Candidate tests assert one comparison per
+visited cache entry, including overflow entries, missing values, speculative
+miss accounting, and absent Local caches. They exercise singleton bounds at
+each schema position, cached singleton sources, continued ranking for a
+smaller positive bound, and cleanup after an unsupported empty operand.
+
+`go test ./... -coverprofile=coverage.out` passed, including examples. Root
+statement coverage is 93.1%; changed executable-line coverage is 15/15 (100%).
+Final benchmark, profile, retention, vet and differential results are pending.
+
+## Reproducible measurement protocol
+
+Environment: Apple M1 Max, Darwin arm64, Go 1.27.3. Measurements use prebuilt
+binaries, `GOMAXPROCS=1`, `-test.cpu=1`, no concurrent builds/tests, and a
+cooperative `/private/tmp/ruleix-benchmark.lock`. The runner also checks for
+other Go/build test processes before every run. Baseline/candidate execution
+order is A/B/B/A/A/B; additional cycles repeat that complete sequence.
+
+The baseline binary includes the same timed benchmark bodies added in
+`cardinality_work_test.go` over the baseline production sources. Test-only
+assertions added later do not change those benchmark bodies. Candidate source
+identity and final revisions are recorded with the measurement evidence.
+
+```sh
+go test -c -o /absolute/task-dir/candidate.test
+python3 docs/experiments/cardinality-work/run.py \
+  --baseline /absolute/task-dir/baseline.test \
+  --candidate /absolute/task-dir/candidate.test \
+  --output /absolute/task-dir/evidence --suite focused
+```
+
+The runner's other suites are `controls`, `native`, and `memory`. Focused
+controls use 500 ms per case; public-path controls use 200 ms; the full native
+shape/slot/batch/reuse matrix uses 100 ms; retained-memory controls use 64 live
+contexts, holding each until after two GCs. CPU/allocation profiles use the
+focused suite at 500 ms per case with `-test.cpuprofile` and
+`-test.memprofile`, independently for each binary. Timing under profiling is
+not used as a paired latency result.

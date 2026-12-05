@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Run paired prebuilt binaries sequentially under a cooperative machine lock."""
+
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import time
+
+
+SUITES = {
+    "focused": ("^BenchmarkCardinalityWork$", "500ms"),
+    "controls": (
+        "^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|"
+        "AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|"
+        "LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|"
+        "ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "200ms",
+    ),
+    "native": ("^BenchmarkNativeConsumers$", "100ms"),
+    "memory": ("^BenchmarkProductionShapeLocalRetainedMemory$", "64x"),
+}
+
+
+def assert_idle():
+    processes = subprocess.check_output(["ps", "-axo", "pid=,comm="], text=True)
+    busy = []
+    for row in processes.splitlines():
+        fields = row.strip().split(maxsplit=1)
+        if len(fields) != 2:
+            continue
+        name = Path(fields[1]).name
+        if name == "go" or name.endswith(".test"):
+            busy.append(row.strip())
+    if busy:
+        raise RuntimeError("Another build/test is active: " + "; ".join(busy))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--baseline", required=True, type=Path)
+    parser.add_argument("--candidate", required=True, type=Path)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--suite", required=True, choices=SUITES)
+    parser.add_argument("--cycles", type=int, default=1)
+    args = parser.parse_args()
+    args.output.mkdir(parents=True, exist_ok=True)
+    pattern, duration = SUITES[args.suite]
+    binaries = {"baseline": args.baseline.resolve(), "candidate": args.candidate.resolve()}
+    env = dict(os.environ, GOMAXPROCS="1")
+    with open("/private/tmp/ruleix-benchmark.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        assert_idle()
+        metadata = {
+            "baseline": str(binaries["baseline"]),
+            "candidate": str(binaries["candidate"]),
+            "platform": platform.platform(),
+            "go": subprocess.check_output(["go", "version"], text=True).strip(),
+            "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+            "suite": args.suite,
+            "GOMAXPROCS": 1,
+            "runs": [],
+        }
+        order = ["baseline", "candidate", "candidate", "baseline", "baseline", "candidate"] * args.cycles
+        for index, variant in enumerate(order):
+            assert_idle()
+            command = [str(binaries[variant]), "-test.run=^$", "-test.bench=" + pattern,
+                       "-test.benchtime=" + duration, "-test.cpu=1", "-test.count=1"]
+            target = args.output / f"{args.suite}-{index}-{variant}.txt"
+            if target.exists():
+                raise RuntimeError("Refusing to overwrite " + str(target))
+            started = time.time()
+            print(f"Starting {args.suite} {index} {variant}", flush=True)
+            with target.open("w") as stream:
+                subprocess.run(command, env=env, stdout=stream, stderr=subprocess.STDOUT, check=True)
+            metadata["runs"].append({"variant": variant, "command": command,
+                                      "started": started, "seconds": time.time() - started,
+                                      "output": target.name})
+            (args.output / (args.suite + "-metadata.json")).write_text(json.dumps(metadata, indent=2) + "\n")
+        print("Finished " + args.suite, flush=True)
+
+
+if __name__ == "__main__":
+    main()

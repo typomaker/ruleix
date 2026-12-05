@@ -167,8 +167,9 @@ func (r *allRule[T]) validateCandidateBitmap(
 	pool *bitmapPool,
 	remaining []rankedBitmap,
 ) bool {
-	if !r.directIDComplete {
-		r.materializeUnsupportedRemaining(v, pool, remaining)
+	if !r.directIDComplete && !r.materializeUnsupportedRemaining(v, pool, remaining) {
+		dst.Clear()
+		return false
 	}
 	accepted := pool.get()
 	r.collectValidatedCandidates(v, dst, accepted, nil, pool, remaining)

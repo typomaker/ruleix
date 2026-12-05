@@ -278,10 +278,13 @@ func (r *orderedRule[T, V]) lookupCachedBitmap(v T, pool *bitmapPool) (*roaring.
 		return nil, false
 	}
 	value := getOptional(r.get, v)
-	if _, found := comparedValueCachePeek(cache, value, r.compare); !found {
+	bits, found := comparedValueCachePeek(cache, value, r.compare)
+	if !found {
 		return nil, false
 	}
-	return comparedValueCacheLookup(cache, value, r.compare)
+	// Reuse the observational lookup; only an actual hit is observable here.
+	cache.observers.hit()
+	return bits, true
 }
 func (r *orderedRule[T, V]) localQueryKey(v T) (any, uint64) {
 	value, ok := r.get(v)

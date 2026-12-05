@@ -70,6 +70,9 @@ func (r *allRule[T]) rankChildren(
 					if rankedChildren[i].card == 0 {
 						return false
 					}
+					if rankedChildren[i].card == 1 && r.directIDComplete {
+						break
+					}
 					continue
 				}
 			}
@@ -78,6 +81,12 @@ func (r *allRule[T]) rankChildren(
 					return false
 				}
 				rankedChildren[i].card = estimate
+				// Cheap empty proofs have already run for every operand. Once a
+				// single candidate enables direct checks, another positive
+				// estimate cannot reduce the validation batch further.
+				if estimate == 1 && r.directIDComplete {
+					break
+				}
 			} else if checker, ok := child.(cardinalityZeroChecker[T]); ok && checker.isCardinalityZero(v) {
 				return false
 			}
