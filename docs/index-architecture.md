@@ -477,7 +477,7 @@ search path нет reflection. Интерфейсы остаются типиз�
 | --- | --- |
 | `rule.go` | Закрытый интерфейс правил, общие capabilities и оптимизация дерева. |
 | `builder.go` | `Builder`, `Index` и build pipeline. |
-| `index_search.go`, `search_materialization.go` | Private search kernel, context release, cached dispatch, candidate validation, and ID materialization. Public request timing is verified by the [production harness](production-public-benchmark.md), with independent scan expectations. |
+| `index_search.go`, `search_materialization.go`, `search_batch.go` | Private search and public batch dispatch. Recycled contexts clear transient flags; only single-condition dispatch sets singleQuery. The [production harness](production-public-benchmark.md) verifies complete requests against a scan oracle. |
 | `eq.go`, `not.go` | Equality и exclusion indexes. |
 | `ordered.go`, `ordered_index.go` | Ordered-операторы, блоковый индекс и маршрутизация. |
 | `between.go`, `compare_by.go` | Составные ordered-представления. |

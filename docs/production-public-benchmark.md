@@ -8,18 +8,21 @@ call includes private context acquisition, planning, matching, ordered output
 appends and context release. No `SearchOne`, `TestLocal`, experimental strategy
 selection or separately timed per-offer loop is involved.
 
-This task changes tests and documentation, not production search behavior.
+This task modernizes measurement and removes redundant dispatch flag
+initialization; matching semantics remain unchanged.
 The comparison baseline is pre-cardinality `8f71207`; candidate production is
 `fe3e041` (the measured search implementation from `78fd967`, plus comments).
 Both are compiled with identical current test fixtures. See
 [the runner](experiments/public-production/README.md).
 
-Full production measurements are pending the original dump path. The current
-process has no `RULEIX_PRODUCTION_DUMP`; searches of the project, Downloads and
-task temporary files did not find the original JSON. The runner must not turn
-skipped opt-in tests or a synthetic smoke run into production evidence.
-The expected original snapshot has 96,630 rows and SHA-256
-`ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472`.
+The original dump has been recovered from iCloud trash after finding its old
+Downloads filename in local command records. It contains 96,630 rows and has
+SHA-256 `ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472`.
+The source is preserved; a verified 0600 working copy lives at the ignored
+`.codex/data/production-dump.json`. No raw production rows are checked in.
+See [recovery evidence](experiments/public-production/evidence/input-recovery.json).
+Actual interleaved measurements are now in progress; synthetic smoke runs
+remain separate and do not substitute for production evidence.
 
 ## Exact workload
 
@@ -158,8 +161,9 @@ there is no new production performance or no-regression claim from this task.
 
 `go test ./...`, including examples, and `go vet ./...` pass. The compatible
 Go1.27 linter v2.14.0 reports zero issues using the unchanged configuration.
-There are no changed production executable lines, so production diff coverage
-is not applicable. Python scripts parse successfully, the immutable common
+The initial harness checkpoint changes no production executable lines. The
+dispatch mitigation adds/modifies two executable lines, both covered (100%)
+against `23019df`. Python scripts parse successfully, the immutable common
 fixture hashes match the final sources, and the original-dump guard rejects
 the toy snapshot before measurements.
 
@@ -191,3 +195,26 @@ Historical experiment scripts must be run with their pinned fixture revision;
 the old `/Local`, `/Index`, `/Auto` benchmark paths no longer describe the
 primary public harness. The new runner rejects successful Go exits without
 benchmark samples, preventing an outdated pattern from silently passing.
+
+## Production dispatch mitigation under verification
+
+Actual-data focused controls reproduce 1.46%/2.19%/1.63% slower unrelated
+100/15/5-condition requests at `fe3e041` versus `8f71207`, six samples per
+binary at 200,000 calls. The preceding production parent `7ef9073` likewise
+reproduces 1.43%/2.22%/1.21% differences. Allocation counts do not increase.
+The five-condition empty-intersection review changes +1.87% (p=0.041).
+The million-new-request mixed control stays neutral at +0.10% (p=0.818).
+
+Paired CPU and allocation profiles cover original/parent/candidate sources.
+The affected short path uses compiled batch masks, bypassing All ranking.
+Entry assembly shows the added unconditional single-query flag calculation
+and store also clobbering the existing length-comparison flags, requiring a
+second comparison before short dispatch. This identifies added work; it does
+not establish that those instructions alone explain the entire timing delta.
+
+The selected mitigation sets singleQuery only for one-condition requests in
+the existing short branch. Recycled/new contexts already supply false, so
+multi-condition calls need no repeat initialization. Pool size, plan admission
+criteria, single-condition savings and public search semantics are preserved.
+This correction remains under investigation until paired repeats, profiles,
+assembly checks and complete validation establish its measured effect.
