@@ -29,6 +29,7 @@ type Index[C any, ID comparable] struct {
 	native             bool
 	nativeBounded      bool
 	nativeEquality     bool
+	nativeRootFlags    uint8
 	pool               *bitmapPool
 	nodes              int
 	exclusions         []exclusionRule[C]
@@ -273,6 +274,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 			if source, ok := unwrapExecutionRule(ix.root).(interface{ nativeEqualityOnly() bool }); ok {
 				ix.nativeEquality = source.nativeEqualityOnly()
 			}
+			ix.prepareNativeRootDispatch()
 		}
 	}
 	ix.nodes = int(ids.next)

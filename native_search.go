@@ -2,7 +2,7 @@ package ruleix
 
 func (ix *Index[C, ID]) searchNative(value C, dst *[]ID, pool *bitmapPool) bool {
 	before := len(*dst)
-	root := unwrapExecutionRule(ix.root)
+	root := ix.nativeExecutionRoot()
 	if all, ok := root.(*allRule[C]); ok {
 		searchAllMatches(all, ix.values, pool, ix.exclusions, value, dst, nil)
 		return len(*dst) != before
