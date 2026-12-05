@@ -490,8 +490,10 @@ Historical checkpoint measurements are preserved in the
 The [cardinality audit](cardinality-work-audit.md) compares `8f71207` with
 `78fd967`, including the corrected late-empty experiment, paired latency and
 allocation controls, native batch paths, and retained-memory checks.
-The [public production harness](production-public-benchmark.md) now distinguishes
-unique 100-condition requests from repeated controls; real-dump reruns are pending.
+The [public production harness](production-public-benchmark.md) compares `8f71207`
+with `083d951` on 96,630 input rows / 1,447 IDs. Six million-call samples per
+binary give 15.4665 → 15.411 µs per new 100-condition request, both 0 B/0 allocations;
+confirmed initial dispatch regressions were corrected with shared request flags.
 
 Optimization-specific rationale and rejected alternatives belong in
 [optimization-decisions.md](optimization-decisions.md).

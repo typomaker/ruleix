@@ -11,7 +11,7 @@ commands. This cannot exclude uncooperative external workloads.
 ```sh
 TASK_DIR=$(mktemp -d /private/tmp/ruleix-public-repro.XXXXXX)
 python3 -B docs/experiments/public-production/run.py prepare \
-  --output "$TASK_DIR" --baseline 8f71207 --candidate fe3e041 --harness 23019df
+  --output "$TASK_DIR" --baseline 8f71207 --candidate 083d951 --harness 23019df
 python3 -B docs/experiments/public-production/run.py measure \
   --output "$TASK_DIR" --dump "$RULEIX_PRODUCTION_DUMP" --suite matrix
 python3 -B docs/experiments/public-production/run.py measure \
@@ -41,7 +41,7 @@ The generic summary parser retains all raw samples, medians and units:
 ```sh
 python3 -B docs/experiments/cardinality-work/summarize.py "$TASK_DIR/matrix" run
 python3 -B docs/experiments/cardinality-work/summarize.py "$TASK_DIR/long" run
-python3 -B docs/experiments/cardinality-work/significance.py "$TASK_DIR/long" run
+python3 -B docs/experiments/public-production/significance.py "$TASK_DIR/long"
 ```
 
 The optional profile suite captures both CPU and allocation profiles with the
@@ -88,4 +88,5 @@ python3 -B docs/experiments/public-production/run.py measure \
 The initial production comparison used fe3e041 and exposed small unrelated-batch
 regressions. Subsequent dispatch/flag candidates have separate source hashes,
 raw runs and profiles; keep them separate from the initial million-call results.
-See the maintained report for the final candidate and acceptance measurements.
+Final production `083d951` matches the measured shared-byte source; see the
+maintained report for acceptance measurements.

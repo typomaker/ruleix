@@ -140,9 +140,9 @@ Uncooperative background virtualization/system activity remains a limitation.
 
 Original production is `8f71207`; initial cardinality candidate is `fe3e041`
 (search behavior from `78fd967`). Immediate previous production is `7ef9073`.
-The final shared-byte candidate is recorded by exact source hashes in
-[evidence](experiments/public-production/evidence/provenance.json), with its
-committed source identity added at completion. The identical common harness is
+The final shared-byte candidate is `083d951`; its production files match the
+measured frozen candidate byte-for-byte, as verified in
+[evidence](experiments/public-production/evidence/provenance.json). The identical common harness is
 Git revision `23019df`, reproduced with `prepare --harness 23019df`.
 
 Primary Fresh/Repeated screens use 40,000 calls and three samples per version.
@@ -234,7 +234,8 @@ request length for that private lifetime probe; it is not public request timing.
 v2.14.0 pass with unchanged lint configuration. Changed executable-line coverage
 against 23019df is 11/11 (100%), including context initialization. Python tools
 reject missing/wrong dumps and successful Go exits without benchmark samples.
-Final whitespace and <=500-line artifact checks are required before commit.
+Final whitespace and <=500-line artifact checks passed before the source
+checkpoint; the final documentation commit repeats those checks.
 
 The synthetic ProductionShape Search/Lossy controls also now call public
 Search with one/100 conditions. Their existing checkpoints are separate from

@@ -215,9 +215,16 @@ noise and unavailable real production dumps remain explicit limitations.
 
 ## Public production measurement contract (2026-12-05)
 
-The [public harness](production-public-benchmark.md) replaces the primary legacy
-Local loop with one public Search call per request and a deterministic unique
-100-offer stream. Repeated workloads remain explicit controls. Generation and
-sample-array growth are excluded from search accounting, and an independent
-row oracle replaces comparison with another search kernel. This is a benchmark
-correction, not a production optimization; real-dump speedup evidence is pending.
+The [public harness](production-public-benchmark.md) measures one public Search
+per unique 100-offer request, with generation outside timing and a scalar oracle.
+The original 96,630-row / 1,447-ID snapshot is recovered and verified. Repeated
+workloads remain separate. Million-call controls show almost neutral throughput.
+
+Real-data controls exposed 1–2% regressions after one-condition plan avoidance.
+`083d951` shares the existing execution byte between native-batch/single-query
+modes, initializes request mode in context acquisition and avoids redundant false
+writes. This removes confirmed regressions in reviewed cases while preserving
+single-query allocation savings, pool size and plan admission. Paired profiles,
+intermediate corrections and unresolved layout attribution are preserved; no
+inherent regression is accepted on an unproven explanation. Changed executable
+coverage is 11/11 (100%); raw production data stays outside Git.

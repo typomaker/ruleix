@@ -160,7 +160,7 @@ def main():
     parser.add_argument("phase", choices=["prepare", "measure"])
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--baseline", default="8f71207")
-    parser.add_argument("--candidate", default="fe3e041")
+    parser.add_argument("--candidate", default="HEAD")
     parser.add_argument("--dump", type=Path)
     parser.add_argument("--harness", help="Pinned Git revision for the common test fixtures")
     parser.add_argument("--pattern", help="Override the Go benchmark pattern for focused reviews")
