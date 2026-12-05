@@ -27,6 +27,8 @@ func (r *allRule[T]) rankChildren(
 			i = int(order&15) - 1
 			order >>= 4
 		}
+		// A rejected Local order may have populated these slots in another order.
+		rankedChildren[i] = rankedBitmap{}
 		child := r.children[i]
 		estimate := ^uint64(0)
 		var planningBits *roaring.Bitmap
@@ -73,9 +75,7 @@ func (r *allRule[T]) rankChildren(
 		rankedChildren[0].card > allCandidateScanLimit) {
 		r.rememberLocalPlan(pool, rankedChildren)
 		if refreshLocalPlan {
-			if result, reused := r.reuseLocalPlan(v, pool, rankedChildren); reused {
-				return result
-			}
+			return r.acquireRefreshedPlan(v, pool, rankedChildren)
 		}
 	}
 	return true
