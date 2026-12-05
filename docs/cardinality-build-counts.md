@@ -56,3 +56,10 @@ A new capability skips a second lookup after a proven bitmap miss. CompareBy
 keeps the existing native count-only fallback. Getter counter tests use an
 existing empty cache, since an absent ordered cache returns before the getter.
 Targeted refresh, miss-count and wildcard batch correctness checks pass.
+
+The first mitigation clears rejected-plan slots only after a reuse failure,
+not on every fresh child. Fresh inline buffers and returned pooled buffers
+are already clear. Targeted planning, Local, native and batch checks pass.
+The cache-miss parent pair (`42b14cf` to `60661b9`) measures Between miss ranking
+611.55 -> 601.4 ns (-1.66%) in the same six-sample private protocol; getter
+counter tests establish removal of the repeated cache query separately.

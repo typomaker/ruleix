@@ -14,6 +14,8 @@ func (r *allRule[T]) rankChildren(
 		if result, reused := r.reuseLocalPlan(v, pool, rankedChildren); reused {
 			return result
 		}
+		// A rejected Local order may populate slots in another child order.
+		clear(rankedChildren)
 		refreshLocalPlan = r.localPlan(pool) != nil
 	}
 	// Rank constant-time equality bounds first. If one is already small enough
@@ -27,8 +29,6 @@ func (r *allRule[T]) rankChildren(
 			i = int(order&15) - 1
 			order >>= 4
 		}
-		// A rejected Local order may have populated these slots in another order.
-		rankedChildren[i] = rankedBitmap{}
 		child := r.children[i]
 		estimate := ^uint64(0)
 		var planningBits *roaring.Bitmap
