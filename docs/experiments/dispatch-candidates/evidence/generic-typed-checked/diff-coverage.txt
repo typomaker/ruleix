@@ -1,0 +1,7 @@
+Changed executable lines covered: 6/6 (100.0%)
+batch_typed.go:25 covered operand, ok := rule.(batchMaskOperand[T])
+batch_typed.go:26 covered if !ok {
+batch_typed.go:27 covered panic("ruleix: batch operand lacks Build-prepared masks")
+batch_typed.go:29 covered operand.applyBatchMasks(values, rows, ids, masks, work)
+local_candidate_mask.go:40 covered if _, ok := child.(batchMaskOperand[T]); !ok {
+local_candidate_mask.go:41 covered return

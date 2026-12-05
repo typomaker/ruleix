@@ -300,3 +300,8 @@ See the [candidate report](dispatch-candidates.md) for source identities, measur
 
 Accepted test-only isolation of Common/Full/Staged/Lazy/Subgroups/Candidates while retaining the two established Typed/Local core policies. Initial policy-parameter removal regressed tiny empty groups; paired profiles and corrective trials led to a safe two-policy kernel selector with the original call flow. The final mean screen has no significant slower case; short-tail medians remain exploratory and are reported without a neutrality guarantee. Full tests/vet/lint pass and added executable coverage is 1/1 (100%).
 See the [candidate report](dispatch-candidates.md) for source identities, measurements, limits and verification.
+
+## Remove unreachable Typed generic operand execution (2026-12-06)
+
+Accepted existing Local and specialized-batch capability checks before publishing narrow/short eligibility. Query validation fails explicitly on an invalid internal caller, with the generic algorithm retained only in tests. A first intersection-interface variant had a reproduced native response whose exact cause remains unresolved; paired profiles and disassembly are preserved, and a conservative capability-check variant avoids it. No retained fields are added; full tests/vet/lint pass and changed executable coverage is 6/6 (100%).
+See the [candidate report](dispatch-candidates.md) for source identities, measurements, limits and verification.

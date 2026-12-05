@@ -21,18 +21,12 @@ func batchTypedMasks[T any](
 			if child == anchor || cheap != (pass == 0) {
 				continue
 			}
-			if operand, ok := rule.(batchMaskOperand[T]); ok {
-				operand.applyBatchMasks(values, rows, ids, masks, work)
-			} else {
-				// Current public capability proofs admit only Eq/smallBetween, both
-				// specialized above. This compatibility arm serves direct helpers
-				// and future operands; it is not a second current public Typed route.
-				for i, row := range rows {
-					if masks[i] != 0 {
-						masks[i] = batchMask(root, child, values[row], ids, masks[i], work)
-					}
-				}
+			// Build proves this capability for both public batch admissions.
+			operand, ok := rule.(batchMaskOperand[T])
+			if !ok {
+				panic("ruleix: batch operand lacks Build-prepared masks")
 			}
+			operand.applyBatchMasks(values, rows, ids, masks, work)
 			alive := false
 			for _, mask := range masks {
 				alive = alive || mask != 0

@@ -142,8 +142,53 @@ evidence distinguish superseded corrections from the completed candidate.
 
 ## 3. Typed generic operand fallback
 
-Pending: replace the unreachable compatibility branch only after explicitly
-proving that every admitted operand implements specialized batch masks.
+Accepted using existing capability interfaces. `prepareNarrowMaskOperands`
+now proves both Local mask operations and specialized batch operations before
+publishing the shared narrow/short eligibility flag. The public short and full
+routes require that proof. `batchTypedMasks` keeps an explicit invariant failure
+for an invalid internal caller, and has no per-row generic algorithm. The
+remaining `batchMask` helper moves entirely into historical test code;
+production `batch_analysis.go` is removed. No Index/context field is added.
+
+Parent is `198aecdf3c2673d07043434f915f512d581eb7fa`; common harness remains
+`a99515ac7aca69d4b52b85f60bf63489d8c0a23e`. The
+[accepted snapshot](experiments/dispatch-candidates/evidence/generic-typed-checked/pair/prepared.json)
+records all 83 production file hashes. The Local-only future-operand test proves
+that an operand cannot acquire batch eligibility merely by supporting Local
+masks; a separate helper-boundary test verifies explicit invariant failure.
+Current Eq/compact-Between admissions retain their existing results and modes.
+
+| Control / 100 conditions | Parent ns | Candidate ns | Change |
+| --- | ---: | ---: | ---: |
+| Eq repeated | 2308 | 2280.5 | -1.19% |
+| Compact Between repeated | 4084 | 4051.5 | -0.80% |
+| Different values, shared boundaries | 6040.5 | 6020 | -0.34% |
+| Distinct boundary pairs | 10170 | 10229.5 | +0.59% |
+| Native small range | 20898 | 20441.5 | -2.18% |
+| Fresh production mixed | 16006.5 | 15836.5 | -1.06% |
+
+Six adaptive interleaved samples per route retain allocation counts and layout.
+No significant slower mean/tail was found in the accepted screen. Small
+percentage changes do not establish a general speedup; removal of an unused
+algorithm and an explicit admission contract are the durable benefits.
+
+The first intersection-interface/direct-assertion variant exposed a native
+control regression: 20890.5 → 22133.5 ns (+5.95%), then 20473.5 → 21845.5
+(+6.70%) in a focused repeat. Paired CPU/memory profiles were collected before
+correction. The native index kernels retain the same 528 disassembled
+instructions across that pair, apart from code/data relocations; no additional
+native algorithm was identified. Exact attribution of this nonlocal response
+remains unresolved, so that variant is unaccepted and is not declared
+conclusively rejected from binary layout alone.
+
+The completed implementation avoids a new intersection interface, checks the
+two existing capabilities at Build and preserves conditional query validation
+with a precise error. Its paired native profiles and complete control matrix
+retain both sides. Full original-dump/example tests, vet and lint pass;
+changed executable coverage is 6/6 (100%).
+[Initial evidence](experiments/dispatch-candidates/evidence/generic-typed/archive.json)
+and [accepted evidence](experiments/dispatch-candidates/evidence/generic-typed-checked/archive.json)
+keep the correction and its limits reviewable.
 
 ## 4. Native miss preparation
 

@@ -1,0 +1,25 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkDispatchAudit/eq-repeat/5               100           322.9 ns/op         0 B/op          0 allocs/op
+BenchmarkDispatchAudit/eq-repeat/100             100          2315 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/eq-unique-miss/100        100          5542 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/nine-repeat/100           100         53769 ns/op         688 B/op          8 allocs/op
+BenchmarkDispatchAudit/compact-repeat/100        100          4395 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/compact-varied/100        100          5957 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/compact-unique/100        100         10284 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/source-64/100             100          9180 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/source-65/100             100          9828 ns/op        1872 B/op         26 allocs/op
+BenchmarkDispatchAudit/wildcard/100              100          7890 ns/op        1344 B/op         23 allocs/op
+BenchmarkDispatchAudit/group-growth/100          100         10478 ns/op        1760 B/op         25 allocs/op
+BenchmarkDispatchAudit/excluded/100              100         34616 ns/op         632 B/op          9 allocs/op
+BenchmarkDispatchAudit/native-eq/100             100          5563 ns/op           2 B/op          0 allocs/op
+BenchmarkDispatchAudit/native-gte-small/100                  100         22590 ns/op           1 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/mixed/100                     100         14894 ns/op           100.0 conditions/request          4.000 output-capacity/offer         25375 p99-ns/request        27292 p99.9-ns/request      96630 rows/index          100.0 unique-requests           0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/zero/100                      100          1662 ns/op           100.0 conditions/request          0 output-capacity/offer          1750 p99-ns/request         6167 p99.9-ns/request      96630 rows/index          100.0 unique-requests           0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/1                    100          2285 ns/op             1.000 conditions/request            4.000 output-capacity/offer          4750 p99-ns/request         8083 p99.9-ns/request      96630 rows/index        784 B/op         10 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/5                    100          2915 ns/op             5.000 conditions/request            4.000 output-capacity/offer          4667 p99-ns/request         4792 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/15                   100          4501 ns/op            15.00 conditions/request             4.000 output-capacity/offer          7667 p99-ns/request         8000 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/unrelated/100              100         60034 ns/op           100.0 conditions/request          4.000 output-capacity/offer         68292 p99-ns/request       114917 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+PASS
