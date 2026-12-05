@@ -81,7 +81,7 @@ each schema position, cached singleton sources, continued ranking for a
 smaller positive bound, and cleanup after an unsupported empty operand.
 
 `go test ./... -coverprofile=coverage.out` passed, including examples. Root
-statement coverage is 93.2%; changed executable-line coverage is 85/87 (97.7%).
+statement coverage is 93.2%; changed executable-line coverage is 89/91 (97.8%).
 All correctness tests and vet passed for the preceding candidate. Final
 benchmark, profile and retained-memory comparisons remain in progress.
 
@@ -185,3 +185,21 @@ loaded/type-checked that same cache again. The correction delays Local-key
 reads until a Local exists and looks up the entry in the already-loaded cache.
 A getter-count test verifies two reads per uncached bound instead of three;
 a hit-accounting test preserves one hit, no miss and no admission on reuse.
+
+## One-condition plans
+
+The remaining one-slot aliased native control still used four allocations
+(336 bytes) per call. Profiles and source review identified plan-map, plan
+and order construction followed immediately by context teardown. A one-row
+public request has no next condition that could consume that learned order.
+The selected correction skips remembering a plan for a native, direct-match
+source bounded by eight candidates in such a request. Broad and non-native
+materialization paths preserve their existing admission behavior.
+
+`singleQuery` is set by the batch entry point and reset on context recycling.
+It fits the existing padding after `nativeBatch`: a layout test compares the
+old aligned end with the actual pool size. Multi-condition requests and the
+internal long-lived Local adapters continue remembering plans. Focused tests
+cover singleton/eight-candidate scans, broad and non-native admission, normal
+Local reuse, and flag reset. Full tests and vet pass; changed executable-line
+coverage is 89/91 (97.8%), and compatible lint reports zero issues.

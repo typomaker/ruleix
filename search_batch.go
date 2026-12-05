@@ -69,6 +69,7 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	context := ix.batchContext()
 	local := &context
 	local.pool.nativeBatch = len(conditions) >= 16 && ix.native && !ix.nativeBounded && !ix.nativeEquality
+	local.pool.singleQuery = len(conditions) == 1
 	defer local.close()
 	// Build-proved sources avoid speculative planning for 5–15 conditions.
 	// Other short shapes keep the established kernel; context and destinations

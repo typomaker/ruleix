@@ -20,6 +20,7 @@ type bitmapPool struct {
 	rootObserver   inspectorRuntimeObserver
 	observeRuntime bool
 	nativeBatch    bool
+	singleQuery    bool
 }
 
 // Both layouts allocate the context and its mode-specific storage together.
@@ -177,6 +178,7 @@ func (p *bitmapPool) rootInspectorObserver(runtime *inspectorRuntime) inspectorR
 }
 func (p *bitmapPool) resetLocal() {
 	p.nativeBatch = false
+	p.singleQuery = false
 	p.partial = localAllIntersection{}
 	if p.candidateMask != nil {
 		*p.candidateMask = localCandidateMask{}
