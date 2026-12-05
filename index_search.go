@@ -167,14 +167,18 @@ func searchAllMatches[C any, ID comparable](
 	//nolint:nestif // Keep kernel dispatch and borrowed-buffer release together.
 	if root.native && !pool.observeRuntime && root.executionCounters == nil &&
 		rankedChildren[0].card <= allCandidateScanLimit {
-		// Dispatch here to avoid reserving the ordinary kernel's frame for the deferred path.
-		var handled bool
+		// Keep the ordinary kernel's result local to its successful return path.
+		// Sharing that result with the deferred branch extends its live range.
 		if len(rankedChildren) > 2 && rankedChildren[0].isDeferred() {
-			result, handled = appendNativeLazyRanked(root, value, rankedChildren, pool, exclusions, values, result)
-		} else {
-			result, handled = appendNativeRanked(root, value, rankedChildren, pool, exclusions, values, result)
-		}
-		if handled {
+			if result, ok := appendNativeLazyRanked(root, value, rankedChildren, pool, exclusions, values, result); ok {
+				root.releaseRanked(pool, rankedChildren)
+				if buffer != nil {
+					pool.putRanked(buffer)
+				}
+				*dst = result
+				return
+			}
+		} else if result, ok := appendNativeRanked(root, value, rankedChildren, pool, exclusions, values, result); ok {
 			root.releaseRanked(pool, rankedChildren)
 			if buffer != nil {
 				pool.putRanked(buffer)
