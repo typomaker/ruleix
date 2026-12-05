@@ -31,6 +31,21 @@ func (local *localContext[C, ID]) requireOpen() {
 }
 
 func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
+	if ix.native && !pool.nativeBatch {
+		return ix.searchNative(value, dst, pool)
+	}
+	if ix.native && pool.nativeBatch {
+		root := unwrapExecutionRule(ix.root)
+		if source, ok := root.(nativeBatchBitmapSource[C]); ok {
+			bits, cached := source.nativeBatchBitmap(value, pool)
+			if !cached {
+				return ix.searchNative(value, dst, pool)
+			}
+			before := len(*dst)
+			*dst = appendBitmapValues(bits, ix.values, *dst)
+			return len(*dst) != before
+		}
+	}
 	before := len(*dst)
 	root, exclusions := ix.root, ix.exclusions
 	if pool.observeRuntime {
@@ -128,6 +143,13 @@ func searchAllMatches[C any, ID comparable](
 	// class lookup and physical materialization work.
 	useEqualityClasses := root.equalityClassCount != 0 &&
 		(pool.local == nil || rankedChildren[0].bits == nil)
+	if useEqualityClasses && root.native && pool.local != nil && rankedChildren[0].card <= allCandidateScanLimit {
+		// Native leaf-cache hits are as ready as cached bitmap postings. Preserve
+		// the existing warm-plan choice to skip redundant equality-class lookups.
+		if _, cached := cachedCardinality(root.children[rankedChildren[0].childIdx], value, pool); cached {
+			useEqualityClasses = false
+		}
+	}
 	if useEqualityClasses {
 		checked := inlineChecked[:]
 		if buffer != nil {
@@ -141,6 +163,17 @@ func searchAllMatches[C any, ID comparable](
 			checked = buffer.mask
 		}
 		rankedChildren = root.deduplicateEqualityClasses(value, rankedChildren, checked)
+	}
+	if root.native && !pool.observeRuntime && root.executionCounters == nil &&
+		rankedChildren[0].card <= allCandidateScanLimit {
+		if result, ok := appendNativeRanked(root, value, rankedChildren, pool, exclusions, values, result); ok {
+			root.releaseRanked(pool, rankedChildren)
+			if buffer != nil {
+				pool.putRanked(buffer)
+			}
+			*dst = result
+			return
+		}
 	}
 	initiallyBroad := rankedChildren[0].card > allCandidateScanLimit
 	var candidates *roaring.Bitmap

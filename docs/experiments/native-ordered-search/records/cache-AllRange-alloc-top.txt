@@ -1,0 +1,19 @@
+File: cache.test
+Type: alloc_objects
+Time: 2026-12-05 00:55:54 MSK
+Showing nodes accounting for 992542, 99.53% of 997208 total
+Dropped 35 nodes (cum <= 4986)
+Showing top 12 nodes out of 50
+      flat  flat%   sum%        cum   cum%
+    402323 40.34% 40.34%     402323 40.34%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+    143669 14.41% 54.75%     291127 29.19%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).storeLocalResult
+    104368 10.47% 65.22%     104368 10.47%  github.com/RoaringBitmap/roaring/v2.newBitmapContainer (inline)
+     98305  9.86% 75.08%      98305  9.86%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).localQueryKey
+     73909  7.41% 82.49%      73909  7.41%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+     68856  6.90% 89.39%      68856  6.90%  github.com/RoaringBitmap/roaring/v2.newArrayContainerCapacity (inline)
+     49153  4.93% 94.32%     147458 14.79%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).captureLocalQueryKeys
+     34133  3.42% 97.74%      34133  3.42%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).replace
+     10923  1.10% 98.84%      10923  1.10%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).rememberLocalPlan
+      6554  0.66% 99.50%       6554  0.66%  github.com/RoaringBitmap/roaring/v2.New (inline)
+       271 0.027% 99.52%     986365 98.91%  github.com/typomaker/ruleix.BenchmarkNativeConsumers.func1.1
+        78 0.0078% 99.53%       6632  0.67%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int].func1

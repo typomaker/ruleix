@@ -1,0 +1,26 @@
+File: published.test
+Type: alloc_space
+Time: 2026-12-05 03:07:02 MSK
+Showing nodes accounting for 9166kB, 100% of 9166kB total
+Showing top 20 nodes out of 48
+      flat  flat%   sum%        cum   cum%
+ 2250.93kB 24.56% 24.56%  4299.53kB 46.91%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+ 1184.27kB 12.92% 37.48%  1184.27kB 12.92%  runtime/pprof.StartCPUProfile
+ 1024.55kB 11.18% 48.66%  1024.55kB 11.18%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+  809.97kB  8.84% 57.49%  6675.81kB 72.83%  github.com/typomaker/ruleix.BenchmarkOrderedSmall.func1
+  655.29kB  7.15% 64.64%   655.29kB  7.15%  compress/flate.NewWriter (inline)
+  650.62kB  7.10% 71.74%   650.62kB  7.10%  github.com/typomaker/ruleix.BenchmarkOrderedSmall.func1.3
+  532.26kB  5.81% 77.55%   532.26kB  5.81%  github.com/typomaker/ruleix.(*bitmapInterner).internSourceWithFingerprint
+  521.05kB  5.68% 83.23%   521.05kB  5.68%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).collectNative
+     513kB  5.60% 88.83%      513kB  5.60%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).packNativeBlock
+  512.04kB  5.59% 94.41%   512.04kB  5.59%  github.com/RoaringBitmap/roaring/v2.New (inline)
+  512.01kB  5.59%   100%   512.01kB  5.59%  github.com/RoaringBitmap/roaring/v2.newArrayContainer (inline)
+         0     0%   100%   655.29kB  7.15%  compress/gzip.(*Writer).Write
+         0     0%   100%   512.01kB  5.59%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0%   100%  1024.55kB 11.18%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0%   100%  1024.55kB 11.18%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0%   100%  1024.55kB 11.18%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+         0     0%   100%  5865.84kB 64.00%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).Build
+         0     0%   100%   532.26kB  5.81%  github.com/typomaker/ruleix.(*bitmapInterner).intern (inline)
+         0     0%   100%   532.26kB  5.81%  github.com/typomaker/ruleix.(*bitmapInterner).internSource
+         0     0%   100%   521.05kB  5.68%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).collectNative

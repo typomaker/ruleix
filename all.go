@@ -40,6 +40,7 @@ type allRule[T any] struct {
 	equalityClassCount      uint32
 	compiledEqualityClasses bool
 	shortBatchAnchor        uint8
+	native                  bool
 	emptyOrder              uint32
 	// sharedWildcardGroups is allocated only when Build finds equality children
 	// whose interned, non-empty wildcard bitmap is identical. Ordinary All

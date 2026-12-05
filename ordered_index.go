@@ -20,6 +20,7 @@ type orderedIndex[V any] struct {
 	routing            orderedRouting
 	buildAccounting    orderedBuildAccounting
 	accountingValid    bool
+	native             *orderedNativeIndex
 }
 
 type orderedBuildAccounting struct {
@@ -195,7 +196,7 @@ func (i *orderedIndex[V]) estimateCardinality(value V, ascending, inclusive bool
 		}
 		var n uint64
 		for pos := lo; pos < len(block.items); pos++ {
-			n += block.items[pos].bits.GetCardinality()
+			n += i.nativeCardinality(blockIndex, pos)
 		}
 		if len(i.blockPrefix) == len(i.blocks)+1 {
 			n += i.blockPrefix[len(i.blocks)] - i.blockPrefix[blockIndex+1]
@@ -219,7 +220,7 @@ func (i *orderedIndex[V]) estimateCardinality(value V, ascending, inclusive bool
 	}
 	var n uint64
 	for pos := 0; pos < lo; pos++ {
-		n += block.items[pos].bits.GetCardinality()
+		n += i.nativeCardinality(blockIndex, pos)
 	}
 	if len(i.blockPrefix) == len(i.blocks)+1 {
 		n += i.blockPrefix[blockIndex]

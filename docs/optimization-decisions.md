@@ -8,6 +8,18 @@ Statuses are **accepted**, **rejected**, or **open**. Numbers are measurements
 only when an entry identifies a baseline and candidate; otherwise the entry is
 a design conclusion or hypothesis.
 
+## Direct native ordered consumers (2026-12-05)
+
+[Design, exact checkpoints, matched controls and profiles](native-ordered-search.md)
+accept direct 1–8-slot consumers with a shared-owner memory gate, bounded All
+posting views, and ready-aggregate boundary compatibility. Mixed operators,
+scattered ranges, inspected indexes and unprofitable sharing retain Roaring;
+Between specializations remain unchanged. The five-million-distinct-value packing
+control retained 980.51 to 335.51 MB, with Search 1.360 to 1.072 us at that
+checkpoint. Build allocated 11.7% more transient bytes and took 4.1% longer.
+Final cache/dispatch corrections are measured separately and do not change
+packing. Production-shaped large postings show no native-memory benefit.
+
 ## Compact ordered leaves: rejected adapter (2026-12-04)
 
 [Exact source, matched controls, CPU/allocation/live-heap profiles and corrections](ordered-small-postings.md)
@@ -17,7 +29,7 @@ with 0 to 3 reported allocations after AddMany/AndAny mitigation. Preserving rea
 bitmaps restored zero allocations while increasing retained memory 37%.
 Production-shaped CompareBy postings are large, including at 5M rows, so no
 production benefit is claimed. Released production code remains unchanged;
-direct native consumers remain a separate unproven design, not a rejected idea.
+The later [direct-consumer experiment](native-ordered-search.md) evaluates a different executor and automatic eligibility policy.
 
 ## Accepted optimizations
 

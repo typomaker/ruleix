@@ -1,0 +1,33 @@
+File: view.test
+Type: cpu
+Time: 2026-12-05 03:38:18 MSK
+Duration: 3.96s, Total samples = 3.29s (83.14%)
+Showing nodes accounting for 2.63s, 79.94% of 3.29s total
+Dropped 41 nodes (cum <= 0.02s)
+Showing top 25 nodes out of 88
+      flat  flat%   sum%        cum   cum%
+     0.31s  9.42%  9.42%      0.49s 14.89%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).cachedSmallPosting
+     0.27s  8.21% 17.63%      1.25s 37.99%  github.com/typomaker/ruleix.appendNativeRanked[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]
+     0.24s  7.29% 24.92%      0.87s 26.44%  github.com/typomaker/ruleix.resolveNativePosting[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]
+     0.22s  6.69% 31.61%      0.22s  6.69%  cmp.Compare[go.shape.int]
+     0.21s  6.38% 37.99%      0.41s 12.46%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).estimateCachedCardinality
+     0.21s  6.38% 44.38%      0.21s  6.38%  runtime.madvise
+     0.17s  5.17% 49.54%      2.75s 83.59%  github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]
+     0.10s  3.04% 52.58%      1.01s 30.70%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).reuseLocalPlan
+     0.10s  3.04% 55.62%      0.56s 17.02%  github.com/typomaker/ruleix.nativeRankedSlots[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]
+     0.09s  2.74% 58.36%      0.13s  3.95%  runtime.getitab
+     0.06s  1.82% 60.18%      2.86s 86.93%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).search
+     0.06s  1.82% 62.01%      0.06s  1.82%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).childExecution
+     0.06s  1.82% 63.83%      0.23s  6.99%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).loadLocalQueryResult
+     0.06s  1.82% 65.65%      0.06s  1.82%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).lookupCachedBitmap
+     0.05s  1.52% 67.17%      0.05s  1.52%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).searchBlock
+     0.05s  1.52% 68.69%      0.05s  1.52%  runtime.efaceeq
+     0.05s  1.52% 70.21%      0.38s 11.55%  runtime.mapaccess2
+     0.05s  1.52% 71.73%      0.15s  4.56%  runtime.nilinterhash
+     0.05s  1.52% 73.25%      0.10s  3.04%  runtime.typehash
+     0.04s  1.22% 74.47%      0.27s  8.21%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).localPlan (inline)
+     0.04s  1.22% 75.68%      0.48s 14.59%  github.com/typomaker/ruleix.cachedCardinality[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]
+     0.04s  1.22% 76.90%      0.04s  1.22%  runtime.(*itabTableType).find
+     0.04s  1.22% 78.12%      0.04s  1.22%  runtime.kevent
+     0.03s  0.91% 79.03%      2.80s 85.11%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).searchNative
+     0.03s  0.91% 79.94%      1.09s 33.13%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).rankChildren

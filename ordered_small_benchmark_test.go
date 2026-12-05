@@ -24,10 +24,10 @@ func orderedSmallSchema(compareBy bool) Rule[orderedSmallFixture] {
 	return GreaterOrEqual(get, cmp.Compare[int])
 }
 
-// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, 300ms x3 interleaved:
-// CompareBy EQ, eight slots: released/bulk-native 198.9/349.0 ns, 0/3 allocs.
-// The native candidate was rejected; this benchmark retains released behavior.
-// Full matrix and profiles: docs/ordered-small-postings.md.
+// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, ca9231c/0ad967a, three interleaved samples:
+// EQ-eight: 221.2/181.0 ns, 0/0 allocs (1M calls); range-eight: 120.97/110.29 us,
+// 11/7 allocs (4096 identical queries). Native packing retains about 25% less heap.
+// Exact checkpoints, profiles and limits: docs/native-ordered-search.md.
 func BenchmarkOrderedSmall(b *testing.B) {
 	for _, compareBy := range []bool{false, true} {
 		for _, count := range []int{1, 8, 32, 128} {

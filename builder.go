@@ -26,6 +26,9 @@ type Index[C any, ID comparable] struct {
 	observedRoot       Rule[C]
 	rootMetrics        *inspectorRuntime
 	values             []ID
+	native             bool
+	nativeBounded      bool
+	nativeEquality     bool
 	pool               *bitmapPool
 	nodes              int
 	exclusions         []exclusionRule[C]
@@ -258,6 +261,19 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	prepareRuleSearch(ix.root)
 	if r, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil && len(ix.exclusions) == 0 {
 		r.prepareNarrowMaskOperands()
+	}
+	//nolint:nestif // Native publication remains in one ownership phase after bitmap preparation.
+	if len(inspections) == 0 && supportsNativeExecution(ix.root) {
+		ix.native = compactNativeRules(ix.root, interner)
+		if ix.native {
+			ix.nativeBounded = prepareNativeRules(ix.root)
+			if all, ok := unwrapExecutionRule(ix.root).(*allRule[C]); ok {
+				all.native = true
+			}
+			if source, ok := unwrapExecutionRule(ix.root).(interface{ nativeEqualityOnly() bool }); ok {
+				ix.nativeEquality = source.nativeEqualityOnly()
+			}
+		}
 	}
 	ix.nodes = int(ids.next)
 	for _, inspection := range inspections {

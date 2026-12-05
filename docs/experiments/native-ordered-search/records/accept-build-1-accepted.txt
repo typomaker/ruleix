@@ -1,0 +1,17 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkOrderedSmall/CompareBy=false/Slots=1/Build   	       5	   4392217 ns/op	 3134684 B/op	   63842 allocs/op
+BenchmarkOrderedSmall/CompareBy=false/Slots=1/Retained         	       5	   4800050 ns/op	    275533 retained-B/op	 3134684 B/op	   63842 allocs/op
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Build            	       5	  10780975 ns/op	 7013248 B/op	   68239 allocs/op
+BenchmarkOrderedSmall/CompareBy=false/Slots=8/Retained         	       5	  10615717 ns/op	    872643 retained-B/op	 7013244 B/op	   68239 allocs/op
+BenchmarkOrderedSmall/CompareBy=false/Slots=128/Build          	       5	 109703050 ns/op	67271648 B/op	   88167 allocs/op
+BenchmarkOrderedSmall/CompareBy=false/Slots=128/Retained       	       5	 109692392 ns/op	   6623158 retained-B/op	67279027 B/op	   88168 allocs/op
+BenchmarkOrderedSmall/CompareBy=true/Slots=1/Build             	       5	   4754142 ns/op	 3168592 B/op	   63951 allocs/op
+BenchmarkOrderedSmall/CompareBy=true/Slots=1/Retained          	       5	   4675458 ns/op	    280155 retained-B/op	 3168595 B/op	   63951 allocs/op
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Build             	       5	  11313067 ns/op	 7323120 B/op	   68348 allocs/op
+BenchmarkOrderedSmall/CompareBy=true/Slots=8/Retained          	       5	  10763108 ns/op	    965358 retained-B/op	 7323126 B/op	   68348 allocs/op
+BenchmarkOrderedSmall/CompareBy=true/Slots=128/Build           	       5	 110195525 ns/op	67397984 B/op	   88340 allocs/op
+BenchmarkOrderedSmall/CompareBy=true/Slots=128/Retained        	       5	 108267400 ns/op	   6624498 retained-B/op	67397980 B/op	   88340 allocs/op
+PASS

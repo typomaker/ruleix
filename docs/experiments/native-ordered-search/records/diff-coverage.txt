@@ -1,0 +1,31 @@
+Changed executable lines 656 685 95.77
+Changed statements 680 709 95.91
+bitmap_intern.go:213 for _, entry := range i.collisions[fingerprint] {
+bitmap_intern.go:214 if entry.bits == bits {
+bitmap_intern.go:215 return entry.refs
+bitmap_intern.go:218 return 0
+compare_by.go:321 return true
+compare_by.go:325 return false
+native_cache.go:23 return
+native_cache.go:66 return result, false
+native_cache.go:117 return false
+native_candidate.go:18 return true
+native_candidate.go:37 return nativeCandidate{}, false
+native_candidate.go:66 return source.nativeCandidate(v)
+native_candidate.go:100 return n + uint64(len(c.ids))
+native_query.go:68 return
+native_query.go:93 dst.Or(q.bits)
+native_ranked.go:10 return result, false
+native_ranked.go:64 return slots, false
+native_result.go:51 return result
+native_result.go:56 return append(result, values[f.single])
+native_result.go:75 c.advance(next)
+native_result.go:76 next, has = c.peek()
+ordered_native_build.go:71 return
+ordered_native_build.go:113 return
+ordered_native_query.go:7 return
+ordered_native_query.go:23 return
+ordered_native_query.go:69 return
+ordered_native_query.go:85 return false
+ordered_native_query.go:100 return 0
+ordered_native_storage.go:63 return false

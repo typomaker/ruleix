@@ -1,0 +1,22 @@
+File: small-select.test
+Type: cpu
+Time: 2026-12-05 01:40:55 MSK
+Duration: 7.01s, Total samples = 6500ms (92.74%)
+Showing nodes accounting for 2870ms, 44.15% of 6500ms total
+Dropped 112 nodes (cum <= 32.50ms)
+Showing top 14 nodes out of 145
+      flat  flat%   sum%        cum   cum%
+     450ms  6.92%  6.92%      450ms  6.92%  runtime.madvise
+     350ms  5.38% 12.31%      350ms  5.38%  runtime.kevent
+     260ms  4.00% 16.31%      260ms  4.00%  cmp.Compare[go.shape.int]
+     200ms  3.08% 19.38%      560ms  8.62%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).loadLocalQueryResult
+     200ms  3.08% 22.46%      340ms  5.23%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).localQueryKeyMatches
+     190ms  2.92% 25.38%      190ms  2.92%  github.com/RoaringBitmap/roaring/v2.localintersect2by2
+     180ms  2.77% 28.15%      230ms  3.54%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).searchBlock
+     180ms  2.77% 30.92%      270ms  4.15%  internal/runtime/maps.(*Iter).Next
+     160ms  2.46% 33.38%      220ms  3.38%  github.com/typomaker/ruleix.comparedValueCachePeek[go.shape.int].func1
+     150ms  2.31% 35.69%     1810ms 27.85%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).intersectRankedInOrderObserved
+     140ms  2.15% 37.85%      250ms  3.85%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).lookup
+     140ms  2.15% 40.00%      360ms  5.54%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).peek
+     140ms  2.15% 42.15%      140ms  2.15%  runtime.tryDeferToSpanScan
+     130ms  2.00% 44.15%     1830ms 28.15%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).rankChildren

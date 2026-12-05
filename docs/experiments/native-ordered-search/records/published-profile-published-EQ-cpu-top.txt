@@ -1,0 +1,28 @@
+File: published.test
+Type: cpu
+Time: 2026-12-05 03:06:59 MSK
+Duration: 2.74s, Total samples = 2.38s (86.71%)
+Showing nodes accounting for 2.24s, 94.12% of 2.38s total
+Dropped 14 nodes (cum <= 0.01s)
+Showing top 20 nodes out of 40
+      flat  flat%   sum%        cum   cum%
+     0.54s 22.69% 22.69%      0.54s 22.69%  cmp.Compare[go.shape.int]
+     0.37s 15.55% 38.24%      0.79s 33.19%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).searchBlock
+     0.26s 10.92% 49.16%      1.75s 73.53%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).searchNative
+     0.20s  8.40% 57.56%      1.46s 61.34%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).cachedNativeCandidate
+     0.18s  7.56% 65.13%      1.21s 50.84%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).nativeCandidate
+     0.15s  6.30% 71.43%      0.24s 10.08%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.08s  3.36% 74.79%      0.19s  7.98%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).routedBlockFor
+     0.08s  3.36% 78.15%      0.11s  4.62%  sync.(*Pool).Put
+     0.05s  2.10% 80.25%      2.34s 98.32%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).searchBatch
+     0.05s  2.10% 82.35%      0.38s 15.97%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+     0.04s  1.68% 84.03%      1.79s 75.21%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+     0.04s  1.68% 85.71%      0.04s  1.68%  internal/runtime/maps.(*Iter).Init
+     0.04s  1.68% 87.39%      0.07s  2.94%  sync.(*Pool).Get
+     0.03s  1.26% 88.66%      0.03s  1.26%  github.com/typomaker/ruleix.orderedSmallSchema.func1
+     0.03s  1.26% 89.92%      0.03s  1.26%  runtime.bulkBarrierPreWrite
+     0.02s  0.84% 90.76%      0.02s  0.84%  github.com/typomaker/ruleix.(*bitmapPool).flushInspectorMetrics
+     0.02s  0.84% 91.60%      0.03s  1.26%  internal/runtime/maps.(*Iter).Next
+     0.02s  0.84% 92.44%      0.02s  0.84%  runtime.procPin (inline)
+     0.02s  0.84% 93.28%      0.02s  0.84%  runtime.procUnpin (inline)
+     0.02s  0.84% 94.12%      0.04s  1.68%  sync.(*Pool).pin

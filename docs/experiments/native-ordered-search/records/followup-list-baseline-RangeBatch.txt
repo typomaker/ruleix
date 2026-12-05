@@ -1,0 +1,40 @@
+Total: 9.38s
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).search in /private/tmp/ruleix-native-direct/before/index_search.go
+      30ms      5.04s (flat, cum) 53.73% of Total
+         .          .     33:func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
+         .          .     34:	before := len(*dst)
+         .          .     35:	root, exclusions := ix.root, ix.exclusions
+         .          .     36:	if pool.observeRuntime {
+         .          .     37:		root, exclusions = ix.observedRoot, ix.observedExclusions
+         .          .     38:	}
+      10ms       10ms     39:	if pool.observeRuntime && ix.rootMetrics != nil {
+         .          .     40:		if root, ok := root.(*allRule[C]); ok {
+         .          .     41:			metrics := pool.rootInspectorObserver(ix.rootMetrics)
+         .          .     42:			searchAllMatches(root, ix.values, pool, exclusions, value, dst, ix.rootMetrics)
+         .          .     43:			metrics.observeCardinality(uint64(len(*dst) - before))
+         .          .     44:			return len(*dst) != before
+         .          .     45:		}
+         .          .     46:	}
+         .          .     47:	if all, ok := root.(*allRule[C]); ok {
+         .      1.64s     48:		searchAllMatches(all, ix.values, pool, exclusions, value, dst, nil)
+      10ms       10ms     49:		return len(*dst) != before
+         .          .     50:	}
+         .       20ms     51:	bits := pool.get()
+         .          .     52:	defer pool.put(bits)
+         .      730ms     53:	root.search(value, bits, pool)
+         .          .     54:	if len(exclusions) != 0 {
+         .          .     55:		excluded := pool.get()
+         .          .     56:		addExclusions(exclusions, value, excluded, pool)
+         .          .     57:		bits.AndNot(excluded)
+         .          .     58:		pool.put(excluded)
+         .          .     59:	}
+      10ms      2.60s     60:	*dst = appendBitmapValues(bits, ix.values, *dst)
+         .          .     61:	if pool.observeRuntime && ix.rootMetrics != nil {
+         .          .     62:		pool.rootInspectorObserver(ix.rootMetrics).observeCardinality(uint64(len(*dst) - before))
+         .          .     63:	}
+         .       30ms     64:	return len(*dst) != before
+         .          .     65:}
+         .          .     66:
+         .          .     67://nolint:gocognit // The specialized execution branches avoid allocations in hot paths.
+         .          .     68:func searchAllMatches[C any, ID comparable](
+         .          .     69:	root *allRule[C],

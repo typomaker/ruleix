@@ -1,0 +1,31 @@
+File: baseline-followup.test
+Type: alloc_space
+Time: 2026-12-05 03:38:14 MSK
+Showing nodes accounting for 81.41MB, 100% of 81.41MB total
+Showing top 25 nodes out of 46
+      flat  flat%   sum%        cum   cum%
+   40.51MB 49.76% 49.76%    40.51MB 49.76%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).rememberLocalPlan
+      33MB 40.54% 90.30%       33MB 40.54%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).replace
+    3.02MB  3.71% 94.01%    76.53MB 94.01%  github.com/typomaker/ruleix.benchmarkNativeConsumerCase.func1
+    1.16MB  1.42% 95.43%     1.16MB  1.42%  runtime/pprof.StartCPUProfile
+    0.64MB  0.79% 96.22%     1.21MB  1.49%  compress/flate.NewWriter (inline)
+    0.57MB   0.7% 96.92%     0.57MB   0.7%  compress/flate.newFastEnc (inline)
+    0.50MB  0.62% 97.54%     0.50MB  0.62%  runtime/pprof.(*protobuf).string
+    0.50MB  0.62% 98.16%     0.50MB  0.62%  runtime/pprof.(*profileBuilder).stringIndex
+    0.50MB  0.62% 98.77%     0.50MB  0.62%  regexp.onePassCopy
+    0.50MB  0.62% 99.39%     0.50MB  0.62%  regexp/syntax.(*compiler).inst (inline)
+    0.50MB  0.61%   100%     0.50MB  0.61%  runtime/pprof.allFrames
+         0     0%   100%     0.57MB   0.7%  compress/flate.(*compressor).init
+         0     0%   100%     1.21MB  1.49%  compress/gzip.(*Writer).Write
+         0     0%   100%    73.51MB 90.30%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).Search (inline)
+         0     0%   100%    73.51MB 90.30%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).search
+         0     0%   100%    73.51MB 90.30%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).searchBatch
+         0     0%   100%    40.51MB 49.76%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).rankChildren
+         0     0%   100%       33MB 40.54%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).search
+         0     0%   100%        1MB  1.23%  github.com/typomaker/ruleix.BenchmarkNativeConsumers
+         0     0%   100%    73.51MB 90.30%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]
+         0     0%   100%       33MB 40.54%  github.com/typomaker/ruleix.prepareRankedAllCandidates[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]
+         0     0%   100%    73.51MB 90.30%  github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]
+         0     0%   100%     1.16MB  1.42%  main.main
+         0     0%   100%        1MB  1.23%  regexp.Compile (inline)
+         0     0%   100%        1MB  1.23%  regexp.compile

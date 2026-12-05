@@ -1,0 +1,27 @@
+File: published.test
+Type: alloc_space
+Time: 2026-12-05 03:07:06 MSK
+Showing nodes accounting for 899.53MB, 98.70% of 911.36MB total
+Dropped 58 nodes (cum <= 4.56MB)
+Showing top 20 nodes out of 30
+      flat  flat%   sum%        cum   cum%
+  577.54MB 63.37% 63.37%   806.82MB 88.53%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+  229.28MB 25.16% 88.53%   229.28MB 25.16%  github.com/RoaringBitmap/roaring/v2.newBitmapContainer (inline)
+   61.62MB  6.76% 95.29%    61.62MB  6.76%  github.com/RoaringBitmap/roaring/v2.newArrayContainerCapacity (inline)
+   29.02MB  3.18% 98.48%    30.03MB  3.29%  github.com/typomaker/ruleix.appendNativeValues[go.shape.int]
+    1.27MB  0.14% 98.61%   899.74MB 98.72%  github.com/typomaker/ruleix.BenchmarkOrderedSmall.func1.3
+    0.79MB 0.087% 98.70%     8.22MB   0.9%  github.com/typomaker/ruleix.BenchmarkOrderedSmall.func1
+         0     0% 98.70%   868.44MB 95.29%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0% 98.70%   806.82MB 88.53%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0% 98.70%    61.62MB  6.76%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).or
+         0     0% 98.70%    61.62MB  6.76%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).orArray
+         0     0% 98.70%   229.28MB 25.16%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).toBitmapContainer
+         0     0% 98.70%   868.44MB 95.29%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+         0     0% 98.70%     7.43MB  0.82%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).Build
+         0     0% 98.70%   898.47MB 98.59%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).Search (inline)
+         0     0% 98.70%   898.47MB 98.59%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).search
+         0     0% 98.70%   898.47MB 98.59%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).searchBatch
+         0     0% 98.70%   898.47MB 98.59%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).searchNative
+         0     0% 98.70%   868.44MB 95.29%  github.com/typomaker/ruleix.(*nativeQuery).addBitmap
+         0     0% 98.70%   868.44MB 95.29%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).nativeRange
+         0     0% 98.70%   868.44MB 95.29%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).nativeRange.func2

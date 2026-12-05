@@ -119,6 +119,9 @@ func (i *orderedIndex[V]) matchesAscending(
 			hi = mid
 		}
 	}
+	if native := i.nativeBlock(blockIndex); native != nil {
+		return native.contains(lo, len(block.items), id) || i.blockRangeContains(blockIndex+1, len(i.blocks), id)
+	}
 	if lo == 0 {
 		if block.bits.Contains(id) {
 			return true
@@ -145,6 +148,9 @@ func (i *orderedIndex[V]) matchesDescending(
 		} else {
 			hi = mid
 		}
+	}
+	if native := i.nativeBlock(blockIndex); native != nil {
+		return native.contains(0, lo, id) || i.blockRangeContains(0, blockIndex, id)
 	}
 	if lo == len(block.items) && block.bits.Contains(id) {
 		return true

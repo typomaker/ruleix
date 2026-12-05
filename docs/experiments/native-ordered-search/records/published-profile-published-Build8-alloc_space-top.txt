@@ -1,0 +1,27 @@
+File: published.test
+Type: alloc_space
+Time: 2026-12-05 03:07:10 MSK
+Showing nodes accounting for 694.12MB, 99.03% of 700.93MB total
+Dropped 22 nodes (cum <= 3.50MB)
+Showing top 20 nodes out of 45
+      flat  flat%   sum%        cum   cum%
+  323.85MB 46.20% 46.20%   457.94MB 65.33%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+   89.01MB 12.70% 58.90%    89.01MB 12.70%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).clone
+   70.37MB 10.04% 68.94%    70.37MB 10.04%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iorArray
+   55.53MB  7.92% 76.86%    55.53MB  7.92%  github.com/typomaker/ruleix.(*bitmapInterner).internSourceWithFingerprint
+   34.50MB  4.92% 81.79%    34.50MB  4.92%  github.com/RoaringBitmap/roaring/v2.New (inline)
+   28.47MB  4.06% 85.85%    28.47MB  4.06%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).collectNative
+   22.54MB  3.22% 89.06%    36.06MB  5.15%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).packNativeBlock
+   19.53MB  2.79% 91.85%    19.53MB  2.79%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+   13.53MB  1.93% 93.78%    13.53MB  1.93%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).ToArray
+      10MB  1.43% 95.20%       10MB  1.43%  github.com/RoaringBitmap/roaring/v2.newArrayContainer (inline)
+      10MB  1.43% 96.63%       10MB  1.43%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).insertNewKeyValueAt (inline)
+    9.51MB  1.36% 97.99%    54.55MB  7.78%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertItem
+    6.50MB  0.93% 98.92%   134.09MB 19.13%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+    0.79MB  0.11% 99.03%     6.88MB  0.98%  github.com/typomaker/ruleix.BenchmarkOrderedSmall.func1
+         0     0% 99.03%    39.53MB  5.64%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0% 99.03%    89.01MB 12.70%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Clone (inline)
+         0     0% 99.03%    74.87MB 10.68%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0% 99.03%    70.37MB 10.04%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).ior
+         0     0% 99.03%    72.87MB 10.40%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+         0     0% 99.03%   697.83MB 99.56%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).Build

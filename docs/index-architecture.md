@@ -124,7 +124,7 @@ map-backed представление: строковый miss уже не да�
 а граничный блок просматривается по значениям. Для поддерживаемых скалярных
 типов и `time.Time` дополнительно строится таблица маршрутизации к логическому
 блоку. Prefix sums кардинальностей дают дешёвую оценку диапазона.
-Standalone ordered and CompareBy leaves remain Roaring: the [native-leaf adapter experiment](ordered-small-postings.md) saved small-control memory but regressed Search; Between retains its separate proven layouts.
+Eligible 1–8-slot ordered and single-operator CompareBy leaves use [direct native consumers](native-ordered-search.md), subject to shared-owner memory and ordered-layout gates; other leaves and Between retain their established layouts. The earlier [bitmap adapter](ordered-small-postings.md) remains rejected.
 
 ### `Between`
 

@@ -1,0 +1,22 @@
+File: base-ranked.test
+Type: cpu
+Time: 2026-12-05 01:40:49 MSK
+Duration: 6.87s, Total samples = 6170ms (89.84%)
+Showing nodes accounting for 2980ms, 48.30% of 6170ms total
+Dropped 139 nodes (cum <= 30.85ms)
+Showing top 14 nodes out of 153
+      flat  flat%   sum%        cum   cum%
+     470ms  7.62%  7.62%      470ms  7.62%  runtime.kevent
+     420ms  6.81% 14.42%      420ms  6.81%  runtime.madvise
+     320ms  5.19% 19.61%      630ms 10.21%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).loadLocalQueryResult
+     210ms  3.40% 23.01%      270ms  4.38%  runtime.tryDeferToSpanScan
+     200ms  3.24% 26.26%      200ms  3.24%  cmp.Compare[go.shape.int]
+     200ms  3.24% 29.50%      290ms  4.70%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).localQueryKeyMatches
+     170ms  2.76% 32.25%      230ms  3.73%  github.com/typomaker/ruleix.comparedValueCachePeek[go.shape.int].func1
+     160ms  2.59% 34.85%      390ms  6.32%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).peek
+     160ms  2.59% 37.44%      200ms  3.24%  internal/runtime/maps.(*Iter).Next
+     150ms  2.43% 39.87%      150ms  2.43%  github.com/RoaringBitmap/roaring/v2.localintersect2by2
+     150ms  2.43% 42.30%      170ms  2.76%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).searchBlock
+     150ms  2.43% 44.73%      250ms  4.05%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).lookup
+     110ms  1.78% 46.52%     1680ms 27.23%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).intersectRankedInOrderObserved
+     110ms  1.78% 48.30%      200ms  3.24%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).loadLocalResult

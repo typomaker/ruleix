@@ -301,7 +301,11 @@ func (r *orderedRule[T, V]) isCardinalityZero(v T) bool {
 func (r *orderedRule[T, V]) search(v T, dst *roaring.Bitmap, pool *bitmapPool) {
 	value := getOptional(r.get, v)
 	if pool.local == nil {
-		r.addMatches(value, dst)
+		if r.index.native != nil {
+			r.searchMatches(value, dst, pool)
+		} else {
+			r.addMatches(value, dst)
+		}
 		return
 	}
 
@@ -316,7 +320,11 @@ func (r *orderedRule[T, V]) search(v T, dst *roaring.Bitmap, pool *bitmapPool) {
 		return
 	}
 	bits := cache.replace(value, pool)
-	r.addMatches(value, bits)
+	if r.index.native != nil {
+		r.searchMatches(value, bits, pool)
+	} else {
+		r.addMatches(value, bits)
+	}
 	dst.Or(bits)
 }
 func (r *orderedRule[T, V]) matchesID(v T, id uint32) bool {
@@ -344,7 +352,16 @@ func (r *orderedRule[T, V]) appendMatchingBitmaps(value optionalValue[V], dst []
 	}
 	return dst
 }
-func (r *orderedRule[T, V]) filterCandidates(v T, dst *roaring.Bitmap, _ *bitmapPool) {
+func (r *orderedRule[T, V]) filterCandidates(v T, dst *roaring.Bitmap, pool *bitmapPool) {
+	if r.index.native != nil {
+		var inline [16]*roaring.Bitmap
+		postings := inline[:0]
+		q := nativeQuery{collect: &postings}
+		r.nativeQuery(v, &q, pool)
+		filterNativeQuery(&q, dst, pool)
+		return
+	}
+
 	var inline [16]*roaring.Bitmap
 	postings := r.appendMatchingBitmaps(getOptional(r.get, v), inline[:0])
 	if len(postings) == 0 {
@@ -370,4 +387,15 @@ func (r *orderedRule[T, V]) prepareSearch() {
 func (r *orderedRule[T, V]) internBitmaps(interner *bitmapInterner) {
 	interner.intern(&r.wildcard)
 	r.index.internBitmaps(interner)
+}
+
+func (r *orderedRule[T, V]) searchMatches(value optionalValue[V], dst *roaring.Bitmap, pool *bitmapPool) {
+	q := nativeQuery{bits: dst, owned: true}
+	q.addBitmap(r.wildcard, pool)
+	if value.ok {
+		r.index.nativeRange(value.value, r.dir == lessThan, r.inclusive, &q, pool)
+	}
+	q.owned = false
+	q.materialize(dst, pool)
+	q.close(pool)
 }

@@ -12,11 +12,11 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, 500ms x3 interleaved, 38,098 rows:
-// Released/bulk-native Search100 medians: 710.2/716.0 us, 332/332 allocations.
-// Five-million-row 3x controls: Build 5.265/5.210 s, retained 130.424/130.424 MB.
-// No small CompareBy postings occur here; no production benefit is claimed.
-// Profiles, exact versions, and commands: docs/ordered-small-postings.md.
+// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, 1s x3 interleaved, 38,098 rows:
+// ca9231c/0ad967a Search100 medians: 860.3/810.2 us, 332/332 allocations.
+// The packing checkpoint's 5M-row retained controls remain about 130.4 MB each.
+// No small CompareBy leaves qualify; timing drift is not a production benefit.
+// Exact source, profiles and controls: docs/native-ordered-search.md.
 func BenchmarkOrderedSmallProduction(b *testing.B) {
 	n := productionBenchmarkEntries
 	if value := os.Getenv("RULEIX_ORDERED_ENTRIES"); value != "" {

@@ -1,0 +1,39 @@
+Total: 3.47s
+ROUTINE ======================== github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).cachedNativeCandidate in /private/tmp/ruleix-native-direct/feature/native_cache.go
+     460ms      610ms (flat, cum) 17.58% of Total
+         .          .     46:func (r *compareByRule[T, V]) cachedNativeCandidate(v T, pool *bitmapPool, force bool) (nativeCandidate, bool) {
+      10ms       10ms     47:	if pool.local == nil || !force && !r.nativeSmall {
+         .          .     48:		return r.nativeCandidate(v)
+         .          .     49:	}
+         .       50ms     50:	value := getOptional(r.value, v)
+      10ms       10ms     51:	node := &pool.local[int(r.nodeID)]
+         .          .     52:	cache, ok := node.compareBy.(*nativeLeafCache[V])
+         .          .     53:	if !ok {
+         .          .     54:		cache = &nativeLeafCache[V]{}
+         .          .     55:		node.compareBy = cache
+         .          .     56:	}
+         .          .     57:	if cache.buffer == nil {
+         .          .     58:		if available := cache.storage.Get(); available != nil {
+         .          .     59:			cache.buffer = available.(*nativeLeafBuffer[V])
+         .          .     60:		} else {
+         .          .     61:			cache.buffer = &nativeLeafBuffer[V]{}
+         .          .     62:		}
+         .          .     63:	}
+         .          .     64:	buffer := cache.buffer
+         .          .     65:	if buffer.bitmaps != nil {
+         .          .     66:		if bits, found := comparedValueCacheLookup(buffer.bitmaps, value, r.compare); found {
+         .          .     67:			return nativeCandidate{bits: bits}, true
+         .          .     68:		}
+         .          .     69:	}
+      30ms       30ms     70:	for position := range buffer.entries {
+         .          .     71:		entry := &buffer.entries[position]
+      40ms       90ms     72:		if entry.key.ok == value.ok && (!value.ok || r.compare(entry.key.value, value.value) == 0) {
+     350ms      360ms     73:			return entry.candidate(r.wildcard, r.nativeWildcard), true
+         .          .     74:		}
+         .          .     75:	}
+      20ms       60ms     76:	result, eligible := r.nativeCandidate(v)
+         .          .     77:	if !eligible {
+         .          .     78:		return result, false
+         .          .     79:	}
+         .          .     80:	if result.bits != nil && result.wildcard != nil && !result.wildcard.IsEmpty() {
+         .          .     81:		if buffer.bitmaps == nil {

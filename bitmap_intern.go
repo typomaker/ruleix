@@ -25,6 +25,7 @@ type physicalSourceID uint32
 type internedBitmap struct {
 	bits *roaring.Bitmap
 	id   physicalSourceID
+	refs uint32
 }
 
 type bitmapFingerprint struct {
@@ -64,15 +65,18 @@ func (i *bitmapInterner) internSourceWithFingerprint(
 			*target = bits
 		}
 		id := i.allocateSourceID()
-		i.canonical[fingerprint] = internedBitmap{bits: bits, id: id}
+		i.canonical[fingerprint] = internedBitmap{bits: bits, id: id, refs: 1}
 		return id
 	}
 	if canonical.bits.Equals(bits) {
+		canonical.refs++
+		i.canonical[fingerprint] = canonical
 		*target = canonical.bits
 		return canonical.id
 	}
-	for _, collision := range i.collisions[fingerprint] {
+	for position, collision := range i.collisions[fingerprint] {
 		if collision.bits.Equals(bits) {
+			i.collisions[fingerprint][position].refs++
 			*target = collision.bits
 			return collision.id
 		}
@@ -85,7 +89,7 @@ func (i *bitmapInterner) internSourceWithFingerprint(
 		*target = bits
 	}
 	id := i.allocateSourceID()
-	i.collisions[fingerprint] = append(i.collisions[fingerprint], internedBitmap{bits: bits, id: id})
+	i.collisions[fingerprint] = append(i.collisions[fingerprint], internedBitmap{bits: bits, id: id, refs: 1})
 	return id
 }
 
@@ -199,4 +203,17 @@ func (c *equalitySourceOwnerCounter) visit(pair equalitySourcePair) {
 	entry.lastOwner = c.owner
 	entry.owners++
 	c.occurrences[pair] = entry
+}
+
+func (i *bitmapInterner) references(bits *roaring.Bitmap) uint32 {
+	fingerprint := bitmapFingerprint{checksum: bits.Checksum(), cardinality: bits.GetCardinality()}
+	if entry := i.canonical[fingerprint]; entry.bits == bits {
+		return entry.refs
+	}
+	for _, entry := range i.collisions[fingerprint] {
+		if entry.bits == bits {
+			return entry.refs
+		}
+	}
+	return 0
 }

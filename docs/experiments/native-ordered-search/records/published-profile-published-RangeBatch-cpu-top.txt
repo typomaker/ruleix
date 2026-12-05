@@ -1,0 +1,28 @@
+File: published.test
+Type: cpu
+Time: 2026-12-05 03:06:54 MSK
+Duration: 5.22s, Total samples = 4.47s (85.60%)
+Showing nodes accounting for 4.10s, 91.72% of 4.47s total
+Dropped 79 nodes (cum <= 0.02s)
+Showing top 20 nodes out of 70
+      flat  flat%   sum%        cum   cum%
+     1.02s 22.82% 22.82%      1.02s 22.82%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int].func1
+     0.93s 20.81% 43.62%      0.93s 20.81%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).hasNext (inline)
+     0.66s 14.77% 58.39%      0.66s 14.77%  runtime.kevent
+     0.41s  9.17% 67.56%      1.43s 31.99%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1 (inline)
+     0.39s  8.72% 76.29%      0.39s  8.72%  runtime.madvise
+     0.22s  4.92% 81.21%      0.22s  4.92%  github.com/RoaringBitmap/roaring/v2.union2by2
+     0.15s  3.36% 84.56%      0.15s  3.36%  github.com/RoaringBitmap/roaring/v2.(*shortIterator).next (inline)
+     0.15s  3.36% 87.92%      0.15s  3.36%  runtime.markrootSpans
+     0.03s  0.67% 88.59%      0.07s  1.57%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).lookup
+     0.02s  0.45% 89.04%      2.53s 56.60%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+     0.02s  0.45% 89.49%      0.04s  0.89%  github.com/typomaker/ruleix.comparedValueCacheLookup[go.shape.int].func1
+     0.02s  0.45% 89.93%      0.08s  1.79%  runtime.schedule
+     0.01s  0.22% 90.16%      0.34s  7.61%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+     0.01s  0.22% 90.38%      0.04s  0.89%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).estimateCardinality
+     0.01s  0.22% 90.60%      0.30s  6.71%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).walkBlockRange
+     0.01s  0.22% 90.83%      2.54s 56.82%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+     0.01s  0.22% 91.05%      3.08s 68.90%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]
+     0.01s  0.22% 91.28%      0.04s  0.89%  runtime.(*sweepLocked).sweep
+     0.01s  0.22% 91.50%      0.19s  4.25%  runtime.gcDrain
+     0.01s  0.22% 91.72%      0.09s  2.01%  runtime.mallocgc

@@ -30,6 +30,10 @@ func CompareBy[T any, V any](
 
 type compareByRule[T any, V any] struct {
 	nodeID         nodeID
+	nativeCeiling  bool
+	nativeSmall    bool
+	nativeEnabled  bool
+	nativeWildcard []uint32
 	value          Getter[T, V]
 	operator       Getter[T, Operator]
 	compare        Compare[V]
@@ -212,7 +216,9 @@ func (r *compareByRule[T, V]) estimateCardinality(v T) uint64 {
 		return n
 	}
 	if r.indexes[OperatorEQ] != nil {
-		if bits := r.equalityBits(value); bits != nil {
+		if index := r.indexes[OperatorEQ]; index.native != nil {
+			n += index.nativeEqualityCardinality(value, r.nativeCeiling)
+		} else if bits := r.equalityBits(value); bits != nil {
 			n += bits.GetCardinality()
 		}
 	}
@@ -228,6 +234,16 @@ func (r *compareByRule[T, V]) estimateCardinality(v T) uint64 {
 }
 func (r *compareByRule[T, V]) estimateCachedCardinality(v T, pool *bitmapPool) (uint64, bool) {
 	if pool.local == nil {
+		return 0, false
+	}
+	if native, ok := pool.local[int(r.nodeID)].compareBy.(*nativeLeafCache[V]); ok && native.buffer != nil {
+		value := getOptional(r.value, v)
+		for position := range native.buffer.entries {
+			entry := &native.buffer.entries[position]
+			if entry.key.ok == value.ok && (!value.ok || r.compare(entry.key.value, value.value) == 0) {
+				return entry.cardinality(r.wildcard), true
+			}
+		}
 		return 0, false
 	}
 	cache, _ := pool.local[int(r.nodeID)].compareBy.(*valueBitmapCache[V])
@@ -273,7 +289,11 @@ func (r *compareByRule[T, V]) isCardinalityZero(v T) bool {
 func (r *compareByRule[T, V]) search(v T, dst *roaring.Bitmap, pool *bitmapPool) {
 	value := getOptional(r.value, v)
 	if pool.local == nil {
-		r.each(v, dst.Or)
+		if r.nativeEnabled {
+			r.searchMatches(v, dst, pool)
+		} else {
+			r.each(v, dst.Or)
+		}
 		return
 	}
 	node := &pool.local[int(r.nodeID)]
@@ -287,10 +307,38 @@ func (r *compareByRule[T, V]) search(v T, dst *roaring.Bitmap, pool *bitmapPool)
 		return
 	}
 	bits := cache.replace(value, pool)
-	r.each(v, bits.Or)
+	if r.nativeEnabled {
+		r.searchMatches(v, bits, pool)
+	} else {
+		r.each(v, bits.Or)
+	}
 	dst.Or(bits)
 }
 func (r *compareByRule[T, V]) matchesID(v T, id uint32) bool {
+	//nolint:nestif // Keep wildcard, EQ and range membership checks together on the native hot path.
+	if r.hasNative() {
+		if r.wildcard.Contains(id) {
+			return true
+		}
+		value, ok := r.value(v)
+		if !ok {
+			return false
+		}
+		if index := r.indexes[OperatorEQ]; index != nil {
+			if index.nativeEqualityContains(value, r.nativeCeiling, id) {
+				return true
+			}
+		}
+		for op := OperatorLT; op <= OperatorGTE; op++ {
+			if index := r.indexes[op]; index != nil {
+				meta := compareByOperatorTable[op]
+				if index.matches(value, meta.canonicalDirection == lessThan, meta.inclusive, id) {
+					return true
+				}
+			}
+		}
+		return false
+	}
 	found := false
 	r.each(v, func(bits *roaring.Bitmap) {
 		if !found && bits.Contains(id) {
@@ -299,7 +347,16 @@ func (r *compareByRule[T, V]) matchesID(v T, id uint32) bool {
 	})
 	return found
 }
-func (r *compareByRule[T, V]) filterCandidates(v T, dst *roaring.Bitmap, _ *bitmapPool) {
+func (r *compareByRule[T, V]) filterCandidates(v T, dst *roaring.Bitmap, pool *bitmapPool) {
+	if r.hasNative() {
+		var inline [64]*roaring.Bitmap
+		postings := inline[:0]
+		q := nativeQuery{collect: &postings}
+		r.nativeQuery(v, &q, pool)
+		filterNativeQuery(&q, dst, pool)
+		return
+	}
+
 	// CompareBy can contribute postings from five operator indexes. Keep the
 	// common aggregate-block shape on the stack so candidate filtering does not
 	// add slice-growth allocations to production-shaped Index searches.
@@ -341,4 +398,12 @@ func (r *compareByRule[T, V]) internBitmaps(interner *bitmapInterner) {
 			index.internBitmaps(interner)
 		}
 	}
+}
+
+func (r *compareByRule[T, V]) searchMatches(v T, dst *roaring.Bitmap, pool *bitmapPool) {
+	q := nativeQuery{bits: dst, owned: true}
+	r.nativeQuery(v, &q, pool)
+	q.owned = false
+	q.materialize(dst, pool)
+	q.close(pool)
 }

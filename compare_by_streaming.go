@@ -107,6 +107,7 @@ func (r *compareByRule[T, V]) prepareStreamingNext() (uint64, func(), bool) {
 		r.markBuildQuantized(operator)
 		if operator == OperatorEQ {
 			r.equalityLookup = quantizedOrderedEquality[V]
+			r.nativeCeiling = true
 		}
 	}, true
 }
