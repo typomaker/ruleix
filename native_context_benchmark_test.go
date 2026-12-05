@@ -6,11 +6,12 @@ import (
 	"testing"
 )
 
-// Context controls hold recycled pools strongly across two GCs. Weak sync.Pool
-// storage may be collected; no source or query reference may remain pinned.
-// M1 Max, Go 1.27.3, GOMAXPROCS=1, 128 contexts x3, ca9231c/0ad967a:
-// seven keys allocate 1945/1641 B; open 1520/976 B, closed 519/455 B per context.
-// Matched results and command parameters: docs/native-ordered-search.md.
+// Private context diagnostic: pools remain strongly held across two GCs.
+// Latest M1 Max, Go 1.27.3, GOMAXPROCS=1, GOGC=100, 128 contexts x3,
+// fe3e041 versus shared-byte source, seven keys: both 1,641 B/13 allocations,
+// 976 open retained B/context and 455 closed retained B/context.
+// -run '^$' -bench '^BenchmarkNativeContextRetained$/^Distinct=7$' -benchtime=128x -cpu=1 -benchmem
+// Public request latency is measured separately; see docs/production-public-benchmark.md.
 func BenchmarkNativeContextRetained(b *testing.B) {
 	for _, distinct := range []int{1, 2, 3, 4, 7, 8, 100} {
 		b.Run(fmt.Sprintf("Distinct=%d", distinct), func(b *testing.B) {
@@ -27,7 +28,7 @@ func BenchmarkNativeContextRetained(b *testing.B) {
 			runtime.ReadMemStats(&before)
 			b.ResetTimer()
 			for i := range contexts {
-				contexts[i] = index.batchContext()
+				contexts[i] = index.batchContext(0)
 				pools[i] = contexts[i].pool
 				found := []int{}
 				for query := 0; query < distinct; query++ {

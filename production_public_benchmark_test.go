@@ -13,13 +13,16 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// BenchmarkProductionBatch measures the public API, including its private
-// context lifecycle. Fresh supplies unique 100-condition requests; Repeated
-// cycles the historical bank and additionally covers short/empty prefixes.
-// Generation, fingerprinting, sample storage and output allocation are outside
-// timing. Original-dump measurements are pending the input path; synthetic
-// smoke checks are not production performance evidence. See
-// docs/production-public-benchmark.md for workload and current verification.
+// BenchmarkProductionBatch measures public Search with unique 100-condition
+// Fresh requests and separate Repeated controls. Original dump: 96,630 rows,
+// 1,447 distinct IDs. M1 Max, Go 1.27.3, GOMAXPROCS=1, GOGC=100; 1,000,000x,
+// six interleaved samples per binary, 8f71207 versus final shared-byte source:
+// mean 15,466.5 -> 15,411 ns/request; p99 27,291.5 -> 27,208.5;
+// p99.9 37,125 -> 36,708; both 0 B/op and 0 allocations/op.
+// Generation, output allocation and fixed sample storage are outside timing.
+// Reproduce with public-production/run.py --suite long; recorded test harness
+// is pinned at 23019df. See docs/production-public-benchmark.md for exact source
+// identities, batch composition, failed corrections, controls and limitations.
 func BenchmarkProductionBatch(b *testing.B) {
 	rows, ids := loadProductionDumpBenchmark(b)
 	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))

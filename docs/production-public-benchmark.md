@@ -1,220 +1,249 @@
 # Public production request benchmark
 
-## Purpose and current status
+## Outcome
 
-The primary benchmark is `BenchmarkProductionBatch`. It calls only public
-`Index.Search(conditions, found)`, once per complete request. The measured
-call includes private context acquisition, planning, matching, ordered output
-appends and context release. No `SearchOne`, `TestLocal`, experimental strategy
-selection or separately timed per-offer loop is involved.
+`BenchmarkProductionBatch` now measures one public `Index.Search` call per
+complete request. Primary requests are new deterministic 100-condition batches;
+Repeated is an explicit separate control. Generation and sample storage do not
+inflate measured search allocations. Expected results come from a scalar scan,
+not another search kernel. The primary harness compiles no legacy search bridge
+or experimental strategy bridge.
 
-This task modernizes measurement and removes redundant dispatch flag
-initialization; matching semantics remain unchanged.
-The comparison baseline is pre-cardinality `8f71207`; candidate production is
-`fe3e041` (the measured search implementation from `78fd967`, plus comments).
-Both are compiled with identical current test fixtures. See
-[the runner](experiments/public-production/README.md).
+The original dump was found in iCloud trash using its filename from previous
+command records. Its verified working copy is `.codex/data/production-dump.json`
+(ignored by Git, permissions 0600); the source is preserved. No production rows
+are committed. [Input recovery](experiments/public-production/evidence/input-recovery.json)
+and [validation](experiments/public-production/evidence/input-validation.json)
+record the file identity and counts.
 
-The original dump has been recovered from iCloud trash after finding its old
-Downloads filename in local command records. It contains 96,630 rows and has
-SHA-256 `ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472`.
-The source is preserved; a verified 0600 working copy lives at the ignored
-`.codex/data/production-dump.json`. No raw production rows are checked in.
-See [recovery evidence](experiments/public-production/evidence/input-recovery.json).
-Actual interleaved measurements are now in progress; synthetic smoke runs
-remain separate and do not substitute for production evidence.
+The main million-request comparison is almost neutral: 15.4665 → 15.411 µs
+per new 100-condition request (-0.36%), with 0 B/op and 0 allocations/op on both
+sides. It does not demonstrate a material production throughput improvement
+from the earlier cardinality optimizations. Their large microbenchmark gains
+affect other paths; the bounded batch engine largely uses prepared masks.
 
-## Exact workload
+The real-data harness also exposed 1–2% regressions in the previous candidate's
+unrelated-condition controls. A shared-byte request-mode correction removes
+that confirmed penalty while preserving the single-request allocation savings.
+Final controls and remaining measurement limits are described below.
 
-The input dump provides the index, field values and initial customer/offer
-bank. Historical `productionDumpRequests` selects up to 64 distinct customers,
-spreading seeds across dump rows. Each bank request supplies 100 offers,
-one customer, a fixed activity point, and observed store/slot combinations.
-The activity point is the latest activity start in the snapshot; slot points
-are interval midpoints truncated to seconds. Input/schema are unchanged.
+## Exact data and batch composition
 
-The main `Fresh` stream builds a graph over each buyer's 100 bank offers.
-An edge connects different offers when 1–3 of these four fields change:
-store UUID, weekday, slot type, slot time. A fixed-seed PCG chooses a buyer,
-starting offer and random walk of 100 offers. Customer/activity stay constant
-inside the request. All complete offer combinations come from that bank;
-the generator does not invent timestamp nonces or change indexed fields to
-manufacture uniqueness. Dedicated miss cohorts deliberately transform keys
-as in the historical workload before constructing the stream.
+The original snapshot has 96,630 constraint rows, **1,447 distinct modifier
+IDs**, 25,911 customers and 29 stores. Its populated slot fields contain three
+weekday values and one slot-type value. Input rows and distinct result IDs are
+different counts; neither is the benchmark operation count.
 
-Every generated complete batch is fingerprinted. Previously submitted batches
-are rejected and redrawn, across chunk boundaries as well as within a chunk.
-If the observed domain cannot supply another batch, generation fails explicitly
-rather than silently repeating or inventing a field value. Individual values
-and offers may repeat, including within a batch. Those repetitions represent
-real shared search work and cache opportunities. Only the complete batch must
-be new. Short finite-domain prefixes are measured in `Repeated`, not forced
-through an impossible million-unique-prefix requirement.
+SHA-256: `ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472`;
+file size 137,775,621 bytes. The existing parser rejects unsupported populated
+indexed columns. Schema, row stream and first-insertion ID ordering are kept.
 
-The random walk is a reproducible stress distribution over observed offers,
-not a claim to reproduce production request frequencies. It can change offer
-multiplicity and the proportions of empty/nonempty results. Oracle digest
-summaries record those proportions; historical traffic results are not directly
-comparable to this stream. Both compared revisions receive the same sequence.
+The historical generator selects up to 64 distinct customers, spreading seeds
+across input rows. Every bank request has 100 offers for one customer, fixed
+customer/activity parameters and observed store/slot combinations. Activity is
+the snapshot's latest activity start. Slot points are interval midpoints,
+truncated to seconds. The actual slot type is constant in ordinary requests;
+its dedicated missing-key cohort deliberately uses an absent value.
 
-| Mode | Workload |
+Fresh builds a graph over each buyer's 100 bank offers. An edge joins different
+offers when 1–3 of store UUID, weekday, slot type and slot time change. Fixed-seed
+PCG selects a customer, starting offer and a 100-offer walk. Customer/activity
+stay constant inside that request. No timestamp nonce or artificial ordinary
+field value is introduced. Complete offers come from that buyer's bank.
+
+Every complete batch is fingerprinted. Previously submitted batches are redrawn
+across the entire run, including chunk boundaries. Exhausting the observed
+request domain fails explicitly. Individual values and offers may repeat;
+only the complete batch must be new. Finite short-prefix domains use Repeated.
+
+This is a deterministic stress distribution over observed combinations, not a
+measurement of production traffic frequencies. Offer multiplicity and empty
+result proportions can differ from historical fixed banks. In the independent
+Fresh/mixed verification, 128 requests contain 12,800 offers: 11,756 are empty,
+1,044 are nonempty, and 1,225 modifier IDs are returned. Both versions receive
+identical request/result digests.
+
+| Cohort | Meaning |
 | --- | --- |
-| Fresh/mixed | New 100-offer batch each call; original selected buyer bank |
-| Fresh/tiny, medium, broad | Buyers with 1–3, 5–8, 9–16 distinct modifier IDs |
-| Fresh/zero | Deliberately absent customer key |
-| Fresh/storezero, slotzero | Deliberately absent store or slot-type key |
-| Fresh/intersectzero | Globally present keys, empty buyer/store intersection |
-| Repeated | Cycle the same historical bank, with prefix lengths 0/1/5/15/100 |
+| mixed | Original selected buyer bank |
+| tiny / medium / broad | Buyers with 1–3 / 5–8 / 9–16 distinct modifier IDs |
+| zero | Customer key absent from the complete dump |
+| storezero / slotzero | Store or slot-type key absent from the complete dump |
+| intersectzero | Existing keys, empty buyer/store intersection |
 | Repeated stress controls | Rotated, identical, unrelated, partial and alternating offers |
 
-Unrelated/partial deliberately mix buyers; alternating changes customer
-presence. These stress cases are not described as the one-customer main stream.
+Missing customer/store/type keys are verified globally against the dump.
+Unrelated and partial deliberately mix customers; alternating changes customer
+presence. These stress cohorts are separate from the one-customer main stream.
+Repeated prefixes are 0, 1, 5, 15 and 100 conditions.
 
-## What one operation means
+## Meaning of one operation
 
-- Index rows: 96,630 in the original snapshot, independent of operation count.
-- Fresh batch width: 100 conditions submitted in one public call.
-- One benchmark operation: one complete public request.
-- `-test.benchtime=1000000x`: one million requests, therefore 100 million
-  conditions per process. It does not create a million-row index.
-- The long control uses two A/B/B/A/A/B cycles: six samples per revision.
-  Percentiles are computed per process; run percentiles are never pooled.
-
-The benchmark reports Go ns/op, bytes/op, allocations/op, p99 and p99.9 per
-request, row count, conditions/request and the count of unique Fresh batches.
+One operation is one public call with 100 conditions in Fresh. One million
+operations therefore execute 100 million conditions per process, over the same
+96,630-row / 1,447-ID index. The long comparison runs two A/B/B/A/A/B cycles:
+six samples per version, twelve million requests in total. Every process
+reports exactly 1,000,000 unique Fresh requests. Percentiles are computed per
+process; reported medians do not pool percentile samples across runs.
 
 ## Timing and memory accounting
 
 The index, bank, graph, output buffers, sample array and request chunk are
-prepared outside measurement. Each offer has independent output backing
-storage. Two complete passes over the bank establish the maximum output length
-and warm the public API. All submitted offers belong to that bank, so this
-maximum bounds each destination without reserving the entire index per offer.
-Buffers are then reserved uniformly to that bound outside timing; the bound is
-reported as output-capacity/offer. Every call still acquires/releases its own
-private context. No context is kept across public calls by the harness.
+prepared outside measurement. Two complete bank passes warm the public API
+and find the maximum output length. All submitted offers belong to that bank,
+so this maximum bounds each independent destination without reserving the
+whole index per offer. For mixed it is four IDs per destination. Every public
+call still acquires/releases its own private context.
 
-At most 256 requests are generated at once with the benchmark timer stopped.
-Search then runs on that chunk with output lengths reset between requests.
-A preallocated duration array stores exactly one sample per operation; it
-cannot grow inside timing. There is no per-offer result-copy helper and no
-per-request sample allocation. The SHA fingerprint set is generator memory;
-it grows with the run and is excluded from search allocation accounting.
+At most 256 requests are generated at once with the timer stopped. Search
+then processes the chunk, resetting output lengths between requests. A fixed
+array stores one duration per operation and cannot grow inside timing. The
+fingerprint set is generator memory, excluded from search allocation accounting.
 
 Go ns/op includes output-length resets, loop and clock/sample bookkeeping.
-Percentile samples surround the public Search call. Generation, graph walks,
-fingerprints, verification, sorting, loading and Build are excluded. Timer
-stops occur once per chunk, not once per request. Generator activity can still
-influence GC/cache state; identical harnesses and interleaving are essential.
-These are elapsed-time measurements on a development machine, not server SLOs.
+Percentile samples surround the public Search call. Loading, Build, generation,
+fingerprints, verification, sorting and output allocation are excluded. Timer
+stops occur once per chunk. Generation can still influence GC/cache state,
+so comparison requires identical harnesses and interleaving.
 
-CPU profiles label chunks with `phase=search` and generation separately.
-Use `pprof -tagfocus=phase=search` to inspect search CPU. Allocation profiles
-include process setup and generation; stack attribution, not total profile
-allocation, must distinguish them from search. B/op and allocs/op are the
-benchmark timer's search measurements.
+CPU profiles label search and generation separately. Search top reports use
+`-tagfocus=phase=search`. Allocation profiles include setup/generation; stack
+attribution must separate those from search. Profiled latency is not used as
+an unprofiled performance comparison.
 
-## Correctness and compatibility
+## Correctness
 
-An independent oracle scans original rows grouped only by customer. It checks
-equality, activity and slot containment, deduplicates modifier IDs and sorts
-by first occurrence in the original dump. It does not call another index API
-or use postings, caches, cardinality estimates or execution descriptors.
+The independent oracle scans original rows grouped only by customer. It checks
+equality, activity and slot containment, deduplicates modifier IDs, and orders
+results by first occurrence in the dump. It uses no postings, caches, execution
+descriptors, cardinality estimates or alternative search API.
 
-The oracle checks 128 Fresh requests per primary cohort and every Repeated
-bank request at every measured prefix length. Destinations alternate between
-empty and sentinel-prefixed buffers. It checks exact order, multiplicity,
-preserved prefixes and the boolean indicating newly appended matches.
-Workload and ordered-result digests must match across both compiled versions
-before any timed comparison begins. Dump identity and fixture/source/binary
-hashes accompany the evidence.
+It checks 128 Fresh requests per primary cohort and every Repeated bank request
+at all measured prefix lengths: 4,509 calls, 186,737 offers and 20,279 returned
+IDs per version. Destinations alternate between empty and sentinel-prefixed
+buffers. Exact order, multiplicity, retained prefixes and the boolean indicating
+newly appended results are checked. Ordered workload/result digests match
+before each timed suite begins.
 
-Normal tests also use a small in-memory fixture with duplicate IDs, UUID values
-out of insertion order, boundary matches and missing customer/activity cases.
-The stream test checks determinism, 1–3 field changes, use of observed offers,
-1,024 unique batches and explicit Repeated cycling without needing private data.
+Normal tests also use a small fixture with duplicate IDs, UUID values out of
+insertion order, boundary matches and missing customer/activity cases. Stream
+tests check determinism, observed offer membership, 1–3 changes, 1,024 unique
+batches and explicit Repeated cycling without private data.
 
-The former production Local request differential test now uses the public
-API and scalar oracle. The synthetic `BenchmarkProductionShapeSearch` and
-Lossy counterpart also call public Search, with one/100-condition repeated
-controls. Their new results cannot be compared directly to old long-lived
-Local timings. Internal context-retention probes remain separately named
-`BenchmarkLegacyProductionDump*`; they diagnose private lifetime mechanics
-and are not production request performance baselines.
+## Source checkpoints and protocol
 
-## Evidence and remaining work
+Environment: Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3,
+GOMAXPROCS=1, GOGC=100, test.cpu=1. Binaries are prebuilt. A cooperative
+`/private/tmp/ruleix-benchmark.lock` and before/after process checks prevent
+competing compiler/test/build jobs. Run commands and load averages are archived.
+Uncooperative background virtualization/system activity remains a limitation.
 
-A degenerate synthetic smoke fixture that varied only store keys correctly
-failed Fresh store-miss/intersection setup: replacing store keys collapsed all
-neighbor changes. This is a workload-domain failure, not a search regression;
-no invented timestamp workaround or repeated-batch fallback was added.
-A varied synthetic fixture exercises all primary cohorts. It is not the
-original production dump, and its timings are not production speedup evidence.
+Original production is `8f71207`; initial cardinality candidate is `fe3e041`
+(search behavior from `78fd967`). Immediate previous production is `7ef9073`.
+The final shared-byte candidate is recorded by exact source hashes in
+[evidence](experiments/public-production/evidence/provenance.json), with its
+committed source identity added at completion. The identical common harness is
+Git revision `23019df`, reproduced with `prepare --harness 23019df`.
 
-The next required step is to supply the original dump path, run both oracle
-binaries, the interleaved matrix and short controls, and the million-request
-long control. Confirmed differences require focused baseline/parent/candidate
-profiles and investigation under project governance. Until those runs finish,
-there is no new production performance or no-regression claim from this task.
+Primary Fresh/Repeated screens use 40,000 calls and three samples per version.
+Focused reviews use 200,000 calls and six samples; long/tail repeats use one
+million calls and six samples. Source/fixture/binary/dump identities accompany
+all suites. Three-sample screens are diagnostic, not equivalence evidence.
+Exact two-sided rank permutation checks are exploratory and unadjusted for
+multiple comparisons. Non-significance does not prove equal performance.
 
-## Checkpoint verification
+## Final real-data results
 
-`go test ./...`, including examples, and `go vet ./...` pass. The compatible
-Go1.27 linter v2.14.0 reports zero issues using the unchanged configuration.
-The initial harness checkpoint changes no production executable lines. The
-dispatch mitigation adds/modifies two executable lines, both covered (100%)
-against `23019df`. Python scripts parse successfully, the immutable common
-fixture hashes match the final sources, and the original-dump guard rejects
-the toy snapshot before measurements.
+Medians per complete Fresh/mixed 100-condition request, original → final:
 
-Both frozen production revisions pass the final shared oracle against the
-varied 2,432-row toy fixture. Workload/result digests match for all Fresh and
-Repeated cohorts and measured prefixes. The final smoke also executes Fresh
-and Repeated 100-offer calls and a one-offer control, at 1,000 operations.
-These checks validate harness compatibility, not real production throughput.
-
-Synthetic 38,098-row public controls use Go1.27.3, Apple M1 Max,
-GOMAXPROCS=1, GOGC=100, 500ms x3, two alternating query dates. Medians:
-
-| Control | ns/request | B/request | Allocations/request |
+| Metric | Original | Final | Change |
 | --- | ---: | ---: | ---: |
-| Exact, one condition | 96,480 | 14,346 | 22 |
-| Exact, 100 conditions | 285,146 | 155,839 | 126 |
-| Lossy, one condition | 75,225 | 41,541 | 32 |
-| Lossy, 100 conditions | 231,355 | 127,062 | 119 |
+| Go ns/op | 15,466.5 | 15,411 | -0.36% |
+| p99 ns/request | 27,291.5 | 27,208.5 | -0.30% |
+| p99.9 ns/request | 37,125 | 36,708 | -1.12% |
+| B/op | 0 | 0 | unchanged |
+| Allocations/op | 0 | 0 | unchanged |
 
-The Lossy budget is 320,895 bytes. These are new public-call checkpoints,
-not before/after speedup measurements. They include cold per-call query/cache
-admission and must not be compared to the former warm Local nanoseconds.
-An initial synthetic helper fixed the one-condition case to the first date;
-it was corrected to rotate both original dates before recording this table.
-Raw logs, failed protocol checks, binary/source identities and verification
-are in [the evidence directory](experiments/public-production/evidence/provenance.json).
+Mean-time p=0.041; p99 p=0.102; p99.9 p=0.937. The small mean difference is
+nominally resolved by this exploratory test, but is not a material throughput
+win. No tail-latency improvement is established.
 
-Historical experiment scripts must be run with their pinned fixture revision;
-the old `/Local`, `/Index`, `/Auto` benchmark paths no longer describe the
-primary public harness. The new runner rejects successful Go exits without
-benchmark samples, preventing an outdated pattern from silently passing.
+Final focused unrelated 1/5/15/100-condition mean deltas are
+-0.92%/+0.23%/+0.16%/+0.07%; none establishes a slowdown. A marginal p99.9
+signal for 15 conditions in the 200,000-call review was repeated with one
+million calls: mean +0.40% (p=0.065), p99 +0.40% (p=0.093), p99.9 +1.56%
+(p=0.372). That longer control does not confirm the tail regression.
 
-## Production dispatch mitigation under verification
+Extra focused repeats resolve short-screen signals: mixed/5 changes -0.47%,
+empty/0 +0.06%, Fresh/intersectzero/100 +0.28%; means and tails do not establish
+slowdowns. All raw positive deltas remain in the evidence. Reported allocation
+counts and corresponding byte classes do not increase in production screens.
 
-Actual-data focused controls reproduce 1.46%/2.19%/1.63% slower unrelated
-100/15/5-condition requests at `fe3e041` versus `8f71207`, six samples per
-binary at 200,000 calls. The preceding production parent `7ef9073` likewise
-reproduces 1.43%/2.22%/1.21% differences. Allocation counts do not increase.
-The five-condition empty-intersection review changes +1.87% (p=0.041).
-The million-new-request mixed control stays neutral at +0.10% (p=0.818).
+## Regression localization and correction
 
-Paired CPU and allocation profiles cover original/parent/candidate sources.
-The affected short path uses compiled batch masks, bypassing All ranking.
-Entry assembly shows the added unconditional single-query flag calculation
-and store also clobbering the existing length-comparison flags, requiring a
-second comparison before short dispatch. This identifies added work; it does
-not establish that those instructions alone explain the entire timing delta.
+Initial fe3e041 unrelated 5/15/100-condition controls regressed
+1.63%/2.19%/1.46% versus original; six-sample p=0.002 in each case. Against
+7ef9073 the same cases regressed 1.21%/2.22%/1.43%. Empty-intersection/5 changed
++1.87% (p=0.041). The main million-request mixed control stayed neutral (+0.10%).
 
-The selected mitigation sets singleQuery only for one-condition requests in
-the existing short branch. Recycled/new contexts already supply false, so
-multi-condition calls need no repeat initialization. Pool size, plan admission
-criteria, single-condition savings and public search semantics are preserved.
-This correction remains under investigation until paired repeats, profiles,
-assembly checks and complete validation establish its measured effect.
+Paired CPU/allocation profiles cover original, immediate parent and initial
+candidate. The affected native batch-mask path bypasses All ranking. Entry
+assembly shows unconditional single-query flag calculation/store and an
+additional length comparison after clobbering the previous flags. Those are
+identifiable added work; they do not prove the entire timing delta's cause.
+
+64bc6d4 moved initialization into the short branch; native-first then moved it
+past bounded dispatch; a further prototype moved it into context acquisition.
+Screens/reviews and paired profiles for each are preserved. Rearrangement alone
+did not remove the penalty reliably. These are correction attempts, not an
+intrinsic rejection of single-query plan avoidance.
+
+The final correction stores native-batch and single-query modes in bits of the
+original native byte. The modes are mutually exclusive in public dispatch.
+Context acquisition initializes the single bit only for a one-condition public
+request; native dispatch sets its bit only when eligible. False is already
+supplied by new/recycled contexts. One byte is cleared at close. This removes
+redundant false writes and keeps initialization outside the mask dispatch.
+
+No new Index field, query reference or retained structure is added. A layout
+test verifies use of the original byte and original aligned pool size. Single
+request plan-admission criteria and mode reset are tested. Whole request length,
+not subgroup/chunk length, determines single-query mode. Private long-lived
+adapters explicitly pass zero to keep their existing plan reuse.
+
+The final combined representation/initialization correction removes confirmed
+mean regressions in the reviewed cases. The precise split between instruction
+work and code-layout effects remains a hypothesis; no inherent regression is
+accepted or experiment rejected on an unproven layout explanation.
+
+## Other controls and final verification
+
+A separate common native-only harness compares fe3e041 with the final code.
+Six one-second samples show AllAlias 459.5 → 457.45 ns, AllEQ 294.8 → 290.3 ns,
+WideAllEQ 849.5 → 847.9 ns, standalone EQ 127.05 → 127.35 ns. The first two
+resolve faster; the other two do not resolve a difference. All keep zero
+allocations. The 156-case 100ms screen has no >3% mean or allocation-count
+increase; it remains a short diagnostic screen.
+
+Private retained-context controls (128 contexts, seven keys, three samples)
+report identical 1,641 B/13 allocations per context, 976 open retained bytes
+and 455 closed retained bytes. Caller adaptation is only the new explicit zero
+request length for that private lifetime probe; it is not public request timing.
+
+`go test ./...` with the real dump, examples, vet and compatible golangci-lint
+v2.14.0 pass with unchanged lint configuration. Changed executable-line coverage
+against 23019df is 11/11 (100%), including context initialization. Python tools
+reject missing/wrong dumps and successful Go exits without benchmark samples.
+Final whitespace and <=500-line artifact checks are required before commit.
+
+The synthetic ProductionShape Search/Lossy controls also now call public
+Search with one/100 conditions. Their existing checkpoints are separate from
+this real-data comparison. Private context-retention probes are explicitly
+Legacy diagnostics. Historical scripts require their pinned fixture revision;
+old /Local, /Index and /Auto primary paths no longer apply.
+
+[Reproduction](experiments/public-production/README.md) and archived metadata,
+raw runs, all samples, profiles, bounded assembly and source overrides preserve
+every measurement stage. Synthetic smoke is only harness validation. These
+measurements describe one snapshot, one generator and a development machine;
+they do not guarantee all production traffic or server tail latency.

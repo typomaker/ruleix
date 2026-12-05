@@ -28,24 +28,28 @@ func TestSingleQuerySkipsOnlyUnreusableNarrowNativePlans(t *testing.T) {
 			r := &allRule[int]{native: test.native, children: []Rule[int]{&countingRule{ids: ids}, &countingRule{ids: ids}}}
 			r.prepareSearch()
 			pool := newLocalBitmapPool(0)
-			pool.singleQuery = test.single
+			if test.single {
+				pool.searchFlags = singleQueryFlag
+			}
 			var ranked [2]rankedBitmap
 			require.True(t, r.rankChildren(0, pool, ranked[:]))
 			require.Equal(t, test.wantPlan, pool.allPlans[r] != nil)
 			pool.resetLocal()
-			require.False(t, pool.singleQuery)
+			require.Zero(t, pool.searchFlags)
 		})
 	}
 }
 
-func TestSingleQueryFlagUsesExistingPoolPadding(t *testing.T) {
-	// nativeBatch was the final field before introducing singleQuery. Appending
-	// the flag must not increase the aligned size of the original pool layout.
-	oldEnd := unsafe.Offsetof(bitmapPool{}.nativeBatch) + unsafe.Sizeof(bool(false))
+func TestRequestFlagsUseExistingNativeByte(t *testing.T) {
+	// The old layout ended in observeRuntime and nativeBatch bools. Both request
+	// modes must fit that same native byte, without adding retained pool storage.
+	nativeOffset := unsafe.Offsetof(bitmapPool{}.observeRuntime) + unsafe.Sizeof(bool(false))
+	oldEnd := nativeOffset + unsafe.Sizeof(bool(false))
 	align := unsafe.Alignof(bitmapPool{})
 	oldSize := (oldEnd + align - 1) &^ (align - 1)
 	require.Equal(t, oldSize, unsafe.Sizeof(bitmapPool{}))
-	require.Less(t, unsafe.Offsetof(bitmapPool{}.singleQuery), oldSize)
+	require.Equal(t, nativeOffset, unsafe.Offsetof(bitmapPool{}.searchFlags))
+	require.Equal(t, unsafe.Sizeof(bool(false)), unsafe.Sizeof(bitmapPool{}.searchFlags))
 }
 
 func TestSingleNativeConditionMatchesIndependentScan(t *testing.T) {

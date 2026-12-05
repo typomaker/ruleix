@@ -114,7 +114,7 @@ func TestNativeCacheReset(t *testing.T) {
 	ix, err := New[nativeConsumerFixture, int](nativeConsumerSchema("EQ")).Build(Zip(rows, ids))
 	require.NoError(t, err)
 	require.True(t, ix.native)
-	context := ix.batchContext()
+	context := ix.batchContext(0)
 	pool := context.pool
 	queries := make([]nativeConsumerFixture, 100)
 	found := make([][]int, len(queries))

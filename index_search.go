@@ -31,10 +31,10 @@ func (local *localContext[C, ID]) requireOpen() {
 }
 
 func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
-	if ix.native && !pool.nativeBatch {
+	if ix.native && !pool.isNativeBatch() {
 		return ix.searchNative(value, dst, pool)
 	}
-	if ix.native && pool.nativeBatch {
+	if ix.native && pool.isNativeBatch() {
 		root := unwrapExecutionRule(ix.root)
 		if source, ok := root.(nativeBatchBitmapSource[C]); ok {
 			bits, cached := source.nativeBatchBitmap(value, pool)

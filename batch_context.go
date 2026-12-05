@@ -1,7 +1,7 @@
 package ruleix
 
 // batchContext acquires a request-owned context without allocating its handle.
-func (ix *Index[C, ID]) batchContext() localContext[C, ID] {
+func (ix *Index[C, ID]) batchContext(conditionCount int) localContext[C, ID] {
 	localOrdinal := ix.localTelemetry.Add(1)
 	sampled := localOrdinal%64 == 0
 	observed := (ix.rootMetrics != nil || ix.localInspectors != nil) && sampled
@@ -19,6 +19,11 @@ func (ix *Index[C, ID]) batchContext() localContext[C, ID] {
 	}
 	if observed {
 		pool.bindRootInspector(ix.rootMetrics)
+	}
+	// New and recycled contexts already have the multi-condition mode cleared.
+	// Initialize the request mode here, outside native batch dispatch.
+	if conditionCount == 1 {
+		pool.searchFlags = singleQueryFlag
 	}
 	return localContext[C, ID]{index: ix, pool: pool, observed: observed}
 }

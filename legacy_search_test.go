@@ -12,7 +12,7 @@ func (ix *Index[C, ID]) SearchOne(value C, dst *[]ID) bool {
 }
 
 func (ix *Index[C, ID]) TestLocal() *localContext[C, ID] {
-	context := ix.batchContext()
+	context := ix.batchContext(0)
 	return &context
 }
 

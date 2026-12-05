@@ -1,0 +1,207 @@
+{
+  "purpose": "Private context retained-memory diagnostic; not public request latency",
+  "GOMAXPROCS": 1,
+  "GOGC": 100,
+  "runs": [
+    {
+      "command": [
+        "/private/tmp/ruleix-public-production/retained-flags/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeContextRetained$/^Distinct=7$",
+        "-test.benchtime=128x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "retained-0-baseline.txt",
+      "started": 1796484187.027461,
+      "seconds": 1.502551794052124,
+      "loadavg_start": [
+        3.77978515625,
+        4.07080078125,
+        4.15625
+      ],
+      "loadavg_end": [
+        3.77978515625,
+        4.07080078125,
+        4.15625
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-public-production/retained-flags/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeContextRetained$/^Distinct=7$",
+        "-test.benchtime=128x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "retained-1-candidate.txt",
+      "started": 1796484188.574096,
+      "seconds": 0.4853179454803467,
+      "loadavg_start": [
+        3.77978515625,
+        4.07080078125,
+        4.15625
+      ],
+      "loadavg_end": [
+        3.77978515625,
+        4.07080078125,
+        4.15625
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-public-production/retained-flags/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeContextRetained$/^Distinct=7$",
+        "-test.benchtime=128x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "retained-2-candidate.txt",
+      "started": 1796484189.1049302,
+      "seconds": 0.057477712631225586,
+      "loadavg_start": [
+        3.77978515625,
+        4.07080078125,
+        4.15625
+      ],
+      "loadavg_end": [
+        3.77978515625,
+        4.07080078125,
+        4.15625
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-public-production/retained-flags/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeContextRetained$/^Distinct=7$",
+        "-test.benchtime=128x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "retained-3-baseline.txt",
+      "started": 1796484189.20498,
+      "seconds": 0.05748724937438965,
+      "loadavg_start": [
+        3.77978515625,
+        4.07080078125,
+        4.15625
+      ],
+      "loadavg_end": [
+        3.63720703125,
+        4.0361328125,
+        4.1435546875
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-public-production/retained-flags/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeContextRetained$/^Distinct=7$",
+        "-test.benchtime=128x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "retained-4-baseline.txt",
+      "started": 1796484189.307769,
+      "seconds": 0.055776119232177734,
+      "loadavg_start": [
+        3.63720703125,
+        4.0361328125,
+        4.1435546875
+      ],
+      "loadavg_end": [
+        3.63720703125,
+        4.0361328125,
+        4.1435546875
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-public-production/retained-flags/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeContextRetained$/^Distinct=7$",
+        "-test.benchtime=128x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "retained-5-candidate.txt",
+      "started": 1796484189.406025,
+      "seconds": 0.054305076599121094,
+      "loadavg_start": [
+        3.63720703125,
+        4.0361328125,
+        4.1435546875
+      ],
+      "loadavg_end": [
+        3.63720703125,
+        4.0361328125,
+        4.1435546875
+      ]
+    }
+  ],
+  "baseline": {
+    "build": {
+      "command": [
+        "go",
+        "-C",
+        "/private/tmp/ruleix-public-production/retained-flags/baseline-src",
+        "test",
+        "-c",
+        "-o",
+        "/private/tmp/ruleix-public-production/retained-flags/baseline.test"
+      ],
+      "output": "baseline-build.txt",
+      "started": 1796484182.798391,
+      "seconds": 2.4031198024749756,
+      "loadavg_start": [
+        3.5869140625,
+        4.03857421875,
+        4.1455078125
+      ],
+      "loadavg_end": [
+        3.77978515625,
+        4.07080078125,
+        4.15625
+      ]
+    },
+    "binary_sha256": "9fc67f98b0f15901c5456c3bea07d07648cd473c932d46eac91d0d68b01f3dd9",
+    "fixtures": {
+      "native_context_benchmark_test.go": "7890ad31384937ffb1960207ec94fe7c62a4c98ffe060a32ad8cbde35147003c",
+      "native_consumers_benchmark_test.go": "a27d78ac85978da29ddcee3814525b00d9e777a64e4f803e33d8f736d200afba"
+    }
+  },
+  "candidate": {
+    "build": {
+      "command": [
+        "go",
+        "-C",
+        "/private/tmp/ruleix-public-production/retained-flags/candidate-src",
+        "test",
+        "-c",
+        "-o",
+        "/private/tmp/ruleix-public-production/retained-flags/candidate.test"
+      ],
+      "output": "candidate-build.txt",
+      "started": 1796484185.286905,
+      "seconds": 1.6922669410705566,
+      "loadavg_start": [
+        3.77978515625,
+        4.07080078125,
+        4.15625
+      ],
+      "loadavg_end": [
+        3.77978515625,
+        4.07080078125,
+        4.15625
+      ]
+    },
+    "binary_sha256": "ee32fbaab41b8a5995687fce51a8194534789b9b6c696db632daa80490c69902",
+    "fixtures": {
+      "native_context_benchmark_test.go": "008f0764f26ef06e58bcb13cf2be78e262e4b57402ca6a1a9e467ef0af8e9e75",
+      "native_consumers_benchmark_test.go": "a27d78ac85978da29ddcee3814525b00d9e777a64e4f803e33d8f736d200afba"
+    }
+  }
+}

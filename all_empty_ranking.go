@@ -69,7 +69,7 @@ func (r *allRule[T]) rankChildren(
 	}
 	// A one-condition native scan cannot reuse a plan before its context closes.
 	// Keep broad and non-native paths on their established cache admission path.
-	if pool.local != nil && (!pool.singleQuery || !r.native || !r.directIDComplete ||
+	if pool.local != nil && (!pool.isSingleQuery() || !r.native || !r.directIDComplete ||
 		rankedChildren[0].card > allCandidateScanLimit) {
 		r.rememberLocalPlan(pool, rankedChildren)
 		if refreshLocalPlan {

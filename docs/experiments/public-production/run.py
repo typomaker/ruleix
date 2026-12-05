@@ -77,9 +77,13 @@ def prepare(args, env):
     target = args.output / "prepared.json"
     if target.exists():
         raise RuntimeError("Choose a new task directory; prepared source must stay immutable")
+    harness = git("rev-parse", args.harness).decode().strip() if args.harness else None
+    fixture_data = {name: git("show", harness + ":" + name) if harness else (REPO / name).read_bytes()
+                    for name in FIXTURES}
     metadata = {"go": subprocess.check_output(["go", "version"], text=True).strip(),
                 "platform": platform.platform(), "GOMAXPROCS": 1, "GOGC": 100,
-                "fixture_sha256": {name: digest(REPO / name) for name in FIXTURES}}
+                "harness_revision": harness or "working tree",
+                "fixture_sha256": {name: hashlib.sha256(data).hexdigest() for name, data in fixture_data.items()}}
     for variant, revision in [("baseline", args.baseline), ("candidate", args.candidate)]:
         resolved = git("rev-parse", revision).decode().strip()
         names = git("ls-tree", "--name-only", resolved).decode().splitlines()
@@ -90,7 +94,7 @@ def prepare(args, env):
         with tarfile.open(fileobj=io.BytesIO(archive)) as bundle:
             bundle.extractall(source, filter="data")
         for name in FIXTURES:
-            (source / name).write_bytes((REPO / name).read_bytes())
+            (source / name).write_bytes(fixture_data[name])
         (source / "heap_probe_test.go").write_text(
             'package ruleix_test\nimport "runtime"\n'
             'func heapAlloc() uint64 { var m runtime.MemStats; runtime.ReadMemStats(&m); return m.HeapAlloc }\n')
@@ -113,7 +117,7 @@ def measure(args, env):
         binary = args.output / (variant + ".test")
         if digest(binary) != metadata[variant]["binary_sha256"]:
             raise RuntimeError("Prepared binary changed")
-    evidence = args.output / args.suite
+    evidence = args.output / (args.label or args.suite)
     evidence.mkdir()
     records = {"dump_sha256": actual, "suite": args.suite, "iterations": args.iterations, "cycles": args.cycles,
                "prepared": metadata, "runs": []}
@@ -129,6 +133,9 @@ def measure(args, env):
         pattern = "^BenchmarkProductionBatch$/^Fresh$/^mixed$/^100$"
     elif args.suite == "short":
         pattern = "^BenchmarkProductionBatch$/^Repeated$/^(mixed|zero|intersectzero|unrelated)$/^(0|1|5|15|100)$"
+    if args.pattern:
+        pattern = args.pattern
+    records["pattern"] = pattern
     order = ORDER * args.cycles if args.suite != "profile" else ["baseline", "candidate"]
     for i, variant in enumerate(order):
         command = [str(args.output / (variant + ".test")), "-test.run=^$",
@@ -155,14 +162,21 @@ def main():
     parser.add_argument("--baseline", default="8f71207")
     parser.add_argument("--candidate", default="fe3e041")
     parser.add_argument("--dump", type=Path)
-    parser.add_argument("--suite", choices=["matrix", "short", "long", "profile"], default="matrix")
+    parser.add_argument("--harness", help="Pinned Git revision for the common test fixtures")
+    parser.add_argument("--pattern", help="Override the Go benchmark pattern for focused reviews")
+    parser.add_argument("--label", help="New evidence subdirectory name")
+    parser.add_argument("--suite", choices=["matrix", "short", "long", "profile", "review"], default="matrix")
     parser.add_argument("--iterations", type=int)
     parser.add_argument("--cycles", type=int)
     args = parser.parse_args()
     if args.iterations is None:
-        args.iterations = 1000000 if args.suite in {"long", "profile"} else 40000
+        args.iterations = 1000000 if args.suite in {"long", "profile"} else (200000 if args.suite == "review" else 40000)
     if args.cycles is None:
-        args.cycles = 2 if args.suite == "long" else 1
+        args.cycles = 2 if args.suite in {"long", "review"} else 1
+    if args.label and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.label):
+        parser.error("label must be a plain directory name")
+    if args.suite == "review" and not args.pattern:
+        parser.error("review requires an explicit --pattern")
     if args.cycles <= 0:
         parser.error("cycles must be positive")
     if args.iterations <= 0:

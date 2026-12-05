@@ -1,0 +1,9 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionBatch/Repeated/unrelated/1             200000          2408 ns/op             1.000 conditions/request            4.000 output-capacity/offer          5459 p99-ns/request        29208 p99.9-ns/request      96630 rows/index        783 B/op         10 allocs/op
+BenchmarkProductionBatch/Repeated/unrelated/5             200000          4537 ns/op             5.000 conditions/request            4.000 output-capacity/offer          8458 p99-ns/request        12084 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/unrelated/15            200000         10776 ns/op            15.00 conditions/request             4.000 output-capacity/offer         15750 p99-ns/request        24541 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/unrelated/100           200000         63612 ns/op           100.0 conditions/request          4.000 output-capacity/offer         74667 p99-ns/request       105792 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+PASS

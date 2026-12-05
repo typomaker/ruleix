@@ -1,0 +1,12 @@
+Changed executable lines covered: 11/11 (100.0%)
+all_empty_ranking.go:72 covered if pool.local != nil && (!pool.isSingleQuery() || !r.native || !r.directIDComplete ||
+batch_context.go:25 covered if conditionCount == 1 {
+batch_context.go:26 covered pool.searchFlags = singleQueryFlag
+bitmap_pool.go:30 covered func (p *bitmapPool) isNativeBatch() bool { return p.searchFlags&nativeBatchFlag != 0 }
+bitmap_pool.go:31 covered func (p *bitmapPool) isSingleQuery() bool { return p.searchFlags&singleQueryFlag != 0 }
+bitmap_pool.go:187 covered p.searchFlags = 0
+index_search.go:34 covered if ix.native && !pool.isNativeBatch() {
+index_search.go:37 covered if ix.native && pool.isNativeBatch() {
+search_batch.go:69 covered context := ix.batchContext(len(conditions))
+search_batch.go:72 covered if len(conditions) >= 16 && ix.native && !ix.nativeBounded && !ix.nativeEquality {
+search_batch.go:73 covered local.pool.searchFlags = nativeBatchFlag

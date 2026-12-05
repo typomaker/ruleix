@@ -1,0 +1,23 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-05 18:06:54 MSK
+Showing nodes accounting for 686752, 99.77% of 688365 total
+Dropped 50 nodes (cum <= 3441)
+      flat  flat%   sum%        cum   cum%
+    245775 35.70% 35.70%     245775 35.70%  encoding/json/v2.makeString
+    196620 28.56% 64.27%     196620 28.56%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+    131073 19.04% 83.31%     573468 83.31%  github.com/typomaker/ruleix_test.(*productionDumpRange).UnmarshalJSON
+    113284 16.46% 99.77%     686752 99.77%  github.com/typomaker/ruleix_test.readProductionDump
+         0     0% 99.77%     573468 83.31%  encoding/json.(*Decoder).Decode
+         0     0% 99.77%     442395 64.27%  encoding/json.Unmarshal (inline)
+         0     0% 99.77%     196620 28.56%  encoding/json/internal/jsonwire.AppendUnquote
+         0     0% 99.77%     196620 28.56%  encoding/json/internal/jsonwire.UnquoteMayCopy
+         0     0% 99.77%     573468 83.31%  encoding/json/v2.Unmarshal
+         0     0% 99.77%     573468 83.31%  encoding/json/v2.makeMethodArshaler.func6
+         0     0% 99.77%     442395 64.27%  encoding/json/v2.makeStringArshaler.func2
+         0     0% 99.77%     573468 83.31%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 99.77%     573468 83.31%  encoding/json/v2.unmarshalDecode
+         0     0% 99.77%     687097 99.82%  github.com/typomaker/ruleix_test.BenchmarkProductionBatch
+         0     0% 99.77%     686752 99.77%  github.com/typomaker/ruleix_test.loadProductionDumpBenchmark
+         0     0% 99.77%     688064   100%  testing.(*B).run1.func1
+         0     0% 99.77%     688065   100%  testing.(*B).runN

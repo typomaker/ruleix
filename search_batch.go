@@ -66,19 +66,17 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	if len(conditions) == 0 {
 		return false
 	}
-	context := ix.batchContext()
+	context := ix.batchContext(len(conditions))
 	local := &context
-	local.pool.nativeBatch = len(conditions) >= 16 && ix.native && !ix.nativeBounded && !ix.nativeEquality
+	// The factory initializes the request mode; only native batches replace it.
+	if len(conditions) >= 16 && ix.native && !ix.nativeBounded && !ix.nativeEquality {
+		local.pool.searchFlags = nativeBatchFlag
+	}
 	defer local.close()
 	// Build-proved sources avoid speculative planning for 5–15 conditions.
 	// Other short shapes keep the established kernel; context and destinations
 	// are already valid for the complete request.
 	if len(conditions) < 16 {
-		// Recycled contexts already clear this flag. Avoid rewriting false and
-		// disturbing the common batch dispatch for multi-condition requests.
-		if len(conditions) == 1 {
-			local.pool.singleQuery = true
-		}
 		if len(conditions) >= 5 && strategy == batchTyped {
 			if root, ok := ix.root.(*allRule[C]); ok && root.shortBatchAnchor != 0 && !local.observed {
 				return ix.searchShortBatch(root, local, conditions, found, work)

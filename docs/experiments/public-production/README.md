@@ -11,7 +11,7 @@ commands. This cannot exclude uncooperative external workloads.
 ```sh
 TASK_DIR=$(mktemp -d /private/tmp/ruleix-public-repro.XXXXXX)
 python3 -B docs/experiments/public-production/run.py prepare \
-  --output "$TASK_DIR" --baseline 8f71207 --candidate fe3e041
+  --output "$TASK_DIR" --baseline 8f71207 --candidate fe3e041 --harness 23019df
 python3 -B docs/experiments/public-production/run.py measure \
   --output "$TASK_DIR" --dump "$RULEIX_PRODUCTION_DUMP" --suite matrix
 python3 -B docs/experiments/public-production/run.py measure \
@@ -21,7 +21,8 @@ python3 -B docs/experiments/public-production/run.py measure \
 ```
 
 Prepare archives production sources without creating a worktree and copies the
-same current test fixtures into both sources. Binaries and prepared source
+same test fixtures into both sources. The recorded common harness is pinned at
+`23019df`; `--harness` reproduces it even after nearby result comments change. Binaries and prepared source
 stay immutable. Hashes identify actual source and fixtures; no legacy search
 bridge or experimental strategy bridge is compiled into the common harness.
 The measurement phase validates the original dump SHA before running; a
@@ -68,5 +69,23 @@ python3 -B docs/experiments/public-production/smoke.py \
 
 This generates 2,432 toy rows in the task directory and runs both oracle and
 public-call checks. Its timing numbers are not real-production evidence.
-The checked-in checkpoint preserves this smoke, final synthetic public controls
-and verification logs. The original-dump comparison remains pending input.
+The initial checkpoint preserves this smoke and synthetic public controls.
+The original dump was subsequently recovered and verified; its local ignored
+copy is `.codex/data/production-dump.json`. Set RULEIX_PRODUCTION_DUMP to that
+absolute path when running opt-in tests or the commands above.
+
+Focused reviews can override the pattern while preserving the same binaries,
+oracle, lock, input and accounting. Reviews default to 200,000 calls and two
+interleaved cycles; profile mode also accepts the override.
+
+```sh
+python3 -B docs/experiments/public-production/run.py measure \
+  --output "$TASK_DIR" --dump "$RULEIX_PRODUCTION_DUMP" --suite review \
+  --label unrelated-review \
+  --pattern '^BenchmarkProductionBatch$/^Repeated$/^unrelated$/^(1|5|15|100)$'
+```
+
+The initial production comparison used fe3e041 and exposed small unrelated-batch
+regressions. Subsequent dispatch/flag candidates have separate source hashes,
+raw runs and profiles; keep them separate from the initial million-call results.
+See the maintained report for the final candidate and acceptance measurements.

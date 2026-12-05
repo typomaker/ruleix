@@ -1,25 +1,70 @@
 {
   "baseline_production": "8f7120744e2eac7c81fc9891939f60dd3738fb60",
-  "candidate_production": "fe3e041",
-  "final_common_source": "prepared.json",
-  "common_harness_smoke": "synthetic-harness-smoke/smoke-provenance.json",
-  "production_dump_run": "pending original dump path; no production timing claim",
-  "synthetic_public_controls": {
-    "platform": "Apple M1 Max; Go 1.27.3 darwin/arm64; GOMAXPROCS=1; GOGC=100",
-    "binary_sha256": "c440c3889e379b1efdac6f718347b3728e3e0c32eb9b50f54f0b189aa550debe",
-    "command": [
-      "/private/tmp/ruleix-public-production/current-root-release.test",
-      "-test.run=^$",
-      "-test.bench=^BenchmarkProductionShape(Search|LossySearch)$/^Repeated$/^Batch=(1|100)$",
-      "-test.benchtime=500ms",
-      "-test.count=3",
-      "-test.cpu=1",
-      "-test.benchmem"
-    ],
-    "note": "Production source fe3e041; timed synthetic helper body unchanged after measurement. Only nearby result comments were updated. The real-dump benchmark was subsequently right-sized for caller buffers and is independently frozen in prepared.json."
+  "initial_candidate_production": "fe3e041f27032b464dc78d3c9296dc398587e859",
+  "previous_production": "7ef9073087a2f541bd5cc0a645100a3cca288e11",
+  "first_mitigation": "64bc6d41605b94f4fd72d993a1769769e596cc60",
+  "final_candidate": {
+    "base": "64bc6d4",
+    "source_sha256": {
+      "all_empty_ranking.go": "18ff8cd0639d51d533feff8f69bc6289631eefd2a5a8aadb1a75dcfa6a8bb334",
+      "batch_context.go": "2889a80109134087d152e63522b6daccaf095f9f8e47568c79c85065203f6072",
+      "bitmap_pool.go": "54db953fee9c09f8272179b938c0a53a4eba942afae6b5d269a56ae4879995b5",
+      "index_search.go": "745793bd43943b03cb71cf303e40ca5d58898460dc95be63accf19a7e6d30021",
+      "search_batch.go": "97927ca2604bdc50d91b877a12e8a0bea06c990286f1439d9fd004953bcc086b"
+    },
+    "binary_sha256": "ce6b23e41ff0816f75d66f396c03421363f3aa10293fd15d053abe51aa4f52c7",
+    "committed_identity": "Recorded after committing this source snapshot."
   },
-  "protocol_investigations": "Initial store-only toy input cannot satisfy Fresh neighbor changes after miss-key mutation. Initial synthetic Batch=1 helper used first date only; final helper rotates both original dates. These are harness corrections, not production optimization rejections or comparable speedup results.",
-  "archive_normalization": "Diagnostic tabs expanded and trailing whitespace removed; numeric samples unchanged. Dumps, binaries and prepared full source directories are not committed.",
-  "runner_sha256": "330f1623d7b0962adb86115e82a12b382b17a80952d4421273b0dcfdc364789a",
-  "smoke_script_sha256": "3bd142ec4aea3959ed47f0ad10900ae6077e2f8cb602c741e7515909e6f04ff3"
+  "common_harness_revision": "23019df",
+  "common_harness_sha256": {
+    "production_dump_schema_test.go": "c2dd84ea89de83142ad31548c514b1b7364ddfb6ca32b102c82e2b3ba2168850",
+    "production_dump_workload_test.go": "04d5ffb90c9900102441cc275a33f5aa4f713b985579ef01c7be2e956246e92d",
+    "production_batch_test.go": "08f378a292cc283d60f1e9ad6543149056808760293ab848f09937150e3eade6",
+    "production_batch_cohort_test.go": "00a9bf8098bef37336e918b1ef4b904b0ef3e086b3fcef68ce67c174144c680b",
+    "production_batch_stream_test.go": "96f461915243fc685373dd9b340f7738ea69ac80499a6b7bbf64e50c7551e9ed",
+    "production_batch_stream_checks_test.go": "18338584832ab042dee15ab897ebc06b274c21cc170bea26e535afd0b656803c",
+    "production_public_oracle_test.go": "2b9a484d7ebb3895d3b9d2250a4658518402bc3b450374869896eb03db489dfb",
+    "production_public_digest_test.go": "afee6185129bd1c4ffd410d7676299ca88fde7a66f360f5a0bf64feb554fb314",
+    "production_dump_local_differential_test.go": "b67c87264cd3d067d5f93429c334b383b7eef4792c8621ef0d911d04f04245c2",
+    "production_public_benchmark_test.go": "9acc757b4c90bfcdf86f72493b522b736feee5442efcaccb82e6733018140910"
+  },
+  "input_sha256": "ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472",
+  "input_rows": 96630,
+  "distinct_modifier_ids": 1447,
+  "working_copy": ".codex/data/production-dump.json (ignored,0600)",
+  "comparison_layout": {
+    "initial": "8f71207 vs fe3e041",
+    "previous-production": "7ef9073 vs fe3e041",
+    "lazy-dispatch": "fe3e041 vs64bc6d4",
+    "native-first": "fe3e041 vs64bc6d4 plus native-first override",
+    "native-first-parent": "64bc6d4 vsnative-first override",
+    "context-initialization": "64bc6d4 vscontext override",
+    "shared-byte-parent": "64bc6d4 vsshared-byte override",
+    "final": "8f71207 vsshared-byte override",
+    "native-controls": "fe3e041 vsshared-byte override; shared native-only harness23019df",
+    "retained-contexts": "fe3e041 vsshared-byte override; private context caller adapts no-arg toexplicit0"
+  },
+  "final_long": {
+    "requests_per_process": 1000000,
+    "conditions_per_request": 100,
+    "samples_per_variant": 6,
+    "baseline_ns": 15466.5,
+    "candidate_ns": 15411,
+    "baseline_p99_ns": 27291.5,
+    "candidate_p99_ns": 27208.5,
+    "baseline_p999_ns": 37125,
+    "candidate_p999_ns": 36708,
+    "B_per_op": [
+      0,
+      0
+    ],
+    "allocs_per_op": [
+      0,
+      0
+    ]
+  },
+  "runner_revision_initial": "23019df",
+  "runner_sha256_current": "922cb0f623a3772fe8c0f397f7e0f1299ed181ea968dfbc48d13806cc7405bb3",
+  "text_normalization": "Tabs expanded and trailing whitespace removed. Numeric samples unchanged. Gzip coverage mtime0. Raw dumps, executable binaries and full source archives are excluded.",
+  "scope_limit": "One original snapshot and deterministic generator on a development M1 Max; exploratory tests without multiplicity adjustment are not universal equivalence or tail guarantees."
 }

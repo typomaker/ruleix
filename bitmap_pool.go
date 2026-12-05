@@ -6,6 +6,11 @@ import (
 	"github.com/RoaringBitmap/roaring/v2"
 )
 
+const (
+	nativeBatchFlag uint8 = 1 << iota
+	singleQueryFlag
+)
+
 type bitmapPool struct {
 	pool           sync.Pool
 	rankedPool     sync.Pool
@@ -19,9 +24,11 @@ type bitmapPool struct {
 	rootRuntime    *inspectorRuntime
 	rootObserver   inspectorRuntimeObserver
 	observeRuntime bool
-	nativeBatch    bool
-	singleQuery    bool
+	searchFlags    uint8
 }
+
+func (p *bitmapPool) isNativeBatch() bool { return p.searchFlags&nativeBatchFlag != 0 }
+func (p *bitmapPool) isSingleQuery() bool { return p.searchFlags&singleQueryFlag != 0 }
 
 // Both layouts allocate the context and its mode-specific storage together.
 type plainLocalBitmapPool struct {
@@ -177,8 +184,7 @@ func (p *bitmapPool) rootInspectorObserver(runtime *inspectorRuntime) inspectorR
 	return p.inspectorObserver(runtime)
 }
 func (p *bitmapPool) resetLocal() {
-	p.nativeBatch = false
-	p.singleQuery = false
+	p.searchFlags = 0
 	p.partial = localAllIntersection{}
 	if p.candidateMask != nil {
 		*p.candidateMask = localCandidateMask{}

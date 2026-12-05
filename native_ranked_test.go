@@ -19,7 +19,7 @@ func TestNativeRankedCacheOracle(t *testing.T) {
 				if shape != "AllAlias" || count == 1 {
 					require.True(t, index.native)
 				}
-				context := index.batchContext()
+				context := index.batchContext(0)
 				defer context.close()
 				for i := 0; i < 64; i++ {
 					key := i % 7

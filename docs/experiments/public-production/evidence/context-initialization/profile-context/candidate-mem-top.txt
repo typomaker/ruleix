@@ -1,0 +1,37 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-05 17:35:21 MSK
+Showing nodes accounting for 666763, 99.30% of 671496 total
+Dropped 36 nodes (cum <= 3357)
+Showing top 30 nodes out of 32
+      flat  flat%   sum%        cum   cum%
+    213004 31.72% 31.72%     213004 31.72%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+    163842 24.40% 56.12%     524311 78.08%  github.com/typomaker/ruleix_test.(*productionDumpRange).UnmarshalJSON
+    147465 21.96% 78.08%     147465 21.96%  encoding/json/v2.makeString
+    102980 15.34% 93.42%     627876 93.50%  github.com/typomaker/ruleix_test.readProductionDump
+     32768  4.88% 98.30%      32768  4.88%  github.com/typomaker/ruleix.(*equalitySet).add
+      6554  0.98% 99.27%       6554  0.98%  github.com/RoaringBitmap/roaring/v2.New (inline)
+       150 0.022% 99.30%      32918  4.90%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).add
+         0     0% 99.30%     524896 78.17%  encoding/json.(*Decoder).Decode
+         0     0% 99.30%     360469 53.68%  encoding/json.Unmarshal (inline)
+         0     0% 99.30%     213004 31.72%  encoding/json/internal/jsonwire.AppendUnquote
+         0     0% 99.30%     213004 31.72%  encoding/json/internal/jsonwire.UnquoteMayCopy
+         0     0% 99.30%     524896 78.17%  encoding/json/v2.Unmarshal
+         0     0% 99.30%     524311 78.08%  encoding/json/v2.makeMethodArshaler.func6
+         0     0% 99.30%     360469 53.68%  encoding/json/v2.makeStringArshaler.func2
+         0     0% 99.30%     524896 78.17%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 99.30%     524896 78.17%  encoding/json/v2.unmarshalDecode
+         0     0% 99.30%      40292  6.00%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8]).Build
+         0     0% 99.30%      40253  5.99%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).insert
+         0     0% 99.30%       6554  0.98%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).insert
+         0     0% 99.30%      32918  4.90%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8,go.shape.[16]uint8]).insert
+         0     0% 99.30%       6554  0.98%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).insert (inline)
+         0     0% 99.30%       6554  0.98%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).insertOrdered
+         0     0% 99.30%       6554  0.98%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).insertWithDuplicateCheck
+         0     0% 99.30%       6554  0.98%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).insert
+         0     0% 99.30%      40253  5.99%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8].func1
+         0     0% 99.30%      40292  6.00%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8]
+         0     0% 99.30%      40253  5.99%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8].func1
+         0     0% 99.30%      40292  6.00%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8]
+         0     0% 99.30%     668168 99.50%  github.com/typomaker/ruleix_test.BenchmarkProductionBatch
+         0     0% 99.30%     627876 93.50%  github.com/typomaker/ruleix_test.loadProductionDumpBenchmark
