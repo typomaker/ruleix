@@ -299,7 +299,7 @@ func (r *orderedRule[T, V]) localQueryKeyMatches(v T, key any) bool {
 	return want.ok == present && (!present || r.compare(want.value, value) == 0)
 }
 func (r *orderedRule[T, V]) isCardinalityZero(v T) bool {
-	return r.estimateCardinality(v) == 0
+	return r.isBoundaryCardinalityZero(v)
 }
 func (r *orderedRule[T, V]) search(v T, dst *roaring.Bitmap, pool *bitmapPool) {
 	value := getOptional(r.get, v)

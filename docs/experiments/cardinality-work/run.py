@@ -13,6 +13,9 @@ import time
 
 SUITES = {
     "focused": ("^BenchmarkCardinalityWork$", "500ms"),
+    "ordering": ("^BenchmarkCardinalityNarrowOrder$", "500ms"),
+    "between-review": ("^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$", "1s"),
+    "production-review": ("^BenchmarkProductionShape(LossySearch|Search)$", "1s"),
     "controls": (
         "^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|"
         "AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|"
@@ -33,7 +36,7 @@ def assert_idle():
         if len(fields) != 2:
             continue
         name = Path(fields[1]).name
-        if name == "go" or name.endswith(".test"):
+        if name in {"go", "compile", "link", "asm", "clang", "rustc", "cargo", "docker-buildx"} or name.endswith(".test"):
             busy.append(row.strip())
     if busy:
         raise RuntimeError("Another build/test is active: " + "; ".join(busy))
@@ -73,11 +76,14 @@ def main():
             if target.exists():
                 raise RuntimeError("Refusing to overwrite " + str(target))
             started = time.time()
+            load_start = os.getloadavg()
             print(f"Starting {args.suite} {index} {variant}", flush=True)
             with target.open("w") as stream:
                 subprocess.run(command, env=env, stdout=stream, stderr=subprocess.STDOUT, check=True)
+            assert_idle()
             metadata["runs"].append({"variant": variant, "command": command,
                                       "started": started, "seconds": time.time() - started,
+                                      "loadavg_start": load_start, "loadavg_end": os.getloadavg(),
                                       "output": target.name})
             (args.output / (args.suite + "-metadata.json")).write_text(json.dumps(metadata, indent=2) + "\n")
         print("Finished " + args.suite, flush=True)

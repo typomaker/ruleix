@@ -20,7 +20,7 @@ func TestAllStopsCostlyRankingAfterNarrowEstimate(t *testing.T) {
 					ids = []uint32{1}
 				}
 				probes[i] = &costlyEstimateRule{child: &countingRule{ids: ids}}
-				children[i] = probes[i]
+				children[i] = &auditBoundaryCostlyRule{costlyEstimateRule: probes[i]}
 			}
 			r := &allRule[int]{children: children}
 			r.prepareSearch()
@@ -45,7 +45,7 @@ func TestAllStopsCostlyRankingAfterNarrowCachedBitmap(t *testing.T) {
 		bits:               roaring.BitmapOf(1),
 	}
 	later := &costlyEstimateRule{child: &countingRule{ids: []uint32{1, 2, 3}}}
-	r := &allRule[int]{children: []Rule[int]{first, later}}
+	r := &allRule[int]{children: []Rule[int]{first, &auditBoundaryCostlyRule{costlyEstimateRule: later}}}
 	r.prepareSearch()
 	pool := newLocalBitmapPool(0)
 	var ranked [2]rankedBitmap
@@ -64,6 +64,65 @@ func TestAllKeepsRankingWhenAnotherPositiveBoundCanBeSmaller(t *testing.T) {
 	require.True(t, r.rankChildren(0, newBitmapPool(), ranked[:]))
 	require.Equal(t, 1, ranked[0].childIdx)
 	require.Equal(t, 1, second.estimateCalls)
+}
+
+func TestSingletonPlanningPublicSearchMatchesScan(t *testing.T) {
+	rows := make([][2]int, 128)
+	ids := make([]int, len(rows))
+	for i := range rows {
+		rows[i], ids[i] = [2]int{i, i % 16}, i
+	}
+	var queries [][2]int
+	for _, a := range []int{-1, 0, 1, 7, 8, 127} {
+		for _, b := range []int{-1, 0, 7, 15} {
+			queries = append(queries, [2]int{a, b})
+		}
+	}
+	for _, reversed := range []bool{false, true} {
+		for _, lossy := range []bool{false, true} {
+			t.Run(fmt.Sprintf("reversed=%t/lossy=%t", reversed, lossy), func(t *testing.T) {
+				left := GreaterOrEqual(func(v [2]int) (int, bool) { return v[0], true }, cmp.Compare[int])
+				right := GreaterOrEqual(func(v [2]int) (int, bool) { return v[1], true }, cmp.Compare[int])
+				if reversed {
+					left, right = right, left
+				}
+				schema := All(left, right)
+				if lossy {
+					schema = Lossy(schema, MemoryLimit(1024))
+				}
+				var inspector Inspector
+				index, err := New[[2]int, int](Inspect(&inspector, schema)).Build(Zip(rows, ids))
+				require.NoError(t, err)
+				found := make([][]int, len(queries))
+				index.Search(queries, found)
+				local := index.TestLocal()
+				defer local.Close()
+				for repeat := range 3 {
+					for i, query := range queries {
+						var want []int
+						for id, row := range rows {
+							if query[0] >= row[0] && query[1] >= row[1] {
+								want = append(want, id)
+							}
+						}
+						var single, cached []int
+						ok := index.SearchOne(query, &single)
+						require.Equal(t, len(single) != 0, ok)
+						local.SearchOne(query, &cached)
+						if lossy {
+							require.Subset(t, single, want)
+							require.Subset(t, cached, want)
+							require.Subset(t, found[i], want)
+						} else {
+							require.Equal(t, want, single, "query %v repeat %d", query, repeat)
+							require.Equal(t, want, cached)
+							require.Equal(t, want, found[i])
+						}
+					}
+				}
+			})
+		}
+	}
 }
 
 func TestAllEmptyUnsupportedOperandStopsCandidateChecks(t *testing.T) {
@@ -199,4 +258,38 @@ func BenchmarkCardinalityWork(b *testing.B) {
 			r.releaseRanked(pool, remaining[:])
 		}
 	})
+}
+
+// Latest paired results and run parameters: docs/cardinality-work-audit.md.
+// A later empty operand must remain cheap even after finding a singleton.
+func BenchmarkCardinalityNarrowOrder(b *testing.B) {
+	for _, count := range []int{1, 8, 16} {
+		for _, empty := range []bool{false, true} {
+			b.Run(fmt.Sprintf("Candidates=%d/LaterEmpty=%t", count, empty), func(b *testing.B) {
+				left := GreaterOrEqual(func(v [2]int) (int, bool) { return v[0], true }, cmp.Compare[int])
+				right := GreaterOrEqual(func(v [2]int) (int, bool) { return v[1], true }, cmp.Compare[int])
+				index, err := New[[2]int, int](All(left, right)).Build(func(yield func([2]int, int) bool) {
+					for id := range 4096 {
+						if !yield([2]int{id, id % 16}, id) {
+							return
+						}
+					}
+				})
+				if err != nil {
+					b.Fatal(err)
+				}
+				query := [2]int{count - 1, 15}
+				if empty {
+					query[1] = -1
+				}
+				var found []int
+				b.ReportAllocs()
+				b.ResetTimer()
+				for range b.N {
+					found = found[:0]
+					index.SearchOne(query, &found)
+				}
+			})
+		}
+	}
 }

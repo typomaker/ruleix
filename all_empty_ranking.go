@@ -71,7 +71,12 @@ func (r *allRule[T]) rankChildren(
 						return false
 					}
 					if rankedChildren[i].card == 1 && r.directIDComplete {
-						break
+						if complete, empty := r.checkSingletonTail(v, pool, rankedChildren, i+1); complete {
+							if empty {
+								return false
+							}
+							break
+						}
 					}
 					continue
 				}
@@ -81,11 +86,15 @@ func (r *allRule[T]) rankChildren(
 					return false
 				}
 				rankedChildren[i].card = estimate
-				// Cheap empty proofs have already run for every operand. Once a
-				// single candidate enables direct checks, another positive
-				// estimate cannot reduce the validation batch further.
+				// Preserve cheap boundary/cache empty proofs before skipping
+				// counts that cannot improve a singleton source.
 				if estimate == 1 && r.directIDComplete {
-					break
+					if complete, empty := r.checkSingletonTail(v, pool, rankedChildren, i+1); complete {
+						if empty {
+							return false
+						}
+						break
+					}
 				}
 			} else if checker, ok := child.(cardinalityZeroChecker[T]); ok && checker.isCardinalityZero(v) {
 				return false

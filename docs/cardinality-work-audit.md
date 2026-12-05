@@ -35,10 +35,16 @@ This task does not introduce an unmeasured overlap heuristic.
   again. One hit is recorded, speculative misses stay unrecorded, and no cache
   admission or replacement policy changes.
 - After all cheap empty proofs have run, a costly bound or cached bitmap of
-  exactly one candidate stops subsequent costly ranking when every operand
-  supports direct ID matching. Other positive bounds cannot improve that
-  batch size. Bounds of two through eight keep ranking, so a later singleton
-  can still become the source. Unsupported-rule fallback retains its ranking.
+  exactly one candidate permits replacing later full counts with exact
+  boundary empty checks. This requires direct matching support and a boundary
+  checker for every remaining unknown operand. Ready Local bitmaps are still
+  loaded: a cached empty Between intersection is stronger than its independent
+  endpoint bounds. Unsupported representations keep full ranking, including
+  native cardinality-only caches. Bounds of two through eight keep ranking,
+  so a later singleton can still become the source.
+- Ordered emptiness uses the relevant first/last indexed key, direction,
+  inclusivity and wildcard state. It no longer counts all qualifying postings
+  merely to decide whether there are any. Between composes its two checks.
 - A materialized unsupported operand proving emptiness ends candidate
   validation immediately, clears the destination, and leaves owned operands
   for the caller's existing release operation. It no longer allocates the
@@ -71,8 +77,30 @@ each schema position, cached singleton sources, continued ranking for a
 smaller positive bound, and cleanup after an unsupported empty operand.
 
 `go test ./... -coverprofile=coverage.out` passed, including examples. Root
-statement coverage is 93.1%; changed executable-line coverage is 15/15 (100%).
+statement coverage is 93.2%; changed executable-line coverage is 55/55 (100%).
 Final benchmark, profile, retention, vet and differential results are pending.
+
+## Corrected singleton experiment
+
+The initial candidate `32fc88e` skipped all later costly estimates immediately
+after finding a singleton. An adversarial control reproduced a regression
+against its parent `8f71207`: `Candidates=1/LaterEmpty=true` changed from a
+137.8 ns median to 317.4 ns (+130.3%) across three interleaved samples per
+binary at 500 ms per case. Both remained allocation-free. The positive-tail
+control improved from 434.2 to 324.5 ns. These are exploratory local results;
+background virtualization load made some broader controls noisy.
+
+Separate 2-second CPU and allocation profiles localized the regression:
+`appendNativeRanked` appeared only in the candidate and accounted for 65.8%
+of sampled CPU. It resolved/materialized the candidate source and performed
+direct matching, whereas the parent returned during ranking. Allocations
+remained zero; allocation profiles include normal benchmark/setup overhead.
+
+The correction preserves ready-cache and constant-time boundary empty proofs
+before skipping counts. It does not accept or dismiss the measured regression.
+It also retains full ranking when a representation cannot provide a boundary
+proof. Final paired repeats must verify that the added candidate acquisition
+has disappeared and that the positive-tail improvement survives.
 
 ## Reproducible measurement protocol
 
