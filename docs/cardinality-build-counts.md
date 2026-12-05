@@ -94,3 +94,20 @@ prefix array is allocated. Boundary tests exhaust both directions and strict /
 inclusive edges for all three representations, including out-of-domain values.
 The ordinary bitmap prefix idea requires additional retained metadata; assess
 its storage explicitly before considering an additional index.
+
+`523108e` -> `15952ff` boundary diagnostics: native 105.4 -> 26.62 ns
+(-74.74%), bitmap 1,452.5 -> 1,349 ns (-7.13%), Between miss ranking
+601.55 -> 402.65 ns (-33.06%). No metadata storage is added by this change.
+Small untouched diagnostic differences still need final public controls.
+The immutable short review has an exploratory mixed/5 p99.9 signal (+11.9%)
+with nearly unchanged mean; repeat with one million requests before acceptance.
+
+## Minimum-only ordering experiment
+
+A candidate selects only the minimum narrow source for unobserved one-condition
+native requests, keeping full sorting for other modes. The new public fixture
+has a four-ID equality source, descending broad filters, a late eight-ID filter
+and a native CompareBy operand. Positive and rejecting variants verify that
+Search results remain correct. One-call runs validate fixture routing only;
+comparable latency and profiles are still required. Remaining operand order
+can change rejection work, so minimum-only ordering is not assumed beneficial.

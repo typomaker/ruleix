@@ -62,11 +62,13 @@ func (r *allRule[T]) rankChildren(
 	if cheapBound > allCandidateScanLimit && !r.rankCostlyChildren(v, pool, rankedChildren) {
 		return false
 	}
-	// Filter groups are normally small; insertion sort avoids reflection and a
-	// closure allocation while preserving schema order for equal estimates.
-	for i := 1; i < len(rankedChildren); i++ {
-		for j := i; j > 0 && rankedChildren[j].card < rankedChildren[j-1].card; j-- {
-			rankedChildren[j], rankedChildren[j-1] = rankedChildren[j-1], rankedChildren[j]
+	if !r.selectSingleSource(pool, rankedChildren) {
+		// Filter groups are normally small; insertion sort avoids reflection and a
+		// closure allocation while preserving schema order for equal estimates.
+		for i := 1; i < len(rankedChildren); i++ {
+			for j := i; j > 0 && rankedChildren[j].card < rankedChildren[j-1].card; j-- {
+				rankedChildren[j], rankedChildren[j-1] = rankedChildren[j-1], rankedChildren[j]
+			}
 		}
 	}
 	// A one-condition native scan cannot reuse a plan before its context closes.
