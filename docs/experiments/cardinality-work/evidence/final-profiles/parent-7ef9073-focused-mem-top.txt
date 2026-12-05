@@ -1,0 +1,23 @@
+File: outlined.test
+Type: alloc_objects
+Time: 2026-12-05 06:04:31 MSK
+Showing nodes accounting for 13370176, 98.82% of 13530298 total
+Dropped 34 nodes (cum <= 67651)
+      flat  flat%   sum%        cum   cum%
+  13336847 98.57% 98.57%   13336847 98.57%  github.com/RoaringBitmap/roaring/v2.newRunContainer16Range
+     32768  0.24% 98.81%     110860  0.82%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+       561 0.0041% 98.82%     111421  0.82%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[2]int,go.shape.int].func1
+         0     0% 98.82%   13336847 98.57%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).AddRange
+         0     0% 98.82%   13336847 98.57%  github.com/RoaringBitmap/roaring/v2.rangeOfOnes
+         0     0% 98.82%     193450  1.43%  github.com/typomaker/ruleix.(*Builder[go.shape.[2]int,go.shape.int]).Build
+         0     0% 98.82%     110860  0.82%  github.com/typomaker/ruleix.(*allRule[go.shape.[2]int]).insert
+         0     0% 98.82%     110860  0.82%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insert (inline)
+         0     0% 98.82%     110860  0.82%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertOrdered
+         0     0% 98.82%     110860  0.82%  github.com/typomaker/ruleix.(*orderedRule[go.shape.[2]int,go.shape.int]).insert
+         0     0% 98.82%     193450  1.43%  github.com/typomaker/ruleix.BenchmarkCardinalityWork.func2
+         0     0% 98.82%     111421  0.82%  github.com/typomaker/ruleix.BenchmarkCardinalityWork.func2.3
+         0     0% 98.82%   13336847 98.57%  github.com/typomaker/ruleix.BenchmarkCardinalityWork.func3
+         0     0% 98.82%     193450  1.43%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[2]int,go.shape.int]
+         0     0% 98.82%     193450  1.43%  github.com/typomaker/ruleix.buildIndex[go.shape.[2]int,go.shape.int]
+         0     0% 98.82%   13523032 99.95%  testing.(*B).launch
+         0     0% 98.82%   13530297   100%  testing.(*B).runN

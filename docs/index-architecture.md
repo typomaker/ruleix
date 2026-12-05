@@ -481,7 +481,7 @@ search path нет reflection. Интерфейсы остаются типиз�
 | `eq.go`, `not.go` | Equality и exclusion indexes. |
 | `ordered.go`, `ordered_index.go` | Ordered-операторы, блоковый индекс и маршрутизация. |
 | `between.go`, `compare_by.go` | Составные ordered-представления. |
-| `all.go`, `all_planning.go`, `all_execution.go` | Ядро, планирование/cache и выполнение конъюнкции. |
+| `all.go`, `all_planning.go`, `all_execution.go`, `all_costly_ranking.go`, `cardinality_boundary.go` | Conjunction execution, cached planning, and boundary empty proofs; see the [cardinality audit](cardinality-work-audit.md). |
 | `bitmap_pool.go`, `bitmap_intern.go` | Scratch-пулы, Local-кэши, интернирование и equality-классы. |
 | `lossy.go`, `lossy_policy.go`, `*_streaming.go` | Pressure selector, policy limits и переходы lossy-поколения. |
 | `canonical_value.go`, `ordered_rebuild.go` | Канонизация equality и объединение соседних ordered keys. |

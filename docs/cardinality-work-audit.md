@@ -1,205 +1,203 @@
 # Cardinality planning and redundant search work
 
-## Scope and baseline
+## Outcome and scope
 
-The audit starts at `8f7120744e2eac7c81fc9891939f60dd3738fb60`.
-It covers the shared All planner, native and bitmap candidate execution,
-Local caches, and the public batch API at widths one and 100. Internal
-Index/Local controls also use the existing test-only legacy adapters.
-After initially creating an isolated worktree, the owner requested work in
-the primary checkout. The feature branch is `codex/cardinality-work-audit`;
-pre-existing staged Roaring experiment changes are excluded from this task.
+Baseline production is `8f71207`; final measured production is `78fd967`.
+The shared All planner already uses cheap empty proofs and cardinality ordering.
+The useful changes remove repeated cache probes, unnecessary full counts,
+execution after an empty proof, repeated Between work, and unreusable plans.
+No speculative overlap heuristic is introduced.
 
-## Existing ordering and safeguards
+The audit covers native and bitmap candidate execution, ordered/CompareBy and
+Between rules, Local caches, and public batch widths one and 100. The owner
+requested continuing in the primary checkout after initial worktree setup.
+The dedicated branch is `codex/cardinality-work-audit`. Unrelated staged
+Roaring experiments are excluded from this task's commits.
 
-The fresh All planner already checks immutable postings and cheap estimates
-before expensive ordered bounds, exits on a proven empty operand, and stably
-sorts known bounds. A cheap bound of at most eight avoids expensive estimates.
-Local can reuse an order and refresh it when the leading bound changes or a
-cached child becomes substantially more selective. The bitmap executor can
-reselect subsequent operations by estimated acquisition work and switch to
-direct candidate checks after narrowing.
+## Ordering decisions
 
-Global posting cardinality is an upper bound on survivors, not a measurement
-of overlap with the current candidates. The candidate-validation scoring
-function often ties after selecting the smallest source because the other
-global bounds exceed the remaining candidate count. Such a tie does not prove
-that schema order is optimal, but a smaller global bound cannot establish
-which equally sized or correlated posting rejects more of those candidates.
-Speculative overlap calculations would themselves perform search work.
-This task does not introduce an unmeasured overlap heuristic.
+Fresh All planning checks immutable postings and cheap estimates first,
+returns on proven emptiness, and stably sorts known bounds. A cheap bound of
+at most eight avoids expensive estimates. Local can reuse an order and refresh
+it when the leading bound changes or another cached child is substantially
+more selective. Bitmap execution can reselect subsequent operations by
+estimated acquisition work and switch to direct matching after narrowing.
 
-## Changes under verification
+Posting cardinality bounds survivors; it does not measure overlap with the
+current candidates. After selecting a small source, several remaining global
+bounds can exceed its size and receive the same candidate-validation score.
+Smaller global cardinality alone cannot determine which correlated posting
+will reject more of those candidates. Measuring overlap also performs search
+work, so changing those ties without workload evidence is unwarranted.
 
-- Ordered and CompareBy planning bitmap hits reuse the result of the existing
-  observational cache probe instead of immediately traversing the same cache
-  again. One hit is recorded, speculative misses stay unrecorded, and no cache
-  admission or replacement policy changes.
-- After all cheap empty proofs have run, a costly bound or cached bitmap of
-  exactly one candidate permits replacing later full counts with exact
-  boundary empty checks. This requires direct matching support and a boundary
-  checker for every remaining unknown operand. Ready Local bitmaps are still
-  loaded: a cached empty Between intersection is stronger than its independent
-  endpoint bounds. Unsupported representations keep full ranking, including
-  native cardinality-only caches. Bounds of two through eight keep ranking,
-  so a later singleton can still become the source.
-- Ordered emptiness uses the relevant first/last indexed key, direction,
-  inclusivity and wildcard state. It no longer counts all qualifying postings
-  merely to decide whether there are any. Between composes its two checks.
-- A materialized unsupported operand proving emptiness ends candidate
-  validation immediately, clears the destination, and leaves owned operands
-  for the caller's existing release operation. It no longer allocates the
-  accepted bitmap or tests each candidate against the known empty bitmap.
+The final singleton shortcut preserves the existing empty-first policy:
 
-Index-only planning skips Local bitmap-cache and cardinality-cache probes
-altogether. Local keeps native cardinality-only cache estimates after a
-bitmap miss. There are no new index or Local fields or persistent auxiliary
-structures.
+1. Run cheap bounds and empty proofs as before.
+2. During costly ranking, a bound or cached bitmap of exactly one can end
+   full counting only when every remaining unknown operand supports direct
+   matching and an exact boundary empty check.
+3. Still inspect ready Local bitmaps: an empty cached Between intersection is
+   stronger than its two independent endpoint checks.
+4. Fall back to full ranking for unsupported representations. Bounds two
+   through eight continue looking for a smaller positive source.
 
-## Other apparent duplication
+Ordered empty checks use the relevant first/last indexed key, direction,
+inclusivity and wildcard state. Between combines its endpoint checks. These
+checks avoid counting all qualifying postings merely to establish nonemptiness.
 
-After a bitmap-cache miss, planning may still ask for a cached cardinality.
-These are not interchangeable for every representation: CompareBy can retain
-a native leaf cardinality without owning a cached bitmap. Removing that
-fallback generically would discard useful information and can change source
-selection. A representation-specific combined probe would require separate
-workload evidence; no such experiment is selected here.
+## Removed repeated work
 
-`materializeRankedAfterFirst` supports underestimated custom/internal rules.
-Built-in cardinality bounds are conservative; reaching its fallback requires
-a supposedly small source to materialize more than eight IDs. It is not a
-demonstrated public-search bottleneck. Existing underestimated-rule tests
-remain part of validation.
+Ordered and CompareBy planning reuse the bitmap returned by the observational
+cache probe. They previously traversed the same cache again to record a hit.
+The new path records one hit, keeps speculative misses unrecorded, and
+preserves admission and replacement behavior.
 
-## Verification
+Index planning skips Local bitmap and cardinality cache dispatch entirely.
+Local retains cardinality-only cache estimates after a bitmap miss: CompareBy
+native leaves can know their cardinality without owning a cached bitmap.
+Removing that fallback generically would discard useful planning information.
 
-The new tests fail on the original code for duplicate cache comparisons and
-unnecessary costly estimates. Candidate tests assert one comparison per
-visited cache entry, including overflow entries, missing values, speculative
-miss accounting, and absent Local caches. They exercise singleton bounds at
-each schema position, cached singleton sources, continued ranking for a
-smaller positive bound, and cleanup after an unsupported empty operand.
+An unsupported operand that materializes empty now stops candidate validation
+immediately and clears the destination. The caller still releases owned
+operands. Building the accepted bitmap and testing each candidate against a
+known empty operand no longer occur.
 
-`go test ./... -coverprofile=coverage.out` passed, including examples. Root
-statement coverage is 93.2%; changed executable-line coverage is 89/91 (97.8%).
-All correctness tests and vet passed for the preceding candidate. Final
-benchmark, profile and retained-memory comparisons remain in progress.
+Between reads Local cache keys only when a Local exists. An uncached search
+therefore reads each bound twice rather than three times. A warm Local hit
+uses its already-loaded cache instead of loading and type-checking it again;
+one hit, no miss and no extra admission are preserved.
 
-## Corrected singleton experiment
+A one-condition public native request previously allocated a plan map, plan
+and order, then immediately discarded them when closing its context. Plans
+are now omitted only for native, complete direct matching with a source bound
+of at most eight in that request. Broad and non-native paths retain admission;
+multi-condition requests and long-lived internal Local adapters retain reuse.
+The transient `singleQuery` flag fits existing pool padding and resets on
+recycling. A layout test verifies that the pool does not grow. Index fields
+and retained auxiliary structures are unchanged.
 
-The initial candidate `32fc88e` skipped all later costly estimates immediately
-after finding a singleton. An adversarial control reproduced a regression
-against its parent `8f71207`: `Candidates=1/LaterEmpty=true` changed from a
-137.8 ns median to 317.4 ns (+130.3%) across three interleaved samples per
-binary at 500 ms per case. Both remained allocation-free. The positive-tail
-control improved from 434.2 to 324.5 ns. These are exploratory local results;
-background virtualization load made some broader controls noisy.
+Costly ranking is extracted into a focused helper to keep the cheap path
+compact. This is part of the measured combined correction; no independent
+speedup is attributed solely to outlining the function.
 
-Separate 2-second CPU and allocation profiles localized the regression:
-`appendNativeRanked` appeared only in the candidate and accounted for 65.8%
-of sampled CPU. It resolved/materialized the candidate source and performed
-direct matching, whereas the parent returned during ranking. Allocations
-remained zero; allocation profiles include normal benchmark/setup overhead.
+## Local performance results
 
-The correction preserves ready-cache and constant-time boundary empty proofs
-before skipping counts. It does not accept or dismiss the measured regression.
-It also retains full ranking when a representation cannot provide a boundary
-proof. Final paired repeats must verify that the added candidate acquisition
-has disappeared and that the positive-tail improvement survives.
+Apple M1 Max, macOS 26.6.2 (25G83), Go 1.27.3 darwin/arm64;
+`GOMAXPROCS=1`, `-test.cpu=1`. Values below are medians, baseline to final.
+Focused and ordering cases use three samples per binary at 500 ms per case;
+small native controls use six per binary at one second per case.
 
-## Reproducible measurement protocol
+| Search or planning case | Before | After | Time change | Allocations/op |
+| --- | ---: | ---: | ---: | --- |
+| Ordered planning cache hit | 51.04 ns | 24.08 ns | -52.8% | 0 → 0 |
+| CompareBy planning cache hit | 49.90 ns | 24.12 ns | -51.7% | 0 → 0 |
+| Narrow ordered source | 433.4 ns | 326.7 ns | -24.6% | 0 → 0 |
+| Unsupported empty operand | 203.9 ns | 75.44 ns | -63.0% | 2 → 2 |
+| Singleton, later operand empty | 137.4 ns | 97.29 ns | -29.2% | 0 → 0 |
+| Single native AllEQ | 522.15 ns | 286.1 ns | -45.2% | 4 → 0 |
+| Single native AllAlias | 687.7 ns | 451.6 ns | -34.3% | 4 → 0 |
+| Single native WideAllEQ | 1266.5 ns | 856.4 ns | -32.4% | 4 → 0 |
 
-Environment: Apple M1 Max, Darwin arm64, Go 1.27.3. Measurements use prebuilt
-binaries, `GOMAXPROCS=1`, `-test.cpu=1`, no concurrent builds/tests, and a
-cooperative `/private/tmp/ruleix-benchmark.lock`. The runner also checks for
-other Go/build test processes before every run. Baseline/candidate execution
-order is A/B/B/A/A/B; additional cycles repeat that complete sequence.
+AllEQ/AllAlias bytes fall from 336 to zero, WideAllEQ from 464 to zero.
+The unsupported-empty case retains its existing 32 bytes/two allocations.
+Eight/sixteen-candidate positive controls changed -1.0%/-1.0%; their late-empty
+controls changed -11.8%/-11.2% in the shorter ordering screen.
 
-The baseline binary includes the same timed benchmark bodies added in
-`cardinality_work_test.go` over the baseline production sources. Test-only
-assertions added later do not change those benchmark bodies. Candidate source
-identity and final revisions are recorded with the measurement evidence.
+Long isolated controls did not establish a slowdown in the reviewed cases:
+Between Index +0.07%/-0.63%, warm Between Local -1.73%/-2.16%, Flat +0.99%,
+standalone EQ +0.24%, wide native batches -0.15%/-0.05%, synthetic production
+Lossy Index +1.71%, Lossy Local -0.43%, Exact Index -0.41%, Exact Local +0.45%.
+Exact-cache first/second controls changed -0.05%/+0.15%. Positive values here
+are reported, not silently treated as wins: six-sample exact two-sided rank
+permutation checks did not resolve them at p < 0.05. Flat had p=0.257 and EQ
+p=0.214. These exploratory checks do not prove equivalence or tail latency.
 
-```sh
-go test -c -o /absolute/task-dir/candidate.test
-python3 docs/experiments/cardinality-work/run.py \
-  --baseline /absolute/task-dir/baseline.test \
-  --candidate /absolute/task-dir/candidate.test \
-  --output /absolute/task-dir/evidence --suite focused
-```
+The 156-case native screen showed 8–10% timing spikes in some cases, including
+standalone range paths untouched by the planner. Longer isolated interleaved
+reviews covered RangeWildcard/CompareGTE at eight slots, range batch width100,
+skewed wildcard and 32-slot ranges. Deltas were -0.36%, -0.26%, +0.39%, -0.42%,
+-0.36%, -0.35%, and -0.42%, without a resolved slowdown. Matrix-order effects
+and external workload remain possible explanations; no physical cause such
+as thermal throttling is claimed as proven. Raw screen results are retained.
 
-The runner's other suites are `controls`, `native`, and `memory`. Focused
-controls use 500 ms per case; public-path controls use 200 ms; the full native
-shape/slot/batch/reuse matrix uses 100 ms; retained-memory controls use 64 live
-contexts, holding each until after two GCs. CPU/allocation profiles use the
-focused suite at 500 ms per case with `-test.cpuprofile` and
-`-test.memprofile`, independently for each binary. Timing under profiling is
-not used as a paired latency result.
+Fixed 64-operation `GOGC=off` allocation controls found no allocation-count
+increase in the reviewed native range/wildcard paths. Default-GC short runs
+with 14 versus 15 iterations can produce misleading amortized counts.
 
-## Broad-path mitigation under verification
+Retained Local bytes/context are unchanged at the reported medians: cold
+1,912; warm 93,136; adaptive 111,872; adversarial 2,220,664. Index medians are
+1,322,036 versus 1,322,038 bytes/index (about 34.7 bytes/entry), with overlapping
+samples; the two-byte difference is within GC measurement variation. The
+memory suites hold 64 contexts or eight indexes through two GCs. No retained
+memory regression was established by these local measurements.
 
-Longer A/B/B/A/A/B repeats (two cycles, one second per case) reproduced
-1.8-2.2% slower eight/sixteen-candidate late-empty controls at `c9a7fdc`
-versus its parent `32fc88e`. Paired two-second CPU profiles were collected.
-Assembly inspection showed the `[2]int` All ranking frame growing from
-240 to 256 bytes with a different prologue after adding the boundary helper.
-That layout change is an attribution lead, not proof by itself. The next
-mitigation removes the helper's redundant start-index argument and combines
-zero/singleton guards so ordinary bounds need only one comparison. Paired
-repeats and assembly checks must establish its actual effect.
+## Corrected experiments and evidence
 
-The full native matrix also exposed allocation-count rounding at very small
-adaptive iteration counts (14 versus 15 operations in one case). Fixed
-64-operation controls with GC disabled are required before attributing these
-differences to the candidate. No allocation regression is accepted on this
-basis; paired allocation profiles remain part of the investigation.
+The initial `32fc88e` singleton shortcut skipped later empty proofs.
+`Candidates=1/LaterEmpty=true` regressed from 137.8 to 317.4 ns (+130.3%)
+against `8f71207`. Paired two-second CPU/allocation profiles localized added
+candidate acquisition: `appendNativeRanked` consumed 65.8% of candidate CPU,
+where the baseline returned during ranking. Allocations remained zero.
+`c9a7fdc` preserved cache/boundary empty proofs and removed that extra work.
+Final paired profiles and latency controls verify the corrected behavior.
 
-The compact guard mitigation still left a reproducible roughly 2 ns
-late-empty difference. Review found a cardinality-buffer write before the
-zero exit; it is now deferred until nonzero is known. The same CPU profiles
-also exposed Local-only cache-dispatch work in Index planning. Index-only
-search now skips both bitmap-cache and cardinality-cache probes entirely.
-A focused test proves zero such calls without Local and preserves the
-cardinality-only cache fallback when Local is present. Final comparisons
-will determine whether these corrections remove the measured difference.
+Long interleaved comparisons of `c9a7fdc` with its parent `32fc88e` exposed
+1.8–2.2% broad late-empty differences. Paired CPU profiles and assembly showed
+the All ranking frame growing from 240 to 256 bytes. Layout was an attribution
+lead, not a sufficient causal explanation. `31fb948` reduced helper arguments
+and compacted guards; `a4ce661` also deferred writes until after zero exits and
+removed Local-only dispatch from Index planning. The frame returned to 240
+bytes, and final broad late-empty controls improve over the original baseline.
 
-## Final small-path corrections under verification
+Small warm Between and aliased native differences at `a4ce661` were profiled
+against both the original baseline and immediate parent `31fb948`.
+`7ef9073` outlined costly ranking and removed the repeated Between key/cache
+work. Alias still needed investigation: plan construction followed by context
+teardown was identifiable unnecessary allocation work. `78fd967` removes it
+for eligible one-condition requests. Final paired profiles include `8f71207`,
+immediate parent `7ef9073`, and `78fd967`. The alias profile changes from four
+allocations in the parent to zero in the final candidate. No search regression
+is intentionally accepted, and no experiment is rejected on an unresolved
+layout hypothesis.
 
-Long one-second repeats left the standalone Index Between controls neutral,
-but exposed about 2.7-4.4% in hot Between Local controls and 3.1% for the
-one-slot aliased native conjunction. Separate CPU/allocation profiles cover
-the baseline, immediate parent `31fb948`, and `a4ce661`. The observed search
-allocation counts and retained-memory classes did not change. CPU samples
-include substantial runtime/GC activity; those profiles alone do not prove
-a source-level cause for every small latency difference.
+## Reproduction and limitations
 
-The next correction outlines costly child ranking from the shared ranking
-function, keeping the cheap-only path independent of its larger cold block.
-No estimate or execution decision changes in that move. This tests the hot
-code-footprint hypothesis rather than declaring it established.
+[Runner instructions](experiments/cardinality-work/README.md) describe building
+the old production source with the common timed harness, exact suite patterns,
+durations and profiling commands. All binaries are prebuilt. Measurements run
+sequentially with a cooperative lock, compiler/test-process checks and recorded
+load averages. A/B/B/A/A/B ordering is repeated twice for long controls.
+CPU/allocation profiles run separately from unprofiled latency measurements.
 
-Between search also contained directly identifiable redundant work: it read
-both Local keys even for an uncached search, then recomputed both bounds in
-its bitmap executor. Local search loaded its cache, then called a helper that
-loaded/type-checked that same cache again. The correction delays Local-key
-reads until a Local exists and looks up the entry in the already-loaded cache.
-A getter-count test verifies two reads per uncached bound instead of three;
-a hit-accounting test preserves one hit, no miss and no admission on reuse.
+The lock does not stop unrelated workloads. Background virtualization and
+system activity were observed; they were not terminated. This limits short
+matrix results. No real production dump was available (`RULEIX_PRODUCTION_DUMP`
+was unset); opt-in dump tests were skipped. Synthetic production controls use
+38,098 conditions. Results describe these workloads and this machine, not all
+traffic or server tail latency.
 
-## One-condition plans
+[Evidence](experiments/cardinality-work/evidence/provenance.json) identifies
+production revisions and binary hashes separately from checkout build stamps.
+`evidence/final/` holds final raw runs, all samples, medians and significance
+checks; `final-profiles/` holds baseline/parent/final profiles. Intermediate
+stages and `investigation-profiles/` preserve failed experiments and mitigations.
+No benchmark binaries or unrelated user artifacts are committed. Text trailing
+whitespace is normalized; numeric samples and profile binaries are preserved.
 
-The remaining one-slot aliased native control still used four allocations
-(336 bytes) per call. Profiles and source review identified plan-map, plan
-and order construction followed immediately by context teardown. A one-row
-public request has no next condition that could consume that learned order.
-The selected correction skips remembering a plan for a native, direct-match
-source bounded by eight candidates in such a request. Broad and non-native
-materialization paths preserve their existing admission behavior.
+## Correctness and final checks
 
-`singleQuery` is set by the batch entry point and reset on context recycling.
-It fits the existing padding after `nativeBatch`: a layout test compares the
-old aligned end with the actual pool size. Multi-condition requests and the
-internal long-lived Local adapters continue remembering plans. Focused tests
-cover singleton/eight-candidate scans, broad and non-native admission, normal
-Local reuse, and flag reset. Full tests and vet pass; changed executable-line
-coverage is 89/91 (97.8%), and compatible lint reports zero issues.
+Tests cover singleton position, cached singleton/empty operands, continued
+ranking toward a smaller positive source, boundary directions/inclusivity,
+wildcards, unsupported fallback/cleanup, cache comparisons and observer counts,
+Between getter counts, plan admission, pool padding and flag recycling.
+An independent public Search scan oracle covers exact/identity-Lossy modes,
+repeated IDs, destination prefixes, multiple native shapes and slots1/8/32.
+Existing bounded-Lossy and underestimated-rule differential tests also pass.
+
+Final `go test ./... -coverprofile=coverage-release.out` passes, including
+examples. Root statement coverage is 93.2%; executable changed-line coverage
+against `8f71207` is 89/91 (97.8%). `go vet ./...` passes. Compatible
+`golangci-lint` v2.14.0 reports zero issues using the project configuration;
+the older installed linter and pinned v2.12.2 could not consume Go1.27 tooling
+or export data. No lint configuration was weakened. Detailed logs and gzipped
+coverage are in `evidence/verification/`.

@@ -1,0 +1,63 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkAll/Flat                          	   42129	      5728 ns/op	     992 B/op	      11 allocs/op
+BenchmarkAll/Nested                        	   41937	      5759 ns/op	     992 B/op	      11 allocs/op
+BenchmarkLocalAllCardinalityReuse          	 2274970	       105.4 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllCardinalityOrder/ExpensiveBeforeEmpty         	 8405948	        28.57 ns/op	       0 B/op	       0 allocs/op
+BenchmarkAllCardinalityOrder/ExpensiveBeforeNarrow        	    8620	     32358 ns/op	   19593 B/op	      11 allocs/op
+BenchmarkAllSkewedEquality/ManyKeysSelective              	  272637	       941.6 ns/op	     232 B/op	       2 allocs/op
+BenchmarkAllSkewedEquality/FewKeysSelective               	 1000000	       226.0 ns/op	      32 B/op	       2 allocs/op
+BenchmarkAllWithExclusions/Candidates10/Index             	   69162	      3458 ns/op	    3224 B/op	       8 allocs/op
+BenchmarkAllWithExclusions/Candidates10/Local             	   74206	      3333 ns/op	    3144 B/op	       4 allocs/op
+BenchmarkAllWithExclusions/Candidates100/Index            	   65521	      3634 ns/op	    3328 B/op	       4 allocs/op
+BenchmarkAllWithExclusions/Candidates100/Local            	   67320	      3723 ns/op	    3328 B/op	       4 allocs/op
+BenchmarkOrdered/GTE/Start                                	 1871812	       128.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOrdered/GTE/Middle                               	    2023	    116339 ns/op	   40890 B/op	      11 allocs/op
+BenchmarkOrdered/GTE/End                                  	    1662	    147255 ns/op	   41306 B/op	      11 allocs/op
+BenchmarkOrdered/LTE/Start                                	    1591	    147200 ns/op	   40890 B/op	      11 allocs/op
+BenchmarkOrdered/LTE/Middle                               	    1975	    115177 ns/op	   40890 B/op	      11 allocs/op
+BenchmarkOrdered/LTE/End                                  	 1944001	       124.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOrdered/CompareBy/Start                          	 1856091	       128.5 ns/op	       0 B/op	       0 allocs/op
+BenchmarkOrdered/CompareBy/Middle                         	    5047	     47840 ns/op	   31929 B/op	       8 allocs/op
+BenchmarkOrdered/CompareBy/End                            	    2985	     73987 ns/op	   26425 B/op	       8 allocs/op
+BenchmarkLocalOrderedReuse/Repeat/Index                   	    2056	    113858 ns/op	   40960 B/op	      12 allocs/op
+BenchmarkLocalOrderedReuse/Repeat/Local                   	    2122	    112885 ns/op	   40958 B/op	      12 allocs/op
+BenchmarkLocalOrderedReuse/Alternate/Index                	    2182	    110817 ns/op	   40957 B/op	      12 allocs/op
+BenchmarkLocalOrderedReuse/Alternate/Local                	    2136	    115083 ns/op	   40958 B/op	      12 allocs/op
+BenchmarkLocalOrderedReuse/Cycle3/Index                   	    2160	    114650 ns/op	   40957 B/op	      12 allocs/op
+BenchmarkLocalOrderedReuse/Cycle3/Local                   	    2168	    113950 ns/op	   40957 B/op	      12 allocs/op
+BenchmarkLocalOrderedReuse/Cycle4/Index                   	    2181	    113827 ns/op	   40957 B/op	      12 allocs/op
+BenchmarkLocalOrderedReuse/Cycle4/Local                   	    2106	    114810 ns/op	   40959 B/op	      12 allocs/op
+BenchmarkLocalOrderedReuse/HotWithInterlopers/Index       	    2138	    113996 ns/op	   40958 B/op	      12 allocs/op
+BenchmarkLocalOrderedReuse/HotWithInterlopers/Local       	    2198	    113871 ns/op	   40956 B/op	      12 allocs/op
+BenchmarkLocalOrderedReuse/WorkingSet1024/Index           	   56863	      4255 ns/op	    2137 B/op	       4 allocs/op
+BenchmarkLocalOrderedReuse/WorkingSet1024/Local           	   57513	      4358 ns/op	    2142 B/op	       4 allocs/op
+BenchmarkLocalCompareByReuse/Repeat/Index                 	    4956	     48823 ns/op	   31963 B/op	       9 allocs/op
+BenchmarkLocalCompareByReuse/Repeat/Local                 	    5259	     47503 ns/op	   31962 B/op	       9 allocs/op
+BenchmarkLocalCompareByReuse/Alternate/Index              	    5091	     47401 ns/op	   31963 B/op	       9 allocs/op
+BenchmarkLocalCompareByReuse/Alternate/Local              	    5284	     48276 ns/op	   31962 B/op	       9 allocs/op
+BenchmarkLocalCompareByReuse/HotWithInterlopers/Index     	    4898	     47889 ns/op	   31964 B/op	       9 allocs/op
+BenchmarkLocalCompareByReuse/HotWithInterlopers/Local     	    5244	     47881 ns/op	   31962 B/op	       9 allocs/op
+BenchmarkLocalCompareByReuse/WorkingSet1024/Index         	   67066	      3583 ns/op	    1986 B/op	       3 allocs/op
+BenchmarkLocalCompareByReuse/WorkingSet1024/Local         	   66325	      3704 ns/op	    1987 B/op	       3 allocs/op
+BenchmarkLocalBetweenReuse/Repeat/Index                   	   83323	      2836 ns/op	    8266 B/op	       5 allocs/op
+BenchmarkLocalBetweenReuse/Repeat/Local                   	 3809178	        64.15 ns/op	      16 B/op	       1 allocs/op
+BenchmarkLocalBetweenReuse/Alternate/Index                	   79723	      2908 ns/op	    8266 B/op	       5 allocs/op
+BenchmarkLocalBetweenReuse/Alternate/Local                	 3408609	        70.98 ns/op	      16 B/op	       1 allocs/op
+BenchmarkLocalBetweenReuse/Cycle3/Index                   	   85264	      2953 ns/op	    8266 B/op	       5 allocs/op
+BenchmarkLocalBetweenReuse/Cycle3/Local                   	 3254641	        75.42 ns/op	      16 B/op	       1 allocs/op
+BenchmarkLocalBetweenReuse/Cycle4/Index                   	   83313	      2901 ns/op	    8266 B/op	       5 allocs/op
+BenchmarkLocalBetweenReuse/Cycle4/Local                   	 3141744	        76.77 ns/op	      16 B/op	       1 allocs/op
+BenchmarkLocalBetweenReuse/HotWithInterlopers/Index       	   88101	      2805 ns/op	    8266 B/op	       5 allocs/op
+BenchmarkLocalBetweenReuse/HotWithInterlopers/Local       	 3269238	        74.64 ns/op	      16 B/op	       1 allocs/op
+BenchmarkLocalBetweenReuse/WorkingSet1024/Index           	   78169	      2923 ns/op	    8266 B/op	       5 allocs/op
+BenchmarkLocalBetweenReuse/WorkingSet1024/Local           	 1808389	       127.1 ns/op	      20 B/op	       1 allocs/op
+BenchmarkProductionShapeSearch/Index                      	    7654	     31085 ns/op	   40805 B/op	      28 allocs/op
+BenchmarkProductionShapeSearch/Local                      	  923372	       229.3 ns/op	       0 B/op	       0 allocs/op
+BenchmarkProductionShapeLossySearch/Index                 	    8455	     32656 ns/op	    320895 budget-bytes	      1122 candidates/op	   70672 B/op	      24 allocs/op
+BenchmarkProductionShapeLossySearch/Local                 	  484538	       481.4 ns/op	    320895 budget-bytes	       358.0 candidates/op	       0 B/op	       0 allocs/op
+BenchmarkProductionShapeExactCacheEntryHit/FirstEntry     	 1000000	       200.1 ns/op	       0 B/op	       0 allocs/op
+BenchmarkProductionShapeExactCacheEntryHit/SecondEntry    	 1200672	       200.4 ns/op	       0 B/op	       0 allocs/op
+PASS

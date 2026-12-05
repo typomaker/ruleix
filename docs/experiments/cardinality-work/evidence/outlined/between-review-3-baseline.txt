@@ -1,0 +1,9 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkLocalBetweenReuse/Repeat/Index         	  434434	      2744 ns/op	    8266 B/op	       5 allocs/op
+BenchmarkLocalBetweenReuse/Repeat/Local         	18621504	        64.49 ns/op	      16 B/op	       1 allocs/op
+BenchmarkLocalBetweenReuse/Cycle3/Index         	  435681	      2813 ns/op	    8266 B/op	       5 allocs/op
+BenchmarkLocalBetweenReuse/Cycle3/Local         	16099800	        74.09 ns/op	      16 B/op	       1 allocs/op
+PASS

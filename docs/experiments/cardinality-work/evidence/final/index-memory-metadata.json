@@ -1,0 +1,156 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "78fd9672685f6a1d757f79dc1f1487564acfc335",
+  "suite": "index-memory",
+  "GOMAXPROCS": 1,
+  "GOGC": "default",
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkProductionShapeRetainedMemory$",
+        "-test.benchtime=8x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438174.303232,
+      "seconds": 0.4942500591278076,
+      "loadavg_start": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "loadavg_end": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "output": "index-memory-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkProductionShapeRetainedMemory$",
+        "-test.benchtime=8x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438174.844138,
+      "seconds": 0.5062870979309082,
+      "loadavg_start": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "loadavg_end": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "output": "index-memory-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkProductionShapeRetainedMemory$",
+        "-test.benchtime=8x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438175.3961139,
+      "seconds": 0.5099761486053467,
+      "loadavg_start": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "loadavg_end": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "output": "index-memory-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkProductionShapeRetainedMemory$",
+        "-test.benchtime=8x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438175.954199,
+      "seconds": 0.49993181228637695,
+      "loadavg_start": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "loadavg_end": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "output": "index-memory-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkProductionShapeRetainedMemory$",
+        "-test.benchtime=8x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438176.500022,
+      "seconds": 0.4994220733642578,
+      "loadavg_start": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "loadavg_end": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "output": "index-memory-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkProductionShapeRetainedMemory$",
+        "-test.benchtime=8x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438177.0463748,
+      "seconds": 0.5088982582092285,
+      "loadavg_start": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "loadavg_end": [
+        8.48583984375,
+        8.55126953125,
+        8.478515625
+      ],
+      "output": "index-memory-5-candidate.txt"
+    }
+  ]
+}

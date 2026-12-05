@@ -47,3 +47,50 @@ func TestSingleQueryFlagUsesExistingPoolPadding(t *testing.T) {
 	require.Equal(t, oldSize, unsafe.Sizeof(bitmapPool{}))
 	require.Less(t, unsafe.Offsetof(bitmapPool{}.singleQuery), oldSize)
 }
+
+func TestSingleNativeConditionMatchesIndependentScan(t *testing.T) {
+	for _, shape := range []string{"AllEQ", "AllAlias", "AllNative", "WideAllEQ"} {
+		for _, slots := range []int{1, 8, 32} {
+			for _, lossy := range []bool{false, true} {
+				name := fmt.Sprintf("%s/slots=%d/lossy=%t", shape, slots, lossy)
+				t.Run(name, func(t *testing.T) { checkSingleNativeCondition(t, shape, slots, lossy) })
+			}
+		}
+	}
+}
+
+func checkSingleNativeCondition(t *testing.T, shape string, slots int, lossy bool) {
+	t.Helper()
+	rows, ids := nativeConsumerData(shape, slots)
+	extra := nativeConsumerFixture{a: 511, b: 512, group: 0, op: OperatorEQ}
+	rows, ids = append(rows, extra, extra), append(ids, 0, 0)
+	schema := nativeConsumerSchema(shape)
+	if lossy {
+		// Identity-lossy coverage; pressure differentials have separate fixtures.
+		schema = Lossy(schema, MemoryLimit(4<<20))
+	}
+	index, err := New[nativeConsumerFixture, int](schema).Build(Zip(rows, ids))
+	require.NoError(t, err)
+	// The repeated ID can push larger leaves beyond the native source bound.
+	// The one-slot fixtures must still exercise the selected fast path.
+	if !lossy && slots == 1 {
+		require.True(t, index.native)
+	}
+	for _, key := range []int{-1, 0, 1, 511, 1024} {
+		query := nativeConsumerFixture{a: key, b: (key + 1) % 1024, group: key % 7}
+		want := nativeConsumerWant(shape, rows, ids, query)
+		var reference []int
+		index.SearchOne(query, &reference)
+		for range 2 {
+			found := [][]int{{-42}}
+			changed := index.Search([]nativeConsumerFixture{query}, found)
+			require.Equal(t, len(reference) != 0, changed)
+			require.Equal(t, append([]int{-42}, reference...), found[0])
+			if lossy {
+				require.Subset(t, found[0][1:], want)
+			} else {
+				require.Equal(t, append([]int{-42}, want...), found[0])
+			}
+		}
+	}
+}

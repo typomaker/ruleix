@@ -1,0 +1,156 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "78fd9672685f6a1d757f79dc1f1487564acfc335",
+  "suite": "controls",
+  "GOMAXPROCS": 1,
+  "GOGC": "default",
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437820.049418,
+      "seconds": 16.796361923217773,
+      "loadavg_start": [
+        7.05224609375,
+        7.90185546875,
+        8.31640625
+      ],
+      "loadavg_end": [
+        7.13134765625,
+        7.8740234375,
+        8.298828125
+      ],
+      "output": "controls-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437836.8962638,
+      "seconds": 16.677306175231934,
+      "loadavg_start": [
+        7.13134765625,
+        7.8740234375,
+        8.298828125
+      ],
+      "loadavg_end": [
+        7.5986328125,
+        7.93017578125,
+        8.30859375
+      ],
+      "output": "controls-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437853.6196961,
+      "seconds": 16.661409854888916,
+      "loadavg_start": [
+        7.5986328125,
+        7.93017578125,
+        8.30859375
+      ],
+      "loadavg_end": [
+        7.46435546875,
+        7.8837890625,
+        8.28515625
+      ],
+      "output": "controls-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437870.327318,
+      "seconds": 16.834739923477173,
+      "loadavg_start": [
+        7.46435546875,
+        7.8837890625,
+        8.28515625
+      ],
+      "loadavg_end": [
+        7.513671875,
+        7.87255859375,
+        8.2734375
+      ],
+      "output": "controls-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437887.206843,
+      "seconds": 16.832176208496094,
+      "loadavg_start": [
+        7.513671875,
+        7.87255859375,
+        8.2734375
+      ],
+      "loadavg_end": [
+        8.6640625,
+        8.12060546875,
+        8.3525390625
+      ],
+      "output": "controls-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437904.085118,
+      "seconds": 16.540576934814453,
+      "loadavg_start": [
+        8.6640625,
+        8.12060546875,
+        8.3525390625
+      ],
+      "loadavg_end": [
+        7.99365234375,
+        7.9990234375,
+        8.3046875
+      ],
+      "output": "controls-5-candidate.txt"
+    }
+  ]
+}

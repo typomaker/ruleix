@@ -1,0 +1,95 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/candidate.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "32fc88e68af3eb09063dfe66a08f884f15f0beb4",
+  "suite": "controls",
+  "GOMAXPROCS": 1,
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433733.402808,
+      "seconds": 16.798392295837402,
+      "output": "controls-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433750.247044,
+      "seconds": 16.49268102645874,
+      "output": "controls-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433766.788214,
+      "seconds": 16.870024919509888,
+      "output": "controls-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433783.7092102,
+      "seconds": 17.36116886138916,
+      "output": "controls-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433801.1294951,
+      "seconds": 17.12582278251648,
+      "output": "controls-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|LocalCompareByReuse|LocalBetweenReuse|ProductionShapeSearch|ProductionShapeLossySearch|ProductionShapeExactCacheEntryHit)$",
+        "-test.benchtime=200ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433818.3044732,
+      "seconds": 16.5861918926239,
+      "output": "controls-5-candidate.txt"
+    }
+  ]
+}

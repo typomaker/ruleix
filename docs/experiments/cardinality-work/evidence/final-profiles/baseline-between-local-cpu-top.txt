@@ -1,0 +1,36 @@
+File: baseline-expanded.test
+Type: cpu
+Time: 2026-12-05 06:04:25 MSK
+Duration: 2.69s, Total samples = 2.32s (86.16%)
+Showing nodes accounting for 2.20s, 94.83% of 2.32s total
+Dropped 49 nodes (cum <= 0.01s)
+      flat  flat%   sum%        cum   cum%
+     1.80s 77.59% 77.59%      1.80s 77.59%  runtime.kevent
+     0.25s 10.78% 88.36%      0.25s 10.78%  runtime.madvise
+     0.02s  0.86% 89.22%      0.03s  1.29%  gcWriteBarrier
+     0.02s  0.86% 90.09%      0.02s  0.86%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).appendContainer (inline)
+     0.02s  0.86% 90.95%      0.05s  2.16%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).appendCopyMany (inline)
+     0.02s  0.86% 91.81%      0.04s  1.72%  runtime.mallocgcSmallNoScanSlowPath
+     0.02s  0.86% 92.67%      0.06s  2.59%  sync.(*Pool).Put
+     0.01s  0.43% 93.10%      0.03s  1.29%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).appendCopy
+     0.01s  0.43% 93.53%      0.19s  8.19%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.from *int; github.com/typomaker/ruleix_test.until *int },go.shape.int]).search
+     0.01s  0.43% 93.97%      0.08s  3.45%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.from *int; github.com/typomaker/ruleix_test.until *int },go.shape.int]).search
+     0.01s  0.43% 94.40%      0.03s  1.29%  github.com/typomaker/ruleix.appendBitmapValues[go.shape.int]
+     0.01s  0.43% 94.83%      0.02s  0.86%  runtime.tryDeferToSpanScan
+         0     0% 94.83%      0.05s  2.16%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0% 94.83%      0.06s  2.59%  github.com/typomaker/ruleix.(*bitmapPool).put
+         0     0% 94.83%      0.19s  8.19%  github.com/typomaker/ruleix.(*localContext[go.shape.struct { github.com/typomaker/ruleix_test.from *int; github.com/typomaker/ruleix_test.until *int },go.shape.int]).SearchOne
+         0     0% 94.83%      0.24s 10.34%  github.com/typomaker/ruleix_test.BenchmarkLocalBetweenReuse.func10
+         0     0% 94.83%      0.27s 11.64%  runtime.(*mheap).alloc.func1
+         0     0% 94.83%      0.27s 11.64%  runtime.(*mheap).allocSpan
+         0     0% 94.83%      0.02s  0.86%  runtime.(*mheap).initSpan
+         0     0% 94.83%      0.90s 38.79%  runtime.gcMarkTermination.func3
+         0     0% 94.83%      0.90s 38.79%  runtime.gcStart.func4
+         0     0% 94.83%      0.05s  2.16%  runtime.mallocgcSmallNoScanSC2
+         0     0% 94.83%      1.80s 77.59%  runtime.netpoll
+         0     0% 94.83%      1.80s 77.59%  runtime.startTheWorldWithSema
+         0     0% 94.83%      0.25s 10.78%  runtime.sysUsed (inline)
+         0     0% 94.83%      0.25s 10.78%  runtime.sysUsedOS (inline)
+         0     0% 94.83%      2.10s 90.52%  runtime.systemstack
+         0     0% 94.83%      0.24s 10.34%  testing.(*B).launch
+         0     0% 94.83%      0.24s 10.34%  testing.(*B).runN

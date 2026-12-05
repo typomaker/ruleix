@@ -204,7 +204,10 @@ func TestPlanningCacheHitVisitsEachEntryOnce(t *testing.T) {
 
 var auditBitmapSink *roaring.Bitmap
 
-// Latest paired results and exact run parameters: docs/cardinality-work-audit.md.
+// M1 Max, Go 1.27.3, GOMAXPROCS=1, 500ms x3 interleaved, 8f71207/78fd967:
+// Ordered/CompareBy cache hits 51.04/49.90 -> 24.08/24.12 ns; narrow 433.4 -> 326.7 ns.
+// Empty unsupported operand: 203.9 -> 75.44 ns, unchanged 32 B and 2 allocs/op.
+// Exact run parameters and paired profiles: docs/cardinality-work-audit.md.
 // These controls separate repeated cache traversal from candidate materialization.
 func BenchmarkCardinalityWork(b *testing.B) {
 	for _, kind := range []string{"Ordered", "CompareBy"} {
@@ -265,7 +268,9 @@ func BenchmarkCardinalityWork(b *testing.B) {
 	})
 }
 
-// Latest paired results and run parameters: docs/cardinality-work-audit.md.
+// M1 Max, Go 1.27.3, GOMAXPROCS=1, 500ms x3 interleaved, 8f71207/78fd967:
+// Singleton positive/late-empty: 433.1/137.4 -> 332.0/97.29 ns, zero allocations.
+// Full controls and run parameters: docs/cardinality-work-audit.md.
 // A later empty operand must remain cheap even after finding a singleton.
 func BenchmarkCardinalityNarrowOrder(b *testing.B) {
 	for _, count := range []int{1, 8, 16} {

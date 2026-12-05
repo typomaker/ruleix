@@ -1,0 +1,38 @@
+File: baseline-expanded.test
+Type: cpu
+Time: 2026-12-05 06:04:18 MSK
+Duration: 3.21s, Total samples = 2.90s (90.23%)
+Showing nodes accounting for 2.74s, 94.48% of 2.90s total
+Dropped 43 nodes (cum <= 0.01s)
+Showing top 30 nodes out of 66
+      flat  flat%   sum%        cum   cum%
+     2.24s 77.24% 77.24%      2.24s 77.24%  runtime.kevent
+     0.14s  4.83% 82.07%      0.14s  4.83%  runtime.madvise
+     0.04s  1.38% 83.45%      0.04s  1.38%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).searchBlock
+     0.03s  1.03% 84.48%      0.07s  2.41%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).nativeCandidate
+     0.03s  1.03% 85.52%      0.04s  1.38%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).nativeEqualityCardinality
+     0.02s  0.69% 86.21%      0.04s  1.38%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.02s  0.69% 86.90%      0.02s  0.69%  github.com/typomaker/ruleix.cachedCardinality[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]
+     0.02s  0.69% 87.59%      0.07s  2.41%  github.com/typomaker/ruleix.nativeRankedSlots[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]
+     0.02s  0.69% 88.28%      0.02s  0.69%  internal/chacha8rand.block
+     0.02s  0.69% 88.97%      0.02s  0.69%  runtime.bgscavenge
+     0.02s  0.69% 89.66%      0.02s  0.69%  runtime.bulkBarrierPreWrite
+     0.02s  0.69% 90.34%      0.03s  1.03%  runtime.getitab
+     0.02s  0.69% 91.03%      0.04s  1.38%  sync.(*Pool).Get
+     0.02s  0.69% 91.72%      0.02s  0.69%  sync.(*Pool).pin
+     0.01s  0.34% 92.07%      0.20s  6.90%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).rankChildren
+     0.01s  0.34% 92.41%      0.11s  3.79%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).cachedNativeCandidate
+     0.01s  0.34% 92.76%      0.02s  0.69%  github.com/typomaker/ruleix.(*nativeLeafCache[go.shape.int]).reset
+     0.01s  0.34% 93.10%      0.36s 12.41%  github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]
+     0.01s  0.34% 93.45%      0.05s  1.72%  internal/runtime/maps.newarray
+     0.01s  0.34% 93.79%      0.06s  2.07%  runtime.mallocgc
+     0.01s  0.34% 94.14%      0.02s  0.69%  runtime.scanObject
+     0.01s  0.34% 94.48%      0.02s  0.69%  runtime/pprof.profileWriter
+         0     0% 94.48%      0.43s 14.83%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).Search
+         0     0% 94.48%      0.36s 12.41%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).search
+         0     0% 94.48%      0.43s 14.83%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).searchBatch
+         0     0% 94.48%      0.36s 12.41%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).searchNative
+         0     0% 94.48%      0.10s  3.45%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).rememberLocalPlan
+         0     0% 94.48%      0.06s  2.07%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+         0     0% 94.48%      0.11s  3.79%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).cachedSmallPosting
+         0     0% 94.48%      0.04s  1.38%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).estimateCardinality

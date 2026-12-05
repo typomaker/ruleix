@@ -3,10 +3,10 @@ package ruleix
 import "github.com/RoaringBitmap/roaring/v2"
 
 // close releases cached search results and returns the internal context to the
-// originating Index for reuse. Empty per-node cache structures and learned All
-// child orders remain with that recyclable context, while all query and result
-// state is reset so its next context lifetime starts cold. A closed
-// context must not be used again. Repeated calls to close are safe.
+// originating Index for reuse. Empty per-node cache structures remain with that
+// recyclable context. All plans and query/result state are reset, so its next
+// context lifetime starts cold. A closed context must not be used again.
+// Repeated calls to close are safe.
 func (local *localContext[C, ID]) close() {
 	if local == nil || local.closed || local.index == nil {
 		return

@@ -1,0 +1,156 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/validated.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "a4ce66137d45a86d187a8a047781f1dcffadca40",
+  "suite": "native-allocation-review",
+  "GOMAXPROCS": 1,
+  "GOGC": "off",
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(AllRange|CompareGTE)$/Slots=(8|32)$/Batch=100$/Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796435768.0971851,
+      "seconds": 1.693734884262085,
+      "loadavg_start": [
+        7.55029296875,
+        7.74267578125,
+        8.04345703125
+      ],
+      "loadavg_end": [
+        7.55029296875,
+        7.74267578125,
+        8.04345703125
+      ],
+      "output": "native-allocation-review-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/validated.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(AllRange|CompareGTE)$/Slots=(8|32)$/Batch=100$/Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796435769.837131,
+      "seconds": 1.6892809867858887,
+      "loadavg_start": [
+        7.55029296875,
+        7.74267578125,
+        8.04345703125
+      ],
+      "loadavg_end": [
+        7.505859375,
+        7.72998046875,
+        8.037109375
+      ],
+      "output": "native-allocation-review-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/validated.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(AllRange|CompareGTE)$/Slots=(8|32)$/Batch=100$/Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796435771.571425,
+      "seconds": 1.6898818016052246,
+      "loadavg_start": [
+        7.505859375,
+        7.72998046875,
+        8.037109375
+      ],
+      "loadavg_end": [
+        7.505859375,
+        7.72998046875,
+        8.037109375
+      ],
+      "output": "native-allocation-review-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(AllRange|CompareGTE)$/Slots=(8|32)$/Batch=100$/Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796435773.3069172,
+      "seconds": 1.6958718299865723,
+      "loadavg_start": [
+        7.505859375,
+        7.72998046875,
+        8.037109375
+      ],
+      "loadavg_end": [
+        7.505859375,
+        7.72998046875,
+        8.037109375
+      ],
+      "output": "native-allocation-review-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(AllRange|CompareGTE)$/Slots=(8|32)$/Batch=100$/Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796435775.048728,
+      "seconds": 1.6934969425201416,
+      "loadavg_start": [
+        7.505859375,
+        7.72998046875,
+        8.037109375
+      ],
+      "loadavg_end": [
+        8.10595703125,
+        7.8505859375,
+        8.07763671875
+      ],
+      "output": "native-allocation-review-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/validated.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(AllRange|CompareGTE)$/Slots=(8|32)$/Batch=100$/Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796435776.787984,
+      "seconds": 1.6949090957641602,
+      "loadavg_start": [
+        8.10595703125,
+        7.8505859375,
+        8.07763671875
+      ],
+      "loadavg_end": [
+        8.10595703125,
+        7.8505859375,
+        8.07763671875
+      ],
+      "output": "native-allocation-review-5-candidate.txt"
+    }
+  ]
+}

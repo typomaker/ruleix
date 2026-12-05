@@ -196,3 +196,19 @@ but the partial-group p99.9 difference was not localized conclusively. The
 experiment remains unselected; no new value-reuse code is shipped. This is not
 a conclusive rejection of all implementations of that idea. Frozen candidates,
 paired profiles and the failed mitigations remain available for investigation.
+
+## Cardinality planning and repeated work (2026-12-05)
+
+The [cardinality audit](cardinality-work-audit.md) records reuse of cache
+probe results, immediate empty-operand termination, and singleton planning
+with preserved cache/boundary empty proofs. The initial singleton shortcut
+regressed late-empty searches and was corrected after paired CPU profiles
+localized unnecessary candidate acquisition. Global cardinality alone does
+not establish conditional overlap; no speculative overlap heuristic is added.
+
+The final candidate also reuses loaded Between caches and skips plans that
+cannot be reused by an eligible one-condition native request. Local padding
+absorbs the transient flag; retained-memory controls remain neutral. Single
+native conjunction controls improve 32–45% and fall from four allocations to
+zero. Long isolated reviews do not establish search regressions; short matrix
+noise and unavailable real production dumps remain explicit limitations.

@@ -1,0 +1,156 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "78fd9672685f6a1d757f79dc1f1487564acfc335",
+  "suite": "native",
+  "GOMAXPROCS": 1,
+  "GOGC": "default",
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$",
+        "-test.benchtime=100ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437920.95536,
+      "seconds": 21.46815013885498,
+      "loadavg_start": [
+        7.99365234375,
+        7.9990234375,
+        8.3046875
+      ],
+      "loadavg_end": [
+        7.4501953125,
+        7.86962890625,
+        8.25
+      ],
+      "output": "native-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$",
+        "-test.benchtime=100ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437942.4722419,
+      "seconds": 21.39515209197998,
+      "loadavg_start": [
+        7.4501953125,
+        7.86962890625,
+        8.25
+      ],
+      "loadavg_end": [
+        7.75244140625,
+        7.89697265625,
+        8.24853515625
+      ],
+      "output": "native-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$",
+        "-test.benchtime=100ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437963.9142342,
+      "seconds": 21.316556692123413,
+      "loadavg_start": [
+        7.75244140625,
+        7.89697265625,
+        8.24853515625
+      ],
+      "loadavg_end": [
+        9.00439453125,
+        8.1640625,
+        8.3349609375
+      ],
+      "output": "native-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$",
+        "-test.benchtime=100ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437985.2769768,
+      "seconds": 21.571343183517456,
+      "loadavg_start": [
+        9.00439453125,
+        8.1640625,
+        8.3349609375
+      ],
+      "loadavg_end": [
+        9.943359375,
+        8.4287109375,
+        8.4248046875
+      ],
+      "output": "native-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$",
+        "-test.benchtime=100ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438006.893444,
+      "seconds": 21.42270278930664,
+      "loadavg_start": [
+        9.943359375,
+        8.4287109375,
+        8.4248046875
+      ],
+      "loadavg_end": [
+        9.046875,
+        8.34375,
+        8.39404296875
+      ],
+      "output": "native-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$",
+        "-test.benchtime=100ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438028.362491,
+      "seconds": 21.67100715637207,
+      "loadavg_start": [
+        9.046875,
+        8.34375,
+        8.39404296875
+      ],
+      "loadavg_end": [
+        8.54833984375,
+        8.28564453125,
+        8.37255859375
+      ],
+      "output": "native-5-candidate.txt"
+    }
+  ]
+}

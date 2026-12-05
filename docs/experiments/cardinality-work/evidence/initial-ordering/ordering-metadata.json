@@ -1,0 +1,95 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "32fc88e68af3eb09063dfe66a08f884f15f0beb4",
+  "suite": "ordering",
+  "GOMAXPROCS": 1,
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433970.444611,
+      "seconds": 6.767214775085449,
+      "output": "ordering-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433977.26226,
+      "seconds": 4.732038259506226,
+      "output": "ordering-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433982.040119,
+      "seconds": 4.707635164260864,
+      "output": "ordering-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433986.7942982,
+      "seconds": 4.639396905899048,
+      "output": "ordering-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433991.481341,
+      "seconds": 4.663667917251587,
+      "output": "ordering-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796433996.194874,
+      "seconds": 4.718902826309204,
+      "output": "ordering-5-candidate.txt"
+    }
+  ]
+}

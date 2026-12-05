@@ -1,0 +1,9 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionShapeLocalRetainedMemory/Cold         	      64	       402.3 ns/op	      1912 retained-B/local
+BenchmarkProductionShapeLocalRetainedMemory/Warm         	      64	    286245 ns/op	     93136 retained-B/local
+BenchmarkProductionShapeLocalRetainedMemory/Adaptive     	      64	    461393 ns/op	    111872 retained-B/local
+BenchmarkProductionShapeLocalRetainedMemory/Adversarial  	      64	  15147848 ns/op	   2220663 retained-B/local
+PASS

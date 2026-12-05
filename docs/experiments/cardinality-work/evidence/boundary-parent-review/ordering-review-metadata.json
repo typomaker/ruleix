@@ -1,0 +1,299 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "c9a7fdc49152e610ab55a886c68dc607aa8f461f",
+  "suite": "ordering-review",
+  "GOMAXPROCS": 1,
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434512.8877702,
+      "seconds": 2.863057851791382,
+      "loadavg_start": [
+        7.451171875,
+        10.13671875,
+        9.92529296875
+      ],
+      "loadavg_end": [
+        7.3349609375,
+        10.06787109375,
+        9.90185546875
+      ],
+      "output": "ordering-review-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434515.799498,
+      "seconds": 2.8200900554656982,
+      "loadavg_start": [
+        7.3349609375,
+        10.06787109375,
+        9.90185546875
+      ],
+      "loadavg_end": [
+        7.3349609375,
+        10.06787109375,
+        9.90185546875
+      ],
+      "output": "ordering-review-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434518.665201,
+      "seconds": 2.8161370754241943,
+      "loadavg_start": [
+        7.3349609375,
+        10.06787109375,
+        9.90185546875
+      ],
+      "loadavg_end": [
+        7.30810546875,
+        10.0166015625,
+        9.884765625
+      ],
+      "output": "ordering-review-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434521.529139,
+      "seconds": 2.8173270225524902,
+      "loadavg_start": [
+        7.30810546875,
+        10.0166015625,
+        9.884765625
+      ],
+      "loadavg_end": [
+        7.30810546875,
+        10.0166015625,
+        9.884765625
+      ],
+      "output": "ordering-review-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434524.393413,
+      "seconds": 2.8045101165771484,
+      "loadavg_start": [
+        7.30810546875,
+        10.0166015625,
+        9.884765625
+      ],
+      "loadavg_end": [
+        7.283203125,
+        9.96630859375,
+        9.86767578125
+      ],
+      "output": "ordering-review-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434527.245224,
+      "seconds": 2.8250129222869873,
+      "loadavg_start": [
+        7.283203125,
+        9.96630859375,
+        9.86767578125
+      ],
+      "loadavg_end": [
+        7.18017578125,
+        9.900390625,
+        9.8447265625
+      ],
+      "output": "ordering-review-5-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434530.1158211,
+      "seconds": 2.806790828704834,
+      "loadavg_start": [
+        7.18017578125,
+        9.900390625,
+        9.8447265625
+      ],
+      "loadavg_end": [
+        7.18017578125,
+        9.900390625,
+        9.8447265625
+      ],
+      "output": "ordering-review-6-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434532.9705799,
+      "seconds": 2.8204753398895264,
+      "loadavg_start": [
+        7.18017578125,
+        9.900390625,
+        9.8447265625
+      ],
+      "loadavg_end": [
+        7.08544921875,
+        9.83544921875,
+        9.82177734375
+      ],
+      "output": "ordering-review-7-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434535.839085,
+      "seconds": 2.80603289604187,
+      "loadavg_start": [
+        7.08544921875,
+        9.83544921875,
+        9.82177734375
+      ],
+      "loadavg_end": [
+        7.08544921875,
+        9.83544921875,
+        9.82177734375
+      ],
+      "output": "ordering-review-8-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434538.6911628,
+      "seconds": 2.8102409839630127,
+      "loadavg_start": [
+        7.08544921875,
+        9.83544921875,
+        9.82177734375
+      ],
+      "loadavg_end": [
+        7.318359375,
+        9.837890625,
+        9.82275390625
+      ],
+      "output": "ordering-review-9-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/candidate-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434541.547206,
+      "seconds": 2.8160440921783447,
+      "loadavg_start": [
+        7.318359375,
+        9.837890625,
+        9.82275390625
+      ],
+      "loadavg_end": [
+        7.318359375,
+        9.837890625,
+        9.82275390625
+      ],
+      "output": "ordering-review-10-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$/^Candidates=(8|16)$/^LaterEmpty=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434544.408957,
+      "seconds": 2.81003999710083,
+      "loadavg_start": [
+        7.318359375,
+        9.837890625,
+        9.82275390625
+      ],
+      "loadavg_end": [
+        7.77294921875,
+        9.89013671875,
+        9.84130859375
+      ],
+      "output": "ordering-review-11-candidate.txt"
+    }
+  ]
+}

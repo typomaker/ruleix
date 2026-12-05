@@ -1,0 +1,300 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/outlined.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "7ef9073087a2f541bd5cc0a645100a3cca288e11",
+  "suite": "native-small-review",
+  "GOMAXPROCS": 1,
+  "GOGC": "default",
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436677.8439329,
+      "seconds": 6.22484016418457,
+      "loadavg_start": [
+        11.02001953125,
+        10.5498046875,
+        9.04150390625
+      ],
+      "loadavg_end": [
+        10.53759765625,
+        10.45751953125,
+        9.017578125
+      ],
+      "output": "native-small-review-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/outlined.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436684.114461,
+      "seconds": 6.287651062011719,
+      "loadavg_start": [
+        10.53759765625,
+        10.45751953125,
+        9.017578125
+      ],
+      "loadavg_end": [
+        10.333984375,
+        10.41650390625,
+        9.01123046875
+      ],
+      "output": "native-small-review-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/outlined.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436690.446781,
+      "seconds": 6.2843382358551025,
+      "loadavg_start": [
+        10.333984375,
+        10.41650390625,
+        9.01123046875
+      ],
+      "loadavg_end": [
+        11.02783203125,
+        10.55859375,
+        9.0693359375
+      ],
+      "output": "native-small-review-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436696.775964,
+      "seconds": 6.2420148849487305,
+      "loadavg_start": [
+        11.02783203125,
+        10.55859375,
+        9.0693359375
+      ],
+      "loadavg_end": [
+        10.09423828125,
+        10.375,
+        9.021484375
+      ],
+      "output": "native-small-review-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436703.0628731,
+      "seconds": 6.164716720581055,
+      "loadavg_start": [
+        10.09423828125,
+        10.375,
+        9.021484375
+      ],
+      "loadavg_end": [
+        10.32666015625,
+        10.41845703125,
+        9.04443359375
+      ],
+      "output": "native-small-review-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/outlined.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436709.273561,
+      "seconds": 6.283663034439087,
+      "loadavg_start": [
+        10.32666015625,
+        10.41845703125,
+        9.04443359375
+      ],
+      "loadavg_end": [
+        9.97998046875,
+        10.3447265625,
+        9.0263671875
+      ],
+      "output": "native-small-review-5-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436715.6030521,
+      "seconds": 6.286509990692139,
+      "loadavg_start": [
+        9.97998046875,
+        10.3447265625,
+        9.0263671875
+      ],
+      "loadavg_end": [
+        10.4619140625,
+        10.4384765625,
+        9.06689453125
+      ],
+      "output": "native-small-review-6-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/outlined.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436721.9364638,
+      "seconds": 6.313410043716431,
+      "loadavg_start": [
+        10.4619140625,
+        10.4384765625,
+        9.06689453125
+      ],
+      "loadavg_end": [
+        10.5185546875,
+        10.45556640625,
+        9.0888671875
+      ],
+      "output": "native-small-review-7-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/outlined.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436728.295039,
+      "seconds": 6.317665100097656,
+      "loadavg_start": [
+        10.5185546875,
+        10.45556640625,
+        9.0888671875
+      ],
+      "loadavg_end": [
+        11.1171875,
+        10.58056640625,
+        9.140625
+      ],
+      "output": "native-small-review-8-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436734.6571178,
+      "seconds": 6.204694032669067,
+      "loadavg_start": [
+        11.1171875,
+        10.58056640625,
+        9.140625
+      ],
+      "loadavg_end": [
+        10.8671875,
+        10.53759765625,
+        9.1337890625
+      ],
+      "output": "native-small-review-9-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436740.907557,
+      "seconds": 6.264456033706665,
+      "loadavg_start": [
+        10.8671875,
+        10.53759765625,
+        9.1337890625
+      ],
+      "loadavg_end": [
+        10.64697265625,
+        10.50244140625,
+        9.1376953125
+      ],
+      "output": "native-small-review-10-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/outlined.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796436747.218386,
+      "seconds": 6.286473035812378,
+      "loadavg_start": [
+        10.64697265625,
+        10.50244140625,
+        9.1376953125
+      ],
+      "loadavg_end": [
+        10.2744140625,
+        10.42724609375,
+        9.119140625
+      ],
+      "output": "native-small-review-11-candidate.txt"
+    }
+  ]
+}

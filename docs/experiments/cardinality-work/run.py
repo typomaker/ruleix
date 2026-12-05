@@ -21,6 +21,11 @@ SUITES = {
     "exclusion-review": ("^BenchmarkAllWithExclusions$/^Candidates10$/^Local$", "1s"),
     "native-small-review": ("^BenchmarkNativeConsumers$/(EQ|AllAlias)$/Slots=1$/Batch=1$/Unique=true$", "1s"),
     "native-wide-review": ("^BenchmarkNativeConsumers$/AllNative$/Slots=32$/Batch=1$/Unique=(false|true)$", "1s"),
+    "native-range-review": ("^BenchmarkNativeConsumers$/^(RangeWildcard|CompareGTE)$/^Slots=8$/^Batch=1$/^Unique=true$", "1s"),
+    "native-range-batch-review": ("^BenchmarkNativeConsumers$/^(Range|CompareGTE)$/^Slots=1$/^Batch=100$/^Unique=true$", "1s"),
+    "native-skew-review": ("^BenchmarkNativeConsumers$/^SkewedWildcard$/^Slots=8$/^Batch=1$/^Unique=true$", "1s"),
+    "native-large-range-review": ("^BenchmarkNativeConsumers$/^(Range|RangeWildcard)$/^Slots=32$/^Batch=1$/^Unique=true$", "1s"),
+    "exact-cache-review": ("^BenchmarkProductionShapeExactCacheEntryHit$", "1s"),
     "controls": (
         "^Benchmark(All|LocalAllCardinalityReuse|AllCardinalityOrder|"
         "AllSkewedEquality|AllWithExclusions|Ordered|LocalOrderedReuse|"
@@ -30,7 +35,9 @@ SUITES = {
     ),
     "native": ("^BenchmarkNativeConsumers$", "100ms"),
     "native-allocation-review": ("^BenchmarkNativeConsumers$/(AllRange|CompareGTE)$/Slots=(8|32)$/Batch=100$/Unique=true$", "64x"),
+    "wildcard-allocation-review": ("^BenchmarkNativeConsumers$/^RangeWildcard$/^Slots=(8|32)$/^Batch=100$/^Unique=true$", "64x"),
     "memory": ("^BenchmarkProductionShapeLocalRetainedMemory$", "64x"),
+    "index-memory": ("^BenchmarkProductionShapeRetainedMemory$", "8x"),
 }
 
 
@@ -60,7 +67,7 @@ def main():
     pattern, duration = SUITES[args.suite]
     binaries = {"baseline": args.baseline.resolve(), "candidate": args.candidate.resolve()}
     env = dict(os.environ, GOMAXPROCS="1")
-    if args.suite == "native-allocation-review":
+    if args.suite.endswith("allocation-review"):
         env["GOGC"] = "off"
     with open("/private/tmp/ruleix-benchmark.lock", "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

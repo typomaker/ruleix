@@ -1,0 +1,155 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "c9a7fdc49152e610ab55a886c68dc607aa8f461f",
+  "suite": "ordering",
+  "GOMAXPROCS": 1,
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434310.152967,
+      "seconds": 4.709620952606201,
+      "loadavg_start": [
+        15.47900390625,
+        13.1142578125,
+        10.71435546875
+      ],
+      "loadavg_end": [
+        14.4794921875,
+        12.9462890625,
+        10.6689453125
+      ],
+      "output": "ordering-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434314.909757,
+      "seconds": 6.552788972854614,
+      "loadavg_start": [
+        14.4794921875,
+        12.9462890625,
+        10.6689453125
+      ],
+      "loadavg_end": [
+        13.80029296875,
+        12.83056640625,
+        10.64111328125
+      ],
+      "output": "ordering-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434321.50842,
+      "seconds": 4.555867910385132,
+      "loadavg_start": [
+        13.80029296875,
+        12.83056640625,
+        10.64111328125
+      ],
+      "loadavg_end": [
+        13.57568359375,
+        12.7998046875,
+        10.64306640625
+      ],
+      "output": "ordering-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434326.1114821,
+      "seconds": 4.6944499015808105,
+      "loadavg_start": [
+        13.57568359375,
+        12.7998046875,
+        10.64306640625
+      ],
+      "loadavg_end": [
+        12.888671875,
+        12.669921875,
+        10.60986328125
+      ],
+      "output": "ordering-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434330.852155,
+      "seconds": 4.65159010887146,
+      "loadavg_start": [
+        12.888671875,
+        12.669921875,
+        10.60986328125
+      ],
+      "loadavg_end": [
+        12.4970703125,
+        12.59228515625,
+        10.59423828125
+      ],
+      "output": "ordering-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/corrected.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityNarrowOrder$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796434335.552078,
+      "seconds": 4.582696914672852,
+      "loadavg_start": [
+        12.4970703125,
+        12.59228515625,
+        10.59423828125
+      ],
+      "loadavg_end": [
+        11.896484375,
+        12.4658203125,
+        10.56103515625
+      ],
+      "output": "ordering-5-candidate.txt"
+    }
+  ]
+}

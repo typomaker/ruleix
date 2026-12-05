@@ -1,0 +1,156 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "78fd9672685f6a1d757f79dc1f1487564acfc335",
+  "suite": "wildcard-allocation-review",
+  "GOMAXPROCS": 1,
+  "GOGC": "off",
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/^RangeWildcard$/^Slots=(8|32)$/^Batch=100$/^Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438439.70859,
+      "seconds": 1.0198428630828857,
+      "loadavg_start": [
+        8.36376953125,
+        8.1201171875,
+        8.2646484375
+      ],
+      "loadavg_end": [
+        8.36376953125,
+        8.1201171875,
+        8.2646484375
+      ],
+      "output": "wildcard-allocation-review-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/^RangeWildcard$/^Slots=(8|32)$/^Batch=100$/^Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438440.7742898,
+      "seconds": 1.0186810493469238,
+      "loadavg_start": [
+        8.36376953125,
+        8.1201171875,
+        8.2646484375
+      ],
+      "loadavg_end": [
+        8.36376953125,
+        8.1201171875,
+        8.2646484375
+      ],
+      "output": "wildcard-allocation-review-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/^RangeWildcard$/^Slots=(8|32)$/^Batch=100$/^Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438441.838924,
+      "seconds": 1.0168578624725342,
+      "loadavg_start": [
+        8.36376953125,
+        8.1201171875,
+        8.2646484375
+      ],
+      "loadavg_end": [
+        8.36376953125,
+        8.1201171875,
+        8.2646484375
+      ],
+      "output": "wildcard-allocation-review-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/^RangeWildcard$/^Slots=(8|32)$/^Batch=100$/^Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438442.9033659,
+      "seconds": 1.0146231651306152,
+      "loadavg_start": [
+        8.36376953125,
+        8.1201171875,
+        8.2646484375
+      ],
+      "loadavg_end": [
+        9.21533203125,
+        8.30029296875,
+        8.3271484375
+      ],
+      "output": "wildcard-allocation-review-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/^RangeWildcard$/^Slots=(8|32)$/^Batch=100$/^Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438443.9646661,
+      "seconds": 1.014944076538086,
+      "loadavg_start": [
+        9.21533203125,
+        8.30029296875,
+        8.3271484375
+      ],
+      "loadavg_end": [
+        9.21533203125,
+        8.30029296875,
+        8.3271484375
+      ],
+      "output": "wildcard-allocation-review-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeConsumers$/^RangeWildcard$/^Slots=(8|32)$/^Batch=100$/^Unique=true$",
+        "-test.benchtime=64x",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796438445.024888,
+      "seconds": 1.017486810684204,
+      "loadavg_start": [
+        9.21533203125,
+        8.30029296875,
+        8.3271484375
+      ],
+      "loadavg_end": [
+        9.21533203125,
+        8.30029296875,
+        8.3271484375
+      ],
+      "output": "wildcard-allocation-review-5-candidate.txt"
+    }
+  ]
+}

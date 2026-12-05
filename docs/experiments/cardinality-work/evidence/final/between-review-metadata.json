@@ -1,0 +1,300 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "78fd9672685f6a1d757f79dc1f1487564acfc335",
+  "suite": "between-review",
+  "GOMAXPROCS": 1,
+  "GOGC": "default",
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437509.8558238,
+      "seconds": 5.129003047943115,
+      "loadavg_start": [
+        7.72119140625,
+        8.5048828125,
+        8.61572265625
+      ],
+      "loadavg_end": [
+        7.8232421875,
+        8.5126953125,
+        8.61767578125
+      ],
+      "output": "between-review-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437515.030452,
+      "seconds": 4.976859092712402,
+      "loadavg_start": [
+        7.8232421875,
+        8.5126953125,
+        8.61767578125
+      ],
+      "loadavg_end": [
+        7.9970703125,
+        8.537109375,
+        8.62548828125
+      ],
+      "output": "between-review-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437520.053011,
+      "seconds": 4.9423699378967285,
+      "loadavg_start": [
+        7.9970703125,
+        8.537109375,
+        8.62548828125
+      ],
+      "loadavg_end": [
+        8.1572265625,
+        8.56103515625,
+        8.63330078125
+      ],
+      "output": "between-review-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437525.042849,
+      "seconds": 5.057952880859375,
+      "loadavg_start": [
+        8.1572265625,
+        8.56103515625,
+        8.63330078125
+      ],
+      "loadavg_end": [
+        8.3046875,
+        8.58447265625,
+        8.64111328125
+      ],
+      "output": "between-review-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437530.146749,
+      "seconds": 5.060374021530151,
+      "loadavg_start": [
+        8.3046875,
+        8.58447265625,
+        8.64111328125
+      ],
+      "loadavg_end": [
+        8.1201171875,
+        8.54150390625,
+        8.62548828125
+      ],
+      "output": "between-review-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437535.252704,
+      "seconds": 5.0066611766815186,
+      "loadavg_start": [
+        8.1201171875,
+        8.54150390625,
+        8.62548828125
+      ],
+      "loadavg_end": [
+        8.4306640625,
+        8.5986328125,
+        8.64501953125
+      ],
+      "output": "between-review-5-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437540.306378,
+      "seconds": 5.0472681522369385,
+      "loadavg_start": [
+        8.4306640625,
+        8.5986328125,
+        8.64501953125
+      ],
+      "loadavg_end": [
+        8.31591796875,
+        8.57177734375,
+        8.63525390625
+      ],
+      "output": "between-review-6-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437545.40002,
+      "seconds": 4.956732988357544,
+      "loadavg_start": [
+        8.31591796875,
+        8.57177734375,
+        8.63525390625
+      ],
+      "loadavg_end": [
+        8.13037109375,
+        8.52880859375,
+        8.61962890625
+      ],
+      "output": "between-review-7-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437550.403645,
+      "seconds": 5.1724138259887695,
+      "loadavg_start": [
+        8.13037109375,
+        8.52880859375,
+        8.61962890625
+      ],
+      "loadavg_end": [
+        7.95947265625,
+        8.48681640625,
+        8.60400390625
+      ],
+      "output": "between-review-8-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437555.6223629,
+      "seconds": 5.084297180175781,
+      "loadavg_start": [
+        7.95947265625,
+        8.48681640625,
+        8.60400390625
+      ],
+      "loadavg_end": [
+        7.88232421875,
+        8.4619140625,
+        8.59423828125
+      ],
+      "output": "between-review-9-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437560.753263,
+      "seconds": 5.1564929485321045,
+      "loadavg_start": [
+        7.88232421875,
+        8.4619140625,
+        8.59423828125
+      ],
+      "loadavg_end": [
+        8.2119140625,
+        8.5205078125,
+        8.61376953125
+      ],
+      "output": "between-review-10-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkLocalBetweenReuse$/(Repeat|Cycle3)$/(Index|Local)$",
+        "-test.benchtime=1s",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437565.956386,
+      "seconds": 5.045244932174683,
+      "loadavg_start": [
+        8.2119140625,
+        8.5205078125,
+        8.61376953125
+      ],
+      "loadavg_end": [
+        8.35498046875,
+        8.544921875,
+        8.62158203125
+      ],
+      "output": "between-review-11-candidate.txt"
+    }
+  ]
+}

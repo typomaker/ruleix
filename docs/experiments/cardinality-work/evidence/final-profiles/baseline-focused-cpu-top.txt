@@ -1,0 +1,38 @@
+File: baseline-expanded.test
+Type: cpu
+Time: 2026-12-05 06:04:14 MSK
+Duration: 3.37s, Total samples = 2.68s (79.56%)
+Showing nodes accounting for 2.23s, 83.21% of 2.68s total
+Dropped 65 nodes (cum <= 0.01s)
+Showing top 30 nodes out of 90
+      flat  flat%   sum%        cum   cum%
+     0.33s 12.31% 12.31%      0.59s 22.01%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).peek
+     0.30s 11.19% 23.51%      0.30s 11.19%  runtime.kevent
+     0.26s  9.70% 33.21%      0.26s  9.70%  github.com/typomaker/ruleix.comparedValueCachePeek[go.shape.int].func1
+     0.19s  7.09% 40.30%      0.20s  7.46%  github.com/typomaker/ruleix.comparedValueCacheLookup[go.shape.int].func1
+     0.17s  6.34% 46.64%      0.37s 13.81%  github.com/typomaker/ruleix.(*valueBitmapCache[go.shape.int]).lookup
+     0.15s  5.60% 52.24%      0.29s 10.82%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).estimateCardinality
+     0.07s  2.61% 54.85%      0.07s  2.61%  runtime.madvise
+     0.06s  2.24% 57.09%      0.11s  4.10%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).nativeCardinality
+     0.06s  2.24% 59.33%      0.08s  2.99%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).nativeRange
+     0.06s  2.24% 61.57%      0.21s  7.84%  github.com/typomaker/ruleix.nativeRankedSlots[go.shape.[2]int]
+     0.05s  1.87% 63.43%      1.07s 39.93%  github.com/typomaker/ruleix.BenchmarkCardinalityWork.func1
+     0.05s  1.87% 65.30%      0.39s 14.55%  github.com/typomaker/ruleix.appendNativeRanked[go.shape.[2]int,go.shape.int]
+     0.04s  1.49% 66.79%      0.42s 15.67%  github.com/typomaker/ruleix.(*allRule[go.shape.[2]int]).rankChildren
+     0.04s  1.49% 68.28%      0.04s  1.49%  github.com/typomaker/ruleix.observeCandidateCheck[go.shape.int]
+     0.04s  1.49% 69.78%      0.04s  1.49%  runtime.(*itabTableType).find
+     0.04s  1.49% 71.27%      0.11s  4.10%  runtime.assertE2I2
+     0.03s  1.12% 72.39%      0.03s  1.12%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).getCardinality
+     0.03s  1.12% 73.51%      0.52s 19.40%  github.com/typomaker/ruleix.(*orderedRule[go.shape.int,go.shape.int]).lookupCachedBitmap
+     0.03s  1.12% 74.63%      0.06s  2.24%  github.com/typomaker/ruleix.resolveNativeCandidate[go.shape.[2]int]
+     0.03s  1.12% 75.75%      0.07s  2.61%  runtime.getitab
+     0.02s  0.75% 76.49%      0.04s  1.49%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.02s  0.75% 77.24%      0.05s  1.87%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).GetCardinality (inline)
+     0.02s  0.75% 77.99%      0.10s  3.73%  github.com/typomaker/ruleix.(*allRule[go.shape.int]).collectValidatedCandidates.func1
+     0.02s  0.75% 78.73%      0.08s  2.99%  github.com/typomaker/ruleix.(*allRule[go.shape.int]).matchesValidatedCandidate
+     0.02s  0.75% 79.48%      0.50s 18.66%  github.com/typomaker/ruleix.(*compareByRule[go.shape.int,go.shape.int]).lookupCachedBitmap
+     0.02s  0.75% 80.22%      0.03s  1.12%  github.com/typomaker/ruleix.(*nativeQuery).smallSlots
+     0.02s  0.75% 80.97%      0.03s  1.12%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).matchesDescending
+     0.02s  0.75% 81.72%      0.10s  3.73%  github.com/typomaker/ruleix.(*orderedRule[go.shape.[2]int,go.shape.int]).buildNativeSmallQuery
+     0.02s  0.75% 82.46%      0.05s  1.87%  github.com/typomaker/ruleix.cachedCardinality[go.shape.[2]int]
+     0.02s  0.75% 83.21%      0.02s  0.75%  runtime.(*spanSet).pop

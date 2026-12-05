@@ -1,0 +1,156 @@
+{
+  "baseline": "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+  "candidate": "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "go": "go version go1.27.3 darwin/arm64",
+  "head": "78fd9672685f6a1d757f79dc1f1487564acfc335",
+  "suite": "focused",
+  "GOMAXPROCS": 1,
+  "GOGC": "default",
+  "runs": [
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityWork$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437599.249042,
+      "seconds": 3.2521350383758545,
+      "loadavg_start": [
+        7.66064453125,
+        8.349609375,
+        8.546875
+      ],
+      "loadavg_end": [
+        7.66064453125,
+        8.349609375,
+        8.546875
+      ],
+      "output": "focused-0-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityWork$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437602.547282,
+      "seconds": 2.952920913696289,
+      "loadavg_start": [
+        7.66064453125,
+        8.349609375,
+        8.546875
+      ],
+      "loadavg_end": [
+        7.447265625,
+        8.2939453125,
+        8.52587890625
+      ],
+      "output": "focused-1-candidate.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityWork$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437605.5462961,
+      "seconds": 2.9454448223114014,
+      "loadavg_start": [
+        7.447265625,
+        8.2939453125,
+        8.52587890625
+      ],
+      "loadavg_end": [
+        7.4912109375,
+        8.2890625,
+        8.5224609375
+      ],
+      "output": "focused-2-candidate.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityWork$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437608.538265,
+      "seconds": 3.244994878768921,
+      "loadavg_start": [
+        7.4912109375,
+        8.2890625,
+        8.5224609375
+      ],
+      "loadavg_end": [
+        7.4912109375,
+        8.2890625,
+        8.5224609375
+      ],
+      "output": "focused-3-baseline.txt"
+    },
+    {
+      "variant": "baseline",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/baseline-expanded.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityWork$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437611.8287401,
+      "seconds": 3.2475688457489014,
+      "loadavg_start": [
+        7.4912109375,
+        8.2890625,
+        8.5224609375
+      ],
+      "loadavg_end": [
+        8.17236328125,
+        8.4169921875,
+        8.56591796875
+      ],
+      "output": "focused-4-baseline.txt"
+    },
+    {
+      "variant": "candidate",
+      "command": [
+        "/private/tmp/ruleix-cardinality-work-audit/single-use.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkCardinalityWork$",
+        "-test.benchtime=500ms",
+        "-test.cpu=1",
+        "-test.count=1"
+      ],
+      "started": 1796437615.121751,
+      "seconds": 2.960170030593872,
+      "loadavg_start": [
+        8.17236328125,
+        8.4169921875,
+        8.56591796875
+      ],
+      "loadavg_end": [
+        7.91796875,
+        8.35986328125,
+        8.544921875
+      ],
+      "output": "focused-5-candidate.txt"
+    }
+  ]
+}
