@@ -18,7 +18,9 @@ independent scalar bodies are unchanged; both fixture identities are recorded.
 
 Sequential host-locked runs use Go 1.27.3 darwin/arm64, GOMAXPROCS=1, GOGC=100,
 six interleaved samples per route and adaptive necessary counts capped at 20,000
-for latency acceptance. Profiles are separate. Synthetic inputs repeat across
+for ordinary latency acceptance. One focused short-tail confirmation uses
+100,000 calls/sample to increase p99.9 observations from 20 to 100; it is not
+a million-call matrix. Profiles are separate. Synthetic inputs repeat across
 requests; unique means distinct within a request. Fresh production requests are
 new deterministic inputs, from the original 96,630-row / 1,447-ID dump, SHA256
 `ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472`.
@@ -69,8 +71,74 @@ is 1/1 (100%). Raw coverage is archived losslessly compressed, alongside the
 
 ## 2. Test-only strategies
 
-Pending: isolate Common/Full/Staged/Lazy/Subgroups/Candidates and their test
-orchestration from production while retaining historical strategy tests.
+Accepted with the existing two core policies and their parameter flow retained.
+Common, Full, Staged, Lazy, Subgroups and Candidates now live in
+`batch_analysis_experiment_test.go` and `batch_dispatch_experiment_test.go`.
+Their enum constants exist only in tests. Production retains Typed and the
+ordinary Local reference/fallback, preserving the public whole-policy ablation
+and established core call shape. Test Typed/Local dispatch delegates to the
+actual production kernel; other strategies replay historical orchestration.
+The generic `batchMask` helper remains temporarily in production for candidate 3.
+
+Parent is `ad99dca76ea8c1c6b1174d2f66c8a880db559285`; common harness remains
+`a99515ac7aca69d4b52b85f60bf63489d8c0a23e`. The accepted source is the
+[guard snapshot](experiments/dispatch-candidates/evidence/test-only-strategies-guard/pair/prepared.json),
+whose hashes must match the completion commit's production files. Normal timed
+binaries contain none of the six experimental implementations or test bridges.
+
+| Control | Parent ns | Candidate ns | Change |
+| --- | ---: | ---: | ---: |
+| Eq repeated / 100 | 2308.5 | 2301.5 | -0.30% |
+| Compact Between repeated / 100 | 4104.5 | 4092 | -0.30% |
+| Tiny empty groups / 100 | 9195 | 9109.5 | -0.93% |
+| Tiny surviving groups / 100 | 48776.5 | 48205 | -1.17% |
+| Fresh production mixed / 100 | 15854 | 15420.5 | -2.73% |
+| Repeated production unrelated / 100 | 59901 | 60125.5 | +0.37% |
+
+Counts are recorded per suite (2,000–20,000/sample). Allocations are unchanged;
+no significantly slower mean was found in the accepted screen. These small
+mean differences do not establish a general acceleration. An initial mixed/5
+p99.9 flag (+21.33%) was not statistically reproduced in either focused repeat.
+The 100,000-call confirmation gives mean 2775 → 2763.5 ns, p99 4416.5 → 4458,
+p99.9 7813 → 8417 ns: the tail median remains higher, with substantial sample
+variation, so tail neutrality or improvement is not claimed. Raw six-sample
+vectors and significance reports remain available; absence of significance is
+not a universal latency guarantee.
+
+### Correction attempts and profiles
+
+An aggressive first removal of core policy parameters regressed tiny empty
+groups 7.20%; a focused repeat confirmed 9124 → 9682 ns (+6.12%). Both sides'
+CPU/memory profiles were collected before further changes. Moving the same
+empty proof before the group kernel reduced but did not remove the difference
+(+3.44%); that attempt's last matrix group was not executed after a Python
+helper name collided with a standard module. The helper was renamed and its
+incomplete matrix is not presented as an acceptance result.
+
+Restoring the two core policies/argument flow and then the original private
+names narrowed the remaining group effect. The final version retains a Typed
+versus Local selector at kernel application, making unknown/non-Typed groups
+fall back safely rather than silently applying Typed capabilities. The focused
+boundary test covers Local/unknown mode, output append, bool and fallback work.
+Disassembly shows the initial branchless group frame changed 368 → 352 bytes;
+the accepted selector restores 368 bytes, and the measured group regression is
+removed. Exact hardware attribution of the small layout-sensitive differences
+remains unproven; a changed frame alone is not used to reject an algorithm.
+
+Paired CPU/memory profiles are retained for all attempts, with raw line listings
+and assembly for the initial and accepted group kernels. The six historical
+algorithms are isolated without changing result order, proof/capacity thresholds,
+observation, caches or retained Index fields. Full original-dump/example tests,
+vet and lint pass; the only added executable production line (Local group
+fallback) has 1/1 changed-line coverage (100%). Deleted/moved unchanged code is
+not falsely reported as new executable code.
+
+[Initial](experiments/dispatch-candidates/evidence/test-only-strategies/archive.json),
+[preflight](experiments/dispatch-candidates/evidence/test-only-strategies-preflight/archive.json),
+[core](experiments/dispatch-candidates/evidence/test-only-strategies-core/archive.json),
+[name-preserving](experiments/dispatch-candidates/evidence/test-only-strategies-stable/archive.json)
+and [accepted](experiments/dispatch-candidates/evidence/test-only-strategies-guard/archive.json)
+evidence distinguish superseded corrections from the completed candidate.
 
 ## 3. Typed generic operand fallback
 

@@ -75,8 +75,8 @@ def prepare(args, env):
 
 runner.run, runner.prepare = run, prepare
 if 'measure' in sys.argv:
-    if '--iterations' not in sys.argv:
+    if not any(x == '--iterations' or x.startswith('--iterations=') for x in sys.argv):
         sys.argv += ['--iterations', '20000']
-    if '--cycles' not in sys.argv:
+    if not any(x == '--cycles' or x.startswith('--cycles=') for x in sys.argv):
         sys.argv += ['--cycles', '2']
 runner.main()

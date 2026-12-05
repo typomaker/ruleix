@@ -295,3 +295,8 @@ cases, evidence limits, paired results and source/verification identities.
 
 Accepted an explicit empty-slice short-circuit before the per-ID exclusion helper. Six paired adaptive controls reproduce targeted mask gains without an established mixed-production speedup. Exclusions, observation, output order and context lifetime remain unchanged; full tests/vet/lint pass and changed executable coverage is 100%.
 See the [candidate report](dispatch-candidates.md) for source identities, measurements, limits and verification.
+
+## Isolate six historical batch strategies (2026-12-06)
+
+Accepted test-only isolation of Common/Full/Staged/Lazy/Subgroups/Candidates while retaining the two established Typed/Local core policies. Initial policy-parameter removal regressed tiny empty groups; paired profiles and corrective trials led to a safe two-policy kernel selector with the original call flow. The final mean screen has no significant slower case; short-tail medians remain exploratory and are reported without a neutrality guarantee. Full tests/vet/lint pass and added executable coverage is 1/1 (100%).
+See the [candidate report](dispatch-candidates.md) for source identities, measurements, limits and verification.

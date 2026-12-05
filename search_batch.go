@@ -17,20 +17,13 @@ func (ix *Index[C, ID]) Search(conditions []C, found [][]ID) bool {
 	return ix.searchBatch(conditions, found, batchTyped, nil)
 }
 
-// Public Search selects Typed. Common/Full/Staged/Lazy/Subgroups/Candidates
-// are test-selected experiments, not automatic production alternatives.
-// Routing rationale and counterexamples: docs/batch-dispatch-audit.md.
+// Production keeps Typed and the ordinary Local fallback as its two modes.
+// Historical analysis algorithms and their dispatch exist only in tests.
 type batchStrategy uint8
 
 const (
-	batchLocal batchStrategy = iota
-	batchCommon
-	batchFull
-	batchStaged
-	batchLazy
-	batchSubgroups
-	batchCandidates
-	batchTyped
+	batchLocal batchStrategy = 0
+	batchTyped batchStrategy = 7
 )
 
 // Width bounds request scratch; the candidate limit is a hard uint64 capacity,
@@ -73,7 +66,7 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	}
 	context := ix.batchContext(len(conditions))
 	local := &context
-	// The factory initializes the request mode; only native batches replace it.
+	// The factory initializes the request strategy; only native batches replace it.
 	// Broad standalone native queries can reuse request-local bitmap results.
 	// Small or mostly unique keys can pay extra estimation/cache work instead.
 	if len(conditions) >= 16 && ix.native && !ix.nativeBounded && !ix.nativeEquality {
@@ -156,15 +149,7 @@ func (ix *Index[C, ID]) searchBatchChunk(
 	if work != nil {
 		work.peakScratchBytes = max(work.peakScratchBytes, uint64(unsafe.Sizeof(batchScratch{})))
 	}
-	// Legacy experiments require one common posting; Typed groups by exact
-	// identity instead. This switch is not reached via another public strategy.
-	if strategy != batchSubgroups && strategy != batchCandidates && strategy != batchTyped {
-		for _, posting := range postings[1:len(values)] {
-			if posting != postings[0] {
-				return batchLocalSearch(local, values, found, nil, work)
-			}
-		}
-	}
+
 	matched := false
 	used, rows := scratch.used[:], scratch.rows[:]
 	for first := range values {
@@ -256,16 +241,15 @@ func (ix *Index[C, ID]) searchBatchGroup(
 	for i := range len(rows) {
 		masks[i] = batchAllBits(len(ids))
 	}
-	// Only the Typed arm is selected by public Search; other arms retain
-	// controlled test comparisons. They are cleanup candidates, not fallbacks.
+	// Only the two core policies are valid here. Preserve Local fallback for a
+	// non-Typed group; historical algorithms are selected solely by test code.
 	switch strategy {
 	case batchTyped:
 		batchTypedMasks(root, values, rows, ids, masks, anchor, work)
-	case batchCandidates:
-		batchCandidateMasks(root, values, rows, ids, masks, anchor, work)
 	default:
-		batchOperandMasks(root, values, rows, ids, masks, anchor, strategy, work)
+		return batchLocalSearch(local, values, found, rows, work)
 	}
+
 	// Keep exclusions at the output edge and append in internal insertion order.
 	// Empty exclusion lists need no helper call or condition-value transfer.
 	matched := false

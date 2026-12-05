@@ -1,5 +1,15 @@
 package ruleix
 
+// These six policies are historical test experiments, absent from production.
+const (
+	batchCommon     batchStrategy = 1
+	batchFull       batchStrategy = 2
+	batchStaged     batchStrategy = 3
+	batchLazy       batchStrategy = 4
+	batchSubgroups  batchStrategy = 5
+	batchCandidates batchStrategy = 6
+)
+
 func batchExperimentStrategy(name string) batchStrategy {
 	switch name {
 	case "Local":
@@ -27,7 +37,7 @@ func batchExperimentStrategy(name string) batchStrategy {
 // It is absent from ordinary builds and adds no supported public API.
 func (ix *Index[C, ID]) SearchBatchExperiment(conditions []C, found [][]ID, name string) map[string]uint64 {
 	var work batchWork
-	ix.searchBatch(conditions, found, batchExperimentStrategy(name), &work)
+	ix.searchBatchExperiment(conditions, found, batchExperimentStrategy(name), &work)
 	return map[string]uint64{
 		"anchor-lookups": work.anchorLookups, "key-captures": work.keyCaptures,
 		"key-comparisons": work.keyComparisons, "mask-evaluations": work.maskEvaluations,
@@ -38,5 +48,5 @@ func (ix *Index[C, ID]) SearchBatchExperiment(conditions []C, found [][]ID, name
 
 // SearchBatchVariant avoids counter and metric-map costs in timed experiments.
 func (ix *Index[C, ID]) SearchBatchVariant(conditions []C, found [][]ID, name string) {
-	ix.searchBatch(conditions, found, batchExperimentStrategy(name), nil)
+	ix.searchBatchExperiment(conditions, found, batchExperimentStrategy(name), nil)
 }

@@ -33,14 +33,22 @@ for source in sorted(args.source.rglob('*')):
         if source.suffix == '.json' and len(text.splitlines()) > 480:
             text = json.dumps(json.loads(text)) + '\n'
         if len(text.splitlines()) > 500:
-            raise RuntimeError('Unbounded evidence: ' + str(source))
+            lines = text.splitlines(True)
+            for i in range(0, len(lines), 480):
+                part = destination.with_name(destination.stem + '.part' + str(i // 480 + 1) + destination.suffix)
+                part.write_text(''.join(lines[i:i + 480]))
+                records.append({'path': str(part.relative_to(args.destination)),
+                    'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
+                    'source_lines': [i + 1, min(i + 480, len(lines))],
+                    'archive_sha256': hashlib.sha256(part.read_bytes()).hexdigest()})
+            continue
         destination.write_text(text)
     records.append({'path': str(destination.relative_to(args.destination)),
                     'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
                     'archive_sha256': hashlib.sha256(destination.read_bytes()).hexdigest()})
 (args.destination / 'archive.json').write_text(json.dumps({
     'excluded': 'Production dump, executable binaries, source trees, unrelated user work.',
-    'normalization': 'Text whitespace normalized; long JSON compacted; raw coverage gzipped; CPU/memory profiles copied unchanged.',
+    'normalization': 'Text whitespace normalized; long JSON compacted; long text split at 480 lines; raw coverage gzipped; CPU/memory profiles copied unchanged.',
     'files': records,
 }) + '\n')
 print('Archived', len(records), 'candidate files')

@@ -1,0 +1,37 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-06 01:26:02 MSK
+Showing nodes accounting for 29397, 100% of 29404 total
+Dropped 20 nodes (cum <= 147)
+Showing top 30 nodes out of 34
+      flat  flat%   sum%        cum   cum%
+     25122 85.44% 85.44%      26686 90.76%  regexp.compile
+      2160  7.35% 92.78%       2160  7.35%  github.com/typomaker/ruleix.dispatchAuditRows
+       819  2.79% 95.57%        819  2.79%  regexp.makeOnePass
+       745  2.53% 98.10%        745  2.53%  regexp/syntax.(*compiler).inst (inline)
+       293     1% 99.10%        293     1%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+       258  0.88%   100%        551  1.87%  github.com/typomaker/ruleix.BenchmarkDispatchAudit.func1
+         0     0%   100%        293     1%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).Build
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 }]).insert
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).insert
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insert (inline)
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertOrdered
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).insert
+         0     0%   100%      28846 98.10%  github.com/typomaker/ruleix.BenchmarkDispatchAudit
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int].func1
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.addOrderedPostingID
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int].func1
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]
+         0     0%   100%        293     1%  github.com/typomaker/ruleix.checkDispatchAudit
+         0     0%   100%       2160  7.35%  github.com/typomaker/ruleix.dispatchAuditCases
+         0     0%   100%      26686 90.76%  regexp.Compile (inline)
+         0     0%   100%        819  2.79%  regexp.compileOnePass
+         0     0%   100%        745  2.53%  regexp/syntax.(*compiler).compile
+         0     0%   100%        745  2.53%  regexp/syntax.(*compiler).rune
+         0     0%   100%        745  2.53%  regexp/syntax.Compile
+         0     0%   100%      26686 90.76%  testing.(*B).Run
+         0     0%   100%        258  0.88%  testing.(*B).launch
+         0     0%   100%      29139 99.10%  testing.(*B).run1.func1

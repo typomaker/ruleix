@@ -1,5 +1,8 @@
 # Search dispatch audit
 
+This report describes the frozen audit source below. Subsequent runtime changes
+and their individual decisions are tracked in [dispatch follow-ups](dispatch-candidates.md).
+
 This audit explains the existing public Search routes, their admission proofs,
 performance heuristics and counterexamples. It adds diagnostics, controlled
 ablations, documentation and inline rationale. It changes no production

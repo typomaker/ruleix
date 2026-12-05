@@ -1,0 +1,51 @@
+{
+  "purpose": "Calibration only, excluded from acceptance",
+  "runs": [
+    {
+      "command": [
+        "/private/tmp/ruleix-dispatch-candidates/test-only-strategies-preflight/pair/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDispatchAudit$/^eq\\-repeat$/^5$|^BenchmarkDispatchAudit$/^eq\\-repeat$/^100$|^BenchmarkDispatchAudit$/^eq\\-unique\\-miss$/^100$|^BenchmarkDispatchAudit$/^compact\\-repeat$/^100$|^BenchmarkDispatchAudit$/^source\\-64$/^100$|^BenchmarkDispatchAudit$/^excluded$/^100$|^BenchmarkDispatchAudit$/^wildcard$/^100$|^BenchmarkDispatchAudit$/^native\\-eq$/^100$|^BenchmarkDispatchAudit$/^native\\-gte\\-small$/^100$|^BenchmarkProductionBatch$/^Fresh$/^mixed$/^100$|^BenchmarkProductionBatch$/^Fresh$/^zero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^unrelated$/^100$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^1$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^5$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^15$|^BenchmarkDispatchAudit$/^group\\-growth$/^100$|^BenchmarkDispatchAudit$/^nine\\-repeat$/^100$|^BenchmarkDispatchAudit$/^ordinary\\-repeat$/^100$|^BenchmarkDispatchAudit$/^tiny\\-groups\\-empty$/^100$|^BenchmarkDispatchAudit$/^tiny\\-groups\\-hit$/^100$|^BenchmarkDispatchAudit$/^source\\-65$/^100$",
+        "-test.benchtime=100x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "baseline.txt",
+      "started": 1796509692.072993,
+      "seconds": 2.7330188751220703,
+      "loadavg_start": [
+        4.4443359375,
+        5.70556640625,
+        5.82666015625
+      ],
+      "loadavg_end": [
+        4.4443359375,
+        5.70556640625,
+        5.82666015625
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-dispatch-candidates/test-only-strategies-preflight/pair/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkDispatchAudit$/^eq\\-repeat$/^5$|^BenchmarkDispatchAudit$/^eq\\-repeat$/^100$|^BenchmarkDispatchAudit$/^eq\\-unique\\-miss$/^100$|^BenchmarkDispatchAudit$/^compact\\-repeat$/^100$|^BenchmarkDispatchAudit$/^source\\-64$/^100$|^BenchmarkDispatchAudit$/^excluded$/^100$|^BenchmarkDispatchAudit$/^wildcard$/^100$|^BenchmarkDispatchAudit$/^native\\-eq$/^100$|^BenchmarkDispatchAudit$/^native\\-gte\\-small$/^100$|^BenchmarkProductionBatch$/^Fresh$/^mixed$/^100$|^BenchmarkProductionBatch$/^Fresh$/^zero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^unrelated$/^100$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^1$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^5$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^15$|^BenchmarkDispatchAudit$/^group\\-growth$/^100$|^BenchmarkDispatchAudit$/^nine\\-repeat$/^100$|^BenchmarkDispatchAudit$/^ordinary\\-repeat$/^100$|^BenchmarkDispatchAudit$/^tiny\\-groups\\-empty$/^100$|^BenchmarkDispatchAudit$/^tiny\\-groups\\-hit$/^100$|^BenchmarkDispatchAudit$/^source\\-65$/^100$",
+        "-test.benchtime=100x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "candidate.txt",
+      "started": 1796509694.851383,
+      "seconds": 2.1119771003723145,
+      "loadavg_start": [
+        4.4443359375,
+        5.70556640625,
+        5.82666015625
+      ],
+      "loadavg_end": [
+        4.48876953125,
+        5.69384765625,
+        5.82177734375
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+Total: 1.75s
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).searchBatchGroup in /private/tmp/ruleix-dispatch-candidates/test-only-strategies/pair/candidate-src/search_batch.go
+      60ms      1.13s (flat, cum) 64.57% of Total
+         .          .    212:func (ix *Index[C, ID]) searchBatchGroup(
+         .          .    213:   root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, rows []int,
+         .          .    214:   posting *equalitySet, anchor int, scratch *batchScratch, work *batchWork,
+         .          .    215:) bool {
+         .       10ms    216:   card := posting.cardinality()
+         .          .    217:   // Required even after the chunk check: a later query can have 65+ IDs.
+      30ms       30ms    218:   if card > batchCandidateLimit {
+         .          .    219:       return batchLocalSearch(local, values, found, rows, work)
+         .          .    220:   }
+         .          .    221:   // For a short group, a global empty proof can cost less than decoding a
+         .          .    222:   // wide candidate posting and preparing its bound/wildcard masks.
+      30ms       30ms    223:   if card > 2*allCandidateScanLimit && len(rows) <= 4 &&
+         .      1.06s    224:       batchEveryEmpty(root, values, rows) {
+         .          .    225:       return false
+         .          .    226:   }
+         .          .    227:   ids := batchPostingIDs(posting, scratch.ids[:0])
+         .          .    228:   if work != nil {
+         .          .    229:       work.groups++
+ROUTINE ======================== github.com/typomaker/ruleix.batchEveryEmpty[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 }] in /private/tmp/ruleix-dispatch-candidates/test-only-strategies/pair/candidate-src/search_batch.go
+      30ms      1.06s (flat, cum) 60.57% of Total
+         .          .    252:func batchEveryEmpty[T any](root *allRule[T], values []T, rows []int) bool {
+         .          .    253:   for _, row := range rows {
+      30ms      1.06s    254:       if !root.isCardinalityZero(values[row]) {
+         .          .    255:           return false
+         .          .    256:       }
+         .          .    257:   }
+         .          .    258:   return true
+         .          .    259:}

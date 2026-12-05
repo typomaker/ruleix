@@ -47,7 +47,7 @@ func checkBatchAgainstLocal[T any](t *testing.T, index *Index[T, int], condition
 			got[i] = []int{-7}
 		}
 		var work batchWork
-		require.Equal(t, matched, index.searchBatch(conditions, got, strategy, &work), "strategy %d", strategy)
+		require.Equal(t, matched, index.searchBatchExperiment(conditions, got, strategy, &work), "strategy %d", strategy)
 		require.Equal(t, want, got, "strategy %d", strategy)
 	}
 	got := make([][]int, len(conditions))
