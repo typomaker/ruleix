@@ -495,6 +495,6 @@ with `083d951` on 96,630 input rows / 1,447 IDs. Six million-call samples per
 binary give 15.4665 → 15.411 µs per new 100-condition request, both 0 B/0 allocations;
 confirmed initial dispatch regressions were corrected with shared request flags.
 The [immutable-count and planning comparison](cardinality-build-counts.md) (`360933d` -> `8f5b64d`, common harness `da37b20`) keeps six million-call production means neutral at 15.230 -> 15.2295 us/request, both 0 B/0 allocations; focused count, ordering and native controls improve, with Build/retained-memory and complete mean/tail evidence recorded separately.
+The [current Typed/Local route comparison](batch-route-verification.md) uses the same `70d89aa` production source with only the temporary strategy constant changed: six 20,000-call fresh mixed samples give 36.671 -> 15.6155 us/request (2.35x), 771 -> 0 B and 9 -> 0 allocations; Typed remains the existing default.
 
-Optimization-specific rationale and rejected alternatives belong in
-[optimization-decisions.md](optimization-decisions.md).
+Optimization-specific rationale and rejected alternatives belong in [optimization-decisions.md](optimization-decisions.md).

@@ -477,7 +477,7 @@ search path нет reflection. Интерфейсы остаются типиз�
 | --- | --- |
 | `rule.go` | Закрытый интерфейс правил, общие capabilities и оптимизация дерева. |
 | `builder.go`, `native_root_dispatch.go` | Builder/Index publication and immutable native dispatch facts in existing mode padding. |
-| `index_search.go`, `search_materialization.go`, `search_batch.go`, `batch_context.go` | Search, batch dispatch and request context setup. Native-batch and single-query modes share the original execution byte and reset at close; the [production harness](production-public-benchmark.md) verifies complete calls against a scan oracle. |
+| `index_search.go`, `search_materialization.go`, `search_batch.go`, `batch_context.go` | Search, batch dispatch and request context setup. Native-batch and single-query modes share the original execution byte and reset at close; the [production harness](production-public-benchmark.md) checks complete calls against a scan oracle, and the [route comparison](batch-route-verification.md) isolates default Typed from ordinary fallback. |
 | `eq.go`, `immutable_cardinality.go`, `not.go` | Equality/exclusion indexes; immutable posting/wildcard counts reuse existing storage with exact fallback. |
 | `ordered.go`, `ordered_index.go`, `ordered_boundary_cardinality.go` | Ordered routing and exact boundary counts; native prefixes are reused without a new array. |
 | `between.go`, `compare_by.go` | Составные ordered-представления. |

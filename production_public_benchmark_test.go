@@ -23,6 +23,10 @@ import (
 // Reproduce with public-production/run.py --suite long; recorded test harness
 // is pinned at 23019df. See docs/production-public-benchmark.md for exact source
 // identities, batch composition, failed corrections, controls and limitations.
+// Current route ablation: production 70d89aa, shared da37b20 fixtures, 20000x
+// and six interleaved samples/route: ordinary Local 36671 -> Typed 15615.5 ns,
+// 771 -> 0 B/op and 9 -> 0 allocations/op. One context/request on both routes;
+// only the public strategy constant differs. See docs/batch-route-verification.md.
 func BenchmarkProductionBatch(b *testing.B) {
 	rows, ids := loadProductionDumpBenchmark(b)
 	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))

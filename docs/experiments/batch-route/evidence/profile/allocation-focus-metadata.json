@@ -1,0 +1,32 @@
+[
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-top",
+      "-nodecount=35",
+      "-alloc_objects",
+      "-focus=searchBatch",
+      "/private/tmp/ruleix-batch-route-verification/pair/baseline.test",
+      "/private/tmp/ruleix-batch-route-verification/pair/profile/baseline.mem"
+    ],
+    "output": "baseline-search-alloc-top.txt",
+    "scope": "Search-containing allocation stacks; includes cold/warm-up calls, not only timed iterations."
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-top",
+      "-nodecount=35",
+      "-alloc_objects",
+      "-focus=searchBatch",
+      "/private/tmp/ruleix-batch-route-verification/pair/candidate.test",
+      "/private/tmp/ruleix-batch-route-verification/pair/profile/candidate.mem"
+    ],
+    "output": "candidate-search-alloc-top.txt",
+    "scope": "Search-containing allocation stacks; includes cold/warm-up calls, not only timed iterations."
+  }
+]

@@ -253,3 +253,21 @@ remain separate. A 576-byte/block bitmap-prefix model is not enabled; the final
 native approach adds no prefix backing array. Exploratory short signals are
 rechecked against the baseline and parent rather than accepted as regressions
 or dismissed without measurement.
+
+## Current Typed versus ordinary fallback (2026-12-05)
+
+The [current route ablation](batch-route-verification.md) compares public Search
+at the same production revision `70d89aa`, changing only its strategy constant
+in an isolated Local build. Both routes use one context/request, identical fresh
+inputs and the `da37b20` public harness, with no timed bridge or diagnostic map.
+Six interleaved 20,000-call samples give 36.671 -> 15.6155 microseconds per mixed
+100-condition request: Typed is 2.35x faster, with 771 -> 0 B and 9 -> 0 allocations.
+All 16 fresh/repeated hundred-condition cohort means improve. Short controls,
+scalar/result digests, untimed counters and paired profiles remain separate.
+
+Typed remains the existing production default. The ordinary fallback remains
+necessary for unsupported/observed/wide cases and common small-call execution;
+this aggregate comparison does not justify removing its guards or prove every
+individual threshold optimal. The user reduced the million-call target; 20,000
+calls resolve the large difference, while p99.9 remains exploratory. No runtime
+selection or algorithm is changed by this verification.
