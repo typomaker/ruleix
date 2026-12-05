@@ -1,0 +1,13 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkCardinalityCounts/Refresh            500000            93.63 ns/op        0 B/op          0 allocs/op
+BenchmarkCardinalityCounts/EqualityBitmap     500000             2.235 ns/op           0 B/op          0 allocs/op
+BenchmarkCardinalityCounts/EqualityBitmapOneContainer             500000             2.235 ns/op           0 B/op          0 allocs/op
+BenchmarkCardinalityCounts/OrderedBitmapBoundary                  500000          1343 ns/op           0 B/op          0 allocs/op
+BenchmarkCardinalityCounts/OrderedNativeBoundary                  500000            26.23 ns/op        0 B/op          0 allocs/op
+BenchmarkCardinalityCounts/EqualityWildcard                       500000             3.624 ns/op           0 B/op          0 allocs/op
+BenchmarkCardinalityCounts/OrderedWildcard                        500000             4.155 ns/op           0 B/op          0 allocs/op
+BenchmarkCardinalityCounts/BetweenCacheMiss                       500000           394.1 ns/op         0 B/op          0 allocs/op
+PASS

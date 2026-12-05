@@ -1,0 +1,37 @@
+File: model.test
+Type: alloc_space
+Time: 2026-12-05 21:06:07 MSK
+Showing nodes accounting for 2196.49kB, 96.98% of 2264.96kB total
+Dropped 147 nodes (cum <= 11.32kB)
+Showing top 30 nodes out of 51
+      flat  flat%   sum%        cum   cum%
+ 1152.30kB 50.88% 50.88%  1152.30kB 50.88%  runtime/pprof.StartCPUProfile
+     320kB 14.13% 65.00%      320kB 14.13%  compress/flate.(*fastGen).addBlock
+     264kB 11.66% 76.66%   474.62kB 20.96%  compress/flate.NewWriter (inline)
+     136kB  6.00% 82.66%      136kB  6.00%  compress/flate.newFastEnc (inline)
+   75.16kB  3.32% 85.98%    75.16kB  3.32%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).insertNewKeyValueAt (inline)
+      64kB  2.83% 88.81%   210.62kB  9.30%  compress/flate.(*compressor).init
+   48.75kB  2.15% 90.96%    48.75kB  2.15%  github.com/RoaringBitmap/roaring/v2.newArrayContainer (inline)
+   43.67kB  1.93% 92.89%    43.67kB  1.93%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).clone
+   23.75kB  1.05% 93.94%    23.75kB  1.05%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+   18.48kB  0.82% 94.75%    18.48kB  0.82%  runtime/pprof.allFrames
+   17.10kB  0.76% 95.51%    17.10kB  0.76%  runtime/pprof.(*profMap).lookup
+   14.55kB  0.64% 96.15%    22.19kB  0.98%  runtime/pprof.(*profileBuilder).emitLocation
+   12.09kB  0.53% 96.68%    12.09kB  0.53%  regexp/syntax.(*compiler).inst (inline)
+    2.53kB  0.11% 96.80%    19.77kB  0.87%  testing.(*B).Run
+    1.20kB 0.053% 96.85%    35.01kB  1.55%  regexp.compile
+       1kB 0.044% 96.89%   154.76kB  6.83%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+    0.83kB 0.037% 96.93%    22.62kB     1%  testing.runBenchmarks
+    0.40kB 0.018% 96.95%    13.52kB   0.6%  testing.newMatcher
+    0.23kB  0.01% 96.96%    41.58kB  1.84%  runtime/pprof.(*profileBuilder).appendLocsForStack
+    0.22kB 0.0097% 96.97%   216.98kB  9.58%  github.com/typomaker/ruleix.BenchmarkBitmapPrefixModel
+    0.12kB 0.0055% 96.97%   222.01kB  9.80%  testing.(*B).runN
+    0.07kB 0.0031% 96.98%  1178.85kB 52.05%  testing.(*M).Run
+    0.02kB 0.00069% 96.98%    43.69kB  1.93%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).prepareSearch
+         0     0% 96.98%      320kB 14.13%  compress/flate.(*Writer).Close (inline)
+         0     0% 96.98%      320kB 14.13%  compress/flate.(*compressor).close
+         0     0% 96.98%      320kB 14.13%  compress/flate.(*compressor).deflateFast
+         0     0% 96.98%      320kB 14.13%  compress/flate.(*fastEncL1).encode
+         0     0% 96.98%      320kB 14.13%  compress/gzip.(*Writer).Close
+         0     0% 96.98%   474.62kB 20.96%  compress/gzip.(*Writer).Write
+         0     0% 96.98%   147.66kB  6.52%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add

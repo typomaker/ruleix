@@ -1,195 +1,231 @@
-# Cardinality work and immutable counts
+# Cardinality planning and immutable counts
 
-## Scope and baseline
+## Outcome
 
-Approved baseline: `360933d`. Work continues without a worktree on
-`codex/cardinality-build-counts`. Unrelated staged Roaring changes are preserved.
-This is an active investigation; no unmeasured speedup is claimed.
+Baseline production is `360933d`; candidate production is `8f5b64d`.
+The shared harness is `da37b20`. Source hashes, commands and input identity are in
+[the evidence](experiments/cardinality-counts/evidence/provenance.json).
+The primary production search remains neutral: medians of six million-call
+process means are 15.230 -> 15.2295 microseconds (-0.0033%). Median process p99
+is 26.7295 -> 26.750 microseconds (+0.077%); p99.9 is 36.396 -> 36.187
+microseconds (-0.57%). None is resolved statistically. Both variants use zero
+B/op and allocations/op. Each process receives one million distinct deterministic
+100-condition requests; A/B processes replay identical inputs. Longer mean/tail,
+Build and retained-memory controls are recorded below.
 
-## Inventory
+The changes remove redundant query/cache work and precompute only immutable
+facts that fit existing storage. Equality bitmap counts reuse the singleton
+word, which is unused by bitmap representation. Equality/ordered wildcard
+counts occupy existing node-ID alignment padding. Native ordered planning
+reuses already retained prefix counts. No per-posting cardinality map or new
+boundary-prefix array is retained by Index.
 
-| Path | Current work | Build-time opportunity |
-| --- | --- | --- |
-| Equality singleton/list | One / slice length | Already constant time |
-| Equality bitmap | Sum Roaring container sizes | Frozen count in unused singleton storage |
-| Wildcard | Sum container sizes | Constant after final Build; storage cost needs measurement |
-| Ordered block interior | Existing block-prefix difference | Already precomputed |
-| Ordered boundary | Binary search then sum qualifying leaf sizes | Native prefixes already exist; bitmap prefix has memory cost |
-| CompareBy | Operator-dependent ordered estimates / native cache | Keep native cardinality-only cache facts |
-| Between | Minimum of endpoint estimates | Query-dependent bound, not an exact intersection count |
-| Nested All | Minimum of child estimates | Query-dependent; cannot precompute one answer |
-| Local result bitmap | Cache lookup plus container count | Depends on query and cache replacement |
-| Temporary intersection | Count after filtering | Changes during execution; never freeze at Build |
+The original snapshot has 1,447 distinct external IDs, mapped to dense internal
+slots. Its postings fit one Roaring container; it does not exercise the focused
+512-container case. Counting one container saves fractions of a nanosecond,
+while existing narrow-source selection already avoids many expensive estimates.
+This bounds the relevance of the large focused count speedup to this snapshot;
+it is not evidence that the full public search became hundreds of times faster.
 
-## Plan refresh experiment
+The public CPU profiles and dispatch source show that the principal 100-offer
+workload mainly uses batchTypedMasks and small-Between/equality masks. This
+path avoids ordinary per-offer All replanning. Together with the one-container
+posting sizes, this explains why planning gains do not imply a comparable gain
+for this production workload. The Darwin profiles include substantial
+runtime.kevent samples; their overall percentages are not treated as a precise
+breakdown of Search business work.
 
-`reuseLocalPlan` acquires cached operands in addition to validating a plan.
-Simply deleting its call after refresh would change operand acquisition.
-The candidate instead preserves Local acquisition and skips repeated immutable
-posting lookups and validation of the just-written plan. Fresh ranking clears
-slots because a failed reused order can leave slots in another child order.
-Counter tests exercise an invalidated plan and observed/non-observed acquisition.
+## What can be precomputed
 
-## Acceptance
+| Fact | Treatment |
+| --- | --- |
+| Equality singleton or compact list size | Already one / slice length; no duplicate metadata |
+| Equality bitmap posting size | Captured from the existing interning fingerprint |
+| Equality/ordered wildcard size | Captured during final search preparation |
+| Native ordered leaf size | Already stored in native descriptors |
+| Native ordered boundary range | Existing prefix difference replaces a leaf-count loop |
+| Bitmap ordered boundary range | Exact leaf sum; representation checked once per boundary |
+| Between result | Query-dependent endpoint bound; not a single Build-time count |
+| All result | Query-dependent intersection; child sizes do not determine overlap |
+| Local result or temporary intersection | Depends on query/replacement/filtering; never frozen at Build |
 
-Compare independent changes against their production parent and the baseline.
-Use identical public Search fixtures, original dump identity and independent
-oracle; measure fresh/repeated widths 1/5/15/100, million-call 100-condition
-controls, all latency units, allocations, Build cost and retained memory.
-Record profiles and reasonable fixes for reproduced regressions. Run tests,
-vet/lint, >=90% changed executable line coverage, whitespace and file limits.
-Evidence and final conclusions will replace this investigation checkpoint.
+Counts are recorded after relevant Build transformations. The compact encoding
+reserves zero for unprepared/overflow values; the largest counts keep exact
+Roaring counting. Rebuilt/cloned state retains the ordinary fallback until
+publication metadata is valid. Public Index postings remain immutable.
+Layout tests cover scalar, string and UUID-sized equality types, ordered rules
+and ranked buffers. Cached fields and mode flags do not grow these layouts.
 
-## First measurements and cache-miss experiment
+Ordinary nested conjunctions are flattened during Build. An inspected hierarchy
+still needs per-query bounds; it cannot use one precomputed All cardinality.
+Global posting size does not establish overlap with the current source IDs.
 
-M1 Max, Go 1.27.3, GOMAXPROCS=1, GOGC=100. Six interleaved samples per
-variant, 500,000 calls, common fixture hashes in the prepared metadata:
-`360933d` versus `42b14cf` refresh planning: 118.35 -> 92.53 ns (-21.82%),
-zero allocations. This is a private planner diagnostic, not end-to-end search.
-The 200,000-call six-sample public short review found mixed/1 +0.76% and
-unrelated/5 +0.66% exploratory signals. Paired CPU/allocation profiles were
-collected. Extra fresh-slot clearing and layout are hypotheses; mitigation
-continues. The first source is not accepted as a final release.
+## Removed repeated work
 
-Ordered and Between use the same bitmap cache for their cached cardinality.
-A new capability skips a second lookup after a proven bitmap miss. CompareBy
-keeps the existing native count-only fallback. Getter counter tests use an
-existing empty cache, since an absent ordered cache returns before the getter.
-Targeted refresh, miss-count and wildcard batch correctness checks pass.
+A rejected Local order can leave working slots in another child order. Clear
+those slots only after reuse fails, not for every fresh child. Refresh retains
+already acquired immutable postings and counts, while preserving required Local
+bitmap acquisition, empty proofs and cache observation.
 
-The first mitigation clears rejected-plan slots only after a reuse failure,
-not on every fresh child. Fresh inline buffers and returned pooled buffers
-are already clear. Targeted planning, Local, native and batch checks pass.
-The cache-miss parent pair (`42b14cf` to `60661b9`) measures Between miss ranking
-611.55 -> 601.4 ns (-1.66%) in the same six-sample private protocol; getter
-counter tests establish removal of the repeated cache query separately.
+An observational planning probe now captures each getter once and returns a
+borrowed cached bitmap or an estimate for that captured query. Ordered/Between
+no longer retrieve the same boundary for bitmap lookup, cached cardinality and
+raw estimation. CompareBy preserves native count-only cache facts. Probes do
+not create/admit/replace cache entries; inspection aliases observe a ready
+bitmap once with the already measured count. Native posting-cache misses also
+pass their captured key directly to resolution, removing a second getter and
+query-struct copy. The uncached resolver keeps its existing path. Getter tests
+cover hits, misses, eviction, wildcard and unpacked/native representations.
 
-## Immutable count candidate
+Full ranking still checks cheap emptiness first and avoids expensive counts
+once a sufficiently small source is available. For a fresh, unobserved, native
+single-condition group with at least eight operands and an already cheap narrow
+bound, an unsorted group can defer tail ordering. It first filters the whole
+small ID group by the next smallest operand. If survivors remain, it sorts the
+rest once and uses the ordinary rejection order. Already sorted groups need no
+mode marker; an already-leading source is not copied back to itself. Broad,
+small, observed and reusable-plan cases retain their established paths.
 
-Equality bitmap postings store an encoded count in their unused singleton word
-at interning, reusing the existing fingerprint count. Equality and ordered
-wildcard counts occupy former node-ID alignment padding and are filled by
-final search preparation. Counts too large for the encoding retain exact
-Roaring counting. Build mutation invalidates cached metadata; cloning clears
-publication identity. No per-posting map or duplicated native count is added.
-Layout tests compare against the original field layouts for scalar, string
-and UUID-sized types. Targeted immutable, range, Local and batch tests pass.
-The real dump's IDs fit one Roaring container; large multi-container gains
-must not be described as measured production gains.
+Native root dispatch facts are immutable as well. A mode byte in existing
+Index padding records whether unwrapping is needed and whether the root can
+supply a batch bitmap. This removes repeated root-type checks on conjunction
+batches without retaining another interface or changing execution capabilities.
 
-The `0160c16` -> `523108e` six-sample count diagnostics measure 532.15 ->
-2.2955 ns for 512-container equality, 2.9315 -> 2.2915 ns for one-container
-equality, and about 552 -> 3.62 ns for the wildcard count diagnostics. All
-remain allocation-free. Build: 607,619 B and 3,976 allocations on both sides;
-retained bytes/index 104,553 -> 104,554 (16 indexes/process, six samples).
-Build time +0.57% is unresolved. These are isolated diagnostics.
+Owned/deferred markers share the original ranked ownership byte. Separate bools
+kept Sizeof unchanged but changed aggregate argument and swap lowering on arm64.
+The ordinary and alternate native kernels are dispatched directly by the caller,
+avoiding an unnecessary second kernel frame and argument forwarding. The
+ordinary kernel keeps its result local to the successful return branch.
+A Build-time direct native-All flag bypasses repeated mode, observation and
+root-type dispatch while preserving exclusions and the ordinary All kernel.
 
-## Boundary prefix candidate
+## Focused evidence
 
-Monotone native ordered blocks already retain logical-value prefix counts.
-Planning now uses their difference, avoiding a descriptor loop. Native blocks
-without a prefix and bitmap blocks keep exact leaf summation, with the storage
-representation resolved once per boundary rather than once per leaf. No new
-prefix array is allocated. Boundary tests exhaust both directions and strict /
-inclusive edges for all three representations, including out-of-domain values.
-The ordinary bitmap prefix idea requires additional retained metadata; assess
-its storage explicitly before considering an additional index.
+All release comparisons use one M1 Max, Go 1.27.3/Darwin arm64,
+GOMAXPROCS=1, GOGC=100, test CPU=1. The count/refresh cases are private operation
+diagnostics and are not public request latency. The ordering fixture uses public
+Index.Search and checks positive and rejecting results.
 
-`523108e` -> `15952ff` boundary diagnostics: native 105.4 -> 26.62 ns
-(-74.74%), bitmap 1,452.5 -> 1,349 ns (-7.13%), Between miss ranking
-601.55 -> 402.65 ns (-33.06%). No metadata storage is added by this change.
-Small untouched diagnostic differences still need final public controls.
-The immutable short review has an exploratory mixed/5 p99.9 signal (+11.9%)
-with nearly unchanged mean; repeat with one million requests before acceptance.
+The final ordering fixture (`360933d` to `8f5b64d`, six interleaved million-call
+samples) is 1,838 -> 1,826.5 ns for the positive case (-0.63%) and 1,101 ->
+995.45 ns for rejection (-9.59%). It remains allocation-free. The final six native batch
+controls improve 0.30–1.95%, and one-slot EQ controls improve 2.36–2.51%. Raw samples and exploratory statistics are kept;
+these observations are not a universal equivalence guarantee.
 
-## Minimum-only ordering experiment
+The captured-query parent control (`2d414be` to `da37b20`, six 500,000-call
+samples) measures Between cache-miss planning 406.1 -> 396.05 ns (-2.47%).
+Getter counter tests separately establish one read per endpoint, including
+cache misses, wrapped rules and native count-only fallback.
 
-A candidate selects only the minimum narrow source for unobserved one-condition
-native requests, keeping full sorting for other modes. The new public fixture
-has a four-ID equality source, descending broad filters, a late eight-ID filter
-and a native CompareBy operand. Positive and rejecting variants verify that
-Search results remain correct. One-call runs validate fixture routing only;
-comparable latency and profiles are still required. Remaining operand order
-can change rejection work, so minimum-only ordering is not assumed beneficial.
+Build (512 builds/process, six samples/variant) is 817.5525 -> 817.2475
+microseconds (-0.04%), 607,616.5 -> 607,617.5 B/op and 3,976 allocations on
+both sides. Retaining 128 indexes/process across two GCs gives 104,505 ->
+104,509.5 B/index; overlapping run ranges are 104,474–104,513 and
+104,489–104,521. This does not resolve retained growth; layout tests separately
+prove the new metadata uses existing space.
 
-`15952ff` -> `cd16758`, six interleaved million-call samples, public minimum
-fixture: positive 1,840.5 -> 1,709.5 ns (-7.12%), rejecting 1,109.5 ->
-1,483 ns (+33.66%). Paired CPU profiles show Contains cumulative samples
-0.34 -> 0.83 s while ranking falls 0.68 -> 0.56 s across both fixture cases;
-allocation profiles are preserved. Minimum-only planning performs extra
-validation in schema order. It is not accepted as a final implementation.
+Private native contexts cover 1/2/3/4/7/8/100 distinct keys. Open-context sizes
+are identical (592–976 B/context); all closed sizes are 456 B/context.
+Allocation counts match. Distinct=100 has a 1 B/op sample difference while
+both retained sizes match; this is not presented as exact byte equivalence.
 
-The correction lazily extracts the next smallest operand only when an ID
-reaches it, retaining that sorted prefix for subsequent IDs. This preserves
-the original stable cardinality order. A counter test has two source IDs:
-the rejecting child is checked twice and the broad child once, rather than
-checking the broad child for the already rejected ID. The marker fits ranked
-buffer padding; a layout test verifies no growth. Targeted Local, batch,
-immutable, native correctness and one-call public fixture checks pass.
+The final baseline-to-`8f5b64d` count review (six interleaved 500,000-call
+samples) is allocation-free in all eight cases:
 
-The million-call repeat of the immutable mixed/5 tail signal does not confirm
-a slowdown: mean 2,790.5 -> 2,779.5 ns, p99 4,417 -> 4,437.5 ns, p99.9
-8,229 -> 8,375.5 ns; six samples per version. Final controls remain necessary.
+| Private operation | Baseline ns | Candidate ns | Change |
+| --- | ---: | ---: | ---: |
+| Equality bitmap, 512 containers | 529.5 | 2.2685 | -99.57% |
+| Equality bitmap, one container | 2.895 | 2.2655 | -21.74% |
+| Equality wildcard | 546.9 | 3.6265 | -99.34% |
+| Ordered wildcard | 548.35 | 3.624 | -99.34% |
+| Ordered bitmap boundary | 1455.5 | 1343.5 | -7.69% |
+| Ordered native boundary | 104.5 | 26.535 | -74.61% |
+| Between planning cache miss | 612.85 | 398.4 | -34.99% |
+| Refresh | 116.45 | 92.165 | -20.85% |
 
-The fully lazy `ea77218` correction improves rejection but adds overhead when
-all operands are reached and for tiny native groups. Against `cd16758`, six
-million-call samples: positive +12.04%, rejecting -30.20%; six 200,000-call
-native controls show AllEQ +5.00%, AllAlias +3.01%, WideAllEQ +2.19%.
-Both minimum and native paired CPU/allocation profiles are preserved.
 
-The next correction keeps groups below eight on the established full sort.
-Wide groups select the first remaining filter; if any ID passes it, the rest
-is sorted once. Rejection still avoids unused sorting, while positive cases
-avoid repeated selection. Deduplicated groups with at most two operands use
-the established native kernel. Targeted checks and compatible v2.14 lint pass.
-The shared wide fixture now also runs as a normal public correctness test.
+The last native-key parent comparison (`ab61d22` to `8f5b64d`, six interleaved
+100,000-call samples) measures 33,830 -> 33,324 ns (-1.50%) per 100-condition
+AllEQ request with distinct values. This isolates repeated key retrieval from
+the broader final production comparison.
 
-A separate test-only bitmap prefix model records the additional allocation and
-retention needed for a newly allocated boundary prefix. It is not integrated
-into production. The native-prefix correction above reuses existing storage.
+## Corrections that mattered
 
-The `ea77218` -> `9c314dc` adaptive candidate restores small native controls
-(AllEQ -4.39%, AllAlias -3.25%), but the wide positive fixture remains slower
-(+2.65% against the already slower parent). Paired profiles are retained.
-A further correction filters all small source IDs against the first remaining
-operand before sorting any tail. Survivors then use a plain validation loop
-with no per-operand sorting-state branch. The caller dispatches directly to
-this kernel, avoiding a second ordinary-kernel frame and argument forwarding.
-Targeted tests cover public fixtures, native wildcard postings, unsupported
-source fallback, stable output and selective rejection. Compatible lint passes.
+Minimum-only ordering (`cd16758`) improves the positive ordering fixture but
+slows rejection by 33.66%. Paired profiles show additional Contains work after
+losing useful rejection order. Fully lazy ordering and one-time tail sorting
+restore early rejection but add positive/tiny-group overhead. Subsequent paired
+profiles and assembly localize record copies, sorting state and kernel frames;
+the final correction preserves rejection order and avoids those extra paths.
 
-`24bdba9` still slows the positive fixture versus `15952ff` by 4.91%, while
-rejecting improves 9.27%. Paired profiles and bounded assembly were collected.
-The two-bool ranked record keeps Sizeof 32 but changes aggregate argument /
-swap lowering: the candidate has separate ownership/deferred byte moves and
-bulk temporary/write-barrier moves in the inlined tail sort. The correction
-packs both markers into the original ownership byte. Owned materialization
-replaces the native marker; borrowed deferred postings must never be released.
-Full tests/examples and compatible lint pass; ownership, byte offset and size
-invariants are checked. Measurement is required before attributing the full
-time difference to this lowering change.
+The ranked-record experiment is a useful limitation of layout tests: keeping
+32 bytes does not ensure the compiler performs the same number of moves.
+Separate ownership/deferred bools add argument byte moves and change temporary /
+write-barrier copy lowering. Sharing one byte restores the original primitive
+record shape. Sorted/self-copy work and duplicated eligibility checks are then
+removed before accepting the ordering change.
 
-The bitmap prefix model now shares routing, comparator calls and block-prefix
-arithmetic between both lanes and checks the scalar count. Storage accounting
-isolates the additional backing array; the model has no private production
-input and is not an implemented Index feature.
+A short immutable-count review flags mixed/5 p99.9 at +11.9%. The million-call
+repeat does not confirm it: mean -0.39%, p99 +0.46%, p99.9 +1.78%, six samples
+per variant. Final acceptance also reviews mean and tails. A short empty-request
+signal is likewise not reproduced in the final million-call empty controls.
+Focused fresh/repeated intersection-empty reviews and the store-empty review
+also do not reproduce the initial short matrix signals.
 
-`2d414be` reduces the positive minimum-fixture penalty versus `15952ff` to
-0.85%, while rejecting improves 8.29%; WideAllEQ still shows +2.81%. Both
-parent/original comparisons and paired profiles are retained. The final
-ordering correction skips selecting/copying an already sorted group, avoids
-self-copy when the source is first, and reuses the existing single-native
-admission predicate. Deferred ordering is limited to already cheap narrow
-bounds, so broad estimation cannot pay for an extra minimum scan.
+Final acceptance found sub-percent native dispatch signals after the count
+changes. Immutable root flags remove repeated unwrapping/type assertions;
+direct native-All dispatch avoids ordinary mode/observation checks. Keeping the
+ordinary result local gives a -0.37% parent median (not resolved statistically),
+so it is not presented as the sole cause of the earlier slowdown. Native cache
+misses then remove a directly counted duplicate getter. Final six-case native
+batch medians are all lower, with unchanged 336 B / four allocations per call.
+Individual timing differences alone do not prove a complete compiler-layout
+explanation; paired profiles, checkpoint identities and measured corrections
+remain available rather than turning that hypothesis into a rejection.
 
-## Captured query facts
+The final 156-case native screen has no allocation-count increases. Longer
+single/wider controls reproduce improvements, and ShuffledRange/8-slot repeats
+resolve the +4.09% short signal to -0.04%/+0.02% (neither resolved). The fresh
+empty-result review repeats one million calls: mean +0.19%, p99/p99.9 lower,
+none resolved. Longer unrelated/5 and five mean/tail reviews likewise do not
+confirm the short matrix signals. Some tail estimates remain noisy; raw samples
+and exploratory tests are preserved rather than claiming universal equivalence.
 
-The earlier bitmap-miss capability removes a repeated cache search but still
-reads ordered getters twice and Between getters twice per side. A combined
-observational probe now captures each getter once and returns a borrowed
-bitmap or its bound for that captured query. Equality, ordered, Between and
-CompareBy implement the probe; inspection wrappers retain hit/cardinality
-observations. Native count-only facts are preserved, and a native cache miss
-must not admit an entry. Counter, alias-observer, empty-cache and native-cache
-miss tests pass; the obsolete miss marker is removed. Ordinary uncached
-estimators retain their established paths. No new Index state is added.
+An empty-batch million-call control initially flags +0.135 ns (+0.21%). Six
+10-million-call repeats give +0.075 ns (p=0.699) versus the baseline; the parent
+review is also unresolved. Entry/empty-return machine words match exactly.
+Per-call time.Now/time.Since overhead is material in these ~65 ns controls.
+The paired profiles and assembly excerpts preserve this limitation.
+
+Large-range byte screens differ by 24/25 B/op on 4.64/2.37 MB allocation paths.
+At 500 calls the gaps shrink to 5.5/2 B/op; allocation counts match. Rate-one
+profiles sample every allocation: major bitmap payload sites are identical;
+the candidate allocates 7.54 KiB less overall, mainly sync.Pool chain/pinning
+variation. These profiles include setup and are not latency samples. They do
+not identify an added search payload or new retained array.
+
+## Bitmap prefix alternative
+
+The test-only bitmap prefix model shares routing, comparisons and whole-block
+arithmetic between lanes and checks its scalar result. A new 65-entry prefix
+makes lookup 1,345.5 -> 22.925 ns in this bounded model, but adds 576 retained
+bytes and one allocation per boundary block. Memory-rate-one profiles attribute
+that backing allocation to modelBitmapPrefix; the baseline has none.
+This fresh-array design is not enabled under the retained-memory constraint.
+The correction uses existing native prefixes and hoists bitmap representation
+checks without retaining a new array. The model timing is not a production
+Index.Search performance claim or rejection of every possible prefix layout.
+
+## Verification and reproduction
+
+The original production snapshot is 96,630 rows / 1,447 distinct modifier IDs,
+SHA256 ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472.
+The local copy is ignored and mode 0600; no original rows are committed.
+The public harness supplies new deterministic batches and an independent scalar
+oracle; see [the protocol](experiments/cardinality-counts/README.md).
+
+Full tests with the original dump and examples pass, as do vet and compatible
+v2.14 lint. Changed executable-line coverage is 269/284 (94.7%). Final artifacts
+include bounded raw output, source identities, all latency units, profiles,
+assembly excerpts and compressed coverage. Binaries/full source archives remain
+in the private task directory. Unrelated staged user changes are excluded.

@@ -1,0 +1,37 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-05 20:13:21 MSK
+Showing nodes accounting for 25594, 99.52% of 25718 total
+Dropped 29 nodes (cum <= 128)
+      flat  flat%   sum%        cum   cum%
+     13108 50.97% 50.97%      13108 50.97%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).clone
+      6554 25.48% 76.45%       6554 25.48%  github.com/RoaringBitmap/roaring/v2.New (inline)
+      5461 21.23% 97.69%       5461 21.23%  runtime/pprof.allFrames
+       455  1.77% 99.46%        455  1.77%  github.com/typomaker/ruleix.newLocalBitmapPool
+        16 0.062% 99.52%      19761 76.84%  github.com/typomaker/ruleix.newCountsMinimumIndex
+         0     0% 99.52%      13108 50.97%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Clone (inline)
+         0     0% 99.52%      19745 76.78%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).Build
+         0     0% 99.52%        455  1.77%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).Search (inline)
+         0     0% 99.52%        455  1.77%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).batchContext
+         0     0% 99.52%        455  1.77%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).searchBatch
+         0     0% 99.52%       6554 25.48%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }]).insert
+         0     0% 99.52%      13108 50.97%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }]).prepareSearch
+         0     0% 99.52%       6554 25.48%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).insert
+         0     0% 99.52%      13108 50.97%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).prepareSearch
+         0     0% 99.52%       6554 25.48%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insert (inline)
+         0     0% 99.52%       6554 25.48%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertOrdered
+         0     0% 99.52%       6554 25.48%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+         0     0% 99.52%      13108 50.97%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).prepareSearch
+         0     0% 99.52%      20216 78.61%  github.com/typomaker/ruleix.BenchmarkCardinalityMinimum.func1
+         0     0% 99.52%       6554 25.48%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+         0     0% 99.52%      19745 76.78%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+         0     0% 99.52%       6554 25.48%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+         0     0% 99.52%      19745 76.78%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+         0     0% 99.52%      13108 50.97%  github.com/typomaker/ruleix.prepareBitmapForSearch
+         0     0% 99.52%      13108 50.97%  github.com/typomaker/ruleix.prepareRuleSearch[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }]
+         0     0% 99.52%       5471 21.27%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0% 99.52%       5497 21.37%  runtime/pprof.(*profileBuilder).build
+         0     0% 99.52%       5497 21.37%  runtime/pprof.profileWriter
+         0     0% 99.52%       7100 27.61%  testing.(*B).launch
+         0     0% 99.52%      13116 51.00%  testing.(*B).run1.func1
+         0     0% 99.52%      20216 78.61%  testing.(*B).runN

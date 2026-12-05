@@ -1,0 +1,21 @@
+TEXT github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8]).searchBatch(SB) /private/tmp/ruleix-cardinality-build/release-final/candidate-src/search_batch.go
+  search_batch.go:62    0x1002ecc40     f9400b90        MOVD 16(R28), R16
+  search_batch.go:62    0x1002ecc44     d10103f1        SUB $64, RSP, R17
+  search_batch.go:62    0x1002ecc48     eb10023f        CMP R16, R17
+  search_batch.go:62    0x1002ecc4c     54001dc9        BLS 238(PC)
+  search_batch.go:62    0x1002ecc50     f8140ffe        MOVD.W R30, -192(RSP)
+  search_batch.go:62    0x1002ecc54     f81f83fd        MOVD R29, -8(RSP)
+  search_batch.go:62    0x1002ecc58     d10023fd        SUB $8, RSP, R29
+  search_batch.go:62    0x1002ecc5c     f9006fe2        MOVD R2, 216(RSP)
+  search_batch.go:62    0x1002ecc60     f9007be5        MOVD R5, 240(RSP)
+  search_batch.go:62    0x1002ecc64     f9005bff        MOVD ZR, 176(RSP)
+  search_batch.go:62    0x1002ecc68     3901bfff        MOVB ZR, 111(RSP)
+  search_batch.go:62    0x1002ecc6c     3901b7ff        MOVB ZR, 109(RSP)
+  search_batch.go:63    0x1002ecc70     eb0300df        CMP R3, R6
+  search_batch.go:63    0x1002ecc74     54001b21        BNE 217(PC)
+  search_batch.go:66    0x1002ecc78     b40013e3        CBZ R3, 159(PC)
+  search_batch.go:67    0x1002ecef4     3901b7ff        MOVB ZR, 109(RSP)
+  search_batch.go:67    0x1002ecef8     aa1f03e0        MOVD ZR, R0
+  search_batch.go:67    0x1002ecefc     f85f83fd        MOVD -8(RSP), R29
+  search_batch.go:67    0x1002ecf00     f84c07fe        MOVD.P 192(RSP), R30
+  search_batch.go:67    0x1002ecf04     d65f03c0        RET

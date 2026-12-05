@@ -1,0 +1,78 @@
+TEXT github.com/typomaker/ruleix.appendNativeLazyRanked[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int](SB) /private/tmp/ruleix-cardinality-build/release-final/candidate-src/native_lazy_ranked.go
+  native_lazy_ranked.go:10  0x1001b7f00     f9400b90        MOVD 16(R28), R16
+  native_lazy_ranked.go:10  0x1001b7f04     d10d43f1        SUB $848, RSP, R17
+  native_lazy_ranked.go:10  0x1001b7f08     eb10023f        CMP R16, R17
+  native_lazy_ranked.go:10  0x1001b7f0c     54005aa9        BLS 725(PC)
+  native_lazy_ranked.go:10  0x1001b7f10     d10f43f4        SUB $976, RSP, R20
+  native_lazy_ranked.go:10  0x1001b7f14     a93ffa9d        STP (R29, R30), -8(R20)
+  native_lazy_ranked.go:10  0x1001b7f18     9100029f        MOVD R20, RSP
+  native_lazy_ranked.go:10  0x1001b7f1c     d10023fd        SUB $8, RSP, R29
+  native_lazy_ranked.go:10  0x1001b7f20     f90233e2        MOVD R2, 1120(RSP)
+  native_lazy_ranked.go:10  0x1001b7f24     f90243e6        MOVD R6, 1152(RSP)
+  native_lazy_ranked.go:10  0x1001b7f28     f9024fe9        MOVD R9, 1176(RSP)
+  native_lazy_ranked.go:10  0x1001b7f2c     f9025bec        MOVD R12, 1200(RSP)
+  native_lazy_ranked.go:14  0x1001b7f30     910433eb        ADD $268, RSP, R11
+  native_lazy_ranked.go:14  0x1001b7f34     a9007d7f        STP (ZR, ZR), (R11)
+  native_lazy_ranked.go:14  0x1001b7f38     a9017d7f        STP (ZR, ZR), 16(R11)
+  native_lazy_ranked.go:15  0x1001b7f3c     a940402f        LDP (R1), (R15, R16)
+  native_lazy_ranked.go:15  0x1001b7f40     b40058c3        CBZ R3, 710(PC)
+  native_lazy_ranked.go:15  0x1001b7f44     f9400851        MOVD 16(R2), R17
+  native_lazy_ranked.go:15  0x1001b7f48     eb11021f        CMP R17, R16
+  native_lazy_ranked.go:15  0x1001b7f4c     54005809        BLS 704(PC)
+  native_lazy_ranked.go:15  0x1001b7f50     f9022be0        MOVD R0, 1104(RSP)
+  native_lazy_ranked.go:15  0x1001b7f54     f9022fe1        MOVD R1, 1112(RSP)
+  native_lazy_ranked.go:15  0x1001b7f58     f9023fe5        MOVD R5, 1144(RSP)
+  native_lazy_ranked.go:15  0x1001b7f5c     f90263ee        MOVD R14, 1216(RSP)
+  native_lazy_ranked.go:15  0x1001b7f60     f9025fed        MOVD R13, 1208(RSP)
+  native_lazy_ranked.go:15  0x1001b7f64     f9025bec        MOVD R12, 1200(RSP)
+  native_lazy_ranked.go:15  0x1001b7f68     f90253ea        MOVD R10, 1184(RSP)
+  native_lazy_ranked.go:15  0x1001b7f6c     f9024fe9        MOVD R9, 1176(RSP)
+  native_lazy_ranked.go:15  0x1001b7f70     f9024be8        MOVD R8, 1168(RSP)
+  native_lazy_ranked.go:15  0x1001b7f74     f90247e7        MOVD R7, 1160(RSP)
+  native_lazy_ranked.go:15  0x1001b7f78     f90243e6        MOVD R6, 1152(RSP)
+  native_lazy_ranked.go:15  0x1001b7f7c     f9023be4        MOVD R4, 1136(RSP)
+  native_lazy_ranked.go:15  0x1001b7f80     f90237e3        MOVD R3, 1128(RSP)
+  native_lazy_ranked.go:15  0x1001b7f84     f90233e2        MOVD R2, 1120(RSP)
+  native_lazy_ranked.go:15  0x1001b7f88     f9400000        MOVD (R0), R0
+  native_lazy_ranked.go:15  0x1001b7f8c     8b1111ec        ADD R17<<4, R15, R12
+  native_lazy_ranked.go:15  0x1001b7f90     a9403181        LDP (R12), (R1, R12)
+  native_lazy_ranked.go:15  0x1001b7f94     a9401043        LDP (R2), (R3, R4)
+  native_lazy_ranked.go:15  0x1001b7f98     39406046        MOVBU 24(R2), R6
+  native_lazy_ranked.go:15  0x1001b7f9c     910023ed        ADD $8, RSP, R13
+  native_lazy_ranked.go:15  0x1001b7fa0     910f63ee        ADD $984, RSP, R14
+  native_lazy_ranked.go:15  0x1001b7fa4     ad4045d0        FLDPQ (R14), (F16, F17)
+  native_lazy_ranked.go:15  0x1001b7fa8     ad0045b0        FSTPQ (F16, F17), (R13)
+  native_lazy_ranked.go:15  0x1001b7fac     ad4145d0        FLDPQ 32(R14), (F16, F17)
+  native_lazy_ranked.go:15  0x1001b7fb0     ad0145b0        FSTPQ (F16, F17), 32(R13)
+  native_lazy_ranked.go:15  0x1001b7fb4     ad4245d0        FLDPQ 64(R14), (F16, F17)
+  native_lazy_ranked.go:15  0x1001b7fb8     ad0245b0        FSTPQ (F16, F17), 64(R13)
+  native_lazy_ranked.go:15  0x1001b7fbc     3dc019d0        FMOVQ 96(R14), F16
+  native_lazy_ranked.go:15  0x1001b7fc0     3d8019b0        FMOVQ F16, 96(R13)
+  native_lazy_ranked.go:15  0x1001b7fc4     f94039d9        MOVD 112(R14), R25
+  native_lazy_ranked.go:15  0x1001b7fc8     f90039b9        MOVD R25, 112(R13)
+  native_lazy_ranked.go:15  0x1001b7fcc     aa0c03e2        MOVD R12, R2
+  native_lazy_ranked.go:15  0x1001b7fd0     aa0503e7        MOVD R5, R7
+  native_lazy_ranked.go:15  0x1001b7fd4     aa0b03e8        MOVD R11, R8
+  native_lazy_ranked.go:15  0x1001b7fd8     aa1f03e9        MOVD ZR, R9
+  native_lazy_ranked.go:15  0x1001b7fdc     b27d03ea        ORR $8, ZR, R10
+  native_lazy_ranked.go:15  0x1001b7fe0     aa1103e5        MOVD R17, R5
+  native_lazy_ranked.go:15  0x1001b7fe4     97fffed3        CALL github.com/typomaker/ruleix.nativeRankedSlots[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }](SB)
+  native_lazy_ranked.go:16  0x1001b7fe8     360001a3        TBZ $0, R3, 13(PC)
+  native_lazy_ranked.go:19  0x1001b7fec     f9423be5        MOVD 1136(RSP), R5
+  native_lazy_ranked.go:19  0x1001b7ff0     d10004a6        SUB $1, R5, R6
+  native_lazy_ranked.go:19  0x1001b7ff4     cb0603e6        NEG R6, R6
+  native_lazy_ranked.go:19  0x1001b7ff8     937ffcc6        ASR $63, R6, R6
+  native_lazy_ranked.go:19  0x1001b7ffc     927b00c6        AND $32, R6, R6
+  native_lazy_ranked.go:19  0x1001b8000     f94233e7        MOVD 1120(RSP), R7
+  native_lazy_ranked.go:19  0x1001b8004     8b0600e3        ADD R6, R7, R3
+  native_lazy_ranked.go:19  0x1001b8008     f94237e8        MOVD 1128(RSP), R8
+  native_lazy_ranked.go:19  0x1001b800c     d1000509        SUB $1, R8, R9
+  native_lazy_ranked.go:84  0x1001b8010     aa1f03e4        MOVD ZR, R4
+  native_lazy_ranked.go:84  0x1001b8014     b24003ea        ORR $1, ZR, R10
+  native_lazy_ranked.go:84  0x1001b8018     1400000b        JMP 11(PC)
+  native_lazy_ranked.go:17  0x1001b801c     f9425be0        MOVD 1200(RSP), R0
+  native_lazy_ranked.go:17  0x1001b8020     f9425fe1        MOVD 1208(RSP), R1
+  native_lazy_ranked.go:17  0x1001b8024     f94263e2        MOVD 1216(RSP), R2
+  native_lazy_ranked.go:17  0x1001b8028     aa1f03e3        MOVD ZR, R3
+  native_lazy_ranked.go:17  0x1001b802c     a97ffbfd        LDP -8(RSP), (R29, R30)
+  native_lazy_ranked.go:17  0x1001b8030     910f43ff        ADD $976, RSP, RSP

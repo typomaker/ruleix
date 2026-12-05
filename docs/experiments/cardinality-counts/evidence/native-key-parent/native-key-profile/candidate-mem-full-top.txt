@@ -1,0 +1,16 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-05 22:59:43 MSK
+Showing nodes accounting for 4244467, 99.68% of 4258130 total
+Dropped 46 nodes (cum <= 21290)
+      flat  flat%   sum%        cum   cum%
+   4244403 99.68% 99.68%    4244403 99.68%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).rememberLocalPlan
+        64 0.0015% 99.68%    4248563 99.78%  github.com/typomaker/ruleix.benchmarkNativeConsumerCase.func1
+         0     0% 99.68%    4248499 99.77%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).Search (inline)
+         0     0% 99.68%    4244403 99.68%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).search
+         0     0% 99.68%    4248499 99.77%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).searchBatch
+         0     0% 99.68%    4244403 99.68%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).rankChildren
+         0     0% 99.68%    4244403 99.68%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]
+         0     0% 99.68%    4244403 99.68%  github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]
+         0     0% 99.68%    4248499 99.77%  testing.(*B).launch
+         0     0% 99.68%    4255936 99.95%  testing.(*B).runN

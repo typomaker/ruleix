@@ -1,0 +1,201 @@
+Source: filter-original/prepared.json; Go tool objdump excerpt.
+TEXT github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }]).rankChildren(SB) /private/tmp/ruleix-cardinality-build/filter-original/baseline-src/all_empty_ranking.go
+...
+  all_empty_ranking.go:67   0x1001bf7c4     5400052d        BLE 41(PC)
+  all_empty_ranking.go:67   0x1001bf7c8     aa0703e8        MOVD R7, R8
+  all_empty_ranking.go:68   0x1001bf7cc     14000003        JMP 3(PC)
+  all_empty_ranking.go:69   0x1001bf7d0     f90001a7        MOVD R7, (R13)
+  all_empty_ranking.go:68   0x1001bf7d4     aa0c03e7        MOVD R12, R7
+  all_empty_ranking.go:68   0x1001bf7d8     f10000ff        CMP $0, R7
+  all_empty_ranking.go:68   0x1001bf7dc     54ffff0d        BLE -8(PC)
+...
+  all_empty_ranking.go:68   0x1001bf7f8     54fffe29        BLS -15(PC)
+  all_empty_ranking.go:68   0x1001bf7fc     d37be8e7        LSL $5, R7, R7
+  all_empty_ranking.go:68   0x1001bf800     d37be990        LSL $5, R12, R16
+  all_empty_ranking.go:69   0x1001bf804     394061b1        MOVBU 24(R13), R17
+  all_empty_ranking.go:69   0x1001bf808     f8706870        MOVD (R3)(R16), R16
+  all_empty_ranking.go:69   0x1001bf80c     39406133        MOVBU 24(R9), R19
+  all_empty_ranking.go:69   0x1001bf810     f8676867        MOVD (R3)(R7), R7
+  all_empty_ranking.go:69   0x1001bf814     a900bd2e        STP (R14, R15), 8(R9)
+  all_empty_ranking.go:69   0x1001bf818     39006131        MOVB R17, 24(R9)
+  all_empty_ranking.go:69   0x1001bf81c     90003b1b        ADRP 7733248(PC), R27
+  all_empty_ranking.go:69   0x1001bf820     b94fd36e        MOVWU 4048(R27), R14
+  all_empty_ranking.go:69   0x1001bf824     340000ee        CBZW R14, 7(PC)
+  all_empty_ranking.go:69   0x1001bf828     f9008bf0        MOVD R16, 272(RSP)
+  all_empty_ranking.go:69   0x1001bf82c     f940012e        MOVD (R9), R14
+  all_empty_ranking.go:69   0x1001bf830     97fb205c        CALL runtime.gcWriteBarrier2(SB)
+  all_empty_ranking.go:69   0x1001bf834     f9408bef        MOVD 272(RSP), R15
+  all_empty_ranking.go:69   0x1001bf838     a9003b2f        STP (R15, R14), (R25)
+  all_empty_ranking.go:69   0x1001bf83c     aa0f03f0        MOVD R15, R16
+  all_empty_ranking.go:69   0x1001bf840     f9000130        MOVD R16, (R9)
+  all_empty_ranking.go:69   0x1001bf844     a900adaa        STP (R10, R11), 8(R13)
+  all_empty_ranking.go:69   0x1001bf848     390061b3        MOVB R19, 24(R13)
+  all_empty_ranking.go:69   0x1001bf84c     90003b1b        ADRP 7733248(PC), R27
+  all_empty_ranking.go:69   0x1001bf850     b94fd369        MOVWU 4048(R27), R9
+  all_empty_ranking.go:69   0x1001bf854     34fffbe9        CBZW R9, -33(PC)
+  all_empty_ranking.go:69   0x1001bf858     f94001a9        MOVD (R13), R9
+  all_empty_ranking.go:69   0x1001bf85c     97fb2051        CALL runtime.gcWriteBarrier2(SB)
+  all_empty_ranking.go:69   0x1001bf860     a9002727        STP (R7, R9), (R25)
+  all_empty_ranking.go:69   0x1001bf864     17ffffdb        JMP -37(PC)
+  all_empty_ranking.go:74   0x1001bf868     f9402847        MOVD 80(R2), R7
+  all_empty_ranking.go:74   0x1001bf86c     b40004c7        CBZ R7, 38(PC)
+  bitmap_pool.go:31     0x1001bf870     3943c447        MOVBU 241(R2), R7
+...
+  all_empty_ranking.go:67   0x1001e2ee0     5400050d        BLE 40(PC)
+  all_empty_ranking.go:67   0x1001e2ee4     aa0603e2        MOVD R6, R2
+  all_empty_ranking.go:68   0x1001e2ee8     14000003        JMP 3(PC)
+  all_empty_ranking.go:69   0x1001e2eec     f90001e6        MOVD R6, (R15)
+  all_empty_ranking.go:68   0x1001e2ef0     aa0e03e6        MOVD R14, R6
+  all_empty_ranking.go:68   0x1001e2ef4     f10000df        CMP $0, R6
+  all_empty_ranking.go:68   0x1001e2ef8     54ffff0d        BLE -8(PC)
+...
+  all_empty_ranking.go:68   0x1001e2f14     54fffe29        BLS -15(PC)
+  all_empty_ranking.go:68   0x1001e2f18     d37be8c6        LSL $5, R6, R6
+  all_empty_ranking.go:68   0x1001e2f1c     d37be9d3        LSL $5, R14, R19
+  all_empty_ranking.go:69   0x1001e2f20     394061f4        MOVBU 24(R15), R20
+  all_empty_ranking.go:69   0x1001e2f24     f8736913        MOVD (R8)(R19), R19
+  all_empty_ranking.go:69   0x1001e2f28     39406175        MOVBU 24(R11), R21
+  all_empty_ranking.go:69   0x1001e2f2c     f8666906        MOVD (R8)(R6), R6
+  all_empty_ranking.go:69   0x1001e2f30     a900c570        STP (R16, R17), 8(R11)
+  all_empty_ranking.go:69   0x1001e2f34     39006174        MOVB R20, 24(R11)
+  all_empty_ranking.go:69   0x1001e2f38     b00039fb        ADRP 7589888(PC), R27
+  all_empty_ranking.go:69   0x1001e2f3c     b94fd370        MOVWU 4048(R27), R16
+  all_empty_ranking.go:69   0x1001e2f40     340000d0        CBZW R16, 6(PC)
+  all_empty_ranking.go:69   0x1001e2f44     f9400170        MOVD (R11), R16
+  all_empty_ranking.go:69   0x1001e2f48     f9004bf0        MOVD R16, 144(RSP)
+  all_empty_ranking.go:69   0x1001e2f4c     97fa9295        CALL runtime.gcWriteBarrier2(SB)
+  all_empty_ranking.go:69   0x1001e2f50     f9404bf0        MOVD 144(RSP), R16
+  all_empty_ranking.go:69   0x1001e2f54     a9004333        STP (R19, R16), (R25)
+  all_empty_ranking.go:69   0x1001e2f58     f9000173        MOVD R19, (R11)
+  all_empty_ranking.go:69   0x1001e2f5c     a900b5ec        STP (R12, R13), 8(R15)
+  all_empty_ranking.go:69   0x1001e2f60     390061f5        MOVB R21, 24(R15)
+  all_empty_ranking.go:69   0x1001e2f64     b00039fb        ADRP 7589888(PC), R27
+  all_empty_ranking.go:69   0x1001e2f68     b94fd36b        MOVWU 4048(R27), R11
+  all_empty_ranking.go:69   0x1001e2f6c     34fffc0b        CBZW R11, -32(PC)
+  all_empty_ranking.go:69   0x1001e2f70     f94001eb        MOVD (R15), R11
+  all_empty_ranking.go:69   0x1001e2f74     97fa928b        CALL runtime.gcWriteBarrier2(SB)
+  all_empty_ranking.go:69   0x1001e2f78     a9002f26        STP (R6, R11), (R25)
+  all_empty_ranking.go:69   0x1001e2f7c     17ffffdc        JMP -36(PC)
+  all_empty_ranking.go:74   0x1001e2f80     f94028e6        MOVD 80(R7), R6
+  all_empty_ranking.go:74   0x1001e2f84     b4000446        CBZ R6, 34(PC)
+  bitmap_pool.go:31     0x1001e2f88     3943c4e6        MOVBU 241(R7), R6
+...
+  all_empty_ranking.go:67   0x1002469d8     5400052d        BLE 41(PC)
+  all_empty_ranking.go:67   0x1002469dc     aa0703e8        MOVD R7, R8
+  all_empty_ranking.go:68   0x1002469e0     14000003        JMP 3(PC)
+  all_empty_ranking.go:69   0x1002469e4     f90001a7        MOVD R7, (R13)
+  all_empty_ranking.go:68   0x1002469e8     aa0c03e7        MOVD R12, R7
+  all_empty_ranking.go:68   0x1002469ec     f10000ff        CMP $0, R7
+  all_empty_ranking.go:68   0x1002469f0     54ffff0d        BLE -8(PC)
+...
+  all_empty_ranking.go:68   0x100246a0c     54fffe29        BLS -15(PC)
+  all_empty_ranking.go:68   0x100246a10     d37be8e7        LSL $5, R7, R7
+  all_empty_ranking.go:68   0x100246a14     d37be990        LSL $5, R12, R16
+  all_empty_ranking.go:69   0x100246a18     394061b1        MOVBU 24(R13), R17
+  all_empty_ranking.go:69   0x100246a1c     f8706870        MOVD (R3)(R16), R16
+  all_empty_ranking.go:69   0x100246a20     39406133        MOVBU 24(R9), R19
+  all_empty_ranking.go:69   0x100246a24     f8676867        MOVD (R3)(R7), R7
+  all_empty_ranking.go:69   0x100246a28     a900bd2e        STP (R14, R15), 8(R9)
+  all_empty_ranking.go:69   0x100246a2c     39006131        MOVB R17, 24(R9)
+  all_empty_ranking.go:69   0x100246a30     b00036db        ADRP 7180288(PC), R27
+  all_empty_ranking.go:69   0x100246a34     b94fd36e        MOVWU 4048(R27), R14
+  all_empty_ranking.go:69   0x100246a38     340000ee        CBZW R14, 7(PC)
+  all_empty_ranking.go:69   0x100246a3c     f90053f0        MOVD R16, 160(RSP)
+  all_empty_ranking.go:69   0x100246a40     f940012e        MOVD (R9), R14
+  all_empty_ranking.go:69   0x100246a44     97f903d7        CALL runtime.gcWriteBarrier2(SB)
+  all_empty_ranking.go:69   0x100246a48     f94053ef        MOVD 160(RSP), R15
+  all_empty_ranking.go:69   0x100246a4c     a9003b2f        STP (R15, R14), (R25)
+  all_empty_ranking.go:69   0x100246a50     aa0f03f0        MOVD R15, R16
+  all_empty_ranking.go:69   0x100246a54     f9000130        MOVD R16, (R9)
+  all_empty_ranking.go:69   0x100246a58     a900adaa        STP (R10, R11), 8(R13)
+  all_empty_ranking.go:69   0x100246a5c     390061b3        MOVB R19, 24(R13)
+  all_empty_ranking.go:69   0x100246a60     b00036db        ADRP 7180288(PC), R27
+  all_empty_ranking.go:69   0x100246a64     b94fd369        MOVWU 4048(R27), R9
+  all_empty_ranking.go:69   0x100246a68     34fffbe9        CBZW R9, -33(PC)
+  all_empty_ranking.go:69   0x100246a6c     f94001a9        MOVD (R13), R9
+  all_empty_ranking.go:69   0x100246a70     97f903cc        CALL runtime.gcWriteBarrier2(SB)
+  all_empty_ranking.go:69   0x100246a74     a9002727        STP (R7, R9), (R25)
+  all_empty_ranking.go:69   0x100246a78     17ffffdb        JMP -37(PC)
+  all_empty_ranking.go:74   0x100246a7c     f9402847        MOVD 80(R2), R7
+  all_empty_ranking.go:74   0x100246a80     b4000387        CBZ R7, 28(PC)
+  bitmap_pool.go:31     0x100246a84     3943c447        MOVBU 241(R2), R7
+...
+  all_empty_ranking.go:67   0x100267608     5400052d        BLE 41(PC)
+  all_empty_ranking.go:67   0x10026760c     aa0803e9        MOVD R8, R9
+  all_empty_ranking.go:68   0x100267610     14000003        JMP 3(PC)
+  all_empty_ranking.go:69   0x100267614     f90001c8        MOVD R8, (R14)
+  all_empty_ranking.go:68   0x100267618     aa0d03e8        MOVD R13, R8
+  all_empty_ranking.go:68   0x10026761c     f100011f        CMP $0, R8
+  all_empty_ranking.go:68   0x100267620     54ffff0d        BLE -8(PC)
+...
+  all_empty_ranking.go:68   0x10026763c     54fffe29        BLS -15(PC)
+  all_empty_ranking.go:68   0x100267640     d37be908        LSL $5, R8, R8
+  all_empty_ranking.go:68   0x100267644     d37be9b1        LSL $5, R13, R17
+  all_empty_ranking.go:69   0x100267648     394061d3        MOVBU 24(R14), R19
+  all_empty_ranking.go:69   0x10026764c     f8716891        MOVD (R4)(R17), R17
+  all_empty_ranking.go:69   0x100267650     f8686888        MOVD (R4)(R8), R8
+  all_empty_ranking.go:69   0x100267654     39406154        MOVBU 24(R10), R20
+  all_empty_ranking.go:69   0x100267658     a900c14f        STP (R15, R16), 8(R10)
+  all_empty_ranking.go:69   0x10026765c     39006153        MOVB R19, 24(R10)
+  all_empty_ranking.go:69   0x100267660     900035db        ADRP 7045120(PC), R27
+  all_empty_ranking.go:69   0x100267664     b94fd36f        MOVWU 4048(R27), R15
+  all_empty_ranking.go:69   0x100267668     340000ef        CBZW R15, 7(PC)
+  all_empty_ranking.go:69   0x10026766c     f90053f1        MOVD R17, 160(RSP)
+  all_empty_ranking.go:69   0x100267670     f940014f        MOVD (R10), R15
+  all_empty_ranking.go:69   0x100267674     97f880cb        CALL runtime.gcWriteBarrier2(SB)
+  all_empty_ranking.go:69   0x100267678     f94053f0        MOVD 160(RSP), R16
+  all_empty_ranking.go:69   0x10026767c     a9003f30        STP (R16, R15), (R25)
+  all_empty_ranking.go:69   0x100267680     aa1003f1        MOVD R16, R17
+  all_empty_ranking.go:69   0x100267684     f9000151        MOVD R17, (R10)
+  all_empty_ranking.go:69   0x100267688     a900b1cb        STP (R11, R12), 8(R14)
+  all_empty_ranking.go:69   0x10026768c     390061d4        MOVB R20, 24(R14)
+  all_empty_ranking.go:69   0x100267690     900035db        ADRP 7045120(PC), R27
+  all_empty_ranking.go:69   0x100267694     b94fd36a        MOVWU 4048(R27), R10
+  all_empty_ranking.go:69   0x100267698     34fffbea        CBZW R10, -33(PC)
+  all_empty_ranking.go:69   0x10026769c     f94001ca        MOVD (R14), R10
+  all_empty_ranking.go:69   0x1002676a0     97f880c0        CALL runtime.gcWriteBarrier2(SB)
+  all_empty_ranking.go:69   0x1002676a4     a9002b28        STP (R8, R10), (R25)
+  all_empty_ranking.go:69   0x1002676a8     17ffffdb        JMP -37(PC)
+  all_empty_ranking.go:74   0x1002676ac     f9402868        MOVD 80(R3), R8
+  all_empty_ranking.go:74   0x1002676b0     b40003e8        CBZ R8, 31(PC)
+  bitmap_pool.go:31     0x1002676b4     3943c468        MOVBU 241(R3), R8
+...
+  all_empty_ranking.go:67   0x1002f3804     5400052d        BLE 41(PC)
+  all_empty_ranking.go:67   0x1002f3808     aa0703e8        MOVD R7, R8
+  all_empty_ranking.go:68   0x1002f380c     14000003        JMP 3(PC)
+  all_empty_ranking.go:69   0x1002f3810     f90001a7        MOVD R7, (R13)
+  all_empty_ranking.go:68   0x1002f3814     aa0c03e7        MOVD R12, R7
+  all_empty_ranking.go:68   0x1002f3818     f10000ff        CMP $0, R7
+  all_empty_ranking.go:68   0x1002f381c     54ffff0d        BLE -8(PC)
+...
+  all_empty_ranking.go:68   0x1002f3838     54fffe29        BLS -15(PC)
+  all_empty_ranking.go:68   0x1002f383c     d37be8e7        LSL $5, R7, R7
+  all_empty_ranking.go:68   0x1002f3840     d37be990        LSL $5, R12, R16
+  all_empty_ranking.go:69   0x1002f3844     394061b1        MOVBU 24(R13), R17
+  all_empty_ranking.go:69   0x1002f3848     f8706870        MOVD (R3)(R16), R16
+  all_empty_ranking.go:69   0x1002f384c     39406133        MOVBU 24(R9), R19
+  all_empty_ranking.go:69   0x1002f3850     f8676867        MOVD (R3)(R7), R7
+  all_empty_ranking.go:69   0x1002f3854     a900bd2e        STP (R14, R15), 8(R9)
+  all_empty_ranking.go:69   0x1002f3858     39006131        MOVB R17, 24(R9)
+  all_empty_ranking.go:69   0x1002f385c     9000317b        ADRP 6471680(PC), R27
+  all_empty_ranking.go:69   0x1002f3860     b94fd36e        MOVWU 4048(R27), R14
+  all_empty_ranking.go:69   0x1002f3864     340000ee        CBZW R14, 7(PC)
+  all_empty_ranking.go:69   0x1002f3868     f9009bf0        MOVD R16, 304(RSP)
+  all_empty_ranking.go:69   0x1002f386c     f940012e        MOVD (R9), R14
+  all_empty_ranking.go:69   0x1002f3870     97f6504c        CALL runtime.gcWriteBarrier2(SB)
+  all_empty_ranking.go:69   0x1002f3874     f9409bef        MOVD 304(RSP), R15
+  all_empty_ranking.go:69   0x1002f3878     a9003b2f        STP (R15, R14), (R25)
+  all_empty_ranking.go:69   0x1002f387c     aa0f03f0        MOVD R15, R16
+  all_empty_ranking.go:69   0x1002f3880     f9000130        MOVD R16, (R9)
+  all_empty_ranking.go:69   0x1002f3884     a900adaa        STP (R10, R11), 8(R13)
+  all_empty_ranking.go:69   0x1002f3888     390061b3        MOVB R19, 24(R13)
+  all_empty_ranking.go:69   0x1002f388c     9000317b        ADRP 6471680(PC), R27
+  all_empty_ranking.go:69   0x1002f3890     b94fd369        MOVWU 4048(R27), R9
+  all_empty_ranking.go:69   0x1002f3894     34fffbe9        CBZW R9, -33(PC)
+  all_empty_ranking.go:69   0x1002f3898     f94001a9        MOVD (R13), R9
+  all_empty_ranking.go:69   0x1002f389c     97f65041        CALL runtime.gcWriteBarrier2(SB)
+  all_empty_ranking.go:69   0x1002f38a0     a9002727        STP (R7, R9), (R25)
+  all_empty_ranking.go:69   0x1002f38a4     17ffffdb        JMP -37(PC)
+  all_empty_ranking.go:74   0x1002f38a8     f9402847        MOVD 80(R2), R7
+  all_empty_ranking.go:74   0x1002f38ac     b40004c7        CBZ R7, 38(PC)
+  bitmap_pool.go:31     0x1002f38b0     3943c447        MOVBU 241(R2), R7

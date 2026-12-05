@@ -1,0 +1,37 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-05 19:47:13 MSK
+Showing nodes accounting for 4119224, 99.70% of 4131692 total
+Dropped 29 nodes (cum <= 20658)
+Showing top 30 nodes out of 58
+      flat  flat%   sum%        cum   cum%
+   1608295 38.93% 38.93%    1608295 38.93%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).rememberLocalPlan
+    784742 18.99% 57.92%     784742 18.99%  github.com/typomaker/ruleix.comparableValueCacheReplace[go.shape.[16]uint8]
+    557064 13.48% 71.40%     557064 13.48%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+    327686  7.93% 79.33%     327686  7.93%  github.com/RoaringBitmap/roaring/v2.newArrayContainer (inline)
+    305838  7.40% 86.74%     305838  7.40%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+    172042  4.16% 90.90%     172042  4.16%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+    139272  3.37% 94.27%     139272  3.37%  encoding/json/v2.makeString
+     98305  2.38% 96.65%     409619  9.91%  github.com/typomaker/ruleix_test.(*productionDumpRange).UnmarshalJSON
+     84956  2.06% 98.71%     494575 11.97%  github.com/typomaker/ruleix_test.readProductionDump
+     40960  0.99% 99.70%      40960  0.99%  github.com/typomaker/ruleix.(*equalitySet).add
+        54 0.0013% 99.70%      41014  0.99%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).add
+        10 0.00024% 99.70%    3583635 86.74%  github.com/typomaker/ruleix_test.benchmarkPublicProductionCase
+         0     0% 99.70%     409619  9.91%  encoding/json.(*Decoder).Decode
+         0     0% 99.70%     311314  7.53%  encoding/json.Unmarshal (inline)
+         0     0% 99.70%     172042  4.16%  encoding/json/internal/jsonwire.AppendUnquote
+         0     0% 99.70%     172042  4.16%  encoding/json/internal/jsonwire.UnquoteMayCopy
+         0     0% 99.70%     409619  9.91%  encoding/json/v2.Unmarshal
+         0     0% 99.70%     409619  9.91%  encoding/json/v2.makeMethodArshaler.func6
+         0     0% 99.70%     311314  7.53%  encoding/json/v2.makeStringArshaler.func2
+         0     0% 99.70%     409619  9.91%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 99.70%     409619  9.91%  encoding/json/v2.unmarshalDecode
+         0     0% 99.70%     884750 21.41%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0% 99.70%     218456  5.29%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).And
+         0     0% 99.70%     152920  3.70%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate
+         0     0% 99.70%     152920  3.70%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate.func1 (inline)
+         0     0% 99.70%      87382  2.11%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0% 99.70%     152920  3.70%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iterate (inline)
+         0     0% 99.70%      87382  2.11%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).appendCopy
+         0     0% 99.70%      87382  2.11%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).appendCopyMany (inline)
+         0     0% 99.70%     218456  5.29%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getWritableContainerAtIndex

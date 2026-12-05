@@ -10,8 +10,7 @@ import (
 
 var countBenchmarkSink uint64
 
-// Investigation baseline: M1 Max, Go 1.27.3, GOMAXPROCS=1. Results and
-// interleaved commands are recorded in docs/cardinality-build-counts.md.
+// countsPosting exposes immutable postings for the refresh diagnostic.
 type countsPosting struct{ bits *roaring.Bitmap }
 
 func (*countsPosting) rule()                                                   {}
@@ -24,6 +23,11 @@ func (r *countsPosting) search(_ int, dst *roaring.Bitmap, _ *bitmapPool)      {
 func (*countsPosting) exclude(int, *roaring.Bitmap, *bitmapPool)               {}
 func (*countsPosting) collectBuildStatistics([]nodeBuildStatistics)            {}
 
+// M1 Max, Go 1.27.3, GOMAXPROCS=1, GOGC=100; 360933d/8f5b64d, shared da37b20
+// fixtures, 500000x and six interleaved samples per binary. Equality/512:
+// 529.5 -> 2.2685 ns; native boundary: 104.5 -> 26.535 ns; Between miss:
+// 612.85 -> 398.4 ns; refresh: 116.45 -> 92.165 ns. All cases allocate zero.
+// Exact commands and scope: docs/experiments/cardinality-counts/README.md.
 func BenchmarkCardinalityCounts(b *testing.B) {
 	b.Run("Refresh", benchmarkCountRefresh)
 	b.Run("EqualityBitmap", benchmarkCountEqualityBitmap)
@@ -157,6 +161,10 @@ func benchmarkCountWildcard(b *testing.B, ordered bool) {
 
 // Build and retained bytes are compared independently from search latency.
 // Retained runs use 16 live indexes per process and two full GCs.
+// Same host/revisions/harness as the count controls. Build: 512x/six samples,
+// 817.5525 -> 817.2475 us, 3976 allocations both. Retained: 128x/six samples,
+// 104505 -> 104509.5 B/index across two GCs; run variance overlaps.
+// Raw byte variation and unchanged layouts: docs/cardinality-build-counts.md.
 func BenchmarkCardinalityCountBuild(b *testing.B) {
 	rows := make([][2]int, 4096)
 	ids := make([]int, len(rows))

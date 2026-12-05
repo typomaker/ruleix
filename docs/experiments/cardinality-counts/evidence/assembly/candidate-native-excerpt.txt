@@ -1,0 +1,450 @@
+Source: filter-original/prepared.json; Go tool objdump excerpt.
+TEXT github.com/typomaker/ruleix.appendNativeLazyRanked[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int](SB) /private/tmp/ruleix-cardinality-build/filter-original/candidate-src/native_lazy_ranked.go
+...
+  native_lazy_ranked.go:14  0x1001b6a00     910433ef        ADD $268, RSP, R15
+  native_lazy_ranked.go:14  0x1001b6a04     a9007dff        STP (ZR, ZR), (R15)
+  native_lazy_ranked.go:14  0x1001b6a08     a9017dff        STP (ZR, ZR), 16(R15)
+  native_lazy_ranked.go:15  0x1001b6a0c     a9404430        LDP (R1), (R16, R17)
+  native_lazy_ranked.go:15  0x1001b6a10     b40057c3        CBZ R3, 702(PC)
+  native_lazy_ranked.go:15  0x1001b6a14     f9400853        MOVD 16(R2), R19
+  native_lazy_ranked.go:15  0x1001b6a18     eb13023f        CMP R19, R17
+  native_lazy_ranked.go:15  0x1001b6a1c     54005709        BLS 696(PC)
+  native_lazy_ranked.go:15  0x1001b6a20     f9025be0        MOVD R0, 1200(RSP)
+  native_lazy_ranked.go:15  0x1001b6a24     f9025fe1        MOVD R1, 1208(RSP)
+  native_lazy_ranked.go:15  0x1001b6a28     f9026fe5        MOVD R5, 1240(RSP)
+  native_lazy_ranked.go:15  0x1001b6a2c     f90293ee        MOVD R14, 1312(RSP)
+  native_lazy_ranked.go:15  0x1001b6a30     f9028fed        MOVD R13, 1304(RSP)
+  native_lazy_ranked.go:15  0x1001b6a34     f9028bec        MOVD R12, 1296(RSP)
+  native_lazy_ranked.go:15  0x1001b6a38     f90283ea        MOVD R10, 1280(RSP)
+  native_lazy_ranked.go:15  0x1001b6a3c     f9027fe9        MOVD R9, 1272(RSP)
+  native_lazy_ranked.go:15  0x1001b6a40     f9027be8        MOVD R8, 1264(RSP)
+  native_lazy_ranked.go:15  0x1001b6a44     f90277e7        MOVD R7, 1256(RSP)
+  native_lazy_ranked.go:15  0x1001b6a48     f90273e6        MOVD R6, 1248(RSP)
+  native_lazy_ranked.go:15  0x1001b6a4c     f9026be4        MOVD R4, 1232(RSP)
+  native_lazy_ranked.go:15  0x1001b6a50     f90267e3        MOVD R3, 1224(RSP)
+  native_lazy_ranked.go:15  0x1001b6a54     f90263e2        MOVD R2, 1216(RSP)
+  native_lazy_ranked.go:15  0x1001b6a58     f9400000        MOVD (R0), R0
+  native_lazy_ranked.go:15  0x1001b6a5c     a9401043        LDP (R2), (R3, R4)
+  native_lazy_ranked.go:15  0x1001b6a60     39406046        MOVBU 24(R2), R6
+  native_lazy_ranked.go:15  0x1001b6a64     39406447        MOVBU 25(R2), R7
+  native_lazy_ranked.go:15  0x1001b6a68     8b13120c        ADD R19<<4, R16, R12
+  native_lazy_ranked.go:15  0x1001b6a6c     a9400981        LDP (R12), (R1, R2)
+  native_lazy_ranked.go:15  0x1001b6a70     910023ec        ADD $8, RSP, R12
+  native_lazy_ranked.go:15  0x1001b6a74     9110e3ed        ADD $1080, RSP, R13
+  native_lazy_ranked.go:15  0x1001b6a78     ad4045b0        FLDPQ (R13), (F16, F17)
+  native_lazy_ranked.go:15  0x1001b6a7c     ad004590        FSTPQ (F16, F17), (R12)
+  native_lazy_ranked.go:15  0x1001b6a80     ad4145b0        FLDPQ 32(R13), (F16, F17)
+  native_lazy_ranked.go:15  0x1001b6a84     ad014590        FSTPQ (F16, F17), 32(R12)
+  native_lazy_ranked.go:15  0x1001b6a88     ad4245b0        FLDPQ 64(R13), (F16, F17)
+  native_lazy_ranked.go:15  0x1001b6a8c     ad024590        FSTPQ (F16, F17), 64(R12)
+  native_lazy_ranked.go:15  0x1001b6a90     3dc019b0        FMOVQ 96(R13), F16
+  native_lazy_ranked.go:15  0x1001b6a94     3d801990        FMOVQ F16, 96(R12)
+  native_lazy_ranked.go:15  0x1001b6a98     f94039b9        MOVD 112(R13), R25
+  native_lazy_ranked.go:15  0x1001b6a9c     f9003999        MOVD R25, 112(R12)
+  native_lazy_ranked.go:15  0x1001b6aa0     aa0503e8        MOVD R5, R8
+  native_lazy_ranked.go:15  0x1001b6aa4     aa0f03e9        MOVD R15, R9
+  native_lazy_ranked.go:15  0x1001b6aa8     aa1f03ea        MOVD ZR, R10
+  native_lazy_ranked.go:15  0x1001b6aac     b27d03eb        ORR $8, ZR, R11
+  native_lazy_ranked.go:15  0x1001b6ab0     aa1303e5        MOVD R19, R5
+  native_lazy_ranked.go:15  0x1001b6ab4     97fffecb        CALL github.com/typomaker/ruleix.nativeRankedSlots[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }](SB)
+  native_lazy_ranked.go:16  0x1001b6ab8     360001a3        TBZ $0, R3, 13(PC)
+  native_lazy_ranked.go:19  0x1001b6abc     f9426be5        MOVD 1232(RSP), R5
+  native_lazy_ranked.go:19  0x1001b6ac0     d10004a6        SUB $1, R5, R6
+...
+  native_lazy_ranked.go:89  0x1001b6b50     eb08009f        CMP R8, R4
+  native_lazy_ranked.go:89  0x1001b6b54     54004d02        BCS 616(PC)
+  native_lazy_ranked.go:19  0x1001b6b58     f9019fe3        MOVD R3, 824(RSP)
+  native_lazy_ranked.go:15  0x1001b6b5c     f900afe1        MOVD R1, 344(RSP)
+  native_lazy_ranked.go:15  0x1001b6b60     f901cbe0        MOVD R0, 912(RSP)
+  native_lazy_ranked.go:89  0x1001b6b64     8b041466        ADD R4<<5, R3, R6
+  native_lazy_ranked.go:89  0x1001b6b68     ad4004c0        FLDPQ (R6), (F0, F1)
+  native_lazy_ranked.go:89  0x1001b6b6c     ad1b87e0        FSTPQ (F0, F1), 880(RSP)
+...
+  native_lazy_ranked.go:95  0x1001b6e18     f900b3e8        MOVD R8, 352(RSP)
+  native_lazy_ranked.go:95  0x1001b6e1c     aa0803e0        MOVD R8, R0
+  native_lazy_ranked.go:96  0x1001b6e20     14000006        JMP 6(PC)
+  native_lazy_ranked.go:97  0x1001b6e24     ad400540        FLDPQ (R10), (F0, F1)
+  native_lazy_ranked.go:97  0x1001b6e28     ad000420        FSTPQ (F0, F1), (R1)
+  native_lazy_ranked.go:97  0x1001b6e2c     910fa3fb        ADD $1000, RSP, R27
+  native_lazy_ranked.go:97  0x1001b6e30     ad400760        FLDPQ (R27), (F0, F1)
+  native_lazy_ranked.go:97  0x1001b6e34     ad000540        FSTPQ (F0, F1), (R10)
+  native_lazy_ranked.go:96  0x1001b6e38     f100011f        CMP $0, R8
+  native_lazy_ranked.go:96  0x1001b6e3c     54fffe8d        BLE -12(PC)
+  native_lazy_ranked.go:96  0x1001b6e40     8b0814c1        ADD R8<<5, R6, R1
+...
+  native_lazy_ranked.go:96  0x1001b6e50     f940054b        MOVD 8(R10), R11
+  native_lazy_ranked.go:96  0x1001b6e54     eb09017f        CMP R9, R11
+  native_lazy_ranked.go:96  0x1001b6e58     54fffda9        BLS -19(PC)
+  native_lazy_ranked.go:97  0x1001b6e5c     ad400420        FLDPQ (R1), (F0, F1)
+  native_lazy_ranked.go:97  0x1001b6e60     910fa3fb        ADD $1000, RSP, R27
+  native_lazy_ranked.go:97  0x1001b6e64     ad000760        FSTPQ (F0, F1), (R27)
+  native_lazy_ranked.go:97  0x1001b6e68     b0003b9b        ADRP 7802880(PC), R27
+  native_lazy_ranked.go:97  0x1001b6e6c     b94fd369        MOVWU 4048(R27), R9
+  native_lazy_ranked.go:97  0x1001b6e70     34fffda9        CBZW R9, -19(PC)
+  native_lazy_ranked.go:96  0x1001b6e74     f9020be1        MOVD R1, 1040(RSP)
+  native_lazy_ranked.go:96  0x1001b6e78     f900b7e8        MOVD R8, 360(RSP)
+  native_lazy_ranked.go:96  0x1001b6e7c     f90207ea        MOVD R10, 1032(RSP)
+  native_lazy_ranked.go:97  0x1001b6e80     f0003580        ADRP 7024640(PC), R0
+  native_lazy_ranked.go:97  0x1001b6e84     91166000        ADD $1432, R0, R0
+  native_lazy_ranked.go:97  0x1001b6e88     aa0a03e2        MOVD R10, R2
+  native_lazy_ranked.go:97  0x1001b6e8c     97f99c8d        CALL runtime.wbMove(SB)
+  native_lazy_ranked.go:97  0x1001b6e90     f0003580        ADRP 7024640(PC), R0
+  native_lazy_ranked.go:97  0x1001b6e94     91166000        ADD $1432, R0, R0
+  native_lazy_ranked.go:97  0x1001b6e98     f94207e1        MOVD 1032(RSP), R1
+  native_lazy_ranked.go:97  0x1001b6e9c     910fa3e2        ADD $1000, RSP, R2
+  native_lazy_ranked.go:97  0x1001b6ea0     97f99c88        CALL runtime.wbMove(SB)
+  native_lazy_ranked.go:95  0x1001b6ea4     f940b3e0        MOVD 352(RSP), R0
+  native_lazy_ranked.go:97  0x1001b6ea8     f9420be1        MOVD 1040(RSP), R1
+  native_lazy_ranked.go:51  0x1001b6eac     f941b7e2        MOVD 872(RSP), R2
+  native_lazy_ranked.go:51  0x1001b6eb0     f940a7e3        MOVD 328(RSP), R3
+  native_lazy_ranked.go:96  0x1001b6eb4     f9419be6        MOVD 816(RSP), R6
+  native_lazy_ranked.go:95  0x1001b6eb8     f9409fe7        MOVD 312(RSP), R7
+  native_lazy_ranked.go:96  0x1001b6ebc     f940b7e8        MOVD 360(RSP), R8
+  native_lazy_ranked.go:97  0x1001b6ec0     f94207ea        MOVD 1032(RSP), R10
+  native_lazy_ranked.go:97  0x1001b6ec4     17ffffd8        JMP -40(PC)
+  native_lazy_ranked.go:48  0x1001b6ec8     9107c3e8        ADD $496, RSP, R8
+  native_lazy_ranked.go:48  0x1001b6ecc     d28000a9        MOVD $5, R9
+  native_lazy_ranked.go:48  0x1001b6ed0     a8817d1f        STP.P (ZR, ZR), 16(R8)
+...
+  native_lazy_ranked.go:25  0x1001b74f0     17fffe33        JMP -461(PC)
+  native_lazy_ranked.go:89  0x1001b74f4     97fb41df        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:85  0x1001b74f8     97fb41de        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x1001b74fc     aa1303e0        MOVD R19, R0
+  native_lazy_ranked.go:15  0x1001b7500     aa1103e1        MOVD R17, R1
+  native_lazy_ranked.go:15  0x1001b7504     97fb41db        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x1001b7508     97fb41da        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x1001b750c     d503201f        NOOP
+  native_lazy_ranked.go:10  0x1001b7510     a90807e0        STP (R0, R1), 128(RSP)
+  native_lazy_ranked.go:10  0x1001b7514     a9090fe2        STP (R2, R3), 144(RSP)
+  native_lazy_ranked.go:10  0x1001b7518     a90a17e4        STP (R4, R5), 160(RSP)
+...
+  native_lazy_ranked.go:14  0x1001dc6cc     9102f3ee        ADD $188, RSP, R14
+  native_lazy_ranked.go:14  0x1001dc6d0     a9007ddf        STP (ZR, ZR), (R14)
+  native_lazy_ranked.go:14  0x1001dc6d4     a9017ddf        STP (ZR, ZR), 16(R14)
+  native_lazy_ranked.go:15  0x1001dc6d8     a940402f        LDP (R1), (R15, R16)
+  native_lazy_ranked.go:15  0x1001dc6dc     b4005188        CBZ R8, 652(PC)
+  native_lazy_ranked.go:15  0x1001dc6e0     f94008f1        MOVD 16(R7), R17
+  native_lazy_ranked.go:15  0x1001dc6e4     eb11021f        CMP R17, R16
+  native_lazy_ranked.go:15  0x1001dc6e8     540050c9        BLS 646(PC)
+  native_lazy_ranked.go:15  0x1001dc6ec     f9020fe0        MOVD R0, 1048(RSP)
+  native_lazy_ranked.go:15  0x1001dc6f0     f90213e1        MOVD R1, 1056(RSP)
+  native_lazy_ranked.go:15  0x1001dc6f4     f90233ea        MOVD R10, 1120(RSP)
+  native_lazy_ranked.go:15  0x1001dc6f8     f9023fed        MOVD R13, 1144(RSP)
+  native_lazy_ranked.go:15  0x1001dc6fc     f9023bec        MOVD R12, 1136(RSP)
+  native_lazy_ranked.go:15  0x1001dc700     f90237eb        MOVD R11, 1128(RSP)
+  native_lazy_ranked.go:15  0x1001dc704     f9022fe9        MOVD R9, 1112(RSP)
+  native_lazy_ranked.go:15  0x1001dc708     f9022be8        MOVD R8, 1104(RSP)
+  native_lazy_ranked.go:15  0x1001dc70c     f90227e7        MOVD R7, 1096(RSP)
+  native_lazy_ranked.go:15  0x1001dc710     f9400000        MOVD (R0), R0
+  native_lazy_ranked.go:15  0x1001dc714     9110a3fb        ADD $1064, RSP, R27
+  native_lazy_ranked.go:15  0x1001dc718     a9401363        LDP (R27), (R3, R4)
+  native_lazy_ranked.go:15  0x1001dc71c     a94024e8        LDP (R7), (R8, R9)
+  native_lazy_ranked.go:15  0x1001dc720     f9421fe5        MOVD 1080(RSP), R5
+  native_lazy_ranked.go:15  0x1001dc724     395103e6        MOVBU 1088(RSP), R6
+  native_lazy_ranked.go:15  0x1001dc728     394060eb        MOVBU 24(R7), R11
+  native_lazy_ranked.go:15  0x1001dc72c     395107f0        MOVBU 1089(RSP), R16
+  native_lazy_ranked.go:15  0x1001dc730     394064ec        MOVBU 25(R7), R12
+  native_lazy_ranked.go:15  0x1001dc734     8b1111ef        ADD R17<<4, R15, R15
+  native_lazy_ranked.go:15  0x1001dc738     a94009e1        LDP (R15), (R1, R2)
+  native_lazy_ranked.go:15  0x1001dc73c     a900ffee        STP (R14, ZR), 8(RSP)
+  native_lazy_ranked.go:15  0x1001dc740     b27d03ee        ORR $8, ZR, R14
+  native_lazy_ranked.go:15  0x1001dc744     f9000fee        MOVD R14, 24(RSP)
+  native_lazy_ranked.go:15  0x1001dc748     aa1003e7        MOVD R16, R7
+  native_lazy_ranked.go:15  0x1001dc74c     aa0a03ed        MOVD R10, R13
+  native_lazy_ranked.go:15  0x1001dc750     aa1103ea        MOVD R17, R10
+  native_lazy_ranked.go:15  0x1001dc754     97fffed7        CALL github.com/typomaker/ruleix.nativeRankedSlots[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }](SB)
+  native_lazy_ranked.go:16  0x1001dc758     360001a3        TBZ $0, R3, 13(PC)
+  native_lazy_ranked.go:19  0x1001dc75c     f9422fe5        MOVD 1112(RSP), R5
+  native_lazy_ranked.go:19  0x1001dc760     d10004a6        SUB $1, R5, R6
+...
+  native_lazy_ranked.go:89  0x1001dc7f0     eb08009f        CMP R8, R4
+  native_lazy_ranked.go:89  0x1001dc7f4     54004822        BCS 577(PC)
+  native_lazy_ranked.go:19  0x1001dc7f8     f90177e3        MOVD R3, 744(RSP)
+  native_lazy_ranked.go:15  0x1001dc7fc     f90087e1        MOVD R1, 264(RSP)
+  native_lazy_ranked.go:15  0x1001dc800     f901a3e0        MOVD R0, 832(RSP)
+  native_lazy_ranked.go:89  0x1001dc804     8b041466        ADD R4<<5, R3, R6
+  native_lazy_ranked.go:89  0x1001dc808     ad4004c0        FLDPQ (R6), (F0, F1)
+  native_lazy_ranked.go:89  0x1001dc80c     ad1907e0        FSTPQ (F0, F1), 800(RSP)
+...
+  native_lazy_ranked.go:95  0x1001dca7c     f9008bed        MOVD R13, 272(RSP)
+  native_lazy_ranked.go:95  0x1001dca80     aa0d03e0        MOVD R13, R0
+  native_lazy_ranked.go:96  0x1001dca84     14000006        JMP 6(PC)
+  native_lazy_ranked.go:97  0x1001dca88     ad4005e0        FLDPQ (R15), (F0, F1)
+  native_lazy_ranked.go:97  0x1001dca8c     ad000420        FSTPQ (F0, F1), (R1)
+  native_lazy_ranked.go:97  0x1001dca90     910e63fb        ADD $920, RSP, R27
+  native_lazy_ranked.go:97  0x1001dca94     ad400760        FLDPQ (R27), (F0, F1)
+  native_lazy_ranked.go:97  0x1001dca98     ad0005e0        FSTPQ (F0, F1), (R15)
+  native_lazy_ranked.go:96  0x1001dca9c     f10001bf        CMP $0, R13
+  native_lazy_ranked.go:96  0x1001dcaa0     54fffe8d        BLE -12(PC)
+  native_lazy_ranked.go:96  0x1001dcaa4     8b0d1561        ADD R13<<5, R11, R1
+...
+  native_lazy_ranked.go:96  0x1001dcab4     f94005f0        MOVD 8(R15), R16
+  native_lazy_ranked.go:96  0x1001dcab8     eb0e021f        CMP R14, R16
+  native_lazy_ranked.go:96  0x1001dcabc     54fffda9        BLS -19(PC)
+  native_lazy_ranked.go:97  0x1001dcac0     ad400420        FLDPQ (R1), (F0, F1)
+  native_lazy_ranked.go:97  0x1001dcac4     910e63fb        ADD $920, RSP, R27
+  native_lazy_ranked.go:97  0x1001dcac8     ad000760        FSTPQ (F0, F1), (R27)
+  native_lazy_ranked.go:97  0x1001dcacc     f0003a5b        ADRP 7647232(PC), R27
+  native_lazy_ranked.go:97  0x1001dcad0     b94fd36e        MOVWU 4048(R27), R14
+  native_lazy_ranked.go:97  0x1001dcad4     34fffdae        CBZW R14, -19(PC)
+  native_lazy_ranked.go:96  0x1001dcad8     f901e3e1        MOVD R1, 960(RSP)
+  native_lazy_ranked.go:96  0x1001dcadc     f9008fed        MOVD R13, 280(RSP)
+  native_lazy_ranked.go:96  0x1001dcae0     f901dfef        MOVD R15, 952(RSP)
+  native_lazy_ranked.go:97  0x1001dcae4     b0003460        ADRP 6868992(PC), R0
+  native_lazy_ranked.go:97  0x1001dcae8     91166000        ADD $1432, R0, R0
+  native_lazy_ranked.go:97  0x1001dcaec     aa0f03e2        MOVD R15, R2
+  native_lazy_ranked.go:97  0x1001dcaf0     97f90574        CALL runtime.wbMove(SB)
+  native_lazy_ranked.go:97  0x1001dcaf4     b0003460        ADRP 6868992(PC), R0
+  native_lazy_ranked.go:97  0x1001dcaf8     91166000        ADD $1432, R0, R0
+  native_lazy_ranked.go:97  0x1001dcafc     f941dfe1        MOVD 952(RSP), R1
+  native_lazy_ranked.go:97  0x1001dcb00     910e63e2        ADD $920, RSP, R2
+  native_lazy_ranked.go:97  0x1001dcb04     97f9056f        CALL runtime.wbMove(SB)
+  native_lazy_ranked.go:95  0x1001dcb08     f9408be0        MOVD 272(RSP), R0
+  native_lazy_ranked.go:97  0x1001dcb0c     f941e3e1        MOVD 960(RSP), R1
+  native_lazy_ranked.go:51  0x1001dcb10     f9418fe2        MOVD 792(RSP), R2
+  native_lazy_ranked.go:51  0x1001dcb14     f9407fe3        MOVD 248(RSP), R3
+  native_lazy_ranked.go:96  0x1001dcb18     f94173eb        MOVD 736(RSP), R11
+  native_lazy_ranked.go:95  0x1001dcb1c     f94077ec        MOVD 232(RSP), R12
+  native_lazy_ranked.go:96  0x1001dcb20     f9408fed        MOVD 280(RSP), R13
+  native_lazy_ranked.go:97  0x1001dcb24     f941dfef        MOVD 952(RSP), R15
+  native_lazy_ranked.go:97  0x1001dcb28     17ffffd8        JMP -40(PC)
+  native_lazy_ranked.go:48  0x1001dcb2c     910683ed        ADD $416, RSP, R13
+  native_lazy_ranked.go:48  0x1001dcb30     d28000ae        MOVD $5, R14
+  native_lazy_ranked.go:48  0x1001dcb34     a8817dbf        STP.P (ZR, ZR), 16(R13)
+...
+  native_lazy_ranked.go:25  0x1001dd0f4     17fffe4b        JMP -437(PC)
+  native_lazy_ranked.go:89  0x1001dd0f8     97faaade        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:85  0x1001dd0fc     97faaadd        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x1001dd100     aa1103e0        MOVD R17, R0
+  native_lazy_ranked.go:15  0x1001dd104     aa1003e1        MOVD R16, R1
+  native_lazy_ranked.go:15  0x1001dd108     97faaada        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x1001dd10c     97faaad9        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x1001dd110     d503201f        NOOP
+  native_lazy_ranked.go:10  0x1001dd114     a90387e0        STP (R0, R1), 56(RSP)
+  native_lazy_ranked.go:10  0x1001dd118     a9048fe2        STP (R2, R3), 72(RSP)
+  native_lazy_ranked.go:10  0x1001dd11c     f9002fe4        MOVD R4, 88(RSP)
+...
+  native_lazy_ranked.go:14  0x100241f60     9102b3ef        ADD $172, RSP, R15
+  native_lazy_ranked.go:14  0x100241f64     a9007dff        STP (ZR, ZR), (R15)
+  native_lazy_ranked.go:14  0x100241f68     a9017dff        STP (ZR, ZR), 16(R15)
+  native_lazy_ranked.go:15  0x100241f6c     a9404430        LDP (R1), (R16, R17)
+  native_lazy_ranked.go:15  0x100241f70     b4005103        CBZ R3, 648(PC)
+  native_lazy_ranked.go:15  0x100241f74     f9400853        MOVD 16(R2), R19
+  native_lazy_ranked.go:15  0x100241f78     eb13023f        CMP R19, R17
+  native_lazy_ranked.go:15  0x100241f7c     54005049        BLS 642(PC)
+  native_lazy_ranked.go:15  0x100241f80     f901f7e0        MOVD R0, 1000(RSP)
+  native_lazy_ranked.go:15  0x100241f84     f901fbe1        MOVD R1, 1008(RSP)
+  native_lazy_ranked.go:15  0x100241f88     f9020be5        MOVD R5, 1040(RSP)
+  native_lazy_ranked.go:15  0x100241f8c     f9022fee        MOVD R14, 1112(RSP)
+  native_lazy_ranked.go:15  0x100241f90     f9022bed        MOVD R13, 1104(RSP)
+  native_lazy_ranked.go:15  0x100241f94     f90227ec        MOVD R12, 1096(RSP)
+  native_lazy_ranked.go:15  0x100241f98     f9021fea        MOVD R10, 1080(RSP)
+  native_lazy_ranked.go:15  0x100241f9c     f9021be9        MOVD R9, 1072(RSP)
+  native_lazy_ranked.go:15  0x100241fa0     f90217e8        MOVD R8, 1064(RSP)
+  native_lazy_ranked.go:15  0x100241fa4     f90213e7        MOVD R7, 1056(RSP)
+  native_lazy_ranked.go:15  0x100241fa8     f9020fe6        MOVD R6, 1048(RSP)
+  native_lazy_ranked.go:15  0x100241fac     f90207e4        MOVD R4, 1032(RSP)
+  native_lazy_ranked.go:15  0x100241fb0     f90203e3        MOVD R3, 1024(RSP)
+  native_lazy_ranked.go:15  0x100241fb4     f901ffe2        MOVD R2, 1016(RSP)
+  native_lazy_ranked.go:15  0x100241fb8     f9400000        MOVD (R0), R0
+  native_lazy_ranked.go:15  0x100241fbc     a9401043        LDP (R2), (R3, R4)
+  native_lazy_ranked.go:15  0x100241fc0     910f63fb        ADD $984, RSP, R27
+  native_lazy_ranked.go:15  0x100241fc4     3dc00360        FMOVQ (R27), F0
+  native_lazy_ranked.go:15  0x100241fc8     39406046        MOVBU 24(R2), R6
+  native_lazy_ranked.go:15  0x100241fcc     39406447        MOVBU 25(R2), R7
+  native_lazy_ranked.go:15  0x100241fd0     8b13120c        ADD R19<<4, R16, R12
+  native_lazy_ranked.go:15  0x100241fd4     a9400981        LDP (R12), (R1, R2)
+  native_lazy_ranked.go:15  0x100241fd8     3c8083e0        FMOVQ F0, 8(RSP)
+  native_lazy_ranked.go:15  0x100241fdc     aa0503e8        MOVD R5, R8
+  native_lazy_ranked.go:15  0x100241fe0     aa0f03e9        MOVD R15, R9
+  native_lazy_ranked.go:15  0x100241fe4     aa1f03ea        MOVD ZR, R10
+  native_lazy_ranked.go:15  0x100241fe8     b27d03eb        ORR $8, ZR, R11
+  native_lazy_ranked.go:15  0x100241fec     aa1303e5        MOVD R19, R5
+  native_lazy_ranked.go:15  0x100241ff0     97fffee8        CALL github.com/typomaker/ruleix.nativeRankedSlots[go.shape.[2]int](SB)
+  native_lazy_ranked.go:16  0x100241ff4     360001a3        TBZ $0, R3, 13(PC)
+  native_lazy_ranked.go:19  0x100241ff8     f94207e5        MOVD 1032(RSP), R5
+  native_lazy_ranked.go:19  0x100241ffc     d10004a6        SUB $1, R5, R6
+...
+  native_lazy_ranked.go:89  0x10024208c     eb08009f        CMP R8, R4
+  native_lazy_ranked.go:89  0x100242090     54004762        BCS 571(PC)
+  native_lazy_ranked.go:19  0x100242094     f9016fe3        MOVD R3, 728(RSP)
+  native_lazy_ranked.go:15  0x100242098     f9007fe1        MOVD R1, 248(RSP)
+  native_lazy_ranked.go:15  0x10024209c     f9019be0        MOVD R0, 816(RSP)
+  native_lazy_ranked.go:89  0x1002420a0     8b041466        ADD R4<<5, R3, R6
+  native_lazy_ranked.go:89  0x1002420a4     ad4004c0        FLDPQ (R6), (F0, F1)
+  native_lazy_ranked.go:89  0x1002420a8     ad1887e0        FSTPQ (F0, F1), 784(RSP)
+...
+  native_lazy_ranked.go:95  0x10024230c     f90083e8        MOVD R8, 256(RSP)
+  native_lazy_ranked.go:95  0x100242310     aa0803e0        MOVD R8, R0
+  native_lazy_ranked.go:96  0x100242314     14000006        JMP 6(PC)
+  native_lazy_ranked.go:97  0x100242318     ad400540        FLDPQ (R10), (F0, F1)
+  native_lazy_ranked.go:97  0x10024231c     ad000420        FSTPQ (F0, F1), (R1)
+  native_lazy_ranked.go:97  0x100242320     910e23fb        ADD $904, RSP, R27
+  native_lazy_ranked.go:97  0x100242324     ad400760        FLDPQ (R27), (F0, F1)
+  native_lazy_ranked.go:97  0x100242328     ad000540        FSTPQ (F0, F1), (R10)
+  native_lazy_ranked.go:96  0x10024232c     f100011f        CMP $0, R8
+  native_lazy_ranked.go:96  0x100242330     54fffe8d        BLE -12(PC)
+  native_lazy_ranked.go:96  0x100242334     8b0814c1        ADD R8<<5, R6, R1
+...
+  native_lazy_ranked.go:96  0x100242344     f940054b        MOVD 8(R10), R11
+  native_lazy_ranked.go:96  0x100242348     eb09017f        CMP R9, R11
+  native_lazy_ranked.go:96  0x10024234c     54fffda9        BLS -19(PC)
+  native_lazy_ranked.go:97  0x100242350     ad400420        FLDPQ (R1), (F0, F1)
+  native_lazy_ranked.go:97  0x100242354     910e23fb        ADD $904, RSP, R27
+  native_lazy_ranked.go:97  0x100242358     ad000760        FSTPQ (F0, F1), (R27)
+  native_lazy_ranked.go:97  0x10024235c     b000373b        ADRP 7229440(PC), R27
+  native_lazy_ranked.go:97  0x100242360     b94fd369        MOVWU 4048(R27), R9
+  native_lazy_ranked.go:97  0x100242364     34fffda9        CBZW R9, -19(PC)
+  native_lazy_ranked.go:96  0x100242368     f901dbe1        MOVD R1, 944(RSP)
+  native_lazy_ranked.go:96  0x10024236c     f90087e8        MOVD R8, 264(RSP)
+  native_lazy_ranked.go:96  0x100242370     f901d7ea        MOVD R10, 936(RSP)
+  native_lazy_ranked.go:97  0x100242374     f0003120        ADRP 6451200(PC), R0
+  native_lazy_ranked.go:97  0x100242378     91166000        ADD $1432, R0, R0
+  native_lazy_ranked.go:97  0x10024237c     aa0a03e2        MOVD R10, R2
+  native_lazy_ranked.go:97  0x100242380     97f76f50        CALL runtime.wbMove(SB)
+  native_lazy_ranked.go:97  0x100242384     f0003120        ADRP 6451200(PC), R0
+  native_lazy_ranked.go:97  0x100242388     91166000        ADD $1432, R0, R0
+  native_lazy_ranked.go:97  0x10024238c     f941d7e1        MOVD 936(RSP), R1
+  native_lazy_ranked.go:97  0x100242390     910e23e2        ADD $904, RSP, R2
+  native_lazy_ranked.go:97  0x100242394     97f76f4b        CALL runtime.wbMove(SB)
+  native_lazy_ranked.go:95  0x100242398     f94083e0        MOVD 256(RSP), R0
+  native_lazy_ranked.go:97  0x10024239c     f941dbe1        MOVD 944(RSP), R1
+  native_lazy_ranked.go:51  0x1002423a0     f94187e2        MOVD 776(RSP), R2
+  native_lazy_ranked.go:51  0x1002423a4     f94077e3        MOVD 232(RSP), R3
+  native_lazy_ranked.go:96  0x1002423a8     f9416be6        MOVD 720(RSP), R6
+  native_lazy_ranked.go:95  0x1002423ac     f9406fe7        MOVD 216(RSP), R7
+  native_lazy_ranked.go:96  0x1002423b0     f94087e8        MOVD 264(RSP), R8
+  native_lazy_ranked.go:97  0x1002423b4     f941d7ea        MOVD 936(RSP), R10
+  native_lazy_ranked.go:97  0x1002423b8     17ffffd8        JMP -40(PC)
+  native_lazy_ranked.go:48  0x1002423bc     910643e8        ADD $400, RSP, R8
+  native_lazy_ranked.go:48  0x1002423c0     d28000a9        MOVD $5, R9
+  native_lazy_ranked.go:48  0x1002423c4     a8817d1f        STP.P (ZR, ZR), 16(R8)
+...
+  native_lazy_ranked.go:25  0x100242978     17fffe4e        JMP -434(PC)
+  native_lazy_ranked.go:89  0x10024297c     97f914bd        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:85  0x100242980     97f914bc        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x100242984     aa1303e0        MOVD R19, R0
+  native_lazy_ranked.go:15  0x100242988     aa1103e1        MOVD R17, R1
+  native_lazy_ranked.go:15  0x10024298c     97f914b9        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x100242990     97f914b8        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x100242994     d503201f        NOOP
+  native_lazy_ranked.go:10  0x100242998     a90187e0        STP (R0, R1), 24(RSP)
+  native_lazy_ranked.go:10  0x10024299c     a9028fe2        STP (R2, R3), 40(RSP)
+  native_lazy_ranked.go:10  0x1002429a0     a90397e4        STP (R4, R5), 56(RSP)
+...
+  native_lazy_ranked.go:14  0x1002edca0     910513ef        ADD $324, RSP, R15
+  native_lazy_ranked.go:14  0x1002edca4     a9007dff        STP (ZR, ZR), (R15)
+  native_lazy_ranked.go:14  0x1002edca8     a9017dff        STP (ZR, ZR), 16(R15)
+  native_lazy_ranked.go:15  0x1002edcac     a9404430        LDP (R1), (R16, R17)
+  native_lazy_ranked.go:15  0x1002edcb0     b4005883        CBZ R3, 708(PC)
+  native_lazy_ranked.go:15  0x1002edcb4     f9400853        MOVD 16(R2), R19
+  native_lazy_ranked.go:15  0x1002edcb8     eb13023f        CMP R19, R17
+  native_lazy_ranked.go:15  0x1002edcbc     540057c9        BLS 702(PC)
+  native_lazy_ranked.go:15  0x1002edcc0     f90287e0        MOVD R0, 1288(RSP)
+  native_lazy_ranked.go:15  0x1002edcc4     f9028be1        MOVD R1, 1296(RSP)
+  native_lazy_ranked.go:15  0x1002edcc8     f9029be5        MOVD R5, 1328(RSP)
+  native_lazy_ranked.go:15  0x1002edccc     f902bfee        MOVD R14, 1400(RSP)
+  native_lazy_ranked.go:15  0x1002edcd0     f902bbed        MOVD R13, 1392(RSP)
+  native_lazy_ranked.go:15  0x1002edcd4     f902b7ec        MOVD R12, 1384(RSP)
+  native_lazy_ranked.go:15  0x1002edcd8     f902afea        MOVD R10, 1368(RSP)
+  native_lazy_ranked.go:15  0x1002edcdc     f902abe9        MOVD R9, 1360(RSP)
+  native_lazy_ranked.go:15  0x1002edce0     f902a7e8        MOVD R8, 1352(RSP)
+  native_lazy_ranked.go:15  0x1002edce4     f902a3e7        MOVD R7, 1344(RSP)
+  native_lazy_ranked.go:15  0x1002edce8     f9029fe6        MOVD R6, 1336(RSP)
+  native_lazy_ranked.go:15  0x1002edcec     f90297e4        MOVD R4, 1320(RSP)
+  native_lazy_ranked.go:15  0x1002edcf0     f90293e3        MOVD R3, 1312(RSP)
+  native_lazy_ranked.go:15  0x1002edcf4     f9028fe2        MOVD R2, 1304(RSP)
+  native_lazy_ranked.go:15  0x1002edcf8     f9400000        MOVD (R0), R0
+  native_lazy_ranked.go:15  0x1002edcfc     a9401043        LDP (R2), (R3, R4)
+  native_lazy_ranked.go:15  0x1002edd00     39406046        MOVBU 24(R2), R6
+  native_lazy_ranked.go:15  0x1002edd04     39406447        MOVBU 25(R2), R7
+  native_lazy_ranked.go:15  0x1002edd08     8b13120c        ADD R19<<4, R16, R12
+  native_lazy_ranked.go:15  0x1002edd0c     a9400981        LDP (R12), (R1, R2)
+  native_lazy_ranked.go:15  0x1002edd10     910023ec        ADD $8, RSP, R12
+  native_lazy_ranked.go:15  0x1002edd14     9111a3ed        ADD $1128, RSP, R13
+  native_lazy_ranked.go:15  0x1002edd18     ad4045b0        FLDPQ (R13), (F16, F17)
+  native_lazy_ranked.go:15  0x1002edd1c     ad004590        FSTPQ (F16, F17), (R12)
+  native_lazy_ranked.go:15  0x1002edd20     ad4145b0        FLDPQ 32(R13), (F16, F17)
+  native_lazy_ranked.go:15  0x1002edd24     ad014590        FSTPQ (F16, F17), 32(R12)
+  native_lazy_ranked.go:15  0x1002edd28     ad4245b0        FLDPQ 64(R13), (F16, F17)
+  native_lazy_ranked.go:15  0x1002edd2c     ad024590        FSTPQ (F16, F17), 64(R12)
+  native_lazy_ranked.go:15  0x1002edd30     ad4345b0        FLDPQ 96(R13), (F16, F17)
+  native_lazy_ranked.go:15  0x1002edd34     ad034590        FSTPQ (F16, F17), 96(R12)
+  native_lazy_ranked.go:15  0x1002edd38     ad4445b0        FLDPQ 128(R13), (F16, F17)
+  native_lazy_ranked.go:15  0x1002edd3c     ad044590        FSTPQ (F16, F17), 128(R12)
+  native_lazy_ranked.go:15  0x1002edd40     aa0503e8        MOVD R5, R8
+  native_lazy_ranked.go:15  0x1002edd44     aa0f03e9        MOVD R15, R9
+  native_lazy_ranked.go:15  0x1002edd48     aa1f03ea        MOVD ZR, R10
+  native_lazy_ranked.go:15  0x1002edd4c     b27d03eb        ORR $8, ZR, R11
+  native_lazy_ranked.go:15  0x1002edd50     aa1303e5        MOVD R19, R5
+  native_lazy_ranked.go:15  0x1002edd54     97fffecb        CALL github.com/typomaker/ruleix.nativeRankedSlots[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }](SB)
+  native_lazy_ranked.go:16  0x1002edd58     360001a3        TBZ $0, R3, 13(PC)
+  native_lazy_ranked.go:19  0x1002edd5c     f94297e5        MOVD 1320(RSP), R5
+  native_lazy_ranked.go:19  0x1002edd60     d10004a6        SUB $1, R5, R6
+...
+  native_lazy_ranked.go:89  0x1002eddf0     eb08009f        CMP R8, R4
+  native_lazy_ranked.go:89  0x1002eddf4     54004dc2        BCS 622(PC)
+  native_lazy_ranked.go:19  0x1002eddf8     f901b7e3        MOVD R3, 872(RSP)
+  native_lazy_ranked.go:15  0x1002eddfc     f900cbe1        MOVD R1, 400(RSP)
+  native_lazy_ranked.go:15  0x1002ede00     f901e3e0        MOVD R0, 960(RSP)
+  native_lazy_ranked.go:89  0x1002ede04     8b041466        ADD R4<<5, R3, R6
+  native_lazy_ranked.go:89  0x1002ede08     ad4004c0        FLDPQ (R6), (F0, F1)
+  native_lazy_ranked.go:89  0x1002ede0c     ad1d07e0        FSTPQ (F0, F1), 928(RSP)
+...
+  native_lazy_ranked.go:95  0x1002ee0b8     f900cfe8        MOVD R8, 408(RSP)
+  native_lazy_ranked.go:95  0x1002ee0bc     aa0803e0        MOVD R8, R0
+  native_lazy_ranked.go:96  0x1002ee0c0     14000006        JMP 6(PC)
+  native_lazy_ranked.go:97  0x1002ee0c4     ad400540        FLDPQ (R10), (F0, F1)
+  native_lazy_ranked.go:97  0x1002ee0c8     ad000420        FSTPQ (F0, F1), (R1)
+  native_lazy_ranked.go:97  0x1002ee0cc     911063fb        ADD $1048, RSP, R27
+  native_lazy_ranked.go:97  0x1002ee0d0     ad400760        FLDPQ (R27), (F0, F1)
+  native_lazy_ranked.go:97  0x1002ee0d4     ad000540        FSTPQ (F0, F1), (R10)
+  native_lazy_ranked.go:96  0x1002ee0d8     f100011f        CMP $0, R8
+  native_lazy_ranked.go:96  0x1002ee0dc     54fffe8d        BLE -12(PC)
+  native_lazy_ranked.go:96  0x1002ee0e0     8b0814c1        ADD R8<<5, R6, R1
+...
+  native_lazy_ranked.go:96  0x1002ee0f0     f940054b        MOVD 8(R10), R11
+  native_lazy_ranked.go:96  0x1002ee0f4     eb09017f        CMP R9, R11
+  native_lazy_ranked.go:96  0x1002ee0f8     54fffda9        BLS -19(PC)
+  native_lazy_ranked.go:97  0x1002ee0fc     ad400420        FLDPQ (R1), (F0, F1)
+  native_lazy_ranked.go:97  0x1002ee100     911063fb        ADD $1048, RSP, R27
+  native_lazy_ranked.go:97  0x1002ee104     ad000760        FSTPQ (F0, F1), (R27)
+  native_lazy_ranked.go:97  0x1002ee108     b00031db        ADRP 6524928(PC), R27
+  native_lazy_ranked.go:97  0x1002ee10c     b94fd369        MOVWU 4048(R27), R9
+  native_lazy_ranked.go:97  0x1002ee110     34fffda9        CBZW R9, -19(PC)
+  native_lazy_ranked.go:96  0x1002ee114     f90223e1        MOVD R1, 1088(RSP)
+  native_lazy_ranked.go:96  0x1002ee118     f900d3e8        MOVD R8, 416(RSP)
+  native_lazy_ranked.go:96  0x1002ee11c     f9021fea        MOVD R10, 1080(RSP)
+  native_lazy_ranked.go:97  0x1002ee120     f0002bc0        ADRP 5746688(PC), R0
+  native_lazy_ranked.go:97  0x1002ee124     91166000        ADD $1432, R0, R0
+  native_lazy_ranked.go:97  0x1002ee128     aa0a03e2        MOVD R10, R2
+  native_lazy_ranked.go:97  0x1002ee12c     97f4bfe5        CALL runtime.wbMove(SB)
+  native_lazy_ranked.go:97  0x1002ee130     f0002bc0        ADRP 5746688(PC), R0
+  native_lazy_ranked.go:97  0x1002ee134     91166000        ADD $1432, R0, R0
+  native_lazy_ranked.go:97  0x1002ee138     f9421fe1        MOVD 1080(RSP), R1
+  native_lazy_ranked.go:97  0x1002ee13c     911063e2        ADD $1048, RSP, R2
+  native_lazy_ranked.go:97  0x1002ee140     97f4bfe0        CALL runtime.wbMove(SB)
+  native_lazy_ranked.go:95  0x1002ee144     f940cfe0        MOVD 408(RSP), R0
+  native_lazy_ranked.go:97  0x1002ee148     f94223e1        MOVD 1088(RSP), R1
+  native_lazy_ranked.go:51  0x1002ee14c     f941cfe2        MOVD 920(RSP), R2
+  native_lazy_ranked.go:51  0x1002ee150     f940c3e3        MOVD 384(RSP), R3
+  native_lazy_ranked.go:96  0x1002ee154     f941b3e6        MOVD 864(RSP), R6
+  native_lazy_ranked.go:95  0x1002ee158     f940bbe7        MOVD 368(RSP), R7
+  native_lazy_ranked.go:96  0x1002ee15c     f940d3e8        MOVD 416(RSP), R8
+  native_lazy_ranked.go:97  0x1002ee160     f9421fea        MOVD 1080(RSP), R10
+  native_lazy_ranked.go:97  0x1002ee164     17ffffd8        JMP -40(PC)
+  native_lazy_ranked.go:48  0x1002ee168     910883e8        ADD $544, RSP, R8
+  native_lazy_ranked.go:48  0x1002ee16c     d28000a9        MOVD $5, R9
+  native_lazy_ranked.go:48  0x1002ee170     a8817d1f        STP.P (ZR, ZR), 16(R8)
+...
+  native_lazy_ranked.go:25  0x1002ee7a8     17fffe2d        JMP -467(PC)
+  native_lazy_ranked.go:89  0x1002ee7ac     97f66531        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:85  0x1002ee7b0     97f66530        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x1002ee7b4     aa1303e0        MOVD R19, R0
+  native_lazy_ranked.go:15  0x1002ee7b8     aa1103e1        MOVD R17, R1
+  native_lazy_ranked.go:15  0x1002ee7bc     97f6652d        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x1002ee7c0     97f6652c        CALL runtime.panicBounds(SB)
+  native_lazy_ranked.go:15  0x1002ee7c4     d503201f        NOOP
+  native_lazy_ranked.go:10  0x1002ee7c8     a90a87e0        STP (R0, R1), 168(RSP)
+  native_lazy_ranked.go:10  0x1002ee7cc     a90b8fe2        STP (R2, R3), 184(RSP)
+  native_lazy_ranked.go:10  0x1002ee7d0     a90c97e4        STP (R4, R5), 200(RSP)

@@ -476,12 +476,12 @@ search path нет reflection. Интерфейсы остаются типиз�
 | Файл | Содержимое |
 | --- | --- |
 | `rule.go` | Закрытый интерфейс правил, общие capabilities и оптимизация дерева. |
-| `builder.go` | `Builder`, `Index` и build pipeline. |
+| `builder.go`, `native_root_dispatch.go` | Builder/Index publication and immutable native dispatch facts in existing mode padding. |
 | `index_search.go`, `search_materialization.go`, `search_batch.go`, `batch_context.go` | Search, batch dispatch and request context setup. Native-batch and single-query modes share the original execution byte and reset at close; the [production harness](production-public-benchmark.md) verifies complete calls against a scan oracle. |
-| `eq.go`, `not.go` | Equality и exclusion indexes. |
-| `ordered.go`, `ordered_index.go` | Ordered-операторы, блоковый индекс и маршрутизация. |
+| `eq.go`, `immutable_cardinality.go`, `not.go` | Equality/exclusion indexes; immutable posting/wildcard counts reuse existing storage with exact fallback. |
+| `ordered.go`, `ordered_index.go`, `ordered_boundary_cardinality.go` | Ordered routing and exact boundary counts; native prefixes are reused without a new array. |
 | `between.go`, `compare_by.go` | Составные ordered-представления. |
-| `all.go`, `all_planning.go`, `all_execution.go`, `all_costly_ranking.go`, `cardinality_boundary.go` | Conjunction execution, cached planning, and boundary empty proofs; see the [cardinality audit](cardinality-work-audit.md). |
+| `all*.go`, `planning_cardinality*.go`, `native_lazy_ranked.go`, `ranked_bitmap_flags.go` | Conjunction execution, captured cache probes, refresh reuse, and gated deferred ordering; see the [count/planning report](cardinality-build-counts.md) and [boundary audit](cardinality-work-audit.md). |
 | `bitmap_pool.go`, `bitmap_intern.go` | Scratch-пулы, Local-кэши, интернирование и equality-классы. |
 | `lossy.go`, `lossy_policy.go`, `*_streaming.go` | Pressure selector, policy limits и переходы lossy-поколения. |
 | `canonical_value.go`, `ordered_rebuild.go` | Канонизация equality и объединение соседних ordered keys. |

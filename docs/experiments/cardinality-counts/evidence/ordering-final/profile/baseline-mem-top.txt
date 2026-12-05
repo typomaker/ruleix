@@ -1,0 +1,30 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-05 21:32:39 MSK
+Showing nodes accounting for 6886, 99.87% of 6895 total
+Dropped 16 nodes (cum <= 34)
+      flat  flat%   sum%        cum   cum%
+      3641 52.81% 52.81%       3641 52.81%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).collectNative
+      2185 31.69% 84.50%       2185 31.69%  runtime/pprof.allFrames
+      1024 14.85% 99.35%       1024 14.85%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+        28  0.41% 99.75%       1052 15.26%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+         8  0.12% 99.87%       4701 68.18%  github.com/typomaker/ruleix.newCountsMinimumIndex
+         0     0% 99.87%       1024 14.85%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0% 99.87%       4693 68.06%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).Build
+         0     0% 99.87%       1024 14.85%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }]).insert
+         0     0% 99.87%       3641 52.81%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).collectNative
+         0     0% 99.87%       1024 14.85%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int,go.shape.int]).insert
+         0     0% 99.87%       1024 14.85%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).add
+         0     0% 99.87%       1024 14.85%  github.com/typomaker/ruleix.(*equalitySet).add
+         0     0% 99.87%       4701 68.18%  github.com/typomaker/ruleix.BenchmarkCardinalityMinimum.func1
+         0     0% 99.87%       1052 15.26%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+         0     0% 99.87%       4693 68.06%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+         0     0% 99.87%       4693 68.06%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+         0     0% 99.87%       3641 52.81%  github.com/typomaker/ruleix.collectNativeRules[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }]
+         0     0% 99.87%       3641 52.81%  github.com/typomaker/ruleix.compactNativeRules[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }]
+         0     0% 99.87%       2185 31.69%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0% 99.87%       2189 31.75%  runtime/pprof.(*profileBuilder).build
+         0     0% 99.87%       2189 31.75%  runtime/pprof.profileWriter
+         0     0% 99.87%       4665 67.66%  testing.(*B).launch
+         0     0% 99.87%         36  0.52%  testing.(*B).run1.func1
+         0     0% 99.87%       4701 68.18%  testing.(*B).runN

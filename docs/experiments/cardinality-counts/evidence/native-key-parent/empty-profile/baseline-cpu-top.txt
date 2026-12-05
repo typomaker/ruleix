@@ -1,0 +1,24 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-05 23:12:13 MSK
+Duration: 10.66s, Total samples = 7.87s (73.84%)
+Active filters:
+   tagfocus=phase=search
+Showing nodes accounting for 6.27s, 79.67% of 7.87s total
+Dropped 9 nodes (cum <= 0.04s)
+      flat  flat%   sum%        cum   cum%
+     6.04s 76.75% 76.75%      6.04s 76.75%  runtime.kevent
+     0.10s  1.27% 78.02%      0.10s  1.27%  runtime.pthread_cond_signal
+     0.08s  1.02% 79.03%      0.08s  1.02%  slices.partitionOrdered[go.shape.int64]
+     0.04s  0.51% 79.54%      0.17s  2.16%  github.com/typomaker/ruleix_test.benchmarkPublicProductionCase
+     0.01s  0.13% 79.67%      6.05s 76.87%  runtime.netpoll
+         0     0% 79.67%      0.17s  2.16%  github.com/typomaker/ruleix_test.BenchmarkProductionBatch.func1.1.1
+         0     0% 79.67%      0.10s  1.27%  runtime.notewakeup
+         0     0% 79.67%      0.10s  1.27%  runtime.semawakeup
+         0     0% 79.67%      6.15s 78.14%  runtime.startTheWorld.func1
+         0     0% 79.67%      6.15s 78.14%  runtime.startTheWorldWithSema
+         0     0% 79.67%      6.15s 78.14%  runtime.systemstack
+         0     0% 79.67%      0.09s  1.14%  slices.Sort[go.shape.[]time.Duration,go.shape.int64] (inline)
+         0     0% 79.67%      0.09s  1.14%  slices.pdqsortOrdered[go.shape.int64]
+         0     0% 79.67%      0.17s  2.16%  testing.(*B).launch
+         0     0% 79.67%      0.17s  2.16%  testing.(*B).runN

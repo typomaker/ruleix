@@ -1,0 +1,21 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-05 21:04:29 MSK
+Showing nodes accounting for 109, 100% of 109 total
+      flat  flat%   sum%        cum   cum%
+        80 73.39% 73.39%         80 73.39%  github.com/typomaker/ruleix.compileAllEqualityClasses[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }]
+        28 25.69% 99.08%         28 25.69%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+         1  0.92%   100%          1  0.92%  runtime/pprof.StartCPUProfile
+         0     0%   100%        108 99.08%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).Build
+         0     0%   100%        108 99.08%  github.com/typomaker/ruleix.BenchmarkCardinalityMinimum.func1
+         0     0%   100%         28 25.69%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+         0     0%   100%        108 99.08%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+         0     0%   100%        108 99.08%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+         0     0%   100%        108 99.08%  github.com/typomaker/ruleix.newCountsMinimumIndex
+         0     0%   100%          1  0.92%  main.main
+         0     0%   100%          1  0.92%  runtime.main
+         0     0%   100%        108 99.08%  testing.(*B).run1.func1
+         0     0%   100%        108 99.08%  testing.(*B).runN
+         0     0%   100%          1  0.92%  testing.(*M).Run
+         0     0%   100%          1  0.92%  testing.(*M).before
+         0     0%   100%          1  0.92%  testing/internal/testdeps.TestDeps.StartCPUProfile

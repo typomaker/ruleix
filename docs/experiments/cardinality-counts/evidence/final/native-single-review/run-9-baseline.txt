@@ -1,0 +1,17 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkNativeConsumers/EQ/Slots=1/Batch=1/Unique=false             1000000           126.3 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/EQ/Slots=1/Batch=1/Unique=true              1000000           126.4 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/AllEQ/Slots=1/Batch=1/Unique=false          1000000           284.9 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/AllEQ/Slots=1/Batch=1/Unique=true           1000000           285.6 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/WideAllEQ/Slots=1/Batch=1/Unique=false      1000000           858.6 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/WideAllEQ/Slots=1/Batch=1/Unique=true       1000000           851.8 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/AllNative/Slots=1/Batch=1/Unique=false      1000000           450.5 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/AllNative/Slots=1/Batch=1/Unique=true       1000000           455.2 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/AllAlias/Slots=1/Batch=1/Unique=false       1000000           458.5 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/AllAlias/Slots=1/Batch=1/Unique=true        1000000           457.8 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/Wildcard/Slots=1/Batch=1/Unique=false       1000000           138.6 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/Wildcard/Slots=1/Batch=1/Unique=true        1000000           137.6 ns/op         0 B/op          0 allocs/op
+PASS

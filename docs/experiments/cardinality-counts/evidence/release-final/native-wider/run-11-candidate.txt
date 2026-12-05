@@ -1,0 +1,13 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkNativeConsumers/AllEQ/Slots=8/Batch=1/Unique=false               200000           402.5 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/AllEQ/Slots=8/Batch=1/Unique=true                200000           400.3 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/AllEQ/Slots=32/Batch=1/Unique=false              200000           762.9 ns/op       424 B/op          6 allocs/op
+BenchmarkNativeConsumers/AllEQ/Slots=32/Batch=1/Unique=true               200000           751.4 ns/op       424 B/op          6 allocs/op
+BenchmarkNativeConsumers/AllNative/Slots=8/Batch=1/Unique=false           200000           492.6 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/AllNative/Slots=8/Batch=1/Unique=true            200000           495.4 ns/op         0 B/op          0 allocs/op
+BenchmarkNativeConsumers/AllNative/Slots=32/Batch=1/Unique=false          200000           995.9 ns/op       424 B/op          6 allocs/op
+BenchmarkNativeConsumers/AllNative/Slots=32/Batch=1/Unique=true           200000          1003 ns/op         424 B/op          6 allocs/op
+PASS

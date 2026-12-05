@@ -52,6 +52,10 @@ func modelBitmapEstimate(index *orderedIndex[int], sums []uint64, value int) uin
 	return count + index.blockPrefix[len(index.blocks)] - index.blockPrefix[block+1]
 }
 
+// M1 Max, Go 1.27.3, GOMAXPROCS=1; source 15952ff, shared fixture 2d414be.
+// Six interleaved samples: 1000000 lookups, 1345.5 -> 22.925 ns; 128 held arrays,
+// 0 -> 576 B/block and 0 -> 1 allocation. Memory sampling rate one attributes
+// the new backing arrays to modelBitmapPrefix. This is a model, not public Search.
 func BenchmarkBitmapPrefixModel(b *testing.B) {
 	index := modelBitmapIndex()
 	for _, prefix := range []bool{false, true} {

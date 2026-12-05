@@ -1,0 +1,103 @@
+{
+  "scope": "Whole profiles include setup; native/private diagnostics have no search phase label.",
+  "runs": [
+    {
+      "command": [
+        "go",
+        "tool",
+        "pprof",
+        "-top",
+        "-nodecount=40",
+        "/private/tmp/ruleix-cardinality-build/filter-parent/baseline.test",
+        "/private/tmp/ruleix-cardinality-build/filter-parent/profile/baseline.cpu"
+      ],
+      "output": "baseline-cpu-full-top.txt",
+      "started": 1796492113.720777,
+      "seconds": 0.2645890712738037,
+      "loadavg_start": [
+        4.90869140625,
+        5.08349609375,
+        4.875
+      ],
+      "loadavg_end": [
+        4.90869140625,
+        5.08349609375,
+        4.875
+      ]
+    },
+    {
+      "command": [
+        "go",
+        "tool",
+        "pprof",
+        "-top",
+        "-nodecount=40",
+        "-alloc_objects",
+        "/private/tmp/ruleix-cardinality-build/filter-parent/baseline.test",
+        "/private/tmp/ruleix-cardinality-build/filter-parent/profile/baseline.mem"
+      ],
+      "output": "baseline-mem-full-top.txt",
+      "started": 1796492114.028401,
+      "seconds": 0.2383882999420166,
+      "loadavg_start": [
+        4.90869140625,
+        5.08349609375,
+        4.875
+      ],
+      "loadavg_end": [
+        4.90869140625,
+        5.08349609375,
+        4.875
+      ]
+    },
+    {
+      "command": [
+        "go",
+        "tool",
+        "pprof",
+        "-top",
+        "-nodecount=40",
+        "/private/tmp/ruleix-cardinality-build/filter-parent/candidate.test",
+        "/private/tmp/ruleix-cardinality-build/filter-parent/profile/candidate.cpu"
+      ],
+      "output": "candidate-cpu-full-top.txt",
+      "started": 1796492114.311857,
+      "seconds": 0.24839210510253906,
+      "loadavg_start": [
+        4.90869140625,
+        5.08349609375,
+        4.875
+      ],
+      "loadavg_end": [
+        4.90869140625,
+        5.08349609375,
+        4.875
+      ]
+    },
+    {
+      "command": [
+        "go",
+        "tool",
+        "pprof",
+        "-top",
+        "-nodecount=40",
+        "-alloc_objects",
+        "/private/tmp/ruleix-cardinality-build/filter-parent/candidate.test",
+        "/private/tmp/ruleix-cardinality-build/filter-parent/profile/candidate.mem"
+      ],
+      "output": "candidate-mem-full-top.txt",
+      "started": 1796492114.604028,
+      "seconds": 0.2430860996246338,
+      "loadavg_start": [
+        4.90869140625,
+        5.08349609375,
+        4.875
+      ],
+      "loadavg_end": [
+        4.90869140625,
+        5.08349609375,
+        4.875
+      ]
+    }
+  ]
+}

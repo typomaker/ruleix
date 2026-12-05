@@ -1,0 +1,103 @@
+{
+  "scope": "Whole profiles include setup; native/private diagnostics have no search phase label.",
+  "runs": [
+    {
+      "command": [
+        "go",
+        "tool",
+        "pprof",
+        "-top",
+        "-nodecount=40",
+        "/private/tmp/ruleix-cardinality-build/adaptive-parent/baseline.test",
+        "/private/tmp/ruleix-cardinality-build/adaptive-parent/profile/baseline.cpu"
+      ],
+      "output": "baseline-cpu-full-top.txt",
+      "started": 1796490803.388866,
+      "seconds": 0.24440622329711914,
+      "loadavg_start": [
+        4.9658203125,
+        4.62646484375,
+        4.8486328125
+      ],
+      "loadavg_end": [
+        4.9658203125,
+        4.62646484375,
+        4.8486328125
+      ]
+    },
+    {
+      "command": [
+        "go",
+        "tool",
+        "pprof",
+        "-top",
+        "-nodecount=40",
+        "-alloc_objects",
+        "/private/tmp/ruleix-cardinality-build/adaptive-parent/baseline.test",
+        "/private/tmp/ruleix-cardinality-build/adaptive-parent/profile/baseline.mem"
+      ],
+      "output": "baseline-mem-full-top.txt",
+      "started": 1796490803.676254,
+      "seconds": 0.252871036529541,
+      "loadavg_start": [
+        4.9658203125,
+        4.62646484375,
+        4.8486328125
+      ],
+      "loadavg_end": [
+        5.12841796875,
+        4.66552734375,
+        4.86083984375
+      ]
+    },
+    {
+      "command": [
+        "go",
+        "tool",
+        "pprof",
+        "-top",
+        "-nodecount=40",
+        "/private/tmp/ruleix-cardinality-build/adaptive-parent/candidate.test",
+        "/private/tmp/ruleix-cardinality-build/adaptive-parent/profile/candidate.cpu"
+      ],
+      "output": "candidate-cpu-full-top.txt",
+      "started": 1796490803.9748569,
+      "seconds": 0.25840210914611816,
+      "loadavg_start": [
+        5.12841796875,
+        4.66552734375,
+        4.86083984375
+      ],
+      "loadavg_end": [
+        5.12841796875,
+        4.66552734375,
+        4.86083984375
+      ]
+    },
+    {
+      "command": [
+        "go",
+        "tool",
+        "pprof",
+        "-top",
+        "-nodecount=40",
+        "-alloc_objects",
+        "/private/tmp/ruleix-cardinality-build/adaptive-parent/candidate.test",
+        "/private/tmp/ruleix-cardinality-build/adaptive-parent/profile/candidate.mem"
+      ],
+      "output": "candidate-mem-full-top.txt",
+      "started": 1796490804.2772238,
+      "seconds": 0.2556922435760498,
+      "loadavg_start": [
+        5.12841796875,
+        4.66552734375,
+        4.86083984375
+      ],
+      "loadavg_end": [
+        5.12841796875,
+        4.66552734375,
+        4.86083984375
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+File: candidate.test
+Type: cpu
+Time: 2026-12-05 22:01:41 MSK
+Duration: 5.32s, Total samples = 4.56s (85.67%)
+Showing nodes accounting for 3.92s, 85.96% of 4.56s total
+Dropped 68 nodes (cum <= 0.02s)
+Showing top 40 nodes out of 80
+      flat  flat%   sum%        cum   cum%
+     0.36s  7.89%  7.89%      0.36s  7.89%  cmp.Compare[go.shape.int]
+     0.32s  7.02% 14.91%      0.32s  7.02%  runtime.madvise
+     0.31s  6.80% 21.71%      0.50s 10.96%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).searchBlock
+     0.29s  6.36% 28.07%      0.39s  8.55%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).estimateCachedCardinality
+     0.23s  5.04% 33.11%      0.81s 17.76%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).cachedSmallPosting
+     0.21s  4.61% 37.72%      0.21s  4.61%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.18s  3.95% 41.67%      0.64s 14.04%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).populatePlanningLocalPlan
+     0.17s  3.73% 45.39%      0.17s  3.73%  runtime.mapaccess2_fast64
+     0.16s  3.51% 48.90%      1.46s 32.02%  github.com/typomaker/ruleix.appendNativeRanked[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]
+     0.14s  3.07% 51.97%      3.96s 86.84%  github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]
+     0.09s  1.97% 53.95%      0.94s 20.61%  github.com/typomaker/ruleix.resolveNativePosting[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]
+     0.08s  1.75% 55.70%      0.49s 10.75%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).estimateCardinality
+     0.08s  1.75% 57.46%      0.11s  2.41%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).routedBlockFor
+     0.08s  1.75% 59.21%      0.58s 12.72%  github.com/typomaker/ruleix.cachedCardinality[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]
+     0.08s  1.75% 60.96%      0.08s  1.75%  runtime.kevent
+     0.07s  1.54% 62.50%      0.32s  7.02%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).lookupPlanningBitmap
+     0.07s  1.54% 64.04%      0.43s  9.43%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).nativeCandidate
+     0.07s  1.54% 65.57%      0.12s  2.63%  runtime.getitab
+     0.05s  1.10% 66.67%      0.05s  1.10%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.05s  1.10% 67.76%      0.05s  1.10%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).lookupCachedBitmap
+     0.05s  1.10% 68.86%      0.22s  4.82%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+     0.05s  1.10% 69.96%      0.05s  1.10%  github.com/typomaker/ruleix.(*nativeLeafBuffer[go.shape.int]).remember (inline)
+     0.05s  1.10% 71.05%      0.05s  1.10%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).nativeCardinality
+     0.05s  1.10% 72.15%      0.19s  4.17%  internal/runtime/maps.(*Map).getWithKeySmall
+     0.05s  1.10% 73.25%      0.05s  1.10%  runtime.(*itabTableType).find
+     0.05s  1.10% 74.34%      0.05s  1.10%  runtime.efaceeq
+     0.05s  1.10% 75.44%      0.10s  2.19%  runtime.nilinterequal
+     0.05s  1.10% 76.54%      0.09s  1.97%  runtime.typehash
+     0.04s  0.88% 77.41%      0.12s  2.63%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).loadLocalQueryResult
+     0.04s  0.88% 78.29%      2.11s 46.27%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).reuseLocalPlan
+     0.04s  0.88% 79.17%      0.42s  9.21%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).nativeEqualityCardinality
+     0.04s  0.88% 80.04%      0.98s 21.49%  github.com/typomaker/ruleix.nativeRankedSlots[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]
+     0.04s  0.88% 80.92%      0.04s  0.88%  github.com/typomaker/ruleix.unwrapExecutionRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }] (inline)
+     0.04s  0.88% 81.80%      0.16s  3.51%  runtime.assertE2I2
+     0.04s  0.88% 82.68%      0.13s  2.85%  runtime.nilinterhash
+     0.03s  0.66% 83.33%      0.24s  5.26%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).contains
+     0.03s  0.66% 83.99%      4.04s 88.60%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).search
+     0.03s  0.66% 84.65%      4.01s 87.94%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool },go.shape.int]).searchNative
+     0.03s  0.66% 85.31%      0.10s  2.19%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).cachedLocalPlanChild
+     0.03s  0.66% 85.96%      2.21s 48.46%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.a int; github.com/typomaker/ruleix.b int; github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing bool }]).rankChildren

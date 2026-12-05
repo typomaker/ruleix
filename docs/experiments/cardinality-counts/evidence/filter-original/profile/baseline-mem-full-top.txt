@@ -1,0 +1,31 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-05 20:36:07 MSK
+Showing nodes accounting for 15540, 100% of 15547 total
+Dropped 18 nodes (cum <= 77)
+      flat  flat%   sum%        cum   cum%
+      6554 42.16% 42.16%       6554 42.16%  github.com/RoaringBitmap/roaring/v2.New (inline)
+      4370 28.11% 70.26%       4370 28.11%  runtime/pprof.allFrames
+      4096 26.35% 96.61%       4608 29.64%  github.com/typomaker/ruleix.(*equalitySet).add
+       512  3.29% 99.90%        512  3.29%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+         8 0.051%   100%      11170 71.85%  github.com/typomaker/ruleix.newCountsMinimumIndex
+         0     0%   100%        512  3.29%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0%   100%      11162 71.80%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).Build
+         0     0%   100%      11162 71.80%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator }]).insert
+         0     0%   100%       6554 42.16%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]).insert
+         0     0%   100%       4608 29.64%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int,go.shape.int]).insert
+         0     0%   100%       4608 29.64%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).add
+         0     0%   100%       6554 42.16%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insert (inline)
+         0     0%   100%       6554 42.16%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertOrdered
+         0     0%   100%       6554 42.16%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+         0     0%   100%      11170 71.85%  github.com/typomaker/ruleix.BenchmarkCardinalityMinimum.func1
+         0     0%   100%      11162 71.80%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+         0     0%   100%      11162 71.80%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+         0     0%   100%      11162 71.80%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int].func1
+         0     0%   100%      11162 71.80%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.epoch int; github.com/typomaker/ruleix.flags [12]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator },go.shape.int]
+         0     0%   100%       4374 28.13%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0%   100%       4376 28.15%  runtime/pprof.(*profileBuilder).build
+         0     0%   100%       4376 28.15%  runtime/pprof.profileWriter
+         0     0%   100%      10658 68.55%  testing.(*B).launch
+         0     0%   100%        512  3.29%  testing.(*B).run1.func1
+         0     0%   100%      11170 71.85%  testing.(*B).runN

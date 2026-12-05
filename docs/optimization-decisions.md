@@ -228,3 +228,28 @@ single-query allocation savings, pool size and plan admission. Paired profiles,
 intermediate corrections and unresolved layout attribution are preserved; no
 inherent regression is accepted on an unproven explanation. Changed executable
 coverage is 11/11 (100%); raw production data stays outside Git.
+
+## Immutable cardinality counts and planning work (2026-12-05)
+
+The [count and planning report](cardinality-build-counts.md) compares `360933d`
+with `8f5b64d` using the common `da37b20` harness and the original production
+snapshot. Immutable equality/wildcard counts reuse existing words or padding;
+native boundary counts reuse existing prefixes. Query-dependent All, Between
+and Local intersections remain query-time work. No new boundary-prefix array
+or per-posting cardinality map is retained.
+
+Captured probes remove repeated getter/cache reads; refreshed plans retain
+already acquired immutable facts. Minimum-only ordering loses useful rejection
+order and is corrected by gated first-filter/deferred-tail execution. Shared
+ranked flags, sorted/self-copy checks, native root dispatch facts and captured
+native cache keys remove measured overhead before acceptance. Intermediate
+profiles and failed variants remain documented; unresolved compiler-layout
+explanations are not treated as conclusive rejection evidence.
+
+Six million-call samples per variant keep the primary public production search
+neutral (15.230 -> 15.2295 microseconds, zero allocations). Focused planning and
+native paths improve; raw mean/tail, Build, retained-memory and profile evidence
+remain separate. A 576-byte/block bitmap-prefix model is not enabled; the final
+native approach adds no prefix backing array. Exploratory short signals are
+rechecked against the baseline and parent rather than accepted as regressions
+or dismissed without measurement.

@@ -1,0 +1,55 @@
+{
+  "prepared": "../release-final/prepared.json",
+  "excerpts": {
+    "final-baseline-empty-entry.txt": {
+      "scope": "Initial frame and destination/empty checks; full file kept privately.",
+      "full_sha256": "9e367fa421b7991048be160b2c0b9ae2b2e539d3292448fe08a08b93771b5503",
+      "lines": [
+        1,
+        85
+      ]
+    },
+    "final-candidate-empty-entry.txt": {
+      "scope": "Initial frame and destination/empty checks; full file kept privately.",
+      "full_sha256": "a4d927e70e367b90cec11b2b16e2ecb0c6ec150687a7de721beff4b82481c952",
+      "lines": [
+        1,
+        85
+      ]
+    },
+    "final-native-lazy-argument.txt": {
+      "scope": "Final ranked argument reads one shared flag byte, versus offsets 24 and 25 in the two-bool checkpoint.",
+      "full_sha256": "98cc8568d459794af22865893f787ab92a22a042c7dcbd78ca2e2b7cf95a2323",
+      "lines": [
+        1,
+        78
+      ]
+    }
+  },
+  "commands": [
+    [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "productionDumpOffer.*\\.searchBatch$",
+      "/private/tmp/ruleix-cardinality-build/release-final/baseline.test"
+    ],
+    [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "productionDumpOffer.*\\.searchBatch$",
+      "/private/tmp/ruleix-cardinality-build/release-final/candidate.test"
+    ],
+    [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "appendNativeLazyRanked.*ruleix.flags",
+      "/private/tmp/ruleix-cardinality-build/release-final/candidate.test"
+    ]
+  ]
+}
