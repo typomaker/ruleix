@@ -17,5 +17,6 @@ func (r *allRule[T]) selectSingleSource(pool *bitmapPool, ranked []rankedBitmap)
 	source := ranked[first]
 	copy(ranked[1:first+1], ranked[:first])
 	ranked[0] = source
+	ranked[0].lazy = true
 	return true
 }

@@ -113,6 +113,7 @@ type rankedBitmap struct {
 	card     uint64
 	childIdx int
 	owned    bool
+	lazy     bool
 }
 
 type rankedBitmapBuffer struct {

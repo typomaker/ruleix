@@ -6,6 +6,9 @@ func appendNativeRanked[C any, ID comparable](
 	root *allRule[C], value C, ranked []rankedBitmap, pool *bitmapPool,
 	exclusions []exclusionRule[C], values []ID, result []ID,
 ) ([]ID, bool) {
+	if ranked[0].lazy {
+		return appendNativeLazyRanked(root, value, ranked, pool, exclusions, values, result)
+	}
 	var inline [allCandidateScanLimit]uint32
 	ids, ok := nativeRankedSlots(root.children[ranked[0].childIdx], value, ranked[0], pool, inline[:0])
 	if !ok {

@@ -111,3 +111,22 @@ and a native CompareBy operand. Positive and rejecting variants verify that
 Search results remain correct. One-call runs validate fixture routing only;
 comparable latency and profiles are still required. Remaining operand order
 can change rejection work, so minimum-only ordering is not assumed beneficial.
+
+`15952ff` -> `cd16758`, six interleaved million-call samples, public minimum
+fixture: positive 1,840.5 -> 1,709.5 ns (-7.12%), rejecting 1,109.5 ->
+1,483 ns (+33.66%). Paired CPU profiles show Contains cumulative samples
+0.34 -> 0.83 s while ranking falls 0.68 -> 0.56 s across both fixture cases;
+allocation profiles are preserved. Minimum-only planning performs extra
+validation in schema order. It is not accepted as a final implementation.
+
+The correction lazily extracts the next smallest operand only when an ID
+reaches it, retaining that sorted prefix for subsequent IDs. This preserves
+the original stable cardinality order. A counter test has two source IDs:
+the rejecting child is checked twice and the broad child once, rather than
+checking the broad child for the already rejected ID. The marker fits ranked
+buffer padding; a layout test verifies no growth. Targeted Local, batch,
+immutable, native correctness and one-call public fixture checks pass.
+
+The million-call repeat of the immutable mixed/5 tail signal does not confirm
+a slowdown: mean 2,790.5 -> 2,779.5 ns, p99 4,417 -> 4,437.5 ns, p99.9
+8,229 -> 8,375.5 ns; six samples per version. Final controls remain necessary.
