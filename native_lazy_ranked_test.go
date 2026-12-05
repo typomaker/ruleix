@@ -45,16 +45,13 @@ func TestLazyNativeRankingUsesExistingBufferPadding(t *testing.T) {
 	require.Equal(t, unsafe.Offsetof(previous{}.owned), unsafe.Offsetof(rankedBitmap{}.flags))
 }
 
-func TestSingleSourceKeepsBroadAndObservedPlansSorted(t *testing.T) {
-	root := &allRule[int]{native: true, directIDComplete: true}
-	pool := newLocalBitmapPool(0)
-	pool.searchFlags = singleQueryFlag
-	require.False(t, root.selectSingleSource(pool, []rankedBitmap{{card: 9}}))
-	pool.observeRuntime = true
-	require.False(t, root.selectSingleSource(pool, []rankedBitmap{{card: 1}}))
-	pool.observeRuntime = false
+func TestDeferredSourceAvoidsBroadAndSortedWork(t *testing.T) {
+	require.False(t, deferNarrowNativeOrdering([]rankedBitmap{{card: 9}}))
+	sorted := []rankedBitmap{{card: 1, childIdx: 0}, {card: 2, childIdx: 1}}
+	require.True(t, deferNarrowNativeOrdering(sorted))
+	require.False(t, sorted[0].isDeferred())
 	ranked := []rankedBitmap{{card: 5, childIdx: 0}, {card: 2, childIdx: 1}, {card: 2, childIdx: 2}}
-	require.True(t, root.selectSingleSource(pool, ranked))
+	require.True(t, deferNarrowNativeOrdering(ranked))
 	require.Equal(t, 1, ranked[0].childIdx)
 	selectNextNativeOperand(ranked[1:])
 	require.Equal(t, 2, ranked[1].childIdx)

@@ -66,10 +66,10 @@ func TestCardinalityMissDoesNotRepeatBitmapCacheLookup(t *testing.T) {
 		calls := 0
 		get := func(v int) (int, bool) { calls++; return v, true }
 		rule := GreaterOrEqual(get, cmp.Compare[int])
-		want := 2
+		want := 1
 		if between {
 			rule = Between(get, get, cmp.Compare[int])
-			want = 4
+			want = 2
 		}
 		rule = rule.newState(&nodeIDAllocator{}, nil)
 		for id := range 32 {

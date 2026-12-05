@@ -62,7 +62,9 @@ func (r *allRule[T]) rankChildren(
 	if cheapBound > allCandidateScanLimit && !r.rankCostlyChildren(v, pool, rankedChildren) {
 		return false
 	}
-	if len(rankedChildren) < 8 || !r.selectSingleSource(pool, rankedChildren) {
+	singleNative := pool.local != nil && pool.isSingleQuery() && r.native && r.directIDComplete
+	if !singleNative || cheapBound > allCandidateScanLimit || len(rankedChildren) < 8 ||
+		pool.observeRuntime || r.executionCounters != nil || !deferNarrowNativeOrdering(rankedChildren) {
 		// Filter groups are normally small; insertion sort avoids reflection and a
 		// closure allocation while preserving schema order for equal estimates.
 		for i := 1; i < len(rankedChildren); i++ {
@@ -73,8 +75,7 @@ func (r *allRule[T]) rankChildren(
 	}
 	// A one-condition native scan cannot reuse a plan before its context closes.
 	// Keep broad and non-native paths on their established cache admission path.
-	if pool.local != nil && (!pool.isSingleQuery() || !r.native || !r.directIDComplete ||
-		rankedChildren[0].card > allCandidateScanLimit) {
+	if pool.local != nil && (!singleNative || rankedChildren[0].card > allCandidateScanLimit) {
 		r.rememberLocalPlan(pool, rankedChildren)
 		if refreshLocalPlan {
 			return r.acquireRefreshedPlan(v, pool, rankedChildren)

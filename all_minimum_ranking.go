@@ -1,12 +1,18 @@
 package ruleix
 
-// A single native request never reuses a narrow plan in a later condition.
-func (r *allRule[T]) selectSingleSource(pool *bitmapPool, ranked []rankedBitmap) bool {
-	if !pool.isSingleQuery() || !r.native || !r.directIDComplete || pool.observeRuntime || r.executionCounters != nil {
-		return false
+// The caller proves a fresh, narrow, unobserved one-condition native group.
+// Sorted groups need no marker or record copies. A rejected deferred path never
+// makes a broad group pay for an additional full minimum scan.
+func deferNarrowNativeOrdering(ranked []rankedBitmap) bool {
+	position := 1
+	for position < len(ranked) && ranked[position].card >= ranked[position-1].card {
+		position++
+	}
+	if position == len(ranked) {
+		return ranked[0].card <= allCandidateScanLimit
 	}
 	first := 0
-	for i := 1; i < len(ranked); i++ {
+	for i := position; i < len(ranked); i++ {
 		if ranked[i].card < ranked[first].card {
 			first = i
 		}
@@ -14,9 +20,11 @@ func (r *allRule[T]) selectSingleSource(pool *bitmapPool, ranked []rankedBitmap)
 	if ranked[first].card > allCandidateScanLimit {
 		return false
 	}
-	source := ranked[first]
-	copy(ranked[1:first+1], ranked[:first])
-	ranked[0] = source
+	if first != 0 {
+		source := ranked[first]
+		copy(ranked[1:first+1], ranked[:first])
+		ranked[0] = source
+	}
 	ranked[0].flags = rankedDeferredFlag
 	return true
 }

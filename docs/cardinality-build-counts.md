@@ -173,3 +173,23 @@ The bitmap prefix model now shares routing, comparator calls and block-prefix
 arithmetic between both lanes and checks the scalar count. Storage accounting
 isolates the additional backing array; the model has no private production
 input and is not an implemented Index feature.
+
+`2d414be` reduces the positive minimum-fixture penalty versus `15952ff` to
+0.85%, while rejecting improves 8.29%; WideAllEQ still shows +2.81%. Both
+parent/original comparisons and paired profiles are retained. The final
+ordering correction skips selecting/copying an already sorted group, avoids
+self-copy when the source is first, and reuses the existing single-native
+admission predicate. Deferred ordering is limited to already cheap narrow
+bounds, so broad estimation cannot pay for an extra minimum scan.
+
+## Captured query facts
+
+The earlier bitmap-miss capability removes a repeated cache search but still
+reads ordered getters twice and Between getters twice per side. A combined
+observational probe now captures each getter once and returns a borrowed
+bitmap or its bound for that captured query. Equality, ordered, Between and
+CompareBy implement the probe; inspection wrappers retain hit/cardinality
+observations. Native count-only facts are preserved, and a native cache miss
+must not admit an entry. Counter, alias-observer, empty-cache and native-cache
+miss tests pass; the obsolete miss marker is removed. Ordinary uncached
+estimators retain their established paths. No new Index state is added.

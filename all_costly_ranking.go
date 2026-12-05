@@ -1,47 +1,36 @@
 package ruleix
 
+import "github.com/RoaringBitmap/roaring/v2"
+
 //nolint:gocognit,nestif // Keep acquired cache facts and singleton proofs in the same ranking pass.
 func (r *allRule[T]) rankCostlyChildren(v T, pool *bitmapPool, rankedChildren []rankedBitmap) bool {
 	for i, child := range r.children {
 		if rankedChildren[i].card != ^uint64(0) {
 			continue
 		}
-		bitmapMiss := false
-		// Cache-aware ranking avoids copying acquired bitmap facts.
+		var bits *roaring.Bitmap
+		var estimate uint64
+		known := false
 		if pool.local != nil {
 			if provider := r.childExecution(i).cached; provider != nil {
-				if bits, found := provider.lookupCachedBitmap(v, pool); found {
-					rankedChildren[i].bits = bits
-					rankedChildren[i].card = bits.GetCardinality()
-					if rankedChildren[i].card <= 1 {
-						if rankedChildren[i].card == 0 {
-							return false
-						}
-						if r.directIDComplete {
-							if complete, empty := r.checkSingletonTail(v, pool, rankedChildren[i+1:]); complete {
-								if empty {
-									return false
-								}
-								break
-							}
-						}
-					}
-					continue
+				if combined, ok := provider.(planningCardinalityProvider[T]); ok {
+					bits, estimate, known = combined.probePlanningCardinality(v, pool)
+				} else if cached, found := provider.lookupCachedBitmap(v, pool); found {
+					bits, estimate, known = cached, cached.GetCardinality(), true
 				}
-				bitmapMiss = true
 			}
 		}
-		if estimate, ok := estimateCardinalityForPlan(child, v, pool, bitmapMiss); ok {
+		if !known {
+			estimate, known = estimateCardinalityForPlan(child, v, pool)
+		}
+		if known {
+			rankedChildren[i].bits, rankedChildren[i].card = bits, estimate
 			if estimate > 1 {
-				rankedChildren[i].card = estimate
 				continue
 			}
 			if estimate == 0 {
 				return false
 			}
-			rankedChildren[i].card = estimate
-			// Preserve cheap boundary/cache empty proofs before skipping
-			// counts that cannot improve a singleton source.
 			if r.directIDComplete {
 				if complete, empty := r.checkSingletonTail(v, pool, rankedChildren[i+1:]); complete {
 					if empty {
