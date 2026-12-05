@@ -293,11 +293,13 @@ func productionBenchmarkQuery(day int) productionBenchmarkConstraint {
 	}
 }
 
-// BenchmarkProductionShapeSearch last local run (Apple M1 Max, Go 1.26.0,
-// GOMAXPROCS=1):
-// go test -run '^$' -bench '^BenchmarkProductionShapeSearch/(Index|Local)$' -benchmem -benchtime=1s -count=5 .
-// Medians: Index 35,580 ns/op, 40,805 B/op, 28 allocs/op;
-// Local 227.9 ns/op, 0 B/op, 0 allocs/op.
+// Latest synthetic public run: Apple M1 Max, Go 1.27.3, GOMAXPROCS=1,
+// GOGC=100, 38,098 rows, 500ms x3; production fe3e041, new public harness.
+// Batch=1: 96,480 ns/op, 14,346 B/op, 22 allocations;
+// Batch=100: 285,146 ns/op, 155,839 B/op, 126 allocations.
+// go test -run '^$' -bench '^BenchmarkProductionShapeSearch$/Repeated/' -benchtime=500ms -count=3 -cpu=1 -benchmem
+// Whole public calls include context lifetime; old Local timings are not comparable.
+// See docs/production-public-benchmark.md for scope and raw evidence.
 func BenchmarkProductionShapeSearch(b *testing.B) {
 	constraints, ids := productionBenchmarkData()
 	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
@@ -310,26 +312,5 @@ func BenchmarkProductionShapeSearch(b *testing.B) {
 		productionBenchmarkQuery(100),
 		productionBenchmarkQuery(101),
 	}
-	for _, local := range []bool{false, true} {
-		name := "Index"
-		if local {
-			name = "Local"
-		}
-		b.Run(name, func(b *testing.B) {
-			searcher := index.TestLocal()
-			b.Cleanup(searcher.Close)
-			matches := make([]productionBenchmarkID, 0, productionBenchmarkEntries)
-			b.ReportAllocs()
-			b.ResetTimer()
-			for i := range b.N {
-				query := queries[i%len(queries)]
-				matches = matches[:0]
-				if local {
-					searcher.SearchOne(query, &matches)
-				} else {
-					index.SearchOne(query, &matches)
-				}
-			}
-		})
-	}
+	benchmarkPublicProductionShape(b, index, queries[:], len(constraints), 0)
 }

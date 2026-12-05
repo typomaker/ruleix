@@ -490,6 +490,8 @@ Historical checkpoint measurements are preserved in the
 The [cardinality audit](cardinality-work-audit.md) compares `8f71207` with
 `78fd967`, including the corrected late-empty experiment, paired latency and
 allocation controls, native batch paths, and retained-memory checks.
+The [public production harness](production-public-benchmark.md) now distinguishes
+unique 100-condition requests from repeated controls; real-dump reruns are pending.
 
 Optimization-specific rationale and rejected alternatives belong in
 [optimization-decisions.md](optimization-decisions.md).

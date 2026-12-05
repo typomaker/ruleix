@@ -1,0 +1,17 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionShapeSearch/Repeated/Batch=1                 6463         94387 ns/op       14346 B/op         22 allocs/op
+BenchmarkProductionShapeSearch/Repeated/Batch=1                 6346         95097 ns/op       14346 B/op         22 allocs/op
+BenchmarkProductionShapeSearch/Repeated/Batch=1                 6378         95313 ns/op       14346 B/op         22 allocs/op
+BenchmarkProductionShapeSearch/Repeated/Batch=100               1974        284741 ns/op      155838 B/op        126 allocs/op
+BenchmarkProductionShapeSearch/Repeated/Batch=100               2113        283813 ns/op      155839 B/op        126 allocs/op
+BenchmarkProductionShapeSearch/Repeated/Batch=100               2088        283897 ns/op      155839 B/op        126 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=1            7737         76963 ns/op       41539 B/op         32 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=1            7724         76649 ns/op       41541 B/op         32 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=1            7779         76300 ns/op       41541 B/op         32 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=100          2415        233365 ns/op      127062 B/op        119 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=100          2649        231709 ns/op      127062 B/op        119 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=100          2580        233008 ns/op      127062 B/op        119 allocs/op
+PASS

@@ -212,3 +212,12 @@ absorbs the transient flag; retained-memory controls remain neutral. Single
 native conjunction controls improve 32–45% and fall from four allocations to
 zero. Long isolated reviews do not establish search regressions; short matrix
 noise and unavailable real production dumps remain explicit limitations.
+
+## Public production measurement contract (2026-12-05)
+
+The [public harness](production-public-benchmark.md) replaces the primary legacy
+Local loop with one public Search call per request and a deterministic unique
+100-offer stream. Repeated workloads remain explicit controls. Generation and
+sample-array growth are excluded from search accounting, and an independent
+row oracle replaces comparison with another search kernel. This is a benchmark
+correction, not a production optimization; real-dump speedup evidence is pending.

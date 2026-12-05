@@ -106,21 +106,10 @@ func searchProductionDumpRequest(
 	request []productionDumpConstraint,
 	visit func(int, []uuid.UUID),
 ) {
-	local := index.TestLocal()
-	defer local.Close()
-	searchProductionDumpOffers(local, request, visit)
-}
-
-func searchProductionDumpOffers(
-	local *ruleix.TestContext[productionDumpConstraint, uuid.UUID],
-	request []productionDumpConstraint,
-	visit func(int, []uuid.UUID),
-) {
-	var matches []uuid.UUID
-	for i, offer := range request {
-		matches = matches[:0]
-		local.SearchOne(offer, &matches)
-		if visit != nil {
+	found := make([][]uuid.UUID, len(request))
+	index.Search(request, found)
+	if visit != nil {
+		for i, matches := range found {
 			visit(i, matches)
 		}
 	}
@@ -141,7 +130,7 @@ func checkProductionDumpRequest(t testing.TB, request []productionDumpConstraint
 	}
 }
 
-func TestProductionDumpLocalRequest(t *testing.T) {
+func TestProductionDumpPublicRequest(t *testing.T) {
 	const fixture = `[
 		{"modifier_uuid":"00000000-0000-0000-0000-000000000001",
 		 "customer_uuid":"00000000-0000-0000-0000-000000000011",
@@ -187,50 +176,6 @@ func TestProductionDumpLocalRequest(t *testing.T) {
 	})
 }
 
-// Apple M1 Max, macOS 26.6.2, Go 1.27.3, GOMAXPROCS=1, 96,630 rows.
-// Three 80,000-request samples with portable prepared bounds measured 31.01 µs
-// mean, 77.81 µs p99.9, 845 B and 12 allocations per mixed 100-offer request.
-// See docs/local-between-go.md for cohort, rotated and pre-assembly controls.
-func BenchmarkProductionDumpLocalRequest100(b *testing.B) {
-	rows, ids := loadProductionDumpBenchmark(b)
-	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
-	require.NoError(b, err)
-	const requestCount = 64
-	requests := productionDumpRequests(rows, requestCount)
-	require.Len(b, requests, requestCount)
-	for _, request := range requests {
-		checkProductionDumpRequest(b, request)
-		require.Len(b, request, productionDumpOffersPerRequest)
-	}
-	if os.Getenv("RULEIX_PLANNER_ROTATE") == "1" {
-		for _, request := range requests {
-			ordered := slices.Clone(request)
-			for i := range request {
-				request[i] = ordered[(i*37)%productionDumpOffersPerRequest]
-			}
-		}
-	}
-	b.Logf("loaded %d constraints and generated %d requests", len(rows), len(requests))
-
-	if cohort := os.Getenv("RULEIX_PLANNER_BUCKET"); cohort != "" {
-		requests = productionDumpCohort(b, rows, ids, requests, cohort)
-	}
-	b.ReportAllocs()
-	samples := make([]time.Duration, 0, 100_000)
-	run := 0
-	for b.Loop() {
-		start := time.Now()
-		searchProductionDumpRequest(index, requests[run%len(requests)], nil)
-		samples = append(samples, time.Since(start))
-		run++
-	}
-	slices.Sort(samples)
-	b.ReportMetric(float64(samples[(99*len(samples)+99)/100-1].Nanoseconds()), "p99-ns/request")
-	b.ReportMetric(float64(samples[(999*len(samples)+999)/1000-1].Nanoseconds()), "p99.9-ns/request")
-	b.ReportMetric(productionDumpOffersPerRequest, "offers/op")
-	b.ReportMetric(float64(b.Elapsed().Nanoseconds())/float64(b.N*productionDumpOffersPerRequest), "ns/offer")
-}
-
 func productionDumpCohort(
 	b *testing.B,
 	rows []productionDumpConstraint,
@@ -268,54 +213,6 @@ func productionDumpCohort(
 	require.NotEmpty(b, selected)
 	b.Logf("selected %d requests for the %s cohort", len(selected), cohort)
 	return selected
-}
-
-// Keep each Local live until measurement ends so every request acquires fresh
-// storage. On Apple M1 Max, Go 1.27.3, GOMAXPROCS=1, two 1000x samples
-// measured 51.89 µs, 3,829 B, and 26 allocs per request.
-func BenchmarkProductionDumpFreshLocal100(b *testing.B) {
-	benchmarkProductionDumpFreshLocal(b, false)
-}
-
-// Keep the search contexts alive over the final heap sample. The 409a51b
-// baseline and the candidate measured 4,355 and 3,427 B per Local at
-// 1000x on Apple M1 Max, Go 1.27.3, GOMAXPROCS=1.
-func BenchmarkProductionDumpLocalRetainedProbe(b *testing.B) {
-	benchmarkProductionDumpFreshLocal(b, true)
-}
-
-func benchmarkProductionDumpFreshLocal(b *testing.B, retained bool) {
-	rows, ids := loadProductionDumpBenchmark(b)
-	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
-	require.NoError(b, err)
-	requests := productionDumpRequests(rows, 64)
-	require.Len(b, requests, 64)
-	locals := make([]*ruleix.TestContext[productionDumpConstraint, uuid.UUID], b.N)
-	var before uint64
-	if retained {
-		runtime.GC()
-		runtime.GC()
-		before = heapAlloc()
-	}
-	b.ReportAllocs()
-	b.ResetTimer()
-	for i := range locals {
-		local := index.TestLocal()
-		searchProductionDumpOffers(local, requests[i%len(requests)], nil)
-		locals[i] = local
-	}
-	b.StopTimer()
-	if retained {
-		runtime.GC()
-		runtime.GC()
-		after := heapAlloc()
-		runtime.KeepAlive(index)
-		runtime.KeepAlive(requests)
-		b.ReportMetric(float64(int64(after)-int64(before))/float64(b.N), "retained-B/Local")
-	}
-	for _, local := range locals {
-		local.Close()
-	}
 }
 
 func loadProductionDumpBenchmark(b *testing.B) ([]productionDumpConstraint, []uuid.UUID) {

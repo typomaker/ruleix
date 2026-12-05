@@ -10,21 +10,15 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// BenchmarkProductionShapeLossySearch compares the complete production schema
-// at its exact representation and a 50% aggregate retained-memory budget. The
-// setup builds both indexes outside the timed region and rotates the same two
-// queries used by BenchmarkProductionShapeSearch.
-//
-// Reproduce with:
-//
-//	GOMAXPROCS=1 go test -run '^$' -bench '^BenchmarkProductionShapeLossySearch/' \
-//	  -benchmem -benchtime=1s -count=5 .
-//
-// Latest build-time key-rebuilding run (Apple M1 Max, Go 1.26.0, GOMAXPROCS=1,
-// 38,098 entries, 377,122-byte budget, 500ms x5): Index median 43,075 ns/op,
-// 38,909 B/op, 22 allocs/op; Local median 586.9 ns/op, 0 B/op and 0 allocs/op;
-// both rotating queries returned 139 candidates. The preceding streaming
-// medians were 50,386 ns/op and 3,893 ns/op respectively.
+// BenchmarkProductionShapeLossySearch uses public Search at a 50% retained
+// memory budget. The synthetic rows and two rotating queries match the exact
+// control. Build and input preparation are outside timing.
+// M1 Max, Go 1.27.3, GOMAXPROCS=1, GOGC=100, 500ms x3, fe3e041 production:
+// Batch=1: 75,225 ns/op, 41,541 B/op, 32 allocations;
+// Batch=100: 231,355 ns/op, 127,062 B/op, 119 allocations; budget 320,895 bytes.
+// go test -run '^$' -bench '^BenchmarkProductionShapeLossySearch$/' -benchtime=500ms -count=3 -cpu=1 -benchmem
+// These public lifetime measurements are not comparable to historical Local
+// loops. See docs/production-public-benchmark.md for protocol and raw evidence.
 func BenchmarkProductionShapeLossySearch(b *testing.B) {
 	constraints, ids := productionBenchmarkData()
 	var inspector ruleix.Inspector
@@ -50,29 +44,7 @@ func BenchmarkProductionShapeLossySearch(b *testing.B) {
 		productionBenchmarkQuery(100),
 		productionBenchmarkQuery(101),
 	}
-	for _, local := range []bool{false, true} {
-		name := "Index"
-		if local {
-			name = "Local"
-		}
-		b.Run(name, func(b *testing.B) {
-			searcher := index.TestLocal()
-			b.Cleanup(searcher.Close)
-			matches := make([]productionBenchmarkID, 0, productionBenchmarkEntries)
-			b.ReportAllocs()
-			b.ResetTimer()
-			for i := range b.N {
-				matches = matches[:0]
-				if local {
-					searcher.SearchOne(queries[i%len(queries)], &matches)
-				} else {
-					index.SearchOne(queries[i%len(queries)], &matches)
-				}
-			}
-			b.ReportMetric(float64(budget), "budget-bytes")
-			b.ReportMetric(float64(len(matches)), "candidates/op")
-		})
-	}
+	benchmarkPublicProductionShape(b, index, queries[:], len(constraints), budget)
 }
 
 // The benchmark drives one search worker. Production code must retain the

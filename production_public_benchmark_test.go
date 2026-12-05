@@ -1,0 +1,119 @@
+package ruleix_test
+
+import (
+	"context"
+	"fmt"
+	"runtime/pprof"
+	"slices"
+	"testing"
+	"time"
+
+	"github.com/google/uuid"
+	"github.com/stretchr/testify/require"
+	"github.com/typomaker/ruleix"
+)
+
+// BenchmarkProductionBatch measures the public API, including its private
+// context lifecycle. Fresh supplies unique 100-condition requests; Repeated
+// cycles the historical bank and additionally covers short/empty prefixes.
+// Generation, fingerprinting, sample storage and output allocation are outside
+// timing. Original-dump measurements are pending the input path; synthetic
+// smoke checks are not production performance evidence. See
+// docs/production-public-benchmark.md for workload and current verification.
+func BenchmarkProductionBatch(b *testing.B) {
+	rows, ids := loadProductionDumpBenchmark(b)
+	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
+	require.NoError(b, err)
+	for _, fresh := range []bool{true, false} {
+		name := "Repeated"
+		if fresh {
+			name = "Fresh"
+		}
+		b.Run(name, func(b *testing.B) {
+			modes := []string{"mixed", "tiny", "medium", "broad", "zero", "storezero", "slotzero", "intersectzero"}
+			if !fresh {
+				modes = append(modes, "rotate", "identical", "unrelated", "partial", "alternating")
+			}
+			for _, mode := range modes {
+				b.Run(mode, func(b *testing.B) {
+					bank := productionBatchRequests(b, rows, ids, mode)
+					lengths := []int{100}
+					if !fresh {
+						lengths = []int{0, 1, 5, 15, 100}
+					}
+					for _, length := range lengths {
+						b.Run(fmt.Sprint(length), func(b *testing.B) {
+							benchmarkPublicProductionCase(b, index, bank, fresh, length, len(rows))
+						})
+					}
+				})
+			}
+		})
+	}
+}
+
+func benchmarkPublicProductionCase(
+	b *testing.B, index *ruleix.Index[productionDumpConstraint, uuid.UUID],
+	bank [][]productionDumpConstraint, fresh bool, length, rows int,
+) {
+	require.NotEmpty(b, bank)
+	for _, request := range bank {
+		require.Len(b, request, productionDumpOffersPerRequest)
+	}
+	stream := newProductionRequestStream(b, bank, fresh)
+	generation := pprof.WithLabels(context.Background(), pprof.Labels("phase", "generation"))
+	search := pprof.WithLabels(context.Background(), pprof.Labels("phase", "search"))
+	defer pprof.SetGoroutineLabels(context.Background())
+	// Every Fresh offer belongs to the bank. Its maximum observed output length
+	// therefore bounds every generated offer without reserving the entire index.
+	found := make([][]uuid.UUID, length)
+	outputCapacity := 0
+	reset := func() {
+		for i := range found {
+			found[i] = found[i][:0]
+		}
+	}
+	for range 2 {
+		for _, request := range bank {
+			reset()
+			index.Search(request[:length], found)
+			for _, matches := range found {
+				outputCapacity = max(outputCapacity, len(matches))
+			}
+		}
+	}
+	for i := range found {
+		found[i] = make([]uuid.UUID, 0, outputCapacity)
+	}
+	const chunkSize = 256
+	chunk := make([]productionDumpConstraint, chunkSize*length)
+	samples := make([]time.Duration, b.N)
+	b.ReportAllocs()
+	b.ResetTimer()
+	b.StopTimer()
+	for start := 0; start < b.N; start += chunkSize {
+		count := min(chunkSize, b.N-start)
+		pprof.SetGoroutineLabels(generation)
+		for j := range count {
+			stream.fill(b, chunk[j*length:(j+1)*length])
+		}
+		pprof.SetGoroutineLabels(search)
+		b.StartTimer()
+		for j := range count {
+			reset()
+			before := time.Now()
+			index.Search(chunk[j*length:(j+1)*length], found)
+			samples[start+j] = time.Since(before)
+		}
+		b.StopTimer()
+	}
+	slices.Sort(samples)
+	b.ReportMetric(float64(samples[(99*len(samples)+99)/100-1].Nanoseconds()), "p99-ns/request")
+	b.ReportMetric(float64(samples[(999*len(samples)+999)/1000-1].Nanoseconds()), "p99.9-ns/request")
+	b.ReportMetric(float64(length), "conditions/request")
+	b.ReportMetric(float64(rows), "rows/index")
+	b.ReportMetric(float64(outputCapacity), "output-capacity/offer")
+	if fresh {
+		b.ReportMetric(float64(len(stream.seen)), "unique-requests")
+	}
+}

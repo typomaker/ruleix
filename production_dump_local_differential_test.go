@@ -2,7 +2,6 @@ package ruleix_test
 
 import (
 	"os"
-	"slices"
 	"testing"
 
 	"github.com/google/uuid"
@@ -10,44 +9,40 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// The production workload uses Local throughout. Index.SearchOne provides the
-// independent, non-Local result for each offer in this opt-in differential test.
-func TestProductionDumpLocalMatchesIndex(t *testing.T) {
-	path := os.Getenv("RULEIX_PRODUCTION_DUMP")
-	if path == "" {
-		t.Skip("set RULEIX_PRODUCTION_DUMP to the production JSON dump path")
+func TestProductionDumpPublicSearchMatchesScan(t *testing.T) {
+	if os.Getenv("RULEIX_PRODUCTION_DUMP") == "" {
+		t.Skip("set RULEIX_PRODUCTION_DUMP for the full production oracle")
 	}
-	input, err := os.Open(path)
-	require.NoError(t, err)
-	defer func() { require.NoError(t, input.Close()) }()
-	rows, ids := readProductionDump(t, input)
-
+	rows, ids := loadProductionDumpBenchmarkTB(t)
 	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
 	require.NoError(t, err)
-	requests := productionDumpRequests(rows, 64)
-	require.Len(t, requests, 64)
-	for _, rotating := range []bool{false, true} {
-		label := "Grouped"
-		if rotating {
-			label = "Rotating"
-		}
-		t.Run(label, func(t *testing.T) {
-			var want []uuid.UUID
-			for requestIndex, request := range requests {
-				require.Len(t, request, productionDumpOffersPerRequest)
-				if rotating {
-					original := request
-					request = slices.Clone(original)
-					for i := range original {
-						request[i] = original[(i*37)%len(original)]
-					}
-				}
-				searchProductionDumpRequest(index, request, func(offerIndex int, got []uuid.UUID) {
-					want = want[:0]
-					index.SearchOne(request[offerIndex], &want)
-					require.ElementsMatch(t, want, got, "request %d, offer %d", requestIndex, offerIndex)
-				})
+	oracle := newProductionScanOracle(rows, ids)
+	summaries := make(map[string]productionPublicDigest)
+	for _, mode := range []string{"mixed", "tiny", "medium", "broad", "zero", "storezero", "slotzero", "intersectzero"} {
+		t.Run(mode, func(t *testing.T) {
+			bank := productionBatchRequests(t, rows, ids, mode)
+			stream := newProductionRequestStream(t, bank, true)
+			request := make([]productionDumpConstraint, productionDumpOffersPerRequest)
+			search := func(query []productionDumpConstraint) [][]uuid.UUID {
+				return checkPublicProductionSearch(t, index, oracle, query)
 			}
+			summaries["Fresh/"+mode] = checkProductionStreamDigest(t, stream, request, search)
 		})
 	}
+	for _, mode := range []string{
+		"mixed", "tiny", "medium", "broad", "zero", "storezero", "slotzero", "intersectzero",
+		"rotate", "identical", "unrelated", "partial", "alternating",
+	} {
+		t.Run("Repeated/"+mode, func(t *testing.T) {
+			recorder := newProductionDigestRecorder()
+			for _, request := range productionBatchRequests(t, rows, ids, mode) {
+				for _, length := range []int{0, 1, 5, 15, 100} {
+					query := request[:length]
+					recorder.record(query, checkPublicProductionSearch(t, index, oracle, query))
+				}
+			}
+			summaries["Repeated/"+mode] = recorder.finish()
+		})
+	}
+	writeProductionPublicDigest(t, summaries)
 }

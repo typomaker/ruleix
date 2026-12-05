@@ -1,0 +1,17 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionShapeSearch/Repeated/Batch=1                 6378         97033 ns/op       14346 B/op         22 allocs/op
+BenchmarkProductionShapeSearch/Repeated/Batch=1                 6262         96480 ns/op       14346 B/op         22 allocs/op
+BenchmarkProductionShapeSearch/Repeated/Batch=1                 6216         95534 ns/op       14346 B/op         22 allocs/op
+BenchmarkProductionShapeSearch/Repeated/Batch=100               1903        285146 ns/op      155839 B/op        126 allocs/op
+BenchmarkProductionShapeSearch/Repeated/Batch=100               2062        285650 ns/op      155839 B/op        126 allocs/op
+BenchmarkProductionShapeSearch/Repeated/Batch=100               2072        284880 ns/op      155839 B/op        126 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=1            7873         76221 ns/op        320895 budget-bytes    41541 B/op         32 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=1            8209         75225 ns/op        320895 budget-bytes    41541 B/op         32 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=1            8382         74359 ns/op        320895 budget-bytes    41540 B/op         32 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=100          2527        233258 ns/op        320895 budget-bytes   127061 B/op        119 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=100          2612        231355 ns/op        320895 budget-bytes   127062 B/op        119 allocs/op
+BenchmarkProductionShapeLossySearch/Repeated/Batch=100          2629        228111 ns/op        320895 budget-bytes   127062 B/op        119 allocs/op
+PASS
