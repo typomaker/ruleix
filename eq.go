@@ -86,6 +86,9 @@ func (i *equalityIndex[V]) addBitmap(value V, id uint32) {
 			set.addTo(bits)
 			set.bits, set.small = bits, nil
 		}
+		if set.source != 0 {
+			set.source, set.class = 0, 0
+		}
 		set.bits.Add(id)
 		return
 	}
@@ -140,6 +143,9 @@ func (i *equalityIndex[V]) visit(visit func(V, *equalitySet)) {
 
 func (s *equalitySet) add(id uint32) {
 	if s.bits != nil {
+		if s.source != 0 {
+			s.source, s.class = 0, 0
+		}
 		s.bits.Add(id)
 		return
 	}
@@ -183,6 +189,9 @@ func (s *equalitySet) add(id uint32) {
 
 func (s *equalitySet) cardinality() uint64 {
 	if s.bits != nil {
+		if s.source != 0 {
+			return immutableBitmapCardinality(s.bits, s.single)
+		}
 		return s.bits.GetCardinality()
 	}
 	if s.small != nil {
@@ -210,6 +219,9 @@ func (s *equalitySet) addToSet(dst *equalitySet) {
 		bits := roaring.New()
 		dst.addTo(bits)
 		dst.bits, dst.small = bits, nil
+	}
+	if dst.source != 0 {
+		dst.source, dst.class = 0, 0
 	}
 	s.addTo(dst.bits)
 }
@@ -243,19 +255,9 @@ func (s *equalitySet) contains(id uint32) bool {
 	return s.single == id
 }
 
-func (s *equalitySet) prepareSearch() {
-	if s.bits != nil {
-		prepareBitmapForSearch(s.bits)
-	}
-}
-func (s *equalitySet) internBitmaps(interner *bitmapInterner) {
-	if s.bits != nil {
-		s.source = interner.internSource(&s.bits)
-	}
-}
-
 type eqRule[T any, V comparable, K comparable] struct {
 	nodeID          nodeID
+	wildcardCount   uint32
 	get             Getter[T, V]
 	wildcard        *roaring.Bitmap
 	wildcardSource  physicalSourceID
@@ -297,6 +299,7 @@ func (*eqRule[T, V, K]) validate(T) error { return nil }
 func (r *eqRule[T, V, K]) insert(v T, id uint32) {
 	value, ok := r.get(v)
 	if !ok {
+		r.wildcardCount = 0
 		r.wildcard.Add(id)
 		return
 	}
@@ -306,7 +309,7 @@ func (r *eqRule[T, V, K]) cardinality(v T, _ *bitmapPool) uint64 {
 	return r.estimateCardinality(v)
 }
 func (r *eqRule[T, V, K]) estimateCardinality(v T) uint64 {
-	n := r.wildcard.GetCardinality()
+	n := immutableBitmapCardinality(r.wildcard, r.wildcardCount)
 	if value, ok := r.get(v); ok {
 		if set := r.values.get(r.equalityKey(value)); set != nil {
 			n += set.cardinality()
@@ -464,6 +467,7 @@ func (r *eqRule[T, V, K]) collectBuildStatistics(stats []nodeBuildStatistics) {
 	stats[r.nodeID].equalityValues = len(r.values.sets)
 }
 func (r *eqRule[T, V, K]) prepareSearch() {
+	r.wildcardCount = encodeImmutableCardinality(r.wildcard.GetCardinality())
 	prepareBitmapForSearch(r.wildcard)
 	for i := range r.values.sets {
 		r.values.sets[i].prepareSearch()

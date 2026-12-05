@@ -56,6 +56,18 @@ func BenchmarkCardinalityCounts(b *testing.B) {
 			countBenchmarkSink = set.cardinality()
 		}
 	})
+	b.Run("EqualityBitmapOneContainer", func(b *testing.B) {
+		bits := roaring.New()
+		bits.AddRange(0, 4096)
+		set := equalitySet{bits: bits}
+		set.internBitmaps(newBitmapInterner())
+		set.prepareSearch()
+		b.ReportAllocs()
+		b.ResetTimer()
+		for range b.N {
+			countBenchmarkSink = set.cardinality()
+		}
+	})
 	b.Run("OrderedBitmapBoundary", func(b *testing.B) {
 		index := newOrderedIndex(cmp.Compare[int])
 		for key := range 64 {
@@ -64,6 +76,41 @@ func BenchmarkCardinalityCounts(b *testing.B) {
 			}
 		}
 		index.prepareSearch()
+		b.ReportAllocs()
+		b.ResetTimer()
+		for range b.N {
+			countBenchmarkSink = index.estimateCardinality(31, true, true)
+		}
+	})
+	for _, kind := range []string{"EqualityWildcard", "OrderedWildcard"} {
+		b.Run(kind, func(b *testing.B) {
+			get := func(int) (int, bool) { return 0, false }
+			var rule Rule[int] = Include(get)
+			if kind == "OrderedWildcard" {
+				rule = GreaterOrEqual(get, cmp.Compare[int])
+			}
+			rule = rule.newState(&nodeIDAllocator{}, nil)
+			for i := range 512 {
+				rule.insert(0, uint32(i)<<16)
+			}
+			rule.(ruleSearchPreparer).prepareSearch()
+			estimator := rule.(cardinalityEstimator[int])
+			b.ReportAllocs()
+			b.ResetTimer()
+			for range b.N {
+				countBenchmarkSink = estimator.estimateCardinality(0)
+			}
+		})
+	}
+	b.Run("OrderedNativeBoundary", func(b *testing.B) {
+		index := newOrderedIndex(cmp.Compare[int])
+		for key := range 64 {
+			for duplicate := range 2 {
+				index.insert(key, uint32(key*2+duplicate))
+			}
+		}
+		index.prepareSearch()
+		index.packNativeBlock(0, 128, 128, true)
 		b.ReportAllocs()
 		b.ResetTimer()
 		for range b.N {

@@ -63,3 +63,16 @@ are already clear. Targeted planning, Local, native and batch checks pass.
 The cache-miss parent pair (`42b14cf` to `60661b9`) measures Between miss ranking
 611.55 -> 601.4 ns (-1.66%) in the same six-sample private protocol; getter
 counter tests establish removal of the repeated cache query separately.
+
+## Immutable count candidate
+
+Equality bitmap postings store an encoded count in their unused singleton word
+at interning, reusing the existing fingerprint count. Equality and ordered
+wildcard counts occupy former node-ID alignment padding and are filled by
+final search preparation. Counts too large for the encoding retain exact
+Roaring counting. Build mutation invalidates cached metadata; cloning clears
+publication identity. No per-posting map or duplicated native count is added.
+Layout tests compare against the original field layouts for scalar, string
+and UUID-sized types. Targeted immutable, range, Local and batch tests pass.
+The real dump's IDs fit one Roaring container; large multi-container gains
+must not be described as measured production gains.

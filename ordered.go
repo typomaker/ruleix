@@ -77,6 +77,7 @@ const (
 
 type orderedRule[T any, V any] struct {
 	nodeID        nodeID
+	wildcardCount uint32
 	get           Getter[T, V]
 	compare       Compare[V]
 	dir           direction
@@ -229,6 +230,7 @@ func (*orderedRule[T, V]) validate(T) error { return nil }
 func (r *orderedRule[T, V]) insert(v T, id uint32) {
 	value, ok := r.get(v)
 	if !ok {
+		r.wildcardCount = 0
 		r.wildcard.Add(id)
 		return
 	}
@@ -248,7 +250,7 @@ func (r *orderedRule[T, V]) cardinality(v T, _ *bitmapPool) uint64 {
 	return r.estimateCardinality(v)
 }
 func (r *orderedRule[T, V]) estimateCardinality(v T) uint64 {
-	n := r.wildcard.GetCardinality()
+	n := immutableBitmapCardinality(r.wildcard, r.wildcardCount)
 	value, ok := r.get(v)
 	if !ok {
 		return n
@@ -384,6 +386,7 @@ func (r *orderedRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics) 
 	stats[r.nodeID].ordered = r.index.buildStatistics()
 }
 func (r *orderedRule[T, V]) prepareSearch() {
+	r.wildcardCount = encodeImmutableCardinality(r.wildcard.GetCardinality())
 	prepareBitmapForSearch(r.wildcard)
 	r.index.prepareSearch()
 }
