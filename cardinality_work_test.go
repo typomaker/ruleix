@@ -81,46 +81,51 @@ func TestSingletonPlanningPublicSearchMatchesScan(t *testing.T) {
 	for _, reversed := range []bool{false, true} {
 		for _, lossy := range []bool{false, true} {
 			t.Run(fmt.Sprintf("reversed=%t/lossy=%t", reversed, lossy), func(t *testing.T) {
-				left := GreaterOrEqual(func(v [2]int) (int, bool) { return v[0], true }, cmp.Compare[int])
-				right := GreaterOrEqual(func(v [2]int) (int, bool) { return v[1], true }, cmp.Compare[int])
-				if reversed {
-					left, right = right, left
-				}
-				schema := All(left, right)
-				if lossy {
-					schema = Lossy(schema, MemoryLimit(1024))
-				}
-				var inspector Inspector
-				index, err := New[[2]int, int](Inspect(&inspector, schema)).Build(Zip(rows, ids))
-				require.NoError(t, err)
-				found := make([][]int, len(queries))
-				index.Search(queries, found)
-				local := index.TestLocal()
-				defer local.Close()
-				for repeat := range 3 {
-					for i, query := range queries {
-						var want []int
-						for id, row := range rows {
-							if query[0] >= row[0] && query[1] >= row[1] {
-								want = append(want, id)
-							}
-						}
-						var single, cached []int
-						ok := index.SearchOne(query, &single)
-						require.Equal(t, len(single) != 0, ok)
-						local.SearchOne(query, &cached)
-						if lossy {
-							require.Subset(t, single, want)
-							require.Subset(t, cached, want)
-							require.Subset(t, found[i], want)
-						} else {
-							require.Equal(t, want, single, "query %v repeat %d", query, repeat)
-							require.Equal(t, want, cached)
-							require.Equal(t, want, found[i])
-						}
-					}
-				}
+				checkSingletonPublicQueries(t, rows, queries, ids, reversed, lossy)
 			})
+		}
+	}
+}
+
+func checkSingletonPublicQueries(t *testing.T, rows, queries [][2]int, ids []int, reversed, lossy bool) {
+	t.Helper()
+	left := GreaterOrEqual(func(v [2]int) (int, bool) { return v[0], true }, cmp.Compare[int])
+	right := GreaterOrEqual(func(v [2]int) (int, bool) { return v[1], true }, cmp.Compare[int])
+	if reversed {
+		left, right = right, left
+	}
+	schema := All(left, right)
+	if lossy {
+		schema = Lossy(schema, MemoryLimit(1024))
+	}
+	var inspector Inspector
+	index, err := New[[2]int, int](Inspect(&inspector, schema)).Build(Zip(rows, ids))
+	require.NoError(t, err)
+	found := make([][]int, len(queries))
+	index.Search(queries, found)
+	local := index.TestLocal()
+	defer local.Close()
+	for repeat := range 3 {
+		for i, query := range queries {
+			var want []int
+			for id, row := range rows {
+				if query[0] >= row[0] && query[1] >= row[1] {
+					want = append(want, id)
+				}
+			}
+			var single, cached []int
+			ok := index.SearchOne(query, &single)
+			require.Equal(t, len(single) != 0, ok)
+			local.SearchOne(query, &cached)
+			if lossy {
+				require.Subset(t, single, want)
+				require.Subset(t, cached, want)
+				require.Subset(t, found[i], want)
+			} else {
+				require.Equal(t, want, single, "query %v repeat %d", query, repeat)
+				require.Equal(t, want, cached)
+				require.Equal(t, want, found[i])
+			}
 		}
 	}
 }

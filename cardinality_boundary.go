@@ -50,6 +50,7 @@ func (r *allRule[T]) checkSingletonTail(
 		if !ok {
 			return false, false
 		}
+		//nolint:nestif // Keep exact cached empty proofs inline without extra ranked-value copies.
 		if pool.local != nil {
 			if provider := r.childExecution(childIdx).cached; provider != nil {
 				if bits, found := provider.lookupCachedBitmap(v, pool); found {

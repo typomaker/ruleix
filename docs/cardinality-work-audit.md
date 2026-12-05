@@ -4,7 +4,8 @@
 
 The audit starts at `8f7120744e2eac7c81fc9891939f60dd3738fb60`.
 It covers the shared All planner, native and bitmap candidate execution,
-Local caches, and the public single-condition and batch entry paths.
+Local caches, and the public batch API at widths one and 100. Internal
+Index/Local controls also use the existing test-only legacy adapters.
 After initially creating an isolated worktree, the owner requested work in
 the primary checkout. The feature branch is `codex/cardinality-work-audit`;
 pre-existing staged Roaring experiment changes are excluded from this task.
@@ -50,7 +51,10 @@ This task does not introduce an unmeasured overlap heuristic.
   for the caller's existing release operation. It no longer allocates the
   accepted bitmap or tests each candidate against the known empty bitmap.
 
-There are no new index or Local fields or persistent auxiliary structures.
+Index-only planning skips Local bitmap-cache and cardinality-cache probes
+altogether. Local keeps native cardinality-only cache estimates after a
+bitmap miss. There are no new index or Local fields or persistent auxiliary
+structures.
 
 ## Other apparent duplication
 
@@ -77,8 +81,9 @@ each schema position, cached singleton sources, continued ranking for a
 smaller positive bound, and cleanup after an unsupported empty operand.
 
 `go test ./... -coverprofile=coverage.out` passed, including examples. Root
-statement coverage is 93.2%; changed executable-line coverage is 62/62 (100%).
-Final benchmark, profile, retention, vet and differential results are pending.
+statement coverage is 93.2%; changed executable-line coverage is 71/71 (100%).
+All correctness tests and vet passed for the preceding candidate. Final
+benchmark, profile and retained-memory comparisons remain in progress.
 
 ## Corrected singleton experiment
 
@@ -148,3 +153,12 @@ adaptive iteration counts (14 versus 15 operations in one case). Fixed
 64-operation controls with GC disabled are required before attributing these
 differences to the candidate. No allocation regression is accepted on this
 basis; paired allocation profiles remain part of the investigation.
+
+The compact guard mitigation still left a reproducible roughly 2 ns
+late-empty difference. Review found a cardinality-buffer write before the
+zero exit; it is now deferred until nonzero is known. The same CPU profiles
+also exposed Local-only cache-dispatch work in Index planning. Index-only
+search now skips both bitmap-cache and cardinality-cache probes entirely.
+A focused test proves zero such calls without Local and preserves the
+cardinality-only cache fallback when Local is present. Final comparisons
+will determine whether these corrections remove the measured difference.

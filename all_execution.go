@@ -14,8 +14,12 @@ func (r *allRule[T]) lookupPlanningBitmap(index int, child Rule[T], value T) (*r
 }
 
 func estimateCardinalityForPlan[T any](rule Rule[T], value T, pool *bitmapPool) (uint64, bool) {
-	if estimate, ok := cachedCardinality(rule, value, pool); ok {
-		return estimate, true
+	// These estimates belong to Local caches. An Index-only search cannot
+	// hit one; even a miss may otherwise repeat query getters and probes.
+	if pool.local != nil {
+		if estimate, ok := cachedCardinality(rule, value, pool); ok {
+			return estimate, true
+		}
 	}
 	estimator, ok := rule.(cardinalityEstimator[T])
 	if !ok {
