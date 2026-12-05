@@ -5,6 +5,7 @@ import argparse
 import difflib
 import importlib.util
 import json
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -13,6 +14,7 @@ import variants
 
 control = argparse.ArgumentParser(add_help=False)
 control.add_argument("--variant", choices=variants.NAMES)
+control.add_argument("--reuse-baseline", type=Path)
 options, remaining = control.parse_known_args()
 sys.argv = [sys.argv[0], *remaining]
 source = Path(__file__).resolve().parents[1] / "public-production" / "run.py"
@@ -20,10 +22,28 @@ spec = importlib.util.spec_from_file_location("public_runner", source)
 runner = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runner)
 runner.FIXTURES += ["dispatch_audit_test.go"]
-original_run, original_prepare = runner.run, runner.prepare
+original_run, original_prepare, original_measure = runner.run, runner.prepare, runner.measure
 
 
 def run_with_ablation(command, target, env):
+    if command[:2] == ["go", "-C"] and "-c" in command and Path(command[2]).name == "baseline-src" and options.reuse_baseline:
+        cached = options.reuse_baseline.resolve()
+        current = Path(command[2])
+        names = {path.name for path in current.iterdir() if path.is_file()}
+        if names != {path.name for path in (cached / "baseline-src").iterdir() if path.is_file()}:
+            raise RuntimeError("Reusable baseline has different source files")
+        if any((current / name).read_bytes() != (cached / "baseline-src" / name).read_bytes() for name in names):
+            raise RuntimeError("Reusable baseline source or fixtures changed")
+        metadata = json.loads((cached / "prepared.json").read_text())
+        binary = cached / "baseline.test"
+        if runner.digest(binary) != metadata["baseline"]["binary_sha256"]:
+            raise RuntimeError("Reusable baseline binary changed")
+        destination = Path(command[command.index("-o") + 1])
+        shutil.copyfile(binary, destination)
+        destination.chmod(binary.stat().st_mode & 0o777)
+        target.write_text("Reused immutable baseline after byte-identical production, module and fixture checks.\n")
+        return {"operation": "reuse", "command": ["copyfile", str(binary), str(destination)],
+                "original_build": metadata["baseline"]["build"], "source_identity_verified": True}
     if command[:2] == ["go", "-C"] and "-c" in command and Path(command[2]).name == "candidate-src":
         changed = variants.apply(Path(command[2]), options.variant)
         subprocess.run(["gofmt", "-w", *[str(Path(command[2]) / name) for name in changed]], check=True)
@@ -62,7 +82,14 @@ def prepare_ablation(args, env):
     runner.write_json(path, metadata)
 
 
-runner.run, runner.prepare = run_with_ablation, prepare_ablation
+def measure_ablation(args, env):
+    metadata = json.loads((args.output / "prepared.json").read_text())
+    if metadata["audit"]["candidate"] != options.variant:
+        raise RuntimeError("Selected variant differs from the immutable prepared pair")
+    return original_measure(args, env)
+
+
+runner.run, runner.prepare, runner.measure = run_with_ablation, prepare_ablation, measure_ablation
 if "measure" in sys.argv:
     if not any(x == "--iterations" or x.startswith("--iterations=") for x in sys.argv):
         sys.argv += ["--iterations", "20000"]

@@ -63,6 +63,9 @@ func dispatchAuditCases() []dispatchAuditCase {
 		{"compact-repeat", "compact", "repeat", 32, 8},
 		{"compact-varied", "compact", "bounds", 32, 8},
 		{"compact-unique", "compact", "boundary-unique", 32, 8},
+		{"compact-empty", "compact", "range-empty", 32, 8},
+		{"compact-unique-store-empty", "compact", "unique-store-empty", 256, 1},
+		{"compact-unique-store-hit", "compact", "unique-store-hit", 256, 1},
 		{"ordinary-repeat", "ordinary", "repeat", 32, 32},
 		{"source-64", "compact", "repeat", 4, 64},
 		{"source-65", "compact", "repeat", 4, 65},
@@ -113,6 +116,9 @@ func dispatchAuditRows(kind, mode string, buyers, slots int) ([]dispatchAuditVal
 		if kind == "native-gte" {
 			row.op = OperatorGTE
 		}
+		if mode == "unique-store-empty" || mode == "unique-store-hit" {
+			row.store = i
+		}
 		if mode == "wildcard" && i%17 == 0 {
 			row.missing = 3
 		}
@@ -136,6 +142,12 @@ func dispatchAuditQuery(kind, mode string, buyers, slots, i int) dispatchAuditVa
 		q.buyer = i % buyers
 	}
 	if mode == "groups-empty" {
+		q.from, q.until = 200, 200
+	}
+	if mode == "unique-store-empty" || mode == "unique-store-hit" {
+		q.store = 1 + i%100
+	}
+	if mode == "range-empty" || mode == "unique-store-empty" {
 		q.from, q.until = 200, 200
 	}
 	if mode == "boundary-unique" {
