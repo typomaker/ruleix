@@ -130,3 +130,20 @@ immutable, native correctness and one-call public fixture checks pass.
 The million-call repeat of the immutable mixed/5 tail signal does not confirm
 a slowdown: mean 2,790.5 -> 2,779.5 ns, p99 4,417 -> 4,437.5 ns, p99.9
 8,229 -> 8,375.5 ns; six samples per version. Final controls remain necessary.
+
+The fully lazy `ea77218` correction improves rejection but adds overhead when
+all operands are reached and for tiny native groups. Against `cd16758`, six
+million-call samples: positive +12.04%, rejecting -30.20%; six 200,000-call
+native controls show AllEQ +5.00%, AllAlias +3.01%, WideAllEQ +2.19%.
+Both minimum and native paired CPU/allocation profiles are preserved.
+
+The next correction keeps groups below eight on the established full sort.
+Wide groups select the first remaining filter; if any ID passes it, the rest
+is sorted once. Rejection still avoids unused sorting, while positive cases
+avoid repeated selection. Deduplicated groups with at most two operands use
+the established native kernel. Targeted checks and compatible v2.14 lint pass.
+The shared wide fixture now also runs as a normal public correctness test.
+
+A separate test-only bitmap prefix model records the additional allocation and
+retention needed for a newly allocated boundary prefix. It is not integrated
+into production. The native-prefix correction above reuses existing storage.

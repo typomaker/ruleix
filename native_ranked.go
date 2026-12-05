@@ -2,11 +2,12 @@ package ruleix
 
 import "github.com/RoaringBitmap/roaring/v2"
 
+//nolint:gocognit // Keep native posting resolution and rejection in one allocation-free kernel.
 func appendNativeRanked[C any, ID comparable](
 	root *allRule[C], value C, ranked []rankedBitmap, pool *bitmapPool,
 	exclusions []exclusionRule[C], values []ID, result []ID,
 ) ([]ID, bool) {
-	if ranked[0].lazy {
+	if len(ranked) > 2 && ranked[0].lazy {
 		return appendNativeLazyRanked(root, value, ranked, pool, exclusions, values, result)
 	}
 	var inline [allCandidateScanLimit]uint32

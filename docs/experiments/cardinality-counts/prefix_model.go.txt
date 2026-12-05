@@ -1,0 +1,69 @@
+package ruleix
+
+import (
+ "cmp"
+ "runtime"
+ "sort"
+ "testing"
+)
+
+var countPrefixSink uint64
+
+// A diagnostic alternative for bitmap boundary blocks, not production code.
+// Prefix storage is deliberately visible to allocation/retention accounting.
+func modelBitmapPrefix(index *orderedIndex[int]) []uint64 {
+ items:=index.blocks[0].items
+ sums:=make([]uint64,len(items)+1)
+ for i,item:=range items {sums[i+1]=sums[i]+item.bits.GetCardinality()}
+ return sums
+}
+
+func modelBitmapIndex() orderedIndex[int] {
+ index:=newOrderedIndex(cmp.Compare[int])
+ for key:=range 64 {for container:=range 32 {index.insert(key,uint32(container<<16|key))}}
+ index.prepareSearch()
+ return index
+}
+
+func BenchmarkBitmapPrefixModel(b *testing.B) {
+ index:=modelBitmapIndex()
+ for _,prefix:=range []bool{false,true} {
+  name:="LeafSum"
+  if prefix {name="Prefix"}
+  b.Run(name,func(b *testing.B){
+   var sums []uint64
+   if prefix {sums=modelBitmapPrefix(&index)}
+   b.ReportAllocs()
+   b.ResetTimer()
+   for range b.N {
+    if sums==nil {countPrefixSink=index.estimateCardinality(31,true,true)} else {
+     items:=index.blocks[0].items
+     lo:=sort.Search(len(items),func(i int)bool{return items[i].value>=31})
+     countPrefixSink=sums[len(items)]-sums[lo]
+    }
+   }
+  })
+ }
+}
+
+func BenchmarkBitmapPrefixStorage(b *testing.B) {
+ index:=modelBitmapIndex()
+ for _,prefix:=range []bool{false,true} {
+  name:="NoMetadata"
+  if prefix {name="Prefix"}
+  b.Run(name,func(b *testing.B){
+   held:=make([][]uint64,b.N)
+   runtime.GC();runtime.GC()
+   var before,after runtime.MemStats
+   runtime.ReadMemStats(&before)
+   b.ReportAllocs()
+   b.ResetTimer()
+   for i:=range held {if prefix {held[i]=modelBitmapPrefix(&index)}}
+   b.StopTimer()
+   runtime.GC();runtime.GC();runtime.ReadMemStats(&after)
+   b.ReportMetric(float64(int64(after.HeapAlloc)-int64(before.HeapAlloc))/float64(b.N),"retained-B/block")
+   runtime.KeepAlive(held)
+   runtime.KeepAlive(index)
+  })
+ }
+}

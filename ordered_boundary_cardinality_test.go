@@ -23,20 +23,26 @@ func TestOrderedBoundaryCountRepresentations(t *testing.T) {
 			for value := -1; value <= 65; value++ {
 				for _, ascending := range []bool{false, true} {
 					for _, inclusive := range []bool{false, true} {
-						var want uint64
-						for key := range 64 {
-							matches := key < value || inclusive && key == value
-							if ascending {
-								matches = key > value || inclusive && key == value
-							}
-							if matches {
-								want += 2
-							}
-						}
-						require.Equal(t, want, index.estimateCardinality(value, ascending, inclusive), "query %d ascending %t inclusive %t", value, ascending, inclusive)
+						want := countBoundaryOracle(value, ascending, inclusive)
+						require.Equal(t, want, index.estimateCardinality(value, ascending, inclusive),
+							"query %d ascending %t inclusive %t", value, ascending, inclusive)
 					}
 				}
 			}
 		})
 	}
+}
+
+func countBoundaryOracle(value int, ascending, inclusive bool) uint64 {
+	var want uint64
+	for key := range 64 {
+		matches := key < value || inclusive && key == value
+		if ascending {
+			matches = key > value || inclusive && key == value
+		}
+		if matches {
+			want += 2
+		}
+	}
+	return want
 }

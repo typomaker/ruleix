@@ -62,7 +62,7 @@ func (r *allRule[T]) rankChildren(
 	if cheapBound > allCandidateScanLimit && !r.rankCostlyChildren(v, pool, rankedChildren) {
 		return false
 	}
-	if !r.selectSingleSource(pool, rankedChildren) {
+	if len(rankedChildren) < 8 || !r.selectSingleSource(pool, rankedChildren) {
 		// Filter groups are normally small; insertion sort avoids reflection and a
 		// closure allocation while preserving schema order for equal estimates.
 		for i := 1; i < len(rankedChildren); i++ {

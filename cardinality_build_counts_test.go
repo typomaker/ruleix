@@ -65,7 +65,7 @@ func TestCardinalityMissDoesNotRepeatBitmapCacheLookup(t *testing.T) {
 	for _, between := range []bool{false, true} {
 		calls := 0
 		get := func(v int) (int, bool) { calls++; return v, true }
-		var rule Rule[int] = GreaterOrEqual(get, cmp.Compare[int])
+		rule := GreaterOrEqual(get, cmp.Compare[int])
 		want := 2
 		if between {
 			rule = Between(get, get, cmp.Compare[int])

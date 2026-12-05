@@ -72,7 +72,10 @@ func TestImmutableWildcardCountsMatchUnprepared(t *testing.T) {
 }
 
 func TestImmutableCountFieldsReusePadding(t *testing.T) {
-	for _, value := range []any{eqRule[int, int, int]{}, eqRule[string, string, string]{}, eqRule[[16]byte, [16]byte, [16]byte]{}, orderedRule[int, int]{}} {
+	for _, value := range []any{
+		eqRule[int, int, int]{}, eqRule[string, string, string]{},
+		eqRule[[16]byte, [16]byte, [16]byte]{}, orderedRule[int, int]{},
+	} {
 		typ := reflect.TypeOf(value)
 		var fields []reflect.StructField
 		for i := range typ.NumField() {

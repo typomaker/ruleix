@@ -2,9 +2,11 @@ package ruleix
 
 import "github.com/RoaringBitmap/roaring/v2"
 
-// Order only the operand prefix actually reached by any candidate. The selected
-// prefix is reused by later IDs; stable minimum extraction preserves the same
-// rejection order as the original full cardinality sort.
+// Acquire the next smallest operand first. A rejection avoids sorting the
+// unreached tail. Once any ID survives that check, sort the tail once instead
+// of repeatedly selecting minima. Both paths preserve the original order.
+//
+//nolint:gocognit // Keep rejection and the one-time tail sort in one allocation-free kernel.
 func appendNativeLazyRanked[C any, ID comparable](
 	root *allRule[C], value C, ranked []rankedBitmap, pool *bitmapPool,
 	exclusions []exclusionRule[C], values []ID, result []ID,
@@ -17,13 +19,14 @@ func appendNativeLazyRanked[C any, ID comparable](
 	var resolved [8]nativePosting
 	var wildcards [8]*roaring.Bitmap
 	var checked, ready [8]bool
-	ordered := 0
+	selectNextNativeOperand(ranked[1:])
+	ordered := false
 	for _, id := range ids {
 		accepted := true
 		for pos := range ranked[1:] {
-			if pos >= ordered {
-				selectNextNativeOperand(ranked[pos+1:])
-				ordered++
+			if pos > 0 && !ordered {
+				sortNativeOperandTail(ranked[2:])
+				ordered = true
 			}
 			remaining := ranked[pos+1]
 			if remaining.bits != nil {
@@ -64,4 +67,12 @@ func selectNextNativeOperand(remaining []rankedBitmap) {
 	next := remaining[first]
 	copy(remaining[1:first+1], remaining[:first])
 	remaining[0] = next
+}
+
+func sortNativeOperandTail(remaining []rankedBitmap) {
+	for i := 1; i < len(remaining); i++ {
+		for j := i; j > 0 && remaining[j].card < remaining[j-1].card; j-- {
+			remaining[j], remaining[j-1] = remaining[j-1], remaining[j]
+		}
+	}
 }
