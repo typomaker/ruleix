@@ -19,7 +19,7 @@ func (r *compareByRule[T, V]) cachedSmallPosting(v T, pool *bitmapPool) (nativeP
 			return entry.nativePosting, true
 		}
 	}
-	candidate, _ := r.nativeCandidate(v)
+	candidate, _ := r.nativeCandidateForValue(value)
 	posting := candidate.posting()
 	buffer.remember(value, posting)
 	return posting, true

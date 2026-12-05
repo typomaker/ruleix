@@ -85,7 +85,7 @@ func (r *compareByRule[T, V]) cachedNativeCandidate(v T, pool *bitmapPool, force
 			return entry.candidate(r.wildcard, r.nativeWildcard), true
 		}
 	}
-	result, eligible := r.nativeCandidate(v)
+	result, eligible := r.nativeCandidateForValue(value)
 	if !eligible {
 		return result, false
 	}

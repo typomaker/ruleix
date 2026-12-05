@@ -38,21 +38,9 @@ func TestNativeRootDispatchFactsPreserveWrappedAndDirectSearch(t *testing.T) {
 				got := index.Search(queries, found)
 				var expectedAny bool
 				for i, query := range queries {
-					var expected []int
-					for id, row := range rows {
-						keyMatch := row.missing || row.a == query.a
-						match := keyMatch
-						if shape == "AllEQ" {
-							match = keyMatch && row.group == query.group
-						}
-						if shape == "AllRange" {
-							match = query.a >= row.a && query.b <= row.b
-						}
-						if match {
-							expected = append(expected, ids[id])
-						}
-					}
-					require.Equal(t, expected, found[i], "shape %s wrapped %t width %d", shape, wrapped, width)
+					expected := nativeConsumerWant(shape, rows, ids, query)
+					require.Equal(t, expected, append([]int{}, found[i]...),
+						"shape %s wrapped %t width %d", shape, wrapped, width)
 					expectedAny = expectedAny || len(expected) > 0
 				}
 				require.Equal(t, expectedAny, got)
