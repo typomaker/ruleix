@@ -1,0 +1,56 @@
+[
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-top",
+      "-nodecount=35",
+      "-focus=\\)\\.Build",
+      "/private/tmp/ruleix-release-v0101-compare/pair/baseline.test",
+      "/private/tmp/ruleix-release-v0101-compare/pair/profile-build/baseline.cpu"
+    ],
+    "output": "baseline-cpu-build.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-top",
+      "-alloc_space",
+      "-nodecount=35",
+      "-focus=\\)\\.Build",
+      "/private/tmp/ruleix-release-v0101-compare/pair/baseline.test",
+      "/private/tmp/ruleix-release-v0101-compare/pair/profile-build/baseline.mem"
+    ],
+    "output": "baseline-alloc-space-build.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-top",
+      "-nodecount=35",
+      "-focus=\\)\\.Build",
+      "/private/tmp/ruleix-release-v0101-compare/pair/candidate.test",
+      "/private/tmp/ruleix-release-v0101-compare/pair/profile-build/candidate.cpu"
+    ],
+    "output": "candidate-cpu-build.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-top",
+      "-alloc_space",
+      "-nodecount=35",
+      "-focus=\\)\\.Build",
+      "/private/tmp/ruleix-release-v0101-compare/pair/candidate.test",
+      "/private/tmp/ruleix-release-v0101-compare/pair/profile-build/candidate.mem"
+    ],
+    "output": "candidate-alloc-space-build.txt"
+  }
+]

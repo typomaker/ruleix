@@ -1,0 +1,42 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-06 13:55:04 MSK
+Duration: 2.09s, Total samples = 1.88s (89.77%)
+Showing nodes accounting for 1.88s, 100% of 1.88s total
+Showing top 35 nodes out of 96
+      flat  flat%   sum%        cum   cum%
+     0.78s 41.49% 41.49%      0.78s 41.49%  syscall.rawsyscalln
+     0.42s 22.34% 63.83%      0.42s 22.34%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.11s  5.85% 69.68%      0.12s  6.38%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).validate
+     0.09s  4.79% 74.47%      0.90s 47.87%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).insert
+     0.05s  2.66% 77.13%      0.06s  3.19%  time.Time.Compare
+     0.04s  2.13% 79.26%      0.18s  9.57%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8,go.shape.[16]uint8]).insert
+     0.04s  2.13% 81.38%      0.19s 10.11%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.string,go.shape.string]).insert
+     0.03s  1.60% 82.98%      0.03s  1.60%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).setContainerAtIndex (inline)
+     0.03s  1.60% 84.57%      1.06s 56.38%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8].func1
+     0.02s  1.06% 85.64%      0.02s  1.06%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getWritableContainerAtIndex
+     0.02s  1.06% 86.70%      0.02s  1.06%  github.com/RoaringBitmap/roaring/v2.highbits (inline)
+     0.02s  1.06% 87.77%      0.20s 10.64%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).insert
+     0.02s  1.06% 88.83%      0.08s  4.26%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).insert
+     0.02s  1.06% 89.89%      0.16s  8.51%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).insertWithDuplicateCheck
+     0.01s  0.53% 90.43%      0.44s 23.40%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+     0.01s  0.53% 90.96%      0.43s 22.87%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+     0.01s  0.53% 91.49%      0.01s  0.53%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[3]int]).validate
+     0.01s  0.53% 92.02%      0.05s  2.66%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.int,go.shape.int]).insert
+     0.01s  0.53% 92.55%      0.01s  0.53%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).get (inline)
+     0.01s  0.53% 93.09%      0.08s  4.26%  github.com/typomaker/ruleix.(*equalitySet).add
+     0.01s  0.53% 93.62%      0.07s  3.72%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).searchBlock
+     0.01s  0.53% 94.15%      0.01s  0.53%  github.com/typomaker/ruleix_test.productionDumpBetween.func1
+     0.01s  0.53% 94.68%      0.01s  0.53%  github.com/typomaker/ruleix_test.productionDumpSchema.func3
+     0.01s  0.53% 95.21%      0.01s  0.53%  github.com/typomaker/ruleix_test.productionDumpSchema.func5
+     0.01s  0.53% 95.74%      0.01s  0.53%  internal/runtime/atomic.(*UnsafePointer).Load (inline)
+     0.01s  0.53% 96.28%      0.01s  0.53%  internal/runtime/atomic.(*UnsafePointer).StoreNoWB
+     0.01s  0.53% 96.81%      0.01s  0.53%  internal/runtime/maps.(*Iter).Next
+     0.01s  0.53% 97.34%      0.01s  0.53%  runtime.madvise
+     0.01s  0.53% 97.87%      0.01s  0.53%  runtime.mapaccess2
+     0.01s  0.53% 98.40%      0.01s  0.53%  runtime.memequal
+     0.01s  0.53% 98.94%      0.01s  0.53%  runtime.nanotime1
+     0.01s  0.53% 99.47%      0.01s  0.53%  time.(*Time).sec (inline)
+     0.01s  0.53%   100%      0.01s  0.53%  time.Time.Add
+         0     0%   100%      0.78s 41.49%  encoding/json.(*Decoder).Decode
+         0     0%   100%      0.78s 41.49%  encoding/json/jsontext.(*Decoder).ReadValue (inline)
