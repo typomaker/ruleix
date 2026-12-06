@@ -335,3 +335,8 @@ See [contracts, source identities and paired controls](between-optimizations.md)
 
 Accept bounded union-two routing with one condition snapshot and no replayed operands. Preserve global boundary-class reuse for wider unions: threshold eight adds 500 comparisons and reproducibly slows the small-condition shared-class control. Conservative admission and early bounded proof remove that regression; production effect remains modest and not consistently resolved. The per-row candidate follows separately.
 See [contracts, source identities and paired controls](adaptive-between.md).
+
+## Adaptive Between: rows-runfunc (2026-12-06)
+
+Accept sparse two-ID singleton checks with one-read typed lookahead and complete shared masks for repeated values. Preserve wide boundary-class reuse: larger thresholds and the partial-known cache have measured comparator-work regressions. Use one routing word and the bounded union proof; do not classify all rows in another pass. Final full/cumulative controls have no reproduced search regressions, and changed executable-line coverage is 98.6%.
+See [contracts, source identities and paired controls](adaptive-between.md).

@@ -6,6 +6,7 @@ import "unsafe"
 // The adaptive union kernel shares the same immutable endpoint proof.
 // Equality operands retain their posting-identity masks at every group size.
 type tinyBatchMaskOperand[T any] interface {
+	applyRowBatchMasks([]T, []int, []uint32, []uint64, *batchWork)
 	applyTinyBatchMasks([]T, []int, []uint32, []uint64, *batchWork)
 	applyUnionBatchMasks([]T, []int, []uint32, []uint64, uint64, *batchWork)
 }

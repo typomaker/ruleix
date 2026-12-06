@@ -1,0 +1,25 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkAdaptiveBatch/Source32/Remain2/repeat/100             10000          9776 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/tail/100               10000          9776 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/distinct/100           10000         16188 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/varied/100             10000          8811 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/wide-union/100         10000         16940 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/boundary-equal/100     10000         10351 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/empty/100              10000          1362 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source16/Remain8/range-narrow/100       10000          8157 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source8/Remain8/repeat/100              10000         10415 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain32/distinct/100          10000         19791 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain2/repeat                          10000          2870 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain2/varied                          10000          3370 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain2/boundary-equal                  10000          3448 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain8/repeat                          10000          4216 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain8/varied                          10000         11064 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain8/boundary-equal                  10000          6368 ns/op           0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/mixed/100                       10000         13872 ns/op           100.0 conditions/request          4.000 output-capacity/offer         23417 p99-ns/request        25791 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/tiny/100                        10000          8987 ns/op           100.0 conditions/request          1.000 output-capacity/offer         12917 p99-ns/request        16375 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/medium/100                      10000         14309 ns/op           100.0 conditions/request          4.000 output-capacity/offer         19250 p99-ns/request        22708 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/broad/100                       10000         17197 ns/op           100.0 conditions/request          3.000 output-capacity/offer         24292 p99-ns/request        61875 p99.9-ns/request      96630 rows/index        10000 unique-requests         1 B/op          0 allocs/op
+PASS

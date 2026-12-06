@@ -1,0 +1,145 @@
+  batch_between_union.go:86 0x10038e7cc     f9400000        MOVD (R0), R0
+  batch_between_union.go:86 0x10038e7d0     f9400800        MOVD 16(R0), R0
+  batch_between_union.go:86 0x10038e7d4     f940041a        MOVD 8(R0), R26
+  batch_between_union.go:86 0x10038e7d8     f9400340        MOVD (R26), R0
+  batch_between_union.go:86 0x10038e7dc     910023e1        ADD $8, RSP, R1
+  batch_between_union.go:86 0x10038e7e0     910443e2        ADD $272, RSP, R2
+  batch_between_union.go:86 0x10038e7e4     b27e03f8        ORR $4, ZR, R24
+  batch_between_union.go:86 0x10038e7e8     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_union.go:86 0x10038e7ec     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_union.go:86 0x10038e7f0     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_union.go:86 0x10038e7f4     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_union.go:86 0x10038e7f8     d1000718        SUB $1, R24, R24
+  batch_between_union.go:86 0x10038e7fc     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_union.go:86 0x10038e800     d63f0000        CALL (R0)
+  batch_between_union.go:86 0x10038e804     39043be1        MOVB R1, 270(RSP)
+  batch_between_union.go:86 0x10038e808     f9011be0        MOVD R0, 560(RSP)
+  batch_between_union.go:87 0x10038e80c     39442fe2        MOVBU 267(RSP), R2
+  batch_between_union.go:87 0x10038e810     36000702        TBZ $0, R2, 56(PC)
+  batch_between_union.go:87 0x10038e814     394437e7        MOVBU 269(RSP), R7
+  batch_between_union.go:87 0x10038e818     39443fe4        MOVBU 271(RSP), R4
+  batch_between_union.go:87 0x10038e81c     ca0400e8        EOR R4, R7, R8
+  batch_between_union.go:87 0x10038e820     37000628        TBNZ $0, R8, 49(PC)
+  batch_between_union.go:87 0x10038e824     394433e8        MOVBU 268(RSP), R8
+  batch_between_union.go:87 0x10038e828     ca010109        EOR R1, R8, R9
+  batch_between_union.go:87 0x10038e82c     37000589        TBNZ $0, R9, 44(PC)
+  batch_between_union.go:88 0x10038e830     37000064        TBNZ $0, R4, 3(PC)
+  batch_between_union.go:88 0x10038e834     b24003e3        ORR $1, ZR, R3
+  batch_between_union.go:88 0x10038e838     14000012        JMP 18(PC)
+  batch_between_union.go:88 0x10038e83c     f9414fe2        MOVD 664(RSP), R2
+  batch_between_union.go:88 0x10038e840     f9400042        MOVD (R2), R2
+  batch_between_union.go:88 0x10038e844     f9400442        MOVD 8(R2), R2
+  batch_between_union.go:88 0x10038e848     f940085a        MOVD 16(R2), R26
+  batch_between_union.go:88 0x10038e84c     f9400342        MOVD (R26), R2
+  batch_between_union.go:88 0x10038e850     f9411fe0        MOVD 568(RSP), R0
+  batch_between_union.go:88 0x10038e854     f94113e1        MOVD 544(RSP), R1
+  batch_between_union.go:88 0x10038e858     d63f0040        CALL (R2)
+  batch_between_union.go:88 0x10038e85c     f100001f        CMP $0, R0
+  batch_between_union.go:88 0x10038e860     9a9f17e2        CSET EQ, R2
+  batch_between_union.go:89 0x10038e864     f9411be0        MOVD 560(RSP), R0
+  batch_between_union.go:89 0x10038e868     39443be1        MOVBU 270(RSP), R1
+  batch_between_union.go:91 0x10038e86c     39443fe4        MOVBU 271(RSP), R4
+  batch_between_union.go:99 0x10038e870     394437e7        MOVBU 269(RSP), R7
+  batch_between_union.go:99 0x10038e874     394433e8        MOVBU 268(RSP), R8
+  batch_between_union.go:87 0x10038e878     aa0203e3        MOVD R2, R3
+  batch_between_union.go:99 0x10038e87c     39442fe2        MOVBU 267(RSP), R2
+  batch_between_union.go:88 0x10038e880     360002a3        TBZ $0, R3, 21(PC)
+  batch_between_union.go:89 0x10038e884     37000061        TBNZ $0, R1, 3(PC)
+  batch_between_union.go:89 0x10038e888     b24003e3        ORR $1, ZR, R3
+  batch_between_union.go:89 0x10038e88c     1400001d        JMP 29(PC)
+  batch_between_union.go:89 0x10038e890     f9414fe2        MOVD 664(RSP), R2
+  batch_between_union.go:89 0x10038e894     f9400042        MOVD (R2), R2
+  batch_between_union.go:89 0x10038e898     f9400842        MOVD 16(R2), R2
+  batch_between_union.go:89 0x10038e89c     f940085a        MOVD 16(R2), R26
+  batch_between_union.go:89 0x10038e8a0     f9400342        MOVD (R26), R2
+  batch_between_union.go:89 0x10038e8a4     f9410fe1        MOVD 536(RSP), R1
+  batch_between_union.go:89 0x10038e8a8     d63f0040        CALL (R2)
+  batch_between_union.go:89 0x10038e8ac     f100001f        CMP $0, R0
+  batch_between_union.go:89 0x10038e8b0     9a9f17e2        CSET EQ, R2
+  batch_between_union.go:91 0x10038e8b4     f9411be0        MOVD 560(RSP), R0
+  batch_between_union.go:91 0x10038e8b8     39443be1        MOVBU 270(RSP), R1
+  batch_between_union.go:91 0x10038e8bc     39443fe4        MOVBU 271(RSP), R4
+  batch_between_union.go:99 0x10038e8c0     394437e7        MOVBU 269(RSP), R7
+  batch_between_union.go:99 0x10038e8c4     394433e8        MOVBU 268(RSP), R8
+  batch_between_union.go:88 0x10038e8c8     aa0203e3        MOVD R2, R3
+  batch_between_union.go:99 0x10038e8cc     39442fe2        MOVBU 267(RSP), R2
+  batch_between_union.go:89 0x10038e8d0     1400000c        JMP 12(PC)
+  batch_between_union.go:87 0x10038e8d4     aa1f03e3        MOVD ZR, R3
+  batch_between_union.go:88 0x10038e8d8     1400000a        JMP 10(PC)
+  batch_between_union.go:87 0x10038e8dc     aa1f03e3        MOVD ZR, R3
+  batch_between_union.go:87 0x10038e8e0     14000008        JMP 8(PC)
+  batch_between_union.go:99 0x10038e8e4     394433e8        MOVBU 268(RSP), R8
+  batch_between_union.go:87 0x10038e8e8     aa1f03e3        MOVD ZR, R3
+  batch_between_union.go:87 0x10038e8ec     14000005        JMP 5(PC)
+  batch_between_union.go:91 0x10038e8f0     39443fe4        MOVBU 271(RSP), R4
+  batch_between_union.go:99 0x10038e8f4     394437e7        MOVBU 269(RSP), R7
+  batch_between_union.go:99 0x10038e8f8     394433e8        MOVBU 268(RSP), R8
+  batch_between_union.go:87 0x10038e8fc     aa1f03e3        MOVD ZR, R3
+  batch_between_union.go:90 0x10038e900     360000a3        TBZ $0, R3, 5(PC)
+  batch_between_union.go:99 0x10038e904     f9410be0        MOVD 528(RSP), R0
+  batch_between_union.go:99 0x10038e908     f9410fe1        MOVD 536(RSP), R1
+  batch_between_union.go:99 0x10038e90c     f94113e3        MOVD 544(RSP), R3
+  batch_between_union.go:90 0x10038e910     14000014        JMP 20(PC)
+  batch_between_union.go:91 0x10038e914     f94153e7        MOVD 672(RSP), R7
+  batch_between_union.go:91 0x10038e918     f94008e7        MOVD 16(R7), R7
+  batch_between_union.go:91 0x10038e91c     910903e2        ADD $576, RSP, R2
+  batch_between_union.go:91 0x10038e920     f9411fe3        MOVD 568(RSP), R3
+  batch_between_union.go:91 0x10038e924     aa0003e5        MOVD R0, R5
+  batch_between_union.go:91 0x10038e928     aa0103e6        MOVD R1, R6
+  batch_between_union.go:91 0x10038e92c     f9414fe0        MOVD 664(RSP), R0
+  batch_between_union.go:91 0x10038e930     aa0703e1        MOVD R7, R1
+  batch_between_union.go:91 0x10038e934     94000037        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix_test.buyer int; github.com/typomaker/ruleix_test.store int; github.com/typomaker/ruleix_test.day int; github.com/typomaker/ruleix_test.low int; github.com/typomaker/ruleix_test.high int; github.com/typomaker/ruleix_test.nextLow int; github.com/typomaker/ruleix_test.nextHigh int; github.com/typomaker/ruleix_test.missing uint8; github.com/typomaker/ruleix_test.padding [24]uint64 },go.shape.int]).unionBoundMask(SB)
+  batch_between_union.go:95 0x10038e938     f9418be1        MOVD 784(RSP), R1
+  batch_between_union.go:95 0x10038e93c     b4000081        CBZ R1, 4(PC)
+  batch_between_union.go:96 0x10038e940     f9400c22        MOVD 24(R1), R2
+  batch_between_union.go:96 0x10038e944     91000442        ADD $1, R2, R2
+  batch_between_union.go:96 0x10038e948     f9000c22        MOVD R2, 24(R1)
+  batch_between_union.go:96 0x10038e94c     b24003e2        ORR $1, ZR, R2
+  batch_between_union.go:99 0x10038e950     f9411be1        MOVD 560(RSP), R1
+  batch_between_union.go:99 0x10038e954     f9411fe3        MOVD 568(RSP), R3
+  batch_between_union.go:99 0x10038e958     39443be8        MOVBU 270(RSP), R8
+  batch_between_union.go:99 0x10038e95c     39443fe7        MOVBU 271(RSP), R7
+  batch_between_union.go:99 0x10038e960     f94117e4        MOVD 552(RSP), R4
+  batch_between_union.go:99 0x10038e964     f9417be5        MOVD 752(RSP), R5
+  batch_between_union.go:99 0x10038e968     f86478a6        MOVD (R5)(R4<<3), R6
+  batch_between_union.go:99 0x10038e96c     8a0000c6        AND R0, R6, R6
+  batch_between_union.go:99 0x10038e970     f82478a6        MOVD R6, (R5)(R4<<3)
+  batch_between_union.go:78 0x10038e974     f94167e5        MOVD 712(RSP), R5
+  batch_between_union.go:78 0x10038e978     f94163e6        MOVD 704(RSP), R6
+  batch_between_union.go:78 0x10038e97c     aa0103e9        MOVD R1, R9
+  batch_between_union.go:78 0x10038e980     aa0303e1        MOVD R3, R1
+  batch_between_union.go:78 0x10038e984     aa0803eb        MOVD R8, R11
+  batch_between_union.go:78 0x10038e988     aa0703ea        MOVD R7, R10
+  batch_between_union.go:79 0x10038e98c     f9417fe7        MOVD 760(RSP), R7
+  batch_between_union.go:79 0x10038e990     f9417be8        MOVD 752(RSP), R8
+  batch_between_union.go:78 0x10038e994     aa0003e3        MOVD R0, R3
+  batch_between_union.go:95 0x10038e998     f9418be0        MOVD 784(RSP), R0
+  batch_between_union.go:99 0x10038e99c     17ffff5e        JMP -162(PC)
+  batch_between_union.go:101    0x10038e9a0     a97ffbfd        LDP -8(RSP), (R29, R30)
+  batch_between_union.go:101    0x10038e9a4     910a43ff        ADD $656, RSP, RSP
+  batch_between_union.go:101    0x10038e9a8     d65f03c0        RET
+  batch_between_union.go:84 0x10038e9ac     97f3e4b1        CALL runtime.panicBounds(SB)
+  batch_between_union.go:79 0x10038e9b0     97f3e4b0        CALL runtime.panicBounds(SB)
+  batch_between_union.go:79 0x10038e9b4     d503201f        NOOP
+  batch_between_union.go:66 0x10038e9b8     a90087e0        STP (R0, R1), 8(RSP)
+  batch_between_union.go:66 0x10038e9bc     a9018fe2        STP (R2, R3), 24(RSP)
+  batch_between_union.go:66 0x10038e9c0     a90297e4        STP (R4, R5), 40(RSP)
+  batch_between_union.go:66 0x10038e9c4     a9039fe6        STP (R6, R7), 56(RSP)
+  batch_between_union.go:66 0x10038e9c8     a904a7e8        STP (R8, R9), 72(RSP)
+  batch_between_union.go:66 0x10038e9cc     a905afea        STP (R10, R11), 88(RSP)
+  batch_between_union.go:66 0x10038e9d0     a906b7ec        STP (R12, R13), 104(RSP)
+  batch_between_union.go:66 0x10038e9d4     a907bfee        STP (R14, R15), 120(RSP)
+  batch_between_union.go:66 0x10038e9d8     aa1e03e3        MOVD R30, R3
+  batch_between_union.go:66 0x10038e9dc     97f3dc61        CALL runtime.morestack_noctxt.abi0(SB)
+  batch_between_union.go:66 0x10038e9e0     a94087e0        LDP 8(RSP), (R0, R1)
+  batch_between_union.go:66 0x10038e9e4     a9418fe2        LDP 24(RSP), (R2, R3)
+  batch_between_union.go:66 0x10038e9e8     a94297e4        LDP 40(RSP), (R4, R5)
+  batch_between_union.go:66 0x10038e9ec     a9439fe6        LDP 56(RSP), (R6, R7)
+  batch_between_union.go:66 0x10038e9f0     a944a7e8        LDP 72(RSP), (R8, R9)
+  batch_between_union.go:66 0x10038e9f4     a945afea        LDP 88(RSP), (R10, R11)
+  batch_between_union.go:66 0x10038e9f8     a946b7ec        LDP 104(RSP), (R12, R13)
+  batch_between_union.go:66 0x10038e9fc     a947bfee        LDP 120(RSP), (R14, R15)
+  batch_between_union.go:66 0x10038ea00     17ffff14        JMP github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix_test.buyer int; github.com/typomaker/ruleix_test.store int; github.com/typomaker/ruleix_test.day int; github.com/typomaker/ruleix_test.low int; github.com/typomaker/ruleix_test.high int; github.com/typomaker/ruleix_test.nextLow int; github.com/typomaker/ruleix_test.nextHigh int; github.com/typomaker/ruleix_test.missing uint8; github.com/typomaker/ruleix_test.padding [24]uint64 },go.shape.int]).applyUnionBatchMasks(SB)
+  batch_between_union.go:66 0x10038ea04     00000000        ?
+  batch_between_union.go:66 0x10038ea08     00000000        ?
+  batch_between_union.go:66 0x10038ea0c     00000000        ?

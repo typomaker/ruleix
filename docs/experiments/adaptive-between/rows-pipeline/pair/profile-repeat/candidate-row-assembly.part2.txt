@@ -1,0 +1,480 @@
+  batch_between_rows.go:85  0x1003533cc     f94683f0        MOVD 3328(RSP), R16
+  batch_between_rows.go:42  0x1003533d0     f9436ff1        MOVD 1752(RSP), R17
+  batch_between_rows.go:42  0x1003533d4     f9469ff3        MOVD 3384(RSP), R19
+  batch_between_rows.go:137 0x1003533d8     39489bf4        MOVBU 550(RSP), R20
+  batch_between_rows.go:98  0x1003533dc     f9469bf5        MOVD 3376(RSP), R21
+  batch_between_rows.go:33  0x1003533e0     9108abf6        ADD $554, RSP, R22
+  batch_between_rows.go:33  0x1003533e4     9108a3f8        ADD $552, RSP, R24
+  batch_between_rows.go:81  0x1003533e8     aa0003f7        MOVD R0, R23
+  batch_between_rows.go:88  0x1003533ec     f947b7e0        MOVD 3944(RSP), R0
+  batch_between_rows.go:82  0x1003533f0     14000002        JMP 2(PC)
+  batch_between_rows.go:80  0x1003533f4     aa1f03f7        MOVD ZR, R23
+  batch_between_rows.go:80  0x1003533f8     390897f7        MOVB R23, 549(RSP)
+  batch_between_rows.go:84  0x1003533fc     370000f7        TBNZ $0, R23, 7(PC)
+  batch_between_rows.go:84  0x100353400     9e6700a0        FMOVD R5, F0
+  batch_between_rows.go:84  0x100353404     0e205800        VCNT V0.B8, V0.B8
+  batch_between_rows.go:84  0x100353408     2e303800        VUADDLV V0.B8, V0
+  batch_between_rows.go:84  0x10035340c     9e660019        FMOVD F0, R25
+  batch_between_rows.go:84  0x100353410     f1000b3f        CMP $2, R25
+  batch_between_rows.go:84  0x100353414     540007ed        BLE 63(PC)
+  batch_between_rows.go:85  0x100353418     f9400021        MOVD (R1), R1
+  batch_between_rows.go:85  0x10035341c     912c03e4        ADD $2816, RSP, R4
+  batch_between_rows.go:85  0x100353420     8b102084        ADD R16<<8, R4, R4
+  batch_between_rows.go:85  0x100353424     913923e5        ADD $3656, RSP, R5
+  batch_between_rows.go:85  0x100353428     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:85  0x10035342c     acc14490        FLDPQ.P 32(R4), (F16, F17)
+  batch_between_rows.go:85  0x100353430     ac8144b0        FSTPQ.P (F16, F17), 32(R5)
+  batch_between_rows.go:85  0x100353434     acc14490        FLDPQ.P 32(R4), (F16, F17)
+  batch_between_rows.go:85  0x100353438     ac8144b0        FSTPQ.P (F16, F17), 32(R5)
+  batch_between_rows.go:85  0x10035343c     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:85  0x100353440     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:85  0x100353444     911363e4        ADD $1240, RSP, R4
+  batch_between_rows.go:85  0x100353448     8b102084        ADD R16<<8, R4, R4
+  batch_between_rows.go:85  0x10035344c     913523e5        ADD $3400, RSP, R5
+  batch_between_rows.go:85  0x100353450     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:85  0x100353454     acc14490        FLDPQ.P 32(R4), (F16, F17)
+  batch_between_rows.go:85  0x100353458     ac8144b0        FSTPQ.P (F16, F17), 32(R5)
+  batch_between_rows.go:85  0x10035345c     acc14490        FLDPQ.P 32(R4), (F16, F17)
+  batch_between_rows.go:85  0x100353460     ac8144b0        FSTPQ.P (F16, F17), 32(R5)
+  batch_between_rows.go:85  0x100353464     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:85  0x100353468     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:85  0x10035346c     38706ac2        MOVBU (R22)(R16), R2
+  batch_between_rows.go:85  0x100353470     9108a3e4        ADD $552, RSP, R4
+  batch_between_rows.go:85  0x100353474     38706883        MOVBU (R4)(R16), R3
+  batch_between_rows.go:85  0x100353478     910023e4        ADD $8, RSP, R4
+  batch_between_rows.go:85  0x10035347c     913923e5        ADD $3656, RSP, R5
+  batch_between_rows.go:85  0x100353480     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:85  0x100353484     acc144b0        FLDPQ.P 32(R5), (F16, F17)
+  batch_between_rows.go:85  0x100353488     ac814490        FSTPQ.P (F16, F17), 32(R4)
+  batch_between_rows.go:85  0x10035348c     acc144b0        FLDPQ.P 32(R5), (F16, F17)
+  batch_between_rows.go:85  0x100353490     ac814490        FSTPQ.P (F16, F17), 32(R4)
+  batch_between_rows.go:85  0x100353494     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:85  0x100353498     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:85  0x10035349c     910423e4        ADD $264, RSP, R4
+  batch_between_rows.go:85  0x1003534a0     913523e5        ADD $3400, RSP, R5
+  batch_between_rows.go:85  0x1003534a4     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:85  0x1003534a8     acc144b0        FLDPQ.P 32(R5), (F16, F17)
+  batch_between_rows.go:85  0x1003534ac     ac814490        FSTPQ.P (F16, F17), 32(R4)
+  batch_between_rows.go:85  0x1003534b0     acc144b0        FLDPQ.P 32(R5), (F16, F17)
+  batch_between_rows.go:85  0x1003534b4     ac814490        FSTPQ.P (F16, F17), 32(R4)
+  batch_between_rows.go:85  0x1003534b8     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:85  0x1003534bc     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:85  0x1003534c0     97fff558        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.[32]uint64]).batchBoundaryKey(SB)
+  batch_between_rows.go:86  0x1003534c4     f947dbe1        MOVD 4016(RSP), R1
+  batch_between_rows.go:86  0x1003534c8     f101003f        CMP $64, R1
+  batch_between_rows.go:86  0x1003534cc     54003488        BHI 420(PC)
+  batch_between_rows.go:86  0x1003534d0     b27a03e2        ORR $64, ZR, R2
+  batch_between_rows.go:86  0x1003534d4     aa0003e3        MOVD R0, R3
+  batch_between_rows.go:86  0x1003534d8     f9457fe4        MOVD 2808(RSP), R4
+  batch_between_rows.go:86  0x1003534dc     f9426be5        MOVD 1232(RSP), R5
+  batch_between_rows.go:86  0x1003534e0     910ab3e6        ADD $684, RSP, R6
+  batch_between_rows.go:86  0x1003534e4     b27903e7        ORR $128, ZR, R7
+  batch_between_rows.go:86  0x1003534e8     aa0703e8        MOVD R7, R8
+  batch_between_rows.go:86  0x1003534ec     911ba3e9        ADD $1768, RSP, R9
+  batch_between_rows.go:86  0x1003534f0     aa0703ea        MOVD R7, R10
+  batch_between_rows.go:86  0x1003534f4     aa0703eb        MOVD R7, R11
+  batch_between_rows.go:86  0x1003534f8     913463ec        ADD $3352, RSP, R12
+  batch_between_rows.go:86  0x1003534fc     f947efed        MOVD 4056(RSP), R13
+  batch_between_rows.go:86  0x100353500     9108b3e0        ADD $556, RSP, R0
+  batch_between_rows.go:86  0x100353504     97fab53f        CALL github.com/typomaker/ruleix.batchSharedBoundMask(SB)
+  batch_between_rows.go:90  0x100353508     f947efe1        MOVD 4056(RSP), R1
+  batch_between_rows.go:86  0x10035350c     14000016        JMP 22(PC)
+  batch_between_rows.go:88  0x100353510     f101013f        CMP $64, R9
+  batch_between_rows.go:88  0x100353514     54003208        BHI 400(PC)
+  batch_between_rows.go:88  0x100353518     f9400021        MOVD (R1), R1
+  batch_between_rows.go:89  0x10035351c     912c03ec        ADD $2816, RSP, R12
+  batch_between_rows.go:89  0x100353520     8b102188        ADD R16<<8, R12, R8
+  batch_between_rows.go:89  0x100353524     911363ec        ADD $1240, RSP, R12
+  batch_between_rows.go:89  0x100353528     8b10218c        ADD R16<<8, R12, R12
+  batch_between_rows.go:89  0x10035352c     38706ace        MOVBU (R22)(R16), R14
+  batch_between_rows.go:89  0x100353530     38706b0b        MOVBU (R24)(R16), R11
+  batch_between_rows.go:88  0x100353534     aa0d03e2        MOVD R13, R2
+  batch_between_rows.go:88  0x100353538     aa0903e3        MOVD R9, R3
+  batch_between_rows.go:88  0x10035353c     b27a03e4        ORR $64, ZR, R4
+  batch_between_rows.go:88  0x100353540     aa0a03e6        MOVD R10, R6
+  batch_between_rows.go:88  0x100353544     aa0c03e9        MOVD R12, R9
+  batch_between_rows.go:88  0x100353548     aa0e03ea        MOVD R14, R10
+  batch_between_rows.go:88  0x10035354c     97fffcdd        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.[32]uint64]).rowBoundMask(SB)
+  batch_between_rows.go:90  0x100353550     f947efe1        MOVD 4056(RSP), R1
+  batch_between_rows.go:90  0x100353554     b4000081        CBZ R1, 4(PC)
+  batch_between_rows.go:91  0x100353558     f9400c25        MOVD 24(R1), R5
+  batch_between_rows.go:91  0x10035355c     910004a5        ADD $1, R5, R5
+  batch_between_rows.go:91  0x100353560     f9000c25        MOVD R5, 24(R1)
+  batch_between_rows.go:94  0x100353564     f94687e5        MOVD 3336(RSP), R5
+  batch_between_rows.go:94  0x100353568     8a0000ac        AND R0, R5, R12
+  batch_between_rows.go:94  0x10035356c     f947e7ed        MOVD 4040(RSP), R13
+  batch_between_rows.go:94  0x100353570     f946a3ee        MOVD 3392(RSP), R14
+  batch_between_rows.go:94  0x100353574     eb0e01bf        CMP R14, R13
+  batch_between_rows.go:94  0x100353578     54002ec9        BLS 374(PC)
+  batch_between_rows.go:94  0x10035357c     f947e3ef        MOVD 4032(RSP), R15
+  batch_between_rows.go:94  0x100353580     f82e79ec        MOVD R12, (R15)(R14<<3)
+  batch_between_rows.go:42  0x100353584     f947cfec        MOVD 3992(RSP), R12
+  batch_between_rows.go:42  0x100353588     f9468bf0        MOVD 3344(RSP), R16
+  batch_between_rows.go:42  0x10035358c     eb10019f        CMP R16, R12
+  batch_between_rows.go:95  0x100353590     394897e2        MOVBU 549(RSP), R2
+  batch_between_rows.go:95  0x100353594     36000122        TBZ $0, R2, 9(PC)
+  batch_between_rows.go:98  0x100353598     f9469bf1        MOVD 3376(RSP), R17
+  batch_between_rows.go:98  0x10035359c     8a000231        AND R0, R17, R17
+  batch_between_rows.go:98  0x1003535a0     eb1001bf        CMP R16, R13
+  batch_between_rows.go:98  0x1003535a4     54002d29        BLS 361(PC)
+  batch_between_rows.go:94  0x1003535a8     f90577e0        MOVD R0, 2792(RSP)
+  batch_between_rows.go:98  0x1003535ac     f83079f1        MOVD R17, (R15)(R16<<3)
+  batch_between_rows.go:100 0x1003535b0     91000610        ADD $1, R16, R16
+  batch_between_rows.go:100 0x1003535b4     14000033        JMP 51(PC)
+  batch_between_rows.go:134 0x1003535b8     54000560        BEQ 43(PC)
+  batch_between_rows.go:137 0x1003535bc     39489be0        MOVBU 550(RSP), R0
+  batch_between_rows.go:137 0x1003535c0     36000280        TBZ $0, R0, 20(PC)
+  batch_between_rows.go:53  0x1003535c4     f947b7e0        MOVD 3944(RSP), R0
+  batch_between_rows.go:85  0x1003535c8     f947bbe1        MOVD 3952(RSP), R1
+  batch_between_rows.go:52  0x1003535cc     f947bfe2        MOVD 3960(RSP), R2
+  batch_between_rows.go:52  0x1003535d0     f947c3e3        MOVD 3968(RSP), R3
+  batch_between_rows.go:52  0x1003535d4     f947cbe4        MOVD 3984(RSP), R4
+  batch_between_rows.go:42  0x1003535d8     aa0c03e6        MOVD R12, R6
+  batch_between_rows.go:88  0x1003535dc     f9426be7        MOVD 1232(RSP), R7
+  batch_between_rows.go:88  0x1003535e0     f947dbe9        MOVD 4016(RSP), R9
+  batch_between_rows.go:88  0x1003535e4     f9457fea        MOVD 2808(RSP), R10
+  batch_between_rows.go:48  0x1003535e8     aa0f03eb        MOVD R15, R11
+  batch_between_rows.go:48  0x1003535ec     aa0d03ec        MOVD R13, R12
+  batch_between_rows.go:17  0x1003535f0     9108b3ed        ADD $556, RSP, R13
+  batch_between_rows.go:90  0x1003535f4     f947efee        MOVD 4056(RSP), R14
+  batch_between_rows.go:42  0x1003535f8     aa1003ef        MOVD R16, R15
+  batch_between_rows.go:42  0x1003535fc     f9469be5        MOVD 3376(RSP), R5
+  batch_between_rows.go:42  0x100353600     aa0f03e8        MOVD R15, R8
+  batch_between_rows.go:42  0x100353604     f9469ff1        MOVD 3384(RSP), R17
+  batch_between_rows.go:42  0x100353608     b24003f0        ORR $1, ZR, R16
+  batch_between_rows.go:142 0x10035360c     17fffe27        JMP -473(PC)
+  batch_between_rows.go:53  0x100353610     f947b7e0        MOVD 3944(RSP), R0
+  batch_between_rows.go:85  0x100353614     f947bbe1        MOVD 3952(RSP), R1
+  batch_between_rows.go:52  0x100353618     f947bfe2        MOVD 3960(RSP), R2
+  batch_between_rows.go:52  0x10035361c     f947c3e3        MOVD 3968(RSP), R3
+  batch_between_rows.go:52  0x100353620     f947cbe4        MOVD 3984(RSP), R4
+  batch_between_rows.go:42  0x100353624     aa0c03e6        MOVD R12, R6
+  batch_between_rows.go:88  0x100353628     f9426be7        MOVD 1232(RSP), R7
+  batch_between_rows.go:88  0x10035362c     f947dbe9        MOVD 4016(RSP), R9
+  batch_between_rows.go:88  0x100353630     f9457fea        MOVD 2808(RSP), R10
+  batch_between_rows.go:48  0x100353634     aa0f03eb        MOVD R15, R11
+  batch_between_rows.go:48  0x100353638     aa0d03ec        MOVD R13, R12
+  batch_between_rows.go:17  0x10035363c     9108b3ed        ADD $556, RSP, R13
+  batch_between_rows.go:90  0x100353640     f947efee        MOVD 4056(RSP), R14
+  batch_between_rows.go:42  0x100353644     aa1003ef        MOVD R16, R15
+  batch_between_rows.go:42  0x100353648     f946a3e8        MOVD 3392(RSP), R8
+  batch_between_rows.go:42  0x10035364c     f9436ff1        MOVD 1752(RSP), R17
+  batch_between_rows.go:42  0x100353650     aa1f03f0        MOVD ZR, R16
+  batch_between_rows.go:139 0x100353654     17fffe15        JMP -491(PC)
+  batch_between_rows.go:71  0x100353658     a97ffbfd        LDP -8(RSP), (R29, R30)
+  batch_between_rows.go:71  0x10035365c     913d83ff        ADD $3936, RSP, RSP
+  batch_between_rows.go:71  0x100353660     d65f03c0        RET
+  batch_between_rows.go:135 0x100353664     a97ffbfd        LDP -8(RSP), (R29, R30)
+  batch_between_rows.go:135 0x100353668     913d83ff        ADD $3936, RSP, RSP
+  batch_between_rows.go:135 0x10035366c     d65f03c0        RET
+  batch_between_rows.go:144 0x100353670     a97ffbfd        LDP -8(RSP), (R29, R30)
+  batch_between_rows.go:144 0x100353674     913d83ff        ADD $3936, RSP, RSP
+  batch_between_rows.go:144 0x100353678     d65f03c0        RET
+  batch_between_rows.go:100 0x10035367c     91000610        ADD $1, R16, R16
+  batch_between_rows.go:100 0x100353680     eb10019f        CMP R16, R12
+  batch_between_rows.go:100 0x100353684     540021cd        BLE 270(PC)
+  batch_between_rows.go:101 0x100353688     eb1001bf        CMP R16, R13
+  batch_between_rows.go:101 0x10035368c     540025a9        BLS 301(PC)
+  batch_between_rows.go:101 0x100353690     f87079f1        MOVD (R15)(R16<<3), R17
+  batch_between_rows.go:102 0x100353694     b4ffff51        CBZ R17, -6(PC)
+  batch_between_rows.go:105 0x100353698     f947cbe2        MOVD 3984(RSP), R2
+  batch_between_rows.go:105 0x10035369c     f8707843        MOVD (R2)(R16<<3), R3
+  batch_between_rows.go:105 0x1003536a0     f947c3e4        MOVD 3968(RSP), R4
+  batch_between_rows.go:105 0x1003536a4     eb03009f        CMP R3, R4
+  batch_between_rows.go:105 0x1003536a8     540024a9        BLS 293(PC)
+  batch_between_rows.go:100 0x1003536ac     f90697f0        MOVD R16, 3368(RSP)
+  batch_between_rows.go:101 0x1003536b0     f90693f1        MOVD R17, 3360(RSP)
+  batch_between_rows.go:105 0x1003536b4     f947bfe0        MOVD 3960(RSP), R0
+  batch_between_rows.go:105 0x1003536b8     8b031400        ADD R3<<5, R0, R0
+  batch_between_rows.go:105 0x1003536bc     ad400400        FLDPQ (R0), (F0, F1)
+  batch_between_rows.go:105 0x1003536c0     9112c3fb        ADD $1200, RSP, R27
+  batch_between_rows.go:105 0x1003536c4     ad000760        FSTPQ (F0, F1), (R27)
+  batch_between_rows.go:106 0x1003536c8     912c03e0        ADD $2816, RSP, R0
+  batch_between_rows.go:106 0x1003536cc     f9469fe1        MOVD 3384(RSP), R1
+  batch_between_rows.go:106 0x1003536d0     8b012000        ADD R1<<8, R0, R0
+  batch_between_rows.go:106 0x1003536d4     f907abe0        MOVD R0, 3920(RSP)
+  batch_between_rows.go:106 0x1003536d8     f947b7e0        MOVD 3944(RSP), R0
+  batch_between_rows.go:106 0x1003536dc     f9400000        MOVD (R0), R0
+  batch_between_rows.go:106 0x1003536e0     f9400400        MOVD 8(R0), R0
+  batch_between_rows.go:106 0x1003536e4     f940041a        MOVD 8(R0), R26
+  batch_between_rows.go:106 0x1003536e8     9112c3fb        ADD $1200, RSP, R27
+  batch_between_rows.go:106 0x1003536ec     ad400760        FLDPQ (R27), (F0, F1)
+  batch_between_rows.go:106 0x1003536f0     f9400340        MOVD (R26), R0
+  batch_between_rows.go:106 0x1003536f4     910023fb        ADD $8, RSP, R27
+  batch_between_rows.go:106 0x1003536f8     ad000760        FSTPQ (F0, F1), (R27)
+  batch_between_rows.go:106 0x1003536fc     d63f0000        CALL (R0)
+  batch_between_rows.go:106 0x100353700     913523e1        ADD $3400, RSP, R1
+  batch_between_rows.go:106 0x100353704     9100a3e2        ADD $40, RSP, R2
+  batch_between_rows.go:106 0x100353708     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:106 0x10035370c     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:106 0x100353710     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:106 0x100353714     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:106 0x100353718     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:106 0x10035371c     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:106 0x100353720     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:106 0x100353724     913923e1        ADD $3656, RSP, R1
+  batch_between_rows.go:106 0x100353728     913523e2        ADD $3400, RSP, R2
+  batch_between_rows.go:106 0x10035372c     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:106 0x100353730     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:106 0x100353734     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:106 0x100353738     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:106 0x10035373c     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:106 0x100353740     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:106 0x100353744     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:106 0x100353748     f947abe1        MOVD 3920(RSP), R1
+  batch_between_rows.go:106 0x10035374c     913923e2        ADD $3656, RSP, R2
+  batch_between_rows.go:106 0x100353750     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:106 0x100353754     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:106 0x100353758     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:106 0x10035375c     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:106 0x100353760     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:106 0x100353764     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:106 0x100353768     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:106 0x10035376c     f9469fe1        MOVD 3384(RSP), R1
+  batch_between_rows.go:106 0x100353770     9108abe2        ADD $554, RSP, R2
+  batch_between_rows.go:106 0x100353774     38216840        MOVB R0, (R2)(R1)
+  batch_between_rows.go:107 0x100353778     911363e0        ADD $1240, RSP, R0
+  batch_between_rows.go:107 0x10035377c     8b012000        ADD R1<<8, R0, R0
+  batch_between_rows.go:107 0x100353780     f907a7e0        MOVD R0, 3912(RSP)
+  batch_between_rows.go:107 0x100353784     f947b7e0        MOVD 3944(RSP), R0
+  batch_between_rows.go:107 0x100353788     f9400000        MOVD (R0), R0
+  batch_between_rows.go:107 0x10035378c     f9400800        MOVD 16(R0), R0
+  batch_between_rows.go:107 0x100353790     f940041a        MOVD 8(R0), R26
+  batch_between_rows.go:107 0x100353794     9112c3fb        ADD $1200, RSP, R27
+  batch_between_rows.go:107 0x100353798     ad400760        FLDPQ (R27), (F0, F1)
+  batch_between_rows.go:107 0x10035379c     f9400340        MOVD (R26), R0
+  batch_between_rows.go:107 0x1003537a0     910023fb        ADD $8, RSP, R27
+  batch_between_rows.go:107 0x1003537a4     ad000760        FSTPQ (F0, F1), (R27)
+  batch_between_rows.go:107 0x1003537a8     d63f0000        CALL (R0)
+  batch_between_rows.go:107 0x1003537ac     913523e1        ADD $3400, RSP, R1
+  batch_between_rows.go:107 0x1003537b0     9100a3e2        ADD $40, RSP, R2
+  batch_between_rows.go:107 0x1003537b4     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:107 0x1003537b8     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:107 0x1003537bc     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:107 0x1003537c0     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:107 0x1003537c4     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:107 0x1003537c8     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:107 0x1003537cc     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:107 0x1003537d0     913923e1        ADD $3656, RSP, R1
+  batch_between_rows.go:107 0x1003537d4     913523e2        ADD $3400, RSP, R2
+  batch_between_rows.go:107 0x1003537d8     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:107 0x1003537dc     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:107 0x1003537e0     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:107 0x1003537e4     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:107 0x1003537e8     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:107 0x1003537ec     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:107 0x1003537f0     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:107 0x1003537f4     f947a7e1        MOVD 3912(RSP), R1
+  batch_between_rows.go:107 0x1003537f8     913923e2        ADD $3656, RSP, R2
+  batch_between_rows.go:107 0x1003537fc     aa0103e3        MOVD R1, R3
+  batch_between_rows.go:107 0x100353800     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:107 0x100353804     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:107 0x100353808     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:107 0x10035380c     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:107 0x100353810     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:107 0x100353814     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:107 0x100353818     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:107 0x10035381c     f9469fe1        MOVD 3384(RSP), R1
+  batch_between_rows.go:107 0x100353820     9108a3e2        ADD $552, RSP, R2
+  batch_between_rows.go:107 0x100353824     38216840        MOVB R0, (R2)(R1)
+  batch_between_rows.go:108 0x100353828     9108abe4        ADD $554, RSP, R4
+  batch_between_rows.go:108 0x10035382c     38616885        MOVBU (R4)(R1), R5
+  batch_between_rows.go:108 0x100353830     f94683e6        MOVD 3328(RSP), R6
+  batch_between_rows.go:108 0x100353834     38666887        MOVBU (R4)(R6), R7
+  batch_between_rows.go:108 0x100353838     ca0500e7        EOR R5, R7, R7
+  batch_between_rows.go:108 0x10035383c     37000787        TBNZ $0, R7, 60(PC)
+  batch_between_rows.go:108 0x100353840     3866684c        MOVBU (R2)(R6), R12
+  batch_between_rows.go:108 0x100353844     ca0c000c        EOR R12, R0, R12
+  batch_between_rows.go:108 0x100353848     370006ec        TBNZ $0, R12, 55(PC)
+  batch_between_rows.go:109 0x10035384c     37000065        TBNZ $0, R5, 3(PC)
+  batch_between_rows.go:109 0x100353850     b24003e0        ORR $1, ZR, R0
+  batch_between_rows.go:109 0x100353854     14000037        JMP 55(PC)
+  batch_between_rows.go:109 0x100353858     913923e0        ADD $3656, RSP, R0
+  batch_between_rows.go:109 0x10035385c     f947abe1        MOVD 3920(RSP), R1
+  batch_between_rows.go:109 0x100353860     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:109 0x100353864     acc14430        FLDPQ.P 32(R1), (F16, F17)
+  batch_between_rows.go:109 0x100353868     ac814410        FSTPQ.P (F16, F17), 32(R0)
+  batch_between_rows.go:109 0x10035386c     acc14430        FLDPQ.P 32(R1), (F16, F17)
+  batch_between_rows.go:109 0x100353870     ac814410        FSTPQ.P (F16, F17), 32(R0)
+  batch_between_rows.go:109 0x100353874     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:109 0x100353878     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:109 0x10035387c     912c03e0        ADD $2816, RSP, R0
+  batch_between_rows.go:109 0x100353880     8b062000        ADD R6<<8, R0, R0
+  batch_between_rows.go:109 0x100353884     913523e1        ADD $3400, RSP, R1
+  batch_between_rows.go:109 0x100353888     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:109 0x10035388c     acc14410        FLDPQ.P 32(R0), (F16, F17)
+  batch_between_rows.go:109 0x100353890     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:109 0x100353894     acc14410        FLDPQ.P 32(R0), (F16, F17)
+  batch_between_rows.go:109 0x100353898     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:109 0x10035389c     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:109 0x1003538a0     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:109 0x1003538a4     f947b7e0        MOVD 3944(RSP), R0
+  batch_between_rows.go:109 0x1003538a8     f9400000        MOVD (R0), R0
+  batch_between_rows.go:109 0x1003538ac     f9400400        MOVD 8(R0), R0
+  batch_between_rows.go:109 0x1003538b0     f940081a        MOVD 16(R0), R26
+  batch_between_rows.go:109 0x1003538b4     f9400340        MOVD (R26), R0
+  batch_between_rows.go:109 0x1003538b8     910023e1        ADD $8, RSP, R1
+  batch_between_rows.go:109 0x1003538bc     913923e2        ADD $3656, RSP, R2
+  batch_between_rows.go:109 0x1003538c0     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:109 0x1003538c4     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:109 0x1003538c8     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:109 0x1003538cc     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:109 0x1003538d0     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:109 0x1003538d4     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:109 0x1003538d8     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:109 0x1003538dc     910423e1        ADD $264, RSP, R1
+  batch_between_rows.go:109 0x1003538e0     913523e2        ADD $3400, RSP, R2
+  batch_between_rows.go:109 0x1003538e4     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:109 0x1003538e8     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:109 0x1003538ec     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:109 0x1003538f0     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:109 0x1003538f4     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:109 0x1003538f8     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:109 0x1003538fc     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:109 0x100353900     d63f0000        CALL (R0)
+  batch_between_rows.go:109 0x100353904     f100001f        CMP $0, R0
+  batch_between_rows.go:109 0x100353908     9a9f17e0        CSET EQ, R0
+  batch_between_rows.go:110 0x10035390c     f9469fe1        MOVD 3384(RSP), R1
+  batch_between_rows.go:33  0x100353910     9108a3e2        ADD $552, RSP, R2
+  batch_between_rows.go:110 0x100353914     f947a7e3        MOVD 3912(RSP), R3
+  batch_between_rows.go:33  0x100353918     9108abe4        ADD $554, RSP, R4
+  batch_between_rows.go:110 0x10035391c     f94683e6        MOVD 3328(RSP), R6
+  batch_between_rows.go:109 0x100353920     14000004        JMP 4(PC)
+  batch_between_rows.go:109 0x100353924     aa1f03e0        MOVD ZR, R0
+  batch_between_rows.go:108 0x100353928     14000002        JMP 2(PC)
+  batch_between_rows.go:109 0x10035392c     aa1f03e0        MOVD ZR, R0
+  batch_between_rows.go:109 0x100353930     360006c0        TBZ $0, R0, 54(PC)
+  batch_between_rows.go:110 0x100353934     38616845        MOVBU (R2)(R1), R5
+  batch_between_rows.go:110 0x100353938     37000065        TBNZ $0, R5, 3(PC)
+  batch_between_rows.go:110 0x10035393c     b24003e0        ORR $1, ZR, R0
+  batch_between_rows.go:110 0x100353940     14000033        JMP 51(PC)
+  batch_between_rows.go:110 0x100353944     913923e0        ADD $3656, RSP, R0
+  batch_between_rows.go:110 0x100353948     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:110 0x10035394c     acc14470        FLDPQ.P 32(R3), (F16, F17)
+  batch_between_rows.go:110 0x100353950     ac814410        FSTPQ.P (F16, F17), 32(R0)
+  batch_between_rows.go:110 0x100353954     acc14470        FLDPQ.P 32(R3), (F16, F17)
+  batch_between_rows.go:110 0x100353958     ac814410        FSTPQ.P (F16, F17), 32(R0)
+  batch_between_rows.go:110 0x10035395c     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:110 0x100353960     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:110 0x100353964     911363e0        ADD $1240, RSP, R0
+  batch_between_rows.go:110 0x100353968     8b062000        ADD R6<<8, R0, R0
+  batch_between_rows.go:110 0x10035396c     913523e1        ADD $3400, RSP, R1
+  batch_between_rows.go:110 0x100353970     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:110 0x100353974     acc14410        FLDPQ.P 32(R0), (F16, F17)
+  batch_between_rows.go:110 0x100353978     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:110 0x10035397c     acc14410        FLDPQ.P 32(R0), (F16, F17)
+  batch_between_rows.go:110 0x100353980     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:110 0x100353984     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:110 0x100353988     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:110 0x10035398c     f947b7e0        MOVD 3944(RSP), R0
+  batch_between_rows.go:110 0x100353990     f9400000        MOVD (R0), R0
+  batch_between_rows.go:110 0x100353994     f9400800        MOVD 16(R0), R0
+  batch_between_rows.go:110 0x100353998     f940081a        MOVD 16(R0), R26
+  batch_between_rows.go:110 0x10035399c     f9400340        MOVD (R26), R0
+  batch_between_rows.go:110 0x1003539a0     910023e1        ADD $8, RSP, R1
+  batch_between_rows.go:110 0x1003539a4     913923e2        ADD $3656, RSP, R2
+  batch_between_rows.go:110 0x1003539a8     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:110 0x1003539ac     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:110 0x1003539b0     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:110 0x1003539b4     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:110 0x1003539b8     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:110 0x1003539bc     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:110 0x1003539c0     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:110 0x1003539c4     910423e1        ADD $264, RSP, R1
+  batch_between_rows.go:110 0x1003539c8     913523e2        ADD $3400, RSP, R2
+  batch_between_rows.go:110 0x1003539cc     b27e03f8        ORR $4, ZR, R24
+  batch_between_rows.go:110 0x1003539d0     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:110 0x1003539d4     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:110 0x1003539d8     acc14450        FLDPQ.P 32(R2), (F16, F17)
+  batch_between_rows.go:110 0x1003539dc     ac814430        FSTPQ.P (F16, F17), 32(R1)
+  batch_between_rows.go:110 0x1003539e0     d1000718        SUB $1, R24, R24
+  batch_between_rows.go:110 0x1003539e4     b5ffff78        CBNZ R24, -5(PC)
+  batch_between_rows.go:110 0x1003539e8     d63f0000        CALL (R0)
+  batch_between_rows.go:110 0x1003539ec     f100001f        CMP $0, R0
+  batch_between_rows.go:110 0x1003539f0     9a9f17e0        CSET EQ, R0
+  batch_between_rows.go:115 0x1003539f4     f9469fe1        MOVD 3384(RSP), R1
+  batch_between_rows.go:33  0x1003539f8     9108a3e2        ADD $552, RSP, R2
+  batch_between_rows.go:33  0x1003539fc     9108abe4        ADD $554, RSP, R4
+  batch_between_rows.go:108 0x100353a00     f94683e6        MOVD 3328(RSP), R6
+  batch_between_rows.go:110 0x100353a04     14000002        JMP 2(PC)
+  batch_between_rows.go:108 0x100353a08     aa1f03e0        MOVD ZR, R0
+  batch_between_rows.go:111 0x100353a0c     36000200        TBZ $0, R0, 16(PC)
+  batch_between_rows.go:112 0x100353a10     f94577e5        MOVD 2792(RSP), R5
+  batch_between_rows.go:112 0x100353a14     f94693ec        MOVD 3360(RSP), R12
+  batch_between_rows.go:112 0x100353a18     8a0c00ac        AND R12, R5, R12
+  batch_between_rows.go:112 0x100353a1c     f94697ed        MOVD 3368(RSP), R13
+  batch_between_rows.go:112 0x100353a20     f947e3ee        MOVD 4032(RSP), R14
+  batch_between_rows.go:112 0x100353a24     f82d79cc        MOVD R12, (R14)(R13<<3)
+  batch_between_rows.go:112 0x100353a28     aa0503e0        MOVD R5, R0
+  batch_between_rows.go:90  0x100353a2c     f947efe1        MOVD 4056(RSP), R1
+  batch_between_rows.go:129 0x100353a30     f94687e5        MOVD 3336(RSP), R5
+  batch_between_rows.go:100 0x100353a34     f947cfec        MOVD 3992(RSP), R12
+  batch_between_rows.go:101 0x100353a38     f947e7ed        MOVD 4040(RSP), R13
+  batch_between_rows.go:129 0x100353a3c     f946a3ee        MOVD 3392(RSP), R14
+  batch_between_rows.go:101 0x100353a40     f947e3ef        MOVD 4032(RSP), R15
+  batch_between_rows.go:100 0x100353a44     f94697f0        MOVD 3368(RSP), R16
+  batch_between_rows.go:113 0x100353a48     17ffff0d        JMP -243(PC)
+  batch_between_rows.go:115 0x100353a4c     38616885        MOVBU (R4)(R1), R5
+  batch_between_rows.go:116 0x100353a50     f9457fe6        MOVD 2808(RSP), R6
+  batch_between_rows.go:116 0x100353a54     f94693ec        MOVD 3360(RSP), R12
+  batch_between_rows.go:116 0x100353a58     8a0c00cd        AND R12, R6, R13
+  batch_between_rows.go:118 0x100353a5c     3861684e        MOVBU (R2)(R1), R14
+  batch_between_rows.go:118 0x100353a60     720000bf        TSTW $1, R5
+  batch_between_rows.go:118 0x100353a64     9a8d118c        CSEL NE, R12, R13, R12
+  batch_between_rows.go:119 0x100353a68     f9426be7        MOVD 1232(RSP), R7
+  batch_between_rows.go:119 0x100353a6c     8a0c00ed        AND R12, R7, R13
+  batch_between_rows.go:121 0x100353a70     720001df        TSTW $1, R14
+  batch_between_rows.go:121 0x100353a74     9a8d118c        CSEL NE, R12, R13, R12
+  batch_between_rows.go:100 0x100353a78     f947cfed        MOVD 3992(RSP), R13
+  batch_between_rows.go:100 0x100353a7c     f94697ef        MOVD 3368(RSP), R15
+  batch_between_rows.go:100 0x100353a80     eb0f01bf        CMP R15, R13
+  batch_between_rows.go:115 0x100353a84     b40000cc        CBZ R12, 6(PC)
+  batch_between_rows.go:121 0x100353a88     37000045        TBNZ $0, R5, 2(PC)
+  batch_between_rows.go:121 0x100353a8c     3600008e        TBZ $0, R14, 4(PC)
+  batch_between_rows.go:100 0x100353a90     aa0f03e0        MOVD R15, R0
+  batch_between_rows.go:100 0x100353a94     b24003e3        ORR $1, ZR, R3
+  batch_between_rows.go:125 0x100353a98     14000013        JMP 19(PC)
+  batch_between_rows.go:122 0x100353a9c     f947e3ee        MOVD 4032(RSP), R14
+  batch_between_rows.go:122 0x100353aa0     f82f79cc        MOVD R12, (R14)(R15<<3)
+  batch_between_rows.go:42  0x100353aa4     aa0f03e0        MOVD R15, R0
+  batch_between_rows.go:127 0x100353aa8     f94687ec        MOVD 3336(RSP), R12
+  batch_between_rows.go:127 0x100353aac     f946a3ef        MOVD 3392(RSP), R15
+  batch_between_rows.go:127 0x100353ab0     f9436fe1        MOVD 1752(RSP), R1
+  batch_between_rows.go:127 0x100353ab4     aa1f03e3        MOVD ZR, R3
+  batch_between_rows.go:122 0x100353ab8     1400000b        JMP 11(PC)
+  batch_between_rows.go:42  0x100353abc     aa1003e0        MOVD R16, R0
+  batch_between_rows.go:33  0x100353ac0     9108a3e2        ADD $552, RSP, R2
+  batch_between_rows.go:33  0x100353ac4     9108abe4        ADD $554, RSP, R4
+  batch_between_rows.go:88  0x100353ac8     f9457fe6        MOVD 2808(RSP), R6
+  batch_between_rows.go:88  0x100353acc     f9426be7        MOVD 1232(RSP), R7
+  batch_between_rows.go:42  0x100353ad0     aa0c03ed        MOVD R12, R13
+  batch_between_rows.go:129 0x100353ad4     aa0503ec        MOVD R5, R12
+  batch_between_rows.go:129 0x100353ad8     aa0e03ef        MOVD R14, R15
+  batch_between_rows.go:129 0x100353adc     f9436fe1        MOVD 1752(RSP), R1
+  batch_between_rows.go:129 0x100353ae0     aa1f03e3        MOVD ZR, R3
+  batch_between_rows.go:129 0x100353ae4     54000260        BEQ 19(PC)
+  batch_between_rows.go:52  0x100353ae8     f947bfe2        MOVD 3960(RSP), R2
+  batch_between_rows.go:52  0x100353aec     f947cbe4        MOVD 3984(RSP), R4
+  batch_between_rows.go:42  0x100353af0     aa0d03e6        MOVD R13, R6
+  batch_between_rows.go:88  0x100353af4     f947dbe9        MOVD 4016(RSP), R9
+  batch_between_rows.go:88  0x100353af8     f9457fea        MOVD 2808(RSP), R10
+  batch_between_rows.go:48  0x100353afc     f947e3eb        MOVD 4032(RSP), R11
+  batch_between_rows.go:17  0x100353b00     9108b3ed        ADD $556, RSP, R13
+  batch_between_rows.go:90  0x100353b04     f947efee        MOVD 4056(RSP), R14
+  batch_between_rows.go:42  0x100353b08     aa0c03e5        MOVD R12, R5
+  batch_between_rows.go:42  0x100353b0c     aa0f03e8        MOVD R15, R8
+  batch_between_rows.go:42  0x100353b10     aa0103f1        MOVD R1, R17
+  batch_between_rows.go:42  0x100353b14     aa0303f0        MOVD R3, R16
+  batch_between_rows.go:85  0x100353b18     f947bbe1        MOVD 3952(RSP), R1
+  batch_between_rows.go:52  0x100353b1c     f947c3e3        MOVD 3968(RSP), R3
+  batch_between_rows.go:48  0x100353b20     f947e7ec        MOVD 4040(RSP), R12
+  batch_between_rows.go:42  0x100353b24     aa0003ef        MOVD R0, R15
+  batch_between_rows.go:53  0x100353b28     f947b7e0        MOVD 3944(RSP), R0
+  batch_between_rows.go:132 0x100353b2c     17fffcdf        JMP -801(PC)
+  batch_between_rows.go:130 0x100353b30     a97ffbfd        LDP -8(RSP), (R29, R30)
+  batch_between_rows.go:130 0x100353b34     913d83ff        ADD $3936, RSP, RSP
+  batch_between_rows.go:130 0x100353b38     d65f03c0        RET
+  batch_between_rows.go:105 0x100353b3c     97f4d04d        CALL runtime.panicBounds(SB)
+  batch_between_rows.go:101 0x100353b40     aa1003e0        MOVD R16, R0
+  batch_between_rows.go:101 0x100353b44     97f4d04b        CALL runtime.panicBounds(SB)
+  batch_between_rows.go:98  0x100353b48     aa1003e0        MOVD R16, R0

@@ -188,4 +188,184 @@ were added. Search allocation medians stay at zero bytes and zero allocations.
 Full original-dump tests and all examples pass, with 93.5% aggregate root statement
 coverage and 80/80 changed executable lines covered (100%). Vet, lint and the
 meaningful concurrent/race checks pass. Raw check logs and compressed coverage
-are in the accepted phase archive. Candidate B is the next separate checkpoint.
+are in the accepted phase archive. Candidate B is evaluated in the separate checkpoint below.
+
+## Candidate B: sparse rows in a wide group
+
+Incremental baseline: `fb79e4e950697d87c65e5ee7eb8639aaac6c0c77` (candidate A).
+All four row thresholds were tested against that exact parent with common public
+fixtures. Initial mixed/100 medians improve 2.89%, 4.04%, 6.14% and 4.55% at
+thresholds one, two, four and eight respectively. These initial numbers alone
+are insufficient to select a default: wider paths have important counterexamples.
+
+The final implementation shares the conservative two-ID cutoff with candidate A.
+It reuses the bounded union scan rather than classifying every row in an extra
+pass. Once a union becomes wide, a previous nonzero tiny contribution proves
+that a sparse row exists. A wide first contribution keeps the legacy kernel,
+even if a later unseen row might be sparse. This deliberate conservative hint
+protects uniform wide groups from an admission scan with no useful outcome.
+After each reached operand the hint is recomputed from its actual survivors;
+no completed equality or range filter runs again.
+
+The dispatcher retains one routing word: an exact tiny mask or one of two
+reserved wide states. A real two-bit union, including bits 62 and 63, cannot
+collide with those states. Routing markers never enter condition masks. The
+first implementation kept a separate boolean and grew the `[4]int` dispatcher
+frame from 208 to 224 bytes. The one-word correction restores 208 bytes; the
+legacy wide dispatcher remains at 176 bytes. Initial small-condition flags were
+reproduced, profiled and corrected before acceptance. Anchor children now skip
+the redundant capability assertion before either pass, including the original
+tiny-source dispatcher.
+
+The existing narrow tiny-union interface remains on its established hot path.
+The row kernel uses the wider capability bundle already proved during Build.
+No separate row-only interface is needed. Row admission is deferred until the
+tiny-union path is ruled out, so an already tiny group does not pay to compute
+an unused row hint. The final source carries no experimental threshold-one,
+four or eight selection branches.
+
+### Why wider row thresholds are not defaults
+
+A 32-byte condition with a 256-byte ordered value and eight distinct endpoints
+models a long common-prefix key. Threshold four changes 799 comparator calls to
+899 per 100-condition request, with endpoint reads unchanged at 200. It slows
+that public case by 11.31%, despite improving production mixed by about 5%.
+Threshold eight still slows the corresponding eight-ID case by 86.09% after
+metadata-hoisting corrections; the small integer-key control remains 12.41%
+slower. Paired profiles and untimed public Search counts identify the added
+comparisons. Directly testing four/eight IDs can cost more than finding a cached
+global boundary class in a short dictionary, especially with expensive keys.
+
+Metadata corrections borrow immutable dictionary slices/comparator functions
+once per row instead of repeatedly walking the same index fields per slot.
+They do not eliminate the inherent additional comparisons of a wider threshold.
+The two-ID default preserves the established class path for those cases. A
+comparator-hoisting attempt inside the existing two-slot union loop was also
+profiled and removed: its extra live temporaries are not justified for two
+iterations. The successful hoisting remains scoped to the new row/run kernels.
+
+### Repetition determines the mask path too
+
+Even two IDs per condition are not sufficient to always choose direct checks.
+With equal values and disjoint two-ID masks spanning a wider source, the initial
+partial-result cache slows the long-prefix public case by 8.85%. Its incremental
+ID checks do more comparator work than one complete shared mask.
+
+The correction captures the next meaningful condition once before selecting the
+current mask kernel. A singleton raw value with at most two surviving IDs uses
+direct endpoint checks. A repeated raw value selects a complete boundary-class
+mask before its first row is evaluated; a run then intersects that mask with
+every incoming row mask. Wider singleton masks also use complete class masks.
+Only complete masks enter the class cache. A direct singleton result is never
+reused for another condition, so neither a partial-known bitset nor an incremental
+class-completion helper is needed. Both were removed.
+
+Two typed value slots are local to the call. The repeated run consumes the
+already captured lookahead and reads each later row once. A changed value is
+carried into the next iteration without recapturing it. Noncomparable values use
+the supplied comparator; nothing is boxed into a raw-value map or retained in an
+index/recycled Local. Counted public tests cap comparator work at the legacy
+budget for repeated disjoint masks, including a different first value, and
+require exactly 200 endpoint reads for 100 nonempty rows.
+
+The first two-slot implementation removed the extra comparisons but exposed a
+separate large-value copying cost: its long-prefix repeat control was 39.97%
+slower. Paired line/assembly profiles locate the work in indexed buffer
+assignments and comparator arguments, rather than in the comparator itself.
+Repeated runs now use local values, write the pending slot only on a value
+change, and borrow immutable comparator functions for the run. Direct row
+comparisons borrow query-value pointers rather than copying large optional
+values into another helper frame. The final longer repeat comparison is +0.28%,
+unresolved, with the original comparison budget preserved.
+
+Missing endpoints first intersect the incoming mask with the already prepared
+stored-wildcard masks. Empty rows and both-missing constant rows finish without
+dictionary searches and act as raw-run barriers. This preserves independent
+lower/upper wildcard unions for duplicate IDs. Getters still run at most once
+per endpoint of each nonempty input row; a first range emptying the group does
+not read later ranges. Original bit positions, destination prefixes, order,
+boolean returns, exclusions and observed/unsupported fallbacks remain intact.
+
+| Reached shape | Kernel and reason |
+| --- | --- |
+| Original source of one/two IDs | Existing tiny-source kernel; no adaptive admission needed. |
+| Proved surviving union of one/two IDs | Complete tiny-union mask; cheap reuse across differing row masks. |
+| Wide union with a sparse contributing prefix | Row kernel; reuse the existing bounded proof instead of another scan. |
+| Singleton raw value, one/two survivors | Direct checks only for those original slots; avoid global boundary searches. |
+| Repeated raw values, differing masks | Complete shared class mask selected before the first row; avoid repeated endpoint checks. |
+| Wider singleton row | Global boundary class; keep the efficient wider-mask representation. |
+| Wide first contribution/no sparse hint | Legacy Typed mask kernel; avoid speculative per-row admission work. |
+| Missing endpoints | Compiled wildcard filtering/constant mask before boundary work. |
+| Short, observed or unsupported shape | Existing short/observed/Local route; the adaptive proof does not admit it. |
+
+### Final production route census
+
+The accepted source was instrumented only in a disposable clone and checked on
+the same 128 Fresh requests per cohort plus the existing Repeated banks. Every
+selected row is accounted for, and all public outputs/boolean returns match the
+independent production oracle. The source and instrumentation are archived in
+`census-b`; these counters never enter timed code.
+
+Fresh mixed reaches 122 groups / 2,071 live rows at each production range:
+19 original tiny-source groups (73 rows), 17 newly tiny-union groups (145 rows),
+81 row-kernel groups (1,748 rows), and five legacy groups (105 rows). At the first
+range, all 1,748 row-kernel conditions use repeated-value shared masks. At the
+second range, 1,371 use direct singleton checks, 211 use repeated-value masks,
+and 166 use wider singleton class masks. Thus the new direct row path covers
+66.2% of these live second-range conditions, rather than blindly applying direct
+checks to every condition with two IDs.
+
+The repeated-value counterexample is also checked with an untimed public Search
+counter on both frozen sources: the rejected partial cache gives 205 -> 230
+comparisons, with 200 -> 200 endpoint reads. The accepted lookahead/run kernel
+gives 205 -> 205 and the same 200 reads. A different first value is covered by a
+separate public budget test. This is operation-count evidence, independent of
+latency noise and caller-frame changes.
+
+Wider-threshold results are version-specific measured alternatives, not a claim
+that they are slower for every possible workload. The conservative default keeps
+the validated two-slot path and the complete-mask path that handles its measured
+counterexamples efficiently.
+
+## Final acceptance and cumulative comparison
+
+Accepted B source: `rows-runfunc`, exactly matching its
+[prepared production identity](experiments/adaptive-between/rows-runfunc/pair/prepared.json)
+and [lossless source patch](experiments/adaptive-between/rows-runfunc/pair/source.patch.json).
+The [cumulative pair](experiments/adaptive-between/final-main/pair/prepared.json)
+uses baseline `3238854`, the original frozen main, with the same final production
+files. Its snapshot parent remains `fb79e4e`, correctly recording where the
+candidate was developed; the actual compared baseline hashes and cumulative
+patch are recorded independently. Shared fixtures are byte-identical between
+each pair, including the production, small-condition, large-prefix and missing
+endpoint controls. Frozen fixture text is stored in each phase archive.
+
+Six interleaved full-matrix samples use 10,000 calls per case. Long confirmations
+use 100,000 calls only for the previously flagged controls and primary mixed
+request; cumulative Search uses 20,000. No case defaults to a million requests.
+
+| Fresh/100 cohort | A -> B ns | Incremental delta | Original main -> final ns | Cumulative delta |
+| --- | ---: | ---: | ---: | ---: |
+| mixed | 14123.0 -> 13556.0 | -4.01% | 14368.5 -> 13576.0 | -5.52% |
+| tiny | 8979.0 -> 8982.5 | +0.04% | 9234.0 -> 8985.5 | -2.69% |
+| medium | 15316.0 -> 14360.5 | -6.24% | 15437.5 -> 14393.5 | -6.76% |
+| broad | 17457.5 -> 16670.0 | -4.51% | 17589.5 -> 16711.5 | -4.99% |
+
+The longer incremental mixed confirmation is -3.99%, p99 -7.65%, and p99.9
+-6.79% (the last unresolved). Tiny remains neutral in B. The formerly regressing
+repeated long-prefix control is +0.28%, unresolved, after comparator work returns
+to the original budget and repeated indexed-value copies are removed. Distinct
+wide-union prefix queries improve 32.97% in their focused comparison.
+No latency metric is flagged slower in the final incremental full matrix,
+long confirmation or cumulative selection. This is measured coverage of the
+listed controls, not a universal optimality guarantee for arbitrary callbacks.
+
+Cold Build: incremental 149.593 -> 147.066 ms; cumulative 150.273 -> 148.467 ms. Retained heap: incremental 2.579 -> 2.581 MB/index; cumulative 2.579 -> 2.579 MB/index. Both are neutral at the measured precision. Search allocation medians remain
+zero bytes and zero allocations in the final controls. No fields are added to an
+index or recycled request state; the two typed lookahead slots are call-local.
+
+Full original-dump tests and all examples, vet, lint and meaningful race checks
+pass. Changed executable-line coverage is 145/147 (98.6%), above the 90% gate.
+The coverage profile, exact check commands/output, all source/input identities,
+negative variants, paired profiles and corrections are archived alongside the
+accepted phase. The unrelated staged Roaring evaluation is preserved separately.

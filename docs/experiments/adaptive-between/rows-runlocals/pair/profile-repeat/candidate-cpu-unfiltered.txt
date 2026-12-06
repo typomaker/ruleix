@@ -1,0 +1,38 @@
+File: candidate.test
+Type: cpu
+Time: 2026-12-06 17:35:58 MSK
+Duration: 3.18s, Total samples = 2.91s (91.46%)
+Showing nodes accounting for 2.88s, 98.97% of 2.91s total
+Dropped 6 nodes (cum <= 0.01s)
+Showing top 30 nodes out of 34
+      flat  flat%   sum%        cum   cum%
+     1.18s 40.55% 40.55%      1.22s 41.92%  github.com/typomaker/ruleix_test.adaptivePrefixCompare
+     0.69s 23.71% 64.26%      2.07s 71.13%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.[32]uint64]).applyRowBatchMasks
+     0.25s  8.59% 72.85%      0.25s  8.59%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.10s  3.44% 76.29%      2.79s 95.88%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchGroup
+     0.10s  3.44% 79.73%      0.60s 20.62%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).applyBatchMasks
+     0.10s  3.44% 83.16%      0.10s  3.44%  github.com/typomaker/ruleix_test.adaptivePrefixSchema.func3
+     0.07s  2.41% 85.57%      0.07s  2.41%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.05s  1.72% 87.29%      0.05s  1.72%  github.com/typomaker/ruleix_test.adaptivePrefixSchema.func1
+     0.04s  1.37% 88.66%      0.42s 14.43%  github.com/typomaker/ruleix.batchEqualityMask
+     0.04s  1.37% 90.03%      0.04s  1.37%  runtime.mapaccess2_fast64
+     0.03s  1.03% 91.07%      0.03s  1.03%  cmp.Compare[go.shape.uint64] (inline)
+     0.03s  1.03% 92.10%      0.08s  2.75%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).batchPostings
+     0.03s  1.03% 93.13%      0.38s 13.06%  github.com/typomaker/ruleix.(*equalitySet).contains
+     0.02s  0.69% 93.81%      0.38s 13.06%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.02s  0.69% 94.50%      0.27s  9.28%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).contains
+     0.02s  0.69% 95.19%      0.09s  3.09%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getContainer (inline)
+     0.02s  0.69% 95.88%      0.02s  0.69%  github.com/typomaker/ruleix.Include[go.shape.[4]int,go.shape.int].func1
+     0.02s  0.69% 96.56%      0.02s  0.69%  github.com/typomaker/ruleix_test.adaptivePrefixSchema.func4
+     0.02s  0.69% 97.25%      0.02s  0.69%  runtime.(*itabTableType).find
+     0.01s  0.34% 97.59%      2.90s 99.66%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk
+     0.01s  0.34% 97.94%      0.05s  1.72%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+     0.01s  0.34% 98.28%      0.06s  2.06%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.[32]uint64]).batchBoundaryKey.func2 (inline)
+     0.01s  0.34% 98.63%      2.69s 92.44%  github.com/typomaker/ruleix.batchTypedAdaptiveGroups[go.shape.[4]int]
+     0.01s  0.34% 98.97%      2.91s   100%  github.com/typomaker/ruleix_test.BenchmarkAdaptivePrefixWide
+         0     0% 98.97%      2.90s 99.66%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).Search (inline)
+         0     0% 98.97%      2.90s 99.66%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatch
+         0     0% 98.97%      0.02s  0.69%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).equalityKey (inline)
+         0     0% 98.97%      0.06s  2.06%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.[32]uint64]).batchBoundaryKey
+         0     0% 98.97%      0.05s  1.72%  github.com/typomaker/ruleix.getOptional[go.shape.[4]int,go.shape.int] (inline)
+         0     0% 98.97%      0.02s  0.69%  runtime.assertE2I2

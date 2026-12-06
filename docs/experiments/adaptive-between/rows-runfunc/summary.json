@@ -1,0 +1,5 @@
+{
+  "commit": "perf: adapt sparse Between rows without repeating query work",
+  "performance": "final adaptive masks: cumulative Fresh mixed -5.52%, incremental long confirmation -3.99%; zero warm allocations and neutral Build/retained heap.",
+  "decision": "Accept sparse two-ID singleton checks with one-read typed lookahead and complete shared masks for repeated values. Preserve wide boundary-class reuse: larger thresholds and the partial-known cache have measured comparator-work regressions. Use one routing word and the bounded union proof; do not classify all rows in another pass. Final full/cumulative controls have no reproduced search regressions, and changed executable-line coverage is 98.6%."
+}

@@ -9,8 +9,11 @@ func batchTypedTinyMasks[T any](
 ) {
 	for pass := range 2 {
 		for child, rule := range root.children {
+			if child == anchor {
+				continue
+			}
 			_, cheap := rule.(candidateMaskSource[T])
-			if child == anchor || cheap != (pass == 0) {
+			if cheap != (pass == 0) {
 				continue
 			}
 			if cheap {

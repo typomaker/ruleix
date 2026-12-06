@@ -22,8 +22,10 @@ func adaptiveSmallSchema() ruleix.Rule[[4]int] {
 // unresolved. Both allocate zero. See docs/adaptive-between.md.
 //
 //nolint:gocognit // Keep the condition-size control and query-diversity matrix in one benchmark.
+// Latest row checkpoint, same M1/Go/P1/GOGC100, six 100000-call pairs:
+// two-ID boundary control -1.13%; see docs/adaptive-between.md for full controls.
 func BenchmarkAdaptiveSmall(b *testing.B) {
-	for _, survivors := range []int{2, 8} {
+	for _, survivors := range []int{2, 4, 8} {
 		for _, mode := range []string{"repeat", "varied", "boundary-equal"} {
 			b.Run(fmt.Sprintf("Remain%d/%s", survivors, mode), func(b *testing.B) {
 				rows := make([][4]int, 1024)

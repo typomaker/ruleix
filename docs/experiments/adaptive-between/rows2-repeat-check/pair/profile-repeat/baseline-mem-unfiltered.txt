@@ -1,0 +1,19 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-06 17:01:38 MSK
+Showing nodes accounting for 3, 100% of 3 total
+      flat  flat%   sum%        cum   cum%
+         2 66.67% 66.67%          2 66.67%  compress/flate.(*fastGen).addBlock
+         1 33.33%   100%          1 33.33%  runtime/pprof.StartCPUProfile
+         0     0%   100%          2 66.67%  compress/flate.(*Writer).Close (inline)
+         0     0%   100%          2 66.67%  compress/flate.(*compressor).close
+         0     0%   100%          2 66.67%  compress/flate.(*compressor).deflateFast
+         0     0%   100%          2 66.67%  compress/flate.(*fastEncL1).encode
+         0     0%   100%          2 66.67%  compress/gzip.(*Writer).Close
+         0     0%   100%          1 33.33%  main.main
+         0     0%   100%          1 33.33%  runtime.main
+         0     0%   100%          2 66.67%  runtime/pprof.(*profileBuilder).build
+         0     0%   100%          2 66.67%  runtime/pprof.profileWriter
+         0     0%   100%          1 33.33%  testing.(*M).Run
+         0     0%   100%          1 33.33%  testing.(*M).before
+         0     0%   100%          1 33.33%  testing/internal/testdeps.TestDeps.StartCPUProfile

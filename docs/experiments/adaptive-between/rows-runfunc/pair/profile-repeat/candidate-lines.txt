@@ -1,0 +1,70 @@
+Total: 2.92s
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).applyBatchMasks in /private/tmp/ruleix-adaptive-between/rows-runfunc/pair/candidate-src/batch_typed.go
+      80ms      540ms (flat, cum) 18.49% of Total
+         .          .     45:func (r *eqRule[T, V, K]) applyBatchMasks(
+         .          .     46:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .     47:) {
+      10ms       10ms     48:   var postings [batchWidth]*equalitySet
+         .          .     49:   var results [batchWidth]uint64
+         .          .     50:   if work != nil {
+         .          .     51:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     52:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(postings)+unsafe.Sizeof(results)))
+         .          .     53:   }
+         .          .     54:   count := 0
+         .          .     55:   var wildcard uint64
+         .          .     56:   for slot, id := range ids {
+         .       10ms     57:       if r.wildcard.Contains(id) {
+         .          .     58:           wildcard |= uint64(1) << slot
+         .          .     59:       }
+         .          .     60:   }
+      20ms       20ms     61:   for i, row := range rows {
+         .          .     62:       if masks[i] == 0 {
+         .          .     63:           continue
+         .          .     64:       }
+         .          .     65:       var posting *equalitySet
+      10ms       20ms     66:       if value, present := r.get(values[row]); present {
+         .      100ms     67:           posting = r.values.get(r.equalityKey(value))
+         .          .     68:       }
+         .          .     69:       class := count - 1
+      20ms       20ms     70:       for ; class >= 0; class-- {
+      10ms       10ms     71:           if postings[class] == posting {
+         .          .     72:               break
+         .          .     73:           }
+         .          .     74:       }
+      10ms       10ms     75:       if class < 0 {
+         .          .     76:           class = count
+         .          .     77:           count++
+         .          .     78:           postings[class] = posting
+         .      340ms     79:           results[class] = batchEqualityMask(posting, ids, wildcard)
+         .          .     80:           if work != nil {
+         .          .     81:               work.maskEvaluations++
+         .          .     82:           }
+         .          .     83:       }
+         .          .     84:       masks[i] &= results[class]
+ROUTINE ======================== github.com/typomaker/ruleix.batchTypedAdaptiveGroups[go.shape.[4]int] in /private/tmp/ruleix-adaptive-between/rows-runfunc/pair/candidate-src/batch_adaptive_group.go
+      10ms      2.78s (flat, cum) 95.21% of Total
+         .          .     17:func batchTypedAdaptiveGroups[T any](
+         .          .     18:   root *allRule[T], values []T, rows []int, ids []uint32, masks []uint64, anchor int, work *batchWork,
+         .          .     19:) {
+         .          .     20:   active := batchAdaptiveWide
+         .          .     21:   remaining := len(root.children) - 1
+         .          .     22:   for pass := range 2 {
+         .          .     23:       for child, rule := range root.children {
+         .          .     24:           if child == anchor {
+         .          .     25:               continue
+         .          .     26:           }
+      10ms       10ms     27:           _, cheap := rule.(candidateMaskSource[T])
+         .          .     28:           if cheap != (pass == 0) {
+         .          .     29:               continue
+         .          .     30:           }
+         .          .     31:           if !cheap && active < batchAdaptiveRows {
+         .          .     32:               rule.(unionBatchMaskOperand[T]).applyUnionBatchMasks(values, rows, ids, masks, active, work)
+         .          .     33:           } else if !cheap && active == batchAdaptiveRows {
+         .      2.23s     34:               rule.(tinyBatchMaskOperand[T]).applyRowBatchMasks(values, rows, ids, masks, work)
+         .          .     35:           } else {
+         .      540ms     36:               rule.(batchMaskOperand[T]).applyBatchMasks(values, rows, ids, masks, work)
+         .          .     37:           }
+         .          .     38:           // No later operand needs another union or alive scan.
+         .          .     39:           remaining--
+         .          .     40:           if remaining == 0 {
+         .          .     41:               return

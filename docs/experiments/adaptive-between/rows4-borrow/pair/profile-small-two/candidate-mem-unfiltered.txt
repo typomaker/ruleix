@@ -1,0 +1,18 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-06 16:20:43 MSK
+Showing nodes accounting for 8192, 100% of 8195 total
+Dropped 14 nodes (cum <= 40)
+      flat  flat%   sum%        cum   cum%
+      8192   100%   100%       8192   100%  github.com/typomaker/ruleix.(*equalitySet).add
+         0     0%   100%       8192   100%  github.com/typomaker/ruleix.(*Builder[go.shape.[4]int,go.shape.int]).Build
+         0     0%   100%       8192   100%  github.com/typomaker/ruleix.(*allRule[go.shape.[4]int]).insert
+         0     0%   100%       8192   100%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).insert
+         0     0%   100%       8192   100%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).add
+         0     0%   100%       8192   100%  github.com/typomaker/ruleix.Zip[go.shape.[4]int,go.shape.int].func1
+         0     0%   100%       8192   100%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[4]int,go.shape.int]
+         0     0%   100%       8192   100%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[4]int,go.shape.int].func1
+         0     0%   100%       8192   100%  github.com/typomaker/ruleix.buildIndex[go.shape.[4]int,go.shape.int]
+         0     0%   100%       8192   100%  github.com/typomaker/ruleix_test.BenchmarkAdaptiveSmall.func1
+         0     0%   100%       8192   100%  testing.(*B).run1.func1
+         0     0%   100%       8192   100%  testing.(*B).runN

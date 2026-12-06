@@ -1,0 +1,20 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-06 17:51:01 MSK
+Showing nodes accounting for 7, 100% of 7 total
+      flat  flat%   sum%        cum   cum%
+         4 57.14% 57.14%          4 57.14%  compress/flate.newFastEnc (inline)
+         2 28.57% 85.71%          6 85.71%  compress/flate.NewWriter (inline)
+         1 14.29%   100%          1 14.29%  runtime/pprof.StartCPUProfile
+         0     0%   100%          4 57.14%  compress/flate.(*compressor).init
+         0     0%   100%          6 85.71%  compress/gzip.(*Writer).Write
+         0     0%   100%          1 14.29%  main.main
+         0     0%   100%          1 14.29%  runtime.main
+         0     0%   100%          6 85.71%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0%   100%          6 85.71%  runtime/pprof.(*profileBuilder).build
+         0     0%   100%          6 85.71%  runtime/pprof.(*profileBuilder).emitLocation
+         0     0%   100%          6 85.71%  runtime/pprof.(*profileBuilder).flush
+         0     0%   100%          6 85.71%  runtime/pprof.profileWriter
+         0     0%   100%          1 14.29%  testing.(*M).Run
+         0     0%   100%          1 14.29%  testing.(*M).before
+         0     0%   100%          1 14.29%  testing/internal/testdeps.TestDeps.StartCPUProfile

@@ -1,0 +1,25 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-06 16:40:54 MSK
+Duration: 2.32s, Total samples = 2.16s (93.14%)
+Showing nodes accounting for 2.14s, 99.07% of 2.16s total
+Dropped 7 nodes (cum <= 0.01s)
+      flat  flat%   sum%        cum   cum%
+     1.23s 56.94% 56.94%      1.26s 58.33%  github.com/typomaker/ruleix_test.adaptivePrefixCompare
+     0.27s 12.50% 69.44%      2.04s 94.44%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.[32]uint64]).applyBatchMasks
+     0.23s 10.65% 80.09%      0.71s 32.87%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.[32]uint64]).batchBoundaryKey.func1 (inline)
+     0.15s  6.94% 87.04%      0.81s 37.50%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.[32]uint64]).batchBoundaryKey.func2 (inline)
+     0.07s  3.24% 90.28%      1.63s 75.46%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.[32]uint64]).batchBoundaryKey
+     0.05s  2.31% 92.59%      2.14s 99.07%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchGroup
+     0.04s  1.85% 94.44%      1.56s 72.22%  sort.Search (inline)
+     0.03s  1.39% 95.83%      0.03s  1.39%  cmp.Compare[go.shape.uint64] (inline)
+     0.02s  0.93% 96.76%      2.16s   100%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk
+     0.02s  0.93% 97.69%      0.02s  0.93%  github.com/typomaker/ruleix_test.adaptivePrefixSchema.func2
+     0.02s  0.93% 98.61%      0.02s  0.93%  github.com/typomaker/ruleix_test.adaptivePrefixSchema.func4
+     0.01s  0.46% 99.07%      0.05s  2.31%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).applyBatchMasks
+         0     0% 99.07%      2.16s   100%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).Search (inline)
+         0     0% 99.07%      2.16s   100%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatch
+         0     0% 99.07%      2.09s 96.76%  github.com/typomaker/ruleix.batchTypedAdaptiveGroups[go.shape.[4]int]
+         0     0% 99.07%      2.16s   100%  github.com/typomaker/ruleix_test.BenchmarkAdaptivePrefix.func1
+         0     0% 99.07%      2.16s   100%  testing.(*B).launch
+         0     0% 99.07%      2.16s   100%  testing.(*B).runN

@@ -1,0 +1,106 @@
+Total: 4.63s
+ROUTINE ======================== github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.[32]uint64]).applyRowBatchMasks in /private/tmp/ruleix-adaptive-between/rows-pipeline/pair/candidate-src/batch_between_rows.go
+     2.45s      3.87s (flat, cum) 83.59% of Total
+         .          .     14:func (r *smallBetweenRule[T, V]) applyRowBatchMasks(
+         .          .     15:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .     16:) {
+         .          .     17:   var pairs [batchCandidateLimit]uint16
+         .          .     18:   var fromWild, untilWild uint64
+      10ms       10ms     19:   for slot, id := range ids {
+         .          .     20:       if uint64(id) < uint64(len(r.bounds.keys)) {
+         .          .     21:           pairs[slot] = r.bounds.values[r.bounds.keys[id]]
+         .          .     22:       }
+         .       10ms     23:       if r.from.wildcard.Contains(id) {
+         .          .     24:           fromWild |= uint64(1) << slot
+         .          .     25:       }
+         .          .     26:       if r.until.wildcard.Contains(id) {
+         .          .     27:           untilWild |= uint64(1) << slot
+         .          .     28:       }
+         .          .     29:   }
+      10ms       10ms     30:   var keys [batchWidth]uint32
+      10ms       10ms     31:   var results [batchWidth]uint64
+         .          .     32:   var from, until [2]V
+         .          .     33:   var hasFrom, hasUntil [2]bool
+         .          .     34:   if work != nil {
+         .          .     35:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     36:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(pairs)+unsafe.Sizeof(keys)+unsafe.Sizeof(results)+
+         .          .     37:               unsafe.Sizeof(from)+unsafe.Sizeof(until)+unsafe.Sizeof(hasFrom)+unsafe.Sizeof(hasUntil)))
+         .          .     38:   }
+         .          .     39:   count, slot, currentAt := 0, 0, 0
+         .          .     40:   var currentMask uint64
+         .          .     41:   haveCurrent := false
+         .          .     42:   for cursor := 0; cursor <= len(rows); cursor++ {
+         .          .     43:       end := cursor == len(rows)
+         .          .     44:       nextSlot := (slot + 1) & 1
+         .          .     45:       nextReady := false
+         .          .     46:       var nextMask uint64
+         .          .     47:       if !end {
+         .          .     48:           nextMask = masks[cursor]
+         .          .     49:           if nextMask == 0 {
+         .          .     50:               continue
+         .          .     51:           }
+         .          .     52:           value := values[rows[cursor]]
+      10ms       10ms     53:           from[nextSlot], hasFrom[nextSlot] = r.from.get(value)
+      10ms       20ms     54:           until[nextSlot], hasUntil[nextSlot] = r.until.get(value)
+         .          .     55:           // Missing endpoints require stored wildcards. Constant or empty
+         .          .     56:           // rows finish here and form a barrier between raw-query runs.
+         .          .     57:           if !hasFrom[nextSlot] {
+         .          .     58:               nextMask &= fromWild
+         .          .     59:           }
+         .          .     60:           if !hasUntil[nextSlot] {
+         .          .     61:               nextMask &= untilWild
+         .          .     62:           }
+         .          .     63:           if nextMask == 0 || (!hasFrom[nextSlot] && !hasUntil[nextSlot]) {
+         .          .     64:               masks[cursor] = nextMask
+         .          .     65:           } else {
+         .          .     66:               nextReady = true
+         .          .     67:           }
+         .          .     68:       }
+         .          .     69:       if !haveCurrent {
+         .          .     70:           if end {
+         .          .     71:               return
+         .          .     72:           }
+         .          .     73:           if nextReady {
+         .          .     74:               haveCurrent = true
+         .          .     75:               slot, currentAt, currentMask = nextSlot, cursor, nextMask
+         .          .     76:           }
+         .          .     77:           continue
+         .          .     78:       }
+         .          .     79:       currentSlot := slot & 1
+         .          .     80:       sameNext := nextReady && hasFrom[nextSlot] == hasFrom[currentSlot] && hasUntil[nextSlot] == hasUntil[currentSlot] &&
+         .       10ms     81:           (!hasFrom[nextSlot] || r.from.compare(from[nextSlot], from[currentSlot]) == 0) &&
+         .          .     82:           (!hasUntil[nextSlot] || r.until.compare(until[nextSlot], until[currentSlot]) == 0)
+         .          .     83:       var result uint64
+         .          .     84:       if sameNext || bits.OnesCount64(currentMask) > batchAdaptiveGroupLimit {
+         .       50ms     85:           key := r.batchBoundaryKey(from[currentSlot], until[currentSlot], hasFrom[currentSlot], hasUntil[currentSlot])
+         .          .     86:           result = batchSharedBoundMask(pairs[:len(ids)], key, fromWild, untilWild, keys[:], results[:], &count, work)
+         .          .     87:       } else {
+         .          .     88:           result = r.rowBoundMask(pairs[:len(ids)], currentMask, fromWild, untilWild,
+         .          .     89:               &from[currentSlot], &until[currentSlot], hasFrom[currentSlot], hasUntil[currentSlot])
+         .          .     90:           if work != nil {
+         .          .     91:               work.maskEvaluations++
+         .          .     92:           }
+         .          .     93:       }
+         .          .     94:       masks[currentAt] = currentMask & result
+         .          .     95:       if sameNext {
+         .          .     96:           // The lookahead is already captured. Consume equal values against
+         .          .     97:           // this complete mask; no row repeats getters or boundary searches.
+         .          .     98:           masks[cursor] = nextMask & result
+         .          .     99:           haveCurrent = false
+         .          .    100:           for cursor++; cursor < len(rows); cursor++ {
+      10ms       10ms    101:               active := masks[cursor]
+         .          .    102:               if active == 0 {
+         .          .    103:                   continue
+         .          .    104:               }
+         .          .    105:               value := values[rows[cursor]]
+     260ms      310ms    106:               from[nextSlot], hasFrom[nextSlot] = r.from.get(value)
+     1.01s      1.08s    107:               until[nextSlot], hasUntil[nextSlot] = r.until.get(value)
+      20ms       20ms    108:               same := hasFrom[nextSlot] == hasFrom[currentSlot] && hasUntil[nextSlot] == hasUntil[currentSlot] &&
+     900ms      1.42s    109:                   (!hasFrom[nextSlot] || r.from.compare(from[nextSlot], from[currentSlot]) == 0) &&
+     190ms      890ms    110:                   (!hasUntil[nextSlot] || r.until.compare(until[nextSlot], until[currentSlot]) == 0)
+      10ms       10ms    111:               if same {
+         .          .    112:                   masks[cursor] = active & result
+         .          .    113:                   continue
+         .          .    114:               }
+         .          .    115:               if !hasFrom[nextSlot] {
+         .          .    116:                   active &= fromWild

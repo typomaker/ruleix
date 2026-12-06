@@ -1,0 +1,480 @@
+  batch_typed.go:21 0x1003251dc     eb1401df        CMP R20, R14
+  batch_typed.go:21 0x1003251e0     54fffb20        BEQ -39(PC)
+  batch_typed.go:20 0x1003251e4     f10002bf        CMP $0, R21
+  batch_typed.go:20 0x1003251e8     9a9f07f5        CSET NE, R21
+  batch_typed.go:21 0x1003251ec     f100021f        CMP $0, R16
+  batch_typed.go:21 0x1003251f0     9a9f17f8        CSET EQ, R24
+  batch_typed.go:21 0x1003251f4     ca1802b5        EOR R24, R21, R21
+  batch_typed.go:21 0x1003251f8     3707fa75        TBNZ $0, R21, -45(PC)
+  batch_typed.go:25 0x1003251fc     b4000357        CBZ R23, 26(PC)
+  batch_typed.go:25 0x100325200     f94006e1        MOVD 8(R23), R1
+  batch_typed.go:25 0x100325204     f9401000        MOVD 32(R0), R0
+  batch_typed.go:25 0x100325208     97f3c5c6        CALL runtime.assertE2I2(SB)
+  batch_typed.go:19 0x10032520c     f94063e1        MOVD 192(RSP), R1
+  batch_typed.go:29 0x100325210     f94067e2        MOVD 200(RSP), R2
+  batch_typed.go:29 0x100325214     f9406be3        MOVD 208(RSP), R3
+  batch_typed.go:29 0x100325218     f9406fe4        MOVD 216(RSP), R4
+  batch_typed.go:29 0x10032521c     f94073e5        MOVD 224(RSP), R5
+  batch_typed.go:29 0x100325220     f94077e6        MOVD 232(RSP), R6
+  batch_typed.go:29 0x100325224     f9407be7        MOVD 240(RSP), R7
+  batch_typed.go:29 0x100325228     f9407fe8        MOVD 248(RSP), R8
+  batch_typed.go:29 0x10032522c     f94083e9        MOVD 256(RSP), R9
+  batch_typed.go:29 0x100325230     f94087ea        MOVD 264(RSP), R10
+  batch_typed.go:29 0x100325234     f9408beb        MOVD 272(RSP), R11
+  batch_typed.go:29 0x100325238     f9408fec        MOVD 280(RSP), R12
+  batch_typed.go:29 0x10032523c     f94093ed        MOVD 288(RSP), R13
+  batch_typed.go:21 0x100325240     f94097ee        MOVD 296(RSP), R14
+  batch_typed.go:29 0x100325244     f9409bef        MOVD 304(RSP), R15
+  batch_typed.go:18 0x100325248     f94043f0        MOVD 128(RSP), R16
+  batch_typed.go:19 0x10032524c     f94053f1        MOVD 160(RSP), R17
+  batch_typed.go:19 0x100325250     f9404bf3        MOVD 144(RSP), R19
+  batch_typed.go:19 0x100325254     f94047f4        MOVD 136(RSP), R20
+  batch_typed.go:29 0x100325258     f9404ff6        MOVD 152(RSP), R22
+  batch_typed.go:25 0x10032525c     aa0003f7        MOVD R0, R23
+  batch_typed.go:20 0x100325260     f9405fe0        MOVD 184(RSP), R0
+  batch_typed.go:26 0x100325264     b4000797        CBZ R23, 60(PC)
+  batch_typed.go:29 0x100325268     f9400eee        MOVD 24(R23), R14
+  batch_typed.go:29 0x10032526c     aa1603e0        MOVD R22, R0
+  batch_typed.go:29 0x100325270     aa0203e1        MOVD R2, R1
+  batch_typed.go:29 0x100325274     aa0303e2        MOVD R3, R2
+  batch_typed.go:29 0x100325278     aa0403e3        MOVD R4, R3
+  batch_typed.go:29 0x10032527c     aa0503e4        MOVD R5, R4
+  batch_typed.go:29 0x100325280     aa0603e5        MOVD R6, R5
+  batch_typed.go:29 0x100325284     aa0703e6        MOVD R7, R6
+  batch_typed.go:29 0x100325288     aa0803e7        MOVD R8, R7
+  batch_typed.go:29 0x10032528c     aa0903e8        MOVD R9, R8
+  batch_typed.go:29 0x100325290     aa0a03e9        MOVD R10, R9
+  batch_typed.go:29 0x100325294     aa0b03ea        MOVD R11, R10
+  batch_typed.go:29 0x100325298     aa0c03eb        MOVD R12, R11
+  batch_typed.go:29 0x10032529c     aa0d03ec        MOVD R13, R12
+  batch_typed.go:29 0x1003252a0     aa0f03ed        MOVD R15, R13
+  batch_typed.go:29 0x1003252a4     d63f01c0        CALL (R14)
+  batch_typed.go:31 0x1003252a8     aa1f03ee        MOVD ZR, R14
+  batch_typed.go:31 0x1003252ac     aa1f03ef        MOVD ZR, R15
+  batch_typed.go:31 0x1003252b0     f9408feb        MOVD 280(RSP), R11
+  batch_typed.go:31 0x1003252b4     f9408bea        MOVD 272(RSP), R10
+  batch_typed.go:31 0x1003252b8     14000002        JMP 2(PC)
+  batch_typed.go:31 0x1003252bc     910005ce        ADD $1, R14, R14
+  batch_typed.go:31 0x1003252c0     eb0e017f        CMP R14, R11
+  batch_typed.go:31 0x1003252c4     5400010d        BLE 8(PC)
+  batch_typed.go:31 0x1003252c8     f86e7950        MOVD (R10)(R14<<3), R16
+  batch_typed.go:32 0x1003252cc     3600006f        TBZ $0, R15, 3(PC)
+  batch_typed.go:32 0x1003252d0     b24003ef        ORR $1, ZR, R15
+  batch_typed.go:32 0x1003252d4     17fffffa        JMP -6(PC)
+  batch_typed.go:32 0x1003252d8     f100021f        CMP $0, R16
+  batch_typed.go:32 0x1003252dc     9a9f07ef        CSET NE, R15
+  batch_typed.go:32 0x1003252e0     17fffff7        JMP -9(PC)
+  batch_typed.go:34 0x1003252e4     3600032f        TBZ $0, R15, 25(PC)
+  batch_typed.go:20 0x1003252e8     f9405fe0        MOVD 184(RSP), R0
+  batch_typed.go:19 0x1003252ec     f94063e1        MOVD 192(RSP), R1
+  batch_typed.go:29 0x1003252f0     f94067e2        MOVD 200(RSP), R2
+  batch_typed.go:29 0x1003252f4     f9406be3        MOVD 208(RSP), R3
+  batch_typed.go:29 0x1003252f8     f9406fe4        MOVD 216(RSP), R4
+  batch_typed.go:29 0x1003252fc     f94073e5        MOVD 224(RSP), R5
+  batch_typed.go:29 0x100325300     f94077e6        MOVD 232(RSP), R6
+  batch_typed.go:29 0x100325304     f9407be7        MOVD 240(RSP), R7
+  batch_typed.go:29 0x100325308     f9407fe8        MOVD 248(RSP), R8
+  batch_typed.go:29 0x10032530c     f94083e9        MOVD 256(RSP), R9
+  batch_typed.go:29 0x100325310     f94087ea        MOVD 264(RSP), R10
+  batch_typed.go:29 0x100325314     f9408beb        MOVD 272(RSP), R11
+  batch_typed.go:29 0x100325318     f9408fec        MOVD 280(RSP), R12
+  batch_typed.go:29 0x10032531c     f94093ed        MOVD 288(RSP), R13
+  batch_typed.go:21 0x100325320     f94097ee        MOVD 296(RSP), R14
+  batch_typed.go:29 0x100325324     f9409bef        MOVD 304(RSP), R15
+  batch_typed.go:18 0x100325328     f94043f0        MOVD 128(RSP), R16
+  batch_typed.go:19 0x10032532c     f94053f1        MOVD 160(RSP), R17
+  batch_typed.go:19 0x100325330     f9404bf3        MOVD 144(RSP), R19
+  batch_typed.go:19 0x100325334     f94047f4        MOVD 136(RSP), R20
+  batch_typed.go:34 0x100325338     17ffff83        JMP -125(PC)
+  batch_typed.go:39 0x10032533c     f85f83fd        MOVD -8(RSP), R29
+  batch_typed.go:39 0x100325340     f84b07fe        MOVD.P 176(RSP), R30
+  batch_typed.go:39 0x100325344     d65f03c0        RET
+  batch_typed.go:35 0x100325348     f85f83fd        MOVD -8(RSP), R29
+  batch_typed.go:35 0x10032534c     f84b07fe        MOVD.P 176(RSP), R30
+  batch_typed.go:35 0x100325350     d65f03c0        RET
+  batch_typed.go:27 0x100325354     f0003060        ADRP 6352896(PC), R0
+  batch_typed.go:27 0x100325358     913ea000        ADD $4008, R0, R0
+  batch_typed.go:27 0x10032535c     f0002b21        ADRP 5664768(PC), R1
+  batch_typed.go:27 0x100325360     9119c021        ADD $1648, R1, R1
+  batch_typed.go:27 0x100325364     97f56d6b        CALL runtime.gopanic(SB)
+  batch_typed.go:27 0x100325368     d503201f        NOOP
+  batch_typed.go:12 0x10032536c     a90087e0        STP (R0, R1), 8(RSP)
+  batch_typed.go:12 0x100325370     a9018fe2        STP (R2, R3), 24(RSP)
+  batch_typed.go:12 0x100325374     a90297e4        STP (R4, R5), 40(RSP)
+  batch_typed.go:12 0x100325378     a9039fe6        STP (R6, R7), 56(RSP)
+  batch_typed.go:12 0x10032537c     a904a7e8        STP (R8, R9), 72(RSP)
+  batch_typed.go:12 0x100325380     a905afea        STP (R10, R11), 88(RSP)
+  batch_typed.go:12 0x100325384     a906b7ec        STP (R12, R13), 104(RSP)
+  batch_typed.go:12 0x100325388     a907bfee        STP (R14, R15), 120(RSP)
+  batch_typed.go:12 0x10032538c     aa1e03e3        MOVD R30, R3
+  batch_typed.go:12 0x100325390     97f581f4        CALL runtime.morestack_noctxt.abi0(SB)
+  batch_typed.go:12 0x100325394     a94087e0        LDP 8(RSP), (R0, R1)
+  batch_typed.go:12 0x100325398     a9418fe2        LDP 24(RSP), (R2, R3)
+  batch_typed.go:12 0x10032539c     a94297e4        LDP 40(RSP), (R4, R5)
+  batch_typed.go:12 0x1003253a0     a9439fe6        LDP 56(RSP), (R6, R7)
+  batch_typed.go:12 0x1003253a4     a944a7e8        LDP 72(RSP), (R8, R9)
+  batch_typed.go:12 0x1003253a8     a945afea        LDP 88(RSP), (R10, R11)
+  batch_typed.go:12 0x1003253ac     a946b7ec        LDP 104(RSP), (R12, R13)
+  batch_typed.go:12 0x1003253b0     a947bfee        LDP 120(RSP), (R14, R15)
+  batch_typed.go:12 0x1003253b4     17ffff43        JMP github.com/typomaker/ruleix.batchTypedMasks[go.shape.[4]int](SB)
+  batch_typed.go:12 0x1003253b8     00000000        ?
+  batch_typed.go:12 0x1003253bc     00000000        ?
+
+TEXT github.com/typomaker/ruleix.batchTypedAdaptiveGroups[go.shape.[4]int](SB) /private/tmp/ruleix-adaptive-between/rows-runfunc/pair/candidate-src/batch_adaptive_group.go
+  batch_adaptive_group.go:17    0x1003253c0     f9400b90        MOVD 16(R28), R16
+  batch_adaptive_group.go:17    0x1003253c4     d10143f1        SUB $80, RSP, R17
+  batch_adaptive_group.go:17    0x1003253c8     eb10023f        CMP R16, R17
+  batch_adaptive_group.go:17    0x1003253cc     54001c29        BLS 225(PC)
+  batch_adaptive_group.go:17    0x1003253d0     f8130ffe        MOVD.W R30, -208(RSP)
+  batch_adaptive_group.go:17    0x1003253d4     f81f83fd        MOVD R29, -8(RSP)
+  batch_adaptive_group.go:17    0x1003253d8     d10023fd        SUB $8, RSP, R29
+  batch_adaptive_group.go:22    0x1003253dc     f9006fe0        MOVD R0, 216(RSP)
+  batch_adaptive_group.go:22    0x1003253e0     f90073e1        MOVD R1, 224(RSP)
+  batch_adaptive_group.go:22    0x1003253e4     f900a7ee        MOVD R14, 328(RSP)
+  batch_adaptive_group.go:22    0x1003253e8     f900abef        MOVD R15, 336(RSP)
+  batch_adaptive_group.go:22    0x1003253ec     f9008be7        MOVD R7, 272(RSP)
+  batch_adaptive_group.go:22    0x1003253f0     f90083e5        MOVD R5, 256(RSP)
+  batch_adaptive_group.go:22    0x1003253f4     f9007be3        MOVD R3, 240(RSP)
+  batch_adaptive_group.go:22    0x1003253f8     f90077e2        MOVD R2, 232(RSP)
+  batch_adaptive_group.go:22    0x1003253fc     f9009fec        MOVD R12, 312(RSP)
+  batch_adaptive_group.go:22    0x100325400     f900a3ed        MOVD R13, 320(RSP)
+  batch_adaptive_group.go:22    0x100325404     f9007fe4        MOVD R4, 248(RSP)
+  batch_adaptive_group.go:22    0x100325408     f90097ea        MOVD R10, 296(RSP)
+  batch_adaptive_group.go:22    0x10032540c     f9008fe8        MOVD R8, 280(RSP)
+  batch_adaptive_group.go:22    0x100325410     f90093e9        MOVD R9, 288(RSP)
+  batch_adaptive_group.go:22    0x100325414     f9009beb        MOVD R11, 304(RSP)
+  batch_adaptive_group.go:22    0x100325418     f90087e6        MOVD R6, 264(RSP)
+  batch_adaptive_group.go:21    0x10032541c     f9400430        MOVD 8(R1), R16
+  batch_adaptive_group.go:21    0x100325420     d1000610        SUB $1, R16, R16
+  batch_adaptive_group.go:22    0x100325424     92800011        MOVD $-1, R17
+  batch_adaptive_group.go:22    0x100325428     aa1f03f3        MOVD ZR, R19
+  batch_adaptive_group.go:22    0x10032542c     14000002        JMP 2(PC)
+  batch_adaptive_group.go:22    0x100325430     91000673        ADD $1, R19, R19
+  batch_adaptive_group.go:22    0x100325434     f1000a7f        CMP $2, R19
+  batch_adaptive_group.go:22    0x100325438     540016ca        BGE 182(PC)
+  batch_adaptive_group.go:22    0x10032543c     f9004ff3        MOVD R19, 152(RSP)
+  batch_adaptive_group.go:23    0x100325440     a9405434        LDP (R1), (R20, R21)
+  batch_adaptive_group.go:23    0x100325444     f9005bf5        MOVD R21, 176(RSP)
+  batch_adaptive_group.go:23    0x100325448     aa1f03f6        MOVD ZR, R22
+  batch_adaptive_group.go:23    0x10032544c     14000003        JMP 3(PC)
+  batch_adaptive_group.go:23    0x100325450     91004294        ADD $16, R20, R20
+  batch_adaptive_group.go:23    0x100325454     910006d6        ADD $1, R22, R22
+  batch_adaptive_group.go:23    0x100325458     eb1502df        CMP R21, R22
+  batch_adaptive_group.go:23    0x10032545c     54fffeaa        BGE -11(PC)
+  batch_adaptive_group.go:23    0x100325460     a9406297        LDP (R20), (R23, R24)
+  batch_adaptive_group.go:24    0x100325464     eb1601df        CMP R22, R14
+  batch_adaptive_group.go:24    0x100325468     54ffff40        BEQ -6(PC)
+  batch_adaptive_group.go:23    0x10032546c     f90053f6        MOVD R22, 160(RSP)
+  batch_adaptive_group.go:23    0x100325470     f90063f4        MOVD R20, 192(RSP)
+  batch_adaptive_group.go:23    0x100325474     f9005ff8        MOVD R24, 184(RSP)
+  batch_adaptive_group.go:23    0x100325478     f90057f1        MOVD R17, 168(RSP)
+  batch_adaptive_group.go:23    0x10032547c     f9004bf0        MOVD R16, 144(RSP)
+  batch_adaptive_group.go:27    0x100325480     b40003f7        CBZ R23, 31(PC)
+  batch_adaptive_group.go:23    0x100325484     f90047f7        MOVD R23, 136(RSP)
+  batch_adaptive_group.go:27    0x100325488     f94006e1        MOVD 8(R23), R1
+  batch_adaptive_group.go:27    0x10032548c     f9400c00        MOVD 24(R0), R0
+  batch_adaptive_group.go:27    0x100325490     97f3c524        CALL runtime.assertE2I2(SB)
+  batch_adaptive_group.go:23    0x100325494     f94073e1        MOVD 224(RSP), R1
+  batch_adaptive_group.go:36    0x100325498     f94077e2        MOVD 232(RSP), R2
+  batch_adaptive_group.go:36    0x10032549c     f9407be3        MOVD 240(RSP), R3
+  batch_adaptive_group.go:36    0x1003254a0     f9407fe4        MOVD 248(RSP), R4
+  batch_adaptive_group.go:36    0x1003254a4     f94083e5        MOVD 256(RSP), R5
+  batch_adaptive_group.go:36    0x1003254a8     f94087e6        MOVD 264(RSP), R6
+  batch_adaptive_group.go:36    0x1003254ac     f9408be7        MOVD 272(RSP), R7
+  batch_adaptive_group.go:36    0x1003254b0     f9408fe8        MOVD 280(RSP), R8
+  batch_adaptive_group.go:36    0x1003254b4     f94093e9        MOVD 288(RSP), R9
+  batch_adaptive_group.go:36    0x1003254b8     f94097ea        MOVD 296(RSP), R10
+  batch_adaptive_group.go:36    0x1003254bc     f9409beb        MOVD 304(RSP), R11
+  batch_adaptive_group.go:36    0x1003254c0     f9409fec        MOVD 312(RSP), R12
+  batch_adaptive_group.go:36    0x1003254c4     f940a3ed        MOVD 320(RSP), R13
+  batch_adaptive_group.go:24    0x1003254c8     f940a7ee        MOVD 328(RSP), R14
+  batch_adaptive_group.go:36    0x1003254cc     f940abef        MOVD 336(RSP), R15
+  batch_adaptive_group.go:23    0x1003254d0     f9404bf0        MOVD 144(RSP), R16
+  batch_adaptive_group.go:23    0x1003254d4     f94057f1        MOVD 168(RSP), R17
+  batch_adaptive_group.go:28    0x1003254d8     f9404ff3        MOVD 152(RSP), R19
+  batch_adaptive_group.go:23    0x1003254dc     f94063f4        MOVD 192(RSP), R20
+  batch_adaptive_group.go:23    0x1003254e0     f9405bf5        MOVD 176(RSP), R21
+  batch_adaptive_group.go:23    0x1003254e4     f94053f6        MOVD 160(RSP), R22
+  batch_adaptive_group.go:36    0x1003254e8     f9405ff8        MOVD 184(RSP), R24
+  batch_adaptive_group.go:36    0x1003254ec     f94047f9        MOVD 136(RSP), R25
+  batch_adaptive_group.go:27    0x1003254f0     aa0003f7        MOVD R0, R23
+  batch_adaptive_group.go:27    0x1003254f4     f9406fe0        MOVD 216(RSP), R0
+  batch_adaptive_group.go:27    0x1003254f8     14000002        JMP 2(PC)
+  batch_adaptive_group.go:23    0x1003254fc     aa1703f9        MOVD R23, R25
+  batch_adaptive_group.go:27    0x100325500     f10002ff        CMP $0, R23
+  batch_adaptive_group.go:27    0x100325504     9a9f07fa        CSET NE, R26
+  batch_adaptive_group.go:28    0x100325508     f100027f        CMP $0, R19
+  batch_adaptive_group.go:28    0x10032550c     9a9f17fe        CSET EQ, R30
+  batch_adaptive_group.go:28    0x100325510     ca1e035a        EOR R30, R26, R26
+  batch_adaptive_group.go:28    0x100325514     3707f9fa        TBNZ $0, R26, -49(PC)
+  batch_adaptive_group.go:31    0x100325518     b5000697        CBNZ R23, 52(PC)
+  batch_adaptive_group.go:31    0x10032551c     b1000a3f        CMN $2, R17
+  batch_adaptive_group.go:31    0x100325520     54000322        BCS 25(PC)
+  batch_adaptive_group.go:32    0x100325524     f9401017        MOVD 32(R0), R23
+  batch_adaptive_group.go:32    0x100325528     b40010f9        CBZ R25, 135(PC)
+  batch_adaptive_group.go:32    0x10032552c     f9400721        MOVD 8(R25), R1
+  batch_adaptive_group.go:32    0x100325530     aa1703e0        MOVD R23, R0
+  batch_adaptive_group.go:32    0x100325534     97f3c4d7        CALL runtime.assertE2I(SB)
+  batch_adaptive_group.go:32    0x100325538     f9400c02        MOVD 24(R0), R2
+  batch_adaptive_group.go:32    0x10032553c     f9405fe0        MOVD 184(RSP), R0
+  batch_adaptive_group.go:32    0x100325540     f94077e1        MOVD 232(RSP), R1
+  batch_adaptive_group.go:32    0x100325544     f9407fe3        MOVD 248(RSP), R3
+  batch_adaptive_group.go:32    0x100325548     f94083e4        MOVD 256(RSP), R4
+  batch_adaptive_group.go:32    0x10032554c     f94087e5        MOVD 264(RSP), R5
+  batch_adaptive_group.go:32    0x100325550     f9408be6        MOVD 272(RSP), R6
+  batch_adaptive_group.go:32    0x100325554     f9408fe7        MOVD 280(RSP), R7
+  batch_adaptive_group.go:32    0x100325558     f94093e8        MOVD 288(RSP), R8
+  batch_adaptive_group.go:32    0x10032555c     f94097e9        MOVD 296(RSP), R9
+  batch_adaptive_group.go:32    0x100325560     f9409bea        MOVD 304(RSP), R10
+  batch_adaptive_group.go:32    0x100325564     f9409feb        MOVD 312(RSP), R11
+  batch_adaptive_group.go:32    0x100325568     f940a3ec        MOVD 320(RSP), R12
+  batch_adaptive_group.go:32    0x10032556c     f94057ed        MOVD 168(RSP), R13
+  batch_adaptive_group.go:32    0x100325570     f940abee        MOVD 336(RSP), R14
+  batch_adaptive_group.go:32    0x100325574     aa0203ef        MOVD R2, R15
+  batch_adaptive_group.go:32    0x100325578     f9407be2        MOVD 240(RSP), R2
+  batch_adaptive_group.go:32    0x10032557c     d63f01e0        CALL (R15)
+  batch_adaptive_group.go:32    0x100325580     14000030        JMP 48(PC)
+  batch_adaptive_group.go:33    0x100325584     b5000337        CBNZ R23, 25(PC)
+  batch_adaptive_group.go:33    0x100325588     54000301        BNE 24(PC)
+  batch_adaptive_group.go:34    0x10032558c     f9401411        MOVD 40(R0), R17
+  batch_adaptive_group.go:34    0x100325590     b4000d79        CBZ R25, 107(PC)
+  batch_adaptive_group.go:34    0x100325594     f9400721        MOVD 8(R25), R1
+  batch_adaptive_group.go:34    0x100325598     aa1103e0        MOVD R17, R0
+  batch_adaptive_group.go:34    0x10032559c     97f3c4bd        CALL runtime.assertE2I(SB)
+  batch_adaptive_group.go:34    0x1003255a0     f9400c02        MOVD 24(R0), R2
+  batch_adaptive_group.go:34    0x1003255a4     f9405fe0        MOVD 184(RSP), R0
+  batch_adaptive_group.go:34    0x1003255a8     f94077e1        MOVD 232(RSP), R1
+  batch_adaptive_group.go:34    0x1003255ac     f9407fe3        MOVD 248(RSP), R3
+  batch_adaptive_group.go:34    0x1003255b0     f94083e4        MOVD 256(RSP), R4
+  batch_adaptive_group.go:34    0x1003255b4     f94087e5        MOVD 264(RSP), R5
+  batch_adaptive_group.go:34    0x1003255b8     f9408be6        MOVD 272(RSP), R6
+  batch_adaptive_group.go:34    0x1003255bc     f9408fe7        MOVD 280(RSP), R7
+  batch_adaptive_group.go:34    0x1003255c0     f94093e8        MOVD 288(RSP), R8
+  batch_adaptive_group.go:34    0x1003255c4     f94097e9        MOVD 296(RSP), R9
+  batch_adaptive_group.go:34    0x1003255c8     f9409bea        MOVD 304(RSP), R10
+  batch_adaptive_group.go:34    0x1003255cc     f9409feb        MOVD 312(RSP), R11
+  batch_adaptive_group.go:34    0x1003255d0     f940a3ec        MOVD 320(RSP), R12
+  batch_adaptive_group.go:34    0x1003255d4     f940abed        MOVD 336(RSP), R13
+  batch_adaptive_group.go:34    0x1003255d8     aa0203ee        MOVD R2, R14
+  batch_adaptive_group.go:34    0x1003255dc     f9407be2        MOVD 240(RSP), R2
+  batch_adaptive_group.go:34    0x1003255e0     d63f01c0        CALL (R14)
+  batch_adaptive_group.go:34    0x1003255e4     14000017        JMP 23(PC)
+  batch_adaptive_group.go:36    0x1003255e8     f9401811        MOVD 48(R0), R17
+  batch_adaptive_group.go:36    0x1003255ec     b4000a59        CBZ R25, 82(PC)
+  batch_adaptive_group.go:36    0x1003255f0     f9400721        MOVD 8(R25), R1
+  batch_adaptive_group.go:36    0x1003255f4     aa1103e0        MOVD R17, R0
+  batch_adaptive_group.go:36    0x1003255f8     97f3c4a6        CALL runtime.assertE2I(SB)
+  batch_adaptive_group.go:36    0x1003255fc     f9400c02        MOVD 24(R0), R2
+  batch_adaptive_group.go:36    0x100325600     f9405fe0        MOVD 184(RSP), R0
+  batch_adaptive_group.go:36    0x100325604     f94077e1        MOVD 232(RSP), R1
+  batch_adaptive_group.go:36    0x100325608     f9407fe3        MOVD 248(RSP), R3
+  batch_adaptive_group.go:36    0x10032560c     f94083e4        MOVD 256(RSP), R4
+  batch_adaptive_group.go:36    0x100325610     f94087e5        MOVD 264(RSP), R5
+  batch_adaptive_group.go:36    0x100325614     f9408be6        MOVD 272(RSP), R6
+  batch_adaptive_group.go:36    0x100325618     f9408fe7        MOVD 280(RSP), R7
+  batch_adaptive_group.go:36    0x10032561c     f94093e8        MOVD 288(RSP), R8
+  batch_adaptive_group.go:36    0x100325620     f94097e9        MOVD 296(RSP), R9
+  batch_adaptive_group.go:36    0x100325624     f9409bea        MOVD 304(RSP), R10
+  batch_adaptive_group.go:36    0x100325628     f9409feb        MOVD 312(RSP), R11
+  batch_adaptive_group.go:36    0x10032562c     f940a3ec        MOVD 320(RSP), R12
+  batch_adaptive_group.go:36    0x100325630     f940abed        MOVD 336(RSP), R13
+  batch_adaptive_group.go:36    0x100325634     aa0203ee        MOVD R2, R14
+  batch_adaptive_group.go:36    0x100325638     f9407be2        MOVD 240(RSP), R2
+  batch_adaptive_group.go:36    0x10032563c     d63f01c0        CALL (R14)
+  batch_adaptive_group.go:39    0x100325640     f9404be2        MOVD 144(RSP), R2
+  batch_adaptive_group.go:39    0x100325644     d1000442        SUB $1, R2, R2
+  batch_adaptive_group.go:40    0x100325648     b40006a2        CBZ R2, 53(PC)
+  batch_adaptive_rows.go:15 0x10032564c     aa1f03e3        MOVD ZR, R3
+  batch_adaptive_rows.go:15 0x100325650     aa1f03e4        MOVD ZR, R4
+  batch_adaptive_rows.go:15 0x100325654     f9409fe5        MOVD 312(RSP), R5
+  batch_adaptive_rows.go:15 0x100325658     f9409be6        MOVD 304(RSP), R6
+  batch_adaptive_rows.go:15 0x10032565c     14000003        JMP 3(PC)
+  batch_adaptive_rows.go:15 0x100325660     91000463        ADD $1, R3, R3
+  batch_adaptive_rows.go:15 0x100325664     aa0703e4        MOVD R7, R4
+  batch_adaptive_rows.go:15 0x100325668     eb0300bf        CMP R3, R5
+  batch_adaptive_rows.go:15 0x10032566c     5400022d        BLE 17(PC)
+  batch_adaptive_rows.go:15 0x100325670     f86378c7        MOVD (R6)(R3<<3), R7
+  batch_adaptive_rows.go:16 0x100325674     aa070087        ORR R7, R4, R7
+  batch_adaptive_rows.go:17 0x100325678     eb07009f        CMP R7, R4
+  batch_adaptive_rows.go:17 0x10032567c     54000061        BNE 3(PC)
+  batch_adaptive_rows.go:15 0x100325680     aa0403e7        MOVD R4, R7
+  batch_adaptive_rows.go:18 0x100325684     17fffff7        JMP -9(PC)
+  batch_adaptive_rows.go:20 0x100325688     9e6700e0        FMOVD R7, F0
+  batch_adaptive_rows.go:20 0x10032568c     0e205800        VCNT V0.B8, V0.B8
+  batch_adaptive_rows.go:20 0x100325690     2e303800        VUADDLV V0.B8, V0
+  batch_adaptive_rows.go:20 0x100325694     9e660008        FMOVD F0, R8
+  batch_adaptive_rows.go:20 0x100325698     f100091f        CMP $2, R8
+  batch_adaptive_rows.go:20 0x10032569c     54fffe2d        BLE -15(PC)
+  batch_adaptive_rows.go:22 0x1003256a0     b4000064        CBZ R4, 3(PC)
+  batch_adaptive_rows.go:22 0x1003256a4     92800024        MOVD $-2, R4
+  batch_adaptive_group.go:43    0x1003256a8     14000002        JMP 2(PC)
+  batch_adaptive_group.go:43    0x1003256ac     92800004        MOVD $-1, R4
+  batch_adaptive_group.go:44    0x1003256b0     b40003c4        CBZ R4, 30(PC)
+  batch_adaptive_group.go:27    0x1003256b4     f9406fe0        MOVD 216(RSP), R0
+  batch_adaptive_group.go:23    0x1003256b8     f94073e1        MOVD 224(RSP), R1
+  batch_adaptive_group.go:36    0x1003256bc     f9407be3        MOVD 240(RSP), R3
+  batch_adaptive_group.go:36    0x1003256c0     f94083e5        MOVD 256(RSP), R5
+  batch_adaptive_group.go:36    0x1003256c4     f94087e6        MOVD 264(RSP), R6
+  batch_adaptive_group.go:36    0x1003256c8     f9408be7        MOVD 272(RSP), R7
+  batch_adaptive_group.go:36    0x1003256cc     f9408fe8        MOVD 280(RSP), R8
+  batch_adaptive_group.go:36    0x1003256d0     f94093e9        MOVD 288(RSP), R9
+  batch_adaptive_group.go:36    0x1003256d4     f94097ea        MOVD 296(RSP), R10
+  batch_adaptive_group.go:36    0x1003256d8     f9409beb        MOVD 304(RSP), R11
+  batch_adaptive_group.go:36    0x1003256dc     f9409fec        MOVD 312(RSP), R12
+  batch_adaptive_group.go:36    0x1003256e0     f940a3ed        MOVD 320(RSP), R13
+  batch_adaptive_group.go:24    0x1003256e4     f940a7ee        MOVD 328(RSP), R14
+  batch_adaptive_group.go:36    0x1003256e8     f940abef        MOVD 336(RSP), R15
+  batch_adaptive_group.go:22    0x1003256ec     f9404ff3        MOVD 152(RSP), R19
+  batch_adaptive_group.go:23    0x1003256f0     f94063f4        MOVD 192(RSP), R20
+  batch_adaptive_group.go:23    0x1003256f4     f9405bf5        MOVD 176(RSP), R21
+  batch_adaptive_group.go:23    0x1003256f8     f94053f6        MOVD 160(RSP), R22
+  batch_adaptive_group.go:23    0x1003256fc     aa0403f1        MOVD R4, R17
+  batch_adaptive_group.go:23    0x100325700     aa0203f0        MOVD R2, R16
+  batch_adaptive_group.go:36    0x100325704     f94077e2        MOVD 232(RSP), R2
+  batch_adaptive_group.go:36    0x100325708     f9407fe4        MOVD 248(RSP), R4
+  batch_adaptive_group.go:44    0x10032570c     17ffff51        JMP -175(PC)
+  batch_adaptive_group.go:49    0x100325710     f85f83fd        MOVD -8(RSP), R29
+  batch_adaptive_group.go:49    0x100325714     f84d07fe        MOVD.P 208(RSP), R30
+  batch_adaptive_group.go:49    0x100325718     d65f03c0        RET
+  batch_adaptive_group.go:41    0x10032571c     f85f83fd        MOVD -8(RSP), R29
+  batch_adaptive_group.go:41    0x100325720     f84d07fe        MOVD.P 208(RSP), R30
+  batch_adaptive_group.go:41    0x100325724     d65f03c0        RET
+  batch_adaptive_group.go:45    0x100325728     f85f83fd        MOVD -8(RSP), R29
+  batch_adaptive_group.go:45    0x10032572c     f84d07fe        MOVD.P 208(RSP), R30
+  batch_adaptive_group.go:45    0x100325730     d65f03c0        RET
+  batch_adaptive_group.go:36    0x100325734     aa1103e0        MOVD R17, R0
+  batch_adaptive_group.go:36    0x100325738     97f3c3be        CALL runtime.panicnildottype(SB)
+  batch_adaptive_group.go:34    0x10032573c     aa1103e0        MOVD R17, R0
+  batch_adaptive_group.go:34    0x100325740     97f3c3bc        CALL runtime.panicnildottype(SB)
+  batch_adaptive_group.go:32    0x100325744     aa1703e0        MOVD R23, R0
+  batch_adaptive_group.go:32    0x100325748     97f3c3ba        CALL runtime.panicnildottype(SB)
+  batch_adaptive_group.go:32    0x10032574c     d503201f        NOOP
+  batch_adaptive_group.go:17    0x100325750     a90087e0        STP (R0, R1), 8(RSP)
+  batch_adaptive_group.go:17    0x100325754     a9018fe2        STP (R2, R3), 24(RSP)
+  batch_adaptive_group.go:17    0x100325758     a90297e4        STP (R4, R5), 40(RSP)
+  batch_adaptive_group.go:17    0x10032575c     a9039fe6        STP (R6, R7), 56(RSP)
+  batch_adaptive_group.go:17    0x100325760     a904a7e8        STP (R8, R9), 72(RSP)
+  batch_adaptive_group.go:17    0x100325764     a905afea        STP (R10, R11), 88(RSP)
+  batch_adaptive_group.go:17    0x100325768     a906b7ec        STP (R12, R13), 104(RSP)
+  batch_adaptive_group.go:17    0x10032576c     a907bfee        STP (R14, R15), 120(RSP)
+  batch_adaptive_group.go:17    0x100325770     aa1e03e3        MOVD R30, R3
+  batch_adaptive_group.go:17    0x100325774     97f580fb        CALL runtime.morestack_noctxt.abi0(SB)
+  batch_adaptive_group.go:17    0x100325778     a94087e0        LDP 8(RSP), (R0, R1)
+  batch_adaptive_group.go:17    0x10032577c     a9418fe2        LDP 24(RSP), (R2, R3)
+  batch_adaptive_group.go:17    0x100325780     a94297e4        LDP 40(RSP), (R4, R5)
+  batch_adaptive_group.go:17    0x100325784     a9439fe6        LDP 56(RSP), (R6, R7)
+  batch_adaptive_group.go:17    0x100325788     a944a7e8        LDP 72(RSP), (R8, R9)
+  batch_adaptive_group.go:17    0x10032578c     a945afea        LDP 88(RSP), (R10, R11)
+  batch_adaptive_group.go:17    0x100325790     a946b7ec        LDP 104(RSP), (R12, R13)
+  batch_adaptive_group.go:17    0x100325794     a947bfee        LDP 120(RSP), (R14, R15)
+  batch_adaptive_group.go:17    0x100325798     17ffff0a        JMP github.com/typomaker/ruleix.batchTypedAdaptiveGroups[go.shape.[4]int](SB)
+  batch_adaptive_group.go:17    0x10032579c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.batchTypedMasks[go.shape.[5]int](SB) /private/tmp/ruleix-adaptive-between/rows-runfunc/pair/candidate-src/batch_typed.go
+  batch_typed.go:12 0x100388ed0     f9400b90        MOVD 16(R28), R16
+  batch_typed.go:12 0x100388ed4     d100c3f1        SUB $48, RSP, R17
+  batch_typed.go:12 0x100388ed8     eb10023f        CMP R16, R17
+  batch_typed.go:12 0x100388edc     54001509        BLS 168(PC)
+  batch_typed.go:12 0x100388ee0     f8150ffe        MOVD.W R30, -176(RSP)
+  batch_typed.go:12 0x100388ee4     f81f83fd        MOVD R29, -8(RSP)
+  batch_typed.go:12 0x100388ee8     d10023fd        SUB $8, RSP, R29
+  batch_typed.go:18 0x100388eec     f9005fe0        MOVD R0, 184(RSP)
+  batch_typed.go:18 0x100388ef0     f90063e1        MOVD R1, 192(RSP)
+  batch_typed.go:18 0x100388ef4     f90097ee        MOVD R14, 296(RSP)
+  batch_typed.go:18 0x100388ef8     f9009bef        MOVD R15, 304(RSP)
+  batch_typed.go:18 0x100388efc     f90087ea        MOVD R10, 264(RSP)
+  batch_typed.go:18 0x100388f00     f90083e9        MOVD R9, 256(RSP)
+  batch_typed.go:18 0x100388f04     f90067e2        MOVD R2, 200(RSP)
+  batch_typed.go:18 0x100388f08     f9007fe8        MOVD R8, 248(RSP)
+  batch_typed.go:18 0x100388f0c     f9008fec        MOVD R12, 280(RSP)
+  batch_typed.go:18 0x100388f10     f9008beb        MOVD R11, 272(RSP)
+  batch_typed.go:18 0x100388f14     f90077e6        MOVD R6, 232(RSP)
+  batch_typed.go:18 0x100388f18     f90073e5        MOVD R5, 224(RSP)
+  batch_typed.go:18 0x100388f1c     f9007be7        MOVD R7, 240(RSP)
+  batch_typed.go:18 0x100388f20     f90093ed        MOVD R13, 288(RSP)
+  batch_typed.go:18 0x100388f24     f9006be3        MOVD R3, 208(RSP)
+  batch_typed.go:18 0x100388f28     f9006fe4        MOVD R4, 216(RSP)
+  batch_typed.go:18 0x100388f2c     aa1f03f0        MOVD ZR, R16
+  batch_typed.go:18 0x100388f30     14000002        JMP 2(PC)
+  batch_typed.go:18 0x100388f34     91000610        ADD $1, R16, R16
+  batch_typed.go:18 0x100388f38     f1000a1f        CMP $2, R16
+  batch_typed.go:18 0x100388f3c     5400108a        BGE 132(PC)
+  batch_typed.go:18 0x100388f40     f90043f0        MOVD R16, 128(RSP)
+  batch_typed.go:19 0x100388f44     a9404c31        LDP (R1), (R17, R19)
+  batch_typed.go:19 0x100388f48     f9004bf3        MOVD R19, 144(RSP)
+  batch_typed.go:19 0x100388f4c     aa1f03f4        MOVD ZR, R20
+  batch_typed.go:19 0x100388f50     14000003        JMP 3(PC)
+  batch_typed.go:19 0x100388f54     91004231        ADD $16, R17, R17
+  batch_typed.go:19 0x100388f58     91000694        ADD $1, R20, R20
+  batch_typed.go:19 0x100388f5c     eb13029f        CMP R19, R20
+  batch_typed.go:19 0x100388f60     54fffeaa        BGE -11(PC)
+  batch_typed.go:19 0x100388f64     f90047f4        MOVD R20, 136(RSP)
+  batch_typed.go:19 0x100388f68     f90053f1        MOVD R17, 160(RSP)
+  batch_typed.go:19 0x100388f6c     a9405a35        LDP (R17), (R21, R22)
+  batch_typed.go:19 0x100388f70     f9004ff6        MOVD R22, 152(RSP)
+  batch_typed.go:20 0x100388f74     b40003b5        CBZ R21, 29(PC)
+  batch_typed.go:19 0x100388f78     f9003ff5        MOVD R21, 120(RSP)
+  batch_typed.go:20 0x100388f7c     f94006a1        MOVD 8(R21), R1
+  batch_typed.go:20 0x100388f80     f9400c00        MOVD 24(R0), R0
+  batch_typed.go:20 0x100388f84     97f23667        CALL runtime.assertE2I2(SB)
+  batch_typed.go:19 0x100388f88     f94063e1        MOVD 192(RSP), R1
+  batch_typed.go:29 0x100388f8c     f94067e2        MOVD 200(RSP), R2
+  batch_typed.go:29 0x100388f90     f9406be3        MOVD 208(RSP), R3
+  batch_typed.go:29 0x100388f94     f9406fe4        MOVD 216(RSP), R4
+  batch_typed.go:29 0x100388f98     f94073e5        MOVD 224(RSP), R5
+  batch_typed.go:29 0x100388f9c     f94077e6        MOVD 232(RSP), R6
+  batch_typed.go:29 0x100388fa0     f9407be7        MOVD 240(RSP), R7
+  batch_typed.go:29 0x100388fa4     f9407fe8        MOVD 248(RSP), R8
+  batch_typed.go:29 0x100388fa8     f94083e9        MOVD 256(RSP), R9
+  batch_typed.go:29 0x100388fac     f94087ea        MOVD 264(RSP), R10
+  batch_typed.go:29 0x100388fb0     f9408beb        MOVD 272(RSP), R11
+  batch_typed.go:29 0x100388fb4     f9408fec        MOVD 280(RSP), R12
+  batch_typed.go:29 0x100388fb8     f94093ed        MOVD 288(RSP), R13
+  batch_typed.go:21 0x100388fbc     f94097ee        MOVD 296(RSP), R14
+  batch_typed.go:29 0x100388fc0     f9409bef        MOVD 304(RSP), R15
+  batch_typed.go:21 0x100388fc4     f94043f0        MOVD 128(RSP), R16
+  batch_typed.go:19 0x100388fc8     f94053f1        MOVD 160(RSP), R17
+  batch_typed.go:19 0x100388fcc     f9404bf3        MOVD 144(RSP), R19
+  batch_typed.go:21 0x100388fd0     f94047f4        MOVD 136(RSP), R20
+  batch_typed.go:29 0x100388fd4     f9404ff6        MOVD 152(RSP), R22
+  batch_typed.go:25 0x100388fd8     f9403ff7        MOVD 120(RSP), R23
+  batch_typed.go:20 0x100388fdc     aa0003f5        MOVD R0, R21
+  batch_typed.go:20 0x100388fe0     f9405fe0        MOVD 184(RSP), R0
+  batch_typed.go:20 0x100388fe4     14000002        JMP 2(PC)
+  batch_typed.go:19 0x100388fe8     aa1503f7        MOVD R21, R23
+  batch_typed.go:21 0x100388fec     eb1401df        CMP R20, R14
+  batch_typed.go:21 0x100388ff0     54fffb20        BEQ -39(PC)
+  batch_typed.go:20 0x100388ff4     f10002bf        CMP $0, R21
+  batch_typed.go:20 0x100388ff8     9a9f07f5        CSET NE, R21
+  batch_typed.go:21 0x100388ffc     f100021f        CMP $0, R16
+  batch_typed.go:21 0x100389000     9a9f17f8        CSET EQ, R24
+  batch_typed.go:21 0x100389004     ca1802b5        EOR R24, R21, R21
+  batch_typed.go:21 0x100389008     3707fa75        TBNZ $0, R21, -45(PC)
+  batch_typed.go:25 0x10038900c     b4000357        CBZ R23, 26(PC)
+  batch_typed.go:25 0x100389010     f94006e1        MOVD 8(R23), R1
+  batch_typed.go:25 0x100389014     f9401000        MOVD 32(R0), R0
+  batch_typed.go:25 0x100389018     97f23642        CALL runtime.assertE2I2(SB)
+  batch_typed.go:19 0x10038901c     f94063e1        MOVD 192(RSP), R1
+  batch_typed.go:29 0x100389020     f94067e2        MOVD 200(RSP), R2
+  batch_typed.go:29 0x100389024     f9406be3        MOVD 208(RSP), R3
+  batch_typed.go:29 0x100389028     f9406fe4        MOVD 216(RSP), R4
+  batch_typed.go:29 0x10038902c     f94073e5        MOVD 224(RSP), R5
+  batch_typed.go:29 0x100389030     f94077e6        MOVD 232(RSP), R6
+  batch_typed.go:29 0x100389034     f9407be7        MOVD 240(RSP), R7
+  batch_typed.go:29 0x100389038     f9407fe8        MOVD 248(RSP), R8
+  batch_typed.go:29 0x10038903c     f94083e9        MOVD 256(RSP), R9
+  batch_typed.go:29 0x100389040     f94087ea        MOVD 264(RSP), R10
+  batch_typed.go:29 0x100389044     f9408beb        MOVD 272(RSP), R11
+  batch_typed.go:29 0x100389048     f9408fec        MOVD 280(RSP), R12
+  batch_typed.go:29 0x10038904c     f94093ed        MOVD 288(RSP), R13
+  batch_typed.go:21 0x100389050     f94097ee        MOVD 296(RSP), R14
+  batch_typed.go:29 0x100389054     f9409bef        MOVD 304(RSP), R15
+  batch_typed.go:18 0x100389058     f94043f0        MOVD 128(RSP), R16
+  batch_typed.go:19 0x10038905c     f94053f1        MOVD 160(RSP), R17
+  batch_typed.go:19 0x100389060     f9404bf3        MOVD 144(RSP), R19
+  batch_typed.go:19 0x100389064     f94047f4        MOVD 136(RSP), R20
+  batch_typed.go:29 0x100389068     f9404ff6        MOVD 152(RSP), R22
+  batch_typed.go:25 0x10038906c     aa0003f7        MOVD R0, R23
+  batch_typed.go:20 0x100389070     f9405fe0        MOVD 184(RSP), R0
+  batch_typed.go:26 0x100389074     b4000797        CBZ R23, 60(PC)
+  batch_typed.go:29 0x100389078     f9400eee        MOVD 24(R23), R14
