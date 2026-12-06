@@ -177,7 +177,7 @@ func searchAllMatches[C any, ID comparable](
 	//nolint:nestif // Keep kernel dispatch and borrowed-buffer release together.
 	if root.native && !pool.observeRuntime && root.executionCounters == nil &&
 		rankedChildren[0].card <= allCandidateScanLimit {
-		if root.orderedCandidates != 0 && rankedChildren[0].card > 1 &&
+		if rankedChildren[0].card > 1 && root.orderedCandidates != 0 &&
 			root.orderedCandidatesAfter(rankedChildren[0].childIdx) {
 			if captured, ok := appendOrderedNativeAll(root, value, rankedChildren, pool, exclusions, values, result); ok {
 				root.releaseRanked(pool, rankedChildren)
@@ -259,8 +259,9 @@ func searchAllMatches[C any, ID comparable](
 		} else {
 			result = appendBitmapAllMatches(rankedChildren, excluded, values, pool, result)
 		}
-	} else if root.orderedCandidates != 0 && !pool.observeRuntime && root.executionCounters == nil &&
-		root.orderedCandidatesAfter(rankedChildren[0].childIdx) && rankedChildren[0].card > 1 {
+	} else if rankedChildren[0].card > 1 && root.orderedCandidates != 0 &&
+		!pool.observeRuntime && root.executionCounters == nil &&
+		root.orderedCandidatesAfter(rankedChildren[0].childIdx) {
 		// Keep the original scanned kernel inlineable. Acquisition has already
 		// measured the bounded source; a source-only ordered child needs no capture.
 		result = appendOrderedScannedAll(root, rankedChildren, exclusions, excluded, value, values, pool, result)

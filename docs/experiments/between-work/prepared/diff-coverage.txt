@@ -1,0 +1,73 @@
+Changed executable lines covered: 71/72 (98.6%)
+between.go:194 covered r.searchCaptured(from, until, cached.bits, pool)
+between.go:276 covered r.searchCaptured(getOptional(r.from.get, v), getOptional(r.until.get, v), dst, pool)
+between.go:287 covered var query orderedCandidateRange
+between.go:288 covered var prepared bool
+between.go:291 covered if r.matchesCapturedSide(other, id, &query, &prepared) {
+between_candidates.go:11 covered if active != 0 && active&(active-1) == 0 {
+between_candidates.go:12 covered if r.matchesID(v, ids[bits.TrailingZeros64(active)]) {
+between_candidates.go:13 covered return active
+between_candidates.go:15 covered return 0
+between_candidates.go:17 covered if r.compact == nil {
+between_candidates.go:18 covered active = r.from.filterOrderedCandidates(v, ids, active)
+between_candidates.go:19 covered return r.until.filterOrderedCandidates(v, ids, active)
+between_candidates.go:21 covered active = r.filterCompactSide(r.from, r.compact.from.positions, v, ids, active)
+between_candidates.go:22 covered return r.filterCompactSide(r.until, r.compact.until.positions, v, ids, active)
+between_candidates.go:28 covered var captured bool
+between_candidates.go:29 covered var value optionalValue[V]
+between_candidates.go:30 covered for pending := active; pending != 0; pending &= pending - 1 {
+between_candidates.go:31 covered slot := bits.TrailingZeros64(pending)
+between_candidates.go:32 covered id := ids[slot]
+between_candidates.go:33 covered if side.wildcard.Contains(id) {
+between_candidates.go:34 covered continue
+between_candidates.go:36 covered if !captured {
+between_candidates.go:37 covered value = getOptional(side.get, v)
+between_candidates.go:38 covered captured = true
+between_candidates.go:40 covered if !matchesCapturedCompact(side, positions, value, id) {
+between_candidates.go:41 covered active &^= uint64(1) << slot
+between_candidates.go:44 covered return active
+between_candidates.go:50 covered if !value.ok || uint64(id) >= uint64(len(positions)) || positions[id] == 0 {
+between_candidates.go:51 covered return false
+between_candidates.go:53 covered position := positions[id] - 1
+between_candidates.go:54 covered stored := side.index.blocks[position>>8].items[position&255].value
+between_candidates.go:55 covered order := side.compare(stored, value.value)
+between_candidates.go:56 covered if side.dir == greaterThan {
+between_candidates.go:57 covered return order <= 0
+between_candidates.go:59 covered return order >= 0
+between_candidates.go:66 covered if active != 0 && active&(active-1) == 0 {
+between_candidates.go:67 covered if r.matchesID(v, ids[bits.TrailingZeros64(active)]) {
+between_candidates.go:68 covered return active
+between_candidates.go:70 covered return 0
+between_candidates.go:72 covered var lower, upper optionalValue[V]
+between_candidates.go:73 covered var gotLower, gotUpper bool
+between_candidates.go:74 covered for pending := active; pending != 0; pending &= pending - 1 {
+between_candidates.go:75 covered slot := bits.TrailingZeros64(pending)
+between_candidates.go:76 covered id := ids[slot]
+between_candidates.go:77 covered var pair uint16
+between_candidates.go:78 covered if uint64(id) < uint64(len(r.bounds.keys)) {
+between_candidates.go:79 covered pair = r.bounds.values[r.bounds.keys[id]]
+between_candidates.go:81 covered if !r.from.wildcard.Contains(id) {
+between_candidates.go:82 covered if !gotLower {
+between_candidates.go:83 covered lower = getOptional(r.from.get, v)
+between_candidates.go:84 covered gotLower = true
+between_candidates.go:86 covered if !lower.ok || uint8(pair) == 0 ||
+between_candidates.go:87 covered r.from.compare(r.from.index.blocks[0].items[uint8(pair)-1].value, lower.value) > 0 {
+between_candidates.go:88 covered active &^= uint64(1) << slot
+between_candidates.go:89 covered continue
+between_candidates.go:92 covered if !r.until.wildcard.Contains(id) {
+between_candidates.go:93 covered if !gotUpper {
+between_candidates.go:94 covered upper = getOptional(r.until.get, v)
+between_candidates.go:95 covered gotUpper = true
+between_candidates.go:97 covered if !upper.ok || uint8(pair>>8) == 0 ||
+between_candidates.go:98 covered r.until.compare(r.until.index.blocks[0].items[uint8(pair>>8)-1].value, upper.value) < 0 {
+between_candidates.go:99 covered active &^= uint64(1) << slot
+between_candidates.go:103 covered return active
+between_candidates.go:111 covered if side.rule.wildcard.Contains(id) {
+between_candidates.go:112 covered return true
+between_candidates.go:114 covered if r.compact != nil {
+between_candidates.go:115 UNCOVERED return matchesCapturedCompact(side.rule, r.compactSide(side.rule).positions, side.value, id)
+between_candidates.go:117 covered if !*prepared {
+between_candidates.go:118 covered *prepared = true
+between_candidates.go:119 covered if side.value.ok {
+between_candidates.go:120 covered *query = side.rule.index.prepareCandidateRange(side.value.value, side.rule.dir == lessThan, true)
+between_candidates.go:123 covered return side.rule.index.matchesCandidateRange(*query, id)

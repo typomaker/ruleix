@@ -83,3 +83,81 @@ Evidence: [initial comparison](experiments/between-work/captured/pair/prepared.j
 [final samples](experiments/between-work/captured-final/pair/final-controls/run-summary.json),
 [single-query confirmation](experiments/between-work/captured-final/pair/final-single/run-summary.json),
 and [coverage](experiments/between-work/captured-final/diff-coverage.txt).
+
+## Candidate 2: lazy bounded validation
+
+The standalone small-candidate scan now reuses the captured other side rather
+than reading its getter for every ID. It prepares the numeric ordered range
+only if a non-wildcard candidate reaches it. Compact stored endpoints are
+compared directly against the captured typed value.
+
+Between implements the existing optional bounded All operand capability. Build
+records its exact child ordinal using the existing byte of All padding; this
+adds no retained query state or per-index field. The established source-only
+admission guard still excludes a Between source with no ordered tail. Inspector
+wrappers retain their observational lane. No changes are made inside the legacy
+inlined bitmap materializer.
+
+For several remaining IDs, an ordinary Between filters the lower side, then
+only survivors reach the upper side. Each ordered boundary is prepared once.
+Compact Between uses its per-ID endpoint positions, with one lazy getter per
+reached side. Small packed Between retains per-ID lower/upper short-circuiting
+while sharing captured bounds. Wildcard-only candidates do not read getters;
+complete lower rejection does not read the upper getter. One active ID retains
+the established direct validator, which already performs one necessary read.
+
+This path benefits repeated preparation across multiple IDs. It need not improve
+compact validation where endpoint lookup was already constant-time, or a single
+ID with no repeated preparation. Typed batches use their existing separate
+operand methods; this candidate does not change their boundary-class caches.
+
+Parent: `501c02486e8058c2f481ae0cf479fb782bc8757d`. The final immutable
+source identity is `prepared-count-first/pair/prepared.json` in the evidence
+archive. Native admission remains bounded at 8 IDs; the existing bitmap
+collector permits at most 16. The change does not broaden these limits.
+
+Six paired final confirmations (100,000 calls/case):
+
+| Public All case | Baseline ns | Candidate ns | Change |
+| --- | ---: | ---: | ---: |
+| Ordinary, 2 candidate IDs | 1056.5 | 960.05 | -9.1% |
+| Ordinary, 8 candidate IDs | 2469.5 | 1824.5 | -26.1% |
+| 16-ID control | 5825.5 | 5851 | +0.4%, unresolved |
+| Compact, 2 IDs | 851.55 | 861.2 | +1.1%, unresolved |
+| Between-source control | 3608.5 | 3623 | +0.4%, unresolved |
+
+A dedicated six-pair singleton confirmation used 500,000 calls/case to resolve
+a roughly 2% preliminary signal: 835.9 -> 835.8 ns (-0.01%). Allocation counts
+remain unchanged. The compact 8-ID batch of 100 improved about 10% initially;
+standalone small scans improved about 6% beyond candidate 1. These benefits are
+specific to the measured shapes, not a claim that every 8-ID query accelerates.
+
+The prototype admitted Between to the All capture capability, then checked
+observer/tail eligibility before rejecting a singleton. This introduced real
+unnecessary checks even though the timing signal was initially unresolved.
+Paired CPU and allocation profiles were collected; short CPU samples alone
+could not attribute a 2% difference. Source/disassembly inspection identified
+the late cardinality guard. Moving it before the observation/tail checks and
+then before capability inspection removes those checks for singletons; the
+long confirmation restored equal latency. The original bitmap materializer
+remains unchanged. The now-unreferenced getter-per-ID `matchesSide` helper
+was removed; compact direct-ID behavior remains in the required validators.
+
+Short 1,000-call controls also flagged compact 2-ID and 16-ID cases in separate
+iterations. The predetermined longer 100,000-call confirmations did not
+reproduce those slowdowns. Initial production mixed +4.3% likewise was not a
+resolved regression; its separate longer confirmation was +2.0%, unresolved,
+while broad was -0.15% and single mixed -2.0%. All raw positive and negative
+samples, profiles and failed lint output remain archived rather than omitted.
+No Typed batch kernel is changed by candidate 2.
+
+Candidate 2 verification: original-dump and example tests, vet and lint passed;
+changed executable coverage is 77/78 (98.7%). The public concurrent test checks
+ordinary and packed schemas at widths 1/16/100 against an independent known
+result under the race detector. No index fields or retained query state were
+added, and all measured allocation counts stayed equal.
+Evidence: [prototype](experiments/between-work/prepared/pair/prepared.json),
+[final source](experiments/between-work/prepared-count-first/pair/prepared.json),
+[long singleton control](experiments/between-work/prepared-count-first/pair/singleton-precision/run-summary.json),
+[group confirmations](experiments/between-work/prepared-count-first/pair/final-single/run-summary.json),
+and [coverage](experiments/between-work/prepared-count-first/diff-coverage.txt).

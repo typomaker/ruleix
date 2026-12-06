@@ -1,0 +1,37 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-06 06:11:40 MSK
+Duration: 306.17ms, Total samples = 160ms (52.26%)
+Showing nodes accounting for 160ms, 100% of 160ms total
+Showing top 30 nodes out of 38
+      flat  flat%   sum%        cum   cum%
+     120ms 75.00% 75.00%      120ms 75.00%  runtime.kevent
+      10ms  6.25% 81.25%       40ms 25.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).search
+      10ms  6.25% 87.50%       10ms  6.25%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int,go.shape.int]).equalityKey (inline)
+      10ms  6.25% 93.75%       10ms  6.25%  internal/runtime/maps.(*Map).putSlotSmall
+      10ms  6.25%   100%       10ms  6.25%  runtime.(*stkframe).getStackMap
+         0     0%   100%       40ms 25.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).Search (inline)
+         0     0%   100%       40ms 25.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatch
+         0     0%   100%       10ms  6.25%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int }]).lookupPlanningBitmap
+         0     0%   100%       10ms  6.25%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int }]).rankChildren
+         0     0%   100%       10ms  6.25%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int,go.shape.int]).lookupPlanningBitmap
+         0     0%   100%       20ms 12.50%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int,go.shape.int]).search
+         0     0%   100%       40ms 25.00%  github.com/typomaker/ruleix.BenchmarkBetweenCandidateGroup.func1
+         0     0%   100%       40ms 25.00%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]
+         0     0%   100%       20ms 12.50%  github.com/typomaker/ruleix.comparableValueCacheReplace[go.shape.int]
+         0     0%   100%       20ms 12.50%  github.com/typomaker/ruleix.prepareRankedAllCandidates[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int }]
+         0     0%   100%       30ms 18.75%  github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]
+         0     0%   100%       10ms  6.25%  internal/runtime/maps.NewMap
+         0     0%   100%       10ms  6.25%  runtime.gcAssistAlloc
+         0     0%   100%       10ms  6.25%  runtime.gcAssistAlloc.func2
+         0     0%   100%       10ms  6.25%  runtime.gcAssistAlloc1
+         0     0%   100%       10ms  6.25%  runtime.gcDrainN
+         0     0%   100%       70ms 43.75%  runtime.gcMarkTermination.func3
+         0     0%   100%       50ms 31.25%  runtime.gcStart.func4
+         0     0%   100%       10ms  6.25%  runtime.makemap
+         0     0%   100%       10ms  6.25%  runtime.mallocgc
+         0     0%   100%       10ms  6.25%  runtime.mallocgcSmallScanNoHeaderSC5
+         0     0%   100%       10ms  6.25%  runtime.mallocgcSmallScanSlowPath
+         0     0%   100%       10ms  6.25%  runtime.mapassign
+         0     0%   100%       10ms  6.25%  runtime.markroot
+         0     0%   100%       10ms  6.25%  runtime.markroot.func1

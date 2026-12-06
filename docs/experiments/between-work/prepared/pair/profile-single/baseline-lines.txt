@@ -1,0 +1,140 @@
+Total: 160ms
+ROUTINE ======================== github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int] in /private/tmp/ruleix-between-optimizations/prepared/pair/baseline-src/index_search.go
+         0       30ms (flat, cum) 18.75% of Total
+         .          .     91:func searchAllMatches[C any, ID comparable](
+         .          .     92:   root *allRule[C],
+         .          .     93:   values []ID,
+         .          .     94:   pool *bitmapPool,
+         .          .     95:   exclusions []exclusionRule[C],
+         .          .     96:   value C,
+         .          .     97:   dst *[]ID,
+         .          .     98:   metrics *inspectorRuntime,
+         .          .     99:) {
+         .          .    100:   result := *dst
+         .          .    101:   // Whole-result reuse is safe only for the same query proof and no exclusions.
+         .          .    102:   // Candidate-mask reuse separately verifies posting identity on every offer.
+         .          .    103:   if len(exclusions) == 0 {
+         .          .    104:       if cached := root.loadLocalQueryResult(pool, value); cached != nil {
+         .          .    105:           for _, id := range cached.ids {
+         .          .    106:               result = append(result, values[id])
+         .          .    107:           }
+         .          .    108:           *dst = result
+         .          .    109:           return
+         .          .    110:       }
+         .          .    111:   }
+         .          .    112:   if mask := pool.candidateMask; len(exclusions) == 0 && mask != nil && mask.source != nil && !pool.observeRuntime {
+         .          .    113:       narrow := mask.count <= allCandidateScanLimit && root.narrowMaskPrepared
+         .          .    114:       if narrow && appendNarrowCandidateMaskMatches(root, value, mask, &pool.partial, values, dst) {
+         .          .    115:           return
+         .          .    116:       }
+         .          .    117:       if !narrow && appendCandidateMaskMatches(root, value, pool, values, dst) {
+         .          .    118:           return
+         .          .    119:       }
+         .          .    120:   }
+         .          .    121:   var inline [8]rankedBitmap
+         .          .    122:   var inlineChecked [1]uint64
+         .          .    123:   var rankedChildren []rankedBitmap
+         .          .    124:   var buffer *rankedBitmapBuffer
+         .          .    125:   if len(root.children) > len(inline) || root.equalityClassCount > 64 {
+         .          .    126:       buffer = pool.getRanked(len(root.children))
+         .          .    127:       rankedChildren = buffer.items
+         .          .    128:   } else {
+         .          .    129:       rankedChildren = inline[:len(root.children)]
+         .          .    130:   }
+         .          .    131:   if mask := pool.candidateMask; mask != nil && pool.allPlans == nil &&
+         .          .    132:       len(exclusions) == 0 && !pool.observeRuntime && root.executionCounters == nil {
+         .          .    133:       mask.first = emptyRankInProgress
+         .          .    134:   }
+         .       10ms    135:   ranked := root.rankChildren(value, pool, rankedChildren)
+         .          .    136:   if m := pool.candidateMask; m != nil && m.first == emptyRankInProgress {
+         .          .    137:       m.first = 0
+         .          .    138:   }
+         .          .    139:   if !ranked || len(rankedChildren) == 0 {
+         .          .    140:       if buffer != nil {
+         .          .    141:           pool.putRanked(buffer)
+         .          .    142:       }
+         .          .    143:       *dst = result
+         .          .    144:       return
+         .          .    145:   }
+         .          .    146:   if len(exclusions) == 0 && pool.candidateMask != nil &&
+         .          .    147:       (rankedChildren[0].card > allCandidateScanLimit || root.narrowMaskPrepared) {
+         .          .    148:       root.rememberCandidateMask(pool, value, rankedChildren[0])
+         .          .    149:   }
+         .          .    150:   // Dense identity lookup pays for itself while operands are cold. Once the
+         .          .    151:   // first ranked Local operand is cached, let the ordinary child caches admit
+         .          .    152:   // the remaining logical operands; stable warm searches then avoid both the
+         .          .    153:   // class lookup and physical materialization work.
+         .          .    154:   useEqualityClasses := root.equalityClassCount != 0 &&
+         .          .    155:       (pool.local == nil || rankedChildren[0].bits == nil)
+         .          .    156:   if useEqualityClasses && root.native && pool.local != nil && rankedChildren[0].card <= allCandidateScanLimit {
+         .          .    157:       // Native leaf-cache hits are as ready as cached bitmap postings. Preserve
+         .          .    158:       // the existing warm-plan choice to skip redundant equality-class lookups.
+         .          .    159:       if _, cached := cachedCardinality(root.children[rankedChildren[0].childIdx], value, pool); cached {
+         .          .    160:           useEqualityClasses = false
+         .          .    161:       }
+         .          .    162:   }
+         .          .    163:   if useEqualityClasses {
+         .          .    164:       checked := inlineChecked[:]
+         .          .    165:       if buffer != nil {
+         .          .    166:           words := int((root.equalityClassCount + 63) / 64)
+         .          .    167:           if cap(buffer.mask) < words {
+         .          .    168:               buffer.mask = make([]uint64, words)
+         .          .    169:           } else {
+         .          .    170:               buffer.mask = buffer.mask[:words]
+         .          .    171:               clear(buffer.mask)
+         .          .    172:           }
+         .          .    173:           checked = buffer.mask
+         .          .    174:       }
+         .          .    175:       rankedChildren = root.deduplicateEqualityClasses(value, rankedChildren, checked)
+         .          .    176:   }
+         .          .    177:   //nolint:nestif // Keep kernel dispatch and borrowed-buffer release together.
+         .          .    178:   if root.native && !pool.observeRuntime && root.executionCounters == nil &&
+         .          .    179:       rankedChildren[0].card <= allCandidateScanLimit {
+         .          .    180:       if root.orderedCandidates != 0 && rankedChildren[0].card > 1 &&
+         .          .    181:           root.orderedCandidatesAfter(rankedChildren[0].childIdx) {
+         .          .    182:           if captured, ok := appendOrderedNativeAll(root, value, rankedChildren, pool, exclusions, values, result); ok {
+         .          .    183:               root.releaseRanked(pool, rankedChildren)
+         .          .    184:               if buffer != nil {
+         .          .    185:                   pool.putRanked(buffer)
+         .          .    186:               }
+         .          .    187:               *dst = captured
+         .          .    188:               return
+         .          .    189:           }
+         .          .    190:       }
+         .          .    191:       // Keep the ordinary kernel's result local to its successful return path.
+         .          .    192:       // Sharing that result with the deferred branch extends its live range.
+         .          .    193:       if len(rankedChildren) > 2 && rankedChildren[0].isDeferred() {
+         .          .    194:           if result, ok := appendNativeLazyRanked(root, value, rankedChildren, pool, exclusions, values, result); ok {
+         .          .    195:               root.releaseRanked(pool, rankedChildren)
+         .          .    196:               if buffer != nil {
+         .          .    197:                   pool.putRanked(buffer)
+         .          .    198:               }
+         .          .    199:               *dst = result
+         .          .    200:               return
+         .          .    201:           }
+         .          .    202:       } else if result, ok := appendNativeRanked(root, value, rankedChildren, pool, exclusions, values, result); ok {
+         .          .    203:           root.releaseRanked(pool, rankedChildren)
+         .          .    204:           if buffer != nil {
+         .          .    205:               pool.putRanked(buffer)
+         .          .    206:           }
+         .          .    207:           *dst = result
+         .          .    208:           return
+         .          .    209:       }
+         .          .    210:   }
+         .          .    211:   // Small candidates favor direct validation; broad sets favor intersection.
+         .          .    212:   // Estimates may narrow during materialization, so dispatch is reconsidered.
+         .          .    213:   initiallyBroad := rankedChildren[0].card > allCandidateScanLimit
+         .          .    214:   var candidates *roaring.Bitmap
+         .          .    215:   var cachedResult *localAllResult
+         .          .    216:   if initiallyBroad {
+         .          .    217:       cachedResult = root.loadLocalResult(pool, rankedChildren)
+         .          .    218:       if cachedResult == nil {
+         .          .    219:           candidates = pool.get()
+         .          .    220:       }
+         .          .    221:   }
+         .       20ms    222:   if cachedResult == nil && !prepareRankedAllCandidates(root, value, pool, rankedChildren, candidates, metrics) {
+         .          .    223:       if candidates != nil {
+         .          .    224:           pool.put(candidates)
+         .          .    225:       }
+         .          .    226:       root.releaseRanked(pool, rankedChildren)
+         .          .    227:       if buffer != nil {

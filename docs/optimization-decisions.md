@@ -320,3 +320,8 @@ See [contracts, source identities and paired controls](all-ordered-capture.md).
 
 Reuse typed optional Between bounds from cache lookup through side ranking and ordinary emission. Preserve cache admission, filter order and the remaining per-ID validator. Six paired public Search samples found a reproducible small standalone single-query improvement with unchanged allocations and no resolved regression; production Typed controls do not execute this kernel.
 See [contracts, source identities and paired controls](between-optimizations.md).
+
+## Between work reduction: prepared-count-first (2026-12-06)
+
+Prepare each reached Between side once across bounded candidate IDs, with lazy wildcard and rejection behavior. Reuse typed endpoint values for compact representations and ordered numeric ranges otherwise; preserve the single-ID validator and existing All source-only, observation and cardinality guards. Move the cardinality rejection ahead of capture-capability checks, avoiding unnecessary singleton work identified during comparison. Six paired public Search confirmations found 9.1%/26.1% improvements for ordinary 2/8-ID groups, equal singleton precision and unchanged allocation counts. Preliminary short control slowdowns, profiles, corrective admissions and all follow-up measurements are retained in the focused report.
+See [contracts, source identities and paired controls](between-optimizations.md).

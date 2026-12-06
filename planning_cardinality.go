@@ -35,8 +35,8 @@ func (r *orderedRule[T, V]) probePlanningCardinality(v T, pool *bitmapPool) (*ro
 	return nil, estimateCapturedOrdered(r, value), true
 }
 
-// Leave the ordinary uncached estimator unchanged; only a probe already holding
-// the getter result uses this lane.
+// Planning probes and Between execution reuse a bound already held by the
+// caller; the ordinary standalone ordered estimator retains its own getter.
 func estimateCapturedOrdered[T, V any](r *orderedRule[T, V], value optionalValue[V]) uint64 {
 	count := immutableBitmapCardinality(r.wildcard, r.wildcardCount)
 	if value.ok {

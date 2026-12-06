@@ -191,7 +191,7 @@ func (r *betweenRule[T, V]) search(v T, dst *roaring.Bitmap, pool *bitmapPool) {
 	}
 	cache.observers.admission()
 	cached.bits.SetCopyOnWrite(true)
-	r.searchCaptured(from, until, v, cached.bits, pool)
+	r.searchCaptured(from, until, cached.bits, pool)
 	cached.initialized = true
 	cached.hasFrom, cached.hasUntil = hasFrom, hasUntil
 	var zero V
@@ -273,20 +273,22 @@ func (r *betweenRule[T, V]) internBitmaps(interner *bitmapInterner) {
 }
 
 func (r *betweenRule[T, V]) searchBitmaps(v T, dst *roaring.Bitmap, pool *bitmapPool) {
-	r.searchCaptured(getOptional(r.from.get, v), getOptional(r.until.get, v), v, dst, pool)
+	r.searchCaptured(getOptional(r.from.get, v), getOptional(r.until.get, v), dst, pool)
 }
 
 // Cache lookup, ranking and emission share the same query bounds.
-func (r *betweenRule[T, V]) searchCaptured(from, until optionalValue[V], v T, dst *roaring.Bitmap, pool *bitmapPool) {
+func (r *betweenRule[T, V]) searchCaptured(from, until optionalValue[V], dst *roaring.Bitmap, pool *bitmapPool) {
 	base, other := r.rankCapturedSides(from, until)
 
 	candidates := pool.get()
 	r.addSide(base, candidates)
 	if candidates.GetCardinality() <= allCandidateScanLimit {
 		iterator := candidates.Iterator()
+		var query orderedCandidateRange
+		var prepared bool
 		for iterator.HasNext() {
 			id := iterator.Next()
-			if r.matchesSide(other.rule, v, id) {
+			if r.matchesCapturedSide(other, id, &query, &prepared) {
 				dst.Add(id)
 			}
 		}

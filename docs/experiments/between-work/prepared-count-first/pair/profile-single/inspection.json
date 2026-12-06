@@ -1,0 +1,46 @@
+[
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=searchAllMatches.*lower",
+      "/private/tmp/ruleix-between-optimizations/prepared-count-first/pair/baseline.test",
+      "/private/tmp/ruleix-between-optimizations/prepared-count-first/pair/profile-single/baseline.cpu"
+    ],
+    "output": "baseline-lines.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "searchAllMatches.*lower",
+      "/private/tmp/ruleix-between-optimizations/prepared-count-first/pair/baseline.test"
+    ],
+    "output": "baseline-assembly.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=searchAllMatches.*lower",
+      "/private/tmp/ruleix-between-optimizations/prepared-count-first/pair/candidate.test",
+      "/private/tmp/ruleix-between-optimizations/prepared-count-first/pair/profile-single/candidate.cpu"
+    ],
+    "output": "candidate-lines.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "searchAllMatches.*lower",
+      "/private/tmp/ruleix-between-optimizations/prepared-count-first/pair/candidate.test"
+    ],
+    "output": "candidate-assembly.txt"
+  }
+]

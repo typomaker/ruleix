@@ -176,13 +176,6 @@ func (r *betweenRule[T, V]) compactSide(rule *orderedRule[T, V]) *betweenCompact
 	return &r.compact.until
 }
 
-func (r *betweenRule[T, V]) matchesSide(side *orderedRule[T, V], v T, id uint32) bool {
-	if r.compact != nil {
-		return compactMatches(side, r.compactSide(side).positions, v, id)
-	}
-	return side.matchesID(v, id)
-}
-
 // betweenRange describes a partial boundary block and the full blocks.
 type betweenRange struct {
 	boundary, low, high, first, last int

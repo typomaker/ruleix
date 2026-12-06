@@ -40,7 +40,7 @@ func betweenCaptureRows(n int, aliases bool) ([]betweenCaptureValue, []int) {
 
 //nolint:gocognit // Exercise the cross-product against an independent scalar oracle.
 func TestOrderedAllCaptureScalarBetween(t *testing.T) {
-	for _, n := range []int{1, 2, 8, 16, 64, 512} {
+	for _, n := range []int{1, 2, 8, 16, 64, 512, 4096} {
 		for _, all := range []bool{false, true} {
 			for _, aliases := range []bool{false, true} {
 				rows, ids := betweenCaptureRows(n, aliases)
@@ -132,6 +132,48 @@ func BenchmarkBetweenCapture(b *testing.B) {
 						}
 					})
 				}
+			}
+		}
+	}
+}
+
+// BenchmarkBetweenCandidateGroup isolates bounded All validation; the query
+// interval is covered by every member of its equality group. Source-only
+// controls use a whole-index equality group. Initial six paired 20000x samples
+// against 501c024: N512/IDs2/1 -7.6%, IDs8/1 -25.7%, unchanged allocations.
+// The audit report records final controls and source identities.
+//nolint:gocognit // Keep the explicit group-size and batch dimensions beside construction.
+func BenchmarkBetweenCandidateGroup(b *testing.B) {
+	for _, n := range []int{512, 4096} {
+		for _, group := range []int{1, 2, 8, 16, n} {
+			for _, width := range []int{1, 100} {
+				b.Run(fmt.Sprintf("N%d/IDs%d/%d", n, group, width), func(b *testing.B) {
+					rows, ids := betweenCaptureRows(n, false)
+					for i := range rows {
+						rows[i].key = i / group
+					}
+					index, err := New[betweenCaptureValue, int](betweenCaptureSchema(true)).Build(Zip(rows, ids))
+					if err != nil {
+						b.Fatal(err)
+					}
+					var bank [16][]betweenCaptureValue
+					for k := range bank {
+						bank[k] = make([]betweenCaptureValue, width)
+						for j := range bank[k] {
+							key := (k*width + j) % (n / group)
+							bank[k][j] = betweenCaptureValue{key: key, lower: (key*group + min(group, 16) - 1) * 4, upper: key*group*4 + 90}
+						}
+					}
+					out := make([][]int, width)
+					b.ReportAllocs()
+					b.ResetTimer()
+					for i := 0; i < b.N; i++ {
+						for j := range out {
+							out[j] = out[j][:0]
+						}
+						index.Search(bank[i%len(bank)], out)
+					}
+				})
 			}
 		}
 	}
