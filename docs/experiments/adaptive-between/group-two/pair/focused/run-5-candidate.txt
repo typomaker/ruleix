@@ -1,0 +1,19 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkAdaptiveBatch/Source32/Remain2/repeat/100             10000          9491 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/tail/100               10000          9478 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/distinct/100           10000         25005 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/varied/100             10000          8577 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/wide-union/100         10000         17481 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/boundary-equal/100     10000         10109 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/empty/100              10000          1344 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source16/Remain8/range-narrow/100       10000          8092 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source8/Remain8/repeat/100              10000         10705 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain32/distinct/100          10000         20602 ns/op           0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/mixed/100                       10000         14150 ns/op           100.0 conditions/request          4.000 output-capacity/offer         25167 p99-ns/request        28458 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/tiny/100                        10000          8979 ns/op           100.0 conditions/request          1.000 output-capacity/offer         11833 p99-ns/request        15583 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/medium/100                      10000         15336 ns/op           100.0 conditions/request          4.000 output-capacity/offer         20833 p99-ns/request        25667 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/broad/100                       10000         17578 ns/op           100.0 conditions/request          3.000 output-capacity/offer         25458 p99-ns/request        54250 p99.9-ns/request      96630 rows/index        10000 unique-requests         1 B/op          0 allocs/op
+PASS

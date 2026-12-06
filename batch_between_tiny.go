@@ -2,10 +2,12 @@ package ruleix
 
 import "unsafe"
 
-// Build proves this capability before Typed can select the tiny non-equality lane.
+// Build proves the small-range kernel bundle before Typed admits this child.
+// The adaptive union kernel shares the same immutable endpoint proof.
 // Equality operands retain their posting-identity masks at every group size.
 type tinyBatchMaskOperand[T any] interface {
 	applyTinyBatchMasks([]T, []int, []uint32, []uint64, *batchWork)
+	applyUnionBatchMasks([]T, []int, []uint32, []uint64, uint64, *batchWork)
 }
 
 // Tiny groups amortize no global dictionary search: two direct endpoint checks

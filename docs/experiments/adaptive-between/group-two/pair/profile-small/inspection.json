@@ -1,0 +1,46 @@
+[
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=applyBatchMasks|applyUnionBatchMasks|unionBoundMask|prepareUnionBounds|batchTyped",
+      "/private/tmp/ruleix-adaptive-between/group-two/pair/baseline.test",
+      "/private/tmp/ruleix-adaptive-between/group-two/pair/profile-small/baseline.cpu"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "batchTypedMasks|batchTypedAdaptiveGroups|smallBetweenRule.*low.*applyUnionBatchMasks",
+      "/private/tmp/ruleix-adaptive-between/group-two/pair/baseline.test"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=applyBatchMasks|applyUnionBatchMasks|unionBoundMask|prepareUnionBounds|batchTyped",
+      "/private/tmp/ruleix-adaptive-between/group-two/pair/candidate.test",
+      "/private/tmp/ruleix-adaptive-between/group-two/pair/profile-small/candidate.cpu"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "batchTypedMasks|batchTypedAdaptiveGroups|smallBetweenRule.*low.*applyUnionBatchMasks",
+      "/private/tmp/ruleix-adaptive-between/group-two/pair/candidate.test"
+    ],
+    "exit_code": 0
+  }
+]

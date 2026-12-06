@@ -330,3 +330,8 @@ See [contracts, source identities and paired controls](between-optimizations.md)
 
 Use endpoint-relative Typed validation for source groups of one or two IDs, preserving adjacent equal-query mask reuse and immutable endpoint ownership. Retain the complete original boundary-class kernel for larger groups and select once per group, avoiding per-operand checks and frame growth measured in intermediate prototypes. Build proves the tiny non-equality capability. Six paired final controls confirm 35–56% improvements for distinct tiny requests, 3–4% for repeated tiny requests, unchanged allocations and no statistically resolved final regression. Production remains neutral because this lane reaches only 39 of 1,031 reached offers per range in the observed mixed bank. Normalize benchmark heap setup before timing; preserve all prototype regressions, profiles, source hashes and corrective controls.
 See [contracts, source identities and paired controls](between-optimizations.md).
+
+## Adaptive Between: group-bounded (2026-12-06)
+
+Accept bounded union-two routing with one condition snapshot and no replayed operands. Preserve global boundary-class reuse for wider unions: threshold eight adds 500 comparisons and reproducibly slows the small-condition shared-class control. Conservative admission and early bounded proof remove that regression; production effect remains modest and not consistently resolved. The per-row candidate follows separately.
+See [contracts, source identities and paired controls](adaptive-between.md).

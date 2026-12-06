@@ -1,0 +1,111 @@
+Total: 1.50s
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.buyer int; github.com/typomaker/ruleix_test.store int; github.com/typomaker/ruleix_test.day int; github.com/typomaker/ruleix_test.low int; github.com/typomaker/ruleix_test.high int; github.com/typomaker/ruleix_test.nextLow int; github.com/typomaker/ruleix_test.nextHigh int; github.com/typomaker/ruleix_test.missing uint8; github.com/typomaker/ruleix_test.padding [24]uint64 },go.shape.int,go.shape.int]).applyBatchMasks in /private/tmp/ruleix-adaptive-between/group-final/pair/candidate-src/batch_typed.go
+     330ms      490ms (flat, cum) 32.67% of Total
+         .          .     45:func (r *eqRule[T, V, K]) applyBatchMasks(
+         .          .     46:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .     47:) {
+         .          .     48:   var postings [batchWidth]*equalitySet
+      10ms       10ms     49:   var results [batchWidth]uint64
+         .          .     50:   if work != nil {
+         .          .     51:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     52:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(postings)+unsafe.Sizeof(results)))
+         .          .     53:   }
+         .          .     54:   count := 0
+         .          .     55:   var wildcard uint64
+         .          .     56:   for slot, id := range ids {
+         .          .     57:       if r.wildcard.Contains(id) {
+         .          .     58:           wildcard |= uint64(1) << slot
+         .          .     59:       }
+         .          .     60:   }
+      10ms       10ms     61:   for i, row := range rows {
+         .          .     62:       if masks[i] == 0 {
+         .          .     63:           continue
+         .          .     64:       }
+         .          .     65:       var posting *equalitySet
+     220ms      230ms     66:       if value, present := r.get(values[row]); present {
+         .      100ms     67:           posting = r.values.get(r.equalityKey(value))
+         .          .     68:       }
+         .          .     69:       class := count - 1
+      20ms       20ms     70:       for ; class >= 0; class-- {
+      10ms       10ms     71:           if postings[class] == posting {
+         .          .     72:               break
+         .          .     73:           }
+         .          .     74:       }
+         .          .     75:       if class < 0 {
+         .          .     76:           class = count
+         .          .     77:           count++
+         .          .     78:           postings[class] = posting
+      40ms       90ms     79:           results[class] = batchEqualityMask(posting, ids, wildcard)
+         .          .     80:           if work != nil {
+         .          .     81:               work.maskEvaluations++
+         .          .     82:           }
+         .          .     83:       }
+      20ms       20ms     84:       masks[i] &= results[class]
+         .          .     85:   }
+         .          .     86:}
+         .          .     87:
+         .          .     88:// A compiled Between dictionary turns arbitrary comparator values into exact
+         .          .     89:// boundary positions. Position pairs are compact, collision-free result keys;
+ROUTINE ======================== github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix_test.buyer int; github.com/typomaker/ruleix_test.store int; github.com/typomaker/ruleix_test.day int; github.com/typomaker/ruleix_test.low int; github.com/typomaker/ruleix_test.high int; github.com/typomaker/ruleix_test.nextLow int; github.com/typomaker/ruleix_test.nextHigh int; github.com/typomaker/ruleix_test.missing uint8; github.com/typomaker/ruleix_test.padding [24]uint64 },go.shape.int]).applyUnionBatchMasks in /private/tmp/ruleix-adaptive-between/group-final/pair/candidate-src/batch_between_union.go
+     620ms      650ms (flat, cum) 43.33% of Total
+         .          .     66:func (r *smallBetweenRule[T, V]) applyUnionBatchMasks(
+         .          .     67:   values []T, rows []int, ids []uint32, masks []uint64, active uint64, work *batchWork,
+         .          .     68:) {
+         .          .     69:   var bounds unionBetweenBounds[V]
+         .          .     70:   r.prepareUnionBounds(ids, active, &bounds)
+         .          .     71:   var previous betweenLocalQueryKey[V]
+         .          .     72:   var result uint64
+         .          .     73:   ready := false
+         .          .     74:   if work != nil {
+         .          .     75:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     76:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(bounds)+unsafe.Sizeof(previous)+unsafe.Sizeof(result)))
+         .          .     77:   }
+      30ms       30ms     78:   for i, row := range rows {
+      30ms       30ms     79:       if masks[i] == 0 {
+         .          .     80:           continue
+         .          .     81:       }
+         .          .     82:       // Share one by-value condition snapshot between the endpoint getters.
+         .          .     83:       // Repeating values[row] adds a second slice-to-temporary copy for large T.
+     110ms      110ms     84:       value := values[row]
+     210ms      240ms     85:       from, hasFrom := r.from.get(value)
+     160ms      160ms     86:       until, hasUntil := r.until.get(value)
+      10ms       10ms     87:       same := ready && previous.hasFrom == hasFrom && previous.hasUntil == hasUntil &&
+      30ms       30ms     88:           (!hasFrom || r.from.compare(from, previous.from) == 0) &&
+      10ms       10ms     89:           (!hasUntil || r.until.compare(until, previous.until) == 0)
+         .          .     90:       if !same {
+         .          .     91:           result = r.unionBoundMask(&bounds,
+         .          .     92:               optionalValue[V]{value: from, ok: hasFrom}, optionalValue[V]{value: until, ok: hasUntil})
+         .          .     93:           previous = betweenLocalQueryKey[V]{from: from, until: until, hasFrom: hasFrom, hasUntil: hasUntil}
+         .          .     94:           ready = true
+         .          .     95:           if work != nil {
+         .          .     96:               work.maskEvaluations++
+         .          .     97:           }
+         .          .     98:       }
+      30ms       30ms     99:       masks[i] &= result
+         .          .    100:   }
+         .          .    101:}
+ROUTINE ======================== github.com/typomaker/ruleix.batchTypedAdaptiveGroups[go.shape.struct { github.com/typomaker/ruleix_test.buyer int; github.com/typomaker/ruleix_test.store int; github.com/typomaker/ruleix_test.day int; github.com/typomaker/ruleix_test.low int; github.com/typomaker/ruleix_test.high int; github.com/typomaker/ruleix_test.nextLow int; github.com/typomaker/ruleix_test.nextHigh int; github.com/typomaker/ruleix_test.missing uint8; github.com/typomaker/ruleix_test.padding [24]uint64 }] in /private/tmp/ruleix-adaptive-between/group-final/pair/candidate-src/batch_adaptive_group.go
+      20ms      1.18s (flat, cum) 78.67% of Total
+         .          .     17:func batchTypedAdaptiveGroups[T any](
+         .          .     18:   root *allRule[T], values []T, rows []int, ids []uint32, masks []uint64, anchor int, work *batchWork,
+         .          .     19:) {
+         .          .     20:   active := batchAllBits(len(ids))
+         .          .     21:   for pass := range 2 {
+         .          .     22:       for child, rule := range root.children {
+         .       20ms     23:           _, cheap := rule.(candidateMaskSource[T])
+         .          .     24:           if child == anchor || cheap != (pass == 0) {
+         .          .     25:               continue
+         .          .     26:           }
+         .          .     27:           if !cheap && active != batchAllBits(len(ids)) && bits.OnesCount64(active) <= batchAdaptiveGroupLimit {
+         .      650ms     28:               rule.(unionBatchMaskOperand[T]).applyUnionBatchMasks(values, rows, ids, masks, active, work)
+         .          .     29:           } else {
+      10ms      500ms     30:               rule.(batchMaskOperand[T]).applyBatchMasks(values, rows, ids, masks, work)
+         .          .     31:           }
+         .          .     32:           // This replaces the existing alive scan, not an extra pass over rows.
+         .          .     33:           active = 0
+      10ms       10ms     34:           for _, mask := range masks {
+         .          .     35:               active |= mask
+         .          .     36:           }
+         .          .     37:           if active == 0 {
+         .          .     38:               return
+         .          .     39:           }

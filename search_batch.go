@@ -249,6 +249,8 @@ func (ix *Index[C, ID]) searchBatchGroup(
 		// keeping tiny dispatch out of the legacy wide operand loop.
 		if card <= 2 {
 			batchTypedTinyMasks(root, values, rows, ids, masks, anchor, work)
+		} else if root.orderedCandidates != 0 {
+			batchTypedAdaptiveGroups(root, values, rows, ids, masks, anchor, work)
 		} else {
 			batchTypedMasks(root, values, rows, ids, masks, anchor, work)
 		}
