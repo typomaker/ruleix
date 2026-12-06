@@ -3,6 +3,7 @@ package ruleix_test
 import (
 	"context"
 	"fmt"
+	"runtime"
 	"runtime/pprof"
 	"slices"
 	"testing"
@@ -27,6 +28,9 @@ import (
 // and six interleaved samples/route: ordinary Local 36671 -> Typed 15615.5 ns,
 // 771 -> 0 B/op and 9 -> 0 allocations/op. One context/request on both routes;
 // only the public strategy constant differs. See docs/batch-route-verification.md.
+// Latest Between audit: 16d2cdc versus final source, six paired 10000x runs,
+// original dump and pre-timing GC: Fresh mixed/broad +0.4%/-0.6% (unresolved),
+// unchanged 0 B/op and 0 allocations/op. See docs/between-optimizations.md.
 func BenchmarkProductionBatch(b *testing.B) {
 	rows, ids := loadProductionDumpBenchmark(b)
 	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
@@ -95,6 +99,10 @@ func benchmarkPublicProductionCase(
 	const chunkSize = 256
 	chunk := make([]productionDumpConstraint, chunkSize*length)
 	samples := make([]time.Duration, b.N)
+	// Normalize the live heap after building, warming and allocating samples.
+	// Short controls must not inherit a preceding benchmark's GC trigger point.
+	// Search allocations and all GC during measured requests remain timed.
+	runtime.GC()
 	b.ReportAllocs()
 	b.ResetTimer()
 	b.StopTimer()

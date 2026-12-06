@@ -1,0 +1,11 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkBetweenTiny/IDs1/distinct/100             20000          8689 ns/op           0 B/op          0 allocs/op
+BenchmarkBetweenTiny/IDs1/boundary-equal/100       20000          6727 ns/op           0 B/op          0 allocs/op
+BenchmarkBetweenTiny/IDs1/missing/100              20000          4721 ns/op           0 B/op          0 allocs/op
+BenchmarkBetweenTiny/IDs2/distinct/100             20000          8669 ns/op           0 B/op          0 allocs/op
+BenchmarkBetweenTiny/IDs2/boundary-equal/100       20000          6657 ns/op           0 B/op          0 allocs/op
+BenchmarkBetweenTiny/IDs2/missing/100              20000          4753 ns/op           0 B/op          0 allocs/op
+PASS

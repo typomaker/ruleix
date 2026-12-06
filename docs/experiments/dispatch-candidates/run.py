@@ -10,7 +10,7 @@ import sys
 
 control = argparse.ArgumentParser(add_help=False)
 control.add_argument('--snapshot', type=Path)
-control.add_argument('--native-fixture', type=Path)
+control.add_argument('--native-fixture', type=Path, action='append', default=[])
 options, remaining = control.parse_known_args()
 sys.argv = [sys.argv[0], *remaining]
 source = Path(__file__).resolve().parents[1] / 'public-production' / 'run.py'
@@ -38,8 +38,8 @@ def run(command, target, env):
         text = fixture.read_text().split('// The opt-in record describes actual dispatch')[0]
         text = text.replace('\t"encoding/json"\n', '').replace('\t"os"\n', '')
         fixture.write_text(text)
-        if options.native_fixture:
-            shutil.copyfile(options.native_fixture, directory / options.native_fixture.name)
+        for fixture_path in options.native_fixture:
+            shutil.copyfile(fixture_path, directory / fixture_path.name)
     if '-test.run=^TestProduction' in command:
         command = ['-test.run=^Test(Production|DispatchAudit|NativeCaptureScalar|OrderedAllCaptureScalar)' if x == '-test.run=^TestProduction' else x for x in command]
     return original_run(command, target, env)
@@ -59,12 +59,16 @@ def prepare(args, env):
     fixture = 'dispatch_audit_test.go'
     assert (args.output / 'baseline-src' / fixture).read_bytes() == (args.output / 'candidate-src' / fixture).read_bytes()
     metadata['original_fixture_sha256'] = dict(metadata['fixture_sha256'])
-    if options.native_fixture:
-        name = options.native_fixture.name
+    for index, fixture_path in enumerate(options.native_fixture):
+        name = fixture_path.name
         before, after = args.output / 'baseline-src' / name, args.output / 'candidate-src' / name
-        assert before.read_bytes() == after.read_bytes() == options.native_fixture.read_bytes()
+        assert before.read_bytes() == after.read_bytes() == fixture_path.read_bytes()
         metadata['fixture_sha256'][name] = runner.digest(before)
-        metadata['native_fixture'] = {'path': str(options.native_fixture.resolve()), 'sha256': runner.digest(before)}
+        record = {'path': str(fixture_path.resolve()), 'sha256': runner.digest(before)}
+        if index == 0:
+            metadata['native_fixture'] = record
+        else:
+            metadata.setdefault('additional_fixtures', []).append(record)
     metadata['fixture_sha256'][fixture] = runner.digest(args.output / 'baseline-src' / fixture)
     for variant in ['baseline', 'candidate']:
         metadata[variant]['production_sha256'] = {p.name: runner.digest(p) for p in (args.output / (variant + '-src')).glob('*.go') if not p.name.endswith('_test.go')}
@@ -77,7 +81,7 @@ def prepare(args, env):
     runner.write_json(args.output / 'source.patch.json', {'patch': ''.join(patches)})
     metadata['candidate_snapshot'] = {'path': str(options.snapshot.resolve()),
         'identity': json.loads((options.snapshot / 'identity.json').read_text()),
-        'fixture_projection': 'Remove untimed private route-facts test and its imports on BOTH sides; public benchmark/scalar bodies unchanged.',
+        'fixture_projection': 'Remove private route-facts on BOTH sides; all shared public benchmark/scalar fixtures, including explicit overrides, are byte-identical between binaries.',
         'entry': 'Public Index.Search only; no timed private bridge or SearchOne.'}
     runner.write_json(path, metadata)
 

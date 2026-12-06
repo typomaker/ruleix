@@ -142,6 +142,7 @@ func BenchmarkBetweenCapture(b *testing.B) {
 // controls use a whole-index equality group. Initial six paired 20000x samples
 // against 501c024: N512/IDs2/1 -7.6%, IDs8/1 -25.7%, unchanged allocations.
 // The audit report records final controls and source identities.
+//
 //nolint:gocognit // Keep the explicit group-size and batch dimensions beside construction.
 func BenchmarkBetweenCandidateGroup(b *testing.B) {
 	for _, n := range []int{512, 4096} {
@@ -174,6 +175,125 @@ func BenchmarkBetweenCandidateGroup(b *testing.B) {
 						index.Search(bank[i%len(bank)], out)
 					}
 				})
+			}
+		}
+	}
+}
+
+// BenchmarkBetweenTiny uses 1,024 IDs and 32 endpoint pairs. Each source group
+// has the stated candidate count; raw-distinct and boundary-equal requests
+// distinguish endpoint work from class-result reuse. Construction is untimed.
+// M1 Max, Go 1.27.3, P1/GOGC100: six paired 100000x samples against
+// 16d2cdc: repeated 1/2-ID batches -4.1%/-3.4%; 4/8-ID distinct controls
+// -0.06%/-0.47%. Distinct 1/2-ID batches improve 56%/52% in calibrated pairs.
+// The audit report records source identities and all production controls.
+//
+//nolint:gocognit // Keep the candidate, query and batch dimensions explicit.
+func BenchmarkBetweenTiny(b *testing.B) {
+	for _, count := range []int{1, 2, 4, 8, 16} {
+		for _, mode := range []string{"repeat", "distinct", "boundary-equal", "missing"} {
+			for _, width := range []int{16, 100} {
+				b.Run(fmt.Sprintf("IDs%d/%s/%d", count, mode, width), func(b *testing.B) {
+					rows, ids := betweenCaptureRows(1024, false)
+					for i := range rows {
+						rows[i].key = i / count
+						rows[i].lower = (i % 32) * 4
+						rows[i].upper = rows[i].lower + 1000
+						rows[i].missing = 0
+					}
+					index, err := New[betweenCaptureValue, int](betweenCaptureSchema(true)).Build(Zip(rows, ids))
+					if err != nil {
+						b.Fatal(err)
+					}
+					var bank [16][]betweenCaptureValue
+					for k := range bank {
+						bank[k] = make([]betweenCaptureValue, width)
+						for j := range bank[k] {
+							lower, upper := 64, 1000
+							if mode == "distinct" {
+								lower = (k*width + j) % 128
+								upper = 1000 + (k*width+j)%128
+							}
+							if mode == "boundary-equal" {
+								lower = 64 + (j % 3)
+								upper = 1001 + (j % 3)
+							}
+							bank[k][j] = betweenCaptureValue{key: k % (1024 / count), lower: lower, upper: upper}
+							if mode == "missing" {
+								bank[k][j].missing = uint8(j % 4)
+							}
+						}
+					}
+					out := make([][]int, width)
+					b.ReportAllocs()
+					b.ResetTimer()
+					for i := 0; i < b.N; i++ {
+						for j := range out {
+							out[j] = out[j][:0]
+						}
+						index.Search(bank[i%len(bank)], out)
+					}
+				})
+			}
+		}
+	}
+}
+
+//nolint:gocognit // Independent per-ID node sets model duplicates across different equality keys.
+func TestOrderedAllCaptureScalarTinyBetween(t *testing.T) {
+	for _, count := range []int{1, 2, 4, 8, 16} {
+		for _, aliases := range []bool{false, true} {
+			rows, ids := betweenCaptureRows(1024, false)
+			for i := range rows {
+				rows[i].key = i / count
+				rows[i].lower = (i % 32) * 4
+				rows[i].upper = rows[i].lower + 1000
+				rows[i].missing = 0
+				if i%37 == 0 {
+					rows[i].missing = uint8(i % 4)
+				}
+				if aliases {
+					ids[i] = i / 2
+				}
+			}
+			index, err := New[betweenCaptureValue, int](betweenCaptureSchema(true)).Build(Zip(rows, ids))
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, width := range []int{1, 16, 100} {
+				qs := make([]betweenCaptureValue, width)
+				want := make([][]int, width)
+				out := make([][]int, width)
+				for j := range qs {
+					q := betweenCaptureValue{key: (j / 25) % (1024 / count),
+						lower: 4*(j%32) + j%3, upper: 1000 + 4*(j%32) + j%3, missing: uint8(j % 4)}
+					qs[j] = q
+					selected, lower, upper := map[int]bool{}, map[int]bool{}, map[int]bool{}
+					for i, row := range rows {
+						id := ids[i]
+						selected[id] = selected[id] || row.key == q.key
+						lower[id] = lower[id] || row.missing&1 != 0 || (q.missing&1 == 0 && row.lower <= q.lower)
+						upper[id] = upper[id] || row.missing&2 != 0 || (q.missing&2 == 0 && q.upper <= row.upper)
+					}
+					for id := range selected {
+						if selected[id] && lower[id] && upper[id] {
+							want[j] = append(want[j], id)
+						}
+					}
+					slices.Sort(want[j])
+				}
+				for range 2 {
+					for j := range out {
+						out[j] = out[j][:0]
+					}
+					index.Search(qs, out)
+					for j := range out {
+						slices.Sort(out[j])
+						if !slices.Equal(out[j], want[j]) {
+							t.Fatalf("count=%d aliases=%v width=%d query=%d got=%v want=%v", count, aliases, width, j, out[j], want[j])
+						}
+					}
+				}
 			}
 		}
 	}

@@ -1,0 +1,46 @@
+[
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=applyBatchMasks|applyTinyBatchMasks",
+      "/private/tmp/ruleix-between-optimizations/typed-tiny/pair/baseline.test",
+      "/private/tmp/ruleix-between-optimizations/typed-tiny/pair/profile-repeat/baseline.cpu"
+    ],
+    "output": "baseline-lines.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "smallBetweenRule.*applyBatchMasks",
+      "/private/tmp/ruleix-between-optimizations/typed-tiny/pair/baseline.test"
+    ],
+    "output": "baseline-assembly.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=applyBatchMasks|applyTinyBatchMasks",
+      "/private/tmp/ruleix-between-optimizations/typed-tiny/pair/candidate.test",
+      "/private/tmp/ruleix-between-optimizations/typed-tiny/pair/profile-repeat/candidate.cpu"
+    ],
+    "output": "candidate-lines.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "smallBetweenRule.*applyBatchMasks",
+      "/private/tmp/ruleix-between-optimizations/typed-tiny/pair/candidate.test"
+    ],
+    "output": "candidate-assembly.txt"
+  }
+]

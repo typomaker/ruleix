@@ -1,0 +1,22 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-06 06:38:45 MSK
+Showing nodes accounting for 32832, 99.60% of 32963 total
+Dropped 10 nodes (cum <= 164)
+      flat  flat%   sum%        cum   cum%
+     32768 99.41% 99.41%      32768 99.41%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).insertNewKeyValueAt (inline)
+        64  0.19% 99.60%      32962   100%  github.com/typomaker/ruleix.BenchmarkBetweenTiny.func1
+         0     0% 99.60%      32768 99.41%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0% 99.60%      32896 99.80%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).Build
+         0     0% 99.60%      32896 99.80%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int }]).insert
+         0     0% 99.60%      32768 99.41%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).insert
+         0     0% 99.60%      32768 99.41%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insert (inline)
+         0     0% 99.60%      32768 99.41%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertOrdered
+         0     0% 99.60%      32768 99.41%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+         0     0% 99.60%      32768 99.41%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).insert
+         0     0% 99.60%      32896 99.80%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int].func1
+         0     0% 99.60%      32896 99.80%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]
+         0     0% 99.60%      32896 99.80%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int].func1
+         0     0% 99.60%      32896 99.80%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]
+         0     0% 99.60%      32941 99.93%  testing.(*B).run1.func1
+         0     0% 99.60%      32962   100%  testing.(*B).runN

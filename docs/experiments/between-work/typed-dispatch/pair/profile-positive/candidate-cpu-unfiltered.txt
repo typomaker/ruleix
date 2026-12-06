@@ -1,0 +1,37 @@
+File: candidate.test
+Type: cpu
+Time: 2026-12-06 06:38:45 MSK
+Duration: 579.41ms, Total samples = 400ms (69.04%)
+Showing nodes accounting for 400ms, 100% of 400ms total
+Showing top 30 nodes out of 33
+      flat  flat%   sum%        cum   cum%
+     140ms 35.00% 35.00%      260ms 65.00%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).applyTinyBatchMasks
+     110ms 27.50% 62.50%      110ms 27.50%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).tinyBoundMask
+      40ms 10.00% 72.50%      300ms 75.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatchGroup
+      30ms  7.50% 80.00%       50ms 12.50%  github.com/typomaker/ruleix.getOptional[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int] (inline)
+      20ms  5.00% 85.00%       70ms 17.50%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int,go.shape.int]).batchPostings
+      20ms  5.00% 90.00%       20ms  5.00%  github.com/typomaker/ruleix.betweenCaptureSchema.func3
+      10ms  2.50% 92.50%      380ms 95.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatch
+      10ms  2.50% 95.00%      390ms 97.50%  github.com/typomaker/ruleix.BenchmarkBetweenTiny.func1
+      10ms  2.50% 97.50%       10ms  2.50%  github.com/typomaker/ruleix.betweenCaptureSchema.func2
+      10ms  2.50%   100%       10ms  2.50%  internal/runtime/atomic.(*UnsafePointer).StoreNoWB (inline)
+         0     0%   100%      380ms 95.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).Search (inline)
+         0     0%   100%      370ms 92.50%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatchChunk
+         0     0%   100%       10ms  2.50%  github.com/typomaker/ruleix.BenchmarkBetweenTiny
+         0     0%   100%      260ms 65.00%  github.com/typomaker/ruleix.batchTypedMasks[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int }]
+         0     0%   100%       10ms  2.50%  internal/runtime/atomic.(*Pointer[go.shape.struct { runtime.spanSetBlockHeader2; runtime.spans [512]runtime.atomicMSpanPointer }]).StoreNoWB (inline)
+         0     0%   100%       10ms  2.50%  regexp.Compile (inline)
+         0     0%   100%       10ms  2.50%  regexp.compile
+         0     0%   100%       10ms  2.50%  regexp.compileOnePass
+         0     0%   100%       10ms  2.50%  regexp.onePassCopy
+         0     0%   100%       10ms  2.50%  runtime.(*mcache).nextFree
+         0     0%   100%       10ms  2.50%  runtime.(*mcache).refill
+         0     0%   100%       10ms  2.50%  runtime.(*mcentral).uncacheSpan
+         0     0%   100%       10ms  2.50%  runtime.(*spanSet).push
+         0     0%   100%       10ms  2.50%  runtime.makeslice
+         0     0%   100%       10ms  2.50%  runtime.mallocgc
+         0     0%   100%       10ms  2.50%  runtime.mallocgcSmallScanHeader
+         0     0%   100%       10ms  2.50%  testing.(*B).Run
+         0     0%   100%      390ms 97.50%  testing.(*B).launch
+         0     0%   100%       10ms  2.50%  testing.(*B).run1.func1
+         0     0%   100%      400ms   100%  testing.(*B).runN

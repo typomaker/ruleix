@@ -161,3 +161,154 @@ Evidence: [prototype](experiments/between-work/prepared/pair/prepared.json),
 [long singleton control](experiments/between-work/prepared-count-first/pair/singleton-precision/run-summary.json),
 [group confirmations](experiments/between-work/prepared-count-first/pair/final-single/run-summary.json),
 and [coverage](experiments/between-work/prepared-count-first/diff-coverage.txt).
+
+## Candidate 3: tiny Typed Between groups
+
+The new Typed lane applies only to a source group of one or two IDs. It borrows
+pointers to their immutable stored endpoint values, then compares each reached
+query directly against those endpoints. This avoids two binary searches over
+the entire boundary dictionary and a result-class scan. Pointer descriptors
+also avoid copying arbitrary large endpoint types into the preparation frame.
+
+Adjacent equal raw query values reuse the complete source-group mask. That mask
+is intersected with each incoming survivor mask; differing earlier rejections
+cannot reintroduce an ID. Missing queries, stored wildcards and independent
+minimum/maximum endpoints for duplicate IDs retain their established semantics.
+No values are boxed and no query-dependent state is retained between calls.
+
+The other necessary lanes remain:
+
+- Equality operands use posting-identity masks at every group size. The endpoint
+  capability is irrelevant to equality lookup and is never selected for it.
+- Small Between source groups of 1–2 IDs use endpoint-relative comparisons.
+  They benefit most from distinct raw values, including values sharing a global
+  boundary class. Exact adjacent repetition retains its existing cheap reuse.
+- Between groups of 3 or more IDs keep the original global boundary-class
+  kernel. It amortizes one result over multiple IDs and reuses equal boundary
+  pairs even when raw query values differ. Four-ID extension was not enabled:
+  the crossover for extending the new lane has not been established.
+- Ordinary/unsupported/observed/excluded search continues its existing dispatch.
+  Candidate 3 changes neither its ordering nor its Local boundary caches.
+
+Build explicitly proves the tiny capability for admitted non-equality mask
+operands. Both public Typed entries share this proof. A test-only prospective
+operand with ordinary batch masks but no tiny masks is conservatively rejected;
+Eq and small Between are still the same admitted production implementations.
+This prevents adding an unchecked alternate execution path for a future type.
+
+Parent: `16d2cdca20f482bdce064042d5ef8441b9ecfa09`. Intermediate dispatch source:
+`typed-dispatch/pair/prepared.json`. Its six paired 100,000-call controls measured:
+
+| Batch of 100 | Baseline ns | Candidate ns | Change |
+| --- | ---: | ---: | ---: |
+| 1 ID, adjacent repeated query | 3636 | 3498.5 | -3.8% |
+| 2 IDs, adjacent repeated query | 3744 | 3576 | -4.5% |
+| 4 IDs, distinct values, original lane | 8793 | 8792.5 | -0.01% |
+| 8 IDs, distinct values, original lane | 8964 | 8963.5 | -0.01% |
+
+Calibrated six-pair distinct-value cases improved 55%/52% for 1/2 IDs;
+raw-different values sharing a boundary class improved 41%/35%. Missing-bound
+cases improved 25%/21%. These figures describe source groups of the stated
+size, not the number of final matches or the size of the whole stored index.
+The synthetic bank has 16 requests reapplied cyclically. The production Fresh
+stream generates new full requests using the common pinned workload.
+
+The first prototype had two avoidable costs. Its tiny loop sat behind a wrapper
+and used a different getter expression from the established repeated-query
+loop. Repeated-query regressions reproduced at +1.8%/+2.1%; paired CPU/allocation
+profiles and assembly were collected. Removing the wrapper and restoring direct
+getter calls corrected the combined signal. Their individual contributions were
+not isolated, so the report does not assign an exact percentage to each.
+
+The next prototype still called the original large-group kernel through a new
+method, reproducing about +1.2% on 8-ID distinct batches. It was profiled on both
+sides. Moving the selection into Typed dispatch removed the extra kernel call;
+the original large-group method body is byte-identical to the parent (recorded
+in `legacy-kernel-proof.json`), and the long 4/8-ID controls returned to equality.
+The small branch needs its own concrete method, not a wrapper around every old
+call. Neither prototype regression is intentionally accepted.
+
+An initial production-single control flagged +3.9%. Its longer six-pair
+100,000-call confirmation was 2126.5 -> 2102.5 ns (-1.1%, unresolved). All
+prototype, correction and final samples remain in the archive. CPU profiles
+are diagnostic rather than acceptance timings, and cannot independently resolve
+every roughly 1% movement; explicit corrective comparisons are retained.
+
+The untimed original-dump route census explains the limited production effect.
+Across the entire mixed bank, each Between operand reached 1,031 offers out of
+6,400. Only 39 reached offers belonged to source groups of 1–2 IDs (3.8%).
+The other reached offers had source groups of 3–16 IDs, frequently with only
+one or two *active mask bits*. Source-group cardinality and a row's surviving
+mask cardinality are different facts. This candidate intentionally specializes
+the former. A further surviving-mask/union specialization requires a separate
+reuse proof and measurement; no unmeasured extension to larger groups is shipped.
+The census uses an instrumented disposable source clone, never a timed binary,
+and retains only counts, not private production rows or query values.
+
+## Stabilizing short production measurements
+
+The final original-harness matrix again flagged the mixed singleton at +4.3%,
+while the isolated 100,000-call confirmation was neutral. A dedicated six-pair
+GC ablation using exactly the same frozen binaries measured isolated 20,000-call
+GOGC=100 medians of 1935.5 -> 1927 ns, and 100,000-call medians of
+2125 -> 2085.5 ns. With GOGC disabled, the 100,000-call medians were approximately
+1953 -> 1951 ns. Allocation counts stayed 10/request and 783 bytes/request.
+The flags therefore depend on setup/workload context and iteration length;
+these observations alone do not prove GC is their sole cause.
+
+The benchmark now explicitly collects GC after Build, output warmup and sample
+allocation, before resetting the timer. This normalizes the starting live heap
+and pool generation instead of inheriting a preceding sub-benchmark's trigger
+point. All search allocations and GC occurring during measured requests remain
+included. The timed public Search loop and request generation are unchanged.
+The comparison runner accepts multiple explicit shared-fixture overrides and
+records/asserts each fixture's exact bytes on both sides; old single-fixture
+commands remain compatible. The final normalized comparison records both the
+synthetic fixture and this production benchmark setup override separately.
+
+The full follow-up found residual roughly 1% large-group movement. Assembly
+localized an additional cost in the shared Typed dispatcher itself: its frame
+grew from 176 to 192 bytes when the tiny interface branch was added inside the
+operand loop. Final correction selects once per source group in
+`searchBatchGroup`, using a separate tiny loop. The complete `batch_typed.go`
+file, not only its large Between method, is restored byte-for-byte to the
+parent. This also removes a redundant batch-interface assertion before the
+tiny-interface assertion. Build still proves both capabilities.
+
+The accepted source identity is now `typed-group/pair/prepared.json`.
+`legacy-kernel-proof.json` records unchanged ordinary query executor files and
+the complete legacy Typed kernel. The group branch is the necessary crossover
+decision; repeating that invariant decision for every operand is unnecessary.
+
+Final group-level checkpoint: six paired 100,000-call controls gave repeated
+1/2-ID batches -4.1%/-3.4%, original 4/8-ID distinct lanes -0.06%/-0.47%,
+compact repeated batches +0.12% (unresolved), and the unchanged ordinary
+2-ID All control -1.27%. Six paired 20,000-call distinct cases confirmed
+1/2-ID gains of 55.6%/52.2%, equal-boundary raw variations 40.3%/35.4%, and
+missing-bound cases 25.7%/20.9%. No final latency metric resolved as slower.
+
+The full normalized production Fresh matrix used 10,000 calls/case and six
+pairs. Mixed/broad were +0.4%/-0.6%; medium/tiny +0.7%/-1.0%, with the four
+empty cohorts between -1.3% and -0.04%. All are neutral for the purpose of a
+production speedup claim. Search allocations stayed unchanged, including
+0 B/op and 0 allocations/op for the measured Fresh mixed/broad routes.
+The original and normalized negative samples remain visible in the archive;
+the final crossover admission and complete legacy kernel isolation are the
+accepted implementation, rather than either intermediate dispatch experiment.
+
+Final candidate 3 verification: full original-dump and example tests, vet, lint
+and concurrent/race checks passed; changed executable coverage is 66/66 (100%).
+Scalar tests cover 1/2/4/8/16-ID groups, duplicated IDs across equality keys,
+missing/wildcard bounds, repeated/distinct/equal-boundary values and widths
+1/16/100. Explicit tests verify incoming masks, unsupported prospective Build
+capabilities and non-comparable slice endpoints.
+
+Accepted evidence: [source and common-fixture identities](experiments/between-work/typed-group/pair/prepared.json),
+[long controls](experiments/between-work/typed-group/pair/group-controls/run-summary.json),
+[full short matrix](experiments/between-work/typed-group/pair/group-matrix/run-summary.json),
+[production Fresh matrix](experiments/between-work/typed-group/pair/group-production/run-summary.json),
+[distinct tiny cases](experiments/between-work/typed-group/pair/group-distinct/run-summary.json),
+[coverage](experiments/between-work/typed-group/diff-coverage.txt), and
+[untimed production census](experiments/between-work/typed-direct/route-audit.json).
+All archived phases and reproduction instructions are indexed in
+[the evidence directory](experiments/between-work/README.md).

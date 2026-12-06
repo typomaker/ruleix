@@ -39,3 +39,21 @@ func TestTypedOperandInvariantFailsBeforeGenericExecution(t *testing.T) {
 		batchTypedMasks(root, []int{1}, []int{0}, []uint32{0}, []uint64{1}, 0, nil)
 	})
 }
+
+// A future non-equality mask must prove both Typed group lanes at Build.
+type boundaryOnlyPreparedMask struct{ localOnlyPreparedMask }
+
+func (boundaryOnlyPreparedMask) applyBatchMasks([]int, []int, []uint32, []uint64, *batchWork) {}
+
+func TestPreparedBatchProofRequiresTinyNonEqualityMasks(t *testing.T) {
+	equality := Include(func(v int) (int, bool) { return v, true })
+	boundaryOnly := boundaryOnlyPreparedMask{localOnlyPreparedMask{equality}}
+	_, batch := any(boundaryOnly).(batchMaskOperand[int])
+	require.True(t, batch)
+	_, tiny := any(boundaryOnly).(tinyBatchMaskOperand[int])
+	require.False(t, tiny)
+	root := &allRule[int]{children: []Rule[int]{equality, boundaryOnly}}
+	root.prepareNarrowMaskOperands()
+	require.False(t, root.narrowMaskPrepared)
+	require.Zero(t, root.shortBatchAnchor)
+}

@@ -1,0 +1,21 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-06 06:24:44 MSK
+Showing nodes accounting for 5754, 99.55% of 5780 total
+Dropped 9 nodes (cum <= 28)
+      flat  flat%   sum%        cum   cum%
+      5461 94.48% 94.48%       5461 94.48%  runtime/pprof.(*profileBuilder).emitLocation
+       293  5.07% 99.55%        293  5.07%  regexp.onePassCopy
+         0     0% 99.55%        293  5.07%  github.com/typomaker/ruleix.BenchmarkBetweenTiny
+         0     0% 99.55%        293  5.07%  regexp.Compile (inline)
+         0     0% 99.55%        293  5.07%  regexp.compile
+         0     0% 99.55%        293  5.07%  regexp.compileOnePass
+         0     0% 99.55%       5461 94.48%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0% 99.55%       5461 94.48%  runtime/pprof.(*profileBuilder).build
+         0     0% 99.55%       5461 94.48%  runtime/pprof.profileWriter
+         0     0% 99.55%        293  5.07%  testing.(*B).Run
+         0     0% 99.55%        316  5.47%  testing.(*B).run1.func1
+         0     0% 99.55%        318  5.50%  testing.(*B).runN
+         0     0% 99.55%        293  5.07%  testing.(*matcher).fullName
+         0     0% 99.55%        293  5.07%  testing.simpleMatch.matches
+         0     0% 99.55%        293  5.07%  testing/internal/testdeps.TestDeps.MatchString

@@ -1,0 +1,29 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-06 07:00:43 MSK
+Duration: 1.04s, Total samples = 850ms (82.01%)
+Showing nodes accounting for 850ms, 100% of 850ms total
+      flat  flat%   sum%        cum   cum%
+     210ms 24.71% 24.71%      720ms 84.71%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).applyBatchMasks
+     180ms 21.18% 45.88%      180ms 21.18%  cmp.Compare[go.shape.int]
+     110ms 12.94% 58.82%      290ms 34.12%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).batchBoundaryKey.func1 (inline)
+      90ms 10.59% 69.41%       90ms 10.59%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).batchBoundaryKey.func2 (inline)
+      50ms  5.88% 75.29%      480ms 56.47%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).batchBoundaryKey
+      50ms  5.88% 81.18%       60ms  7.06%  github.com/typomaker/ruleix.getOptional[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int] (inline)
+      50ms  5.88% 87.06%      430ms 50.59%  sort.Search (inline)
+      40ms  4.71% 91.76%      100ms 11.76%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int,go.shape.int]).batchPostings
+      20ms  2.35% 94.12%       20ms  2.35%  github.com/typomaker/ruleix.batchBoundMask (inline)
+      10ms  1.18% 95.29%      850ms   100%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatchChunk
+      10ms  1.18% 96.47%      730ms 85.88%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatchGroup
+      10ms  1.18% 97.65%       10ms  1.18%  github.com/typomaker/ruleix.betweenCaptureSchema.func3
+      10ms  1.18% 98.82%       10ms  1.18%  runtime.asyncPreempt
+      10ms  1.18%   100%       10ms  1.18%  runtime.mapaccess2_fast64
+         0     0%   100%      850ms   100%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).Search (inline)
+         0     0%   100%      850ms   100%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatch
+         0     0%   100%       10ms  1.18%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int,go.shape.int]).candidateMaskPosting
+         0     0%   100%       10ms  1.18%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+         0     0%   100%      850ms   100%  github.com/typomaker/ruleix.BenchmarkBetweenTiny.func1
+         0     0%   100%       10ms  1.18%  github.com/typomaker/ruleix.batchAnchor[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int }]
+         0     0%   100%      720ms 84.71%  github.com/typomaker/ruleix.batchTypedMasks[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int }]
+         0     0%   100%      850ms   100%  testing.(*B).launch
+         0     0%   100%      850ms   100%  testing.(*B).runN

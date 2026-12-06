@@ -1,0 +1,13 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionBatch/Fresh/mixed/100               10000         14392 ns/op           100.0 conditions/request          4.000 output-capacity/offer         25083 p99-ns/request        27458 p99.9-ns/request      96630 rows/index        10000 unique-requests         1 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/tiny/100                10000          9292 ns/op           100.0 conditions/request          1.000 output-capacity/offer         12458 p99-ns/request        14459 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/medium/100              10000         15514 ns/op           100.0 conditions/request          4.000 output-capacity/offer         21083 p99-ns/request        24791 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/broad/100               10000         17727 ns/op           100.0 conditions/request          3.000 output-capacity/offer         25500 p99-ns/request        55875 p99.9-ns/request      96630 rows/index        10000 unique-requests         1 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/zero/100                10000          1485 ns/op           100.0 conditions/request          0 output-capacity/offer          1583 p99-ns/request         4292 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/storezero/100           10000          1526 ns/op           100.0 conditions/request          0 output-capacity/offer          1583 p99-ns/request         2083 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/slotzero/100            10000          1406 ns/op           100.0 conditions/request          0 output-capacity/offer          1459 p99-ns/request         6584 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/intersectzero/100       10000          4173 ns/op           100.0 conditions/request          0 output-capacity/offer          4375 p99-ns/request         9459 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+PASS

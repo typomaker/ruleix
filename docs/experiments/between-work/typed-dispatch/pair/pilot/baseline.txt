@@ -1,0 +1,18 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkBetweenTiny/IDs1/repeat/100                 100          3754 ns/op          16 B/op          1 allocs/op
+BenchmarkBetweenTiny/IDs1/distinct/100               100          9047 ns/op           8 B/op          0 allocs/op
+BenchmarkBetweenTiny/IDs1/boundary-equal/100         100          6776 ns/op          16 B/op          1 allocs/op
+BenchmarkBetweenTiny/IDs1/missing/100                100          4829 ns/op          10 B/op          0 allocs/op
+BenchmarkBetweenTiny/IDs2/repeat/100                 100          3830 ns/op          32 B/op          2 allocs/op
+BenchmarkBetweenTiny/IDs2/distinct/100               100          9417 ns/op           9 B/op          0 allocs/op
+BenchmarkBetweenTiny/IDs2/boundary-equal/100         100          6872 ns/op          32 B/op          2 allocs/op
+BenchmarkBetweenTiny/IDs2/missing/100                100          4875 ns/op          14 B/op          0 allocs/op
+BenchmarkBetweenTiny/IDs4/distinct/100               100          9287 ns/op           9 B/op          0 allocs/op
+BenchmarkBetweenTiny/IDs8/distinct/100               100          9110 ns/op          10 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/mixed/100             100         16660 ns/op           100.0 conditions/request          4.000 output-capacity/offer         30750 p99-ns/request        31708 p99.9-ns/request      96630 rows/index          100.0 unique-requests           2 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/broad/100             100         17768 ns/op           100.0 conditions/request          3.000 output-capacity/offer         24833 p99-ns/request        25000 p99.9-ns/request      96630 rows/index          100.0 unique-requests           0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/1            100          2235 ns/op             1.000 conditions/request            4.000 output-capacity/offer          4167 p99-ns/request        20750 p99.9-ns/request      96630 rows/index        784 B/op         10 allocs/op
+PASS

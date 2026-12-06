@@ -1,0 +1,89 @@
+Total: 870ms
+ROUTINE ======================== github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).applyBatchMasks in /private/tmp/ruleix-between-optimizations/typed-dispatch/pair/candidate-src/batch_typed.go
+     220ms      750ms (flat, cum) 86.21% of Total
+         .          .    100:func (r *smallBetweenRule[T, V]) applyBatchMasks(
+         .          .    101:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .    102:) {
+         .          .    103:   var pairs [batchCandidateLimit]uint16
+         .          .    104:   var fromWild, untilWild uint64
+         .          .    105:   for slot, id := range ids {
+         .          .    106:       if uint64(id) < uint64(len(r.bounds.keys)) {
+      10ms       10ms    107:           pairs[slot] = r.bounds.values[r.bounds.keys[id]]
+         .          .    108:       }
+         .          .    109:       if r.from.wildcard.Contains(id) {
+         .          .    110:           fromWild |= uint64(1) << slot
+         .          .    111:       }
+         .          .    112:       if r.until.wildcard.Contains(id) {
+         .          .    113:           untilWild |= uint64(1) << slot
+         .          .    114:       }
+         .          .    115:   }
+      20ms       20ms    116:   var keys [batchWidth]uint32
+         .          .    117:   var results [batchWidth]uint64
+         .          .    118:   var previous betweenLocalQueryKey[V]
+         .          .    119:   if work != nil {
+         .          .    120:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .    121:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(pairs)+unsafe.Sizeof(keys)+
+         .          .    122:               unsafe.Sizeof(results)+unsafe.Sizeof(previous)))
+         .          .    123:   }
+         .          .    124:   var key uint32
+         .          .    125:   count := 0
+         .          .    126:   for i, row := range rows {
+         .          .    127:       if masks[i] == 0 {
+         .          .    128:           continue
+         .          .    129:       }
+      50ms       60ms    130:       from, hasFrom := r.from.get(values[row])
+      60ms       70ms    131:       until, hasUntil := r.until.get(values[row])
+         .          .    132:       same := count != 0 && previous.hasFrom == hasFrom && previous.hasUntil == hasUntil &&
+      10ms       20ms    133:           (!hasFrom || r.from.compare(from, previous.from) == 0) &&
+         .          .    134:           (!hasUntil || r.from.compare(until, previous.until) == 0)
+         .          .    135:       if !same {
+         .      490ms    136:           key = r.batchBoundaryKey(from, until, hasFrom, hasUntil)
+         .          .    137:           previous = betweenLocalQueryKey[V]{from: from, until: until, hasFrom: hasFrom, hasUntil: hasUntil}
+         .          .    138:       }
+         .          .    139:       class := count - 1
+      20ms       20ms    140:       for ; class >= 0; class-- {
+      40ms       40ms    141:           if keys[class] == key {
+         .          .    142:               break
+         .          .    143:           }
+         .          .    144:       }
+      10ms       10ms    145:       if class < 0 {
+         .          .    146:           class = count
+         .          .    147:           count++
+         .          .    148:           keys[class] = key
+         .       10ms    149:           results[class] = batchBoundMask(pairs[:len(ids)], key, fromWild, untilWild)
+         .          .    150:           if work != nil {
+         .          .    151:               work.maskEvaluations++
+         .          .    152:           }
+         .          .    153:       }
+         .          .    154:       masks[i] &= results[class]
+ROUTINE ======================== github.com/typomaker/ruleix.batchTypedMasks[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int }] in /private/tmp/ruleix-between-optimizations/typed-dispatch/pair/candidate-src/batch_typed.go
+      10ms      760ms (flat, cum) 87.36% of Total
+         .          .     12:func batchTypedMasks[T any](
+         .          .     13:   root *allRule[T], values []T, rows []int, ids []uint32, masks []uint64, anchor int, work *batchWork,
+         .          .     14:) {
+         .          .     15:   // Equality first is a cost heuristic: cheap rejection can skip boundary work.
+         .          .     16:   // An empty range can favor the reverse order; do not infer selectivity from
+         .          .     17:   // operator type alone (docs/batch-dispatch-audit.md#operand-order).
+         .          .     18:   for pass := range 2 {
+         .          .     19:       for child, rule := range root.children {
+      10ms       10ms     20:           _, cheap := rule.(candidateMaskSource[T])
+         .          .     21:           if child == anchor || cheap != (pass == 0) {
+         .          .     22:               continue
+         .          .     23:           }
+         .          .     24:           // Build proves this capability for both public batch admissions.
+         .          .     25:           operand, ok := rule.(batchMaskOperand[T])
+         .          .     26:           if !ok {
+         .          .     27:               panic("ruleix: batch operand lacks Build-prepared masks")
+         .          .     28:           }
+         .          .     29:           // Tiny endpoint capture is proved at Build for every non-equality
+         .          .     30:           // operand. Keep large groups on the original direct kernel call.
+         .          .     31:           if len(ids) <= 2 && !cheap {
+         .          .     32:               tiny := rule.(tinyBatchMaskOperand[T])
+         .          .     33:               tiny.applyTinyBatchMasks(values, rows, ids, masks, work)
+         .          .     34:           } else {
+         .      750ms     35:               operand.applyBatchMasks(values, rows, ids, masks, work)
+         .          .     36:           }
+         .          .     37:           alive := false
+         .          .     38:           for _, mask := range masks {
+         .          .     39:               alive = alive || mask != 0
+         .          .     40:           }

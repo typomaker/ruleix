@@ -1,0 +1,287 @@
+TEXT github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).applyBatchMasks(SB) /private/tmp/ruleix-between-optimizations/typed-tiny/pair/candidate-src/batch_between_tiny.go
+  batch_between_tiny.go:8   0x10024bdb0     f9400b90        MOVD 16(R28), R16
+  batch_between_tiny.go:8   0x10024bdb4     d10043f1        SUB $16, RSP, R17
+  batch_between_tiny.go:8   0x10024bdb8     eb10023f        CMP R16, R17
+  batch_between_tiny.go:8   0x10024bdbc     54000289        BLS 20(PC)
+  batch_between_tiny.go:8   0x10024bdc0     f8170ffe        MOVD.W R30, -144(RSP)
+  batch_between_tiny.go:8   0x10024bdc4     f81f83fd        MOVD R29, -8(RSP)
+  batch_between_tiny.go:8   0x10024bdc8     d10023fd        SUB $8, RSP, R29
+  batch_between_tiny.go:8   0x10024bdcc     f90057e2        MOVD R2, 168(RSP)
+  batch_between_tiny.go:8   0x10024bdd0     f90063e5        MOVD R5, 192(RSP)
+  batch_between_tiny.go:8   0x10024bdd4     f9006fe8        MOVD R8, 216(RSP)
+  batch_between_tiny.go:8   0x10024bdd8     f9007beb        MOVD R11, 240(RSP)
+  batch_between_tiny.go:11  0x10024bddc     f100093f        CMP $2, R9
+  batch_between_tiny.go:11  0x10024bde0     540000cc        BGT 6(PC)
+  batch_between_tiny.go:12  0x10024bde4     f9400021        MOVD (R1), R1
+  batch_between_tiny.go:12  0x10024bde8     97fffdfa        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).applyTinyBatchMasks(SB)
+  batch_between_tiny.go:13  0x10024bdec     f85f83fd        MOVD -8(RSP), R29
+  batch_between_tiny.go:13  0x10024bdf0     f84907fe        MOVD.P 144(RSP), R30
+  batch_between_tiny.go:13  0x10024bdf4     d65f03c0        RET
+  batch_between_tiny.go:15  0x10024bdf8     f9400021        MOVD (R1), R1
+  batch_between_tiny.go:15  0x10024bdfc     97fffc61        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).applyBoundaryBatchMasks(SB)
+  batch_between_tiny.go:16  0x10024be00     f85f83fd        MOVD -8(RSP), R29
+  batch_between_tiny.go:16  0x10024be04     f84907fe        MOVD.P 144(RSP), R30
+  batch_between_tiny.go:16  0x10024be08     d65f03c0        RET
+  batch_between_tiny.go:8   0x10024be0c     a90087e0        STP (R0, R1), 8(RSP)
+  batch_between_tiny.go:8   0x10024be10     a9018fe2        STP (R2, R3), 24(RSP)
+  batch_between_tiny.go:8   0x10024be14     a90297e4        STP (R4, R5), 40(RSP)
+  batch_between_tiny.go:8   0x10024be18     a9039fe6        STP (R6, R7), 56(RSP)
+  batch_between_tiny.go:8   0x10024be1c     a904a7e8        STP (R8, R9), 72(RSP)
+  batch_between_tiny.go:8   0x10024be20     a905afea        STP (R10, R11), 88(RSP)
+  batch_between_tiny.go:8   0x10024be24     a906b7ec        STP (R12, R13), 104(RSP)
+  batch_between_tiny.go:8   0x10024be28     f9003fee        MOVD R14, 120(RSP)
+  batch_between_tiny.go:8   0x10024be2c     aa1e03e3        MOVD R30, R3
+  batch_between_tiny.go:8   0x10024be30     97f8e74c        CALL runtime.morestack_noctxt.abi0(SB)
+  batch_between_tiny.go:8   0x10024be34     a94087e0        LDP 8(RSP), (R0, R1)
+  batch_between_tiny.go:8   0x10024be38     a9418fe2        LDP 24(RSP), (R2, R3)
+  batch_between_tiny.go:8   0x10024be3c     a94297e4        LDP 40(RSP), (R4, R5)
+  batch_between_tiny.go:8   0x10024be40     a9439fe6        LDP 56(RSP), (R6, R7)
+  batch_between_tiny.go:8   0x10024be44     a944a7e8        LDP 72(RSP), (R8, R9)
+  batch_between_tiny.go:8   0x10024be48     a945afea        LDP 88(RSP), (R10, R11)
+  batch_between_tiny.go:8   0x10024be4c     a946b7ec        LDP 104(RSP), (R12, R13)
+  batch_between_tiny.go:8   0x10024be50     f9403fee        MOVD 120(RSP), R14
+  batch_between_tiny.go:8   0x10024be54     17ffffd7        JMP github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).applyBatchMasks(SB)
+  batch_between_tiny.go:8   0x10024be58     00000000        ?
+  batch_between_tiny.go:8   0x10024be5c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*smallBetweenRule[github.com/typomaker/ruleix.dispatchAuditValue,int]).applyBatchMasks(SB) /private/tmp/ruleix-between-optimizations/typed-tiny/pair/candidate-src/batch_between_tiny.go
+  batch_between_tiny.go:8   0x100257d40     f9400b90        MOVD 16(R28), R16
+  batch_between_tiny.go:8   0x100257d44     d10043f1        SUB $16, RSP, R17
+  batch_between_tiny.go:8   0x100257d48     eb10023f        CMP R16, R17
+  batch_between_tiny.go:8   0x100257d4c     54000369        BLS 27(PC)
+  batch_between_tiny.go:8   0x100257d50     f8170ffe        MOVD.W R30, -144(RSP)
+  batch_between_tiny.go:8   0x100257d54     f81f83fd        MOVD R29, -8(RSP)
+  batch_between_tiny.go:8   0x100257d58     d10023fd        SUB $8, RSP, R29
+  batch_between_tiny.go:8   0x100257d5c     f90053e1        MOVD R1, 160(RSP)
+  batch_between_tiny.go:8   0x100257d60     f9005fe4        MOVD R4, 184(RSP)
+  batch_between_tiny.go:8   0x100257d64     f9006be7        MOVD R7, 208(RSP)
+  batch_between_tiny.go:8   0x100257d68     f90077ea        MOVD R10, 232(RSP)
+  batch_between_tiny.go:8   0x100257d6c     aa0d03ee        MOVD R13, R14
+  batch_between_tiny.go:8   0x100257d70     aa0c03ed        MOVD R12, R13
+  batch_between_tiny.go:8   0x100257d74     aa0b03ec        MOVD R11, R12
+  batch_between_tiny.go:8   0x100257d78     aa0a03eb        MOVD R10, R11
+  batch_between_tiny.go:8   0x100257d7c     aa0903ea        MOVD R9, R10
+  batch_between_tiny.go:8   0x100257d80     aa0803e9        MOVD R8, R9
+  batch_between_tiny.go:8   0x100257d84     aa0703e8        MOVD R7, R8
+  batch_between_tiny.go:8   0x100257d88     aa0603e7        MOVD R6, R7
+  batch_between_tiny.go:8   0x100257d8c     aa0503e6        MOVD R5, R6
+  batch_between_tiny.go:8   0x100257d90     aa0403e5        MOVD R4, R5
+  batch_between_tiny.go:8   0x100257d94     aa0303e4        MOVD R3, R4
+  batch_between_tiny.go:8   0x100257d98     aa0203e3        MOVD R2, R3
+  batch_between_tiny.go:8   0x100257d9c     aa0103e2        MOVD R1, R2
+  batch_between_tiny.go:8   0x100257da0     d00028a1        ADRP 5332992(PC), R1
+  batch_between_tiny.go:8   0x100257da4     91118021        ADD $1120, R1, R1
+  batch_between_tiny.go:8   0x100257da8     97ffd002        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int]).applyBatchMasks(SB)
+  batch_between_tiny.go:8   0x100257dac     f85f83fd        MOVD -8(RSP), R29
+  batch_between_tiny.go:8   0x100257db0     f84907fe        MOVD.P 144(RSP), R30
+  batch_between_tiny.go:8   0x100257db4     d65f03c0        RET
+  batch_between_tiny.go:8   0x100257db8     a90087e0        STP (R0, R1), 8(RSP)
+  batch_between_tiny.go:8   0x100257dbc     a9018fe2        STP (R2, R3), 24(RSP)
+  batch_between_tiny.go:8   0x100257dc0     a90297e4        STP (R4, R5), 40(RSP)
+  batch_between_tiny.go:8   0x100257dc4     a9039fe6        STP (R6, R7), 56(RSP)
+  batch_between_tiny.go:8   0x100257dc8     a904a7e8        STP (R8, R9), 72(RSP)
+  batch_between_tiny.go:8   0x100257dcc     a905afea        STP (R10, R11), 88(RSP)
+  batch_between_tiny.go:8   0x100257dd0     a906b7ec        STP (R12, R13), 104(RSP)
+  batch_between_tiny.go:8   0x100257dd4     aa1e03e3        MOVD R30, R3
+  batch_between_tiny.go:8   0x100257dd8     97f8b762        CALL runtime.morestack_noctxt.abi0(SB)
+  batch_between_tiny.go:8   0x100257ddc     a94087e0        LDP 8(RSP), (R0, R1)
+  batch_between_tiny.go:8   0x100257de0     a9418fe2        LDP 24(RSP), (R2, R3)
+  batch_between_tiny.go:8   0x100257de4     a94297e4        LDP 40(RSP), (R4, R5)
+  batch_between_tiny.go:8   0x100257de8     a9439fe6        LDP 56(RSP), (R6, R7)
+  batch_between_tiny.go:8   0x100257dec     a944a7e8        LDP 72(RSP), (R8, R9)
+  batch_between_tiny.go:8   0x100257df0     a945afea        LDP 88(RSP), (R10, R11)
+  batch_between_tiny.go:8   0x100257df4     a946b7ec        LDP 104(RSP), (R12, R13)
+  batch_between_tiny.go:8   0x100257df8     17ffffd2        JMP github.com/typomaker/ruleix.(*smallBetweenRule[github.com/typomaker/ruleix.dispatchAuditValue,int]).applyBatchMasks(SB)
+  batch_between_tiny.go:8   0x100257dfc     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).applyBatchMasks(SB) /private/tmp/ruleix-between-optimizations/typed-tiny/pair/candidate-src/batch_between_tiny.go
+  batch_between_tiny.go:8   0x100285a10     f9400b90        MOVD 16(R28), R16
+  batch_between_tiny.go:8   0x100285a14     d10043f1        SUB $16, RSP, R17
+  batch_between_tiny.go:8   0x100285a18     eb10023f        CMP R16, R17
+  batch_between_tiny.go:8   0x100285a1c     54000289        BLS 20(PC)
+  batch_between_tiny.go:8   0x100285a20     f8170ffe        MOVD.W R30, -144(RSP)
+  batch_between_tiny.go:8   0x100285a24     f81f83fd        MOVD R29, -8(RSP)
+  batch_between_tiny.go:8   0x100285a28     d10023fd        SUB $8, RSP, R29
+  batch_between_tiny.go:8   0x100285a2c     f90057e2        MOVD R2, 168(RSP)
+  batch_between_tiny.go:8   0x100285a30     f90063e5        MOVD R5, 192(RSP)
+  batch_between_tiny.go:8   0x100285a34     f9006fe8        MOVD R8, 216(RSP)
+  batch_between_tiny.go:8   0x100285a38     f9007beb        MOVD R11, 240(RSP)
+  batch_between_tiny.go:11  0x100285a3c     f100093f        CMP $2, R9
+  batch_between_tiny.go:11  0x100285a40     540000cc        BGT 6(PC)
+  batch_between_tiny.go:12  0x100285a44     f9400021        MOVD (R1), R1
+  batch_between_tiny.go:12  0x100285a48     97fffdea        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).applyTinyBatchMasks(SB)
+  batch_between_tiny.go:13  0x100285a4c     f85f83fd        MOVD -8(RSP), R29
+  batch_between_tiny.go:13  0x100285a50     f84907fe        MOVD.P 144(RSP), R30
+  batch_between_tiny.go:13  0x100285a54     d65f03c0        RET
+  batch_between_tiny.go:15  0x100285a58     f9400021        MOVD (R1), R1
+  batch_between_tiny.go:15  0x100285a5c     97fffc45        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).applyBoundaryBatchMasks(SB)
+  batch_between_tiny.go:16  0x100285a60     f85f83fd        MOVD -8(RSP), R29
+  batch_between_tiny.go:16  0x100285a64     f84907fe        MOVD.P 144(RSP), R30
+  batch_between_tiny.go:16  0x100285a68     d65f03c0        RET
+  batch_between_tiny.go:8   0x100285a6c     a90087e0        STP (R0, R1), 8(RSP)
+  batch_between_tiny.go:8   0x100285a70     a9018fe2        STP (R2, R3), 24(RSP)
+  batch_between_tiny.go:8   0x100285a74     a90297e4        STP (R4, R5), 40(RSP)
+  batch_between_tiny.go:8   0x100285a78     a9039fe6        STP (R6, R7), 56(RSP)
+  batch_between_tiny.go:8   0x100285a7c     a904a7e8        STP (R8, R9), 72(RSP)
+  batch_between_tiny.go:8   0x100285a80     a905afea        STP (R10, R11), 88(RSP)
+  batch_between_tiny.go:8   0x100285a84     a906b7ec        STP (R12, R13), 104(RSP)
+  batch_between_tiny.go:8   0x100285a88     f9003fee        MOVD R14, 120(RSP)
+  batch_between_tiny.go:8   0x100285a8c     aa1e03e3        MOVD R30, R3
+  batch_between_tiny.go:8   0x100285a90     97f80034        CALL runtime.morestack_noctxt.abi0(SB)
+  batch_between_tiny.go:8   0x100285a94     a94087e0        LDP 8(RSP), (R0, R1)
+  batch_between_tiny.go:8   0x100285a98     a9418fe2        LDP 24(RSP), (R2, R3)
+  batch_between_tiny.go:8   0x100285a9c     a94297e4        LDP 40(RSP), (R4, R5)
+  batch_between_tiny.go:8   0x100285aa0     a9439fe6        LDP 56(RSP), (R6, R7)
+  batch_between_tiny.go:8   0x100285aa4     a944a7e8        LDP 72(RSP), (R8, R9)
+  batch_between_tiny.go:8   0x100285aa8     a945afea        LDP 88(RSP), (R10, R11)
+  batch_between_tiny.go:8   0x100285aac     a946b7ec        LDP 104(RSP), (R12, R13)
+  batch_between_tiny.go:8   0x100285ab0     f9403fee        MOVD 120(RSP), R14
+  batch_between_tiny.go:8   0x100285ab4     17ffffd7        JMP github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).applyBatchMasks(SB)
+  batch_between_tiny.go:8   0x100285ab8     00000000        ?
+  batch_between_tiny.go:8   0x100285abc     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*smallBetweenRule[github.com/typomaker/ruleix.betweenCaptureValue,int]).applyBatchMasks(SB) /private/tmp/ruleix-between-optimizations/typed-tiny/pair/candidate-src/batch_between_tiny.go
+  batch_between_tiny.go:8   0x1002976b0     f9400b90        MOVD 16(R28), R16
+  batch_between_tiny.go:8   0x1002976b4     d10043f1        SUB $16, RSP, R17
+  batch_between_tiny.go:8   0x1002976b8     eb10023f        CMP R16, R17
+  batch_between_tiny.go:8   0x1002976bc     54000369        BLS 27(PC)
+  batch_between_tiny.go:8   0x1002976c0     f8170ffe        MOVD.W R30, -144(RSP)
+  batch_between_tiny.go:8   0x1002976c4     f81f83fd        MOVD R29, -8(RSP)
+  batch_between_tiny.go:8   0x1002976c8     d10023fd        SUB $8, RSP, R29
+  batch_between_tiny.go:8   0x1002976cc     f90053e1        MOVD R1, 160(RSP)
+  batch_between_tiny.go:8   0x1002976d0     f9005fe4        MOVD R4, 184(RSP)
+  batch_between_tiny.go:8   0x1002976d4     f9006be7        MOVD R7, 208(RSP)
+  batch_between_tiny.go:8   0x1002976d8     f90077ea        MOVD R10, 232(RSP)
+  batch_between_tiny.go:8   0x1002976dc     aa0d03ee        MOVD R13, R14
+  batch_between_tiny.go:8   0x1002976e0     aa0c03ed        MOVD R12, R13
+  batch_between_tiny.go:8   0x1002976e4     aa0b03ec        MOVD R11, R12
+  batch_between_tiny.go:8   0x1002976e8     aa0a03eb        MOVD R10, R11
+  batch_between_tiny.go:8   0x1002976ec     aa0903ea        MOVD R9, R10
+  batch_between_tiny.go:8   0x1002976f0     aa0803e9        MOVD R8, R9
+  batch_between_tiny.go:8   0x1002976f4     aa0703e8        MOVD R7, R8
+  batch_between_tiny.go:8   0x1002976f8     aa0603e7        MOVD R6, R7
+  batch_between_tiny.go:8   0x1002976fc     aa0503e6        MOVD R5, R6
+  batch_between_tiny.go:8   0x100297700     aa0403e5        MOVD R4, R5
+  batch_between_tiny.go:8   0x100297704     aa0303e4        MOVD R3, R4
+  batch_between_tiny.go:8   0x100297708     aa0203e3        MOVD R2, R3
+  batch_between_tiny.go:8   0x10029770c     aa0103e2        MOVD R1, R2
+  batch_between_tiny.go:8   0x100297710     d00026a1        ADRP 5070848(PC), R1
+  batch_between_tiny.go:8   0x100297714     91188021        ADD $1568, R1, R1
+  batch_between_tiny.go:8   0x100297718     97ffb8be        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).applyBatchMasks(SB)
+  batch_between_tiny.go:8   0x10029771c     f85f83fd        MOVD -8(RSP), R29
+  batch_between_tiny.go:8   0x100297720     f84907fe        MOVD.P 144(RSP), R30
+  batch_between_tiny.go:8   0x100297724     d65f03c0        RET
+  batch_between_tiny.go:8   0x100297728     a90087e0        STP (R0, R1), 8(RSP)
+  batch_between_tiny.go:8   0x10029772c     a9018fe2        STP (R2, R3), 24(RSP)
+  batch_between_tiny.go:8   0x100297730     a90297e4        STP (R4, R5), 40(RSP)
+  batch_between_tiny.go:8   0x100297734     a9039fe6        STP (R6, R7), 56(RSP)
+  batch_between_tiny.go:8   0x100297738     a904a7e8        STP (R8, R9), 72(RSP)
+  batch_between_tiny.go:8   0x10029773c     a905afea        STP (R10, R11), 88(RSP)
+  batch_between_tiny.go:8   0x100297740     a906b7ec        STP (R12, R13), 104(RSP)
+  batch_between_tiny.go:8   0x100297744     aa1e03e3        MOVD R30, R3
+  batch_between_tiny.go:8   0x100297748     97f7b906        CALL runtime.morestack_noctxt.abi0(SB)
+  batch_between_tiny.go:8   0x10029774c     a94087e0        LDP 8(RSP), (R0, R1)
+  batch_between_tiny.go:8   0x100297750     a9418fe2        LDP 24(RSP), (R2, R3)
+  batch_between_tiny.go:8   0x100297754     a94297e4        LDP 40(RSP), (R4, R5)
+  batch_between_tiny.go:8   0x100297758     a9439fe6        LDP 56(RSP), (R6, R7)
+  batch_between_tiny.go:8   0x10029775c     a944a7e8        LDP 72(RSP), (R8, R9)
+  batch_between_tiny.go:8   0x100297760     a945afea        LDP 88(RSP), (R10, R11)
+  batch_between_tiny.go:8   0x100297764     a946b7ec        LDP 104(RSP), (R12, R13)
+  batch_between_tiny.go:8   0x100297768     17ffffd2        JMP github.com/typomaker/ruleix.(*smallBetweenRule[github.com/typomaker/ruleix.betweenCaptureValue,int]).applyBatchMasks(SB)
+  batch_between_tiny.go:8   0x10029776c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).applyBatchMasks(SB) /private/tmp/ruleix-between-optimizations/typed-tiny/pair/candidate-src/batch_between_tiny.go
+  batch_between_tiny.go:8   0x100336370     f9400b90        MOVD 16(R28), R16
+  batch_between_tiny.go:8   0x100336374     d10043f1        SUB $16, RSP, R17
+  batch_between_tiny.go:8   0x100336378     eb10023f        CMP R16, R17
+  batch_between_tiny.go:8   0x10033637c     54000289        BLS 20(PC)
+  batch_between_tiny.go:8   0x100336380     f8170ffe        MOVD.W R30, -144(RSP)
+  batch_between_tiny.go:8   0x100336384     f81f83fd        MOVD R29, -8(RSP)
+  batch_between_tiny.go:8   0x100336388     d10023fd        SUB $8, RSP, R29
+  batch_between_tiny.go:8   0x10033638c     f90057e2        MOVD R2, 168(RSP)
+  batch_between_tiny.go:8   0x100336390     f90063e5        MOVD R5, 192(RSP)
+  batch_between_tiny.go:8   0x100336394     f9006fe8        MOVD R8, 216(RSP)
+  batch_between_tiny.go:8   0x100336398     f9007beb        MOVD R11, 240(RSP)
+  batch_between_tiny.go:11  0x10033639c     f100093f        CMP $2, R9
+  batch_between_tiny.go:11  0x1003363a0     540000cc        BGT 6(PC)
+  batch_between_tiny.go:12  0x1003363a4     f9400021        MOVD (R1), R1
+  batch_between_tiny.go:12  0x1003363a8     97fffdc2        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).applyTinyBatchMasks(SB)
+  batch_between_tiny.go:13  0x1003363ac     f85f83fd        MOVD -8(RSP), R29
+  batch_between_tiny.go:13  0x1003363b0     f84907fe        MOVD.P 144(RSP), R30
+  batch_between_tiny.go:13  0x1003363b4     d65f03c0        RET
+  batch_between_tiny.go:15  0x1003363b8     f9400021        MOVD (R1), R1
+  batch_between_tiny.go:15  0x1003363bc     97fffc09        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).applyBoundaryBatchMasks(SB)
+  batch_between_tiny.go:16  0x1003363c0     f85f83fd        MOVD -8(RSP), R29
+  batch_between_tiny.go:16  0x1003363c4     f84907fe        MOVD.P 144(RSP), R30
+  batch_between_tiny.go:16  0x1003363c8     d65f03c0        RET
+  batch_between_tiny.go:8   0x1003363cc     a90087e0        STP (R0, R1), 8(RSP)
+  batch_between_tiny.go:8   0x1003363d0     a9018fe2        STP (R2, R3), 24(RSP)
+  batch_between_tiny.go:8   0x1003363d4     a90297e4        STP (R4, R5), 40(RSP)
+  batch_between_tiny.go:8   0x1003363d8     a9039fe6        STP (R6, R7), 56(RSP)
+  batch_between_tiny.go:8   0x1003363dc     a904a7e8        STP (R8, R9), 72(RSP)
+  batch_between_tiny.go:8   0x1003363e0     a905afea        STP (R10, R11), 88(RSP)
+  batch_between_tiny.go:8   0x1003363e4     a906b7ec        STP (R12, R13), 104(RSP)
+  batch_between_tiny.go:8   0x1003363e8     f9003fee        MOVD R14, 120(RSP)
+  batch_between_tiny.go:8   0x1003363ec     aa1e03e3        MOVD R30, R3
+  batch_between_tiny.go:8   0x1003363f0     97f53ddc        CALL runtime.morestack_noctxt.abi0(SB)
+  batch_between_tiny.go:8   0x1003363f4     a94087e0        LDP 8(RSP), (R0, R1)
+  batch_between_tiny.go:8   0x1003363f8     a9418fe2        LDP 24(RSP), (R2, R3)
+  batch_between_tiny.go:8   0x1003363fc     a94297e4        LDP 40(RSP), (R4, R5)
+  batch_between_tiny.go:8   0x100336400     a9439fe6        LDP 56(RSP), (R6, R7)
+  batch_between_tiny.go:8   0x100336404     a944a7e8        LDP 72(RSP), (R8, R9)
+  batch_between_tiny.go:8   0x100336408     a945afea        LDP 88(RSP), (R10, R11)
+  batch_between_tiny.go:8   0x10033640c     a946b7ec        LDP 104(RSP), (R12, R13)
+  batch_between_tiny.go:8   0x100336410     f9403fee        MOVD 120(RSP), R14
+  batch_between_tiny.go:8   0x100336414     17ffffd7        JMP github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).applyBatchMasks(SB)
+  batch_between_tiny.go:8   0x100336418     00000000        ?
+  batch_between_tiny.go:8   0x10033641c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*smallBetweenRule[github.com/typomaker/ruleix_test.productionDumpConstraint,time.Time]).applyBatchMasks(SB) /private/tmp/ruleix-between-optimizations/typed-tiny/pair/candidate-src/batch_between_tiny.go
+  batch_between_tiny.go:8   0x100343290     f9400b90        MOVD 16(R28), R16
+  batch_between_tiny.go:8   0x100343294     d10043f1        SUB $16, RSP, R17
+  batch_between_tiny.go:8   0x100343298     eb10023f        CMP R16, R17
+  batch_between_tiny.go:8   0x10034329c     54000369        BLS 27(PC)
+  batch_between_tiny.go:8   0x1003432a0     f8170ffe        MOVD.W R30, -144(RSP)
+  batch_between_tiny.go:8   0x1003432a4     f81f83fd        MOVD R29, -8(RSP)
+  batch_between_tiny.go:8   0x1003432a8     d10023fd        SUB $8, RSP, R29
+  batch_between_tiny.go:8   0x1003432ac     f90053e1        MOVD R1, 160(RSP)
+  batch_between_tiny.go:8   0x1003432b0     f9005fe4        MOVD R4, 184(RSP)
+  batch_between_tiny.go:8   0x1003432b4     f9006be7        MOVD R7, 208(RSP)
+  batch_between_tiny.go:8   0x1003432b8     f90077ea        MOVD R10, 232(RSP)
+  batch_between_tiny.go:8   0x1003432bc     aa0d03ee        MOVD R13, R14
+  batch_between_tiny.go:8   0x1003432c0     aa0c03ed        MOVD R12, R13
+  batch_between_tiny.go:8   0x1003432c4     aa0b03ec        MOVD R11, R12
+  batch_between_tiny.go:8   0x1003432c8     aa0a03eb        MOVD R10, R11
+  batch_between_tiny.go:8   0x1003432cc     aa0903ea        MOVD R9, R10
+  batch_between_tiny.go:8   0x1003432d0     aa0803e9        MOVD R8, R9
+  batch_between_tiny.go:8   0x1003432d4     aa0703e8        MOVD R7, R8
+  batch_between_tiny.go:8   0x1003432d8     aa0603e7        MOVD R6, R7
+  batch_between_tiny.go:8   0x1003432dc     aa0503e6        MOVD R5, R6
+  batch_between_tiny.go:8   0x1003432e0     aa0403e5        MOVD R4, R5
+  batch_between_tiny.go:8   0x1003432e4     aa0303e4        MOVD R3, R4
+  batch_between_tiny.go:8   0x1003432e8     aa0203e3        MOVD R2, R3
+  batch_between_tiny.go:8   0x1003432ec     aa0103e2        MOVD R1, R2
+  batch_between_tiny.go:8   0x1003432f0     d0002141        ADRP 4366336(PC), R1
+  batch_between_tiny.go:8   0x1003432f4     911f8021        ADD $2016, R1, R1
+  batch_between_tiny.go:8   0x1003432f8     97ffcc1e        CALL github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).applyBatchMasks(SB)
+  batch_between_tiny.go:8   0x1003432fc     f85f83fd        MOVD -8(RSP), R29
+  batch_between_tiny.go:8   0x100343300     f84907fe        MOVD.P 144(RSP), R30
+  batch_between_tiny.go:8   0x100343304     d65f03c0        RET
+  batch_between_tiny.go:8   0x100343308     a90087e0        STP (R0, R1), 8(RSP)
+  batch_between_tiny.go:8   0x10034330c     a9018fe2        STP (R2, R3), 24(RSP)
+  batch_between_tiny.go:8   0x100343310     a90297e4        STP (R4, R5), 40(RSP)
+  batch_between_tiny.go:8   0x100343314     a9039fe6        STP (R6, R7), 56(RSP)
+  batch_between_tiny.go:8   0x100343318     a904a7e8        STP (R8, R9), 72(RSP)
+  batch_between_tiny.go:8   0x10034331c     a905afea        STP (R10, R11), 88(RSP)
+  batch_between_tiny.go:8   0x100343320     a906b7ec        STP (R12, R13), 104(RSP)
+  batch_between_tiny.go:8   0x100343324     aa1e03e3        MOVD R30, R3
+  batch_between_tiny.go:8   0x100343328     97f50a0e        CALL runtime.morestack_noctxt.abi0(SB)
+  batch_between_tiny.go:8   0x10034332c     a94087e0        LDP 8(RSP), (R0, R1)
+  batch_between_tiny.go:8   0x100343330     a9418fe2        LDP 24(RSP), (R2, R3)
+  batch_between_tiny.go:8   0x100343334     a94297e4        LDP 40(RSP), (R4, R5)
+  batch_between_tiny.go:8   0x100343338     a9439fe6        LDP 56(RSP), (R6, R7)
+  batch_between_tiny.go:8   0x10034333c     a944a7e8        LDP 72(RSP), (R8, R9)
+  batch_between_tiny.go:8   0x100343340     a945afea        LDP 88(RSP), (R10, R11)
+  batch_between_tiny.go:8   0x100343344     a946b7ec        LDP 104(RSP), (R12, R13)
+  batch_between_tiny.go:8   0x100343348     17ffffd2        JMP github.com/typomaker/ruleix.(*smallBetweenRule[github.com/typomaker/ruleix_test.productionDumpConstraint,time.Time]).applyBatchMasks(SB)
+  batch_between_tiny.go:8   0x10034334c     00000000        ?

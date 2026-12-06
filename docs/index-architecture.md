@@ -481,7 +481,7 @@ search path нет reflection. Интерфейсы остаются типиз�
 | `eq.go`, `immutable_cardinality.go`, `not.go` | Equality/exclusion indexes; immutable posting/wildcard counts reuse existing storage with exact fallback. |
 | `ordered.go`, `ordered_index.go`, `ordered_boundary_cardinality.go` | Ordered routing and exact boundary counts; native prefixes are reused without a new array. |
 | `between.go`, `compare_by.go` | Составные ordered-представления. |
-| `all*.go`, `planning_cardinality*.go`, `native_lazy_ranked.go`, `search_batch.go`, `batch_typed.go` | Conjunction and batch routing; [Between work reduction](between-optimizations.md) and [ordered candidate capture](all-ordered-capture.md) reuse reached query bounds; [dispatch audit](batch-dispatch-audit.md), [followups](dispatch-candidates.md) and [planning evidence](cardinality-build-counts.md) record other proofs and controls. |
+| `all*.go`, `planning_cardinality*.go`, `native_lazy_ranked.go`, `search_batch.go`, `batch_typed.go`, `batch_tiny_dispatch.go`, `batch_between_tiny.go` | Conjunction and batch routing; [Between work reduction](between-optimizations.md) and [ordered candidate capture](all-ordered-capture.md) reuse reached query bounds; [dispatch audit](batch-dispatch-audit.md), [followups](dispatch-candidates.md) and [planning evidence](cardinality-build-counts.md) record other proofs and controls. |
 | `bitmap_pool.go`, `bitmap_intern.go` | Scratch-пулы, Local-кэши, интернирование и equality-классы. |
 | `lossy.go`, `lossy_policy.go`, `*_streaming.go` | Pressure selector, policy limits и переходы lossy-поколения. |
 | `canonical_value.go`, `ordered_rebuild.go` | Канонизация equality и объединение соседних ordered keys. |

@@ -1,0 +1,46 @@
+[
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=batchTypedMasks|searchBatchGroup",
+      "/private/tmp/ruleix-between-optimizations/typed-group/pair/baseline.test",
+      "/private/tmp/ruleix-between-optimizations/typed-group/pair/profile-wide/baseline.cpu"
+    ],
+    "output": "baseline-lines.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "batchTypedMasks.*lower|searchBatchGroup.*lower",
+      "/private/tmp/ruleix-between-optimizations/typed-group/pair/baseline.test"
+    ],
+    "output": "baseline-assembly.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=batchTypedMasks|searchBatchGroup",
+      "/private/tmp/ruleix-between-optimizations/typed-group/pair/candidate.test",
+      "/private/tmp/ruleix-between-optimizations/typed-group/pair/profile-wide/candidate.cpu"
+    ],
+    "output": "candidate-lines.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "batchTypedMasks.*lower|searchBatchGroup.*lower",
+      "/private/tmp/ruleix-between-optimizations/typed-group/pair/candidate.test"
+    ],
+    "output": "candidate-assembly.txt"
+  }
+]

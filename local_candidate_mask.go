@@ -42,6 +42,10 @@ func (r *allRule[T]) prepareNarrowMaskOperands() {
 		}
 		if _, ok := child.(candidateMaskSource[T]); ok {
 			equality |= uint8(1) << i
+		} else if _, ok := child.(tinyBatchMaskOperand[T]); !ok {
+			// Non-equality operands must also support endpoint capture for tiny
+			// Typed groups. Current admissions remain Eq and small Between.
+			return
 		}
 	}
 	r.narrowMaskPrepared = equality != 0

@@ -1,0 +1,23 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-06 06:38:54 MSK
+Duration: 542.58ms, Total samples = 360ms (66.35%)
+Showing nodes accounting for 360ms, 100% of 360ms total
+      flat  flat%   sum%        cum   cum%
+     190ms 52.78% 52.78%      230ms 63.89%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).applyBatchMasks
+      60ms 16.67% 69.44%       60ms 16.67%  github.com/typomaker/ruleix.getOptional[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int] (inline)
+      40ms 11.11% 80.56%      280ms 77.78%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatchGroup
+      10ms  2.78% 83.33%       10ms  2.78%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+      10ms  2.78% 86.11%      360ms   100%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatchChunk
+      10ms  2.78% 88.89%       70ms 19.44%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int,go.shape.int]).batchPostings
+      10ms  2.78% 91.67%       10ms  2.78%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).batchBoundaryKey.func1 (inline)
+      10ms  2.78% 94.44%      240ms 66.67%  github.com/typomaker/ruleix.batchTypedMasks[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int }]
+      10ms  2.78% 97.22%       10ms  2.78%  github.com/typomaker/ruleix.betweenCaptureSchema.func1
+      10ms  2.78%   100%       10ms  2.78%  github.com/typomaker/ruleix.betweenCaptureSchema.func2
+         0     0%   100%      360ms   100%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).Search (inline)
+         0     0%   100%      360ms   100%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatch
+         0     0%   100%       10ms  2.78%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).batchBoundaryKey
+         0     0%   100%      360ms   100%  github.com/typomaker/ruleix.BenchmarkBetweenTiny.func1
+         0     0%   100%       10ms  2.78%  sort.Search (inline)
+         0     0%   100%      360ms   100%  testing.(*B).launch
+         0     0%   100%      360ms   100%  testing.(*B).runN

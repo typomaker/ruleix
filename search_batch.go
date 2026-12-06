@@ -245,7 +245,13 @@ func (ix *Index[C, ID]) searchBatchGroup(
 	// non-Typed group; historical algorithms are selected solely by test code.
 	switch strategy {
 	case batchTyped:
-		batchTypedMasks(root, values, rows, ids, masks, anchor, work)
+		// The source group is fixed across all operands. Decide once here,
+		// keeping tiny dispatch out of the legacy wide operand loop.
+		if card <= 2 {
+			batchTypedTinyMasks(root, values, rows, ids, masks, anchor, work)
+		} else {
+			batchTypedMasks(root, values, rows, ids, masks, anchor, work)
+		}
 	default:
 		return batchLocalSearch(local, values, found, rows, work)
 	}

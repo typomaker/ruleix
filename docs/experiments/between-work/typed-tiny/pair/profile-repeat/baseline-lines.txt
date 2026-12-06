@@ -1,0 +1,48 @@
+Total: 320ms
+ROUTINE ======================== github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).applyBatchMasks in /private/tmp/ruleix-between-optimizations/typed-tiny/pair/baseline-src/batch_typed.go
+     200ms      210ms (flat, cum) 65.62% of Total
+         .          .     93:func (r *smallBetweenRule[T, V]) applyBatchMasks(
+         .          .     94:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .     95:) {
+         .          .     96:   var pairs [batchCandidateLimit]uint16
+         .          .     97:   var fromWild, untilWild uint64
+         .          .     98:   for slot, id := range ids {
+         .          .     99:       if uint64(id) < uint64(len(r.bounds.keys)) {
+         .          .    100:           pairs[slot] = r.bounds.values[r.bounds.keys[id]]
+         .          .    101:       }
+         .       10ms    102:       if r.from.wildcard.Contains(id) {
+         .          .    103:           fromWild |= uint64(1) << slot
+         .          .    104:       }
+         .          .    105:       if r.until.wildcard.Contains(id) {
+         .          .    106:           untilWild |= uint64(1) << slot
+         .          .    107:       }
+         .          .    108:   }
+         .          .    109:   var keys [batchWidth]uint32
+         .          .    110:   var results [batchWidth]uint64
+         .          .    111:   var previous betweenLocalQueryKey[V]
+         .          .    112:   if work != nil {
+         .          .    113:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .    114:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(pairs)+unsafe.Sizeof(keys)+
+         .          .    115:               unsafe.Sizeof(results)+unsafe.Sizeof(previous)))
+         .          .    116:   }
+         .          .    117:   var key uint32
+         .          .    118:   count := 0
+         .          .    119:   for i, row := range rows {
+         .          .    120:       if masks[i] == 0 {
+         .          .    121:           continue
+         .          .    122:       }
+      90ms       90ms    123:       from, hasFrom := r.from.get(values[row])
+      70ms       70ms    124:       until, hasUntil := r.until.get(values[row])
+         .          .    125:       same := count != 0 && previous.hasFrom == hasFrom && previous.hasUntil == hasUntil &&
+      10ms       10ms    126:           (!hasFrom || r.from.compare(from, previous.from) == 0) &&
+      10ms       10ms    127:           (!hasUntil || r.from.compare(until, previous.until) == 0)
+         .          .    128:       if !same {
+         .          .    129:           key = r.batchBoundaryKey(from, until, hasFrom, hasUntil)
+         .          .    130:           previous = betweenLocalQueryKey[V]{from: from, until: until, hasFrom: hasFrom, hasUntil: hasUntil}
+         .          .    131:       }
+      20ms       20ms    132:       class := count - 1
+         .          .    133:       for ; class >= 0; class-- {
+         .          .    134:           if keys[class] == key {
+         .          .    135:               break
+         .          .    136:           }
+         .          .    137:       }

@@ -1,0 +1,27 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-06 06:39:06 MSK
+Showing nodes accounting for 13, 100% of 13 total
+      flat  flat%   sum%        cum   cum%
+         5 38.46% 38.46%          5 38.46%  runtime/pprof.StartCPUProfile
+         4 30.77% 69.23%          4 30.77%  compress/flate.newFastEnc (inline)
+         2 15.38% 84.62%          2 15.38%  compress/flate.(*fastGen).addBlock
+         2 15.38%   100%          2 15.38%  github.com/typomaker/ruleix.betweenCaptureRows (inline)
+         0     0%   100%          2 15.38%  compress/flate.(*Writer).Close (inline)
+         0     0%   100%          2 15.38%  compress/flate.(*compressor).close
+         0     0%   100%          2 15.38%  compress/flate.(*compressor).deflateFast
+         0     0%   100%          4 30.77%  compress/flate.(*compressor).init
+         0     0%   100%          2 15.38%  compress/flate.(*fastEncL1).encode
+         0     0%   100%          4 30.77%  compress/flate.NewWriter (inline)
+         0     0%   100%          2 15.38%  compress/gzip.(*Writer).Close
+         0     0%   100%          4 30.77%  compress/gzip.(*Writer).Write
+         0     0%   100%          2 15.38%  github.com/typomaker/ruleix.BenchmarkBetweenTiny.func1
+         0     0%   100%          5 38.46%  main.main
+         0     0%   100%          5 38.46%  runtime.main
+         0     0%   100%          6 46.15%  runtime/pprof.(*profileBuilder).build
+         0     0%   100%          6 46.15%  runtime/pprof.profileWriter
+         0     0%   100%          2 15.38%  testing.(*B).run1.func1
+         0     0%   100%          2 15.38%  testing.(*B).runN
+         0     0%   100%          5 38.46%  testing.(*M).Run
+         0     0%   100%          5 38.46%  testing.(*M).before
+         0     0%   100%          5 38.46%  testing/internal/testdeps.TestDeps.StartCPUProfile

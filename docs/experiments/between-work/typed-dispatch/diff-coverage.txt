@@ -1,0 +1,55 @@
+Changed executable lines covered: 54/54 (100.0%)
+batch_between_tiny.go:21 covered var bounds tinyBetweenBounds[V]
+batch_between_tiny.go:22 covered for slot, id := range ids {
+batch_between_tiny.go:23 covered var pair uint16
+batch_between_tiny.go:24 covered if uint64(id) < uint64(len(r.bounds.keys)) {
+batch_between_tiny.go:25 covered pair = r.bounds.values[r.bounds.keys[id]]
+batch_between_tiny.go:27 covered a, b := uint8(pair), uint8(pair>>8)
+batch_between_tiny.go:28 covered if a != 0 {
+batch_between_tiny.go:29 covered bounds.from[slot] = &r.from.index.blocks[0].items[a-1].value
+batch_between_tiny.go:31 covered if b != 0 {
+batch_between_tiny.go:32 covered bounds.until[slot] = &r.until.index.blocks[0].items[b-1].value
+batch_between_tiny.go:34 covered if r.from.wildcard.Contains(id) {
+batch_between_tiny.go:35 covered bounds.fromWild |= uint64(1) << slot
+batch_between_tiny.go:37 covered if r.until.wildcard.Contains(id) {
+batch_between_tiny.go:38 covered bounds.untilWild |= uint64(1) << slot
+batch_between_tiny.go:41 covered return bounds
+batch_between_tiny.go:47 covered var matches uint64
+batch_between_tiny.go:48 covered for slot := 0; slot < count; slot++ {
+batch_between_tiny.go:49 covered bit := uint64(1) << slot
+batch_between_tiny.go:50 covered lower := bounds.from[slot]
+batch_between_tiny.go:51 covered upper := bounds.until[slot]
+batch_between_tiny.go:52 covered if bounds.fromWild&bit == 0 && (!from.ok || lower == nil || r.from.compare(*lower, from.value) > 0) {
+batch_between_tiny.go:53 covered continue
+batch_between_tiny.go:55 covered if bounds.untilWild&bit != 0 || (until.ok && upper != nil && r.until.compare(*upper, until.value) >= 0) {
+batch_between_tiny.go:56 covered matches |= bit
+batch_between_tiny.go:59 covered return matches
+batch_between_tiny.go:68 covered bounds := r.tinyBounds(ids)
+batch_between_tiny.go:69 covered var previous betweenLocalQueryKey[V]
+batch_between_tiny.go:70 covered var result uint64
+batch_between_tiny.go:71 covered ready := false
+batch_between_tiny.go:72 covered if work != nil {
+batch_between_tiny.go:73 covered work.peakScratchBytes = max(work.peakScratchBytes,
+batch_between_tiny.go:74 covered uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(bounds)+unsafe.Sizeof(previous)+unsafe.Sizeof(result)))
+batch_between_tiny.go:76 covered for i, row := range rows {
+batch_between_tiny.go:77 covered if masks[i] == 0 {
+batch_between_tiny.go:78 covered continue
+batch_between_tiny.go:80 covered from, hasFrom := r.from.get(values[row])
+batch_between_tiny.go:81 covered until, hasUntil := r.until.get(values[row])
+batch_between_tiny.go:82 covered same := ready && previous.hasFrom == hasFrom && previous.hasUntil == hasUntil &&
+batch_between_tiny.go:83 covered (!hasFrom || r.from.compare(from, previous.from) == 0) &&
+batch_between_tiny.go:84 covered (!hasUntil || r.until.compare(until, previous.until) == 0)
+batch_between_tiny.go:85 covered if !same {
+batch_between_tiny.go:86 covered result = r.tinyBoundMask(&bounds, len(ids),
+batch_between_tiny.go:87 covered optionalValue[V]{value: from, ok: hasFrom}, optionalValue[V]{value: until, ok: hasUntil})
+batch_between_tiny.go:88 covered previous = betweenLocalQueryKey[V]{from: from, until: until, hasFrom: hasFrom, hasUntil: hasUntil}
+batch_between_tiny.go:89 covered ready = true
+batch_between_tiny.go:90 covered if work != nil {
+batch_between_tiny.go:91 covered work.maskEvaluations++
+batch_between_tiny.go:94 covered masks[i] &= result
+batch_typed.go:31 covered if len(ids) <= 2 && !cheap {
+batch_typed.go:32 covered tiny := rule.(tinyBatchMaskOperand[T])
+batch_typed.go:33 covered tiny.applyTinyBatchMasks(values, rows, ids, masks, work)
+batch_typed.go:35 covered operand.applyBatchMasks(values, rows, ids, masks, work)
+local_candidate_mask.go:45 covered } else if _, ok := child.(tinyBatchMaskOperand[T]); !ok {
+local_candidate_mask.go:48 covered return

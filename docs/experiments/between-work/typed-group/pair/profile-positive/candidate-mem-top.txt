@@ -1,0 +1,29 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-06 07:00:34 MSK
+Showing nodes accounting for 48, 100% of 48 total
+      flat  flat%   sum%        cum   cum%
+        21 43.75% 43.75%         39 81.25%  github.com/typomaker/ruleix.BenchmarkBetweenTiny.func1
+        16 33.33% 77.08%         16 33.33%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).add
+         5 10.42% 87.50%          5 10.42%  runtime/pprof.StartCPUProfile
+         4  8.33% 95.83%          4  8.33%  compress/flate.newFastEnc (inline)
+         2  4.17%   100%          2  4.17%  github.com/typomaker/ruleix.betweenCaptureRows (inline)
+         0     0%   100%          4  8.33%  compress/flate.(*compressor).init
+         0     0%   100%          4  8.33%  compress/flate.NewWriter (inline)
+         0     0%   100%          4  8.33%  compress/gzip.(*Writer).Write
+         0     0%   100%         16 33.33%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).Build
+         0     0%   100%         16 33.33%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int }]).insert
+         0     0%   100%         16 33.33%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int,go.shape.int]).insert
+         0     0%   100%         16 33.33%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int].func1
+         0     0%   100%         16 33.33%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]
+         0     0%   100%         16 33.33%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int].func1
+         0     0%   100%         16 33.33%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]
+         0     0%   100%          5 10.42%  main.main
+         0     0%   100%          5 10.42%  runtime.main
+         0     0%   100%          4  8.33%  runtime/pprof.(*profileBuilder).build
+         0     0%   100%          4  8.33%  runtime/pprof.profileWriter
+         0     0%   100%         39 81.25%  testing.(*B).run1.func1
+         0     0%   100%         39 81.25%  testing.(*B).runN
+         0     0%   100%          5 10.42%  testing.(*M).Run
+         0     0%   100%          5 10.42%  testing.(*M).before
+         0     0%   100%          5 10.42%  testing/internal/testdeps.TestDeps.StartCPUProfile
