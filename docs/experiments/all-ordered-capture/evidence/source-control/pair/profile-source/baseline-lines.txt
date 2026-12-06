@@ -1,0 +1,48 @@
+Total: 1.98s
+ROUTINE ======================== github.com/typomaker/ruleix.appendScannedAllMatches[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int] in /private/tmp/ruleix-all-ordered-capture/source-control/pair/baseline-src/search_materialization.go
+      30ms      990ms (flat, cum) 50.00% of Total
+         .          .    193:func appendScannedAllMatches[C any, ID comparable](
+         .          .    194:   root *allRule[C],
+         .          .    195:   rankedChildren []rankedBitmap,
+         .          .    196:   exclusions []exclusionRule[C],
+         .          .    197:   excluded *roaring.Bitmap,
+         .          .    198:   value C,
+         .          .    199:   values []ID,
+         .          .    200:   pool *bitmapPool,
+         .          .    201:   result []ID,
+         .          .    202:) []ID {
+      30ms      990ms    203:   rankedChildren[0].bits.Iterate(func(id uint32) bool {
+         .          .    204:       if excluded != nil && excluded.Contains(id) || excluded == nil && isExcluded(exclusions, value, id, pool) {
+         .          .    205:           return true
+         .          .    206:       }
+         .          .    207:       matches := true
+         .          .    208:       for _, child := range rankedChildren[1:] {
+ROUTINE ======================== github.com/typomaker/ruleix.appendScannedAllMatches[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int].func1 in /private/tmp/ruleix-all-ordered-capture/source-control/pair/baseline-src/search_materialization.go
+     240ms      890ms (flat, cum) 44.95% of Total
+      80ms       80ms    203:   rankedChildren[0].bits.Iterate(func(id uint32) bool {
+      30ms       70ms    204:       if excluded != nil && excluded.Contains(id) || excluded == nil && isExcluded(exclusions, value, id, pool) {
+         .          .    205:           return true
+         .          .    206:       }
+         .          .    207:       matches := true
+      10ms       10ms    208:       for _, child := range rankedChildren[1:] {
+         .          .    209:           if child.bits != nil {
+      30ms      640ms    210:               if !child.bits.Contains(id) {
+         .          .    211:                   matches = false
+         .          .    212:                   break
+         .          .    213:               }
+         .          .    214:               continue
+         .          .    215:           }
+      20ms       20ms    216:           if !root.matchesChildID(child.childIdx, value, id, pool) {
+         .          .    217:               matches = false
+      10ms       10ms    218:               break
+         .          .    219:           }
+         .          .    220:       }
+         .          .    221:       if matches {
+      50ms       50ms    222:           result = append(result, values[id])
+         .          .    223:       }
+      10ms       10ms    224:       return true
+         .          .    225:   })
+         .          .    226:   return result
+         .          .    227:}
+         .          .    228:
+         .          .    229:func addExclusions[C any](rules []exclusionRule[C], value C, dst *roaring.Bitmap, pool *bitmapPool) {

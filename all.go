@@ -41,6 +41,7 @@ type allRule[T any] struct {
 	compiledEqualityClasses bool
 	shortBatchAnchor        uint8
 	native                  bool
+	orderedCandidates       uint8
 	emptyOrder              uint32
 	// sharedWildcardGroups is allocated only when Build finds equality children
 	// whose interned, non-empty wildcard bitmap is identical. Ordinary All
@@ -124,6 +125,7 @@ func (r *allRule[T]) collectBuildStatistics(stats []nodeBuildStatistics) {
 }
 func (r *allRule[T]) prepareSearch() {
 	r.queryKeyProviders = r.queryKeyProviders[:0]
+	r.orderedCandidates = 0
 	hasQueryKeyGroup := false
 	for _, child := range r.children {
 		prepareRuleSearch(child)
@@ -136,6 +138,13 @@ func (r *allRule[T]) prepareSearch() {
 			r.execution = make([]allChildExecution[T], len(r.children))
 		}
 		r.execution[i] = describeAllChildExecution(child)
+		if _, ok := r.execution[i].directID.(orderedCandidateOperand[T]); ok {
+			if r.orderedCandidates == 0 && i < int(multipleOrderedCandidates)-1 {
+				r.orderedCandidates = uint8(i + 1)
+			} else {
+				r.orderedCandidates = multipleOrderedCandidates
+			}
+		}
 		if r.execution[i].posting != nil {
 			if r.planningProviders == nil {
 				r.planningProviders = make([]planningBitmapProvider[T], len(r.children))

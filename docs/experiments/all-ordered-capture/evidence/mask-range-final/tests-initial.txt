@@ -1,0 +1,33 @@
+--- FAIL: TestOrderedCaptureExclusionsAndInspectorFallback (0.00s)
+    all_ordered_capture_contract_test.go:63:
+            Error Trace:    /Users/albertsultanov/Project/ruleix/all_ordered_capture_contract_test.go:63
+            Error:          Not equal:
+                            expected: 8
+                            actual  : 4
+            Test:           TestOrderedCaptureExclusionsAndInspectorFallback
+--- FAIL: TestOrderedCaptureEmptyIndexAndWildcardMask (0.00s)
+panic: runtime error: invalid memory address or nil pointer dereference [recovered, repanicked]
+[signal SIGSEGV: segmentation violation code=0x2 addr=0x8 pc=0x102fee734]
+
+goroutine 20 [running]:
+testing.tRunner.func1.2({0x108e40bd8, 0x109350000})
+    /opt/homebrew/Cellar/go/1.27.3/libexec/src/testing/testing.go:2125 +0x1a0
+testing.tRunner.func1()
+    /opt/homebrew/Cellar/go/1.27.3/libexec/src/testing/testing.go:2128 +0x2c8
+panic({0x108e40bd8?, 0x109350000?})
+    /opt/homebrew/Cellar/go/1.27.3/libexec/src/runtime/panic.go:859 +0x120
+github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains(0x0, 0x0)
+    /Users/albertsultanov/go/pkg/mod/github.com/!roaring!bitmap/roaring/v2@v2.26.0/roaring.go:1063 +0x24
+github.com/typomaker/ruleix.(*orderedRule[...]).filterOrderedCandidates(0x108964280, {0x0, 0x0, 0x1, 0x1, {}}, {0x0, 0x1, 0x0, 0x0, ...}, ...)
+    /Users/albertsultanov/Project/ruleix/all_ordered_candidates.go:28 +0x2a0
+github.com/typomaker/ruleix.TestOrderedCaptureEmptyIndexAndWildcardMask(0x7f0a37366008)
+    /Users/albertsultanov/Project/ruleix/all_ordered_capture_edges_test.go:48 +0x144
+testing.tRunner(0x7f0a37366008, 0x1092e0b38)
+    /opt/homebrew/Cellar/go/1.27.3/libexec/src/testing/testing.go:2195 +0xc4
+created by testing.(*T).Run in goroutine 1
+    /opt/homebrew/Cellar/go/1.27.3/libexec/src/testing/testing.go:2260 +0x3b8
+FAIL    github.com/typomaker/ruleix 2.536s
+ok      github.com/typomaker/ruleix/examples/between_and_gt 3.548s  coverage: 93.5% of statements
+ok      github.com/typomaker/ruleix/examples/local_search   2.665s  coverage: 94.4% of statements
+ok      github.com/typomaker/ruleix/examples/multiple_columns   3.108s  coverage: 95.5% of statements
+FAIL

@@ -1,0 +1,22 @@
+{
+  "measured_sha256": "929ed2de6208e204cf15d213ebb63a2633eed2c9519bc6c36c212311da5d2c76",
+  "committed_sha256": "a497d30f972061106923c8c3c99c9f3725d0722959a895dffbbf14954c1450ef",
+  "change": "Only nearby local-result comment; every executable line byte-identical.",
+  "diff": [
+    "--- MeasuredCommon\n",
+    "+++ CommittedTest\n",
+    "@@ -132,7 +132,11 @@\n",
+    " }",
+    " ",
+    " // Public Search only. Setup/scalar checks, GC and two warm calls are untimed.",
+    "-// Local result: pending paired measurements; see docs/all-ordered-capture.md.",
+    "+// Dec 6 2026, Go 1.27.3 arm64, P=1/GOGC=100, parent 104e74c, six paired",
+    "+// samples: native small-C 8 IDs/100 queries 74614->45434 ns (-39.11%);",
+    "+// native 2 IDs/1 query 344.2->268.5 ns (-21.99%). Calls/sample: 1000 and",
+    "+// 20000 respectively. Full input definitions and controls:",
+    "+// docs/all-ordered-capture.md. Production speedup is not established.",
+    " func BenchmarkOrderedAllCapture(b *testing.B) {",
+    " \tb.Run(\"Small\", func(b *testing.B) { benchmarkOrderedCapture[[0]uint64](b) })",
+    " \tb.Run(\"Large\", func(b *testing.B) { benchmarkOrderedCapture[[32]uint64](b) })"
+  ]
+}

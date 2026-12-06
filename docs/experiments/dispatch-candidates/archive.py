@@ -36,7 +36,7 @@ for source in sorted(args.source.rglob('*')):
             lines = text.splitlines(True)
             for i in range(0, len(lines), 480):
                 part = destination.with_name(destination.stem + '.part' + str(i // 480 + 1) + destination.suffix)
-                part.write_text(''.join(lines[i:i + 480]))
+                part.write_text(''.join(lines[i:i + 480]).rstrip() + '\n')
                 records.append({'path': str(part.relative_to(args.destination)),
                     'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
                     'source_lines': [i + 1, min(i + 480, len(lines))],

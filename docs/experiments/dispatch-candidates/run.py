@@ -39,9 +39,9 @@ def run(command, target, env):
         text = text.replace('\t"encoding/json"\n', '').replace('\t"os"\n', '')
         fixture.write_text(text)
         if options.native_fixture:
-            shutil.copyfile(options.native_fixture, directory / 'native_capture_benchmark_test.go')
+            shutil.copyfile(options.native_fixture, directory / options.native_fixture.name)
     if '-test.run=^TestProduction' in command:
-        command = ['-test.run=^Test(Production|DispatchAudit|NativeCaptureScalar)' if x == '-test.run=^TestProduction' else x for x in command]
+        command = ['-test.run=^Test(Production|DispatchAudit|NativeCaptureScalar|OrderedAllCaptureScalar)' if x == '-test.run=^TestProduction' else x for x in command]
     return original_run(command, target, env)
 
 
@@ -60,7 +60,7 @@ def prepare(args, env):
     assert (args.output / 'baseline-src' / fixture).read_bytes() == (args.output / 'candidate-src' / fixture).read_bytes()
     metadata['original_fixture_sha256'] = dict(metadata['fixture_sha256'])
     if options.native_fixture:
-        name = 'native_capture_benchmark_test.go'
+        name = options.native_fixture.name
         before, after = args.output / 'baseline-src' / name, args.output / 'candidate-src' / name
         assert before.read_bytes() == after.read_bytes() == options.native_fixture.read_bytes()
         metadata['fixture_sha256'][name] = runner.digest(before)

@@ -1,0 +1,20 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkOrderedAllCapture/Small/native/hit/1/100               2000         27522 ns/op           100.0 conditions/request          1.000 source-IDs/request-row        336 B/op          4 allocs/op
+BenchmarkOrderedAllCapture/Small/native/hit/2/100               2000         26272 ns/op           100.0 conditions/request          2.000 source-IDs/request-row        336 B/op          4 allocs/op
+BenchmarkOrderedAllCapture/Small/native/hit/512/100             2000         41622 ns/op           100.0 conditions/request        512.0 source-IDs/request-row     8393 B/op         18 allocs/op
+BenchmarkOrderedAllCapture/Small/native/partial/8/100           2000         34306 ns/op           100.0 conditions/request          8.000 source-IDs/request-row        336 B/op          4 allocs/op
+BenchmarkOrderedAllCapture/Small/native/missing/8/100           2000         24109 ns/op           100.0 conditions/request          8.000 source-IDs/request-row        336 B/op          4 allocs/op
+BenchmarkOrderedAllCapture/Small/native/wildcard/8/100          2000         37536 ns/op           100.0 conditions/request          8.000 source-IDs/request-row        336 B/op          4 allocs/op
+BenchmarkOrderedAllCapture/Small/native/distinct/8/100          2000         45053 ns/op           100.0 conditions/request          8.000 source-IDs/request-row        336 B/op          4 allocs/op
+BenchmarkOrderedAllCapture/Small/bitmap/hit/512/100             2000         36611 ns/op           100.0 conditions/request        512.0 source-IDs/request-row     4656 B/op         14 allocs/op
+BenchmarkOrderedAllCapture/Small/bitmap/wildcard/8/100          2000         30247 ns/op           100.0 conditions/request          8.000 source-IDs/request-row        640 B/op          9 allocs/op
+BenchmarkOrderedAllCapture/Small/bitmap/distinct/8/100          2000         34373 ns/op           100.0 conditions/request          8.000 source-IDs/request-row        640 B/op          9 allocs/op
+BenchmarkOrderedAllCapture/Large/native/hit/512/100             2000         45353 ns/op           100.0 conditions/request        512.0 source-IDs/request-row     8393 B/op         18 allocs/op
+BenchmarkOrderedAllCapture/Large/bitmap/hit/8/100               2000         48274 ns/op           100.0 conditions/request          8.000 source-IDs/request-row        640 B/op          9 allocs/op
+BenchmarkDispatchAudit/nine-repeat/100                          2000         53590 ns/op         688 B/op          8 allocs/op
+BenchmarkDispatchAudit/excluded/100                             2000         33862 ns/op         632 B/op          9 allocs/op
+BenchmarkProductionBatch/Repeated/unrelated/100                 2000         57250 ns/op           100.0 conditions/request          4.000 output-capacity/offer         70000 p99-ns/request        86500 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+PASS

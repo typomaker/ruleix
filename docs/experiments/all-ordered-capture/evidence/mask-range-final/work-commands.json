@@ -1,0 +1,20 @@
+[
+  {
+    "command": [
+      "/private/tmp/ruleix-all-ordered-capture/mask-range-final/pair/baseline.test",
+      "-test.run=^TestOrderedCaptureWorkReport$",
+      "-test.v"
+    ],
+    "GOMAXPROCS": 1,
+    "GOGC": 100
+  },
+  {
+    "command": [
+      "/private/tmp/ruleix-all-ordered-capture/mask-range-final/pair/candidate.test",
+      "-test.run=^TestOrderedCaptureWorkReport$",
+      "-test.v"
+    ],
+    "GOMAXPROCS": 1,
+    "GOGC": 100
+  }
+]

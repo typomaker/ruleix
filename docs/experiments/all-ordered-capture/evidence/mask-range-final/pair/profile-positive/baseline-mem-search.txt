@@ -1,0 +1,32 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-06 04:13:31 MSK
+Active filters:
+   focus=Search|search|prepareNative|buildCapturedNativeQuery
+Showing nodes accounting for 177758, 75.02% of 236937 total
+      flat  flat%   sum%        cum   cum%
+    163012 68.80% 68.80%     163012 68.80%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 }]).rememberLocalPlan
+      8192  3.46% 72.26%       8192  3.46%  github.com/typomaker/ruleix.appendNativeRanked[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]
+      6554  2.77% 75.02%       6554  2.77%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).clone
+         0     0% 75.02%       6554  2.77%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Clone (inline)
+         0     0% 75.02%       6554  2.77%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]).Build
+         0     0% 75.02%     171204 72.26%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]).Search (inline)
+         0     0% 75.02%     171204 72.26%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]).search
+         0     0% 75.02%     171204 72.26%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]).searchBatch
+         0     0% 75.02%       6554  2.77%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 }]).prepareSearch
+         0     0% 75.02%     163012 68.80%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 }]).rankChildren
+         0     0% 75.02%       6554  2.77%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).prepareSearch
+         0     0% 75.02%       6554  2.77%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 },go.shape.int]).prepareSearch
+         0     0% 75.02%     171204 72.26%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]
+         0     0% 75.02%     177758 75.02%  github.com/typomaker/ruleix.benchmarkOrderedCaptureCase[go.shape.[0]uint64]
+         0     0% 75.02%     177758 75.02%  github.com/typomaker/ruleix.benchmarkOrderedCapture[go.shape.[0]uint64].func1
+         0     0% 75.02%       6554  2.77%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]
+         0     0% 75.02%       6554  2.77%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]
+         0     0% 75.02%      14746  6.22%  github.com/typomaker/ruleix.orderedCaptureFixture[go.shape.[0]uint64]
+         0     0% 75.02%       6554  2.77%  github.com/typomaker/ruleix.prepareBitmapForSearch
+         0     0% 75.02%       6554  2.77%  github.com/typomaker/ruleix.prepareRuleSearch[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 }]
+         0     0% 75.02%       6554  2.77%  github.com/typomaker/ruleix.prepareRuleSearch[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 }]
+         0     0% 75.02%     171204 72.26%  github.com/typomaker/ruleix.searchAllMatches[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]
+         0     0% 75.02%     167108 70.53%  testing.(*B).launch
+         0     0% 75.02%      10650  4.49%  testing.(*B).run1.func1
+         0     0% 75.02%     177758 75.02%  testing.(*B).runN

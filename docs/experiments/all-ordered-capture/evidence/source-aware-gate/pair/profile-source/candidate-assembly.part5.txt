@@ -1,0 +1,63 @@
+  search_materialization.go:213 0x100307ff4     f9416bef        MOVD 720(RSP), R15
+  search_materialization.go:213 0x100307ff8     910023f0        ADD $8, RSP, R16
+  search_materialization.go:213 0x100307ffc     9106e3f1        ADD $440, RSP, R17
+  search_materialization.go:213 0x100308000     ad404630        FLDPQ (R17), (F16, F17)
+  search_materialization.go:213 0x100308004     ad004610        FSTPQ (F16, F17), (R16)
+  search_materialization.go:213 0x100308008     ad414630        FLDPQ 32(R17), (F16, F17)
+  search_materialization.go:213 0x10030800c     ad014610        FSTPQ (F16, F17), 32(R16)
+  search_materialization.go:213 0x100308010     ad424630        FLDPQ 64(R17), (F16, F17)
+  search_materialization.go:213 0x100308014     ad024610        FSTPQ (F16, F17), 64(R16)
+  search_materialization.go:213 0x100308018     ad434630        FLDPQ 96(R17), (F16, F17)
+  search_materialization.go:213 0x10030801c     ad034610        FSTPQ (F16, F17), 96(R16)
+  search_materialization.go:213 0x100308020     ad444630        FLDPQ 128(R17), (F16, F17)
+  search_materialization.go:213 0x100308024     ad044610        FSTPQ (F16, F17), 128(R16)
+  search_materialization.go:213 0x100308028     94000032        CALL github.com/typomaker/ruleix.appendOrderedScannedAll[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8](SB)
+  search_materialization.go:213 0x10030802c     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_materialization.go:213 0x100308030     9106c3ff        ADD $432, RSP, RSP
+  search_materialization.go:213 0x100308034     d65f03c0        RET
+  search_materialization.go:215 0x100308038     b0ffffad        ADRP -45056(PC), R13
+  search_materialization.go:215 0x10030803c     913e01ad        ADD $3968, R13, R13
+  search_materialization.go:215 0x100308040     a912a3ed        STP (R13, R8), 296(RSP)
+  search_materialization.go:215 0x100308044     9106e3e8        ADD $440, RSP, R8
+  search_materialization.go:215 0x100308048     a914a3e7        STP (R7, R8), 328(RSP)
+  search_materialization.go:215 0x10030804c     a9139be5        STP (R5, R6), 312(RSP)
+  search_materialization.go:215 0x100308050     a9158bec        STP (R12, R2), 344(RSP)
+  search_materialization.go:215 0x100308054     a91693e3        STP (R3, R4), 360(RSP)
+  search_materialization.go:215 0x100308058     910b03e4        ADD $704, RSP, R4
+  search_materialization.go:215 0x10030805c     a91793e1        STP (R1, R4), 376(RSP)
+  search_materialization.go:215 0x100308060     a91983eb        STP (R11, R0), 408(RSP)
+  search_materialization.go:215 0x100308064     a918abe9        STP (R9, R10), 392(RSP)
+  search_materialization.go:215 0x100308068     b4000143        CBZ R3, 10(PC)
+  search_materialization.go:215 0x10030806c     f9400040        MOVD (R2), R0
+  search_materialization.go:215 0x100308070     9104a3e1        ADD $296, RSP, R1
+  search_materialization.go:215 0x100308074     97fa1bff        CALL github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate(SB)
+  search_materialization.go:238 0x100308078     910b03fb        ADD $704, RSP, R27
+  search_materialization.go:238 0x10030807c     a9400760        LDP (R27), (R0, R1)
+  search_materialization.go:238 0x100308080     f9416be2        MOVD 720(RSP), R2
+  search_materialization.go:238 0x100308084     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_materialization.go:238 0x100308088     9106c3ff        ADD $432, RSP, RSP
+  search_materialization.go:238 0x10030808c     d65f03c0        RET
+  search_materialization.go:215 0x100308090     97f5fef8        CALL runtime.panicBounds(SB)
+  search_materialization.go:212 0x100308094     97f5fef7        CALL runtime.panicBounds(SB)
+  search_materialization.go:211 0x100308098     97f5fef6        CALL runtime.panicBounds(SB)
+  search_materialization.go:211 0x10030809c     d503201f        NOOP
+  search_materialization.go:198 0x1003080a0     a90a87e0        STP (R0, R1), 168(RSP)
+  search_materialization.go:198 0x1003080a4     a90b8fe2        STP (R2, R3), 184(RSP)
+  search_materialization.go:198 0x1003080a8     a90c97e4        STP (R4, R5), 200(RSP)
+  search_materialization.go:198 0x1003080ac     a90d9fe6        STP (R6, R7), 216(RSP)
+  search_materialization.go:198 0x1003080b0     a90ea7e8        STP (R8, R9), 232(RSP)
+  search_materialization.go:198 0x1003080b4     a90fafea        STP (R10, R11), 248(RSP)
+  search_materialization.go:198 0x1003080b8     a910b7ec        STP (R12, R13), 264(RSP)
+  search_materialization.go:198 0x1003080bc     a911bfee        STP (R14, R15), 280(RSP)
+  search_materialization.go:198 0x1003080c0     aa1e03e3        MOVD R30, R3
+  search_materialization.go:198 0x1003080c4     97f5f6a7        CALL runtime.morestack_noctxt.abi0(SB)
+  search_materialization.go:198 0x1003080c8     a94a87e0        LDP 168(RSP), (R0, R1)
+  search_materialization.go:198 0x1003080cc     a94b8fe2        LDP 184(RSP), (R2, R3)
+  search_materialization.go:198 0x1003080d0     a94c97e4        LDP 200(RSP), (R4, R5)
+  search_materialization.go:198 0x1003080d4     a94d9fe6        LDP 216(RSP), (R6, R7)
+  search_materialization.go:198 0x1003080d8     a94ea7e8        LDP 232(RSP), (R8, R9)
+  search_materialization.go:198 0x1003080dc     a94fafea        LDP 248(RSP), (R10, R11)
+  search_materialization.go:198 0x1003080e0     a950b7ec        LDP 264(RSP), (R12, R13)
+  search_materialization.go:198 0x1003080e4     a951bfee        LDP 280(RSP), (R14, R15)
+  search_materialization.go:198 0x1003080e8     17ffff7e        JMP github.com/typomaker/ruleix.appendScannedAllMatches[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8](SB)
+  search_materialization.go:198 0x1003080ec     00000000        ?

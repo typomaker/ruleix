@@ -1,0 +1,15 @@
+all_ordered_candidates.go:74:1: `if query.lo < query.hi` has complex nested blocks (complexity: 11) (nestif)
+    if query.lo < query.hi {
+^
+all_ordered_capture_benchmark_test.go:98:2: redefines-builtin-id: redefinition of the built-in type any (revive)
+    any := false
+    ^
+all_ordered_capture_benchmark_test.go:102:3: redefines-builtin-id: redefinition of the built-in type any (revive)
+        any = any || len(want) != 0
+        ^
+all_ordered_capture_benchmark_test.go:184:15: var-declaration: should omit type Rule[orderedCaptureRow[[0]uint64]] from declaration of var schema; it will be inferred from the right-hand side (revive)
+            var schema Rule[orderedCaptureRow[[0]uint64]] = All(group, ordered)
+                       ^
+4 issues:
+* nestif: 1
+* revive: 3

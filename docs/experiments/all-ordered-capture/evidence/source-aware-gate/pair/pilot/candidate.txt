@@ -1,0 +1,18 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkOrderedAllCapture/Small/native/hit/2/1                  100           490.8 ns/op           1.000 conditions/request            2.000 source-IDs/request-row          0 B/op          0 allocs/op
+BenchmarkOrderedAllCapture/Small/native/hit/8/100                100         71781 ns/op           100.0 conditions/request          8.000 source-IDs/request-row        336 B/op          4 allocs/op
+BenchmarkOrderedAllCapture/Small/native/anchor2/512/1            100           390.0 ns/op           1.000 conditions/request          512.0 source-IDs/request-row        0 B/op          0 allocs/op
+BenchmarkOrderedAllCapture/Small/native/anchor8/512/1            100           514.2 ns/op           1.000 conditions/request          512.0 source-IDs/request-row        0 B/op          0 allocs/op
+BenchmarkOrderedAllCapture/Small/native/anchor8/512/100          100         46428 ns/op           100.0 conditions/request        512.0 source-IDs/request-row      336 B/op          4 allocs/op
+BenchmarkOrderedAllCapture/Small/bitmap/anchor2/512/1            100           550.8 ns/op           1.000 conditions/request          512.0 source-IDs/request-row      364 B/op          6 allocs/op
+BenchmarkOrderedAllCapture/Small/bitmap/anchor8/512/1            100           769.6 ns/op           1.000 conditions/request          512.0 source-IDs/request-row      408 B/op          8 allocs/op
+BenchmarkOrderedAllCapture/Small/bitmap/anchor8/512/100          100         23576 ns/op           100.0 conditions/request        512.0 source-IDs/request-row      408 B/op          8 allocs/op
+BenchmarkOrderedAllCapture/Large/native/distinct/16/100          100        114196 ns/op           100.0 conditions/request         16.00 source-IDs/request-row       12384 B/op        412 allocs/op
+BenchmarkOrderedAllCapture/Large/native/anchor8/512/100          100         57267 ns/op           100.0 conditions/request        512.0 source-IDs/request-row      336 B/op          4 allocs/op
+BenchmarkOrderedAllCapture/Large/bitmap/anchor8/512/100          100         34353 ns/op           100.0 conditions/request        512.0 source-IDs/request-row      408 B/op          8 allocs/op
+BenchmarkDispatchAudit/eq-repeat/100                             100          2339 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/compact-repeat/100                        100          4329 ns/op           0 B/op          0 allocs/op
+PASS

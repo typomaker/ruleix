@@ -62,6 +62,11 @@ func (r *allRule[T]) collectValidatedCandidates(
 	resolve := pool.local != nil && !pool.observeRuntime && r.executionCounters == nil &&
 		count <= 2*allCandidateScanLimit && len(remaining) <= len(resolved)
 	r.orderCandidateValidation(count, remaining)
+	if r.orderedCandidates != 0 && !pool.observeRuntime && r.executionCounters == nil &&
+		count > 1 && count <= 2*allCandidateScanLimit && r.orderedCandidatesIn(remaining) {
+		r.collectOrderedCandidates(v, source, accepted, ids, pool, remaining)
+		return
+	}
 	add := func(id uint32) bool {
 		for i, ranked := range remaining {
 			var posting *candidatePosting

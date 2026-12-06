@@ -1,0 +1,55 @@
+  all_ordered_execution.go:74   0x100307614     f94020a5        MOVD 64(R5), R5
+  all_ordered_execution.go:74   0x100307618     aa0403e0        MOVD R4, R0
+  all_ordered_execution.go:74   0x10030761c     aa0303e2        MOVD R3, R2
+  all_ordered_execution.go:74   0x100307620     b24003e3        ORR $1, ZR, R3
+  all_ordered_execution.go:74   0x100307624     aa0503e4        MOVD R5, R4
+  all_ordered_execution.go:74   0x100307628     97f5ed62        CALL runtime.growslice(SB)
+  all_ordered_execution.go:74   0x10030762c     f9415fe6        MOVD 696(RSP), R6
+  all_ordered_execution.go:74   0x100307630     f9415be7        MOVD 688(RSP), R7
+  all_ordered_execution.go:71   0x100307634     f9409be9        MOVD 304(RSP), R9
+  all_ordered_execution.go:74   0x100307638     aa0003e4        MOVD R0, R4
+  all_ordered_execution.go:74   0x10030763c     aa0203e3        MOVD R2, R3
+  all_ordered_execution.go:74   0x100307640     3943ffe5        MOVBU 255(RSP), R5
+  all_ordered_execution.go:74   0x100307644     17ffffd0        JMP -48(PC)
+  all_ordered_execution.go:76   0x100307648     910703e5        ADD $448, RSP, R5
+  all_ordered_execution.go:76   0x10030764c     910003e6        MOVD RSP, R6
+  all_ordered_execution.go:76   0x100307650     cb0600a5        SUB R6, R5, R5
+  all_ordered_execution.go:76   0x100307654     aa0403e0        MOVD R4, R0
+  all_ordered_execution.go:76   0x100307658     cb060084        SUB R6, R4, R4
+  all_ordered_execution.go:76   0x10030765c     eb05009f        CMP R5, R4
+  all_ordered_execution.go:76   0x100307660     540000c2        BCS 6(PC)
+  all_ordered_execution.go:76   0x100307664     aa0003e1        MOVD R0, R1
+  all_ordered_execution.go:76   0x100307668     b27c03e0        ORR $16, ZR, R0
+  all_ordered_execution.go:76   0x10030766c     97f56535        CALL runtime.moveSliceNoCapNoScan(SB)
+  all_ordered_execution.go:76   0x100307670     aa0203e3        MOVD R2, R3
+  all_ordered_execution.go:76   0x100307674     aa0103e2        MOVD R1, R2
+  all_ordered_execution.go:76   0x100307678     aa0203e1        MOVD R2, R1
+  all_ordered_execution.go:76   0x10030767c     aa0303e2        MOVD R3, R2
+  all_ordered_execution.go:76   0x100307680     a97ffbfd        LDP -8(RSP), (R29, R30)
+  all_ordered_execution.go:76   0x100307684     910703ff        ADD $448, RSP, RSP
+  all_ordered_execution.go:76   0x100307688     d65f03c0        RET
+  all_ordered_execution.go:74   0x10030768c     97f60179        CALL runtime.panicBounds(SB)
+  all_ordered_execution.go:74   0x100307690     97f60178        CALL runtime.panicBounds(SB)
+  all_ordered_execution.go:63   0x100307694     97f60177        CALL runtime.panicBounds(SB)
+  all_ordered_execution.go:63   0x100307698     d503201f        NOOP
+  all_ordered_execution.go:57   0x10030769c     a90a87e0        STP (R0, R1), 168(RSP)
+  all_ordered_execution.go:57   0x1003076a0     a90b8fe2        STP (R2, R3), 184(RSP)
+  all_ordered_execution.go:57   0x1003076a4     a90c97e4        STP (R4, R5), 200(RSP)
+  all_ordered_execution.go:57   0x1003076a8     a90d9fe6        STP (R6, R7), 216(RSP)
+  all_ordered_execution.go:57   0x1003076ac     a90ea7e8        STP (R8, R9), 232(RSP)
+  all_ordered_execution.go:57   0x1003076b0     a90fafea        STP (R10, R11), 248(RSP)
+  all_ordered_execution.go:57   0x1003076b4     a910b7ec        STP (R12, R13), 264(RSP)
+  all_ordered_execution.go:57   0x1003076b8     a911bfee        STP (R14, R15), 280(RSP)
+  all_ordered_execution.go:57   0x1003076bc     aa1e03e3        MOVD R30, R3
+  all_ordered_execution.go:57   0x1003076c0     97f5f928        CALL runtime.morestack_noctxt.abi0(SB)
+  all_ordered_execution.go:57   0x1003076c4     a94a87e0        LDP 168(RSP), (R0, R1)
+  all_ordered_execution.go:57   0x1003076c8     a94b8fe2        LDP 184(RSP), (R2, R3)
+  all_ordered_execution.go:57   0x1003076cc     a94c97e4        LDP 200(RSP), (R4, R5)
+  all_ordered_execution.go:57   0x1003076d0     a94d9fe6        LDP 216(RSP), (R6, R7)
+  all_ordered_execution.go:57   0x1003076d4     a94ea7e8        LDP 232(RSP), (R8, R9)
+  all_ordered_execution.go:57   0x1003076d8     a94fafea        LDP 248(RSP), (R10, R11)
+  all_ordered_execution.go:57   0x1003076dc     a950b7ec        LDP 264(RSP), (R12, R13)
+  all_ordered_execution.go:57   0x1003076e0     a951bfee        LDP 280(RSP), (R14, R15)
+  all_ordered_execution.go:57   0x1003076e4     17ffff53        JMP github.com/typomaker/ruleix.appendOrderedScannedAll[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8](SB)
+  all_ordered_execution.go:57   0x1003076e8     00000000        ?
+  all_ordered_execution.go:57   0x1003076ec     00000000        ?

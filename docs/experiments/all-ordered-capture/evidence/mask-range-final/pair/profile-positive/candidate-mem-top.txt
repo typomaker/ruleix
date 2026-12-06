@@ -1,0 +1,37 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-06 04:13:33 MSK
+Showing nodes accounting for 461963, 99.91% of 462387 total
+Dropped 31 nodes (cum <= 2311)
+Showing top 30 nodes out of 52
+      flat  flat%   sum%        cum   cum%
+    247458 53.52% 53.52%     247458 53.52%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 }]).rememberLocalPlan
+     65536 14.17% 67.69%      65536 14.17%  regexp.makeOnePass.func1
+     65536 14.17% 81.86%      65536 14.17%  testing.rewrite
+     30038  6.50% 88.36%      30038  6.50%  regexp.newQueue (inline)
+     10923  2.36% 90.72%     197437 42.70%  github.com/typomaker/ruleix.benchmarkOrderedCapture[go.shape.[0]uint64]
+     10923  2.36% 93.09%      10923  2.36%  regexp/syntax.(*compiler).init (inline)
+      8193  1.77% 94.86%       8193  1.77%  regexp/syntax.parse
+      6554  1.42% 96.27%       6554  1.42%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).clone
+      6554  1.42% 97.69%       6554  1.42%  github.com/RoaringBitmap/roaring/v2.New (inline)
+      4096  0.89% 98.58%       4096  0.89%  github.com/typomaker/ruleix.appendOrderedNativeAll[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]
+      3277  0.71% 99.29%     120978 26.16%  regexp.compile
+      2755   0.6% 99.88%       2755   0.6%  regexp/syntax.(*compiler).inst (inline)
+        64 0.014% 99.90%     264945 57.30%  github.com/typomaker/ruleix.benchmarkOrderedCaptureCase[go.shape.[0]uint64]
+        56 0.012% 99.91%       6610  1.43%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int].func1
+         0     0% 99.91%       6554  1.42%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Clone (inline)
+         0     0% 99.91%      13327  2.88%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]).Build
+         0     0% 99.91%     251554 54.40%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]).Search (inline)
+         0     0% 99.91%     251554 54.40%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]).search
+         0     0% 99.91%     251554 54.40%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int]).searchBatch
+         0     0% 99.91%       6554  1.42%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 }]).insert
+         0     0% 99.91%       6554  1.42%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 }]).prepareSearch
+         0     0% 99.91%     247458 53.52%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 }]).rankChildren
+         0     0% 99.91%       6554  1.42%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insert (inline)
+         0     0% 99.91%       6554  1.42%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertOrdered
+         0     0% 99.91%       6554  1.42%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).insertWithDuplicateCheck
+         0     0% 99.91%       6554  1.42%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).prepareSearch
+         0     0% 99.91%       6554  1.42%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 },go.shape.int]).insert
+         0     0% 99.91%       6554  1.42%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 },go.shape.int]).prepareSearch
+         0     0% 99.91%     197437 42.70%  github.com/typomaker/ruleix.BenchmarkOrderedAllCapture.func1
+         0     0% 99.91%       6610  1.43%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload go.shape.[0]uint64 },go.shape.int].func1

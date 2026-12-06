@@ -1,0 +1,480 @@
+  search_materialization.go:208 0x1002167b4     f90133e1        MOVD R1, 608(RSP)
+  search_materialization.go:208 0x1002167b8     f9014fe8        MOVD R8, 664(RSP)
+  search_materialization.go:208 0x1002167bc     f9015fec        MOVD R12, 696(RSP)
+  search_materialization.go:208 0x1002167c0     f9013be3        MOVD R3, 624(RSP)
+  search_materialization.go:208 0x1002167c4     f90137e2        MOVD R2, 616(RSP)
+  search_materialization.go:208 0x1002167c8     f9013fe4        MOVD R4, 632(RSP)
+  search_materialization.go:208 0x1002167cc     f90143e5        MOVD R5, 640(RSP)
+  search_materialization.go:208 0x1002167d0     f9014be7        MOVD R7, 656(RSP)
+  search_materialization.go:208 0x1002167d4     f9015beb        MOVD R11, 688(RSP)
+  search_materialization.go:208 0x1002167d8     f90157ea        MOVD R10, 680(RSP)
+  search_materialization.go:208 0x1002167dc     f90153e9        MOVD R9, 672(RSP)
+  search_materialization.go:208 0x1002167e0     f90147e6        MOVD R6, 648(RSP)
+  search_materialization.go:198 0x1002167e4     910b03fb        ADD $704, RSP, R27
+  search_materialization.go:198 0x1002167e8     a9003b6d        STP (R13, R14), (R27)
+  search_materialization.go:198 0x1002167ec     f9016bef        MOVD R15, 720(RSP)
+  search_materialization.go:208 0x1002167f0     3941ac2d        MOVBU 107(R1), R13
+  search_materialization.go:208 0x1002167f4     340001cd        CBZW R13, 14(PC)
+  search_materialization.go:208 0x1002167f8     3943c18d        MOVBU 240(R12), R13
+  search_materialization.go:208 0x1002167fc     3600006d        TBZ $0, R13, 3(PC)
+  search_materialization.go:209 0x100216800     aa1f03ed        MOVD ZR, R13
+  search_materialization.go:208 0x100216804     1400000b        JMP 11(PC)
+  search_materialization.go:208 0x100216808     f9404c2d        MOVD 152(R1), R13
+  search_materialization.go:208 0x10021680c     b400006d        CBZ R13, 3(PC)
+  search_materialization.go:209 0x100216810     aa1f03ed        MOVD ZR, R13
+  search_materialization.go:208 0x100216814     14000007        JMP 7(PC)
+  search_materialization.go:209 0x100216818     b4001423        CBZ R3, 161(PC)
+  search_materialization.go:209 0x10021681c     f940004d        MOVD (R2), R13
+  roaring.go:1250       0x100216820     a941b9ad        LDP 24(R13), (R13, R14)
+  roaring.go:1250       0x100216824     aa1f03ef        MOVD ZR, R15
+  roaring.go:1250       0x100216828     14000098        JMP 152(PC)
+  search_materialization.go:209 0x10021682c     aa1f03ed        MOVD ZR, R13
+  search_materialization.go:209 0x100216830     360000cd        TBZ $0, R13, 6(PC)
+  search_materialization.go:209 0x100216834     b4000f63        CBZ R3, 123(PC)
+  search_materialization.go:209 0x100216838     f940004d        MOVD (R2), R13
+  roaring.go:1250       0x10021683c     a941b9ad        LDP 24(R13), (R13, R14)
+  roaring.go:1250       0x100216840     aa1f03ef        MOVD ZR, R15
+  roaring.go:1250       0x100216844     14000042        JMP 66(PC)
+  search_materialization.go:213 0x100216848     910443ed        ADD $272, RSP, R13
+  search_materialization.go:213 0x10021684c     b24007ee        ORR $3, ZR, R14
+  search_materialization.go:213 0x100216850     a8817dbf        STP.P (ZR, ZR), 16(R13)
+  search_materialization.go:213 0x100216854     a8817dbf        STP.P (ZR, ZR), 16(R13)
+  search_materialization.go:213 0x100216858     a8817dbf        STP.P (ZR, ZR), 16(R13)
+  search_materialization.go:213 0x10021685c     a8817dbf        STP.P (ZR, ZR), 16(R13)
+  search_materialization.go:213 0x100216860     d10005ce        SUB $1, R14, R14
+  search_materialization.go:213 0x100216864     b5ffff6e        CBNZ R14, -5(PC)
+  search_materialization.go:213 0x100216868     a9007dbf        STP (ZR, ZR), (R13)
+  search_materialization.go:213 0x10021686c     f90009bf        MOVD ZR, 16(R13)
+  search_materialization.go:213 0x100216870     90ffffad        ADRP -49152(PC), R13
+  search_materialization.go:213 0x100216874     9127c1ad        ADD $2544, R13, R13
+  search_materialization.go:213 0x100216878     a91123ed        STP (R13, R8), 272(RSP)
+  search_materialization.go:213 0x10021687c     f9009be7        MOVD R7, 304(RSP)
+  search_materialization.go:213 0x100216880     a9121be5        STP (R5, R6), 288(RSP)
+  search_materialization.go:213 0x100216884     9104e3e5        ADD $312, RSP, R5
+  search_materialization.go:213 0x100216888     9107e3e6        ADD $504, RSP, R6
+  search_materialization.go:213 0x10021688c     ad4044d0        FLDPQ (R6), (F16, F17)
+  search_materialization.go:213 0x100216890     ad0044b0        FSTPQ (F16, F17), (R5)
+  search_materialization.go:213 0x100216894     ad4144d0        FLDPQ 32(R6), (F16, F17)
+  search_materialization.go:213 0x100216898     ad0144b0        FSTPQ (F16, F17), 32(R5)
+  search_materialization.go:213 0x10021689c     ad4244d0        FLDPQ 64(R6), (F16, F17)
+  search_materialization.go:213 0x1002168a0     ad0244b0        FSTPQ (F16, F17), 64(R5)
+  search_materialization.go:213 0x1002168a4     a9198bec        STP (R12, R2), 408(RSP)
+  search_materialization.go:213 0x1002168a8     a91a93e3        STP (R3, R4), 424(RSP)
+  search_materialization.go:213 0x1002168ac     910b03e4        ADD $704, RSP, R4
+  search_materialization.go:213 0x1002168b0     a91b93e1        STP (R1, R4), 440(RSP)
+  search_materialization.go:213 0x1002168b4     a91d83eb        STP (R11, R0), 472(RSP)
+  search_materialization.go:213 0x1002168b8     a91cabe9        STP (R9, R10), 456(RSP)
+  search_materialization.go:213 0x1002168bc     b4000143        CBZ R3, 10(PC)
+  search_materialization.go:213 0x1002168c0     f9400040        MOVD (R2), R0
+  search_materialization.go:213 0x1002168c4     910443e1        ADD $272, RSP, R1
+  search_materialization.go:213 0x1002168c8     97fde1ea        CALL github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate(SB)
+  search_materialization.go:236 0x1002168cc     910b03fb        ADD $704, RSP, R27
+  search_materialization.go:236 0x1002168d0     a9400760        LDP (R27), (R0, R1)
+  search_materialization.go:236 0x1002168d4     f9416be2        MOVD 720(RSP), R2
+  search_materialization.go:236 0x1002168d8     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_materialization.go:236 0x1002168dc     9107c3ff        ADD $496, RSP, RSP
+  search_materialization.go:236 0x1002168e0     d65f03c0        RET
+  search_materialization.go:213 0x1002168e4     97f9c4e3        CALL runtime.panicBounds(SB)
+  roaring.go:1250       0x1002168e8     f90083ee        MOVD R14, 256(RSP)
+  roaring.go:1250       0x1002168ec     f9007fef        MOVD R15, 248(RSP)
+  roaring.go:1250       0x1002168f0     f90087ed        MOVD R13, 264(RSP)
+  roaring.go:1250       0x1002168f4     a94001a1        LDP (R13), (R1, R0)
+  roaring.go:1251       0x1002168f8     f9403421        MOVD 104(R1), R1
+  roaring.go:1251       0x1002168fc     d63f0020        CALL (R1)
+  roaring.go:1250       0x100216900     f94087e1        MOVD 264(RSP), R1
+  roaring.go:1250       0x100216904     9100402d        ADD $16, R1, R13
+  roaring.go:1251       0x100216908     f9407fe1        MOVD 248(RSP), R1
+  roaring.go:1251       0x10021690c     8b00002f        ADD R0, R1, R15
+  roaring.go:1250       0x100216910     f94083e1        MOVD 256(RSP), R1
+  roaring.go:1250       0x100216914     d100042e        SUB $1, R1, R14
+  search_materialization.go:213 0x100216918     f9412fe0        MOVD 600(RSP), R0
+  search_materialization.go:213 0x10021691c     f94133e1        MOVD 608(RSP), R1
+  search_materialization.go:213 0x100216920     f94137e2        MOVD 616(RSP), R2
+  search_materialization.go:213 0x100216924     f9413be3        MOVD 624(RSP), R3
+  search_materialization.go:213 0x100216928     f9413fe4        MOVD 632(RSP), R4
+  search_materialization.go:213 0x10021692c     f94143e5        MOVD 640(RSP), R5
+  search_materialization.go:213 0x100216930     f94147e6        MOVD 648(RSP), R6
+  search_materialization.go:213 0x100216934     f9414be7        MOVD 656(RSP), R7
+  search_materialization.go:213 0x100216938     f9414fe8        MOVD 664(RSP), R8
+  search_materialization.go:213 0x10021693c     f94153e9        MOVD 672(RSP), R9
+  search_materialization.go:213 0x100216940     f94157ea        MOVD 680(RSP), R10
+  search_materialization.go:213 0x100216944     f9415beb        MOVD 688(RSP), R11
+  search_materialization.go:213 0x100216948     f9415fec        MOVD 696(RSP), R12
+  roaring.go:1250       0x10021694c     f10001df        CMP $0, R14
+  roaring.go:1250       0x100216950     54fffccc        BGT -26(PC)
+  search_materialization.go:209 0x100216954     f10021ff        CMP $8, R15
+  search_materialization.go:209 0x100216958     54fff788        BHI -68(PC)
+  search_materialization.go:210 0x10021695c     f9400003        MOVD (R0), R3
+  search_materialization.go:210 0x100216960     f9400842        MOVD 16(R2), R2
+  search_materialization.go:210 0x100216964     aa0103e0        MOVD R1, R0
+  search_materialization.go:210 0x100216968     aa0303e1        MOVD R3, R1
+  search_materialization.go:210 0x10021696c     9400284d        CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 }]).orderedCandidatesAfter(SB)
+  search_materialization.go:209 0x100216970     370001e0        TBNZ $0, R0, 15(PC)
+  search_materialization.go:213 0x100216974     f9412fe0        MOVD 600(RSP), R0
+  search_materialization.go:213 0x100216978     f94133e1        MOVD 608(RSP), R1
+  search_materialization.go:213 0x10021697c     f94137e2        MOVD 616(RSP), R2
+  search_materialization.go:213 0x100216980     f9413be3        MOVD 624(RSP), R3
+  search_materialization.go:213 0x100216984     f9413fe4        MOVD 632(RSP), R4
+  search_materialization.go:213 0x100216988     f94143e5        MOVD 640(RSP), R5
+  search_materialization.go:213 0x10021698c     f94147e6        MOVD 648(RSP), R6
+  search_materialization.go:213 0x100216990     f9414be7        MOVD 656(RSP), R7
+  search_materialization.go:213 0x100216994     f9414fe8        MOVD 664(RSP), R8
+  search_materialization.go:213 0x100216998     f94153e9        MOVD 672(RSP), R9
+  search_materialization.go:213 0x10021699c     f94157ea        MOVD 680(RSP), R10
+  search_materialization.go:213 0x1002169a0     f9415beb        MOVD 688(RSP), R11
+  search_materialization.go:213 0x1002169a4     f9415fec        MOVD 696(RSP), R12
+  search_materialization.go:209 0x1002169a8     17ffffa8        JMP -88(PC)
+  search_materialization.go:211 0x1002169ac     f9412ff0        MOVD 600(RSP), R16
+  search_materialization.go:211 0x1002169b0     f9400600        MOVD 8(R16), R0
+  search_materialization.go:211 0x1002169b4     910b03fb        ADD $704, RSP, R27
+  search_materialization.go:211 0x1002169b8     a9403b6d        LDP (R27), (R13, R14)
+  search_materialization.go:211 0x1002169bc     f9416bef        MOVD 720(RSP), R15
+  search_materialization.go:211 0x1002169c0     910023f0        ADD $8, RSP, R16
+  search_materialization.go:211 0x1002169c4     9107e3f1        ADD $504, RSP, R17
+  search_materialization.go:211 0x1002169c8     ad404630        FLDPQ (R17), (F16, F17)
+  search_materialization.go:211 0x1002169cc     ad004610        FSTPQ (F16, F17), (R16)
+  search_materialization.go:211 0x1002169d0     ad414630        FLDPQ 32(R17), (F16, F17)
+  search_materialization.go:211 0x1002169d4     ad014610        FSTPQ (F16, F17), 32(R16)
+  search_materialization.go:211 0x1002169d8     ad424630        FLDPQ 64(R17), (F16, F17)
+  search_materialization.go:211 0x1002169dc     ad024610        FSTPQ (F16, F17), 64(R16)
+  search_materialization.go:211 0x1002169e0     f94133e1        MOVD 608(RSP), R1
+  search_materialization.go:211 0x1002169e4     f94137e2        MOVD 616(RSP), R2
+  search_materialization.go:211 0x1002169e8     f9413be3        MOVD 624(RSP), R3
+  search_materialization.go:211 0x1002169ec     f9413fe4        MOVD 632(RSP), R4
+  search_materialization.go:211 0x1002169f0     f94143e5        MOVD 640(RSP), R5
+  search_materialization.go:211 0x1002169f4     f94147e6        MOVD 648(RSP), R6
+  search_materialization.go:211 0x1002169f8     f9414be7        MOVD 656(RSP), R7
+  search_materialization.go:211 0x1002169fc     f9414fe8        MOVD 664(RSP), R8
+  search_materialization.go:211 0x100216a00     f94153e9        MOVD 672(RSP), R9
+  search_materialization.go:211 0x100216a04     f94157ea        MOVD 680(RSP), R10
+  search_materialization.go:211 0x100216a08     f9415beb        MOVD 688(RSP), R11
+  search_materialization.go:211 0x100216a0c     f9415fec        MOVD 696(RSP), R12
+  search_materialization.go:211 0x100216a10     94000038        CALL github.com/typomaker/ruleix.appendOrderedScannedAll[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int](SB)
+  search_materialization.go:211 0x100216a14     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_materialization.go:211 0x100216a18     9107c3ff        ADD $496, RSP, RSP
+  search_materialization.go:211 0x100216a1c     d65f03c0        RET
+  search_materialization.go:209 0x100216a20     97f9c494        CALL runtime.panicBounds(SB)
+  roaring.go:1250       0x100216a24     f90083ee        MOVD R14, 256(RSP)
+  roaring.go:1250       0x100216a28     f9007bef        MOVD R15, 240(RSP)
+  roaring.go:1250       0x100216a2c     f90087ed        MOVD R13, 264(RSP)
+  roaring.go:1250       0x100216a30     a94001a1        LDP (R13), (R1, R0)
+  roaring.go:1251       0x100216a34     f9403421        MOVD 104(R1), R1
+  roaring.go:1251       0x100216a38     d63f0020        CALL (R1)
+  roaring.go:1250       0x100216a3c     f94087e1        MOVD 264(RSP), R1
+  roaring.go:1250       0x100216a40     9100402d        ADD $16, R1, R13
+  roaring.go:1251       0x100216a44     f9407be1        MOVD 240(RSP), R1
+  roaring.go:1251       0x100216a48     8b00002f        ADD R0, R1, R15
+  roaring.go:1250       0x100216a4c     f94083e1        MOVD 256(RSP), R1
+  roaring.go:1250       0x100216a50     d100042e        SUB $1, R1, R14
+  search_materialization.go:213 0x100216a54     f9412fe0        MOVD 600(RSP), R0
+  search_materialization.go:213 0x100216a58     f94133e1        MOVD 608(RSP), R1
+  search_materialization.go:209 0x100216a5c     f94137e2        MOVD 616(RSP), R2
+  search_materialization.go:209 0x100216a60     f9413be3        MOVD 624(RSP), R3
+  search_materialization.go:213 0x100216a64     f9413fe4        MOVD 632(RSP), R4
+  search_materialization.go:213 0x100216a68     f94143e5        MOVD 640(RSP), R5
+  search_materialization.go:213 0x100216a6c     f94147e6        MOVD 648(RSP), R6
+  search_materialization.go:213 0x100216a70     f9414be7        MOVD 656(RSP), R7
+  search_materialization.go:213 0x100216a74     f9414fe8        MOVD 664(RSP), R8
+  search_materialization.go:213 0x100216a78     f94153e9        MOVD 672(RSP), R9
+  search_materialization.go:213 0x100216a7c     f94157ea        MOVD 680(RSP), R10
+  search_materialization.go:213 0x100216a80     f9415beb        MOVD 688(RSP), R11
+  search_materialization.go:213 0x100216a84     f9415fec        MOVD 696(RSP), R12
+  roaring.go:1250       0x100216a88     f10001df        CMP $0, R14
+  roaring.go:1250       0x100216a8c     54fffccc        BGT -26(PC)
+  search_materialization.go:209 0x100216a90     f10005ff        CMP $1, R15
+  search_materialization.go:209 0x100216a94     9a9f97ed        CSET HI, R13
+  search_materialization.go:209 0x100216a98     17ffff66        JMP -154(PC)
+  search_materialization.go:209 0x100216a9c     97f9c475        CALL runtime.panicBounds(SB)
+  search_materialization.go:209 0x100216aa0     d503201f        NOOP
+  search_materialization.go:198 0x100216aa4     a90687e0        STP (R0, R1), 104(RSP)
+  search_materialization.go:198 0x100216aa8     a9078fe2        STP (R2, R3), 120(RSP)
+  search_materialization.go:198 0x100216aac     a90897e4        STP (R4, R5), 136(RSP)
+  search_materialization.go:198 0x100216ab0     a9099fe6        STP (R6, R7), 152(RSP)
+  search_materialization.go:198 0x100216ab4     a90aa7e8        STP (R8, R9), 168(RSP)
+  search_materialization.go:198 0x100216ab8     a90bafea        STP (R10, R11), 184(RSP)
+  search_materialization.go:198 0x100216abc     a90cb7ec        STP (R12, R13), 200(RSP)
+  search_materialization.go:198 0x100216ac0     a90dbfee        STP (R14, R15), 216(RSP)
+  search_materialization.go:198 0x100216ac4     aa1e03e3        MOVD R30, R3
+  search_materialization.go:198 0x100216ac8     97f9bc26        CALL runtime.morestack_noctxt.abi0(SB)
+  search_materialization.go:198 0x100216acc     a94687e0        LDP 104(RSP), (R0, R1)
+  search_materialization.go:198 0x100216ad0     a9478fe2        LDP 120(RSP), (R2, R3)
+  search_materialization.go:198 0x100216ad4     a94897e4        LDP 136(RSP), (R4, R5)
+  search_materialization.go:198 0x100216ad8     a9499fe6        LDP 152(RSP), (R6, R7)
+  search_materialization.go:198 0x100216adc     a94aa7e8        LDP 168(RSP), (R8, R9)
+  search_materialization.go:198 0x100216ae0     a94bafea        LDP 184(RSP), (R10, R11)
+  search_materialization.go:198 0x100216ae4     a94cb7ec        LDP 200(RSP), (R12, R13)
+  search_materialization.go:198 0x100216ae8     a94dbfee        LDP 216(RSP), (R14, R15)
+  search_materialization.go:198 0x100216aec     17ffff29        JMP github.com/typomaker/ruleix.appendScannedAllMatches[go.shape.struct { github.com/typomaker/ruleix.buyer int; github.com/typomaker/ruleix.store int; github.com/typomaker/ruleix.from int; github.com/typomaker/ruleix.until int; github.com/typomaker/ruleix.extra [7]int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.missing uint8 },go.shape.int](SB)
+
+TEXT github.com/typomaker/ruleix.appendScannedAllMatches[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 },go.shape.int](SB) /private/tmp/ruleix-all-ordered-capture/source-aware/pair/candidate-src/search_materialization.go
+  search_materialization.go:198 0x10027cbe0     f9400b90        MOVD 16(R28), R16
+  search_materialization.go:198 0x10027cbe4     d10403f1        SUB $256, RSP, R17
+  search_materialization.go:198 0x10027cbe8     eb10023f        CMP R16, R17
+  search_materialization.go:198 0x10027cbec     54001769        BLS 187(PC)
+  search_materialization.go:198 0x10027cbf0     d10603f4        SUB $384, RSP, R20
+  search_materialization.go:198 0x10027cbf4     a93ffa9d        STP (R29, R30), -8(R20)
+  search_materialization.go:198 0x10027cbf8     9100029f        MOVD R20, RSP
+  search_materialization.go:198 0x10027cbfc     d10023fd        SUB $8, RSP, R29
+  search_materialization.go:208 0x10027cc00     f900d7e0        MOVD R0, 424(RSP)
+  search_materialization.go:208 0x10027cc04     f900dbe1        MOVD R1, 432(RSP)
+  search_materialization.go:208 0x10027cc08     f900f7e8        MOVD R8, 488(RSP)
+  search_materialization.go:208 0x10027cc0c     f900e3e3        MOVD R3, 448(RSP)
+  search_materialization.go:208 0x10027cc10     f900dfe2        MOVD R2, 440(RSP)
+  search_materialization.go:208 0x10027cc14     f900e7e4        MOVD R4, 456(RSP)
+  search_materialization.go:208 0x10027cc18     f900ebe5        MOVD R5, 464(RSP)
+  search_materialization.go:208 0x10027cc1c     f900f3e7        MOVD R7, 480(RSP)
+  search_materialization.go:208 0x10027cc20     f90117ef        MOVD R15, 552(RSP)
+  search_materialization.go:208 0x10027cc24     f90113ee        MOVD R14, 544(RSP)
+  search_materialization.go:208 0x10027cc28     f9010fed        MOVD R13, 536(RSP)
+  search_materialization.go:208 0x10027cc2c     f900efe6        MOVD R6, 472(RSP)
+  search_materialization.go:198 0x10027cc30     a91f2be9        STP (R9, R10), 496(RSP)
+  search_materialization.go:198 0x10027cc34     f90103eb        MOVD R11, 512(RSP)
+  search_materialization.go:198 0x10027cc38     390823ec        MOVB R12, 520(RSP)
+  search_materialization.go:208 0x10027cc3c     3941ac29        MOVBU 107(R1), R9
+  search_materialization.go:208 0x10027cc40     340001e9        CBZW R9, 15(PC)
+  search_materialization.go:208 0x10027cc44     f940c7e9        MOVD 392(RSP), R9
+  search_materialization.go:208 0x10027cc48     3943c12a        MOVBU 240(R9), R10
+  search_materialization.go:208 0x10027cc4c     3600006a        TBZ $0, R10, 3(PC)
+  search_materialization.go:209 0x10027cc50     aa1f03ea        MOVD ZR, R10
+  search_materialization.go:208 0x10027cc54     1400000c        JMP 12(PC)
+  search_materialization.go:208 0x10027cc58     f9404c2a        MOVD 152(R1), R10
+  search_materialization.go:208 0x10027cc5c     b400006a        CBZ R10, 3(PC)
+  search_materialization.go:209 0x10027cc60     aa1f03ea        MOVD ZR, R10
+  search_materialization.go:208 0x10027cc64     14000008        JMP 8(PC)
+  search_materialization.go:209 0x10027cc68     b4001343        CBZ R3, 154(PC)
+  search_materialization.go:209 0x10027cc6c     f940004a        MOVD (R2), R10
+  roaring.go:1250       0x10027cc70     a941ad4a        LDP 24(R10), (R10, R11)
+  roaring.go:1250       0x10027cc74     aa1f03ec        MOVD ZR, R12
+  roaring.go:1250       0x10027cc78     14000091        JMP 145(PC)
+  search_materialization.go:213 0x10027cc7c     f940c7e9        MOVD 392(RSP), R9
+  search_materialization.go:209 0x10027cc80     aa1f03ea        MOVD ZR, R10
+  search_materialization.go:209 0x10027cc84     360000ca        TBZ $0, R10, 6(PC)
+  search_materialization.go:209 0x10027cc88     b4000e63        CBZ R3, 115(PC)
+  search_materialization.go:209 0x10027cc8c     f940004a        MOVD (R2), R10
+  roaring.go:1250       0x10027cc90     a941ad4a        LDP 24(R10), (R10, R11)
+  roaring.go:1250       0x10027cc94     aa1f03ec        MOVD ZR, R12
+  roaring.go:1250       0x10027cc98     1400003e        JMP 62(PC)
+  search_materialization.go:213 0x10027cc9c     910363ea        ADD $216, RSP, R10
+  search_materialization.go:213 0x10027cca0     a9007d5f        STP (ZR, ZR), (R10)
+  search_materialization.go:213 0x10027cca4     a9017d5f        STP (ZR, ZR), 16(R10)
+  search_materialization.go:213 0x10027cca8     a9027d5f        STP (ZR, ZR), 32(R10)
+  search_materialization.go:213 0x10027ccac     a9037d5f        STP (ZR, ZR), 48(R10)
+  search_materialization.go:213 0x10027ccb0     a9047d5f        STP (ZR, ZR), 64(R10)
+  search_materialization.go:213 0x10027ccb4     a9057d5f        STP (ZR, ZR), 80(R10)
+  search_materialization.go:213 0x10027ccb8     a9067d5f        STP (ZR, ZR), 96(R10)
+  search_materialization.go:213 0x10027ccbc     a9077d5f        STP (ZR, ZR), 112(R10)
+  search_materialization.go:213 0x10027ccc0     a9087d5f        STP (ZR, ZR), 128(R10)
+  search_materialization.go:213 0x10027ccc4     a9097d5f        STP (ZR, ZR), 144(R10)
+  search_materialization.go:213 0x10027ccc8     d0fffc8b        ADRP -450560(PC), R11
+  search_materialization.go:213 0x10027cccc     9103816b        ADD $224, R11, R11
+  search_materialization.go:213 0x10027ccd0     a90da3eb        STP (R11, R8), 216(RSP)
+  search_materialization.go:213 0x10027ccd4     f9007fe7        MOVD R7, 248(RSP)
+  search_materialization.go:213 0x10027ccd8     a90e9be5        STP (R5, R6), 232(RSP)
+  search_materialization.go:213 0x10027ccdc     ad4f87e0        FLDPQ 496(RSP), (F0, F1)
+  search_materialization.go:213 0x10027cce0     f9410be5        MOVD 528(RSP), R5
+  search_materialization.go:213 0x10027cce4     ad0807e0        FSTPQ (F0, F1), 256(RSP)
+  search_materialization.go:213 0x10027cce8     a91227e5        STP (R5, R9), 288(RSP)
+  search_materialization.go:213 0x10027ccec     a91407e4        STP (R4, R1), 320(RSP)
+  search_materialization.go:213 0x10027ccf0     a9130fe2        STP (R2, R3), 304(RSP)
+  search_materialization.go:213 0x10027ccf4     910643e4        ADD $400, RSP, R4
+  search_materialization.go:213 0x10027ccf8     a91537e4        STP (R4, R13), 336(RSP)
+  search_materialization.go:213 0x10027ccfc     a9163fee        STP (R14, R15), 352(RSP)
+  search_materialization.go:213 0x10027cd00     f900bbe0        MOVD R0, 368(RSP)
+  search_materialization.go:213 0x10027cd04     b4000123        CBZ R3, 9(PC)
+  search_materialization.go:213 0x10027cd08     f9400040        MOVD (R2), R0
+  search_materialization.go:213 0x10027cd0c     aa0a03e1        MOVD R10, R1
+  search_materialization.go:213 0x10027cd10     97fc48d8        CALL github.com/RoaringBitmap/roaring/v2.(*Bitmap).Iterate(SB)
+  search_materialization.go:236 0x10027cd14     a95907e0        LDP 400(RSP), (R0, R1)
+  search_materialization.go:236 0x10027cd18     f940d3e2        MOVD 416(RSP), R2
+  search_materialization.go:236 0x10027cd1c     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_materialization.go:236 0x10027cd20     910603ff        ADD $384, RSP, RSP
+  search_materialization.go:236 0x10027cd24     d65f03c0        RET
+  search_materialization.go:213 0x10027cd28     97f82bd2        CALL runtime.panicBounds(SB)
+  roaring.go:1250       0x10027cd2c     f90067eb        MOVD R11, 200(RSP)
+  roaring.go:1250       0x10027cd30     f90063ec        MOVD R12, 192(RSP)
+  roaring.go:1250       0x10027cd34     f9006bea        MOVD R10, 208(RSP)
+  roaring.go:1250       0x10027cd38     a9400141        LDP (R10), (R1, R0)
+  roaring.go:1251       0x10027cd3c     f9403421        MOVD 104(R1), R1
+  roaring.go:1251       0x10027cd40     d63f0020        CALL (R1)
+  roaring.go:1250       0x10027cd44     f9406be1        MOVD 208(RSP), R1
+  roaring.go:1250       0x10027cd48     9100402a        ADD $16, R1, R10
+  roaring.go:1251       0x10027cd4c     f94063e1        MOVD 192(RSP), R1
+  roaring.go:1251       0x10027cd50     8b00002c        ADD R0, R1, R12
+  roaring.go:1250       0x10027cd54     f94067e1        MOVD 200(RSP), R1
+  roaring.go:1250       0x10027cd58     d100042b        SUB $1, R1, R11
+  search_materialization.go:213 0x10027cd5c     f940d7e0        MOVD 424(RSP), R0
+  search_materialization.go:213 0x10027cd60     f940dbe1        MOVD 432(RSP), R1
+  search_materialization.go:213 0x10027cd64     f940dfe2        MOVD 440(RSP), R2
+  search_materialization.go:213 0x10027cd68     f940e3e3        MOVD 448(RSP), R3
+  search_materialization.go:213 0x10027cd6c     f940e7e4        MOVD 456(RSP), R4
+  search_materialization.go:213 0x10027cd70     f940ebe5        MOVD 464(RSP), R5
+  search_materialization.go:213 0x10027cd74     f940efe6        MOVD 472(RSP), R6
+  search_materialization.go:213 0x10027cd78     f940f3e7        MOVD 480(RSP), R7
+  search_materialization.go:213 0x10027cd7c     f940f7e8        MOVD 488(RSP), R8
+  search_materialization.go:213 0x10027cd80     f940c7e9        MOVD 392(RSP), R9
+  search_materialization.go:213 0x10027cd84     f9410fed        MOVD 536(RSP), R13
+  search_materialization.go:213 0x10027cd88     f94113ee        MOVD 544(RSP), R14
+  search_materialization.go:213 0x10027cd8c     f94117ef        MOVD 552(RSP), R15
+  roaring.go:1250       0x10027cd90     f100017f        CMP $0, R11
+  roaring.go:1250       0x10027cd94     54fffccc        BGT -26(PC)
+  search_materialization.go:209 0x10027cd98     f100219f        CMP $8, R12
+  search_materialization.go:209 0x10027cd9c     54fff808        BHI -64(PC)
+  search_materialization.go:210 0x10027cda0     f9400003        MOVD (R0), R3
+  search_materialization.go:210 0x10027cda4     f9400842        MOVD 16(R2), R2
+  search_materialization.go:210 0x10027cda8     aa0103e0        MOVD R1, R0
+  search_materialization.go:210 0x10027cdac     aa0303e1        MOVD R3, R1
+  search_materialization.go:210 0x10027cdb0     94002184        CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 }]).orderedCandidatesAfter(SB)
+  search_materialization.go:209 0x10027cdb4     370001e0        TBNZ $0, R0, 15(PC)
+  search_materialization.go:213 0x10027cdb8     f940d7e0        MOVD 424(RSP), R0
+  search_materialization.go:213 0x10027cdbc     f940dbe1        MOVD 432(RSP), R1
+  search_materialization.go:213 0x10027cdc0     f940dfe2        MOVD 440(RSP), R2
+  search_materialization.go:213 0x10027cdc4     f940e3e3        MOVD 448(RSP), R3
+  search_materialization.go:213 0x10027cdc8     f940e7e4        MOVD 456(RSP), R4
+  search_materialization.go:213 0x10027cdcc     f940ebe5        MOVD 464(RSP), R5
+  search_materialization.go:213 0x10027cdd0     f940efe6        MOVD 472(RSP), R6
+  search_materialization.go:213 0x10027cdd4     f940f3e7        MOVD 480(RSP), R7
+  search_materialization.go:213 0x10027cdd8     f940f7e8        MOVD 488(RSP), R8
+  search_materialization.go:213 0x10027cddc     f940c7e9        MOVD 392(RSP), R9
+  search_materialization.go:213 0x10027cde0     f9410fed        MOVD 536(RSP), R13
+  search_materialization.go:213 0x10027cde4     f94113ee        MOVD 544(RSP), R14
+  search_materialization.go:213 0x10027cde8     f94117ef        MOVD 552(RSP), R15
+  search_materialization.go:209 0x10027cdec     17ffffac        JMP -84(PC)
+  search_materialization.go:211 0x10027cdf0     f940d7f0        MOVD 424(RSP), R16
+  search_materialization.go:211 0x10027cdf4     f9400600        MOVD 8(R16), R0
+  search_materialization.go:211 0x10027cdf8     a95f2be9        LDP 496(RSP), (R9, R10)
+  search_materialization.go:211 0x10027cdfc     a95947f0        LDP 400(RSP), (R16, R17)
+  search_materialization.go:211 0x10027ce00     f940d3f3        MOVD 416(RSP), R19
+  search_materialization.go:211 0x10027ce04     f94103eb        MOVD 512(RSP), R11
+  search_materialization.go:211 0x10027ce08     394823ec        MOVBU 520(RSP), R12
+  search_materialization.go:211 0x10027ce0c     f940c7f4        MOVD 392(RSP), R20
+  search_materialization.go:211 0x10027ce10     a900c3f4        STP (R20, R16), 8(RSP)
+  search_materialization.go:211 0x10027ce14     a901cff1        STP (R17, R19), 24(RSP)
+  search_materialization.go:211 0x10027ce18     f940dbe1        MOVD 432(RSP), R1
+  search_materialization.go:211 0x10027ce1c     f940dfe2        MOVD 440(RSP), R2
+  search_materialization.go:211 0x10027ce20     f940e3e3        MOVD 448(RSP), R3
+  search_materialization.go:211 0x10027ce24     f940e7e4        MOVD 456(RSP), R4
+  search_materialization.go:211 0x10027ce28     f940ebe5        MOVD 464(RSP), R5
+  search_materialization.go:211 0x10027ce2c     f940efe6        MOVD 472(RSP), R6
+  search_materialization.go:211 0x10027ce30     f940f3e7        MOVD 480(RSP), R7
+  search_materialization.go:211 0x10027ce34     f940f7e8        MOVD 488(RSP), R8
+  search_materialization.go:211 0x10027ce38     f9410fed        MOVD 536(RSP), R13
+  search_materialization.go:211 0x10027ce3c     f94113ee        MOVD 544(RSP), R14
+  search_materialization.go:211 0x10027ce40     f94117ef        MOVD 552(RSP), R15
+  search_materialization.go:211 0x10027ce44     9400003b        CALL github.com/typomaker/ruleix.appendOrderedScannedAll[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 },go.shape.int](SB)
+  search_materialization.go:211 0x10027ce48     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_materialization.go:211 0x10027ce4c     910603ff        ADD $384, RSP, RSP
+  search_materialization.go:211 0x10027ce50     d65f03c0        RET
+  search_materialization.go:209 0x10027ce54     97f82b87        CALL runtime.panicBounds(SB)
+  roaring.go:1250       0x10027ce58     f90067eb        MOVD R11, 200(RSP)
+  roaring.go:1250       0x10027ce5c     f9005fec        MOVD R12, 184(RSP)
+  roaring.go:1250       0x10027ce60     f9006bea        MOVD R10, 208(RSP)
+  roaring.go:1250       0x10027ce64     a9400141        LDP (R10), (R1, R0)
+  roaring.go:1251       0x10027ce68     f9403421        MOVD 104(R1), R1
+  roaring.go:1251       0x10027ce6c     d63f0020        CALL (R1)
+  roaring.go:1250       0x10027ce70     f9406be1        MOVD 208(RSP), R1
+  roaring.go:1250       0x10027ce74     9100402a        ADD $16, R1, R10
+  roaring.go:1251       0x10027ce78     f9405fe1        MOVD 184(RSP), R1
+  roaring.go:1251       0x10027ce7c     8b00002c        ADD R0, R1, R12
+  roaring.go:1250       0x10027ce80     f94067e1        MOVD 200(RSP), R1
+  roaring.go:1250       0x10027ce84     d100042b        SUB $1, R1, R11
+  search_materialization.go:213 0x10027ce88     f940d7e0        MOVD 424(RSP), R0
+  search_materialization.go:213 0x10027ce8c     f940dbe1        MOVD 432(RSP), R1
+  search_materialization.go:209 0x10027ce90     f940dfe2        MOVD 440(RSP), R2
+  search_materialization.go:209 0x10027ce94     f940e3e3        MOVD 448(RSP), R3
+  search_materialization.go:213 0x10027ce98     f940e7e4        MOVD 456(RSP), R4
+  search_materialization.go:213 0x10027ce9c     f940ebe5        MOVD 464(RSP), R5
+  search_materialization.go:213 0x10027cea0     f940efe6        MOVD 472(RSP), R6
+  search_materialization.go:213 0x10027cea4     f940f3e7        MOVD 480(RSP), R7
+  search_materialization.go:213 0x10027cea8     f940f7e8        MOVD 488(RSP), R8
+  search_materialization.go:213 0x10027ceac     f940c7e9        MOVD 392(RSP), R9
+  search_materialization.go:213 0x10027ceb0     f9410fed        MOVD 536(RSP), R13
+  search_materialization.go:213 0x10027ceb4     f94113ee        MOVD 544(RSP), R14
+  search_materialization.go:213 0x10027ceb8     f94117ef        MOVD 552(RSP), R15
+  roaring.go:1250       0x10027cebc     f100017f        CMP $0, R11
+  roaring.go:1250       0x10027cec0     54fffccc        BGT -26(PC)
+  search_materialization.go:209 0x10027cec4     f100059f        CMP $1, R12
+  search_materialization.go:209 0x10027cec8     9a9f97ea        CSET HI, R10
+  search_materialization.go:209 0x10027cecc     17ffff6e        JMP -146(PC)
+  search_materialization.go:209 0x10027ced0     97f82b68        CALL runtime.panicBounds(SB)
+  search_materialization.go:209 0x10027ced4     d503201f        NOOP
+  search_materialization.go:198 0x10027ced8     a90287e0        STP (R0, R1), 40(RSP)
+  search_materialization.go:198 0x10027cedc     a9038fe2        STP (R2, R3), 56(RSP)
+  search_materialization.go:198 0x10027cee0     a90497e4        STP (R4, R5), 72(RSP)
+  search_materialization.go:198 0x10027cee4     a9059fe6        STP (R6, R7), 88(RSP)
+  search_materialization.go:198 0x10027cee8     a906a7e8        STP (R8, R9), 104(RSP)
+  search_materialization.go:198 0x10027ceec     a907afea        STP (R10, R11), 120(RSP)
+  search_materialization.go:198 0x10027cef0     390223ec        MOVB R12, 136(RSP)
+  search_materialization.go:198 0x10027cef4     a909bbed        STP (R13, R14), 152(RSP)
+  search_materialization.go:198 0x10027cef8     f90057ef        MOVD R15, 168(RSP)
+  search_materialization.go:198 0x10027cefc     aa1e03e3        MOVD R30, R3
+  search_materialization.go:198 0x10027cf00     97f82318        CALL runtime.morestack_noctxt.abi0(SB)
+  search_materialization.go:198 0x10027cf04     a94287e0        LDP 40(RSP), (R0, R1)
+  search_materialization.go:198 0x10027cf08     a9438fe2        LDP 56(RSP), (R2, R3)
+  search_materialization.go:198 0x10027cf0c     a94497e4        LDP 72(RSP), (R4, R5)
+  search_materialization.go:198 0x10027cf10     a9459fe6        LDP 88(RSP), (R6, R7)
+  search_materialization.go:198 0x10027cf14     a946a7e8        LDP 104(RSP), (R8, R9)
+  search_materialization.go:198 0x10027cf18     a947afea        LDP 120(RSP), (R10, R11)
+  search_materialization.go:198 0x10027cf1c     394223ec        MOVBU 136(RSP), R12
+  search_materialization.go:198 0x10027cf20     a949bbed        LDP 152(RSP), (R13, R14)
+  search_materialization.go:198 0x10027cf24     f94057ef        MOVD 168(RSP), R15
+  search_materialization.go:198 0x10027cf28     17ffff2e        JMP github.com/typomaker/ruleix.appendScannedAllMatches[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 },go.shape.int](SB)
+  search_materialization.go:198 0x10027cf2c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.appendScannedAllMatches[go.shape.struct { github.com/typomaker/ruleix.group int; github.com/typomaker/ruleix.gate int; github.com/typomaker/ruleix.value int; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [32]uint64 },go.shape.int](SB) /private/tmp/ruleix-all-ordered-capture/source-aware/pair/candidate-src/search_materialization.go
+  search_materialization.go:198 0x1002920d0     f9400b90        MOVD 16(R28), R16
+  search_materialization.go:198 0x1002920d4     d10743f1        SUB $464, RSP, R17
+  search_materialization.go:198 0x1002920d8     eb10023f        CMP R16, R17
+  search_materialization.go:198 0x1002920dc     54001709        BLS 184(PC)
+  search_materialization.go:198 0x1002920e0     d10943f4        SUB $592, RSP, R20
+  search_materialization.go:198 0x1002920e4     a93ffa9d        STP (R29, R30), -8(R20)
+  search_materialization.go:198 0x1002920e8     9100029f        MOVD R20, RSP
+  search_materialization.go:198 0x1002920ec     d10023fd        SUB $8, RSP, R29
+  search_materialization.go:208 0x1002920f0     f901bfe0        MOVD R0, 888(RSP)
+  search_materialization.go:208 0x1002920f4     f901c3e1        MOVD R1, 896(RSP)
+  search_materialization.go:208 0x1002920f8     f901dfe8        MOVD R8, 952(RSP)
+  search_materialization.go:208 0x1002920fc     f901efec        MOVD R12, 984(RSP)
+  search_materialization.go:208 0x100292100     f901cbe3        MOVD R3, 912(RSP)
+  search_materialization.go:208 0x100292104     f901c7e2        MOVD R2, 904(RSP)
+  search_materialization.go:208 0x100292108     f901cfe4        MOVD R4, 920(RSP)
+  search_materialization.go:208 0x10029210c     f901d3e5        MOVD R5, 928(RSP)
+  search_materialization.go:208 0x100292110     f901dbe7        MOVD R7, 944(RSP)
+  search_materialization.go:208 0x100292114     f901ebeb        MOVD R11, 976(RSP)
+  search_materialization.go:208 0x100292118     f901e7ea        MOVD R10, 968(RSP)
+  search_materialization.go:208 0x10029211c     f901e3e9        MOVD R9, 960(RSP)
+  search_materialization.go:208 0x100292120     f901d7e6        MOVD R6, 936(RSP)
+  search_materialization.go:198 0x100292124     910f83fb        ADD $992, RSP, R27
+  search_materialization.go:198 0x100292128     a9003b6d        STP (R13, R14), (R27)
+  search_materialization.go:198 0x10029212c     f901fbef        MOVD R15, 1008(RSP)
+  search_materialization.go:208 0x100292130     3941ac2d        MOVBU 107(R1), R13
+  search_materialization.go:208 0x100292134     340001cd        CBZW R13, 14(PC)
+  search_materialization.go:208 0x100292138     3943c18d        MOVBU 240(R12), R13
+  search_materialization.go:208 0x10029213c     3600006d        TBZ $0, R13, 3(PC)
+  search_materialization.go:209 0x100292140     aa1f03ed        MOVD ZR, R13
+  search_materialization.go:208 0x100292144     1400000b        JMP 11(PC)
+  search_materialization.go:208 0x100292148     f9404c2d        MOVD 152(R1), R13
+  search_materialization.go:208 0x10029214c     b400006d        CBZ R13, 3(PC)
+  search_materialization.go:209 0x100292150     aa1f03ed        MOVD ZR, R13
+  search_materialization.go:208 0x100292154     14000007        JMP 7(PC)
+  search_materialization.go:209 0x100292158     b40012e3        CBZ R3, 151(PC)
+  search_materialization.go:209 0x10029215c     f940004d        MOVD (R2), R13
+  roaring.go:1250       0x100292160     a941b9ad        LDP 24(R13), (R13, R14)
+  roaring.go:1250       0x100292164     aa1f03ef        MOVD ZR, R15
+  roaring.go:1250       0x100292168     1400008e        JMP 142(PC)
+  search_materialization.go:209 0x10029216c     aa1f03ed        MOVD ZR, R13
+  search_materialization.go:209 0x100292170     360000cd        TBZ $0, R13, 6(PC)
+  search_materialization.go:209 0x100292174     b4000e23        CBZ R3, 113(PC)
+  search_materialization.go:209 0x100292178     f940004d        MOVD (R2), R13
+  roaring.go:1250       0x10029217c     a941b9ad        LDP 24(R13), (R13, R14)
+  roaring.go:1250       0x100292180     aa1f03ef        MOVD ZR, R15
+  roaring.go:1250       0x100292184     14000035        JMP 53(PC)
+  search_materialization.go:213 0x100292188     90fffbed        ADRP -540672(PC), R13
+  search_materialization.go:213 0x10029218c     913441ad        ADD $3344, R13, R13
+  search_materialization.go:213 0x100292190     a91ca3ed        STP (R13, R8), 456(RSP)
+  search_materialization.go:213 0x100292194     910963e8        ADD $600, RSP, R8
+  search_materialization.go:213 0x100292198     a91ea3e7        STP (R7, R8), 488(RSP)
+  search_materialization.go:213 0x10029219c     a91d9be5        STP (R5, R6), 472(RSP)
+  search_materialization.go:213 0x1002921a0     a91f8bec        STP (R12, R2), 504(RSP)
+  search_materialization.go:213 0x1002921a4     910823fb        ADD $520, RSP, R27
+  search_materialization.go:213 0x1002921a8     a9001363        STP (R3, R4), (R27)
+  search_materialization.go:213 0x1002921ac     910f83e4        ADD $992, RSP, R4
+  search_materialization.go:213 0x1002921b0     910863fb        ADD $536, RSP, R27

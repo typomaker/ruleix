@@ -1,0 +1,46 @@
+[
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=appendOrderedScannedAll|appendScannedAllMatches|filterOrderedAllCandidates",
+      "/private/tmp/ruleix-all-ordered-capture/source-control/pair/baseline.test",
+      "/private/tmp/ruleix-all-ordered-capture/source-control/pair/profile-source/baseline.cpu"
+    ],
+    "output": "baseline-lines.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "appendOrderedScannedAll|appendScannedAllMatches",
+      "/private/tmp/ruleix-all-ordered-capture/source-control/pair/baseline.test"
+    ],
+    "output": "baseline-assembly.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=appendOrderedScannedAll|appendScannedAllMatches|filterOrderedAllCandidates",
+      "/private/tmp/ruleix-all-ordered-capture/source-control/pair/candidate.test",
+      "/private/tmp/ruleix-all-ordered-capture/source-control/pair/profile-source/candidate.cpu"
+    ],
+    "output": "candidate-lines.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "appendOrderedScannedAll|appendScannedAllMatches",
+      "/private/tmp/ruleix-all-ordered-capture/source-control/pair/candidate.test"
+    ],
+    "output": "candidate-assembly.txt"
+  }
+]
