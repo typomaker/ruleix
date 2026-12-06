@@ -2,16 +2,15 @@ package ruleix
 
 import "github.com/RoaringBitmap/roaring/v2"
 
-// Standalone broad batches emit cached results directly. Estimate only a miss,
-// and keep bounded selections on the native path without materializing a bitmap.
-// Repeated broad keys amortize materialization; unique/small keys can lose to
-// direct native execution. A miss currently captures the key and estimates again;
-// a small result then falls back and may repeat the estimate (dispatch audit).
-type nativeBatchBitmapSource[T any] interface {
-	nativeBatchBitmap(T, *bitmapPool) (*roaring.Bitmap, bool)
+// A ready bitmap is returned with true. False publishes at most eight IDs in
+// pool.partial for immediate output, including an explicit count of zero.
+// Broad repeated keys reuse bitmaps; small misses share their captured key and
+// cardinality with native emission instead of restarting searchNative.
+type nativePreparedBatchSource[T any] interface {
+	prepareNativeBatch(T, *bitmapPool) (*roaring.Bitmap, bool)
 }
 
-func (r *orderedRule[T, V]) nativeBatchBitmap(v T, pool *bitmapPool) (*roaring.Bitmap, bool) {
+func (r *orderedRule[T, V]) prepareNativeBatch(v T, pool *bitmapPool) (*roaring.Bitmap, bool) {
 	value := getOptional(r.get, v)
 	node := &pool.local[int(r.nodeID)]
 	cache, _ := node.ordered.(*valueBitmapCache[V])
@@ -20,7 +19,12 @@ func (r *orderedRule[T, V]) nativeBatchBitmap(v T, pool *bitmapPool) (*roaring.B
 			return bits, true
 		}
 	}
-	if r.estimateCardinality(v) <= allCandidateScanLimit {
+	if card := r.nativeValueCardinality(value); card <= allCandidateScanLimit {
+		if card == 0 {
+			pool.partial.count = 0
+		} else {
+			r.prepareNativeSmallValue(value, pool)
+		}
 		return nil, false
 	}
 	if cache == nil {
@@ -32,7 +36,7 @@ func (r *orderedRule[T, V]) nativeBatchBitmap(v T, pool *bitmapPool) (*roaring.B
 	return bits, true
 }
 
-func (r *compareByRule[T, V]) nativeBatchBitmap(v T, pool *bitmapPool) (*roaring.Bitmap, bool) {
+func (r *compareByRule[T, V]) prepareNativeBatch(v T, pool *bitmapPool) (*roaring.Bitmap, bool) {
 	value := getOptional(r.value, v)
 	node := &pool.local[int(r.nodeID)]
 	cache, _ := node.compareBy.(*valueBitmapCache[V])
@@ -41,7 +45,12 @@ func (r *compareByRule[T, V]) nativeBatchBitmap(v T, pool *bitmapPool) (*roaring
 			return bits, true
 		}
 	}
-	if r.estimateCardinality(v) <= allCandidateScanLimit {
+	if card := r.nativeValueCardinality(value); card <= allCandidateScanLimit {
+		if card == 0 {
+			pool.partial.count = 0
+		} else {
+			r.prepareNativeSmallValue(value, pool)
+		}
 		return nil, false
 	}
 	if cache == nil {
@@ -49,6 +58,6 @@ func (r *compareByRule[T, V]) nativeBatchBitmap(v T, pool *bitmapPool) (*roaring
 		node.compareBy = cache
 	}
 	bits := cache.replace(value, pool)
-	r.searchMatches(v, bits, pool)
+	r.searchMatchesValue(value, bits, pool)
 	return bits, true
 }

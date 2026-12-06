@@ -1,0 +1,9 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkNativeCapture/Small/All/small/100              1000        137348 ns/op           100.0 conditions/request          1.000 native-index      336 B/op          4 allocs/op
+BenchmarkNativeCapture/Small/AllCompare/small/100       1000        137059 ns/op           100.0 conditions/request          1.000 native-index      336 B/op          4 allocs/op
+BenchmarkNativeCapture/Large/Ordered/broad/100          1000        128332 ns/op           100.0 conditions/request          1.000 native-index     2992 B/op          6 allocs/op
+BenchmarkNativeCapture/Large/Compare/broad/100          1000        128884 ns/op           100.0 conditions/request          1.000 native-index     2992 B/op          6 allocs/op
+PASS

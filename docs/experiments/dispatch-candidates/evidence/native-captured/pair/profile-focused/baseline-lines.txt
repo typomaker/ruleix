@@ -1,0 +1,11 @@
+Total: 70ms
+ROUTINE ======================== github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 },go.shape.int]).buildNativeSmallQuery in /private/tmp/ruleix-dispatch-candidates/native-captured/pair/baseline-src/ordered_native_query.go
+         0       20ms (flat, cum) 28.57% of Total
+         .          .    122:func (r *orderedRule[T, V]) buildNativeSmallQuery(v T, pool *bitmapPool) nativeQuery {
+         .          .    123:   q := nativeQuery{small: true}
+         .       20ms    124:   r.nativeQuery(v, &q, pool)
+         .          .    125:   return q
+         .          .    126:}
+         .          .    127:func (r *compareByRule[T, V]) buildNativeSmallQuery(v T, pool *bitmapPool) nativeQuery {
+         .          .    128:   q := nativeQuery{small: true}
+         .          .    129:   r.nativeQuery(v, &q, pool)

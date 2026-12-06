@@ -1,0 +1,29 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkDispatchAudit/eq-repeat/5             20000           294.4 ns/op         0 B/op          0 allocs/op
+BenchmarkDispatchAudit/eq-repeat/100           20000          2201 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/eq-unique-miss/100      20000          5194 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/compact-repeat/100      20000          3860 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/compact-varied/100      20000          5755 ns/op           0 B/op          0 allocs/op
+BenchmarkDispatchAudit/wildcard/100            20000          7410 ns/op        1344 B/op         23 allocs/op
+BenchmarkDispatchAudit/native-eq/100           20000          5094 ns/op           0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Ordered/zero/1                20000           110.9 ns/op           1.000 conditions/request            1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Ordered/small/16              20000          1937 ns/op            16.00 conditions/request             1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Ordered/broad/1               20000          3281 ns/op             1.000 conditions/request            1.000 native-index     2840 B/op          4 allocs/op
+BenchmarkNativeCapture/Small/Ordered/wildcard/1            20000           194.0 ns/op           1.000 conditions/request            1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Compare/zero/1                20000           113.3 ns/op           1.000 conditions/request            1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Compare/small/16              20000          1988 ns/op            16.00 conditions/request             1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Compare/broad/1               20000          3376 ns/op             1.000 conditions/request            1.000 native-index     2840 B/op          4 allocs/op
+BenchmarkNativeCapture/Small/Compare/wildcard/1            20000           196.7 ns/op           1.000 conditions/request            1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Bitmap/small/1                20000           217.2 ns/op           1.000 conditions/request            0 native-index       40 B/op          3 allocs/op
+BenchmarkNativeCapture/Small/Bitmap/small/100              20000          7676 ns/op           100.0 conditions/request          0 native-index      392 B/op         23 allocs/op
+BenchmarkNativeCapture/Large/Ordered/broad/1               20000          3313 ns/op             1.000 conditions/request            1.000 native-index     2840 B/op          4 allocs/op
+BenchmarkNativeCapture/Large/Compare/small/1               20000           196.4 ns/op           1.000 conditions/request            1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Large/Compare/broad/1               20000          3296 ns/op             1.000 conditions/request            1.000 native-index     2840 B/op          4 allocs/op
+BenchmarkProductionBatch/Fresh/zero/100                    20000          1536 ns/op           100.0 conditions/request          0 output-capacity/offer          2167 p99-ns/request         2500 p99.9-ns/request      96630 rows/index        20000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/1                  20000          2128 ns/op             1.000 conditions/request            4.000 output-capacity/offer          5583 p99-ns/request         7208 p99.9-ns/request      96630 rows/index        783 B/op         10 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/5                  20000          2539 ns/op             5.000 conditions/request            4.000 output-capacity/offer          3958 p99-ns/request         4042 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/15                 20000          3749 ns/op            15.00 conditions/request             4.000 output-capacity/offer          6333 p99-ns/request         6750 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+PASS

@@ -1,0 +1,20 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkNativeCapture/Small/Ordered/empty/100               100          1931 ns/op           100.0 conditions/request          1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Ordered/zero/100                100          4910 ns/op           100.0 conditions/request          1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Ordered/small/1                 100           237.5 ns/op           1.000 conditions/request            1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Ordered/small/100               100         12932 ns/op           100.0 conditions/request          1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Ordered/broad/100               100        126965 ns/op           100.0 conditions/request          1.000 native-index     2992 B/op          6 allocs/op
+BenchmarkNativeCapture/Small/Compare/empty/100               100          1306 ns/op           100.0 conditions/request          1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Compare/zero/100                100          4472 ns/op           100.0 conditions/request          1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Compare/small/1                 100           200.0 ns/op           1.000 conditions/request            1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Compare/small/100               100         12597 ns/op           100.0 conditions/request          1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Small/Compare/broad/100               100        121921 ns/op           100.0 conditions/request          1.000 native-index     2992 B/op          6 allocs/op
+BenchmarkNativeCapture/Small/Compare/unique/100              100        347035 ns/op           100.0 conditions/request          1.000 native-index   235527 B/op        654 allocs/op
+BenchmarkNativeCapture/Large/Ordered/small/1                 100           233.3 ns/op           1.000 conditions/request            1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Large/Ordered/small/100               100         15180 ns/op           100.0 conditions/request          1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Large/Compare/small/100               100         15043 ns/op           100.0 conditions/request          1.000 native-index        0 B/op          0 allocs/op
+BenchmarkNativeCapture/Large/Compare/unique/100              100        352595 ns/op           100.0 conditions/request          1.000 native-index   235527 B/op        654 allocs/op
+PASS

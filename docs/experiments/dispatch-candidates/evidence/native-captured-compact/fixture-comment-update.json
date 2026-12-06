@@ -1,0 +1,28 @@
+{
+  "measured_sha256": "069683219c13fa769a8e19c25b92bc84aa6c3c1c71516f446b5fa4c41b903f26",
+  "committed_sha256": "6cd4ff80096be5cf556c61925dad0bd6db67cebce79c03b3f9337f10c944b71a",
+  "diff": [
+    "--- MeasuredCommon\n",
+    "+++ CommittedTest\n",
+    "@@ -175,12 +175,17 @@\n",
+    " // Public Search only, one context/request, no timed getters/counters or bridge.",
+    " // A separate GC and two warm calls after fixture/output setup keep setup garbage",
+    " // outside the synthetic measurement. Exact source, counts and paired results:",
+    "-// docs/dispatch-candidates.md (update local result comment after accepted runs).",
+    "+// Dec 6 2026, Go 1.27.3 arm64, P=1/GOGC=100, parent 19ba54f, six paired",
+    "+// samples: small/100 Ordered 17981.5->12055 ns, Compare 19386.5->12540 ns",
+    "+// (5000 calls/sample); empty/100 ~80% faster, zero/100 ~72% faster.",
+    "+// Single small-C requests are neutral; broad/unique batches show no speedup.",
+    "+// Both small/100 variants allocate zero. See docs/dispatch-candidates.md.",
+    " func BenchmarkNativeCapture(b *testing.B) {",
+    " \tb.Run(\"Small\", func(b *testing.B) { benchmarkNativeCapture[[0]uint64](b) })",
+    " \tb.Run(\"Large\", func(b *testing.B) { benchmarkNativeCapture[[32]uint64](b) })",
+    " }",
+    " ",
+    "+//nolint:gocognit // Keep the paired fixture matrix outside its unchanged timed Search loop.",
+    " func benchmarkNativeCapture[P any](b *testing.B) {",
+    " \tfor _, kind := range []string{\"Ordered\", \"Compare\", \"Mixed\", \"Bitmap\", \"All\", \"AllCompare\"} {",
+    " \t\tfor _, mode := range []string{\"empty\", \"zero\", \"small\", \"broad\", \"unique\", \"wildcard\"} {"
+  ],
+  "verification": "Only nearby result/lint explanation comments updated; all executable benchmark/scalar lines byte-identical."
+}

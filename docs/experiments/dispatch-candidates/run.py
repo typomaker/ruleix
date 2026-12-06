@@ -10,6 +10,7 @@ import sys
 
 control = argparse.ArgumentParser(add_help=False)
 control.add_argument('--snapshot', type=Path)
+control.add_argument('--native-fixture', type=Path)
 options, remaining = control.parse_known_args()
 sys.argv = [sys.argv[0], *remaining]
 source = Path(__file__).resolve().parents[1] / 'public-production' / 'run.py'
@@ -37,8 +38,10 @@ def run(command, target, env):
         text = fixture.read_text().split('// The opt-in record describes actual dispatch')[0]
         text = text.replace('\t"encoding/json"\n', '').replace('\t"os"\n', '')
         fixture.write_text(text)
+        if options.native_fixture:
+            shutil.copyfile(options.native_fixture, directory / 'native_capture_benchmark_test.go')
     if '-test.run=^TestProduction' in command:
-        command = ['-test.run=^Test(Production|DispatchAudit)' if x == '-test.run=^TestProduction' else x for x in command]
+        command = ['-test.run=^Test(Production|DispatchAudit|NativeCaptureScalar)' if x == '-test.run=^TestProduction' else x for x in command]
     return original_run(command, target, env)
 
 
@@ -56,6 +59,12 @@ def prepare(args, env):
     fixture = 'dispatch_audit_test.go'
     assert (args.output / 'baseline-src' / fixture).read_bytes() == (args.output / 'candidate-src' / fixture).read_bytes()
     metadata['original_fixture_sha256'] = dict(metadata['fixture_sha256'])
+    if options.native_fixture:
+        name = 'native_capture_benchmark_test.go'
+        before, after = args.output / 'baseline-src' / name, args.output / 'candidate-src' / name
+        assert before.read_bytes() == after.read_bytes() == options.native_fixture.read_bytes()
+        metadata['fixture_sha256'][name] = runner.digest(before)
+        metadata['native_fixture'] = {'path': str(options.native_fixture.resolve()), 'sha256': runner.digest(before)}
     metadata['fixture_sha256'][fixture] = runner.digest(args.output / 'baseline-src' / fixture)
     for variant in ['baseline', 'candidate']:
         metadata[variant]['production_sha256'] = {p.name: runner.digest(p) for p in (args.output / (variant + '-src')).glob('*.go') if not p.name.endswith('_test.go')}

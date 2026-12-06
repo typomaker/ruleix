@@ -1,0 +1,287 @@
+TEXT github.com/typomaker/ruleix.(*orderedRule[github.com/typomaker/ruleix.nativeCaptureValue[[32]uint64],int]).buildNativeSmallQuery(SB) /private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/candidate-src/ordered_native_query.go
+  ordered_native_query.go:122   0x1002650b0     f9400b90        MOVD 16(R28), R16
+  ordered_native_query.go:122   0x1002650b4     d10e03f1        SUB $896, RSP, R17
+  ordered_native_query.go:122   0x1002650b8     eb10023f        CMP R16, R17
+  ordered_native_query.go:122   0x1002650bc     54000949        BLS 74(PC)
+  ordered_native_query.go:122   0x1002650c0     d11003f4        SUB $1024, RSP, R20
+  ordered_native_query.go:122   0x1002650c4     a93ffa9d        STP (R29, R30), -8(R20)
+  ordered_native_query.go:122   0x1002650c8     9100029f        MOVD R20, RSP
+  ordered_native_query.go:122   0x1002650cc     d10023fd        SUB $8, RSP, R29
+  ordered_native_query.go:122   0x1002650d0     911463e4        ADD $1304, RSP, R4
+  ordered_native_query.go:122   0x1002650d4     b27f07e5        ORR $6, ZR, R5
+  ordered_native_query.go:122   0x1002650d8     a8817c9f        STP.P (ZR, ZR), 16(R4)
+  ordered_native_query.go:122   0x1002650dc     a8817c9f        STP.P (ZR, ZR), 16(R4)
+  ordered_native_query.go:122   0x1002650e0     a8817c9f        STP.P (ZR, ZR), 16(R4)
+  ordered_native_query.go:122   0x1002650e4     a8817c9f        STP.P (ZR, ZR), 16(R4)
+  ordered_native_query.go:122   0x1002650e8     d10004a5        SUB $1, R5, R5
+  ordered_native_query.go:122   0x1002650ec     b5ffff65        CBNZ R5, -5(PC)
+  ordered_native_query.go:122   0x1002650f0     a9007c9f        STP (ZR, ZR), (R4)
+  ordered_native_query.go:122   0x1002650f4     a9017c9f        STP (ZR, ZR), 16(R4)
+  ordered_native_query.go:122   0x1002650f8     a9027c9f        STP (ZR, ZR), 32(R4)
+  ordered_native_query.go:122   0x1002650fc     9104e3e4        ADD $312, RSP, R4
+  ordered_native_query.go:122   0x100265100     911023e5        ADD $1032, RSP, R5
+  ordered_native_query.go:122   0x100265104     b27e03f8        ORR $4, ZR, R24
+  ordered_native_query.go:122   0x100265108     acc144b0        FLDPQ.P 32(R5), (F16, F17)
+  ordered_native_query.go:122   0x10026510c     ac814490        FSTPQ.P (F16, F17), 32(R4)
+  ordered_native_query.go:122   0x100265110     acc144b0        FLDPQ.P 32(R5), (F16, F17)
+  ordered_native_query.go:122   0x100265114     ac814490        FSTPQ.P (F16, F17), 32(R4)
+  ordered_native_query.go:122   0x100265118     d1000718        SUB $1, R24, R24
+  ordered_native_query.go:122   0x10026511c     b5ffff78        CBNZ R24, -5(PC)
+  ordered_native_query.go:122   0x100265120     3dc000b0        FMOVQ (R5), F16
+  ordered_native_query.go:122   0x100265124     3d800090        FMOVQ F16, (R4)
+  ordered_native_query.go:123   0x100265128     910923e2        ADD $584, RSP, R2
+  ordered_native_query.go:123   0x10026512c     90000b64        ADRP 1490944(PC), R4
+  ordered_native_query.go:123   0x100265130     91216084        ADD $2136, R4, R4
+  ordered_native_query.go:123   0x100265134     b27f07f8        ORR $6, ZR, R24
+  ordered_native_query.go:123   0x100265138     acc14490        FLDPQ.P 32(R4), (F16, F17)
+  ordered_native_query.go:123   0x10026513c     ac814450        FSTPQ.P (F16, F17), 32(R2)
+  ordered_native_query.go:123   0x100265140     acc14490        FLDPQ.P 32(R4), (F16, F17)
+  ordered_native_query.go:123   0x100265144     ac814450        FSTPQ.P (F16, F17), 32(R2)
+  ordered_native_query.go:123   0x100265148     d1000718        SUB $1, R24, R24
+  ordered_native_query.go:123   0x10026514c     b5ffff78        CBNZ R24, -5(PC)
+  ordered_native_query.go:123   0x100265150     ad404490        FLDPQ (R4), (F16, F17)
+  ordered_native_query.go:123   0x100265154     ad004450        FSTPQ (F16, F17), (R2)
+  ordered_native_query.go:123   0x100265158     3dc00890        FMOVQ 32(R4), F16
+  ordered_native_query.go:123   0x10026515c     3d800850        FMOVQ F16, 32(R2)
+  ordered_native_query.go:124   0x100265160     f0002b04        ADRP 5648384(PC), R4
+  ordered_native_query.go:124   0x100265164     910e8084        ADD $928, R4, R4
+  ordered_native_query.go:124   0x100265168     910023e5        ADD $8, RSP, R5
+  ordered_native_query.go:124   0x10026516c     9104e3e6        ADD $312, RSP, R6
+  ordered_native_query.go:124   0x100265170     b27e03f8        ORR $4, ZR, R24
+  ordered_native_query.go:124   0x100265174     acc144d0        FLDPQ.P 32(R6), (F16, F17)
+  ordered_native_query.go:124   0x100265178     ac8144b0        FSTPQ.P (F16, F17), 32(R5)
+  ordered_native_query.go:124   0x10026517c     acc144d0        FLDPQ.P 32(R6), (F16, F17)
+  ordered_native_query.go:124   0x100265180     ac8144b0        FSTPQ.P (F16, F17), 32(R5)
+  ordered_native_query.go:124   0x100265184     d1000718        SUB $1, R24, R24
+  ordered_native_query.go:124   0x100265188     b5ffff78        CBNZ R24, -5(PC)
+  ordered_native_query.go:124   0x10026518c     3dc000d0        FMOVQ (R6), F16
+  ordered_native_query.go:124   0x100265190     3d8000b0        FMOVQ F16, (R5)
+  ordered_native_query.go:124   0x100265194     910923e2        ADD $584, RSP, R2
+  ordered_native_query.go:124   0x100265198     aa0103e3        MOVD R1, R3
+  ordered_native_query.go:124   0x10026519c     aa0403e1        MOVD R4, R1
+  ordered_native_query.go:124   0x1002651a0     97ff73e0        CALL github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [32]uint64 },go.shape.int]).nativeQuery(SB)
+  ordered_native_query.go:122   0x1002651a4     911463e4        ADD $1304, RSP, R4
+  ordered_native_query.go:122   0x1002651a8     910923e5        ADD $584, RSP, R5
+  ordered_native_query.go:122   0x1002651ac     b27f07f8        ORR $6, ZR, R24
+  ordered_native_query.go:122   0x1002651b0     acc144b0        FLDPQ.P 32(R5), (F16, F17)
+  ordered_native_query.go:122   0x1002651b4     ac814490        FSTPQ.P (F16, F17), 32(R4)
+  ordered_native_query.go:122   0x1002651b8     acc144b0        FLDPQ.P 32(R5), (F16, F17)
+  ordered_native_query.go:122   0x1002651bc     ac814490        FSTPQ.P (F16, F17), 32(R4)
+  ordered_native_query.go:122   0x1002651c0     d1000718        SUB $1, R24, R24
+  ordered_native_query.go:122   0x1002651c4     b5ffff78        CBNZ R24, -5(PC)
+  ordered_native_query.go:122   0x1002651c8     ad4044b0        FLDPQ (R5), (F16, F17)
+  ordered_native_query.go:122   0x1002651cc     ad004490        FSTPQ (F16, F17), (R4)
+  ordered_native_query.go:122   0x1002651d0     3dc008b0        FMOVQ 32(R5), F16
+  ordered_native_query.go:122   0x1002651d4     3d800890        FMOVQ F16, 32(R4)
+  ordered_native_query.go:122   0x1002651d8     a97ffbfd        LDP -8(RSP), (R29, R30)
+  ordered_native_query.go:122   0x1002651dc     911003ff        ADD $1024, RSP, RSP
+  ordered_native_query.go:122   0x1002651e0     d65f03c0        RET
+  ordered_native_query.go:122   0x1002651e4     910b23fb        ADD $712, RSP, R27
+  ordered_native_query.go:122   0x1002651e8     a9000760        STP (R0, R1), (R27)
+  ordered_native_query.go:122   0x1002651ec     aa1e03e3        MOVD R30, R3
+  ordered_native_query.go:122   0x1002651f0     97f8825c        CALL runtime.morestack_noctxt.abi0(SB)
+  ordered_native_query.go:122   0x1002651f4     910b23fb        ADD $712, RSP, R27
+  ordered_native_query.go:122   0x1002651f8     a9400760        LDP (R27), (R0, R1)
+  ordered_native_query.go:122   0x1002651fc     17ffffad        JMP github.com/typomaker/ruleix.(*orderedRule[github.com/typomaker/ruleix.nativeCaptureValue[[32]uint64],int]).buildNativeSmallQuery(SB)
+
+TEXT github.com/typomaker/ruleix.(*orderedRule[github.com/typomaker/ruleix.nativeCaptureValue[[32]uint64],int]).buildCapturedNativeQuery(SB) /private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/candidate-src/native_query_captured.go
+  native_query_captured.go:111  0x100265e70     f9400b90        MOVD 16(R28), R16
+  native_query_captured.go:111  0x100265e74     d10583f1        SUB $352, RSP, R17
+  native_query_captured.go:111  0x100265e78     eb10023f        CMP R16, R17
+  native_query_captured.go:111  0x100265e7c     540006e9        BLS 55(PC)
+  native_query_captured.go:111  0x100265e80     d10783f4        SUB $480, RSP, R20
+  native_query_captured.go:111  0x100265e84     a93ffa9d        STP (R29, R30), -8(R20)
+  native_query_captured.go:111  0x100265e88     9100029f        MOVD R20, RSP
+  native_query_captured.go:111  0x100265e8c     d10023fd        SUB $8, RSP, R29
+  native_query_captured.go:111  0x100265e90     9104e3e3        ADD $312, RSP, R3
+  native_query_captured.go:111  0x100265e94     a9007c7f        STP (ZR, ZR), (R3)
+  native_query_captured.go:111  0x100265e98     a9017c7f        STP (ZR, ZR), 16(R3)
+  native_query_captured.go:111  0x100265e9c     a9027c7f        STP (ZR, ZR), 32(R3)
+  native_query_captured.go:111  0x100265ea0     a9037c7f        STP (ZR, ZR), 48(R3)
+  native_query_captured.go:111  0x100265ea4     a9047c7f        STP (ZR, ZR), 64(R3)
+  native_query_captured.go:111  0x100265ea8     910023e3        ADD $8, RSP, R3
+  native_query_captured.go:111  0x100265eac     9107a3e4        ADD $488, RSP, R4
+  native_query_captured.go:111  0x100265eb0     b27e03f8        ORR $4, ZR, R24
+  native_query_captured.go:111  0x100265eb4     acc14490        FLDPQ.P 32(R4), (F16, F17)
+  native_query_captured.go:111  0x100265eb8     ac814470        FSTPQ.P (F16, F17), 32(R3)
+  native_query_captured.go:111  0x100265ebc     acc14490        FLDPQ.P 32(R4), (F16, F17)
+  native_query_captured.go:111  0x100265ec0     ac814470        FSTPQ.P (F16, F17), 32(R3)
+  native_query_captured.go:111  0x100265ec4     d1000718        SUB $1, R24, R24
+  native_query_captured.go:111  0x100265ec8     b5ffff78        CBNZ R24, -5(PC)
+  native_query_captured.go:111  0x100265ecc     3dc00090        FMOVQ (R4), F16
+  native_query_captured.go:111  0x100265ed0     3d800070        FMOVQ F16, (R3)
+  native_query_captured.go:111  0x100265ed4     aa0103e2        MOVD R1, R2
+  native_query_captured.go:111  0x100265ed8     f0002b01        ADRP 5648384(PC), R1
+  native_query_captured.go:111  0x100265edc     910e8021        ADD $928, R1, R1
+  native_query_captured.go:111  0x100265ee0     97ff76ac        CALL github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [32]uint64 },go.shape.int]).buildCapturedNativeQuery(SB)
+  native_query_captured.go:111  0x100265ee4     a91887e0        STP (R0, R1), 392(RSP)
+  native_query_captured.go:111  0x100265ee8     a9198fe2        STP (R2, R3), 408(RSP)
+  native_query_captured.go:111  0x100265eec     f900d7e4        MOVD R4, 424(RSP)
+  native_query_captured.go:111  0x100265ef0     b901b3e5        MOVW R5, 432(RSP)
+  native_query_captured.go:111  0x100265ef4     a91b9fe6        STP (R6, R7), 440(RSP)
+  native_query_captured.go:111  0x100265ef8     390723e8        MOVB R8, 456(RSP)
+  native_query_captured.go:111  0x100265efc     390743e9        MOVB R9, 464(RSP)
+  native_query_captured.go:111  0x100265f00     390747ea        MOVB R10, 465(RSP)
+  native_query_captured.go:111  0x100265f04     39074beb        MOVB R11, 466(RSP)
+  native_query_captured.go:111  0x100265f08     a95887e0        LDP 392(RSP), (R0, R1)
+  native_query_captured.go:111  0x100265f0c     a9598fe2        LDP 408(RSP), (R2, R3)
+  native_query_captured.go:111  0x100265f10     a95b9fe6        LDP 440(RSP), (R6, R7)
+  native_query_captured.go:111  0x100265f14     f940d7e4        MOVD 424(RSP), R4
+  native_query_captured.go:111  0x100265f18     b941b3e5        MOVWU 432(RSP), R5
+  native_query_captured.go:111  0x100265f1c     394723e8        MOVBU 456(RSP), R8
+  native_query_captured.go:111  0x100265f20     394743e9        MOVBU 464(RSP), R9
+  native_query_captured.go:111  0x100265f24     394747ea        MOVBU 465(RSP), R10
+  native_query_captured.go:111  0x100265f28     39474beb        MOVBU 466(RSP), R11
+  native_query_captured.go:111  0x100265f2c     9104e3ec        ADD $312, RSP, R12
+  native_query_captured.go:111  0x100265f30     910623ed        ADD $392, RSP, R13
+  native_query_captured.go:111  0x100265f34     ad4045b0        FLDPQ (R13), (F16, F17)
+  native_query_captured.go:111  0x100265f38     ad004590        FSTPQ (F16, F17), (R12)
+  native_query_captured.go:111  0x100265f3c     ad4145b0        FLDPQ 32(R13), (F16, F17)
+  native_query_captured.go:111  0x100265f40     ad014590        FSTPQ (F16, F17), 32(R12)
+  native_query_captured.go:111  0x100265f44     3dc011b0        FMOVQ 64(R13), F16
+  native_query_captured.go:111  0x100265f48     3d801190        FMOVQ F16, 64(R12)
+  native_query_captured.go:111  0x100265f4c     a97ffbfd        LDP -8(RSP), (R29, R30)
+  native_query_captured.go:111  0x100265f50     910783ff        ADD $480, RSP, RSP
+  native_query_captured.go:111  0x100265f54     d65f03c0        RET
+  native_query_captured.go:111  0x100265f58     a91187e0        STP (R0, R1), 280(RSP)
+  native_query_captured.go:111  0x100265f5c     aa1e03e3        MOVD R30, R3
+  native_query_captured.go:111  0x100265f60     97f87f00        CALL runtime.morestack_noctxt.abi0(SB)
+  native_query_captured.go:111  0x100265f64     a95187e0        LDP 280(RSP), (R0, R1)
+  native_query_captured.go:111  0x100265f68     17ffffc2        JMP github.com/typomaker/ruleix.(*orderedRule[github.com/typomaker/ruleix.nativeCaptureValue[[32]uint64],int]).buildCapturedNativeQuery(SB)
+  native_query_captured.go:111  0x100265f6c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*orderedRule[github.com/typomaker/ruleix.nativeCaptureValue[[0]uint64],int]).buildNativeSmallQuery(SB) /private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/candidate-src/ordered_native_query.go
+  ordered_native_query.go:122   0x100284d20     f9400b90        MOVD 16(R28), R16
+  ordered_native_query.go:122   0x100284d24     d10603f1        SUB $384, RSP, R17
+  ordered_native_query.go:122   0x100284d28     eb10023f        CMP R16, R17
+  ordered_native_query.go:122   0x100284d2c     540006e9        BLS 55(PC)
+  ordered_native_query.go:122   0x100284d30     d10803f4        SUB $512, RSP, R20
+  ordered_native_query.go:122   0x100284d34     a93ffa9d        STP (R29, R30), -8(R20)
+  ordered_native_query.go:122   0x100284d38     9100029f        MOVD R20, RSP
+  ordered_native_query.go:122   0x100284d3c     d10023fd        SUB $8, RSP, R29
+  ordered_native_query.go:122   0x100284d40     910823e7        ADD $520, RSP, R7
+  ordered_native_query.go:122   0x100284d44     b27f07e8        ORR $6, ZR, R8
+  ordered_native_query.go:122   0x100284d48     a8817cff        STP.P (ZR, ZR), 16(R7)
+  ordered_native_query.go:122   0x100284d4c     a8817cff        STP.P (ZR, ZR), 16(R7)
+  ordered_native_query.go:122   0x100284d50     a8817cff        STP.P (ZR, ZR), 16(R7)
+  ordered_native_query.go:122   0x100284d54     a8817cff        STP.P (ZR, ZR), 16(R7)
+  ordered_native_query.go:122   0x100284d58     d1000508        SUB $1, R8, R8
+  ordered_native_query.go:122   0x100284d5c     b5ffff68        CBNZ R8, -5(PC)
+  ordered_native_query.go:122   0x100284d60     a9007cff        STP (ZR, ZR), (R7)
+  ordered_native_query.go:122   0x100284d64     a9017cff        STP (ZR, ZR), 16(R7)
+  ordered_native_query.go:122   0x100284d68     a9027cff        STP (ZR, ZR), 32(R7)
+  ordered_native_query.go:123   0x100284d6c     910123e5        ADD $72, RSP, R5
+  ordered_native_query.go:123   0x100284d70     b0000a67        ADRP 1363968(PC), R7
+  ordered_native_query.go:123   0x100284d74     912160e7        ADD $2136, R7, R7
+  ordered_native_query.go:123   0x100284d78     b27f07f8        ORR $6, ZR, R24
+  ordered_native_query.go:123   0x100284d7c     acc144f0        FLDPQ.P 32(R7), (F16, F17)
+  ordered_native_query.go:123   0x100284d80     ac8144b0        FSTPQ.P (F16, F17), 32(R5)
+  ordered_native_query.go:123   0x100284d84     acc144f0        FLDPQ.P 32(R7), (F16, F17)
+  ordered_native_query.go:123   0x100284d88     ac8144b0        FSTPQ.P (F16, F17), 32(R5)
+  ordered_native_query.go:123   0x100284d8c     d1000718        SUB $1, R24, R24
+  ordered_native_query.go:123   0x100284d90     b5ffff78        CBNZ R24, -5(PC)
+  ordered_native_query.go:123   0x100284d94     ad4044f0        FLDPQ (R7), (F16, F17)
+  ordered_native_query.go:123   0x100284d98     ad0044b0        FSTPQ (F16, F17), (R5)
+  ordered_native_query.go:123   0x100284d9c     3dc008f0        FMOVQ 32(R7), F16
+  ordered_native_query.go:123   0x100284da0     3d8008b0        FMOVQ F16, 32(R5)
+  ordered_native_query.go:124   0x100284da4     90002a27        ADRP 5521408(PC), R7
+  ordered_native_query.go:124   0x100284da8     912380e7        ADD $2272, R7, R7
+  ordered_native_query.go:124   0x100284dac     910123e5        ADD $72, RSP, R5
+  ordered_native_query.go:124   0x100284db0     aa0403e6        MOVD R4, R6
+  ordered_native_query.go:124   0x100284db4     aa0303e4        MOVD R3, R4
+  ordered_native_query.go:124   0x100284db8     aa0203e3        MOVD R2, R3
+  ordered_native_query.go:124   0x100284dbc     aa0103e2        MOVD R1, R2
+  ordered_native_query.go:124   0x100284dc0     aa0703e1        MOVD R7, R1
+  ordered_native_query.go:124   0x100284dc4     97fe868f        CALL github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 },go.shape.int]).nativeQuery(SB)
+  ordered_native_query.go:122   0x100284dc8     910823e7        ADD $520, RSP, R7
+  ordered_native_query.go:122   0x100284dcc     910123e8        ADD $72, RSP, R8
+  ordered_native_query.go:122   0x100284dd0     b27f07f8        ORR $6, ZR, R24
+  ordered_native_query.go:122   0x100284dd4     acc14510        FLDPQ.P 32(R8), (F16, F17)
+  ordered_native_query.go:122   0x100284dd8     ac8144f0        FSTPQ.P (F16, F17), 32(R7)
+  ordered_native_query.go:122   0x100284ddc     acc14510        FLDPQ.P 32(R8), (F16, F17)
+  ordered_native_query.go:122   0x100284de0     ac8144f0        FSTPQ.P (F16, F17), 32(R7)
+  ordered_native_query.go:122   0x100284de4     d1000718        SUB $1, R24, R24
+  ordered_native_query.go:122   0x100284de8     b5ffff78        CBNZ R24, -5(PC)
+  ordered_native_query.go:122   0x100284dec     ad404510        FLDPQ (R8), (F16, F17)
+  ordered_native_query.go:122   0x100284df0     ad0044f0        FSTPQ (F16, F17), (R7)
+  ordered_native_query.go:122   0x100284df4     3dc00910        FMOVQ 32(R8), F16
+  ordered_native_query.go:122   0x100284df8     3d8008f0        FMOVQ F16, 32(R7)
+  ordered_native_query.go:122   0x100284dfc     a97ffbfd        LDP -8(RSP), (R29, R30)
+  ordered_native_query.go:122   0x100284e00     910803ff        ADD $512, RSP, RSP
+  ordered_native_query.go:122   0x100284e04     d65f03c0        RET
+  ordered_native_query.go:122   0x100284e08     a91b87e0        STP (R0, R1), 440(RSP)
+  ordered_native_query.go:122   0x100284e0c     390723e2        MOVB R2, 456(RSP)
+  ordered_native_query.go:122   0x100284e10     390727e3        MOVB R3, 457(RSP)
+  ordered_native_query.go:122   0x100284e14     f900efe4        MOVD R4, 472(RSP)
+  ordered_native_query.go:122   0x100284e18     aa1e03e3        MOVD R30, R3
+  ordered_native_query.go:122   0x100284e1c     97f80351        CALL runtime.morestack_noctxt.abi0(SB)
+  ordered_native_query.go:122   0x100284e20     a95b87e0        LDP 440(RSP), (R0, R1)
+  ordered_native_query.go:122   0x100284e24     394723e2        MOVBU 456(RSP), R2
+  ordered_native_query.go:122   0x100284e28     394727e3        MOVBU 457(RSP), R3
+  ordered_native_query.go:122   0x100284e2c     f940efe4        MOVD 472(RSP), R4
+  ordered_native_query.go:122   0x100284e30     17ffffbc        JMP github.com/typomaker/ruleix.(*orderedRule[github.com/typomaker/ruleix.nativeCaptureValue[[0]uint64],int]).buildNativeSmallQuery(SB)
+  ordered_native_query.go:122   0x100284e34     00000000        ?
+  ordered_native_query.go:122   0x100284e38     00000000        ?
+  ordered_native_query.go:122   0x100284e3c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*orderedRule[github.com/typomaker/ruleix.nativeCaptureValue[[0]uint64],int]).buildCapturedNativeQuery(SB) /private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/candidate-src/native_query_captured.go
+  native_query_captured.go:111  0x100285970     f9400b90        MOVD 16(R28), R16
+  native_query_captured.go:111  0x100285974     d10183f1        SUB $96, RSP, R17
+  native_query_captured.go:111  0x100285978     eb10023f        CMP R16, R17
+  native_query_captured.go:111  0x10028597c     540005c9        BLS 46(PC)
+  native_query_captured.go:111  0x100285980     f8120ffe        MOVD.W R30, -224(RSP)
+  native_query_captured.go:111  0x100285984     f81f83fd        MOVD R29, -8(RSP)
+  native_query_captured.go:111  0x100285988     d10023fd        SUB $8, RSP, R29
+  native_query_captured.go:111  0x10028598c     9100e3e6        ADD $56, RSP, R6
+  native_query_captured.go:111  0x100285990     a9007cdf        STP (ZR, ZR), (R6)
+  native_query_captured.go:111  0x100285994     a9017cdf        STP (ZR, ZR), 16(R6)
+  native_query_captured.go:111  0x100285998     a9027cdf        STP (ZR, ZR), 32(R6)
+  native_query_captured.go:111  0x10028599c     a9037cdf        STP (ZR, ZR), 48(R6)
+  native_query_captured.go:111  0x1002859a0     a9047cdf        STP (ZR, ZR), 64(R6)
+  native_query_captured.go:111  0x1002859a4     aa0403e5        MOVD R4, R5
+  native_query_captured.go:111  0x1002859a8     aa0303e4        MOVD R3, R4
+  native_query_captured.go:111  0x1002859ac     aa0203e3        MOVD R2, R3
+  native_query_captured.go:111  0x1002859b0     aa0103e2        MOVD R1, R2
+  native_query_captured.go:111  0x1002859b4     f0002a01        ADRP 5517312(PC), R1
+  native_query_captured.go:111  0x1002859b8     91238021        ADD $2272, R1, R1
+  native_query_captured.go:111  0x1002859bc     97fe8a6d        CALL github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.op github.com/typomaker/ruleix.Operator; github.com/typomaker/ruleix.present bool; github.com/typomaker/ruleix.payload [0]uint64 },go.shape.int]).buildCapturedNativeQuery(SB)
+  native_query_captured.go:111  0x1002859c0     a90887e0        STP (R0, R1), 136(RSP)
+  native_query_captured.go:111  0x1002859c4     a9098fe2        STP (R2, R3), 152(RSP)
+  native_query_captured.go:111  0x1002859c8     f90057e4        MOVD R4, 168(RSP)
+  native_query_captured.go:111  0x1002859cc     b900b3e5        MOVW R5, 176(RSP)
+  native_query_captured.go:111  0x1002859d0     a90b9fe6        STP (R6, R7), 184(RSP)
+  native_query_captured.go:111  0x1002859d4     390323e8        MOVB R8, 200(RSP)
+  native_query_captured.go:111  0x1002859d8     390343e9        MOVB R9, 208(RSP)
+  native_query_captured.go:111  0x1002859dc     390347ea        MOVB R10, 209(RSP)
+  native_query_captured.go:111  0x1002859e0     39034beb        MOVB R11, 210(RSP)
+  native_query_captured.go:111  0x1002859e4     a94887e0        LDP 136(RSP), (R0, R1)
+  native_query_captured.go:111  0x1002859e8     a9498fe2        LDP 152(RSP), (R2, R3)
+  native_query_captured.go:111  0x1002859ec     a94b9fe6        LDP 184(RSP), (R6, R7)
+  native_query_captured.go:111  0x1002859f0     f94057e4        MOVD 168(RSP), R4
+  native_query_captured.go:111  0x1002859f4     b940b3e5        MOVWU 176(RSP), R5
+  native_query_captured.go:111  0x1002859f8     394323e8        MOVBU 200(RSP), R8
+  native_query_captured.go:111  0x1002859fc     394343e9        MOVBU 208(RSP), R9
+  native_query_captured.go:111  0x100285a00     394347ea        MOVBU 209(RSP), R10
+  native_query_captured.go:111  0x100285a04     39434beb        MOVBU 210(RSP), R11
+  native_query_captured.go:111  0x100285a08     9100e3ec        ADD $56, RSP, R12
+  native_query_captured.go:111  0x100285a0c     910223ed        ADD $136, RSP, R13
+  native_query_captured.go:111  0x100285a10     ad4045b0        FLDPQ (R13), (F16, F17)
+  native_query_captured.go:111  0x100285a14     ad004590        FSTPQ (F16, F17), (R12)
+  native_query_captured.go:111  0x100285a18     ad4145b0        FLDPQ 32(R13), (F16, F17)
+  native_query_captured.go:111  0x100285a1c     ad014590        FSTPQ (F16, F17), 32(R12)
+  native_query_captured.go:111  0x100285a20     3dc011b0        FMOVQ 64(R13), F16
+  native_query_captured.go:111  0x100285a24     3d801190        FMOVQ F16, 64(R12)
+  native_query_captured.go:111  0x100285a28     f85f83fd        MOVD -8(RSP), R29
+  native_query_captured.go:111  0x100285a2c     f84e07fe        MOVD.P 224(RSP), R30
+  native_query_captured.go:111  0x100285a30     d65f03c0        RET
+  native_query_captured.go:111  0x100285a34     a90087e0        STP (R0, R1), 8(RSP)
+  native_query_captured.go:111  0x100285a38     390063e2        MOVB R2, 24(RSP)
+  native_query_captured.go:111  0x100285a3c     390067e3        MOVB R3, 25(RSP)
+  native_query_captured.go:111  0x100285a40     f90017e4        MOVD R4, 40(RSP)
+  native_query_captured.go:111  0x100285a44     aa1e03e3        MOVD R30, R3
+  native_query_captured.go:111  0x100285a48     97f80046        CALL runtime.morestack_noctxt.abi0(SB)
+  native_query_captured.go:111  0x100285a4c     a94087e0        LDP 8(RSP), (R0, R1)
+  native_query_captured.go:111  0x100285a50     394063e2        MOVBU 24(RSP), R2
+  native_query_captured.go:111  0x100285a54     394067e3        MOVBU 25(RSP), R3
+  native_query_captured.go:111  0x100285a58     f94017e4        MOVD 40(RSP), R4
+  native_query_captured.go:111  0x100285a5c     17ffffc5        JMP github.com/typomaker/ruleix.(*orderedRule[github.com/typomaker/ruleix.nativeCaptureValue[[0]uint64],int]).buildCapturedNativeQuery(SB)

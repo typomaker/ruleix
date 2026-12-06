@@ -2,8 +2,9 @@ package ruleix
 
 const (
 	nativeDirectRootFlag uint8 = 1 << iota
-	nativeBatchBitmapFlag
+	nativePreparedBatchFlag
 	nativeDirectAllRootFlag
+	nativeCapturedQueryFlag
 )
 
 // Native execution publishes an immutable root. Cache only its dispatch facts,
@@ -17,8 +18,12 @@ func (ix *Index[C, ID]) prepareNativeRootDispatch() {
 	default:
 		ix.nativeRootFlags = nativeDirectRootFlag
 	}
-	if _, ok := unwrapExecutionRule(ix.root).(nativeBatchBitmapSource[C]); ok {
-		ix.nativeRootFlags |= nativeBatchBitmapFlag
+	root := unwrapExecutionRule(ix.root)
+	if _, ok := root.(nativePreparedBatchSource[C]); ok {
+		ix.nativeRootFlags |= nativePreparedBatchFlag
+	}
+	if source, ok := root.(nativeCapturedQuerySource[C]); ok && source.supportsCapturedNativeQuery() {
+		ix.nativeRootFlags |= nativeCapturedQueryFlag
 	}
 }
 

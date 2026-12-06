@@ -17,7 +17,7 @@ func TestNativeRootDispatchFactsPreserveWrappedAndDirectSearch(t *testing.T) {
 		original := index.root
 		_, directAll := original.(*allRule[nativeConsumerFixture])
 		wantBatch := false
-		if _, ok := unwrapExecutionRule(original).(nativeBatchBitmapSource[nativeConsumerFixture]); ok {
+		if _, ok := unwrapExecutionRule(original).(nativePreparedBatchSource[nativeConsumerFixture]); ok {
 			wantBatch = true
 		}
 		for _, wrapped := range []bool{false, true} {
@@ -27,7 +27,7 @@ func TestNativeRootDispatchFactsPreserveWrappedAndDirectSearch(t *testing.T) {
 			}
 			index.prepareNativeRootDispatch()
 			require.Equal(t, !wrapped, index.nativeRootFlags&nativeDirectRootFlag != 0)
-			require.Equal(t, wantBatch, index.nativeRootFlags&nativeBatchBitmapFlag != 0)
+			require.Equal(t, wantBatch, index.nativeRootFlags&nativePreparedBatchFlag != 0)
 			require.Equal(t, directAll && !wrapped, index.nativeRootFlags&nativeDirectAllRootFlag != 0)
 			for _, width := range []int{1, 100} {
 				queries := make([]nativeConsumerFixture, width)

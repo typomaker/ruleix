@@ -42,12 +42,12 @@ func (ix *Index[C, ID]) search(value C, dst *[]ID, pool *bitmapPool) bool {
 	if ix.native && !pool.isNativeBatch() {
 		return ix.searchNative(value, dst, pool)
 	}
-	if ix.native && pool.isNativeBatch() && ix.nativeRootFlags&nativeBatchBitmapFlag != 0 {
+	if ix.native && pool.isNativeBatch() && ix.nativeRootFlags&nativePreparedBatchFlag != 0 {
 		root := ix.nativeExecutionRoot()
-		if source, ok := root.(nativeBatchBitmapSource[C]); ok {
-			bits, cached := source.nativeBatchBitmap(value, pool)
+		if source, ok := root.(nativePreparedBatchSource[C]); ok {
+			bits, cached := source.prepareNativeBatch(value, pool)
 			if !cached {
-				return ix.searchNative(value, dst, pool)
+				return appendPreparedNativeBatch(ix.values, dst, &pool.partial)
 			}
 			before := len(*dst)
 			*dst = appendBitmapValues(bits, ix.values, *dst)

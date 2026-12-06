@@ -311,7 +311,7 @@ func (r *compareByRule[T, V]) search(v T, dst *roaring.Bitmap, pool *bitmapPool)
 	}
 	bits := cache.replace(value, pool)
 	if r.nativeEnabled {
-		r.searchMatches(v, bits, pool)
+		r.searchMatchesValue(value, bits, pool)
 	} else {
 		r.each(v, bits.Or)
 	}

@@ -1,0 +1,46 @@
+[
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=buildCapturedNativeQuery|buildNativeSmallQuery",
+      "/private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/baseline.test",
+      "/private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/profile-focused/baseline.cpu"
+    ],
+    "output": "baseline-lines.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "orderedRule.*nativeCaptureValue.*buildCapturedNativeQuery|orderedRule.*nativeCaptureValue.*buildNativeSmallQuery",
+      "/private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/baseline.test"
+    ],
+    "output": "baseline-assembly.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "pprof",
+      "-list=buildCapturedNativeQuery|buildNativeSmallQuery",
+      "/private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/candidate.test",
+      "/private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/profile-focused/candidate.cpu"
+    ],
+    "output": "candidate-lines.txt"
+  },
+  {
+    "command": [
+      "go",
+      "tool",
+      "objdump",
+      "-s",
+      "orderedRule.*nativeCaptureValue.*buildCapturedNativeQuery|orderedRule.*nativeCaptureValue.*buildNativeSmallQuery",
+      "/private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/candidate.test"
+    ],
+    "output": "candidate-assembly.txt"
+  }
+]

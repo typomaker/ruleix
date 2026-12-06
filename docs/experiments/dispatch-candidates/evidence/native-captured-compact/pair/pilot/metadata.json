@@ -1,0 +1,51 @@
+{
+  "purpose": "Calibration only, excluded from acceptance",
+  "runs": [
+    {
+      "command": [
+        "/private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeCapture$/^Small$/^Ordered$/^small$/^1$|^BenchmarkNativeCapture$/^Small$/^Ordered$/^small$/^100$|^BenchmarkNativeCapture$/^Small$/^Ordered$/^empty$/^100$|^BenchmarkNativeCapture$/^Small$/^Ordered$/^zero$/^100$|^BenchmarkNativeCapture$/^Small$/^Ordered$/^broad$/^100$|^BenchmarkNativeCapture$/^Small$/^Compare$/^small$/^1$|^BenchmarkNativeCapture$/^Small$/^Compare$/^small$/^100$|^BenchmarkNativeCapture$/^Small$/^Compare$/^empty$/^100$|^BenchmarkNativeCapture$/^Small$/^Compare$/^zero$/^100$|^BenchmarkNativeCapture$/^Small$/^Compare$/^broad$/^100$|^BenchmarkNativeCapture$/^Small$/^Compare$/^unique$/^100$|^BenchmarkNativeCapture$/^Large$/^Ordered$/^small$/^1$|^BenchmarkNativeCapture$/^Large$/^Ordered$/^small$/^100$|^BenchmarkNativeCapture$/^Large$/^Compare$/^small$/^100$|^BenchmarkNativeCapture$/^Large$/^Compare$/^unique$/^100$",
+        "-test.benchtime=100x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "baseline.txt",
+      "started": 1796516918.101582,
+      "seconds": 0.9357938766479492,
+      "loadavg_start": [
+        5.24267578125,
+        4.21142578125,
+        4.3310546875
+      ],
+      "loadavg_end": [
+        5.06298828125,
+        4.19091796875,
+        4.3232421875
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-dispatch-candidates/native-captured-compact/pair/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkNativeCapture$/^Small$/^Ordered$/^small$/^1$|^BenchmarkNativeCapture$/^Small$/^Ordered$/^small$/^100$|^BenchmarkNativeCapture$/^Small$/^Ordered$/^empty$/^100$|^BenchmarkNativeCapture$/^Small$/^Ordered$/^zero$/^100$|^BenchmarkNativeCapture$/^Small$/^Ordered$/^broad$/^100$|^BenchmarkNativeCapture$/^Small$/^Compare$/^small$/^1$|^BenchmarkNativeCapture$/^Small$/^Compare$/^small$/^100$|^BenchmarkNativeCapture$/^Small$/^Compare$/^empty$/^100$|^BenchmarkNativeCapture$/^Small$/^Compare$/^zero$/^100$|^BenchmarkNativeCapture$/^Small$/^Compare$/^broad$/^100$|^BenchmarkNativeCapture$/^Small$/^Compare$/^unique$/^100$|^BenchmarkNativeCapture$/^Large$/^Ordered$/^small$/^1$|^BenchmarkNativeCapture$/^Large$/^Ordered$/^small$/^100$|^BenchmarkNativeCapture$/^Large$/^Compare$/^small$/^100$|^BenchmarkNativeCapture$/^Large$/^Compare$/^unique$/^100$",
+        "-test.benchtime=100x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "candidate.txt",
+      "started": 1796516919.0795982,
+      "seconds": 0.9168767929077148,
+      "loadavg_start": [
+        5.06298828125,
+        4.19091796875,
+        4.3232421875
+      ],
+      "loadavg_end": [
+        5.06298828125,
+        4.19091796875,
+        4.3232421875
+      ]
+    }
+  ]
+}

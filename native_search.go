@@ -39,6 +39,17 @@ func (ix *Index[C, ID]) searchNative(value C, dst *[]ID, pool *bitmapPool) bool 
 		q.close(pool)
 		return len(*dst) != before
 	}
+	// Build caches this optional capability in the existing flag byte. Older
+	// query-only providers retain the ordinary builder path below.
+	if ix.nativeRootFlags&nativeCapturedQueryFlag != 0 {
+		q := root.(nativeCapturedQuerySource[C]).buildCapturedNativeQuery(value, pool)
+		if q.small {
+			appendPreparedNativeBatch(ix.values, dst, &pool.partial)
+		} else {
+			*dst = appendCapturedNativeQuery(q, ix.values, *dst, pool)
+		}
+		return len(*dst) != before
+	}
 	// Eight is the direct-scan cost crossover, not a result-size contract.
 	// Broad queries avoid enumerating every candidate into a temporary slice.
 	if estimate, ok := root.(cardinalityEstimator[C]); ok && estimate.estimateCardinality(value) <= allCandidateScanLimit {
