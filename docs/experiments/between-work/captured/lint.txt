@@ -1,0 +1,18 @@
+between_capture_public_test.go:38:1: cognitive complexity 75 of func `TestOrderedAllCaptureScalarBetween` is high (> 30) (gocognit)
+func TestOrderedAllCaptureScalarBetween(t *testing.T) {
+^
+between_capture_public_test.go:93:1: cognitive complexity 58 of func `BenchmarkBetweenCapture` is high (> 30) (gocognit)
+func BenchmarkBetweenCapture(b *testing.B) {
+^
+between.go:309:1: The line is 129 characters long, which exceeds the maximum of 120 characters. (lll)
+func (r *betweenRule[T, V]) rankCapturedSides(lower, upper optionalValue[V]) (betweenSearchSide[T, V], betweenSearchSide[T, V]) {
+^
+between_capture_public_test.go:17:1: The line is 194 characters long, which exceeds the maximum of 120 characters. (lll)
+    interval := Between(func(v betweenCaptureValue) (int, bool) { return v.lower, v.missing&1 == 0 }, func(v betweenCaptureValue) (int, bool) { return v.upper, v.missing&2 == 0 }, cmp.Compare[int])
+^
+between_work_test.go:57:1: The line is 163 characters long, which exceeds the maximum of 120 characters. (lll)
+    schema := Between(func(v [2]int) (int, bool) { fromCalls++; return v[0], true }, func(v [2]int) (int, bool) { untilCalls++; return v[1], true }, cmp.Compare[int])
+^
+5 issues:
+* gocognit: 2
+* lll: 3

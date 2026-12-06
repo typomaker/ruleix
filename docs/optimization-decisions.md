@@ -315,3 +315,8 @@ See the [candidate report](dispatch-candidates.md) for source identities, measur
 
 Accepted lazy typed-key and boundary preparation for reached direct ordered operands on bounded All candidate sets. Active masks preserve the established operand order and early rejection; arbitrary query values stay in concrete frames with no boxing/closure or retained scratch. One metadata byte in existing All padding identifies source versus remaining ordered operands, including an exact multiple/overflow fallback. Source-only queries keep the original scanned/native kernels. A reproduced 5–13% source-control regression was corrected by refining admission, removing redundant counts and restoring legacy inlining; paired CPU/allocation/assembly evidence records the mechanism and corrections. Final public controls demonstrate 22–39% lower native single-query time, 34–39% lower eight-ID batch time and 36–42% lower distinct-key 16-ID time; no production gain or persistent slower control is established. Full original-dump/example tests, vet/lint and focused race pass; changed executable coverage is 157/158 (99.4%), allocations and retained storage do not grow in the controls.
 See [contracts, source identities and paired controls](all-ordered-capture.md).
+
+## Between work reduction: captured-final (2026-12-06)
+
+Reuse typed optional Between bounds from cache lookup through side ranking and ordinary emission. Preserve cache admission, filter order and the remaining per-ID validator. Six paired public Search samples found a reproducible small standalone single-query improvement with unchanged allocations and no resolved regression; production Typed controls do not execute this kernel.
+See [contracts, source identities and paired controls](between-optimizations.md).

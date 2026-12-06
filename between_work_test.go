@@ -24,10 +24,9 @@ func TestBetweenDoesNotReadLocalKeysForUncachedSearch(t *testing.T) {
 	dst := roaring.New()
 	r.search([2]int{50, 150}, dst, newBitmapPool())
 	require.Equal(t, []uint32{50}, dst.ToArray())
-	// The current bitmap executor reads each bound for its side and its count.
-	// An uncached search must not also read both Local cache keys first.
-	require.Equal(t, 2, fromCalls)
-	require.Equal(t, 2, untilCalls)
+	// Ranking and emission reuse each captured bound, without a Local cache key.
+	require.Equal(t, 1, fromCalls)
+	require.Equal(t, 1, untilCalls)
 }
 
 func TestBetweenReusesLoadedCacheAndObservesOneHit(t *testing.T) {
@@ -51,4 +50,25 @@ func TestBetweenReusesLoadedCacheAndObservesOneHit(t *testing.T) {
 	require.Equal(t, uint64(1), metrics.cacheHits.Load())
 	require.Zero(t, metrics.cacheMisses.Load())
 	require.Zero(t, metrics.cacheAdmissions.Load())
+}
+
+func TestBetweenPublicSearchCapturesCacheMissBounds(t *testing.T) {
+	fromCalls, untilCalls := 0, 0
+	schema := Between(
+		func(v [2]int) (int, bool) { fromCalls++; return v[0], true },
+		func(v [2]int) (int, bool) { untilCalls++; return v[1], true }, cmp.Compare[int])
+	rows := make([][2]int, 64)
+	ids := make([]int, len(rows))
+	for i := range rows {
+		rows[i] = [2]int{i, i + 100}
+		ids[i] = i
+	}
+	index, err := New[[2]int, int](schema).Build(Zip(rows, ids))
+	require.NoError(t, err)
+	fromCalls, untilCalls = 0, 0
+	found := make([][]int, 1)
+	index.Search([][2]int{{50, 150}}, found)
+	require.Equal(t, [][]int{{50}}, found)
+	require.Equal(t, 1, fromCalls)
+	require.Equal(t, 1, untilCalls)
 }

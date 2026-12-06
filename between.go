@@ -191,7 +191,7 @@ func (r *betweenRule[T, V]) search(v T, dst *roaring.Bitmap, pool *bitmapPool) {
 	}
 	cache.observers.admission()
 	cached.bits.SetCopyOnWrite(true)
-	r.searchUncached(v, cached.bits, pool)
+	r.searchCaptured(from, until, v, cached.bits, pool)
 	cached.initialized = true
 	cached.hasFrom, cached.hasUntil = hasFrom, hasUntil
 	var zero V
@@ -273,7 +273,12 @@ func (r *betweenRule[T, V]) internBitmaps(interner *bitmapInterner) {
 }
 
 func (r *betweenRule[T, V]) searchBitmaps(v T, dst *roaring.Bitmap, pool *bitmapPool) {
-	base, other := r.rankedSearchSides(v)
+	r.searchCaptured(getOptional(r.from.get, v), getOptional(r.until.get, v), v, dst, pool)
+}
+
+// Cache lookup, ranking and emission share the same query bounds.
+func (r *betweenRule[T, V]) searchCaptured(from, until optionalValue[V], v T, dst *roaring.Bitmap, pool *bitmapPool) {
+	base, other := r.rankCapturedSides(from, until)
 
 	candidates := pool.get()
 	r.addSide(base, candidates)
@@ -298,9 +303,15 @@ func (r *betweenRule[T, V]) rankedSearchSides(v T) (
 	betweenSearchSide[T, V],
 	betweenSearchSide[T, V],
 ) {
-	from := betweenSearchSide[T, V]{rule: r.from, value: getOptional(r.from.get, v)}
-	until := betweenSearchSide[T, V]{rule: r.until, value: getOptional(r.until.get, v)}
-	if r.estimateSide(r.until, v) < r.estimateSide(r.from, v) {
+	return r.rankCapturedSides(getOptional(r.from.get, v), getOptional(r.until.get, v))
+}
+
+func (r *betweenRule[T, V]) rankCapturedSides(lower, upper optionalValue[V]) (
+	betweenSearchSide[T, V], betweenSearchSide[T, V],
+) {
+	from := betweenSearchSide[T, V]{rule: r.from, value: lower}
+	until := betweenSearchSide[T, V]{rule: r.until, value: upper}
+	if r.estimateCapturedSide(r.until, upper) < r.estimateCapturedSide(r.from, lower) {
 		return until, from
 	}
 	return from, until

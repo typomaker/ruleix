@@ -1,0 +1,37 @@
+File: candidate.test
+Type: cpu
+Time: 2026-12-06 06:03:47 MSK
+Duration: 427.70ms, Total samples = 250ms (58.45%)
+Showing nodes accounting for 250ms, 100% of 250ms total
+Showing top 30 nodes out of 77
+      flat  flat%   sum%        cum   cum%
+      50ms 20.00% 20.00%       50ms 20.00%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+      50ms 20.00% 40.00%       50ms 20.00%  runtime.kevent
+      40ms 16.00% 56.00%       40ms 16.00%  runtime.madvise
+      30ms 12.00% 68.00%       30ms 12.00%  github.com/RoaringBitmap/roaring/v2.binarySearch
+      10ms  4.00% 72.00%      100ms 40.00%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+      10ms  4.00% 76.00%       40ms 16.00%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).contains
+      10ms  4.00% 80.00%       20ms  8.00%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).walk
+      10ms  4.00% 84.00%       10ms  4.00%  internal/runtime/atomic.(*UnsafePointer).StoreNoWB
+      10ms  4.00% 88.00%       10ms  4.00%  runtime.(*mspan).moveInlineMarks
+      10ms  4.00% 92.00%       10ms  4.00%  runtime.(*timers).deleteMin
+      10ms  4.00% 96.00%       10ms  4.00%  runtime.getMCache (inline)
+      10ms  4.00%   100%       10ms  4.00%  runtime.mallocgcSmallScanNoHeaderSC3
+         0     0%   100%       10ms  4.00%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0%   100%       10ms  4.00%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Or
+         0     0%   100%       10ms  4.00%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+         0     0%   100%       10ms  4.00%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).or
+         0     0%   100%       10ms  4.00%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).orArray
+         0     0%   100%       50ms 20.00%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getContainer (inline)
+         0     0%   100%       10ms  4.00%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getUnionedWritableContainer
+         0     0%   100%       10ms  4.00%  github.com/RoaringBitmap/roaring/v2.newArrayContainerCapacity (inline)
+         0     0%   100%      130ms 52.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).Search
+         0     0%   100%      130ms 52.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).search
+         0     0%   100%      130ms 52.00%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchBatch
+         0     0%   100%       20ms  8.00%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).addSide
+         0     0%   100%      100ms 40.00%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).matchesSide
+         0     0%   100%      130ms 52.00%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).search
+         0     0%   100%      130ms 52.00%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).searchCaptured
+         0     0%   100%      100ms 40.00%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).matches
+         0     0%   100%      100ms 40.00%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).matchesAscending
+         0     0%   100%       20ms  8.00%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix.key int; github.com/typomaker/ruleix.lower int; github.com/typomaker/ruleix.upper int; github.com/typomaker/ruleix.missing uint8; github.com/typomaker/ruleix.padding [24]int },go.shape.int]).addMatches

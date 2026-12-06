@@ -1,0 +1,8 @@
+Changed executable lines covered: 7/7 (100.0%)
+between.go:194 covered r.searchCaptured(from, until, v, cached.bits, pool)
+between.go:276 covered r.searchCaptured(getOptional(r.from.get, v), getOptional(r.until.get, v), v, dst, pool)
+between.go:281 covered base, other := r.rankCapturedSides(from, until)
+between.go:306 covered return r.rankCapturedSides(getOptional(r.from.get, v), getOptional(r.until.get, v))
+between.go:310 covered from := betweenSearchSide[T, V]{rule: r.from, value: lower}
+between.go:311 covered until := betweenSearchSide[T, V]{rule: r.until, value: upper}
+between.go:312 covered if r.estimateCapturedSide(r.until, upper) < r.estimateCapturedSide(r.from, lower) {
