@@ -1,0 +1,187 @@
+TEXT github.com/typomaker/ruleix.(*bitmapPool).resetLocal(SB) /private/tmp/ruleix-miss-cause-20261208/nil-cache/baseline-src/bitmap_pool.go
+  bitmap_pool.go:186    0x10019ecc0     f9400b90        MOVD 16(R28), R16
+  bitmap_pool.go:186    0x10019ecc4     d100c3f1        SUB $48, RSP, R17
+  bitmap_pool.go:186    0x10019ecc8     eb10023f        CMP R16, R17
+  bitmap_pool.go:186    0x10019eccc     54000c49        BLS 98(PC)
+  bitmap_pool.go:186    0x10019ecd0     f8150ffe        MOVD.W R30, -176(RSP)
+  bitmap_pool.go:186    0x10019ecd4     f81f83fd        MOVD R29, -8(RSP)
+  bitmap_pool.go:186    0x10019ecd8     d10023fd        SUB $8, RSP, R29
+  bitmap_pool.go:189    0x10019ecdc     f9005fe0        MOVD R0, 184(RSP)
+  bitmap_pool.go:187    0x10019ece0     3903c41f        MOVB ZR, 241(R0)
+  bitmap_pool.go:188    0x10019ece4     9101e001        ADD $120, R0, R1
+  bitmap_pool.go:188    0x10019ece8     90002edb        ADRP 6127616(PC), R27
+  bitmap_pool.go:188    0x10019ecec     b94a3362        MOVWU 2608(R27), R2
+  bitmap_pool.go:188    0x10019ecf0     340000e2        CBZW R2, 7(PC)
+  bitmap_pool.go:188    0x10019ecf4     f90023e1        MOVD R1, 64(RSP)
+  bitmap_pool.go:188    0x10019ecf8     f0002980        ADRP 5451776(PC), R0
+  bitmap_pool.go:188    0x10019ecfc     9126a000        ADD $2472, R0, R0
+  bitmap_pool.go:188    0x10019ed00     97f9fce4        CALL runtime.wbZero(SB)
+  bitmap_pool.go:189    0x10019ed04     f9405fe0        MOVD 184(RSP), R0
+  bitmap_pool.go:188    0x10019ed08     f94023e1        MOVD 64(RSP), R1
+  bitmap_pool.go:188    0x10019ed0c     a9007c3f        STP (ZR, ZR), (R1)
+  bitmap_pool.go:188    0x10019ed10     a9017c3f        STP (ZR, ZR), 16(R1)
+  bitmap_pool.go:188    0x10019ed14     a9027c3f        STP (ZR, ZR), 32(R1)
+  bitmap_pool.go:188    0x10019ed18     f900183f        MOVD ZR, 48(R1)
+  bitmap_pool.go:189    0x10019ed1c     f9405801        MOVD 176(R0), R1
+  bitmap_pool.go:189    0x10019ed20     b4000201        CBZ R1, 16(PC)
+  bitmap_pool.go:190    0x10019ed24     90002edb        ADRP 6127616(PC), R27
+  bitmap_pool.go:190    0x10019ed28     b94a3362        MOVWU 2608(R27), R2
+  bitmap_pool.go:190    0x10019ed2c     340000e2        CBZW R2, 7(PC)
+  bitmap_pool.go:189    0x10019ed30     f9001fe1        MOVD R1, 56(RSP)
+  bitmap_pool.go:190    0x10019ed34     b0002920        ADRP 5394432(PC), R0
+  bitmap_pool.go:190    0x10019ed38     912bc000        ADD $2800, R0, R0
+  bitmap_pool.go:190    0x10019ed3c     97f9fcd5        CALL runtime.wbZero(SB)
+  bitmap_pool.go:192    0x10019ed40     f9405fe0        MOVD 184(RSP), R0
+  bitmap_pool.go:190    0x10019ed44     f9401fe1        MOVD 56(RSP), R1
+  bitmap_pool.go:190    0x10019ed48     a9007c3f        STP (ZR, ZR), (R1)
+  bitmap_pool.go:190    0x10019ed4c     a9017c3f        STP (ZR, ZR), 16(R1)
+  bitmap_pool.go:190    0x10019ed50     a9027c3f        STP (ZR, ZR), 32(R1)
+  bitmap_pool.go:190    0x10019ed54     a9037c3f        STP (ZR, ZR), 48(R1)
+  bitmap_pool.go:190    0x10019ed58     a9047c3f        STP (ZR, ZR), 64(R1)
+  bitmap_pool.go:190    0x10019ed5c     f900283f        MOVD ZR, 80(R1)
+  bitmap_pool.go:192    0x10019ed60     97fffe70        CALL github.com/typomaker/ruleix.(*bitmapPool).flushInspectorMetrics(SB)
+  bitmap_pool.go:193    0x10019ed64     f9405fe1        MOVD 184(RSP), R1
+  bitmap_pool.go:193    0x10019ed68     f9403421        MOVD 104(R1), R1
+  bitmap_pool.go:193    0x10019ed6c     910123e2        ADD $72, RSP, R2
+  bitmap_pool.go:193    0x10019ed70     a9007c5f        STP (ZR, ZR), (R2)
+  bitmap_pool.go:193    0x10019ed74     a9017c5f        STP (ZR, ZR), 16(R2)
+  bitmap_pool.go:193    0x10019ed78     a9027c5f        STP (ZR, ZR), 32(R2)
+  bitmap_pool.go:193    0x10019ed7c     a9037c5f        STP (ZR, ZR), 48(R2)
+  bitmap_pool.go:193    0x10019ed80     a9047c5f        STP (ZR, ZR), 64(R2)
+  bitmap_pool.go:193    0x10019ed84     a9057c5f        STP (ZR, ZR), 80(R2)
+  bitmap_pool.go:193    0x10019ed88     f0002680        ADRP 5058560(PC), R0
+  bitmap_pool.go:193    0x10019ed8c     91036000        ADD $216, R0, R0
+  bitmap_pool.go:193    0x10019ed90     97f9fc80        CALL runtime.mapIterStart(SB)
+  bitmap_pool.go:193    0x10019ed94     14000009        JMP 9(PC)
+  bitmap_pool.go:193    0x10019ed98     f9400060        MOVD (R3), R0
+  bitmap_pool.go:193    0x10019ed9c     f9001be0        MOVD R0, 48(RSP)
+  bitmap_pool.go:194    0x10019eda0     f9405fe1        MOVD 184(RSP), R1
+  bitmap_pool.go:194    0x10019eda4     94000c3b        CALL github.com/typomaker/ruleix.(*localAllPlan).resetResults(SB)
+  bitmap_pool.go:195    0x10019eda8     f9401be2        MOVD 48(RSP), R2
+  bitmap_pool.go:195    0x10019edac     3900e05f        MOVB ZR, 56(R2)
+  bitmap_pool.go:193    0x10019edb0     910123e0        ADD $72, RSP, R0
+  bitmap_pool.go:193    0x10019edb4     97f9fc93        CALL runtime.mapIterNext(SB)
+  bitmap_pool.go:193    0x10019edb8     a9448fe2        LDP 72(RSP), (R2, R3)
+  bitmap_pool.go:193    0x10019edbc     b5fffee2        CBNZ R2, -9(PC)
+  bitmap_pool.go:197    0x10019edc0     90002edb        ADRP 6127616(PC), R27
+  bitmap_pool.go:197    0x10019edc4     b94a3362        MOVWU 2608(R27), R2
+  bitmap_pool.go:197    0x10019edc8     35000062        CBNZW R2, 3(PC)
+  bitmap_pool.go:197    0x10019edcc     f9405fe1        MOVD 184(RSP), R1
+  bitmap_pool.go:197    0x10019edd0     14000005        JMP 5(PC)
+  bitmap_pool.go:197    0x10019edd4     f9405fe1        MOVD 184(RSP), R1
+  bitmap_pool.go:197    0x10019edd8     f9403422        MOVD 104(R1), R2
+  bitmap_pool.go:197    0x10019eddc     97fba2ed        CALL runtime.gcWriteBarrier1(SB)
+  bitmap_pool.go:197    0x10019ede0     f9000322        MOVD R2, (R25)
+  bitmap_pool.go:197    0x10019ede4     f900343f        MOVD ZR, 104(R1)
+  bitmap_pool.go:198    0x10019ede8     f9403822        MOVD 112(R1), R2
+  bitmap_pool.go:198    0x10019edec     91000442        ADD $1, R2, R2
+  bitmap_pool.go:198    0x10019edf0     f9003822        MOVD R2, 112(R1)
+  bitmap_pool.go:199    0x10019edf4     f9402c22        MOVD 88(R1), R2
+  bitmap_pool.go:199    0x10019edf8     f90017e2        MOVD R2, 40(RSP)
+  bitmap_pool.go:199    0x10019edfc     aa1f03e0        MOVD ZR, R0
+  bitmap_pool.go:199    0x10019ee00     1400000a        JMP 10(PC)
+  bitmap_pool.go:199    0x10019ee04     f90013e0        MOVD R0, 32(RSP)
+  bitmap_pool.go:200    0x10019ee08     d37cec02        LSL $4, R0, R2
+  bitmap_pool.go:200    0x10019ee0c     8b020842        ADD R2<<2, R2, R2
+  bitmap_pool.go:200    0x10019ee10     8b020060        ADD R2, R3, R0
+  bitmap_pool.go:200    0x10019ee14     94000c67        CALL github.com/typomaker/ruleix.(*localNodeCache).reset(SB)
+  bitmap_pool.go:199    0x10019ee18     f94013e2        MOVD 32(RSP), R2
+  bitmap_pool.go:199    0x10019ee1c     91000440        ADD $1, R2, R0
+  bitmap_pool.go:200    0x10019ee20     f9405fe1        MOVD 184(RSP), R1
+  bitmap_pool.go:199    0x10019ee24     f94017e2        MOVD 40(RSP), R2
+  bitmap_pool.go:199    0x10019ee28     eb02001f        CMP R2, R0
+  bitmap_pool.go:199    0x10019ee2c     540000aa        BGE 5(PC)
+  bitmap_pool.go:200    0x10019ee30     a9451023        LDP 80(R1), (R3, R4)
+  bitmap_pool.go:200    0x10019ee34     eb04001f        CMP R4, R0
+  bitmap_pool.go:200    0x10019ee38     54fffe63        BCC -13(PC)
+  bitmap_pool.go:200    0x10019ee3c     14000004        JMP 4(PC)
+  bitmap_pool.go:202    0x10019ee40     f85f83fd        MOVD -8(RSP), R29
+  bitmap_pool.go:202    0x10019ee44     f84b07fe        MOVD.P 176(RSP), R30
+  bitmap_pool.go:202    0x10019ee48     d65f03c0        RET
+  bitmap_pool.go:200    0x10019ee4c     97fba389        CALL runtime.panicBounds(SB)
+  bitmap_pool.go:200    0x10019ee50     d503201f        NOOP
+  bitmap_pool.go:186    0x10019ee54     f90007e0        MOVD R0, 8(RSP)
+  bitmap_pool.go:186    0x10019ee58     aa1e03e3        MOVD R30, R3
+  bitmap_pool.go:186    0x10019ee5c     97fb9b41        CALL runtime.morestack_noctxt.abi0(SB)
+  bitmap_pool.go:186    0x10019ee60     f94007e0        MOVD 8(RSP), R0
+  bitmap_pool.go:186    0x10019ee64     17ffff97        JMP github.com/typomaker/ruleix.(*bitmapPool).resetLocal(SB)
+  bitmap_pool.go:186    0x10019ee68     00000000        ?
+  bitmap_pool.go:186    0x10019ee6c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*localNodeCache).reset(SB) /private/tmp/ruleix-miss-cause-20261208/nil-cache/baseline-src/local_cache.go
+  local_cache.go:102    0x1001a1fb0     f9400b90        MOVD 16(R28), R16
+  local_cache.go:102    0x1001a1fb4     d10083f1        SUB $32, RSP, R17
+  local_cache.go:102    0x1001a1fb8     eb10023f        CMP R16, R17
+  local_cache.go:102    0x1001a1fbc     54000889        BLS 68(PC)
+  local_cache.go:102    0x1001a1fc0     f8160ffe        MOVD.W R30, -160(RSP)
+  local_cache.go:102    0x1001a1fc4     f81f83fd        MOVD R29, -8(RSP)
+  local_cache.go:102    0x1001a1fc8     d10023fd        SUB $8, RSP, R29
+  local_cache.go:103    0x1001a1fcc     f9005be1        MOVD R1, 176(RSP)
+  local_cache.go:103    0x1001a1fd0     910103e2        ADD $64, RSP, R2
+  local_cache.go:103    0x1001a1fd4     a9007c5f        STP (ZR, ZR), (R2)
+  local_cache.go:103    0x1001a1fd8     a9017c5f        STP (ZR, ZR), 16(R2)
+  local_cache.go:103    0x1001a1fdc     a9027c5f        STP (ZR, ZR), 32(R2)
+  local_cache.go:103    0x1001a1fe0     a9037c5f        STP (ZR, ZR), 48(R2)
+  local_cache.go:103    0x1001a1fe4     a9047c5f        STP (ZR, ZR), 64(R2)
+  local_cache.go:103    0x1001a1fe8     a9401003        LDP (R0), (R3, R4)
+  local_cache.go:103    0x1001a1fec     a90413e3        STP (R3, R4), 64(RSP)
+  local_cache.go:103    0x1001a1ff0     a9411003        LDP 16(R0), (R3, R4)
+  local_cache.go:103    0x1001a1ff4     a90513e3        STP (R3, R4), 80(RSP)
+  local_cache.go:103    0x1001a1ff8     a9421003        LDP 32(R0), (R3, R4)
+  local_cache.go:103    0x1001a1ffc     a90613e3        STP (R3, R4), 96(RSP)
+  local_cache.go:103    0x1001a2000     a9431003        LDP 48(R0), (R3, R4)
+  local_cache.go:103    0x1001a2004     a90713e3        STP (R3, R4), 112(RSP)
+  local_cache.go:103    0x1001a2008     a9441003        LDP 64(R0), (R3, R4)
+  local_cache.go:103    0x1001a200c     a90813e3        STP (R3, R4), 128(RSP)
+  local_cache.go:103    0x1001a2010     aa1f03e3        MOVD ZR, R3
+  local_cache.go:103    0x1001a2014     14000003        JMP 3(PC)
+  local_cache.go:103    0x1001a2018     91004042        ADD $16, R2, R2
+  local_cache.go:103    0x1001a201c     91000463        ADD $1, R3, R3
+  local_cache.go:103    0x1001a2020     f100147f        CMP $5, R3
+  local_cache.go:103    0x1001a2024     5400024a        BGE 18(PC)
+  local_cache.go:103    0x1001a2028     f9001be3        MOVD R3, 48(RSP)
+  local_cache.go:103    0x1001a202c     f9004be2        MOVD R2, 144(RSP)
+  local_cache.go:103    0x1001a2030     a9400044        LDP (R2), (R4, R0)
+  local_cache.go:104    0x1001a2034     b40000e4        CBZ R4, 7(PC)
+  local_cache.go:104    0x1001a2038     b0002ce5        ADRP 5885952(PC), R5
+  local_cache.go:104    0x1001a203c     913100a5        ADD $3136, R5, R5
+  local_cache.go:104    0x1001a2040     c8dffca6        LDAR (R5), R6
+  local_cache.go:104    0x1001a2044     b9401087        MOVWU 16(R4), R7
+  local_cache.go:104    0x1001a2048     f94000c8        MOVD (R6), R8
+  local_cache.go:104    0x1001a204c     1400000b        JMP 11(PC)
+  local_cache.go:104    0x1001a2050     b4fffe44        CBZ R4, -14(PC)
+  local_cache.go:105    0x1001a2054     f9400c82        MOVD 24(R4), R2
+  local_cache.go:105    0x1001a2058     d63f0040        CALL (R2)
+  local_cache.go:105    0x1001a205c     f9405be1        MOVD 176(RSP), R1
+  local_cache.go:103    0x1001a2060     f9404be2        MOVD 144(RSP), R2
+  local_cache.go:103    0x1001a2064     f9401be3        MOVD 48(RSP), R3
+  local_cache.go:105    0x1001a2068     17ffffec        JMP -20(PC)
+  local_cache.go:108    0x1001a206c     f85f83fd        MOVD -8(RSP), R29
+  local_cache.go:108    0x1001a2070     f84a07fe        MOVD.P 160(RSP), R30
+  local_cache.go:108    0x1001a2074     d65f03c0        RET
+  local_cache.go:104    0x1001a2078     8a0800e9        AND R8, R7, R9
+  local_cache.go:104    0x1001a207c     d37ced29        LSL $4, R9, R9
+  local_cache.go:104    0x1001a2080     91002129        ADD $8, R9, R9
+  local_cache.go:104    0x1001a2084     f86968ca        MOVD (R6)(R9), R10
+  local_cache.go:104    0x1001a2088     8b0900c9        ADD R9, R6, R9
+  local_cache.go:104    0x1001a208c     eb04015f        CMP R4, R10
+  local_cache.go:104    0x1001a2090     540001a0        BEQ 13(PC)
+  local_cache.go:104    0x1001a2094     910004e7        ADD $1, R7, R7
+  local_cache.go:104    0x1001a2098     b5ffff0a        CBNZ R10, -8(PC)
+  local_cache.go:103    0x1001a209c     f9001fe0        MOVD R0, 56(RSP)
+  local_cache.go:104    0x1001a20a0     aa0503e0        MOVD R5, R0
+  local_cache.go:104    0x1001a20a4     aa0403e1        MOVD R4, R1
+  local_cache.go:104    0x1001a20a8     97f9d236        CALL runtime.typeAssert(SB)
+  local_cache.go:105    0x1001a20ac     f9405be1        MOVD 176(RSP), R1
+  local_cache.go:103    0x1001a20b0     f9404be2        MOVD 144(RSP), R2
+  local_cache.go:103    0x1001a20b4     f9401be3        MOVD 48(RSP), R3
+  local_cache.go:104    0x1001a20b8     aa0003e4        MOVD R0, R4
+  local_cache.go:105    0x1001a20bc     f9401fe0        MOVD 56(RSP), R0
+  local_cache.go:104    0x1001a20c0     17ffffe4        JMP -28(PC)
+  local_cache.go:104    0x1001a20c4     f9400524        MOVD 8(R9), R4
+  local_cache.go:104    0x1001a20c8     17ffffe2        JMP -30(PC)
+  local_cache.go:102    0x1001a20cc     a90087e0        STP (R0, R1), 8(RSP)
+  local_cache.go:102    0x1001a20d0     aa1e03e3        MOVD R30, R3
+  local_cache.go:102    0x1001a20d4     97fb8ea3        CALL runtime.morestack_noctxt.abi0(SB)
+  local_cache.go:102    0x1001a20d8     a94087e0        LDP 8(RSP), (R0, R1)
+  local_cache.go:102    0x1001a20dc     17ffffb5        JMP github.com/typomaker/ruleix.(*localNodeCache).reset(SB)

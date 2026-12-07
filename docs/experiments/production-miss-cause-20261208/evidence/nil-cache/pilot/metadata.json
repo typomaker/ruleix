@@ -1,0 +1,152 @@
+{
+  "purpose": "Calibration only; excluded from acceptance",
+  "runs": [
+    {
+      "command": [
+        "/private/tmp/ruleix-miss-cause-20261208/nil-cache/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkProductionBatch$/^Fresh$/^mixed$/^100$|^BenchmarkProductionBatch$/^Fresh$/^tiny$/^100$|^BenchmarkProductionBatch$/^Fresh$/^medium$/^100$|^BenchmarkProductionBatch$/^Fresh$/^broad$/^100$|^BenchmarkProductionBatch$/^Fresh$/^zero$/^100$|^BenchmarkProductionBatch$/^Fresh$/^storezero$/^100$|^BenchmarkProductionBatch$/^Fresh$/^slotzero$/^100$|^BenchmarkProductionBatch$/^Fresh$/^intersectzero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^1$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^5$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^15$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^100$|^BenchmarkProductionBatch$/^Repeated$/^tiny$/^1$|^BenchmarkProductionBatch$/^Repeated$/^tiny$/^5$|^BenchmarkProductionBatch$/^Repeated$/^tiny$/^15$|^BenchmarkProductionBatch$/^Repeated$/^tiny$/^100$|^BenchmarkProductionBatch$/^Repeated$/^medium$/^1$|^BenchmarkProductionBatch$/^Repeated$/^medium$/^5$|^BenchmarkProductionBatch$/^Repeated$/^medium$/^15$|^BenchmarkProductionBatch$/^Repeated$/^medium$/^100$|^BenchmarkProductionBatch$/^Repeated$/^broad$/^1$|^BenchmarkProductionBatch$/^Repeated$/^broad$/^5$|^BenchmarkProductionBatch$/^Repeated$/^broad$/^15$|^BenchmarkProductionBatch$/^Repeated$/^broad$/^100$|^BenchmarkProductionBatch$/^Repeated$/^zero$/^1$|^BenchmarkProductionBatch$/^Repeated$/^zero$/^5$|^BenchmarkProductionBatch$/^Repeated$/^zero$/^15$|^BenchmarkProductionBatch$/^Repeated$/^storezero$/^1$|^BenchmarkProductionBatch$/^Repeated$/^storezero$/^5$|^BenchmarkProductionBatch$/^Repeated$/^storezero$/^15$|^BenchmarkProductionBatch$/^Repeated$/^slotzero$/^1$|^BenchmarkProductionBatch$/^Repeated$/^slotzero$/^5$|^BenchmarkProductionBatch$/^Repeated$/^slotzero$/^15$|^BenchmarkProductionBatch$/^Repeated$/^intersectzero$/^1$|^BenchmarkProductionBatch$/^Repeated$/^intersectzero$/^5$|^BenchmarkProductionBatch$/^Repeated$/^intersectzero$/^15$|^BenchmarkProductionBatch$/^Repeated$/^zero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^storezero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^slotzero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^intersectzero$/^100$|^BenchmarkRedundantProductionMiss$/^activity$/^Width1$|^BenchmarkRedundantProductionMiss$/^activity$/^Width5$|^BenchmarkRedundantProductionMiss$/^activity$/^Width15$|^BenchmarkRedundantProductionMiss$/^activity$/^Width100$|^BenchmarkRedundantProductionMiss$/^slot$/^Width1$|^BenchmarkRedundantProductionMiss$/^slot$/^Width5$|^BenchmarkRedundantProductionMiss$/^slot$/^Width15$|^BenchmarkRedundantProductionMiss$/^slot$/^Width100$|^BenchmarkRedundantProductionMiss$/^mixed$/^Width1$|^BenchmarkRedundantProductionMiss$/^mixed$/^Width5$|^BenchmarkRedundantProductionMiss$/^mixed$/^Width15$|^BenchmarkRedundantProductionMiss$/^mixed$/^Width100$",
+        "-test.benchtime=100x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "search-baseline.txt",
+      "started": 1796679062.223945,
+      "seconds": 3.9811441898345947,
+      "loadavg_start": [
+        2.37353515625,
+        2.77099609375,
+        2.724609375
+      ],
+      "loadavg_end": [
+        2.34326171875,
+        2.7578125,
+        2.72021484375
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-miss-cause-20261208/nil-cache/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkProductionBatch$/^Fresh$/^mixed$/^100$|^BenchmarkProductionBatch$/^Fresh$/^tiny$/^100$|^BenchmarkProductionBatch$/^Fresh$/^medium$/^100$|^BenchmarkProductionBatch$/^Fresh$/^broad$/^100$|^BenchmarkProductionBatch$/^Fresh$/^zero$/^100$|^BenchmarkProductionBatch$/^Fresh$/^storezero$/^100$|^BenchmarkProductionBatch$/^Fresh$/^slotzero$/^100$|^BenchmarkProductionBatch$/^Fresh$/^intersectzero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^1$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^5$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^15$|^BenchmarkProductionBatch$/^Repeated$/^mixed$/^100$|^BenchmarkProductionBatch$/^Repeated$/^tiny$/^1$|^BenchmarkProductionBatch$/^Repeated$/^tiny$/^5$|^BenchmarkProductionBatch$/^Repeated$/^tiny$/^15$|^BenchmarkProductionBatch$/^Repeated$/^tiny$/^100$|^BenchmarkProductionBatch$/^Repeated$/^medium$/^1$|^BenchmarkProductionBatch$/^Repeated$/^medium$/^5$|^BenchmarkProductionBatch$/^Repeated$/^medium$/^15$|^BenchmarkProductionBatch$/^Repeated$/^medium$/^100$|^BenchmarkProductionBatch$/^Repeated$/^broad$/^1$|^BenchmarkProductionBatch$/^Repeated$/^broad$/^5$|^BenchmarkProductionBatch$/^Repeated$/^broad$/^15$|^BenchmarkProductionBatch$/^Repeated$/^broad$/^100$|^BenchmarkProductionBatch$/^Repeated$/^zero$/^1$|^BenchmarkProductionBatch$/^Repeated$/^zero$/^5$|^BenchmarkProductionBatch$/^Repeated$/^zero$/^15$|^BenchmarkProductionBatch$/^Repeated$/^storezero$/^1$|^BenchmarkProductionBatch$/^Repeated$/^storezero$/^5$|^BenchmarkProductionBatch$/^Repeated$/^storezero$/^15$|^BenchmarkProductionBatch$/^Repeated$/^slotzero$/^1$|^BenchmarkProductionBatch$/^Repeated$/^slotzero$/^5$|^BenchmarkProductionBatch$/^Repeated$/^slotzero$/^15$|^BenchmarkProductionBatch$/^Repeated$/^intersectzero$/^1$|^BenchmarkProductionBatch$/^Repeated$/^intersectzero$/^5$|^BenchmarkProductionBatch$/^Repeated$/^intersectzero$/^15$|^BenchmarkProductionBatch$/^Repeated$/^zero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^storezero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^slotzero$/^100$|^BenchmarkProductionBatch$/^Repeated$/^intersectzero$/^100$|^BenchmarkRedundantProductionMiss$/^activity$/^Width1$|^BenchmarkRedundantProductionMiss$/^activity$/^Width5$|^BenchmarkRedundantProductionMiss$/^activity$/^Width15$|^BenchmarkRedundantProductionMiss$/^activity$/^Width100$|^BenchmarkRedundantProductionMiss$/^slot$/^Width1$|^BenchmarkRedundantProductionMiss$/^slot$/^Width5$|^BenchmarkRedundantProductionMiss$/^slot$/^Width15$|^BenchmarkRedundantProductionMiss$/^slot$/^Width100$|^BenchmarkRedundantProductionMiss$/^mixed$/^Width1$|^BenchmarkRedundantProductionMiss$/^mixed$/^Width5$|^BenchmarkRedundantProductionMiss$/^mixed$/^Width15$|^BenchmarkRedundantProductionMiss$/^mixed$/^Width100$",
+        "-test.benchtime=100x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "search-candidate.txt",
+      "started": 1796679066.245276,
+      "seconds": 3.9382171630859375,
+      "loadavg_start": [
+        2.34326171875,
+        2.7578125,
+        2.72021484375
+      ],
+      "loadavg_end": [
+        2.34326171875,
+        2.7578125,
+        2.72021484375
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-miss-cause-20261208/nil-cache/baseline.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkProductionDumpBuildProbe$",
+        "-test.benchtime=1x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "build-baseline.txt",
+      "started": 1796679070.224592,
+      "seconds": 1.028536081314087,
+      "loadavg_start": [
+        2.34326171875,
+        2.7578125,
+        2.72021484375
+      ],
+      "loadavg_end": [
+        2.3154296875,
+        2.7451171875,
+        2.7158203125
+      ]
+    },
+    {
+      "command": [
+        "/private/tmp/ruleix-miss-cause-20261208/nil-cache/candidate.test",
+        "-test.run=^$",
+        "-test.bench=^BenchmarkProductionDumpBuildProbe$",
+        "-test.benchtime=1x",
+        "-test.cpu=1",
+        "-test.benchmem"
+      ],
+      "output": "build-candidate.txt",
+      "started": 1796679071.2957718,
+      "seconds": 1.0340242385864258,
+      "loadavg_start": [
+        2.3154296875,
+        2.7451171875,
+        2.7158203125
+      ],
+      "loadavg_end": [
+        2.3154296875,
+        2.7451171875,
+        2.7158203125
+      ]
+    }
+  ],
+  "max_ns": {
+    "BenchmarkProductionBatch/Fresh/mixed/100": 14468.0,
+    "BenchmarkProductionBatch/Fresh/tiny/100": 9308.0,
+    "BenchmarkProductionBatch/Fresh/medium/100": 14824.0,
+    "BenchmarkProductionBatch/Fresh/broad/100": 17390.0,
+    "BenchmarkProductionBatch/Fresh/zero/100": 1565.0,
+    "BenchmarkProductionBatch/Fresh/storezero/100": 1670.0,
+    "BenchmarkProductionBatch/Fresh/slotzero/100": 1581.0,
+    "BenchmarkProductionBatch/Fresh/intersectzero/100": 4502.0,
+    "BenchmarkProductionBatch/Repeated/mixed/1": 2244.0,
+    "BenchmarkProductionBatch/Repeated/mixed/5": 2722.0,
+    "BenchmarkProductionBatch/Repeated/mixed/15": 3774.0,
+    "BenchmarkProductionBatch/Repeated/mixed/100": 11903.0,
+    "BenchmarkProductionBatch/Repeated/tiny/1": 1735.0,
+    "BenchmarkProductionBatch/Repeated/tiny/5": 1586.0,
+    "BenchmarkProductionBatch/Repeated/tiny/15": 2173.0,
+    "BenchmarkProductionBatch/Repeated/tiny/100": 6997.0,
+    "BenchmarkProductionBatch/Repeated/medium/1": 1927.0,
+    "BenchmarkProductionBatch/Repeated/medium/5": 2506.0,
+    "BenchmarkProductionBatch/Repeated/medium/15": 3828.0,
+    "BenchmarkProductionBatch/Repeated/medium/100": 12315.0,
+    "BenchmarkProductionBatch/Repeated/broad/1": 2685.0,
+    "BenchmarkProductionBatch/Repeated/broad/5": 2650.0,
+    "BenchmarkProductionBatch/Repeated/broad/15": 3900.0,
+    "BenchmarkProductionBatch/Repeated/broad/100": 14770.0,
+    "BenchmarkProductionBatch/Repeated/zero/1": 389.2,
+    "BenchmarkProductionBatch/Repeated/zero/5": 369.6,
+    "BenchmarkProductionBatch/Repeated/zero/15": 477.9,
+    "BenchmarkProductionBatch/Repeated/zero/100": 1521.0,
+    "BenchmarkProductionBatch/Repeated/storezero/1": 507.9,
+    "BenchmarkProductionBatch/Repeated/storezero/5": 555.8,
+    "BenchmarkProductionBatch/Repeated/storezero/15": 923.3,
+    "BenchmarkProductionBatch/Repeated/storezero/100": 1620.0,
+    "BenchmarkProductionBatch/Repeated/slotzero/1": 549.6,
+    "BenchmarkProductionBatch/Repeated/slotzero/5": 552.9,
+    "BenchmarkProductionBatch/Repeated/slotzero/15": 834.6,
+    "BenchmarkProductionBatch/Repeated/slotzero/100": 1494.0,
+    "BenchmarkProductionBatch/Repeated/intersectzero/1": 2012.0,
+    "BenchmarkProductionBatch/Repeated/intersectzero/5": 951.7,
+    "BenchmarkProductionBatch/Repeated/intersectzero/15": 1307.0,
+    "BenchmarkProductionBatch/Repeated/intersectzero/100": 4333.0,
+    "BenchmarkRedundantProductionMiss/activity/Width1": 1653.0,
+    "BenchmarkRedundantProductionMiss/activity/Width5": 2271.0,
+    "BenchmarkRedundantProductionMiss/activity/Width15": 3134.0,
+    "BenchmarkRedundantProductionMiss/activity/Width100": 9928.0,
+    "BenchmarkRedundantProductionMiss/slot/Width1": 1771.0,
+    "BenchmarkRedundantProductionMiss/slot/Width5": 2890.0,
+    "BenchmarkRedundantProductionMiss/slot/Width15": 3521.0,
+    "BenchmarkRedundantProductionMiss/slot/Width100": 11005.0,
+    "BenchmarkRedundantProductionMiss/mixed/Width1": 1845.0,
+    "BenchmarkRedundantProductionMiss/mixed/Width5": 2578.0,
+    "BenchmarkRedundantProductionMiss/mixed/Width15": 3692.0,
+    "BenchmarkRedundantProductionMiss/mixed/Width100": 11392.0,
+    "BenchmarkProductionDumpBuildProbe": 155680083.0
+  }
+}

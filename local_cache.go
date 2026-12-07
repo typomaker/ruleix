@@ -100,6 +100,11 @@ type localCacheResetter interface {
 }
 
 func (c *localNodeCache) reset(pool *bitmapPool) {
+	// Early misses and Typed-only requests leave these caches uninitialized.
+	// Avoid copying and testing five empty interface values for every node.
+	if c.equality == nil && c.ordered == nil && c.compareBy == nil && c.between == nil && c.exclusion == nil {
+		return
+	}
 	for _, cached := range [...]any{c.equality, c.ordered, c.compareBy, c.between, c.exclusion} {
 		if resetter, ok := cached.(localCacheResetter); ok {
 			resetter.reset(pool)

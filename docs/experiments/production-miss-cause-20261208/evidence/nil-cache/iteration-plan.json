@@ -1,0 +1,69 @@
+{
+  "search": {
+    "10000": [
+      "BenchmarkProductionBatch/Fresh/mixed/100",
+      "BenchmarkProductionBatch/Fresh/tiny/100",
+      "BenchmarkProductionBatch/Fresh/medium/100",
+      "BenchmarkProductionBatch/Repeated/mixed/100",
+      "BenchmarkProductionBatch/Repeated/medium/100",
+      "BenchmarkProductionBatch/Repeated/broad/100",
+      "BenchmarkRedundantProductionMiss/activity/Width100",
+      "BenchmarkRedundantProductionMiss/slot/Width100",
+      "BenchmarkRedundantProductionMiss/mixed/Width100"
+    ],
+    "5000": [
+      "BenchmarkProductionBatch/Fresh/broad/100"
+    ],
+    "50000": [
+      "BenchmarkProductionBatch/Fresh/zero/100",
+      "BenchmarkProductionBatch/Fresh/storezero/100",
+      "BenchmarkProductionBatch/Fresh/slotzero/100",
+      "BenchmarkProductionBatch/Repeated/mixed/1",
+      "BenchmarkProductionBatch/Repeated/mixed/5",
+      "BenchmarkProductionBatch/Repeated/tiny/1",
+      "BenchmarkProductionBatch/Repeated/tiny/5",
+      "BenchmarkProductionBatch/Repeated/tiny/15",
+      "BenchmarkProductionBatch/Repeated/medium/1",
+      "BenchmarkProductionBatch/Repeated/medium/5",
+      "BenchmarkProductionBatch/Repeated/broad/1",
+      "BenchmarkProductionBatch/Repeated/broad/5",
+      "BenchmarkProductionBatch/Repeated/intersectzero/1",
+      "BenchmarkProductionBatch/Repeated/zero/100",
+      "BenchmarkProductionBatch/Repeated/storezero/100",
+      "BenchmarkRedundantProductionMiss/activity/Width1",
+      "BenchmarkRedundantProductionMiss/activity/Width5",
+      "BenchmarkRedundantProductionMiss/slot/Width1",
+      "BenchmarkRedundantProductionMiss/slot/Width5",
+      "BenchmarkRedundantProductionMiss/mixed/Width1",
+      "BenchmarkRedundantProductionMiss/mixed/Width5"
+    ],
+    "20000": [
+      "BenchmarkProductionBatch/Fresh/intersectzero/100",
+      "BenchmarkProductionBatch/Repeated/mixed/15",
+      "BenchmarkProductionBatch/Repeated/tiny/100",
+      "BenchmarkProductionBatch/Repeated/medium/15",
+      "BenchmarkProductionBatch/Repeated/broad/15",
+      "BenchmarkProductionBatch/Repeated/intersectzero/100",
+      "BenchmarkRedundantProductionMiss/activity/Width15",
+      "BenchmarkRedundantProductionMiss/slot/Width15",
+      "BenchmarkRedundantProductionMiss/mixed/Width15"
+    ],
+    "100000": [
+      "BenchmarkProductionBatch/Repeated/zero/1",
+      "BenchmarkProductionBatch/Repeated/zero/5",
+      "BenchmarkProductionBatch/Repeated/zero/15",
+      "BenchmarkProductionBatch/Repeated/storezero/1",
+      "BenchmarkProductionBatch/Repeated/storezero/5",
+      "BenchmarkProductionBatch/Repeated/storezero/15",
+      "BenchmarkProductionBatch/Repeated/slotzero/1",
+      "BenchmarkProductionBatch/Repeated/slotzero/5",
+      "BenchmarkProductionBatch/Repeated/slotzero/15",
+      "BenchmarkProductionBatch/Repeated/intersectzero/5",
+      "BenchmarkProductionBatch/Repeated/intersectzero/15",
+      "BenchmarkProductionBatch/Repeated/slotzero/100"
+    ]
+  },
+  "build": 3,
+  "retained": 12,
+  "rationale": "Search targets 150 ms, cap 100k; Build targets 750 ms, 3\u201312 builds; 12 live indexes amortize retained-heap noise. Both binaries use the same counts."
+}

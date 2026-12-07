@@ -1,0 +1,26 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-08 00:22:34 MSK
+Showing nodes accounting for 1450757, 99.85% of 1452936 total
+Dropped 37 nodes (cum <= 7264)
+      flat  flat%   sum%        cum   cum%
+    655369 45.11% 45.11%     655369 45.11%  github.com/typomaker/ruleix_test.mutateBatchAbsentKeys
+    262147 18.04% 63.15%     696348 47.93%  github.com/typomaker/ruleix_test.(*productionDumpRange).UnmarshalJSON
+    221197 15.22% 78.37%     221197 15.22%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+    213004 14.66% 93.03%     213004 14.66%  encoding/json/v2.makeString
+     95399  6.57% 99.60%     792657 54.56%  github.com/typomaker/ruleix_test.readProductionDump
+      3641  0.25% 99.85%     659010 45.36%  github.com/typomaker/ruleix_test.productionBatchCohort
+         0     0% 99.85%     697258 47.99%  encoding/json.(*Decoder).Decode
+         0     0% 99.85%     434201 29.88%  encoding/json.Unmarshal (inline)
+         0     0% 99.85%     221197 15.22%  encoding/json/internal/jsonwire.AppendUnquote
+         0     0% 99.85%     221197 15.22%  encoding/json/internal/jsonwire.UnquoteMayCopy
+         0     0% 99.85%     697258 47.99%  encoding/json/v2.Unmarshal
+         0     0% 99.85%     696348 47.93%  encoding/json/v2.makeMethodArshaler.func6
+         0     0% 99.85%     434201 29.88%  encoding/json/v2.makeStringArshaler.func2
+         0     0% 99.85%     697258 47.99%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 99.85%     697258 47.99%  encoding/json/v2.unmarshalDecode
+         0     0% 99.85%    1452928   100%  github.com/typomaker/ruleix_test.BenchmarkProductionMissClock
+         0     0% 99.85%     792657 54.56%  github.com/typomaker/ruleix_test.loadProductionDumpBenchmark
+         0     0% 99.85%     659988 45.42%  github.com/typomaker/ruleix_test.productionBatchRequests
+         0     0% 99.85%    1452928   100%  testing.(*B).run1.func1
+         0     0% 99.85%    1452929   100%  testing.(*B).runN

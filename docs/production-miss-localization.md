@@ -175,3 +175,5 @@ verification and commands are in the linked archive.
 | f6e355f4 -> split prototype, hits | Repeated/tiny/5 | 1428.5 | 1431.5 | +0.21% | 0.6753 |
 
 [Reproduction scripts, identities and raw evidence](experiments/production-miss-localization-20261207/README.md).
+
+The [2026-12-08 continuation](production-miss-cause.md) demonstrates cleanup placement sensitivity with two declared relocation controls and accepts an all-nil cache reset guard. The original measurements above remain historical; the continuation preserves adaptive production gains and independently checks the former mean/tail flags. Exact hardware-event attribution remains unmeasured.

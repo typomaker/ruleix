@@ -332,9 +332,11 @@ counterexamples efficiently.
 Later [early-miss localization](production-miss-localization.md) reproduces a
 zero/1 slowdown of 1.81–2.66% across the final commit and its immediate parent.
 The original acceptance matrix did not establish this short-miss boundary.
-The adaptive range path is not reached by that query; exact cause and a safe
-correction remain unresolved. The earlier acceptance numbers below are kept as
-historical measurements, not a current guarantee of regression-free Search.
+The [correction study](production-miss-cause.md) demonstrates sensitivity to
+placement of the existing cleanup code and removes unnecessary resets of
+uninitialized node caches. The adaptive range algorithm remains intact;
+independent parent/fix Fresh mixed improves 5.46%. Earlier acceptance numbers
+below remain historical measurements, not a universal regression-free guarantee.
 
 Accepted B source: `rows-runfunc`, exactly matching its
 [prepared production identity](experiments/adaptive-between/rows-runfunc/pair/prepared.json)

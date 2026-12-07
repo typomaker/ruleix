@@ -1,0 +1,23 @@
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkProductionBatch/Repeated/storezero/1: 398.9 -> 404.75 ns/op (+1.47%)
+BenchmarkProductionBatch/Repeated/storezero/1: 646 -> 771 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/zero/1: 308.9 -> 311.75 ns/op (+0.92%)
+BenchmarkProductionBatch/Repeated/zero/1: 333 -> 333.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/zero/1: 729 -> 542 p99.9-ns/request
+BenchmarkProductionMissClock/storezero/inner: 383.6 -> 387.35 ns/op (+0.98%)
+BenchmarkProductionMissClock/storezero/outer: 324.6 -> 331.1 ns/op (+2.00%)
+BenchmarkProductionMissClock/zero/inner: 298.45 -> 301.35 ns/op (+0.97%)
+BenchmarkProductionMissClock/zero/outer: 241.7 -> 245.8 ns/op (+1.70%)
+{"benchmark": "BenchmarkProductionMissClock/storezero/outer", "unit": "ns/op", "delta_percent": 2.00246457178066, "p_two_sided": 0.015151515151515152, "state": "slower", "samples_per_variant": [6, 6]}
+Checked 10 latency metrics; exploratory, without multiplicity adjustment.

@@ -1,0 +1,152 @@
+START parent-confirm.py
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkProductionBatch/Repeated/storezero/1: 397.85 -> 295.25 ns/op (-25.79%)
+BenchmarkProductionBatch/Repeated/storezero/1: 417 -> 333 p99-ns/request
+BenchmarkProductionBatch/Repeated/storezero/1: 542 -> 416.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/zero/1: 303.15 -> 196.15 ns/op (-35.30%)
+BenchmarkProductionBatch/Repeated/zero/1: 333 -> 208 p99-ns/request
+BenchmarkProductionBatch/Repeated/zero/1: 417 -> 270.5 p99.9-ns/request
+Checked 6 latency metrics; exploratory, without multiplicity adjustment.
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkProductionBatch/Fresh/broad/100: 17648 -> 16638.5 ns/op (-5.72%)
+BenchmarkProductionBatch/Fresh/broad/100: 25542 -> 23000 p99-ns/request
+BenchmarkProductionBatch/Fresh/broad/100: 55645.5 -> 54479 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/medium/100: 15311.5 -> 14310.5 ns/op (-6.54%)
+BenchmarkProductionBatch/Fresh/medium/100: 20333 -> 17896 p99-ns/request
+BenchmarkProductionBatch/Fresh/medium/100: 23062.5 -> 19437.5 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/mixed/100: 14295.5 -> 13515 ns/op (-5.46%)
+BenchmarkProductionBatch/Fresh/mixed/100: 25250 -> 22875 p99-ns/request
+BenchmarkProductionBatch/Fresh/mixed/100: 27958.5 -> 24937.5 p99.9-ns/request
+Checked 9 latency metrics; exploratory, without multiplicity adjustment.
+DONE parent-confirm.py
+START tail-confirm.py
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkProductionBatch/Repeated/broad/5: 2259.5 -> 2169.5 ns/op (-3.98%)
+BenchmarkProductionBatch/Repeated/broad/5: 2792 -> 2729 p99-ns/request
+BenchmarkProductionBatch/Repeated/broad/5: 3208.5 -> 3167 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/storezero/100: 1544.5 -> 1430.5 ns/op (-7.38%)
+BenchmarkProductionBatch/Repeated/storezero/100: 1625 -> 1500 p99-ns/request
+BenchmarkProductionBatch/Repeated/storezero/100: 1708.5 -> 1625 p99.9-ns/request
+Checked 6 latency metrics; exploratory, without multiplicity adjustment.
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkAuditProductionBoundary/identical/Width16: 3524.5 -> 3360.5 ns/op (-4.65%)
+BenchmarkAuditProductionBoundary/identical/Width16: 4583 -> 4312.5 p99-ns/request
+BenchmarkAuditProductionBoundary/identical/Width16: 4708 -> 4771 p99.9-ns/request
+BenchmarkRedundantProductionMiss/slot/Width5: 2187 -> 2081.5 ns/op (-4.82%)
+BenchmarkRedundantProductionMiss/slot/Width5: 3500 -> 3396 p99-ns/request
+BenchmarkRedundantProductionMiss/slot/Width5: 3729 -> 3687.5 p99.9-ns/request
+Checked 6 latency metrics; exploratory, without multiplicity adjustment.
+DONE bounded independent tail confirmation
+DONE tail-confirm.py
+START final-assembly.py
+{
+  "clock-pair/baseline": {
+    "github.com/typomaker/ruleix.(*bitmapPool).resetLocal": "0x10019eb50",
+    "github.com/typomaker/ruleix.(*localNodeCache).reset": "0x1001a1e40"
+  },
+  "clock-pair/candidate": {
+    "github.com/typomaker/ruleix.(*bitmapPool).resetLocal": "0x10019ecc0",
+    "github.com/typomaker/ruleix.(*localNodeCache).reset": "0x1001a1fb0",
+    "github.com/typomaker/ruleix.batchSharedBoundMask": "0x10019dbf0"
+  },
+  "move-shared/baseline": {
+    "github.com/typomaker/ruleix.(*bitmapPool).resetLocal": "0x10019ecc0",
+    "github.com/typomaker/ruleix.(*localNodeCache).reset": "0x1001a1fb0",
+    "github.com/typomaker/ruleix.batchSharedBoundMask": "0x10019dbf0"
+  },
+  "move-shared/candidate": {
+    "github.com/typomaker/ruleix.(*bitmapPool).resetLocal": "0x10019eb50",
+    "github.com/typomaker/ruleix.(*localNodeCache).reset": "0x1001a1e40",
+    "github.com/typomaker/ruleix.batchSharedBoundMask": "0x1001a3230"
+  },
+  "move-reset/baseline": {
+    "github.com/typomaker/ruleix.(*bitmapPool).resetLocal": "0x10019ecc0",
+    "github.com/typomaker/ruleix.(*localNodeCache).reset": "0x1001a1fb0",
+    "github.com/typomaker/ruleix.batchSharedBoundMask": "0x10019dbf0"
+  },
+  "move-reset/candidate": {
+    "github.com/typomaker/ruleix.(*bitmapPool).resetLocal": "0x10019ecc0",
+    "github.com/typomaker/ruleix.(*localNodeCache).reset": "0x1001a3270",
+    "github.com/typomaker/ruleix.batchSharedBoundMask": "0x10019dbf0"
+  },
+  "nil-cache/baseline": {
+    "github.com/typomaker/ruleix.(*bitmapPool).resetLocal": "0x10019ecc0",
+    "github.com/typomaker/ruleix.(*localNodeCache).reset": "0x1001a1fb0",
+    "github.com/typomaker/ruleix.batchSharedBoundMask": "0x10019dbf0"
+  },
+  "nil-cache/candidate": {
+    "github.com/typomaker/ruleix.(*bitmapPool).resetLocal": "0x10019ecc0",
+    "github.com/typomaker/ruleix.(*localNodeCache).reset": "0x1001a1fb0",
+    "github.com/typomaker/ruleix.batchSharedBoundMask": "0x10019dbf0"
+  },
+  "nil-working/baseline": {
+    "github.com/typomaker/ruleix.(*bitmapPool).resetLocal": "0x10019f5c0",
+    "github.com/typomaker/ruleix.(*localNodeCache).reset": "0x1001a28b0",
+    "github.com/typomaker/ruleix.batchSharedBoundMask": "0x10019dbf0"
+  },
+  "nil-working/candidate": {
+    "github.com/typomaker/ruleix.(*bitmapPool).resetLocal": "0x10019f5c0",
+    "github.com/typomaker/ruleix.(*localNodeCache).reset": "0x1001a28b0",
+    "github.com/typomaker/ruleix.batchSharedBoundMask": "0x10019dbf0"
+  }
+}
+DONE final-assembly.py
+START checks.py
+START test
+DONE test 0
+START vet
+DONE vet 0
+START lint
+DONE lint 3
+Traceback (most recent call last):
+  File "/private/tmp/ruleix-miss-cause-20261208/post-validation.py", line 6, in <module>
+    subprocess.run(['python3','-u','-B',str(R/script)],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '-u', '-B', '/private/tmp/ruleix-miss-cause-20261208/checks.py']' returned non-zero exit status 3.

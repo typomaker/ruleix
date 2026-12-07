@@ -267,3 +267,5 @@ remain outside this comparison. Previous build-memory results are unchanged.
 See [audit scripts and raw evidence](experiments/release-main-audit-20261207/README.md). No production source changes or optimization experiments were made.
 
 The [early-miss localization follow-up](production-miss-localization.md) independently reproduces zero/1 slowing across f6e355f4 versus its immediate parent. Exact placement-level attribution remains unresolved; a frame-splitting prototype does not remove it and is not adopted.
+
+The [2026-12-08 correction](production-miss-cause.md) skips redundant resets of uninitialized node caches. It is measured separately against frozen main, its parent and the current accepted checkpoint; the release/main numbers above remain unchanged historical inputs.
