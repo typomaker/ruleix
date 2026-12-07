@@ -1,0 +1,25 @@
+package ruleix_test
+
+import (
+	"encoding/json"
+	"testing"
+
+	"github.com/google/uuid"
+	"github.com/typomaker/ruleix"
+)
+
+func TestBuildHeapCensus(t *testing.T) {
+	rows, ids := loadProductionDumpBenchmarkTB(t)
+	builder := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema())
+	for _, mode := range []string{"cold", "rebuild"} {
+		index, err := builder.Build(ruleix.Zip(rows, ids))
+		if err != nil {
+			t.Fatal(err)
+		}
+		data, err := json.Marshal(index.AuditHeapCensus(builder))
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Log("BUILD_HEAP_CENSUS=" + mode + ":" + string(data))
+	}
+}

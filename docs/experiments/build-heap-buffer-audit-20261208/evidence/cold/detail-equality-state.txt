@@ -1,0 +1,66 @@
+Total: 11.10MB
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8,go.shape.[16]uint8]).newState in /private/tmp/ruleix-build-heap-audit-20261208/source/eq.go
+    1.03kB     1.50kB (flat, cum) 0.013% of Total
+         .          .    289:func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics) Rule[T] {
+         .          .    290:   id := ids.allocate()
+    1.03kB     1.03kB    291:   return &eqRule[T, V, K]{
+         .          .    292:       nodeID: id, get: r.get, codec: r.codec,
+         .          .    293:       encode: r.encode, coarsen: r.coarsen, less: r.less, firstGeneration: r.firstGeneration,
+         .       480B    294:       wildcard: roaring.New(),
+         .          .    295:       values:   newEqualityIndex[K](capacityHint(hints.node(id).equalityValues)),
+         .          .    296:   }
+         .          .    297:}
+         .          .    298:func (*eqRule[T, V, K]) validate(T) error { return nil }
+         .          .    299:func (r *eqRule[T, V, K]) insert(v T, id uint32) {
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).newState in /private/tmp/ruleix-build-heap-audit-20261208/source/eq.go
+      448B       608B (flat, cum) 0.0052% of Total
+         .          .    289:func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics) Rule[T] {
+         .          .    290:   id := ids.allocate()
+      448B       448B    291:   return &eqRule[T, V, K]{
+         .          .    292:       nodeID: id, get: r.get, codec: r.codec,
+         .          .    293:       encode: r.encode, coarsen: r.coarsen, less: r.less, firstGeneration: r.firstGeneration,
+         .       160B    294:       wildcard: roaring.New(),
+         .          .    295:       values:   newEqualityIndex[K](capacityHint(hints.node(id).equalityValues)),
+         .          .    296:   }
+         .          .    297:}
+         .          .    298:func (*eqRule[T, V, K]) validate(T) error { return nil }
+         .          .    299:func (r *eqRule[T, V, K]) insert(v T, id uint32) {
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.bool,go.shape.bool]).newState in /private/tmp/ruleix-build-heap-audit-20261208/source/eq.go
+      256B       416B (flat, cum) 0.0036% of Total
+         .          .    289:func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics) Rule[T] {
+         .          .    290:   id := ids.allocate()
+      256B       256B    291:   return &eqRule[T, V, K]{
+         .          .    292:       nodeID: id, get: r.get, codec: r.codec,
+         .          .    293:       encode: r.encode, coarsen: r.coarsen, less: r.less, firstGeneration: r.firstGeneration,
+         .       160B    294:       wildcard: roaring.New(),
+         .          .    295:       values:   newEqualityIndex[K](capacityHint(hints.node(id).equalityValues)),
+         .          .    296:   }
+         .          .    297:}
+         .          .    298:func (*eqRule[T, V, K]) validate(T) error { return nil }
+         .          .    299:func (r *eqRule[T, V, K]) insert(v T, id uint32) {
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.int,go.shape.int]).newState in /private/tmp/ruleix-build-heap-audit-20261208/source/eq.go
+      480B       720B (flat, cum) 0.0062% of Total
+         .          .    289:func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics) Rule[T] {
+         .          .    290:   id := ids.allocate()
+      480B       480B    291:   return &eqRule[T, V, K]{
+         .          .    292:       nodeID: id, get: r.get, codec: r.codec,
+         .          .    293:       encode: r.encode, coarsen: r.coarsen, less: r.less, firstGeneration: r.firstGeneration,
+         .       240B    294:       wildcard: roaring.New(),
+         .          .    295:       values:   newEqualityIndex[K](capacityHint(hints.node(id).equalityValues)),
+         .          .    296:   }
+         .          .    297:}
+         .          .    298:func (*eqRule[T, V, K]) validate(T) error { return nil }
+         .          .    299:func (r *eqRule[T, V, K]) insert(v T, id uint32) {
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.string,go.shape.string]).newState in /private/tmp/ruleix-build-heap-audit-20261208/source/eq.go
+    1.38kB        2kB (flat, cum) 0.018% of Total
+         .          .    289:func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics) Rule[T] {
+         .          .    290:   id := ids.allocate()
+    1.38kB     1.38kB    291:   return &eqRule[T, V, K]{
+         .          .    292:       nodeID: id, get: r.get, codec: r.codec,
+         .          .    293:       encode: r.encode, coarsen: r.coarsen, less: r.less, firstGeneration: r.firstGeneration,
+         .       640B    294:       wildcard: roaring.New(),
+         .          .    295:       values:   newEqualityIndex[K](capacityHint(hints.node(id).equalityValues)),
+         .          .    296:   }
+         .          .    297:}
+         .          .    298:func (*eqRule[T, V, K]) validate(T) error { return nil }
+         .          .    299:func (r *eqRule[T, V, K]) insert(v T, id uint32) {

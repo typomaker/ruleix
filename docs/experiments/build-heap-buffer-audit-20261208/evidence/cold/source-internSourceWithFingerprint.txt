@@ -1,0 +1,24 @@
+Total: 11.10MB
+ROUTINE ======================== github.com/typomaker/ruleix.(*bitmapInterner).internSourceWithFingerprint in /private/tmp/ruleix-build-heap-audit-20261208/source/bitmap_intern.go
+    9.10kB    41.61kB (flat, cum)  0.37% of Total
+         .          .     53:func (i *bitmapInterner) internSourceWithFingerprint(
+         .          .     54:   target **roaring.Bitmap,
+         .          .     55:   fingerprint bitmapFingerprint,
+         .          .     56:) physicalSourceID {
+         .          .     57:   bits := *target
+         .          .     58:   if i.singletonRefs != nil && fingerprint.cardinality == 1 {
+         .          .     59:       i.singletonRefs[bits.Minimum()]++
+         .          .     60:   }
+         .          .     61:   canonical := i.canonical[fingerprint]
+         .          .     62:   if canonical.bits == nil {
+         .          .     63:       if i.cloneNew {
+         .    32.51kB     64:           bits = bits.Clone()
+         .          .     65:           *target = bits
+         .          .     66:       }
+         .          .     67:       id := i.allocateSourceID()
+    9.10kB     9.10kB     68:       i.canonical[fingerprint] = internedBitmap{bits: bits, id: id, refs: 1}
+         .          .     69:       return id
+         .          .     70:   }
+         .          .     71:   if canonical.bits.Equals(bits) {
+         .          .     72:       canonical.refs++
+         .          .     73:       i.canonical[fingerprint] = canonical

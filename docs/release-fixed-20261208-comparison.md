@@ -236,3 +236,5 @@ Raw RSS exit observations of zero (14) are preserved; derived post-GC RSS uses t
 ## Evidence
 
 [Reproduction scripts, source identities and every sample](experiments/release-fixed-20261208/README.md). Production source, the private dump and unrelated user changes are not committed by this reporting task.
+
+The [Build heap ownership audit](build-heap-buffer-audit.md) attributes the corrected source allocation sites and ranks reservation fixes and buffer reuse candidates; it does not change the measured production code.

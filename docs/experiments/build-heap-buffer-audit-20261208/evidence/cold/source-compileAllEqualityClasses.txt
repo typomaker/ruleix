@@ -1,0 +1,53 @@
+Total: 11.10MB
+ROUTINE ======================== github.com/typomaker/ruleix.compileAllEqualityClasses[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }] in /private/tmp/ruleix-build-heap-audit-20261208/source/bitmap_intern.go
+  853.67kB   853.67kB (flat, cum)  7.51% of Total
+         .          .    132:func compileAllEqualityClasses[T any](rule Rule[T]) {
+         .          .    133:   if observed, ok := rule.(*inspectedRuntimeRule[T]); ok {
+         .          .    134:       compileAllEqualityClasses(observed.child)
+         .          .    135:       return
+         .          .    136:   }
+         .          .    137:   all, ok := rule.(*allRule[T])
+         .          .    138:   if !ok {
+         .          .    139:       return
+         .          .    140:   }
+         .          .    141:   all.compiledEqualityClasses = true
+         .          .    142:   for _, child := range all.children {
+         .          .    143:       compileAllEqualityClasses(child)
+         .          .    144:   }
+         .          .    145:   sourceCount := 0
+         .          .    146:   for _, child := range all.children {
+         .          .    147:       if compiler, ok := unwrapExecutionRule(child).(equalityClassCompiler); ok {
+         .          .    148:           sourceCount += compiler.equalitySourceCount()
+         .          .    149:       }
+         .          .    150:   }
+  853.30kB   853.30kB    151:   occurrences := make(map[equalitySourcePair]equalitySourceOccurrence, sourceCount)
+       16B        16B    152:   counter := equalitySourceOwnerCounter{occurrences: occurrences}
+         .          .    153:   for childIndex, child := range all.children {
+         .          .    154:       compiler, ok := unwrapExecutionRule(child).(equalityClassCompiler)
+         .          .    155:       if !ok {
+         .          .    156:           continue
+         .          .    157:       }
+         .          .    158:       counter.owner = childIndex + 1
+       64B        64B    159:       compiler.visitEqualitySources(counter.visit)
+         .          .    160:   }
+      144B       144B    161:   pairs := make([]equalitySourcePair, 0, len(occurrences))
+         .          .    162:   for pair, entry := range occurrences {
+         .          .    163:       if entry.owners >= 2 {
+         .          .    164:           pairs = append(pairs, pair)
+         .          .    165:       }
+         .          .    166:   }
+         .          .    167:   slices.SortFunc(pairs, func(a, b equalitySourcePair) int {
+         .          .    168:       if a.wildcard != b.wildcard {
+         .          .    169:           return cmp.Compare(a.wildcard, b.wildcard)
+         .          .    170:       }
+         .          .    171:       return cmp.Compare(a.posting, b.posting)
+         .          .    172:   })
+       48B        48B    173:   classes := make(map[equalitySourcePair]uint32, len(pairs))
+         .          .    174:   for _, pair := range pairs {
+         .          .    175:       all.equalityClassCount++
+      112B       112B    176:       classes[pair] = all.equalityClassCount
+         .          .    177:   }
+         .          .    178:   if len(classes) == 0 {
+         .          .    179:       return
+         .          .    180:   }
+         .          .    181:   for _, child := range all.children {
