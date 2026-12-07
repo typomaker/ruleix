@@ -1,0 +1,129 @@
+{
+  "label": "cold-1-candidate",
+  "variant": "candidate",
+  "scenario": "cold",
+  "command": [
+    "/private/tmp/ruleix-release-main-20261207/pair/candidate.test",
+    "-test.run=^TestLifecycleMemorySnapshot$",
+    "-test.v",
+    "-test.count=1"
+  ],
+  "seconds": 1.6171631813049316,
+  "measured": {
+    "scenario": "cold",
+    "rows": 96630,
+    "input_heap_bytes": 18046768,
+    "stage_start_heap_bytes": 18046952,
+    "observed_peak_heap_bytes": 28335336,
+    "peak_above_input_bytes": 10288568,
+    "end_before_gc_heap_bytes": 28335040,
+    "post_gc_heap_bytes": 20784000,
+    "retained_above_input_bytes": 2737232,
+    "post_gc_heap_sys_bytes": 66813952,
+    "post_gc_go_sys_bytes": 72063256,
+    "stage_allocated_bytes": 10288088,
+    "stage_allocations": 46524,
+    "gc_cycles_during_stage": 0,
+    "heap_samples": 7,
+    "heap_max_sampling_gap_ns": 30083875
+  },
+  "rss_peak_during_stage_bytes": 64438272,
+  "rss_after_gc_bytes": 64798720,
+  "rss_samples": [
+    {
+      "unix": 1796669313.3933928,
+      "stage": "active",
+      "rss_bytes": 64159744
+    },
+    {
+      "unix": 1796669313.404106,
+      "stage": "active",
+      "rss_bytes": 64307200
+    },
+    {
+      "unix": 1796669313.414672,
+      "stage": "active",
+      "rss_bytes": 64339968
+    },
+    {
+      "unix": 1796669313.4251132,
+      "stage": "active",
+      "rss_bytes": 64339968
+    },
+    {
+      "unix": 1796669313.435387,
+      "stage": "active",
+      "rss_bytes": 64372736
+    },
+    {
+      "unix": 1796669313.445745,
+      "stage": "active",
+      "rss_bytes": 64372736
+    },
+    {
+      "unix": 1796669313.4560761,
+      "stage": "active",
+      "rss_bytes": 64372736
+    },
+    {
+      "unix": 1796669313.466463,
+      "stage": "active",
+      "rss_bytes": 64389120
+    },
+    {
+      "unix": 1796669313.476855,
+      "stage": "active",
+      "rss_bytes": 64389120
+    },
+    {
+      "unix": 1796669313.485096,
+      "stage": "active",
+      "rss_bytes": 64389120
+    },
+    {
+      "unix": 1796669313.4949892,
+      "stage": "active",
+      "rss_bytes": 64405504
+    },
+    {
+      "unix": 1796669313.5052009,
+      "stage": "active",
+      "rss_bytes": 64405504
+    },
+    {
+      "unix": 1796669313.515465,
+      "stage": "active",
+      "rss_bytes": 64438272
+    },
+    {
+      "unix": 1796669313.5256991,
+      "stage": "active",
+      "rss_bytes": 64438272
+    },
+    {
+      "unix": 1796669313.5359519,
+      "stage": "active",
+      "rss_bytes": 64438272
+    },
+    {
+      "unix": 1796669313.5541902,
+      "stage": "retained",
+      "rss_bytes": 64798720
+    },
+    {
+      "unix": 1796669313.564416,
+      "stage": "retained",
+      "rss_bytes": 64798720
+    },
+    {
+      "unix": 1796669313.574634,
+      "stage": "retained",
+      "rss_bytes": 64798720
+    },
+    {
+      "unix": 1796669313.584901,
+      "stage": "retained",
+      "rss_bytes": 64798720
+    }
+  ]
+}

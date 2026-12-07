@@ -1,0 +1,15 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionBatch/Fresh/intersectzero/100           20000          4313 ns/op           100.0 conditions/request          0 output-capacity/offer          4584 p99-ns/request         9583 p99.9-ns/request      96630 rows/index        20000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/5                  20000          2741 ns/op             5.000 conditions/request            4.000 output-capacity/offer          4291 p99-ns/request         8209 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/15                 20000          3925 ns/op            15.00 conditions/request             4.000 output-capacity/offer          6709 p99-ns/request        10083 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/medium/15                20000          4083 ns/op            15.00 conditions/request             4.000 output-capacity/offer          5458 p99-ns/request        10208 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/broad/5                  20000          2816 ns/op             5.000 conditions/request            3.000 output-capacity/offer          3500 p99-ns/request         4167 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/broad/15                 20000          4433 ns/op            15.00 conditions/request             3.000 output-capacity/offer          6125 p99-ns/request        12083 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/intersectzero/100        20000          4295 ns/op           100.0 conditions/request          0 output-capacity/offer          4416 p99-ns/request         9500 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/activity/Width15          20000          3036 ns/op            15.00 conditions/request             0 output-capacity/offer          4583 p99-ns/request         4667 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/slot/Width15              20000          3492 ns/op            15.00 conditions/request             0 output-capacity/offer          5417 p99-ns/request         5583 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/mixed/Width15             20000          3816 ns/op            15.00 conditions/request             3.000 output-capacity/offer          6500 p99-ns/request         6792 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+PASS

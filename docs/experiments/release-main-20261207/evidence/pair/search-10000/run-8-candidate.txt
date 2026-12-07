@@ -1,0 +1,12 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionBatch/Fresh/tiny/100            10000          9022 ns/op           100.0 conditions/request          1.000 output-capacity/offer         12000 p99-ns/request        16167 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/100        10000         11239 ns/op           100.0 conditions/request          4.000 output-capacity/offer         19791 p99-ns/request        21875 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/tiny/100         10000          6703 ns/op           100.0 conditions/request          1.000 output-capacity/offer         11834 p99-ns/request        13250 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/medium/100               10000         11793 ns/op           100.0 conditions/request          4.000 output-capacity/offer         17083 p99-ns/request        18958 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/activity/Width100         10000          9882 ns/op           100.0 conditions/request          0 output-capacity/offer         16958 p99-ns/request        22083 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/slot/Width100             10000         10659 ns/op           100.0 conditions/request          0 output-capacity/offer         19000 p99-ns/request        24167 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/mixed/Width100            10000         11134 ns/op           100.0 conditions/request          3.000 output-capacity/offer         19708 p99-ns/request        22917 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+PASS
