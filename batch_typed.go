@@ -119,7 +119,7 @@ func (r *smallBetweenRule[T, V]) applyBatchMasks(
 			uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(pairs)+unsafe.Sizeof(keys)+
 				unsafe.Sizeof(results)+unsafe.Sizeof(previous)))
 	}
-	var key uint32
+	var previousResult uint64
 	count := 0
 	for i, row := range rows {
 		if masks[i] == 0 {
@@ -131,25 +131,26 @@ func (r *smallBetweenRule[T, V]) applyBatchMasks(
 			(!hasFrom || r.from.compare(from, previous.from) == 0) &&
 			(!hasUntil || r.from.compare(until, previous.until) == 0)
 		if !same {
-			key = r.batchBoundaryKey(from, until, hasFrom, hasUntil)
+			key := r.batchBoundaryKey(from, until, hasFrom, hasUntil)
 			previous = betweenLocalQueryKey[V]{from: from, until: until, hasFrom: hasFrom, hasUntil: hasUntil}
-		}
-		class := count - 1
-		for ; class >= 0; class-- {
-			if keys[class] == key {
-				break
+			class := count - 1
+			for ; class >= 0; class-- {
+				if keys[class] == key {
+					break
+				}
 			}
-		}
-		if class < 0 {
-			class = count
-			count++
-			keys[class] = key
-			results[class] = batchBoundMask(pairs[:len(ids)], key, fromWild, untilWild)
-			if work != nil {
-				work.maskEvaluations++
+			if class < 0 {
+				class = count
+				count++
+				keys[class] = key
+				results[class] = batchBoundMask(pairs[:len(ids)], key, fromWild, untilWild)
+				if work != nil {
+					work.maskEvaluations++
+				}
 			}
+			previousResult = results[class]
 		}
-		masks[i] &= results[class]
+		masks[i] &= previousResult
 	}
 }
 

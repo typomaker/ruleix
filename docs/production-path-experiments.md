@@ -155,3 +155,70 @@ No Index or recycled-context fields are added.
 
 Full original-dump tests/examples, vet, lint and meaningful race checks pass.
 Changed executable lines covered: 33/33 (100.0%).
+
+## Candidate 4: previous Between class result
+
+Parent: accepted candidate 1, `173fb637`.
+The legacy wide kernel already compares current and previous raw endpoints.
+When equal, it now reuses the previous complete result mask directly, rather
+than searching class keys again. A changed raw query still resolves its boundary
+class, including returning to an older class. The persistent boundary-key scalar
+is replaced by a result mask; no query state is retained outside this call.
+
+The `between-previous` six-pair 10000-call screen improves the older-class repeat
+control 9.00% (4542 -> 4133 ns/request). Unique classes, equal-boundary but distinct
+raw queries, empty results and full-width controls have no slower flags. Fresh
+production mixed is -0.59%, unresolved; this is not yet a production speedup.
+The final common controls add a 256-byte-key legacy-wide fixture. Independent
+scalars check output prefixes and bool. A direct kernel test covers sparse
+original slots, unknown IDs, wildcard bit 63, skipped zero masks, missing bounds,
+and returning to prior classes with different incoming masks.
+
+Untimed diagnostics on both frozen sources instrument only the class-key loop.
+The ordinary repeat and empty controls reduce class comparisons 99 -> 0;
+returning to an older class reduces 1464 -> 136. Distinct raw queries remain
+1275 -> 1275, different raws in one class 99 -> 99, and alternating mixed
+queries 148 -> 148. Endpoint reads stay 200 and result-mask evaluations are
+unchanged (1/16/50/1/1/2 by control). The diagnostic source, instrumentation
+recipe and scalar assertions are archived separately from timed binaries.
+
+### Accepted candidate 4
+
+Accepted source: `between-final`, exact parent `173fb637`.
+The [prepared identities](experiments/production-path/between-final/pair/prepared.json)
+and [lossless patch](experiments/production-path/between-final/pair/source.patch.json)
+record the measured source. The same complete mask can be reused with different
+incoming masks; cache the class result, never the filtered current-row mask.
+
+Six 10000-call full-matrix pairs cover 590 latency metrics. Three exploratory
+flags (boundary-equal/16, Local missing-anchor/5 and missing-equality/1) are
+individually included in six 100000-call confirmations. The first confirmation additionally flags the production empty-intersection
+mean (+1.63%) and p99 (+4.64%). One independent reproduction uses the same
+binaries, complete pattern and 100000 calls, followed by a combined analysis
+of all twelve samples per version. No slower combined confirmation flag remains. A changed raw value retains global boundary-class reuse, including
+large keys and nonmatching queries; unchanged values avoid the class scan.
+
+| Workload | Full matrix | Combined confirmation |
+| --- | --- | --- |
+| Return to earlier integer class | 4538.5 -> 4153 ns/op (-8.49%) | 4457 -> 4117.5 ns/op (-7.62%) |
+| Distinct integer queries | 8759 -> 8665.5 ns/op (-1.07%) | 8546.5 -> 8623 ns/op (+0.90%) |
+| Empty integer result | 3125 -> 3130 ns/op (+0.16%) | 3073.5 -> 3107.5 ns/op (+1.11%) |
+| Return to earlier 256-byte-key class | 16098 -> 15757 ns/op (-2.12%) | 15811 -> 15612.5 ns/op (-1.26%) |
+| Distinct 256-byte-key queries | 39421 -> 38646.5 ns/op (-1.96%) | 38122 -> 37856 ns/op (-0.70%) |
+| Empty 256-byte-key result | 13106.5 -> 12706.5 ns/op (-3.05%) | 12719.5 -> 12651.5 ns/op (-0.53%) |
+| Production mixed/100 | 13755.5 -> 13787 ns/op (+0.23%) | 13849.5 -> 13874.5 ns/op (+0.18%) |
+| Production empty intersection/100 | 3038 -> 3049 ns/op (+0.36%) | 2974.5 -> 3020.5 ns/op (+1.55%) |
+
+These are paired stress controls; unresolved changes do not establish equal
+latency or a general production acceleration. Full raw results and p-values
+include the initial flags and every selected no-match control.
+
+Cold Build: 1.5717e+08 -> 1.56668e+08 ns/op (-0.32%).
+Repeated Build: 1.50574e+08 -> 1.49716e+08 ns/op (-0.57%).
+Retained heap: 2.57876e+06 -> 2.5797e+06 retained-B/index (+0.04%).
+
+Retained heap remains about 2.58 MB/index (initial median +939 bytes,
+p=0.310, unresolved). No Index, pool or query-lifetime fields are added.
+Warm Typed allocations remain zero; no allocation growth is established.
+Original-dump tests/examples, vet, lint and meaningful race checks pass.
+Changed executable lines covered: 15/15 (100.0%).

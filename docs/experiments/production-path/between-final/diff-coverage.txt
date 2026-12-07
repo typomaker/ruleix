@@ -1,0 +1,16 @@
+Changed executable lines covered: 15/15 (100.0%)
+batch_typed.go:122 covered var previousResult uint64
+batch_typed.go:134 covered key := r.batchBoundaryKey(from, until, hasFrom, hasUntil)
+batch_typed.go:136 covered class := count - 1
+batch_typed.go:137 covered for ; class >= 0; class-- {
+batch_typed.go:138 covered if keys[class] == key {
+batch_typed.go:139 covered break
+batch_typed.go:142 covered if class < 0 {
+batch_typed.go:143 covered class = count
+batch_typed.go:144 covered count++
+batch_typed.go:145 covered keys[class] = key
+batch_typed.go:146 covered results[class] = batchBoundMask(pairs[:len(ids)], key, fromWild, untilWild)
+batch_typed.go:147 covered if work != nil {
+batch_typed.go:148 covered work.maskEvaluations++
+batch_typed.go:151 covered previousResult = results[class]
+batch_typed.go:153 covered masks[i] &= previousResult

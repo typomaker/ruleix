@@ -2,6 +2,10 @@ import fcntl,os,subprocess,sys,json,time
 from pathlib import Path
 r=Path('/private/tmp/ruleix-production-path')/sys.argv[1]
 env=dict(os.environ,RULEIX_PRODUCTION_DUMP=str(Path('.codex/data/production-dump.json').resolve()))
+confirmation=r/'pair/confirm-combined/run-latency-significance.json'
+if not confirmation.exists():confirmation=r/'pair/confirm/run-latency-significance.json'
+if confirmation.exists() and any(x['state']=='slower' for x in json.loads(confirmation.read_text())):
+ raise SystemExit('Latency confirmation still flags a slowdown; profile/correct it before final code checks.')
 with open('/private/tmp/ruleix-benchmark.lock','a') as lock:
  fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
  commands=[]

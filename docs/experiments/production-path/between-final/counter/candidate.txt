@@ -1,0 +1,10 @@
+=== RUN   TestRedundantBetweenCounter
+    counter_test.go:16: repeat endpoint_reads=200 class_comparisons=0 mask_evaluations=1
+    counter_test.go:16: oldclass-repeat endpoint_reads=200 class_comparisons=136 mask_evaluations=16
+    counter_test.go:16: distinct endpoint_reads=200 class_comparisons=1275 mask_evaluations=50
+    counter_test.go:16: same-boundary endpoint_reads=200 class_comparisons=99 mask_evaluations=1
+    counter_test.go:16: empty endpoint_reads=200 class_comparisons=0 mask_evaluations=1
+    counter_test.go:16: mixed endpoint_reads=200 class_comparisons=148 mask_evaluations=2
+--- PASS: TestRedundantBetweenCounter (0.00s)
+PASS
+ok      github.com/typomaker/ruleix 0.429s

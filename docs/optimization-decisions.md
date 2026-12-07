@@ -345,3 +345,8 @@ See [contracts, source identities and paired controls](adaptive-between.md).
 
 Accept a bounded initial Eq run cache in a free helper. Preserve the existing loop for short or initially differing runs, consume mismatches once and retain complete posting masks. Negative large-key variants, route proofs, no-match controls and all corrections are archived. Changed production coverage meets the 90% gate.
 See [evidence and controls](production-path-experiments.md).
+
+## Production path candidate 4 (2026-12-07)
+
+Accept direct reuse of the previous complete Between source mask for equal captured endpoints. Preserve class-key lookup for different raws. Untimed class comparisons fall 1464 -> 136 in the returning-class control, with unchanged getter and mask-evaluation budgets. Initial mean flags receive longer paired confirmation; all required checks pass.
+See [evidence and controls](production-path-experiments.md).
