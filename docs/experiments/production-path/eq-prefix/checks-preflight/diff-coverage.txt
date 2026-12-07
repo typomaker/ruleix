@@ -1,0 +1,34 @@
+Changed executable lines covered: 33/33 (100.0%)
+batch_equality_prefix.go:10 covered var previous V
+batch_equality_prefix.go:11 covered var previousPresent bool
+batch_equality_prefix.go:12 covered ready := false
+batch_equality_prefix.go:13 covered for i, row := range rows {
+batch_equality_prefix.go:14 covered if masks[i] == 0 {
+batch_equality_prefix.go:15 covered continue
+batch_equality_prefix.go:17 covered value, present := r.get(values[row])
+batch_equality_prefix.go:18 covered if ready && present == previousPresent && (!present || value == previous) {
+batch_equality_prefix.go:19 covered masks[i] &= results[0]
+batch_equality_prefix.go:20 covered continue
+batch_equality_prefix.go:22 covered var posting *equalitySet
+batch_equality_prefix.go:23 covered if present {
+batch_equality_prefix.go:24 covered posting = r.values.get(r.equalityKey(value))
+batch_equality_prefix.go:26 covered class := 0
+batch_equality_prefix.go:27 covered if ready && posting != postings[0] {
+batch_equality_prefix.go:28 covered class = 1
+batch_equality_prefix.go:30 covered if !ready || class == 1 {
+batch_equality_prefix.go:31 covered postings[class] = posting
+batch_equality_prefix.go:32 covered results[class] = batchEqualityMask(posting, ids, wildcard)
+batch_equality_prefix.go:33 covered if work != nil {
+batch_equality_prefix.go:34 covered work.maskEvaluations++
+batch_equality_prefix.go:37 covered masks[i] &= results[class]
+batch_equality_prefix.go:38 covered if ready {
+batch_equality_prefix.go:39 covered return i + 1, class + 1
+batch_equality_prefix.go:41 covered previous, previousPresent, ready = value, present, true
+batch_equality_prefix.go:43 covered if ready {
+batch_equality_prefix.go:44 covered return len(rows), 1
+batch_equality_prefix.go:46 covered return len(rows), 0
+batch_typed.go:61 covered start := 0
+batch_typed.go:62 covered if len(rows) >= 8 {
+batch_typed.go:63 covered start, count = r.applyEqualityPrefix(values, rows, ids, masks, wildcard, postings[:], results[:], work)
+batch_typed.go:65 covered for i := start; i < len(rows); i++ {
+batch_typed.go:66 covered row := rows[i]

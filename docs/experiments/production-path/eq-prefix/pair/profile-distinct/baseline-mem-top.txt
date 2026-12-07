@@ -1,0 +1,18 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-07 03:11:17 MSK
+Showing nodes accounting for 1837, 99.73% of 1842 total
+Dropped 19 nodes (cum <= 9)
+      flat  flat%   sum%        cum   cum%
+      1820 98.81% 98.81%       1820 98.81%  github.com/typomaker/ruleix.(*bitmapInterner).internSourceWithFingerprint
+        17  0.92% 99.73%       1837 99.73%  github.com/typomaker/ruleix_test.redundantEqFixture[go.shape.[32]uint64]
+         0     0% 99.73%       1820 98.81%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).Build
+         0     0% 99.73%       1820 98.81%  github.com/typomaker/ruleix.(*bitmapInterner).internSource
+         0     0% 99.73%       1820 98.81%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key [32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int,go.shape.int]).internBitmaps
+         0     0% 99.73%       1820 98.81%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]
+         0     0% 99.73%       1820 98.81%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]
+         0     0% 99.73%       1820 98.81%  github.com/typomaker/ruleix.internRuleWith[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool }]
+         0     0% 99.73%       1837 99.73%  github.com/typomaker/ruleix_test.BenchmarkRedundantEq.func3
+         0     0% 99.73%       1837 99.73%  github.com/typomaker/ruleix_test.benchmarkRedundantEq[go.shape.[32]uint64]
+         0     0% 99.73%       1837 99.73%  testing.(*B).run1.func1
+         0     0% 99.73%       1837 99.73%  testing.(*B).runN

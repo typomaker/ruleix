@@ -1,0 +1,16 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionBatch/Fresh/mixed/100          100000         13904 ns/op           100.0 conditions/request          4.000 output-capacity/offer         23583 p99-ns/request        28958 p99.9-ns/request      96630 rows/index       100000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/intersectzero/100              100000          4182 ns/op           100.0 conditions/request          0 output-capacity/offer          4458 p99-ns/request         6500 p99.9-ns/request      96630 rows/index       100000 unique-requests         0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/distinct                           100000         17461 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/alternating                        100000          8340 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/absent                            100000           966.9 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width5/first                  100000           745.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/later                100000         18479 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/mixed/Width5                 100000          2193 ns/op             5.000 conditions/request            3.000 output-capacity/offer          3541 p99-ns/request         3708 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source8/Width100/intersection             100000          1595 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source64/Width100/intersection            100000          2792 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source64/Width100/later                   100000          6628 ns/op           0 B/op          0 allocs/op
+PASS

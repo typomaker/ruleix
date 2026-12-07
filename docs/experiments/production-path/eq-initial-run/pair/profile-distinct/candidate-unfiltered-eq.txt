@@ -1,0 +1,66 @@
+Total: 3.57s
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key [32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.[32]uint64,go.shape.[32]uint64]).applyBatchMasks in /private/tmp/ruleix-production-path/eq-initial-run/pair/candidate-src/batch_typed.go
+     530ms      3.26s (flat, cum) 91.32% of Total
+         .          .     45:func (r *eqRule[T, V, K]) applyBatchMasks(
+         .          .     46:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .     47:) {
+      40ms       40ms     48:   var postings [batchWidth]*equalitySet
+         .          .     49:   var results [batchWidth]uint64
+         .          .     50:   if work != nil {
+         .          .     51:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     52:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(postings)+unsafe.Sizeof(results)))
+         .          .     53:   }
+         .          .     54:   count := 0
+         .          .     55:   var previous V
+         .          .     56:   var previousPresent bool
+         .          .     57:   var posting *equalitySet
+         .          .     58:   // Admit one initial equal-value run; stop paying raw-value comparisons
+         .          .     59:   // permanently after its first mismatch. Distinct groups keep ordinary lookup.
+         .          .     60:   state := uint8(0)
+         .          .     61:   var wildcard uint64
+         .          .     62:   for slot, id := range ids {
+      10ms       10ms     63:       if r.wildcard.Contains(id) {
+         .          .     64:           wildcard |= uint64(1) << slot
+         .          .     65:       }
+         .          .     66:   }
+      30ms       30ms     67:   for i, row := range rows {
+         .          .     68:       if masks[i] == 0 {
+         .          .     69:           continue
+         .          .     70:       }
+     270ms      330ms     71:       value, present := r.get(values[row])
+         .          .     72:       reuse := false
+      10ms       10ms     73:       if state == 0 {
+         .          .     74:           previous, previousPresent, state = value, present, 1
+      10ms       10ms     75:       } else if state == 1 {
+         .          .     76:           reuse = present == previousPresent && (!present || value == previous)
+         .          .     77:           if !reuse {
+         .          .     78:               state = 2
+         .          .     79:           }
+         .          .     80:       }
+      10ms       10ms     81:       if !reuse {
+         .          .     82:           posting = nil
+      10ms       10ms     83:           if present {
+      40ms      520ms     84:               posting = r.values.get(r.equalityKey(value))
+         .          .     85:           }
+         .          .     86:       }
+         .          .     87:       class := count - 1
+         .          .     88:       for ; class >= 0; class-- {
+      50ms       50ms     89:           if postings[class] == posting {
+         .          .     90:               break
+         .          .     91:           }
+         .          .     92:       }
+         .          .     93:       if class < 0 {
+         .          .     94:           class = count
+         .          .     95:           count++
+         .          .     96:           postings[class] = posting
+      10ms      2.20s     97:           results[class] = batchEqualityMask(posting, ids, wildcard)
+      10ms       10ms     98:           if work != nil {
+         .          .     99:               work.maskEvaluations++
+         .          .    100:           }
+         .          .    101:       }
+      30ms       30ms    102:       masks[i] &= results[class]
+         .          .    103:   }
+         .          .    104:}
+         .          .    105:
+         .          .    106:// A compiled Between dictionary turns arbitrary comparator values into exact
+         .          .    107:// boundary positions. Position pairs are compact, collision-free result keys;

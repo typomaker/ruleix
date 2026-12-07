@@ -1,0 +1,25 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionBatch/Fresh/mixed/100               10000         13925 ns/op           100.0 conditions/request          4.000 output-capacity/offer         23541 p99-ns/request        26583 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/intersectzero/100       10000          4296 ns/op           100.0 conditions/request          0 output-capacity/offer          4666 p99-ns/request         9583 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/repeat                        10000          2167 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/repeat                     10000          3350 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/repeat                      10000          8091 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/distinct                      10000         12318 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/distinct                   10000         13394 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/distinct                    10000         17588 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/alternating                   10000          2496 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/alternating                10000          3670 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/alternating                 10000          8327 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/missing                       10000           424.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/missing                    10000          1014 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/missing                     10000          3955 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/mixed                         10000          4365 ns/op        1096 B/op         21 allocs/op
+BenchmarkRedundantEq/String/mixed                      10000          6015 ns/op        1104 B/op         21 allocs/op
+BenchmarkRedundantEq/Large/mixed                       10000         15128 ns/op        1368 B/op         21 allocs/op
+BenchmarkRedundantEq/Int/absent                        10000           416.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/absent                     10000           959.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/absent                      10000          3902 ns/op           0 B/op          0 allocs/op
+PASS

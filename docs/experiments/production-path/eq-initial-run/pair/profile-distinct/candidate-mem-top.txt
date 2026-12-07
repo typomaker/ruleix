@@ -1,0 +1,30 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-07 03:10:59 MSK
+Showing nodes accounting for 4369, 99.84% of 4376 total
+Dropped 12 nodes (cum <= 21)
+      flat  flat%   sum%        cum   cum%
+      4096 93.60% 93.60%       4096 93.60%  github.com/typomaker/ruleix.(*equalitySet).add
+       128  2.93% 96.53%        128  2.93%  github.com/typomaker/ruleix.init.func1
+        76  1.74% 98.26%         76  1.74%  runtime/pprof.(*protobuf).string (inline)
+        67  1.53% 99.79%       4163 95.13%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int].func1
+         2 0.046% 99.84%       4165 95.18%  github.com/typomaker/ruleix_test.redundantEqFixture[go.shape.[32]uint64]
+         0     0% 99.84%       4163 95.13%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).Build
+         0     0% 99.84%        128  2.93%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).Search (inline)
+         0     0% 99.84%        128  2.93%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).searchBatch
+         0     0% 99.84%        128  2.93%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).searchBatchChunk
+         0     0% 99.84%       4096 93.60%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key [32]uint64; github.com/typomaker/ruleix_test.present bool }]).insert
+         0     0% 99.84%       4096 93.60%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key [32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.[32]uint64,go.shape.[32]uint64]).insert
+         0     0% 99.84%       4096 93.60%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[32]uint64]).add
+         0     0% 99.84%       4163 95.13%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int].func1
+         0     0% 99.84%       4163 95.13%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]
+         0     0% 99.84%       4163 95.13%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]
+         0     0% 99.84%       4293 98.10%  github.com/typomaker/ruleix_test.BenchmarkRedundantEq.func3
+         0     0% 99.84%       4293 98.10%  github.com/typomaker/ruleix_test.benchmarkRedundantEq[go.shape.[32]uint64]
+         0     0% 99.84%         78  1.78%  runtime/pprof.(*profileBuilder).build
+         0     0% 99.84%         76  1.74%  runtime/pprof.(*protobuf).strings
+         0     0% 99.84%         78  1.78%  runtime/pprof.profileWriter
+         0     0% 99.84%        128  2.93%  sync.(*Pool).Get
+         0     0% 99.84%         27  0.62%  testing.(*B).launch
+         0     0% 99.84%       4266 97.49%  testing.(*B).run1.func1
+         0     0% 99.84%       4293 98.10%  testing.(*B).runN

@@ -340,3 +340,8 @@ See [contracts, source identities and paired controls](adaptive-between.md).
 
 Accept sparse two-ID singleton checks with one-read typed lookahead and complete shared masks for repeated values. Preserve wide boundary-class reuse: larger thresholds and the partial-known cache have measured comparator-work regressions. Use one routing word and the bounded union proof; do not classify all rows in another pass. Final full/cumulative controls have no reproduced search regressions, and changed executable-line coverage is 98.6%.
 See [contracts, source identities and paired controls](adaptive-between.md).
+
+## Production path candidate 1 (2026-12-07)
+
+Accept a bounded initial Eq run cache in a free helper. Preserve the existing loop for short or initially differing runs, consume mismatches once and retain complete posting masks. Negative large-key variants, route proofs, no-match controls and all corrections are archived. Changed production coverage meets the 90% gate.
+See [evidence and controls](production-path-experiments.md).

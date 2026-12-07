@@ -1,0 +1,157 @@
+# Production path redundant-work experiments
+
+Status: active. Approved scope, controls and acceptance gates are in
+[the experiment plan](production-path-experiment-plan.md).
+
+Original main: `f6e355f4427d22470cfe5f19795c2fda8767be2b`.
+Original dump: 96,630 rows, 1,447 IDs;
+SHA256 `ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472`.
+Environment: Apple M1 Max, Go 1.27.3 darwin/arm64, timed P1/GOGC100.
+All Go-heavy execution uses the shared benchmark lock. Timed entry is public
+Index.Search with common fixtures, generated inputs outside Search timing.
+Measurements below are intermediate investigations, not accepted optimizations.
+
+## Candidate 1: equality posting reuse
+
+`eq-adjacent` caches each previous raw optional value. Six interleaved pairs,
+10,000 calls/case, show repeated integer/string/256-byte keys improving
+22.15%/35.28%/25.78%, but alternating string/large keys regressing
+17.70%/24.36% and distinct large keys 11.49%. This variant is not accepted.
+The paired CPU profiles attribute material work to raw memory equality,
+getOptional and copying the previous large key on each change. The generic
+profile runner's search-label filter has no samples for these synthetic tests;
+unfiltered CPU top and line views are the relevant evidence.
+
+`eq-initial-run` stops raw comparisons permanently after the first mismatch and
+stores the previous raw value only once. The same six-pair screen reduces the
+large-distinct slowdown to 1.46%, still flagged, and large-alternating to 4.27%
+(unresolved). Repeated large keys improve 37.83%. The source still adds a large
+query value and admission state to the ordinary hot loop. Investigate isolating
+the prefix in a helper before deciding whether this design can be accepted.
+
+The first production mixed screen is +6.01%, unresolved; the initial-run screen
+is -1.68%, unresolved. No production mixed improvement is established yet.
+The empty-intersection cohort improves 25.12%/30.99% in these two screens, but
+this alone does not satisfy the separate no-match and full-matrix gates.
+
+## Shared additional controls
+
+`redundant_eq_benchmark_test.go` compares integer, long-prefix string and
+256-byte array keys with repeat/distinct/alternating/missing/mixed/absent modes.
+Its scalar tests check public results, destination prefixes and bool.
+
+`redundant_miss_benchmark_test.go` covers source sizes 2/8/64/80 and widths
+1/5/15/100: absent anchor, absent non-anchor equality, disjoint equality
+intersection, first/later range, missing lower endpoint, exclusion of final
+matches, mixed hit/miss and hit controls. Scalar checks cover each combination.
+Source 80 supplies fallback coverage; original production cohorts retain actual
+production-data behavior. These are supplemental synthetic controls.
+
+`redundant_production_miss_test.go` retains the full original production index
+and mutates only query Activity or SlotTime to the Unix epoch. Independent
+original-row scans must prove no matches. A third control mixes unchanged
+queries with SlotTime misses. All widths use the existing public production
+mean/tail harness; the Repeated bank is explicit, rather than claiming unique
+short requests. Existing Fresh/100 and repeated-width cohorts stay separate.
+
+### Prefix helper checkpoint
+
+`eq-prefix` isolates raw-value capture and one initial run in a separate helper.
+Groups shorter than eight rows keep the established class loop. The helper
+consumes the first mismatching row once, seeds its posting/class result, then
+returns to the legacy loop; getters are not replayed. A later repeat does not
+restart admission. This avoids keeping large previous values in the ordinary
+loop and bounds extra raw comparisons for initially distinct groups.
+
+Six 10,000-call screen pairs remove the initial flagged large-key regressions:
+large alternating +0.68% and distinct +0.07%, unresolved; repeat -35.49%.
+The full matrix gives Fresh mixed 14059.5 -> 13922.5 ns (-0.97%, unresolved),
+empty intersection 4292.5 -> 3012 ns (-29.83%). Two no-match means are flagged:
+source64/width100/later +2.84% and source64/width5/first +4.39%. These remain
+under longer confirmation; the candidate is not yet accepted.
+
+Full original-dump tests/examples and vet pass; changed executable coverage is
+33/33 (100%). Initial lint found only fixture layout and scalar-test complexity;
+these are being corrected without changing the measured production snapshot.
+The supplemental non-anchor miss control keeps the first equality keys present
+while failing its range, then uses missing secondary keys on later queries.
+This ensures the first-query anchor choice does not bypass the intended typed
+non-anchor rejection path. Entire result batches must remain empty.
+
+The 100,000-call confirmation keeps mixed neutral (-0.16%), empty intersection
+-30.20%, large distinct -0.37% and alternating +0.65% unresolved. The late miss
+remains +1.55% (flagged); short first miss becomes +1.14%, unresolved. Paired
+500,000-call CPU profiles reveal that the late-miss fixture takes Local fallback:
+its stored ranges have one distinct endpoint, below the eight-endpoint compact
+Between admission floor. Neither applyBatchMasks nor the new prefix helper has
+CPU samples there. Its unchanged Local source still requires investigation;
+extra raw comparisons in the new kernel do not explain this particular flag.
+A free helper removes the unnecessary Eq method-set extension as a separate
+correction hypothesis. No causal claim about method metadata is established.
+The fixture must also gain independently verified compact-range controls rather
+than using source cardinality alone as evidence of Typed dispatch.
+
+Untimed counters on the frozen original and prefix sources show 100 -> 1 key
+encodes/lookups for 100 repeated values, 100 -> 100 for alternating/distinct,
+and zero on missing values; getters stay 100 in every case. Full counter source
+and both outputs are preserved separately from timed binaries.
+
+### Explicit route coverage
+
+The supplemental compact fixture now uses eight endpoint values and omits
+Exclude except in the exclusion-specific case. Build deliberately disables
+narrow-mask preparation when exclusions exist; this is an additional reason
+not to infer a route from source cardinality. The original Local fixture is
+retained unchanged in behavior. Internal Build assertions verify compact
+admission and the selected anchor's cardinality for sources 2/8/64/80; source
+80 remains a capacity fallback. Public row/union-first/later miss cases exercise
+sparse per-row masks with wide unions and globally tiny surviving unions.
+All route assertions and supplemental scalar matrices pass. Final fixture lint
+is clean. `eq-final` freezes the free-helper source with these common controls;
+its full matrix and independent longer confirmations are running before any
+candidate commit. Earlier variants remain archived as intermediate evidence.
+
+### Accepted candidate 1
+
+Accepted source: `eq-final`, original parent `f6e355f`.
+The [prepared identities](experiments/production-path/eq-final/pair/prepared.json)
+and [lossless patch](experiments/production-path/eq-final/pair/source.patch.json)
+identify the exact production files. The helper is a free function, with no
+new method capability or retained query state. A group shorter than eight rows
+keeps the existing class loop; eight is a conservative amortization floor,
+validated by short-group controls, not a universal optimality claim.
+Initially distinct values pay one extra raw comparison; later raw repeats do
+not restart admission. Complete posting-result masks remain valid for every
+incoming mask. Missing values and physical posting aliases retain their meaning.
+
+Six interleaved full-matrix samples use 10000 calls/case, with 578 mean/tail
+metrics and no slower flags. Separate six-pair confirmations use 100000 calls
+only for the primary workload and risk controls. The following deltas describe
+these exact synthetic/stress distributions, not live traffic frequencies.
+
+| Workload | Full matrix | Longer confirmation |
+| --- | --- | --- |
+| Production mixed/100 | 14011 -> 13933 ns/op (-0.56%) | 14263.5 -> 14593.5 ns/op (+2.31%, unresolved, p=0.818) |
+| Production empty intersection/100 | 4374.5 -> 3064 ns/op (-29.96%) | 4263 -> 3168 ns/op (-25.69%) |
+| Large alternating keys | 8673 -> 8436 ns/op (-2.73%) | 8434.5 -> 8502 ns/op (+0.80%) |
+| Large distinct keys | 17934 -> 17702.5 ns/op (-1.29%) | 17622.5 -> 17926 ns/op (+1.72%) |
+| Local later miss/64/100 | 18265 -> 18291.5 ns/op (+0.15%) | 18733.5 -> 18835 ns/op (+0.54%) |
+| Typed intersection miss/64/100 | 3423 -> 3537 ns/op (+3.33%) | 2845 -> 2750.5 ns/op (-3.32%) |
+| Missing string input | 1319.8 -> 1628.5 ns/op (+23.39%) | 970.1 -> 978.25 ns/op (+0.84%) |
+
+All confirmation latency flags are non-slower. Read unresolved movements as
+unresolved, not proof of equal latency or universal regression freedom. The
+initial missing-string median had bimodal samples (about 0.96/1.65 us), so its
++23.39% unresolved full-matrix movement was explicitly included in confirmation.
+The old Local flags and the newly explicit Typed intersection control were
+also included rather than being hidden in mixed results.
+
+Cold Build: 1.54718e+08 -> 1.5848e+08 ns/op (+2.43%). Repeated Build: 1.50993e+08 -> 1.50073e+08 ns/op (-0.61%). Retained probe: 1.50428e+08 -> 1.49531e+08 ns/op (-0.60%). 2.57876e+06 -> 2.57874e+06 retained-B/index (-0.00%).
+These lifecycle differences do not establish a general Build or retained-memory
+change. Cold allocation totals are identical; repeated allocation differences
+are small pool/GC movements. Primary Typed production cases stay at zero warm
+bytes/allocations; Local fallbacks retain their established allocation behavior.
+No Index or recycled-context fields are added.
+
+Full original-dump tests/examples, vet, lint and meaningful race checks pass.
+Changed executable lines covered: 33/33 (100.0%).

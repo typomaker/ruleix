@@ -1,0 +1,47 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-07 03:16:56 MSK
+Duration: 9.53s, Total samples = 8.65s (90.73%)
+Showing nodes accounting for 8.25s, 95.38% of 8.65s total
+Dropped 33 nodes (cum <= 0.04s)
+      flat  flat%   sum%        cum   cum%
+     0.97s 11.21% 11.21%      2.55s 29.48%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).estimateCardinality
+     0.95s 10.98% 22.20%      7.92s 91.56%  github.com/typomaker/ruleix.(*allRule[go.shape.[7]int]).rankChildren
+     0.77s  8.90% 31.10%      0.81s  9.36%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).blockFor
+     0.69s  7.98% 39.08%      4.75s 54.91%  github.com/typomaker/ruleix.(*allRule[go.shape.[7]int]).rankCostlyChildren
+     0.53s  6.13% 45.20%      1.15s 13.29%  github.com/typomaker/ruleix.(*allRule[go.shape.[7]int]).lookupPlanningBitmap
+     0.49s  5.66% 50.87%      0.94s 10.87%  runtime.getitab
+     0.46s  5.32% 56.18%      0.72s  8.32%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.int]).boundaryCardinality
+     0.45s  5.20% 61.39%      0.45s  5.20%  runtime.(*itabTableType).find
+     0.30s  3.47% 64.86%      8.22s 95.03%  github.com/typomaker/ruleix.searchAllMatches[go.shape.[7]int,go.shape.int]
+     0.26s  3.01% 67.86%      0.36s  4.16%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).GetCardinality (inline)
+     0.22s  2.54% 70.40%      2.88s 33.29%  github.com/typomaker/ruleix.estimateCapturedOrdered[go.shape.[7]int,go.shape.int]
+     0.21s  2.43% 72.83%      3.09s 35.72%  github.com/typomaker/ruleix.(*betweenRule[go.shape.[7]int,go.shape.int]).estimateCapturedSide
+     0.21s  2.43% 75.26%      0.25s  2.89%  runtime.mapaccess2_fast64
+     0.18s  2.08% 77.34%      1.12s 12.95%  runtime.assertE2I2
+     0.17s  1.97% 79.31%      8.39s 96.99%  github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).search
+     0.17s  1.97% 81.27%      0.61s  7.05%  github.com/typomaker/ruleix.(*eqRule[go.shape.[7]int,go.shape.int,go.shape.int]).lookupPlanningBitmap
+     0.13s  1.50% 82.77%      0.13s  1.50%  github.com/typomaker/ruleix.(*betweenRule[go.shape.[7]int,go.shape.int]).findCachedEntry
+     0.13s  1.50% 84.28%      0.44s  5.09%  github.com/typomaker/ruleix.cheapCardinality[go.shape.[7]int]
+     0.11s  1.27% 85.55%      8.50s 98.27%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.[7]int,go.shape.int]
+     0.11s  1.27% 86.82%      0.11s  1.27%  github.com/typomaker/ruleix.immutableBitmapCardinality
+     0.10s  1.16% 87.98%      3.60s 41.62%  github.com/typomaker/ruleix.(*betweenRule[go.shape.[7]int,go.shape.int]).probePlanningCardinality
+     0.10s  1.16% 89.13%      0.52s  6.01%  github.com/typomaker/ruleix.cheapCardinalityIsZero[go.shape.[7]int]
+     0.09s  1.04% 90.17%      0.22s  2.54%  github.com/typomaker/ruleix.(*betweenRule[go.shape.[7]int,go.shape.int]).lookupCachedBitmapFor
+     0.08s  0.92% 91.10%      0.08s  0.92%  cmp.Compare[go.shape.int]
+     0.08s  0.92% 92.02%      0.08s  0.92%  github.com/RoaringBitmap/roaring/v2.(*bitmapContainer).getCardinality
+     0.07s  0.81% 92.83%      0.07s  0.81%  github.com/typomaker/ruleix.(*allRule[go.shape.[7]int]).childExecution
+     0.06s  0.69% 93.53%      0.06s  0.69%  github.com/typomaker/ruleix_test.redundantMissFixture.func3
+     0.05s  0.58% 94.10%      0.30s  3.47%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+     0.05s  0.58% 94.68%      0.19s  2.20%  github.com/typomaker/ruleix.getOptional[go.shape.[7]int,go.shape.int] (inline)
+     0.05s  0.58% 95.26%      0.05s  0.58%  github.com/typomaker/ruleix_test.redundantMissFixture.func2
+     0.01s  0.12% 95.38%      8.55s 98.84%  github.com/typomaker/ruleix_test.BenchmarkRedundantMiss.func1
+         0     0% 95.38%      8.54s 98.73%  github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).Search (inline)
+         0     0% 95.38%      8.54s 98.73%  github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatch
+         0     0% 95.38%      0.07s  0.81%  runtime.gopreempt_m (inline)
+         0     0% 95.38%      0.07s  0.81%  runtime.goschedImpl
+         0     0% 95.38%      0.05s  0.58%  runtime.morestack
+         0     0% 95.38%      0.07s  0.81%  runtime.newstack
+         0     0% 95.38%      0.07s  0.81%  runtime.schedule
+         0     0% 95.38%      8.55s 98.84%  testing.(*B).launch
+         0     0% 95.38%      8.55s 98.84%  testing.(*B).runN

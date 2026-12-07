@@ -1,0 +1,41 @@
+File: candidate.test
+Type: cpu
+Time: 2026-12-07 03:11:17 MSK
+Duration: 3.80s, Total samples = 3.35s (88.16%)
+Showing nodes accounting for 3.25s, 97.01% of 3.35s total
+Dropped 19 nodes (cum <= 0.02s)
+      flat  flat%   sum%        cum   cum%
+     1.04s 31.04% 31.04%      1.04s 31.04%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.43s 12.84% 43.88%      3.03s 90.45%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key [32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.[32]uint64,go.shape.[32]uint64]).applyBatchMasks
+     0.25s  7.46% 51.34%      1.65s 49.25%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.25s  7.46% 58.81%      2.01s 60.00%  github.com/typomaker/ruleix.batchEqualityMask
+     0.21s  6.27% 65.07%      0.22s  6.57%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.14s  4.18% 69.25%      0.17s  5.07%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key [32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.[32]uint64,go.shape.[32]uint64]).equalityKey (inline)
+     0.13s  3.88% 73.13%      1.76s 52.54%  github.com/typomaker/ruleix.(*equalitySet).contains
+     0.11s  3.28% 76.42%      0.11s  3.28%  internal/runtime/maps.memHashAES
+     0.10s  2.99% 79.40%      1.14s 34.03%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).contains
+     0.09s  2.69% 82.09%      0.10s  2.99%  github.com/typomaker/ruleix.getOptional[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key [32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int] (inline)
+     0.09s  2.69% 84.78%      0.09s  2.69%  runtime.memequal
+     0.08s  2.39% 87.16%      0.18s  5.37%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key [32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int,go.shape.int]).batchPostings
+     0.07s  2.09% 89.25%      0.34s 10.15%  runtime.mapaccess2
+     0.04s  1.19% 90.45%      0.26s  7.76%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getContainer (inline)
+     0.04s  1.19% 91.64%      0.15s  4.48%  internal/runtime/maps.MemHash
+     0.03s   0.9% 92.54%      0.03s   0.9%  github.com/typomaker/ruleix.Include[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.[32]uint64].func1
+     0.03s   0.9% 93.43%      0.03s   0.9%  github.com/typomaker/ruleix_test.redundantEqFixture[go.shape.[32]uint64].func2
+     0.03s   0.9% 94.33%      0.18s  5.37%  runtime.memhash_varlen
+     0.02s   0.6% 94.93%      3.29s 98.21%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).searchBatchChunk
+     0.02s   0.6% 95.52%      0.36s 10.75%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[32]uint64]).get (inline)
+     0.02s   0.6% 96.12%      0.02s   0.6%  github.com/typomaker/ruleix.batchAnchor[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool }]
+     0.01s   0.3% 96.42%      3.05s 91.04%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).searchBatchGroup
+     0.01s   0.3% 96.72%      0.11s  3.28%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key [32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.[32]uint64,go.shape.[32]uint64]).applyEqualityPrefix
+     0.01s   0.3% 97.01%      3.32s 99.10%  github.com/typomaker/ruleix_test.benchmarkRedundantEq[go.shape.[32]uint64]
+         0     0% 97.01%      3.31s 98.81%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).Search (inline)
+         0     0% 97.01%      3.31s 98.81%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).searchBatch
+         0     0% 97.01%      0.02s   0.6%  github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).searchBatchChunk.func1
+         0     0% 97.01%      0.02s   0.6%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+         0     0% 97.01%      0.02s   0.6%  github.com/typomaker/ruleix.(*localContext[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.int]).close
+         0     0% 97.01%      3.03s 90.45%  github.com/typomaker/ruleix.batchTypedMasks[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key go.shape.[32]uint64; github.com/typomaker/ruleix_test.present bool }]
+         0     0% 97.01%      3.32s 99.10%  github.com/typomaker/ruleix_test.BenchmarkRedundantEq.func3
+         0     0% 97.01%      0.15s  4.48%  runtime.memhash (inline)
+         0     0% 97.01%      3.32s 99.10%  testing.(*B).launch
+         0     0% 97.01%      3.32s 99.10%  testing.(*B).runN

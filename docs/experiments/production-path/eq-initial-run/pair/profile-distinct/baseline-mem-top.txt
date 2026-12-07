@@ -1,0 +1,19 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-07 03:10:55 MSK
+Showing nodes accounting for 9998, 99.46% of 10052 total
+Dropped 26 nodes (cum <= 50)
+      flat  flat%   sum%        cum   cum%
+      6721 66.86% 66.86%       6727 66.92%  runtime/pprof.(*profileBuilder).emitLocation
+      3277 32.60% 99.46%       3277 32.60%  regexp.compile
+         0     0% 99.46%       3277 32.60%  github.com/typomaker/ruleix_test.BenchmarkRedundantEq
+         0     0% 99.46%       3277 32.60%  regexp.Compile (inline)
+         0     0% 99.46%       6727 66.92%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0% 99.46%       6729 66.94%  runtime/pprof.(*profileBuilder).build
+         0     0% 99.46%       6729 66.94%  runtime/pprof.profileWriter
+         0     0% 99.46%       3277 32.60%  testing.(*B).Run
+         0     0% 99.46%       3293 32.76%  testing.(*B).run1.func1
+         0     0% 99.46%       3322 33.05%  testing.(*B).runN
+         0     0% 99.46%       3277 32.60%  testing.(*matcher).fullName
+         0     0% 99.46%       3277 32.60%  testing.simpleMatch.matches
+         0     0% 99.46%       3277 32.60%  testing/internal/testdeps.TestDeps.MatchString

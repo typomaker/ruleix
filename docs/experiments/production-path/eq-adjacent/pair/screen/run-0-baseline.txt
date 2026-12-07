@@ -1,0 +1,28 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionBatch/Fresh/mixed/100               10000         13685 ns/op           100.0 conditions/request          4.000 output-capacity/offer         23375 p99-ns/request        31834 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/zero/100                10000          1475 ns/op           100.0 conditions/request          0 output-capacity/offer          1583 p99-ns/request         3417 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/storezero/100           10000          1550 ns/op           100.0 conditions/request          0 output-capacity/offer          1709 p99-ns/request         3833 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/slotzero/100            10000          1448 ns/op           100.0 conditions/request          0 output-capacity/offer          1792 p99-ns/request         7333 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/intersectzero/100       10000          4231 ns/op           100.0 conditions/request          0 output-capacity/offer          5042 p99-ns/request        11833 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/repeat                        10000          2145 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/repeat                     10000          3453 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/repeat                      10000          9360 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/distinct                      10000         12093 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/distinct                   10000         12975 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/distinct                    10000         18486 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/alternating                   10000          2498 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/alternating                10000          3626 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/alternating                 10000          9627 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/missing                       10000           414.2 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/missing                    10000          1006 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/missing                     10000          3910 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/mixed                         10000          4196 ns/op        1096 B/op         21 allocs/op
+BenchmarkRedundantEq/String/mixed                      10000          5815 ns/op        1104 B/op         21 allocs/op
+BenchmarkRedundantEq/Large/mixed                       10000         15276 ns/op        1368 B/op         21 allocs/op
+BenchmarkRedundantEq/Int/absent                        10000           419.2 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/absent                     10000           949.1 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/absent                      10000          3863 ns/op           0 B/op          0 allocs/op
+PASS

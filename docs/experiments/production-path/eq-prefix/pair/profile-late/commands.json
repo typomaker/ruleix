@@ -1,0 +1,22 @@
+[
+  [
+    "/private/tmp/ruleix-production-path/eq-prefix/pair/baseline.test",
+    "-test.run=^$",
+    "-test.bench=^BenchmarkRedundantMiss$/^Source64$/^Width100$/^later$",
+    "-test.benchtime=500000x",
+    "-test.cpu=1",
+    "-test.benchmem",
+    "-test.cpuprofile=/private/tmp/ruleix-production-path/eq-prefix/pair/profile-late/baseline.cpu",
+    "-test.memprofile=/private/tmp/ruleix-production-path/eq-prefix/pair/profile-late/baseline.mem"
+  ],
+  [
+    "/private/tmp/ruleix-production-path/eq-prefix/pair/candidate.test",
+    "-test.run=^$",
+    "-test.bench=^BenchmarkRedundantMiss$/^Source64$/^Width100$/^later$",
+    "-test.benchtime=500000x",
+    "-test.cpu=1",
+    "-test.benchmem",
+    "-test.cpuprofile=/private/tmp/ruleix-production-path/eq-prefix/pair/profile-late/candidate.cpu",
+    "-test.memprofile=/private/tmp/ruleix-production-path/eq-prefix/pair/profile-late/candidate.mem"
+  ]
+]

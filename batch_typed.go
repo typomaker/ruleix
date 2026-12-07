@@ -58,7 +58,12 @@ func (r *eqRule[T, V, K]) applyBatchMasks(
 			wildcard |= uint64(1) << slot
 		}
 	}
-	for i, row := range rows {
+	start := 0
+	if len(rows) >= 8 {
+		start, count = applyEqualityPrefix(r, values, rows, ids, masks, wildcard, postings[:], results[:], work)
+	}
+	for i := start; i < len(rows); i++ {
+		row := rows[i]
 		if masks[i] == 0 {
 			continue
 		}

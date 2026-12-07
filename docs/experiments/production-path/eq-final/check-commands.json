@@ -1,0 +1,63 @@
+[
+  {
+    "command": [
+      "go",
+      "test",
+      "-count=1",
+      "-covermode=atomic",
+      "-coverprofile=/private/tmp/ruleix-production-path/eq-final/coverage.out",
+      "./..."
+    ],
+    "output": "tests.txt",
+    "exit_code": 0,
+    "seconds": 75.34839701652527
+  },
+  {
+    "command": [
+      "python3",
+      "-B",
+      "docs/experiments/cardinality-work/diff_coverage.py",
+      "--base",
+      "f6e355f4427d22470cfe5f19795c2fda8767be2b",
+      "--profile",
+      "/private/tmp/ruleix-production-path/eq-final/coverage.out"
+    ],
+    "output": "diff-coverage.txt",
+    "exit_code": 0,
+    "seconds": 0.16351819038391113
+  },
+  {
+    "command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "output": "vet.txt",
+    "exit_code": 0,
+    "seconds": 0.7658319473266602
+  },
+  {
+    "command": [
+      "/private/tmp/ruleix-cardinality-build/bin/golangci-lint",
+      "run",
+      "./..."
+    ],
+    "output": "lint.txt",
+    "exit_code": 0,
+    "seconds": 0.8944618701934814
+  },
+  {
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "-count=1",
+      "-run",
+      "TestRedundant|TestOrderedAllCaptureScalarRedundant|TestProductionRedundant|TestBetweenCapturedConcurrentPublicSearch|TestAdaptiveConcurrentPublicSearch",
+      "./..."
+    ],
+    "output": "race.txt",
+    "exit_code": 0,
+    "seconds": 134.33356094360352
+  }
+]

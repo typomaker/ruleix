@@ -1,0 +1,8 @@
+=== RUN   TestRedundantEqCounter
+    redundant_counter_test.go:12: repeat endpoint_reads=100 key_encodes_and_lookups=1
+    redundant_counter_test.go:12: alternating endpoint_reads=100 key_encodes_and_lookups=100
+    redundant_counter_test.go:12: distinct endpoint_reads=100 key_encodes_and_lookups=100
+    redundant_counter_test.go:12: missing endpoint_reads=100 key_encodes_and_lookups=0
+--- PASS: TestRedundantEqCounter (0.00s)
+PASS
+ok      github.com/typomaker/ruleix 0.466s

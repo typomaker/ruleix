@@ -1,0 +1,104 @@
+Total: 2.50s
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key [32]uint64; github.com/typomaker/ruleix_test.present bool },go.shape.[32]uint64,go.shape.[32]uint64]).applyBatchMasks in /private/tmp/ruleix-production-path/eq-adjacent/pair/candidate-src/batch_typed.go
+     470ms      1.38s (flat, cum) 55.20% of Total
+         .          .     45:func (r *eqRule[T, V, K]) applyBatchMasks(
+         .          .     46:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .     47:) {
+         .          .     48:   var postings [batchWidth]*equalitySet
+         .          .     49:   var results [batchWidth]uint64
+         .          .     50:   if work != nil {
+         .          .     51:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     52:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(postings)+unsafe.Sizeof(results)))
+         .          .     53:   }
+         .          .     54:   count := 0
+         .          .     55:   var previous optionalValue[V]
+         .          .     56:   var posting *equalitySet
+         .          .     57:   ready := false
+         .          .     58:   var wildcard uint64
+      20ms       20ms     59:   for slot, id := range ids {
+         .       30ms     60:       if r.wildcard.Contains(id) {
+         .          .     61:           wildcard |= uint64(1) << slot
+         .          .     62:       }
+         .          .     63:   }
+      10ms       10ms     64:   for i, row := range rows {
+      10ms       10ms     65:       if masks[i] == 0 {
+         .          .     66:           continue
+         .          .     67:       }
+     250ms      470ms     68:       key := getOptional(r.get, values[row])
+         .       80ms     69:       if !ready || key != previous {
+         .          .     70:           posting = nil
+      40ms       40ms     71:           if key.ok {
+      50ms      530ms     72:               posting = r.values.get(r.equalityKey(key.value))
+         .          .     73:           }
+      60ms       60ms     74:           previous, ready = key, true
+         .          .     75:       }
+         .          .     76:       class := count - 1
+      20ms       20ms     77:       for ; class >= 0; class-- {
+         .          .     78:           if postings[class] == posting {
+         .          .     79:               break
+         .          .     80:           }
+         .          .     81:       }
+         .          .     82:       if class < 0 {
+         .          .     83:           class = count
+         .          .     84:           count++
+         .          .     85:           postings[class] = posting
+         .      100ms     86:           results[class] = batchEqualityMask(posting, ids, wildcard)
+         .          .     87:           if work != nil {
+         .          .     88:               work.maskEvaluations++
+         .          .     89:           }
+         .          .     90:       }
+      10ms       10ms     91:       masks[i] &= results[class]
+         .          .     92:   }
+         .          .     93:}
+         .          .     94:
+         .          .     95:// A compiled Between dictionary turns arbitrary comparator values into exact
+         .          .     96:// boundary positions. Position pairs are compact, collision-free result keys;
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.anchor int; github.com/typomaker/ruleix_test.key string; github.com/typomaker/ruleix_test.present bool },go.shape.string,go.shape.string]).applyBatchMasks in /private/tmp/ruleix-production-path/eq-adjacent/pair/candidate-src/batch_typed.go
+      80ms      610ms (flat, cum) 24.40% of Total
+         .          .     45:func (r *eqRule[T, V, K]) applyBatchMasks(
+         .          .     46:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .     47:) {
+         .          .     48:   var postings [batchWidth]*equalitySet
+         .          .     49:   var results [batchWidth]uint64
+         .          .     50:   if work != nil {
+         .          .     51:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     52:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(postings)+unsafe.Sizeof(results)))
+         .          .     53:   }
+         .          .     54:   count := 0
+         .          .     55:   var previous optionalValue[V]
+         .          .     56:   var posting *equalitySet
+         .          .     57:   ready := false
+         .          .     58:   var wildcard uint64
+      30ms       30ms     59:   for slot, id := range ids {
+         .          .     60:       if r.wildcard.Contains(id) {
+         .          .     61:           wildcard |= uint64(1) << slot
+         .          .     62:       }
+         .          .     63:   }
+      20ms       20ms     64:   for i, row := range rows {
+         .          .     65:       if masks[i] == 0 {
+         .          .     66:           continue
+         .          .     67:       }
+      10ms       40ms     68:       key := getOptional(r.get, values[row])
+      10ms       70ms     69:       if !ready || key != previous {
+         .          .     70:           posting = nil
+      10ms       10ms     71:           if key.ok {
+         .      330ms     72:               posting = r.values.get(r.equalityKey(key.value))
+         .          .     73:           }
+         .          .     74:           previous, ready = key, true
+         .          .     75:       }
+         .          .     76:       class := count - 1
+         .          .     77:       for ; class >= 0; class-- {
+         .          .     78:           if postings[class] == posting {
+         .          .     79:               break
+         .          .     80:           }
+         .          .     81:       }
+         .          .     82:       if class < 0 {
+         .          .     83:           class = count
+         .          .     84:           count++
+         .          .     85:           postings[class] = posting
+         .      110ms     86:           results[class] = batchEqualityMask(posting, ids, wildcard)
+         .          .     87:           if work != nil {
+         .          .     88:               work.maskEvaluations++
+         .          .     89:           }
+         .          .     90:       }
+         .          .     91:       masks[i] &= results[class]
