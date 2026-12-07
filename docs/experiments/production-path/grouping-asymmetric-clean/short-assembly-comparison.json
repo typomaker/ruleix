@@ -1,0 +1,185 @@
+{
+  "method": "Compare disassembled instructions after absolute branch-address and ADRP page-relocation normalization. Other immediates remain visible. Remaining differences require inspection; this does not attribute timing to layout.",
+  "functions": [
+    {
+      "function": "github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).batchContext",
+      "baseline_instruction_count": 92,
+      "candidate_instruction_count": 92,
+      "same_after_address_normalization": true,
+      "remaining_differences": [],
+      "baseline_first_instructions": [
+        "MOVD 16(R28), R16",
+        "CMP R16, RSP",
+        "BLS 83(PC)",
+        "MOVD.W R30, -96(RSP)",
+        "MOVD R29, -8(RSP)"
+      ],
+      "candidate_first_instructions": [
+        "MOVD 16(R28), R16",
+        "CMP R16, RSP",
+        "BLS 83(PC)",
+        "MOVD.W R30, -96(RSP)",
+        "MOVD R29, -8(RSP)"
+      ]
+    },
+    {
+      "function": "github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatch",
+      "baseline_instruction_count": 256,
+      "candidate_instruction_count": 256,
+      "same_after_address_normalization": false,
+      "remaining_differences": [
+        {
+          "index": 49,
+          "baseline": "ADD $2752, R15, R15",
+          "candidate": "ADD $1408, R15, R15"
+        }
+      ],
+      "baseline_first_instructions": [
+        "MOVD 16(R28), R16",
+        "SUB $64, RSP, R17",
+        "CMP R16, R17",
+        "BLS 238(PC)",
+        "MOVD.W R30, -192(RSP)"
+      ],
+      "candidate_first_instructions": [
+        "MOVD 16(R28), R16",
+        "SUB $64, RSP, R17",
+        "CMP R16, R17",
+        "BLS 238(PC)",
+        "MOVD.W R30, -192(RSP)"
+      ]
+    },
+    {
+      "function": "github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatch.deferwrap1",
+      "baseline_instruction_count": 16,
+      "candidate_instruction_count": 16,
+      "same_after_address_normalization": true,
+      "remaining_differences": [],
+      "baseline_first_instructions": [
+        "MOVD 16(R28), R16",
+        "CMP R16, RSP",
+        "BLS 9(PC)",
+        "MOVD.W R30, -32(RSP)",
+        "MOVD R29, -8(RSP)"
+      ],
+      "candidate_first_instructions": [
+        "MOVD 16(R28), R16",
+        "CMP R16, RSP",
+        "BLS 9(PC)",
+        "MOVD.W R30, -32(RSP)",
+        "MOVD R29, -8(RSP)"
+      ]
+    },
+    {
+      "function": "github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchShortBatch",
+      "baseline_instruction_count": 248,
+      "candidate_instruction_count": 248,
+      "same_after_address_normalization": false,
+      "remaining_differences": [
+        {
+          "index": 47,
+          "baseline": "ADD $240, R8, R8",
+          "candidate": "ADD $2992, R8, R8"
+        }
+      ],
+      "baseline_first_instructions": [
+        "MOVD 16(R28), R16",
+        "SUB $128, RSP, R17",
+        "CMP R16, R17",
+        "BLS 228(PC)",
+        "SUB $256, RSP, R20"
+      ],
+      "candidate_first_instructions": [
+        "MOVD 16(R28), R16",
+        "SUB $128, RSP, R17",
+        "CMP R16, R17",
+        "BLS 228(PC)",
+        "SUB $256, RSP, R20"
+      ]
+    },
+    {
+      "function": "github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchShortBatch.func1",
+      "baseline_instruction_count": 24,
+      "candidate_instruction_count": 24,
+      "same_after_address_normalization": true,
+      "remaining_differences": [],
+      "baseline_first_instructions": [
+        "MOVD 16(R28), R16",
+        "CMP R16, RSP",
+        "BLS 18(PC)",
+        "MOVD.W R30, -48(RSP)",
+        "MOVD R29, -8(RSP)"
+      ],
+      "candidate_first_instructions": [
+        "MOVD 16(R28), R16",
+        "CMP R16, RSP",
+        "BLS 18(PC)",
+        "MOVD.W R30, -48(RSP)",
+        "MOVD R29, -8(RSP)"
+      ]
+    },
+    {
+      "function": "github.com/typomaker/ruleix.(*eqRule[go.shape.[7]int,go.shape.int,go.shape.int]).batchPostings",
+      "baseline_instruction_count": 168,
+      "candidate_instruction_count": 168,
+      "same_after_address_normalization": true,
+      "remaining_differences": [],
+      "baseline_first_instructions": [
+        "MOVD 16(R28), R16",
+        "SUB $48, RSP, R17",
+        "CMP R16, R17",
+        "BLS 149(PC)",
+        "MOVD.W R30, -176(RSP)"
+      ],
+      "candidate_first_instructions": [
+        "MOVD 16(R28), R16",
+        "SUB $48, RSP, R17",
+        "CMP R16, R17",
+        "BLS 149(PC)",
+        "MOVD.W R30, -176(RSP)"
+      ]
+    },
+    {
+      "function": "github.com/typomaker/ruleix.(*eqRule[go.shape.[7]int,go.shape.int,go.shape.uint64]).batchPostings",
+      "baseline_instruction_count": 168,
+      "candidate_instruction_count": 168,
+      "same_after_address_normalization": true,
+      "remaining_differences": [],
+      "baseline_first_instructions": [
+        "MOVD 16(R28), R16",
+        "SUB $48, RSP, R17",
+        "CMP R16, R17",
+        "BLS 149(PC)",
+        "MOVD.W R30, -176(RSP)"
+      ],
+      "candidate_first_instructions": [
+        "MOVD 16(R28), R16",
+        "SUB $48, RSP, R17",
+        "CMP R16, R17",
+        "BLS 149(PC)",
+        "MOVD.W R30, -176(RSP)"
+      ]
+    },
+    {
+      "function": "github.com/typomaker/ruleix.(*localContext[go.shape.[7]int,go.shape.int]).close",
+      "baseline_instruction_count": 56,
+      "candidate_instruction_count": 56,
+      "same_after_address_normalization": true,
+      "remaining_differences": [],
+      "baseline_first_instructions": [
+        "MOVD 16(R28), R16",
+        "CMP R16, RSP",
+        "BLS 48(PC)",
+        "MOVD.W R30, -48(RSP)",
+        "MOVD R29, -8(RSP)"
+      ],
+      "candidate_first_instructions": [
+        "MOVD 16(R28), R16",
+        "CMP R16, RSP",
+        "BLS 48(PC)",
+        "MOVD.W R30, -48(RSP)",
+        "MOVD R29, -8(RSP)"
+      ]
+    }
+  ]
+}

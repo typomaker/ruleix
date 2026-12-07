@@ -1,0 +1,45 @@
+  search_batch.go:193   0x1002a5d98     f94063f0        MOVD 192(RSP), R16
+  search_batch.go:193   0x1002a5d9c     f940c3e5        MOVD 384(RSP), R5
+  search_batch.go:193   0x1002a5da0     f9408bf1        MOVD 272(RSP), R17
+  search_batch.go:193   0x1002a5da4     f94093f3        MOVD 288(RSP), R19
+  search_batch.go:193   0x1002a5da8     f9408fea        MOVD 280(RSP), R10
+  search_batch.go:193   0x1002a5dac     14000002        JMP 2(PC)
+  search_batch.go:193   0x1002a5db0     91000610        ADD $1, R16, R16
+  search_batch.go:193   0x1002a5db4     eb1000bf        CMP R16, R5
+  search_batch.go:193   0x1002a5db8     5400010d        BLE 8(PC)
+  search_batch.go:194   0x1002a5dbc     38706a34        MOVBU (R17)(R16), R20
+  search_batch.go:194   0x1002a5dc0     35ffff94        CBNZW R20, -4(PC)
+  search_batch.go:194   0x1002a5dc4     f8707a74        MOVD (R19)(R16<<3), R20
+  search_batch.go:194   0x1002a5dc8     b4ffff54        CBZ R20, -6(PC)
+  search_batch.go:198   0x1002a5dcc     aa1f03eb        MOVD ZR, R11
+  search_batch.go:193   0x1002a5dd0     aa1003e1        MOVD R16, R1
+  search_batch.go:198   0x1002a5dd4     1400000b        JMP 11(PC)
+  search_batch.go:198   0x1002a5dfc     91000610        ADD $1, R16, R16
+  search_batch.go:198   0x1002a5e00     eb1000bf        CMP R16, R5
+  search_batch.go:198   0x1002a5e04     5400024d        BLE 18(PC)
+  search_batch.go:199   0x1002a5e08     38706a34        MOVBU (R17)(R16), R20
+  search_batch.go:199   0x1002a5e0c     350001d4        CBNZW R20, 14(PC)
+  search_batch.go:199   0x1002a5e10     f8707a74        MOVD (R19)(R16<<3), R20
+  search_batch.go:199   0x1002a5e14     f8617a75        MOVD (R19)(R1<<3), R21
+  search_batch.go:199   0x1002a5e18     eb1402bf        CMP R20, R21
+  search_batch.go:199   0x1002a5e1c     54000101        BNE 8(PC)
+  search_batch.go:200   0x1002a5e20     b24003f4        ORR $1, ZR, R20
+  search_batch.go:200   0x1002a5e24     38306a34        MOVB R20, (R17)(R16)
+  search_batch.go:200   0x1002a5e28     f102017f        CMP $128, R11
+  search_batch.go:200   0x1002a5e2c     54000502        BCS 40(PC)
+  search_batch.go:200   0x1002a5e30     f82b7950        MOVD R16, (R10)(R11<<3)
+  search_batch.go:201   0x1002a5e34     9100056b        ADD $1, R11, R11
+  search_batch.go:201   0x1002a5e38     17fffff1        JMP -15(PC)
+  search_batch.go:201   0x1002a5e3c     b24003f4        ORR $1, ZR, R20
+  search_batch.go:199   0x1002a5e40     17ffffef        JMP -17(PC)
+  search_batch.go:199   0x1002a5e44     b24003f4        ORR $1, ZR, R20
+  search_batch.go:199   0x1002a5e48     17ffffed        JMP -19(PC)
+  search_batch.go:193   0x1002a5e54     f9006fe1        MOVD R1, 216(RSP)
+  search_batch.go:193   0x1002a5e58     390277e0        MOVB R0, 157(RSP)
+  search_batch.go:193   0x1002a5eac     f940c3e5        MOVD 384(RSP), R5
+  search_batch.go:200   0x1002a5eb0     f9408fea        MOVD 280(RSP), R10
+  search_batch.go:193   0x1002a5eb4     f9406ff0        MOVD 216(RSP), R16
+  search_batch.go:194   0x1002a5eb8     f9408bf1        MOVD 272(RSP), R17
+  search_batch.go:194   0x1002a5ebc     f94093f3        MOVD 288(RSP), R19
+  search_batch.go:200   0x1002a5ecc     b27903e0        ORR $128, ZR, R0
+  search_batch.go:200   0x1002a5ed0     97f78768        CALL runtime.panicBounds(SB)

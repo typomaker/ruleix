@@ -1,0 +1,480 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkAdaptiveBatch/Source32/Remain2/range-empty/16             10000          2559 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain2/range-empty/100            10000          7109 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source16/Remain8/varied/16                  10000          3568 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source16/Remain8/varied/100                 10000         16150 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source16/Remain8/boundary-equal/16          10000          3173 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source16/Remain8/boundary-equal/100         10000         12765 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain32/repeat/16                 10000          4665 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain32/repeat/100                10000         16643 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain32/varied/16                 10000          4945 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source32/Remain32/varied/100                10000         19909 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source64/Remain64/repeat/16                 10000          7930 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source64/Remain64/repeat/100                10000         24073 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source64/Remain64/distinct/16               10000          8055 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source64/Remain64/distinct/100              10000         25931 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source64/Remain64/boundary-equal/16         10000          7508 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source64/Remain64/boundary-equal/100        10000         22070 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source8/Remain1/day-narrow/16               10000          1852 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveBatch/Source8/Remain1/day-narrow/100              10000          7966 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveMissing/Flags0                                    10000         11435 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveMissing/Flags1                                    10000          9503 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveMissing/Flags2                                    10000          9429 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveMissing/Flags3                                    10000          9419 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptivePrefix/Remain2                                    10000         29399 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptivePrefix/Remain4                                    10000         41459 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptivePrefix/Remain8                                    10000         41676 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptivePrefixWide                                        10000         14965 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptivePrefixWideUnique                                  10000         31370 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain2/repeat                              10000          2721 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain2/varied                              10000          3205 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain2/boundary-equal                      10000          3272 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain4/repeat                              10000          3438 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain4/varied                              10000         11034 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain4/boundary-equal                      10000          6006 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain8/repeat                              10000          4273 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain8/varied                              10000         11125 ns/op           0 B/op          0 allocs/op
+BenchmarkAdaptiveSmall/Remain8/boundary-equal                      10000          6430 ns/op           0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/mixed/100                           10000         13406 ns/op           100.0 conditions/request          4.000 output-capacity/offer         22750 p99-ns/request        25916 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/tiny/100                            10000          8952 ns/op           100.0 conditions/request          1.000 output-capacity/offer         11792 p99-ns/request        16791 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/medium/100                          10000         14465 ns/op           100.0 conditions/request          4.000 output-capacity/offer         19458 p99-ns/request        24208 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/broad/100                           10000         16929 ns/op           100.0 conditions/request          3.000 output-capacity/offer         23667 p99-ns/request        55250 p99.9-ns/request      96630 rows/index        10000 unique-requests         1 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/zero/100                            10000          1486 ns/op           100.0 conditions/request          0 output-capacity/offer          1542 p99-ns/request         2083 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/storezero/100                       10000          1562 ns/op           100.0 conditions/request          0 output-capacity/offer          1708 p99-ns/request         3166 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/slotzero/100                        10000          1397 ns/op           100.0 conditions/request          0 output-capacity/offer          1541 p99-ns/request         1959 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/intersectzero/100                   10000          2916 ns/op           100.0 conditions/request          0 output-capacity/offer          3084 p99-ns/request         4000 p99.9-ns/request      96630 rows/index        10000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/1                          10000          2015 ns/op             1.000 conditions/request            4.000 output-capacity/offer          3791 p99-ns/request         5583 p99.9-ns/request      96630 rows/index        783 B/op         10 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/5                          10000          2463 ns/op             5.000 conditions/request            4.000 output-capacity/offer          4042 p99-ns/request         4167 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/15                         10000          3470 ns/op            15.00 conditions/request             4.000 output-capacity/offer          6250 p99-ns/request         6417 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/mixed/100                        10000         11172 ns/op           100.0 conditions/request          4.000 output-capacity/offer         19666 p99-ns/request        20792 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/tiny/1                           10000          1671 ns/op             1.000 conditions/request            1.000 output-capacity/offer          3083 p99-ns/request         6750 p99.9-ns/request      96630 rows/index        736 B/op          8 allocs/op
+BenchmarkProductionBatch/Repeated/tiny/5                           10000          1465 ns/op             5.000 conditions/request            1.000 output-capacity/offer          1750 p99-ns/request         1875 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/tiny/15                          10000          1968 ns/op            15.00 conditions/request             1.000 output-capacity/offer          2625 p99-ns/request         2709 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/tiny/100                         10000          6625 ns/op           100.0 conditions/request          1.000 output-capacity/offer          7750 p99-ns/request         9542 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/medium/1                         10000          1801 ns/op             1.000 conditions/request            4.000 output-capacity/offer          3083 p99-ns/request         4542 p99.9-ns/request      96630 rows/index        752 B/op          9 allocs/op
+BenchmarkProductionBatch/Repeated/medium/5                         10000          2170 ns/op             5.000 conditions/request            4.000 output-capacity/offer          3500 p99-ns/request         9542 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/medium/15                        10000          3350 ns/op            15.00 conditions/request             4.000 output-capacity/offer          4709 p99-ns/request         8375 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/medium/100                       10000         11773 ns/op           100.0 conditions/request          4.000 output-capacity/offer         14041 p99-ns/request        18458 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/broad/1                          10000          2618 ns/op             1.000 conditions/request            2.000 output-capacity/offer          4584 p99-ns/request         7833 p99.9-ns/request      96630 rows/index        933 B/op         16 allocs/op
+BenchmarkProductionBatch/Repeated/broad/5                          10000          2295 ns/op             5.000 conditions/request            3.000 output-capacity/offer          2958 p99-ns/request         7416 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/broad/15                         10000          3376 ns/op            15.00 conditions/request             3.000 output-capacity/offer          4833 p99-ns/request         8834 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/broad/100                        10000         13864 ns/op           100.0 conditions/request          3.000 output-capacity/offer         19125 p99-ns/request        21875 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/zero/1                           10000           294.2 ns/op           1.000 conditions/request            0 output-capacity/offer           292.0 p99-ns/request        334.0 p99.9-ns/request        96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/zero/5                           10000           332.2 ns/op           5.000 conditions/request            0 output-capacity/offer           334.0 p99-ns/request        458.0 p99.9-ns/request        96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/zero/15                          10000           438.2 ns/op          15.00 conditions/request             0 output-capacity/offer           417.0 p99-ns/request        542.0 p99.9-ns/request        96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/zero/100                         10000          1480 ns/op           100.0 conditions/request          0 output-capacity/offer          1500 p99-ns/request         2542 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/storezero/1                      10000           388.3 ns/op           1.000 conditions/request            0 output-capacity/offer           417.0 p99-ns/request        500.0 p99.9-ns/request        96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/storezero/5                      10000           486.3 ns/op           5.000 conditions/request            0 output-capacity/offer           542.0 p99-ns/request        625.0 p99.9-ns/request        96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/storezero/15                     10000           852.1 ns/op          15.00 conditions/request             0 output-capacity/offer           958.0 p99-ns/request       1041 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/storezero/100                    10000          1590 ns/op           100.0 conditions/request          0 output-capacity/offer          1625 p99-ns/request         1792 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/slotzero/1                       10000           430.9 ns/op           1.000 conditions/request            0 output-capacity/offer           500.0 p99-ns/request        583.0 p99.9-ns/request        96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/slotzero/5                       10000           487.4 ns/op           5.000 conditions/request            0 output-capacity/offer           542.0 p99-ns/request        625.0 p99.9-ns/request        96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/slotzero/15                      10000           774.7 ns/op          15.00 conditions/request             0 output-capacity/offer           833.0 p99-ns/request        917.0 p99.9-ns/request        96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/slotzero/100                     10000          1384 ns/op           100.0 conditions/request          0 output-capacity/offer          1458 p99-ns/request         1625 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/intersectzero/1                  10000          1641 ns/op             1.000 conditions/request            0 output-capacity/offer          3167 p99-ns/request         6959 p99.9-ns/request      96630 rows/index        762 B/op          9 allocs/op
+BenchmarkProductionBatch/Repeated/intersectzero/5                  10000           804.6 ns/op           5.000 conditions/request            0 output-capacity/offer           917.0 p99-ns/request       1042 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/intersectzero/15                 10000           979.0 ns/op          15.00 conditions/request             0 output-capacity/offer          1084 p99-ns/request         1167 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/intersectzero/100                10000          2966 ns/op           100.0 conditions/request          0 output-capacity/offer          3125 p99-ns/request         8250 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantBetween/repeat                                   10000          9474 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetween/oldclass-repeat                          10000          4010 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetween/distinct                                 10000          8471 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetween/same-boundary                            10000          9176 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetween/empty                                    10000          3011 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetween/mixed                                    10000          9304 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetweenPrefix/repeat                             10000         15607 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetweenPrefix/oldclass-repeat                    10000         15438 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetweenPrefix/distinct                           10000         37788 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetweenPrefix/same-boundary                      10000         43394 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetweenPrefix/empty                              10000         12598 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantBetweenPrefix/mixed                              10000         45297 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/repeat                                    10000          1658 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/repeat                                 10000          2110 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/repeat                                  10000          5078 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/distinct                                  10000         12118 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/distinct                               10000         13094 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/distinct                                10000         17239 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/alternating                               10000          2427 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/alternating                            10000          3667 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/alternating                             10000          8327 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/missing                                   10000           408.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/missing                                10000           998.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/missing                                 10000          3941 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Int/mixed                                     10000          4171 ns/op        1096 B/op         21 allocs/op
+BenchmarkRedundantEq/String/mixed                                  10000          5831 ns/op        1104 B/op         21 allocs/op
+BenchmarkRedundantEq/Large/mixed                                   10000         15584 ns/op        1368 B/op         21 allocs/op
+BenchmarkRedundantEq/Int/absent                                    10000           394.9 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/absent                                 10000          1585 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantEq/Large/absent                                  10000          3886 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width16/interleaved             10000           643.1 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width16/prefix-nil              10000           546.9 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width16/all-nil                 10000           146.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width16/range-miss              10000           590.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width16/eq-miss                 10000           479.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width100/interleaved            10000          2544 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width100/prefix-nil             10000          2038 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width100/all-nil                10000           450.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width100/range-miss             10000          2174 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width100/eq-miss                10000          1419 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width128/interleaved            10000          3163 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width128/prefix-nil             10000          2553 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width128/all-nil                10000           586.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width128/range-miss             10000          2769 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width128/eq-miss                10000          1794 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width16/interleaved             10000           919.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width16/contiguous              10000           839.5 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width16/tail-different          10000           836.4 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width16/nil-mix                 10000           766.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width16/range-miss              10000           864.1 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width16/eq-miss                 10000           649.9 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width100/interleaved            10000          3325 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width100/contiguous             10000          2800 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width100/tail-different         10000          2788 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width100/nil-mix                10000          2685 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width100/range-miss             10000          3003 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width100/eq-miss                10000          2039 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width128/interleaved            10000          4116 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width128/contiguous             10000          3445 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width128/tail-different         10000          3502 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width128/nil-mix                10000          3364 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width128/range-miss             10000          3816 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width128/eq-miss                10000          2610 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width16/interleaved             10000          1078 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width16/contiguous              10000          1002 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width16/range-miss              10000          1026 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width16/eq-miss                 10000           719.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width63/interleaved             10000          2443 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width63/contiguous              10000          2101 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width63/range-miss              10000          2265 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width63/eq-miss                 10000          1542 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width64/interleaved             10000          2498 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width64/contiguous              10000          2152 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width64/range-miss              10000          2301 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width64/eq-miss                 10000          1551 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width100/interleaved            10000          3530 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width100/contiguous             10000          2970 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width100/range-miss             10000          3220 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width100/eq-miss                10000          2182 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width128/interleaved            10000          4349 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width128/contiguous             10000          3610 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width128/range-miss             10000          3963 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width128/eq-miss                10000          2707 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width16/interleaved             10000          1244 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width16/contiguous              10000          1164 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width16/range-miss              10000          1187 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width16/eq-miss                 10000           782.9 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width100/interleaved            10000          3713 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width100/contiguous             10000          3099 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width100/range-miss             10000          3427 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width100/eq-miss                10000          2335 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width128/interleaved            10000          4680 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width128/contiguous             10000          3903 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width128/range-miss             10000          4290 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width128/eq-miss                10000          2881 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width16/interleaved             10000          1961 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width16/contiguous              10000          1904 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width16/nil-mix                 10000          1851 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width16/range-miss              10000          1849 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width16/eq-miss                 10000          1066 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width100/interleaved            10000          4677 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width100/contiguous             10000          4090 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width100/nil-mix                10000          4084 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width100/range-miss             10000          4421 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width100/eq-miss                10000          2864 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width128/interleaved            10000          5640 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width128/contiguous             10000          4718 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width128/nil-mix                10000          4770 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width128/range-miss             10000          5206 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width128/eq-miss                10000          3423 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width16/interleaved            10000          3158 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width16/contiguous             10000          3142 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width16/range-miss             10000          3026 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width16/eq-miss                10000          1500 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width63/interleaved            10000          4810 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width63/contiguous             10000          4405 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width63/range-miss             10000          4608 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width63/eq-miss                10000          2673 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width64/interleaved            10000          5001 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width64/contiguous             10000          4558 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width64/range-miss             10000          4775 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width64/eq-miss                10000          2754 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width100/interleaved           10000          6400 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width100/contiguous            10000          5658 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width100/range-miss            10000          6128 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width100/eq-miss               10000          3675 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width128/interleaved           10000          7501 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width128/contiguous            10000          6385 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width128/range-miss            10000          7087 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width128/eq-miss               10000          4391 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width16/interleaved            10000          3344 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width16/contiguous             10000          3336 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width16/range-miss             10000          3152 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width16/eq-miss                10000          1556 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width63/interleaved            10000          5012 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width63/contiguous             10000          4619 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width63/range-miss             10000          4853 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width63/eq-miss                10000          2743 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width64/interleaved            10000          4701 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width64/contiguous             10000          4548 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width64/range-miss             10000          4420 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width64/eq-miss                10000          2387 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width100/interleaved           10000          5833 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width100/contiguous            10000          5586 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width100/range-miss            10000          5617 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width100/eq-miss               10000          3085 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width128/interleaved           10000          6792 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width128/contiguous            10000          6478 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width128/range-miss            10000          6356 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width128/eq-miss               10000          3611 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width63/interleaved            10000          8297 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width63/contiguous             10000          7733 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width63/range-miss             10000          7899 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width63/eq-miss                10000          4200 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width64/interleaved            10000          7378 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width64/contiguous             10000          7363 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width64/range-miss             10000          7102 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width64/eq-miss                10000          3350 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width100/interleaved           10000          8466 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width100/contiguous            10000          8215 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width100/range-miss            10000          7946 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width100/eq-miss               10000          4063 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width128/interleaved           10000          9287 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width128/contiguous            10000          9177 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width128/range-miss            10000          8863 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width128/eq-miss               10000          4543 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width100/interleaved          10000         19492 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width100/contiguous           10000         19658 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width100/nil-mix              10000         13840 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width100/prefix-nil           10000         15199 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width100/range-miss           10000         19209 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width100/eq-miss              10000          8159 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/interleaved          10000         25909 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/contiguous           10000         25592 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/nil-mix              10000         17613 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/prefix-nil           10000         19094 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/range-miss           10000         24306 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/eq-miss              10000         10260 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width1/anchor                       10000            82.00 ns/op        0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width1/equality                     10000           117.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width1/intersection                 10000           846.9 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width1/first                        10000           866.6 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width1/later                        10000           981.3 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width1/missing                      10000           855.6 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width1/excluded                     10000           809.8 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width1/mixed                        10000           983.8 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width1/hit                          10000          1061 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width5/anchor                       10000           208.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width5/equality                     10000           355.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width5/intersection                 10000          1688 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width5/first                        10000          1958 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width5/later                        10000          2543 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width5/missing                      10000          1886 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width5/excluded                     10000          1706 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width5/mixed                        10000          2723 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width5/hit                          10000          2935 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width15/anchor                      10000           559.8 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width15/equality                    10000           957.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width15/intersection                10000          3610 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width15/first                       10000          4295 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width15/later                       10000          6011 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width15/missing                     10000          4006 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width15/excluded                    10000          3511 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width15/mixed                       10000          6731 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width15/hit                         10000          7140 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/anchor                     10000          3051 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/equality                   10000          6007 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/intersection               10000         18845 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/first                      10000         23542 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/later                      10000         35462 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/missing                    10000         22449 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/excluded                   10000         18530 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/mixed                      10000         39307 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/hit                        10000         42666 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source8/Width1/anchor                       10000            82.06 ns/op        0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source8/Width1/equality                     10000           118.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source8/Width1/intersection                 10000           936.0 ns/op       656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width1/first                        10000          1096 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width1/later                        10000          1482 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width1/missing                      10000          1121 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width1/excluded                     10000          1019 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width1/mixed                        10000          1498 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width1/hit                          10000          1832 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width5/anchor                       10000           210.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source8/Width5/equality                     10000           362.4 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source8/Width5/intersection                 10000          2500 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width5/first                        10000          2966 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width5/later                        10000          4783 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width5/missing                      10000          2920 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width5/excluded                     10000          2347 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width5/mixed                        10000          5332 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width5/hit                          10000          6121 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/anchor                      10000           504.4 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/equality                    10000           944.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/intersection                10000          5635 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/first                       10000          7478 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/later                       10000         12843 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/missing                     10000          6972 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/excluded                    10000          5394 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/mixed                       10000         14679 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/hit                         10000         16490 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/anchor                     10000          3033 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/equality                   10000          6026 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/intersection               10000         32022 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/first                      10000         42536 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/later                      10000         79334 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/missing                    10000         41519 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/excluded                   10000         31166 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/mixed                      10000         92657 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/hit                        10000        105673 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source64/Width1/anchor                      10000            82.53 ns/op        0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width1/equality                    10000           104.4 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width1/intersection                10000           617.9 ns/op       504 B/op          6 allocs/op
+BenchmarkRedundantMiss/Source64/Width1/first                       10000           191.8 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width1/later                       10000           244.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width1/missing                     10000           179.2 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width1/excluded                    10000          5170 ns/op       17211 B/op         12 allocs/op
+BenchmarkRedundantMiss/Source64/Width1/mixed                       10000           244.8 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width1/hit                         10000          5202 ns/op       17211 B/op         12 allocs/op
+BenchmarkRedundantMiss/Source64/Width5/anchor                      10000           206.9 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width5/equality                    10000           295.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width5/intersection                10000          1770 ns/op        1112 B/op         14 allocs/op
+BenchmarkRedundantMiss/Source64/Width5/first                       10000           728.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width5/later                       10000           981.2 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width5/missing                     10000           670.5 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width5/excluded                    10000          9508 ns/op       18923 B/op         38 allocs/op
+BenchmarkRedundantMiss/Source64/Width5/mixed                       10000          9805 ns/op       18731 B/op         35 allocs/op
+BenchmarkRedundantMiss/Source64/Width5/hit                         10000          9778 ns/op       18467 B/op         32 allocs/op
+BenchmarkRedundantMiss/Source64/Width15/anchor                     10000           504.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width15/equality                   10000           770.4 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width15/intersection               10000          4619 ns/op        2632 B/op         34 allocs/op
+BenchmarkRedundantMiss/Source64/Width15/first                      10000          2021 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width15/later                      10000          2790 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width15/missing                    10000          1854 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width15/excluded                   10000         13073 ns/op       20443 B/op         58 allocs/op
+BenchmarkRedundantMiss/Source64/Width15/mixed                      10000         12835 ns/op       18731 B/op         35 allocs/op
+BenchmarkRedundantMiss/Source64/Width15/hit                        10000         13945 ns/op       18467 B/op         32 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/anchor                    10000          3048 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/equality                  10000          4844 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/intersection              10000         28428 ns/op       15553 B/op        204 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/first                     10000         12967 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/later                     10000         18233 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/missing                   10000         11936 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/excluded                  10000         43811 ns/op       33365 B/op        228 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/mixed                     10000         36425 ns/op       18731 B/op         35 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/hit                       10000         48845 ns/op       18467 B/op         32 allocs/op
+BenchmarkRedundantMiss/Source80/Width1/anchor                      10000           156.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width1/equality                    10000           178.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width1/intersection                10000           712.3 ns/op       536 B/op          6 allocs/op
+BenchmarkRedundantMiss/Source80/Width1/first                       10000           269.8 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width1/later                       10000           317.4 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width1/missing                     10000           260.2 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width1/excluded                    10000          5237 ns/op       17243 B/op         12 allocs/op
+BenchmarkRedundantMiss/Source80/Width1/mixed                       10000           322.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width1/hit                         10000          5298 ns/op       17243 B/op         12 allocs/op
+BenchmarkRedundantMiss/Source80/Width5/anchor                      10000           364.2 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width5/equality                    10000           480.4 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width5/intersection                10000          2105 ns/op        1272 B/op         14 allocs/op
+BenchmarkRedundantMiss/Source80/Width5/first                       10000           926.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width5/later                       10000          1192 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width5/missing                     10000           868.2 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width5/excluded                    10000         10390 ns/op       19467 B/op         39 allocs/op
+BenchmarkRedundantMiss/Source80/Width5/mixed                       10000         10562 ns/op       19211 B/op         36 allocs/op
+BenchmarkRedundantMiss/Source80/Width5/hit                         10000         10521 ns/op       18915 B/op         33 allocs/op
+BenchmarkRedundantMiss/Source80/Width15/anchor                     10000           827.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width15/equality                   10000          1114 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width15/intersection               10000          5449 ns/op        3112 B/op         34 allocs/op
+BenchmarkRedundantMiss/Source80/Width15/first                      10000          2450 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width15/later                      10000          3119 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width15/missing                    10000          2140 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width15/excluded                   10000         14431 ns/op       21307 B/op         59 allocs/op
+BenchmarkRedundantMiss/Source80/Width15/mixed                      10000         13722 ns/op       19211 B/op         36 allocs/op
+BenchmarkRedundantMiss/Source80/Width15/hit                        10000         15098 ns/op       18915 B/op         33 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/anchor                    10000          3810 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/equality                  10000          5534 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/intersection              10000         33954 ns/op       18754 B/op        204 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/first                     10000         13385 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/later                     10000         18394 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/missing                   10000         12221 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/excluded                  10000         46604 ns/op       36950 B/op        229 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/mixed                     10000         39209 ns/op       19211 B/op         36 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/hit                       10000         53112 ns/op       18915 B/op         33 allocs/op
+BenchmarkRedundantNonanchor/Source2/Width1                         10000           874.8 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantNonanchor/Source2/Width5                         10000          1291 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantNonanchor/Source2/Width15                        10000          2252 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantNonanchor/Source2/Width100                       10000          9906 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantNonanchor/Source8/Width1                         10000          1133 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantNonanchor/Source8/Width5                         10000          1550 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantNonanchor/Source8/Width15                        10000          2524 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantNonanchor/Source8/Width100                       10000         10273 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantNonanchor/Source64/Width1                        10000           191.5 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantNonanchor/Source64/Width5                        10000           400.9 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantNonanchor/Source64/Width15                       10000           889.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantNonanchor/Source64/Width100                      10000          4911 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantNonanchor/Source80/Width1                        10000           272.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantNonanchor/Source80/Width5                        10000           578.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantNonanchor/Source80/Width15                       10000          1305 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantNonanchor/Source80/Width100                      10000          5607 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/activity/Width1                   10000          1479 ns/op             1.000 conditions/request            0 output-capacity/offer          3208 p99-ns/request         7625 p99.9-ns/request      96630 rows/index        593 B/op          6 allocs/op
+BenchmarkRedundantProductionMiss/activity/Width5                   10000          1930 ns/op             5.000 conditions/request            0 output-capacity/offer          3041 p99-ns/request         7834 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/activity/Width15                  10000          2863 ns/op            15.00 conditions/request             0 output-capacity/offer          4250 p99-ns/request         8708 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/activity/Width100                 10000          9702 ns/op           100.0 conditions/request          0 output-capacity/offer         17125 p99-ns/request        17334 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/slot/Width1                       10000          1528 ns/op             1.000 conditions/request            0 output-capacity/offer          3000 p99-ns/request         5292 p99.9-ns/request      96630 rows/index        593 B/op          6 allocs/op
+BenchmarkRedundantProductionMiss/slot/Width5                       10000          2161 ns/op             5.000 conditions/request            0 output-capacity/offer          3541 p99-ns/request         3708 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/slot/Width15                      10000          3172 ns/op            15.00 conditions/request             0 output-capacity/offer          4958 p99-ns/request         5084 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/slot/Width100                     10000         10497 ns/op           100.0 conditions/request          0 output-capacity/offer         18542 p99-ns/request        19167 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/mixed/Width1                      10000          1520 ns/op             1.000 conditions/request            0 output-capacity/offer          2958 p99-ns/request         5916 p99.9-ns/request      96630 rows/index        593 B/op          6 allocs/op
+BenchmarkRedundantProductionMiss/mixed/Width5                      10000          2281 ns/op             5.000 conditions/request            3.000 output-capacity/offer          3750 p99-ns/request         8458 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/mixed/Width15                     10000          3339 ns/op            15.00 conditions/request             3.000 output-capacity/offer          5792 p99-ns/request         9417 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantProductionMiss/mixed/Width100                    10000         11128 ns/op           100.0 conditions/request          3.000 output-capacity/offer         19542 p99-ns/request        22250 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/anchor                  10000            78.30 ns/op        0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/equality                10000           119.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/intersection            10000           739.5 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/first                   10000           834.6 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/later                   10000           910.6 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/missing                 10000           861.6 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/excluded                10000           840.4 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/mixed                   10000           936.6 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/hit                     10000           948.1 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/rowfirst                10000           879.1 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/rowlater                10000           913.9 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/unionfirst              10000           881.1 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width1/unionlater              10000           911.9 ns/op       640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/anchor                  10000           111.2 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/equality                10000           145.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/intersection            10000           265.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/first                   10000           375.4 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/later                   10000           492.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/missing                 10000           369.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/excluded                10000          1685 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/mixed                   10000           538.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/hit                     10000           510.9 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/rowfirst                10000           410.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/rowlater                10000           525.8 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/unionfirst              10000           388.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width5/unionlater              10000           501.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/anchor                 10000           144.1 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/equality               10000           269.5 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/intersection           10000           378.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/first                  10000           634.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/later                  10000           874.5 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/missing                10000           612.1 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/excluded               10000          3495 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/mixed                  10000          1013 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/hit                    10000           921.3 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/rowfirst               10000           691.7 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/rowlater               10000           939.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/unionfirst             10000           644.1 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width15/unionlater             10000           885.0 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/anchor                10000           565.2 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/equality              10000           587.4 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/intersection          10000          1464 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/first                 10000          2820 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/later                 10000          3992 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/missing               10000          2602 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/excluded              10000         18716 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/mixed                 10000          4856 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/hit                   10000          4285 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/rowfirst              10000          2890 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/rowlater              10000          4120 ns/op           0 B/op          0 allocs/op

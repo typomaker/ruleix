@@ -1,0 +1,92 @@
+Total: 1.21s
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk in /private/tmp/ruleix-production-path/grouping-fused/pair/candidate-src/search_batch.go
+      20ms      950ms (flat, cum) 78.51% of Total
+         .          .    132:func (ix *Index[C, ID]) searchBatchChunk(
+         .          .    133:   root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, strategy batchStrategy, work *batchWork,
+         .          .    134:) bool {
+         .       50ms    135:   anchor, source, card := batchAnchor(root, values[0], work)
+         .          .    136:   // This first-offer check saves setup; it cannot bound other postings.
+         .          .    137:   // Wildcards/Lossy anchors cannot supply the exact missing-key proof.
+         .          .    138:   if anchor < 0 || card > batchCandidateLimit {
+         .          .    139:       return batchLocalSearch(local, values, found, nil, work)
+         .          .    140:   }
+         .          .    141:   scratch := batchScratchPool.Get().(*batchScratch)
+         .          .    142:   defer func() {
+         .          .    143:       clear(scratch.postings[:])
+         .          .    144:       batchScratchPool.Put(scratch)
+         .          .    145:   }()
+         .          .    146:   postings := scratch.postings[:len(values)]
+      10ms      680ms    147:   source.batchPostings(values, postings, work)
+         .          .    148:   if work != nil {
+         .          .    149:       work.peakScratchBytes = max(work.peakScratchBytes, uint64(unsafe.Sizeof(batchScratch{})))
+         .          .    150:   }
+         .          .    151:
+         .          .    152:   // Keep classification independent of condition/ID types and leave the legacy
+         .          .    153:   // scan/filter loop intact when a bounded probe cannot justify arranging rows.
+         .      190ms    154:   groups := batchPreparePostingGroups(postings, &scratch.rows, &scratch.used, work)
+         .          .    155:   if groups >= 0 {
+         .          .    156:       matched, from := false, 0
+      10ms       10ms    157:       for _, posting := range postings[:groups] {
+         .          .    158:           end := scratch.rows[from] >> batchGroupRowBits
+         .          .    159:           scratch.rows[from] &= batchGroupRowMask
+         .          .    160:           matched = ix.searchBatchGroup(root, local, values, found,
+         .          .    161:               scratch.rows[from:end], posting, anchor, strategy, scratch, work) || matched
+         .          .    162:           from = end
+         .          .    163:       }
+         .       20ms    164:       return matched
+         .          .    165:   }
+         .          .    166:   // The helper has completed the first group and rewritten every later mark.
+         .          .    167:   // Consume it once, then retain the original bool-marked loop for other groups.
+         .          .    168:   matched := ix.searchBatchGroup(root, local, values, found,
+         .          .    169:       scratch.rows[:-groups], postings[scratch.rows[0]], anchor, strategy, scratch, work)
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk.func1 in /private/tmp/ruleix-production-path/grouping-fused/pair/candidate-src/search_batch.go
+         0       20ms (flat, cum)  1.65% of Total
+         .          .    142:   defer func() {
+         .       10ms    143:       clear(scratch.postings[:])
+         .       10ms    144:       batchScratchPool.Put(scratch)
+         .          .    145:   }()
+         .          .    146:   postings := scratch.postings[:len(values)]
+         .          .    147:   source.batchPostings(values, postings, work)
+         .          .    148:   if work != nil {
+         .          .    149:       work.peakScratchBytes = max(work.peakScratchBytes, uint64(unsafe.Sizeof(batchScratch{})))
+ROUTINE ======================== github.com/typomaker/ruleix.batchPreparePostingGroups in /private/tmp/ruleix-production-path/grouping-fused/pair/candidate-src/batch_posting_groups.go
+     190ms      190ms (flat, cum) 15.70% of Total
+         .          .     20:func batchPreparePostingGroups(
+         .          .     21:   postings []*equalitySet, rows *[batchWidth]int, used *[batchWidth]bool, work *batchWork,
+         .          .     22:) int {
+         .          .     23:   count := 0
+         .          .     24:   var first *equalitySet
+     180ms      180ms     25:   for row, posting := range postings {
+         .          .     26:       if posting == nil {
+         .          .     27:           continue
+         .          .     28:       }
+         .          .     29:       if first == nil {
+         .          .     30:           first = posting
+         .          .     31:       }
+         .          .     32:       if posting != first {
+         .          .     33:           used[row] = false
+         .          .     34:           if len(postings) >= batchGroupHashMinRows && batchDiversePostingChunk(postings, rows[0], count, row, work) {
+         .          .     35:               return batchArrangeHashedPostingGroups(postings, rows, count, row, work)
+         .          .     36:           }
+         .          .     37:           // Prefix rows already belong to this group. Finish only the suffix;
+         .          .     38:           // assigning each mark also replaces a separate whole-buffer clear.
+         .          .     39:           for i := row + 1; i < len(postings); i++ {
+         .          .     40:               same := postings[i] == first
+         .          .     41:               used[i] = same
+         .          .     42:               if same {
+         .          .     43:                   rows[count] = i
+         .          .     44:                   count++
+         .          .     45:               }
+         .          .     46:           }
+         .          .     47:           return -count
+         .          .     48:       }
+         .          .     49:       used[row] = true
+         .          .     50:       rows[count] = row
+         .          .     51:       count++
+         .          .     52:   }
+      10ms       10ms     53:   if count == 0 {
+         .          .     54:       return 0
+         .          .     55:   }
+         .          .     56:   postings[0] = first
+         .          .     57:   rows[0] |= count << batchGroupRowBits
+         .          .     58:   return 1

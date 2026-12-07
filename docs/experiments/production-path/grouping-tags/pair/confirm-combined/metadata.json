@@ -1,0 +1,86 @@
+{
+  "method": "Disjoint calibrated case partitions, not pooled samples. Six original samples per version.",
+  "sources": [
+    {
+      "label": "confirm-20000",
+      "iterations": 20000,
+      "benchmarks": [
+        "BenchmarkRedundantMiss/Source80/Width100/missing",
+        "BenchmarkRedundantGrouping/Groups32/Width128/interleaved",
+        "BenchmarkRedundantGrouping/Groups128/Width128/interleaved",
+        "BenchmarkRedundantGrouping/Groups128/Width128/contiguous",
+        "BenchmarkRedundantGrouping/Groups128/Width128/eq-miss",
+        "BenchmarkRedundantMiss/Source64/Width100/first",
+        "BenchmarkRedundantMiss/Source64/Width100/later",
+        "BenchmarkRedundantMiss/Source64/Width100/missing",
+        "BenchmarkRedundantMiss/Source64/Width15/mixed",
+        "BenchmarkRedundantMiss/Source80/Width100/later",
+        "BenchmarkRedundantMiss/Source80/Width5/mixed"
+      ]
+    },
+    {
+      "label": "confirm-50000",
+      "iterations": 50000,
+      "benchmarks": [
+        "BenchmarkRedundantGrouping/Groups2/Width128/interleaved",
+        "BenchmarkRedundantGrouping/Groups3/Width128/interleaved",
+        "BenchmarkRedundantGrouping/Groups4/Width128/interleaved",
+        "BenchmarkRedundantGrouping/Groups8/Width128/interleaved",
+        "BenchmarkRedundantGrouping/Groups8/Width128/contiguous",
+        "BenchmarkRedundantGrouping/Groups15/Width128/interleaved",
+        "BenchmarkRedundantGrouping/Groups15/Width128/contiguous",
+        "BenchmarkRedundantGrouping/Groups16/Width128/interleaved",
+        "BenchmarkRedundantGrouping/Groups16/Width128/contiguous",
+        "BenchmarkRedundantGrouping/Groups32/Width128/contiguous",
+        "BenchmarkRedundantGrouping/Groups15/Width63/interleaved",
+        "BenchmarkRedundantGrouping/Groups15/Width63/contiguous",
+        "BenchmarkRedundantGrouping/Groups15/Width64/interleaved",
+        "BenchmarkRedundantGrouping/Groups15/Width64/contiguous",
+        "BenchmarkRedundantGrouping/Groups16/Width63/interleaved",
+        "BenchmarkRedundantGrouping/Groups16/Width63/contiguous",
+        "BenchmarkRedundantGrouping/Groups16/Width64/interleaved",
+        "BenchmarkRedundantGrouping/Groups16/Width64/contiguous",
+        "BenchmarkRedundantGrouping/Groups15/Width100/range-miss",
+        "BenchmarkRedundantGrouping/Groups15/Width64/range-miss",
+        "BenchmarkRedundantGrouping/Groups8/Width128/nil-mix",
+        "BenchmarkRedundantMiss/Source2/Width100/equality",
+        "BenchmarkRedundantMiss/Source2/Width15/mixed"
+      ]
+    },
+    {
+      "label": "confirm-100000",
+      "iterations": 100000,
+      "benchmarks": [
+        "BenchmarkProductionBatch/Fresh/mixed/100",
+        "BenchmarkProductionBatch/Fresh/intersectzero/100",
+        "BenchmarkProductionBatch/Repeated/tiny/15",
+        "BenchmarkRedundantNonanchor/Source64/Width1",
+        "BenchmarkRedundantTypedMiss/Source8/Width15/rowlater",
+        "BenchmarkRedundantGrouping/Groups1/Width16/interleaved",
+        "BenchmarkRedundantGrouping/Groups1/Width128/interleaved",
+        "BenchmarkRedundantGrouping/Groups2/Width16/interleaved",
+        "BenchmarkRedundantGrouping/Groups2/Width16/contiguous",
+        "BenchmarkRedundantGrouping/Groups2/Width128/contiguous",
+        "BenchmarkRedundantGrouping/Groups3/Width16/interleaved",
+        "BenchmarkRedundantGrouping/Groups3/Width16/contiguous",
+        "BenchmarkRedundantGrouping/Groups3/Width128/contiguous",
+        "BenchmarkRedundantGrouping/Groups4/Width16/interleaved",
+        "BenchmarkRedundantGrouping/Groups4/Width16/contiguous",
+        "BenchmarkRedundantGrouping/Groups4/Width128/contiguous",
+        "BenchmarkRedundantGrouping/Groups8/Width16/interleaved",
+        "BenchmarkRedundantGrouping/Groups8/Width16/contiguous",
+        "BenchmarkRedundantGrouping/Groups15/Width16/interleaved",
+        "BenchmarkRedundantGrouping/Groups15/Width16/contiguous",
+        "BenchmarkRedundantGrouping/Groups16/Width16/interleaved",
+        "BenchmarkRedundantGrouping/Groups16/Width16/contiguous",
+        "BenchmarkRedundantGrouping/Groups2/Width128/nil-mix",
+        "BenchmarkRedundantGrouping/Groups1/Width128/all-nil",
+        "BenchmarkRedundantGrouping/Groups2/Width100/tail-different",
+        "BenchmarkRedundantGrouping/Groups2/Width128/tail-different",
+        "BenchmarkRedundantMiss/Source64/Width15/later",
+        "BenchmarkRedundantMiss/Source8/Width1/hit",
+        "BenchmarkRedundantTypedMiss/Source80/Width15/first"
+      ]
+    }
+  ]
+}

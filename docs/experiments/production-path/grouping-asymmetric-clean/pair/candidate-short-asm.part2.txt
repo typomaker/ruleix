@@ -1,0 +1,480 @@
+  search_batch.go:307   0x1002b707c     9103e3fb        ADD $248, RSP, R27
+  search_batch.go:307   0x1002b7080     ad000f62        FSTPQ (F2, F3), (R27)
+  search_batch.go:307   0x1002b7084     ad4707e0        FLDPQ 224(RSP), (F0, F1)
+  search_batch.go:307   0x1002b7088     9103e3fb        ADD $248, RSP, R27
+  search_batch.go:307   0x1002b708c     ad400f62        FLDPQ (R27), (F2, F3)
+  search_batch.go:307   0x1002b7090     910023fb        ADD $8, RSP, R27
+  search_batch.go:307   0x1002b7094     ad000760        FSTPQ (F0, F1), (R27)
+  search_batch.go:307   0x1002b7098     ad010fe2        FSTPQ (F2, F3), 32(RSP)
+  search_batch.go:307   0x1002b709c     f940b7e0        MOVD 360(RSP), R0
+  search_batch.go:307   0x1002b70a0     94004264        CALL github.com/typomaker/ruleix.(*allRule[go.shape.[7]int]).isCardinalityZero(SB)
+  search_batch.go:306   0x1002b70a4     f940dbe2        MOVD 432(RSP), R2
+  search_batch.go:306   0x1002b70a8     f9406fe3        MOVD 216(RSP), R3
+  search_batch.go:306   0x1002b70ac     eb03005f        CMP R3, R2
+  search_batch.go:307   0x1002b70b0     3707fb60        TBNZ $0, R0, -37(PC)
+  search_batch.go:279   0x1002b70b4     f94063e0        MOVD 192(RSP), R0
+  search_batch.go:261   0x1002b70b8     b9409fe4        MOVWU 156(RSP), R4
+  search_batch.go:269   0x1002b70bc     aa0203e5        MOVD R2, R5
+  search_batch.go:282   0x1002b70c0     f940b3e6        MOVD 352(RSP), R6
+  search_batch.go:261   0x1002b70c4     54ffd9ec        BGT -305(PC)
+  search_batch.go:263   0x1002b70c8     aa1f03e0        MOVD ZR, R0
+  search_batch.go:263   0x1002b70cc     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_batch.go:263   0x1002b70d0     910503ff        ADD $320, RSP, RSP
+  search_batch.go:263   0x1002b70d4     d65f03c0        RET
+  search_batch.go:307   0x1002b70d8     97f742e6        CALL runtime.panicBounds(SB)
+  search_batch.go:307   0x1002b70dc     d503201f        NOOP
+  search_batch.go:250   0x1002b70e0     a90187e0        STP (R0, R1), 24(RSP)
+  search_batch.go:250   0x1002b70e4     a9028fe2        STP (R2, R3), 40(RSP)
+  search_batch.go:250   0x1002b70e8     a90397e4        STP (R4, R5), 56(RSP)
+  search_batch.go:250   0x1002b70ec     a9049fe6        STP (R6, R7), 72(RSP)
+  search_batch.go:250   0x1002b70f0     a905a7e8        STP (R8, R9), 88(RSP)
+  search_batch.go:250   0x1002b70f4     a906afea        STP (R10, R11), 104(RSP)
+  search_batch.go:250   0x1002b70f8     a907b7ec        STP (R12, R13), 120(RSP)
+  search_batch.go:250   0x1002b70fc     f90047ee        MOVD R14, 136(RSP)
+  search_batch.go:250   0x1002b7100     390243ef        MOVB R15, 144(RSP)
+  search_batch.go:250   0x1002b7104     aa1e03e3        MOVD R30, R3
+  search_batch.go:250   0x1002b7108     97f73a96        CALL runtime.morestack_noctxt.abi0(SB)
+  search_batch.go:250   0x1002b710c     a94187e0        LDP 24(RSP), (R0, R1)
+  search_batch.go:250   0x1002b7110     a9428fe2        LDP 40(RSP), (R2, R3)
+  search_batch.go:250   0x1002b7114     a94397e4        LDP 56(RSP), (R4, R5)
+  search_batch.go:250   0x1002b7118     a9449fe6        LDP 72(RSP), (R6, R7)
+  search_batch.go:250   0x1002b711c     a945a7e8        LDP 88(RSP), (R8, R9)
+  search_batch.go:250   0x1002b7120     a946afea        LDP 104(RSP), (R10, R11)
+  search_batch.go:250   0x1002b7124     a947b7ec        LDP 120(RSP), (R12, R13)
+  search_batch.go:250   0x1002b7128     f94047ee        MOVD 136(RSP), R14
+  search_batch.go:250   0x1002b712c     394243ef        MOVBU 144(RSP), R15
+  search_batch.go:250   0x1002b7130     17fffe74        JMP github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatchGroup(SB)
+  search_batch.go:250   0x1002b7134     00000000        ?
+  search_batch.go:250   0x1002b7138     00000000        ?
+  search_batch.go:250   0x1002b713c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatchChunk(SB) /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/candidate-src/search_batch.go
+  search_batch.go:132   0x1002b8020     f9400b90        MOVD 16(R28), R16
+  search_batch.go:132   0x1002b8024     d10343f1        SUB $208, RSP, R17
+  search_batch.go:132   0x1002b8028     eb10023f        CMP R16, R17
+  search_batch.go:132   0x1002b802c     540027c9        BLS 318(PC)
+  search_batch.go:132   0x1002b8030     d10543f4        SUB $336, RSP, R20
+  search_batch.go:132   0x1002b8034     a93ffa9d        STP (R29, R30), -8(R20)
+  search_batch.go:132   0x1002b8038     9100029f        MOVD R20, RSP
+  search_batch.go:132   0x1002b803c     d10023fd        SUB $8, RSP, R29
+  search_batch.go:132   0x1002b8040     f900bfe4        MOVD R4, 376(RSP)
+  search_batch.go:132   0x1002b8044     f900cbe7        MOVD R7, 400(RSP)
+  search_batch.go:132   0x1002b8048     f900a3ff        MOVD ZR, 320(RSP)
+  search_batch.go:132   0x1002b804c     39029fff        MOVB ZR, 167(RSP)
+  search_batch.go:132   0x1002b8050     390293ff        MOVB ZR, 164(RSP)
+  search_batch.go:135   0x1002b8054     f940502c        MOVD 160(R1), R12
+  search_batch.go:135   0x1002b8058     b4002585        CBZ R5, 300(PC)
+  search_batch.go:135   0x1002b805c     f900afe0        MOVD R0, 344(RSP)
+  search_batch.go:135   0x1002b8060     f900b3e1        MOVD R1, 352(RSP)
+  search_batch.go:135   0x1002b8064     f900b7e2        MOVD R2, 360(RSP)
+  search_batch.go:135   0x1002b8068     f900bbe3        MOVD R3, 368(RSP)
+  search_batch.go:135   0x1002b806c     3906a3ea        MOVB R10, 424(RSP)
+  search_batch.go:135   0x1002b8070     f900dbeb        MOVD R11, 432(RSP)
+  search_batch.go:135   0x1002b8074     f900cbe7        MOVD R7, 400(RSP)
+  search_batch.go:135   0x1002b8078     f900c7e6        MOVD R6, 392(RSP)
+  search_batch.go:135   0x1002b807c     f900c3e5        MOVD R5, 384(RSP)
+  search_batch.go:135   0x1002b8080     f900bfe4        MOVD R4, 376(RSP)
+  search_batch.go:135   0x1002b8084     f900d3e9        MOVD R9, 416(RSP)
+  search_batch.go:135   0x1002b8088     f900cfe8        MOVD R8, 408(RSP)
+  search_batch.go:135   0x1002b808c     ad400480        FLDPQ (R4), (F0, F1)
+  search_batch.go:135   0x1002b8090     9100609b        ADD $24, R4, R27
+  search_batch.go:135   0x1002b8094     ad400f62        FLDPQ (R27), (F2, F3)
+  search_batch.go:135   0x1002b8098     ad0687e0        FSTPQ (F0, F1), 208(RSP)
+  search_batch.go:135   0x1002b809c     9103a3fb        ADD $232, RSP, R27
+  search_batch.go:135   0x1002b80a0     ad000f62        FSTPQ (F2, F3), (R27)
+  search_batch.go:135   0x1002b80a4     ad4687e0        FLDPQ 208(RSP), (F0, F1)
+  search_batch.go:135   0x1002b80a8     9103a3fb        ADD $232, RSP, R27
+  search_batch.go:135   0x1002b80ac     ad400f62        FLDPQ (R27), (F2, F3)
+  search_batch.go:135   0x1002b80b0     910023fb        ADD $8, RSP, R27
+  search_batch.go:135   0x1002b80b4     ad000760        FSTPQ (F0, F1), (R27)
+  search_batch.go:135   0x1002b80b8     ad010fe2        FSTPQ (F2, F3), 32(RSP)
+  search_batch.go:135   0x1002b80bc     aa0c03e0        MOVD R12, R0
+  search_batch.go:135   0x1002b80c0     aa0203e1        MOVD R2, R1
+  search_batch.go:135   0x1002b80c4     aa0b03e2        MOVD R11, R2
+  search_batch.go:135   0x1002b80c8     9400012a        CALL github.com/typomaker/ruleix.batchAnchor[go.shape.[7]int](SB)
+  search_batch.go:138   0x1002b80cc     b7f80640        TBNZ $63, R0, 50(PC)
+  search_batch.go:138   0x1002b80d0     f101007f        CMP $64, R3
+  search_batch.go:138   0x1002b80d4     54000608        BHI 48(PC)
+  search_batch.go:135   0x1002b80d8     f90063e0        MOVD R0, 192(RSP)
+  search_batch.go:135   0x1002b80dc     f90087e2        MOVD R2, 264(RSP)
+  search_batch.go:135   0x1002b80e0     f90057e1        MOVD R1, 168(RSP)
+  search_batch.go:141   0x1002b80e4     b0005120        ADRP 10637312(PC), R0
+  search_batch.go:141   0x1002b80e8     913f8000        ADD $4064, R0, R0
+  search_batch.go:141   0x1002b80ec     97f75129        CALL sync.(*Pool).Get(SB)
+  search_batch.go:141   0x1002b80f0     f00044a2        ADRP 9007104(PC), R2
+  search_batch.go:141   0x1002b80f4     9124e042        ADD $2360, R2, R2
+  search_batch.go:141   0x1002b80f8     eb02001f        CMP R2, R0
+  search_batch.go:141   0x1002b80fc     54001fe1        BNE 255(PC)
+  search_batch.go:142   0x1002b8100     90fffe28        ADRP -245760(PC), R8
+  search_batch.go:142   0x1002b8104     91148108        ADD $1312, R8, R8
+  search_batch.go:142   0x1002b8108     a91287e8        STP (R8, R1), 296(RSP)
+  search_batch.go:142   0x1002b810c     f940b3e8        MOVD 352(RSP), R8
+  search_batch.go:142   0x1002b8110     f9009fe8        MOVD R8, 312(RSP)
+  search_batch.go:142   0x1002b8114     9104a3e9        ADD $296, RSP, R9
+  search_batch.go:142   0x1002b8118     f900a3e9        MOVD R9, 320(RSP)
+  search_batch.go:142   0x1002b811c     b24003e9        ORR $1, ZR, R9
+  search_batch.go:142   0x1002b8120     39029fe9        MOVB R9, 167(RSP)
+  search_batch.go:146   0x1002b8124     3980003b        MOVB (R1), R27
+  search_batch.go:146   0x1002b8128     f940c3e5        MOVD 384(RSP), R5
+  search_batch.go:146   0x1002b812c     f10200bf        CMP $128, R5
+  search_batch.go:146   0x1002b8130     54001e08        BHI 240(PC)
+  search_batch.go:141   0x1002b8134     f90093e1        MOVD R1, 288(RSP)
+  search_batch.go:147   0x1002b8138     f94057e8        MOVD 168(RSP), R8
+  search_batch.go:147   0x1002b813c     f9400d08        MOVD 24(R8), R8
+  search_batch.go:147   0x1002b8140     f94087e0        MOVD 264(RSP), R0
+  search_batch.go:147   0x1002b8144     aa0503e2        MOVD R5, R2
+  search_batch.go:147   0x1002b8148     f940c7e3        MOVD 392(RSP), R3
+  search_batch.go:147   0x1002b814c     aa0103e4        MOVD R1, R4
+  search_batch.go:147   0x1002b8150     b27903e6        ORR $128, ZR, R6
+  search_batch.go:147   0x1002b8154     f940dbe7        MOVD 432(RSP), R7
+  search_batch.go:147   0x1002b8158     f940bfe1        MOVD 376(RSP), R1
+  search_batch.go:147   0x1002b815c     d63f0100        CALL (R8)
+  search_batch.go:148   0x1002b8160     f940dbe0        MOVD 432(RSP), R0
+  search_batch.go:148   0x1002b8164     b40000c0        CBZ R0, 6(PC)
+  search_batch.go:149   0x1002b8168     f9401c08        MOVD 56(R0), R8
+  search_batch.go:149   0x1002b816c     f136011f        CMP $3456, R8
+  search_batch.go:149   0x1002b8170     d281b009        MOVD $3456, R9
+  search_batch.go:149   0x1002b8174     9a883128        CSEL LO, R9, R8, R8
+  search_batch.go:149   0x1002b8178     f9001c08        MOVD R8, 56(R0)
+  search_batch.go:157   0x1002b817c     aa1f03e3        MOVD ZR, R3
+  search_batch.go:157   0x1002b8180     aa1f03e8        MOVD ZR, R8
+  search_batch.go:157   0x1002b8184     f940c3e1        MOVD 384(RSP), R1
+  search_batch.go:135   0x1002b8188     aa0003e2        MOVD R0, R2
+  search_batch.go:157   0x1002b818c     f94093e0        MOVD 288(RSP), R0
+  search_batch.go:157   0x1002b8190     14000015        JMP 21(PC)
+  search_batch.go:139   0x1002b8194     f940b3ec        MOVD 352(RSP), R12
+  search_batch.go:139   0x1002b8198     f9405580        MOVD 168(R12), R0
+  search_batch.go:139   0x1002b819c     f940bbe1        MOVD 368(RSP), R1
+  search_batch.go:139   0x1002b81a0     f940bfe2        MOVD 376(RSP), R2
+  search_batch.go:139   0x1002b81a4     f940c3e3        MOVD 384(RSP), R3
+  search_batch.go:139   0x1002b81a8     f940c7e4        MOVD 392(RSP), R4
+  search_batch.go:139   0x1002b81ac     f940cbe5        MOVD 400(RSP), R5
+  search_batch.go:139   0x1002b81b0     f940cfe6        MOVD 408(RSP), R6
+  search_batch.go:139   0x1002b81b4     f940d3e7        MOVD 416(RSP), R7
+  search_batch.go:139   0x1002b81b8     aa1f03e8        MOVD ZR, R8
+  search_batch.go:139   0x1002b81bc     aa1f03e9        MOVD ZR, R9
+  search_batch.go:139   0x1002b81c0     aa1f03ea        MOVD ZR, R10
+  search_batch.go:139   0x1002b81c4     f940dbeb        MOVD 432(RSP), R11
+  search_batch.go:139   0x1002b81c8     97ffff02        CALL github.com/typomaker/ruleix.batchLocalSearch[go.shape.[7]int,go.shape.int](SB)
+  search_batch.go:139   0x1002b81cc     390293e0        MOVB R0, 164(RSP)
+  search_batch.go:139   0x1002b81d0     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_batch.go:139   0x1002b81d4     910543ff        ADD $336, RSP, RSP
+  search_batch.go:139   0x1002b81d8     d65f03c0        RET
+  search_batch.go:162   0x1002b81dc     91000463        ADD $1, R3, R3
+  search_batch.go:157   0x1002b81e0     aa0403e8        MOVD R4, R8
+  search_batch.go:157   0x1002b81e4     eb03003f        CMP R3, R1
+  search_batch.go:157   0x1002b81e8     5400008d        BLE 4(PC)
+  search_batch.go:158   0x1002b81ec     f8637804        MOVD (R0)(R3<<3), R4
+  search_batch.go:159   0x1002b81f0     b4ffff64        CBZ R4, -5(PC)
+  search_batch.go:159   0x1002b81f4     14000002        JMP 2(PC)
+  search_batch.go:164   0x1002b81f8     aa0803e4        MOVD R8, R4
+  search_batch.go:164   0x1002b81fc     540005c0        BEQ 46(PC)
+  search_batch.go:167   0x1002b8200     91120005        ADD $1152, R0, R5
+  search_batch.go:167   0x1002b8204     f9008fe5        MOVD R5, 280(RSP)
+  search_batch.go:167   0x1002b8208     91100006        ADD $1024, R0, R6
+  search_batch.go:167   0x1002b820c     f9008be6        MOVD R6, 272(RSP)
+  search_batch.go:167   0x1002b8210     aa0203e7        MOVD R2, R7
+  search_batch.go:167   0x1002b8214     b27903e2        ORR $128, ZR, R2
+  search_batch.go:167   0x1002b8218     97fd2256        CALL github.com/typomaker/ruleix.batchPreparePostingGroups(SB)
+  search_batch.go:168   0x1002b821c     b7f80100        TBNZ $63, R0, 8(PC)
+  search_batch.go:170   0x1002b8220     f102001f        CMP $128, R0
+  search_batch.go:170   0x1002b8224     54001628        BHI 177(PC)
+  search_batch.go:167   0x1002b8228     f9005be0        MOVD R0, 176(RSP)
+  search_batch.go:170   0x1002b822c     aa1f03e1        MOVD ZR, R1
+  search_batch.go:170   0x1002b8230     aa1f03e2        MOVD ZR, R2
+  search_batch.go:170   0x1002b8234     aa1f03e3        MOVD ZR, R3
+  search_batch.go:170   0x1002b8238     1400008c        JMP 140(PC)
+  search_batch.go:182   0x1002b823c     cb0003eb        NEG R0, R11
+  search_batch.go:182   0x1002b8240     f102017f        CMP $128, R11
+  search_batch.go:182   0x1002b8244     54000d48        BHI 106(PC)
+  search_batch.go:181   0x1002b8248     f940b3f0        MOVD 352(RSP), R16
+  search_batch.go:181   0x1002b824c     f9405a10        MOVD 176(R16), R16
+  search_batch.go:181   0x1002b8250     f94093f1        MOVD 288(RSP), R17
+  search_batch.go:181   0x1002b8254     f940dbf3        MOVD 432(RSP), R19
+  search_batch.go:181   0x1002b8258     a900cff1        STP (R17, R19), 8(RSP)
+  search_batch.go:181   0x1002b825c     f940afe0        MOVD 344(RSP), R0
+  search_batch.go:181   0x1002b8260     f940b7e2        MOVD 360(RSP), R2
+  search_batch.go:181   0x1002b8264     f940bbe3        MOVD 368(RSP), R3
+  search_batch.go:181   0x1002b8268     f940bfe4        MOVD 376(RSP), R4
+  search_batch.go:181   0x1002b826c     f940c3e5        MOVD 384(RSP), R5
+  search_batch.go:181   0x1002b8270     f940c7e6        MOVD 392(RSP), R6
+  search_batch.go:181   0x1002b8274     f940cbe7        MOVD 400(RSP), R7
+  search_batch.go:181   0x1002b8278     f940cfe8        MOVD 408(RSP), R8
+  search_batch.go:181   0x1002b827c     f940d3e9        MOVD 416(RSP), R9
+  search_batch.go:181   0x1002b8280     f9408fea        MOVD 280(RSP), R10
+  search_batch.go:181   0x1002b8284     b27903ec        ORR $128, ZR, R12
+  search_batch.go:181   0x1002b8288     aa0103ed        MOVD R1, R13
+  search_batch.go:181   0x1002b828c     f94063ee        MOVD 192(RSP), R14
+  search_batch.go:181   0x1002b8290     3946a3ef        MOVBU 424(RSP), R15
+  search_batch.go:181   0x1002b8294     aa1003e1        MOVD R16, R1
+  search_batch.go:181   0x1002b8298     97fffa1a        CALL github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatchGroup(SB)
+  search_batch.go:184   0x1002b829c     aa1f03f0        MOVD ZR, R16
+  search_batch.go:184   0x1002b82a0     f940c3e5        MOVD 384(RSP), R5
+  search_batch.go:184   0x1002b82a4     f9408bf1        MOVD 272(RSP), R17
+  search_batch.go:184   0x1002b82a8     f94093f3        MOVD 288(RSP), R19
+  search_batch.go:184   0x1002b82ac     f9408fea        MOVD 280(RSP), R10
+  search_batch.go:184   0x1002b82b0     1400000b        JMP 11(PC)
+  search_batch.go:165   0x1002b82b4     390293ff        MOVB ZR, 164(RSP)
+  search_batch.go:165   0x1002b82b8     39029fff        MOVB ZR, 167(RSP)
+  search_batch.go:165   0x1002b82bc     f940a3fa        MOVD 320(RSP), R26
+  search_batch.go:165   0x1002b82c0     f9400340        MOVD (R26), R0
+  search_batch.go:165   0x1002b82c4     d63f0000        CALL (R0)
+  search_batch.go:165   0x1002b82c8     394293e0        MOVBU 164(RSP), R0
+  search_batch.go:165   0x1002b82cc     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_batch.go:165   0x1002b82d0     910543ff        ADD $336, RSP, RSP
+  search_batch.go:165   0x1002b82d4     d65f03c0        RET
+  search_batch.go:184   0x1002b82d8     91000610        ADD $1, R16, R16
+  search_batch.go:184   0x1002b82dc     eb1000bf        CMP R16, R5
+  search_batch.go:184   0x1002b82e0     5400010d        BLE 8(PC)
+  search_batch.go:185   0x1002b82e4     38706a34        MOVBU (R17)(R16), R20
+  search_batch.go:185   0x1002b82e8     3707ff94        TBNZ $0, R20, -4(PC)
+  search_batch.go:185   0x1002b82ec     f8707a74        MOVD (R19)(R16<<3), R20
+  search_batch.go:185   0x1002b82f0     b4ffff54        CBZ R20, -6(PC)
+  search_batch.go:189   0x1002b82f4     aa1f03eb        MOVD ZR, R11
+  search_batch.go:184   0x1002b82f8     aa1003e1        MOVD R16, R1
+  search_batch.go:189   0x1002b82fc     1400000b        JMP 11(PC)
+  search_batch.go:199   0x1002b8300     390293e0        MOVB R0, 164(RSP)
+  search_batch.go:199   0x1002b8304     39029fff        MOVB ZR, 167(RSP)
+  search_batch.go:199   0x1002b8308     f940a3fa        MOVD 320(RSP), R26
+  search_batch.go:199   0x1002b830c     f9400340        MOVD (R26), R0
+  search_batch.go:199   0x1002b8310     d63f0000        CALL (R0)
+  search_batch.go:199   0x1002b8314     394293e0        MOVBU 164(RSP), R0
+  search_batch.go:199   0x1002b8318     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_batch.go:199   0x1002b831c     910543ff        ADD $336, RSP, RSP
+  search_batch.go:199   0x1002b8320     d65f03c0        RET
+  search_batch.go:189   0x1002b8324     91000610        ADD $1, R16, R16
+  search_batch.go:189   0x1002b8328     eb1000bf        CMP R16, R5
+  search_batch.go:189   0x1002b832c     540001cd        BLE 14(PC)
+  search_batch.go:190   0x1002b8330     38706a34        MOVBU (R17)(R16), R20
+  search_batch.go:190   0x1002b8334     3707ff94        TBNZ $0, R20, -4(PC)
+  search_batch.go:190   0x1002b8338     f8707a74        MOVD (R19)(R16<<3), R20
+  search_batch.go:190   0x1002b833c     f8617a75        MOVD (R19)(R1<<3), R21
+  search_batch.go:190   0x1002b8340     eb1402bf        CMP R20, R21
+  search_batch.go:190   0x1002b8344     54ffff01        BNE -8(PC)
+  search_batch.go:191   0x1002b8348     b24003f4        ORR $1, ZR, R20
+  search_batch.go:191   0x1002b834c     38306a34        MOVB R20, (R17)(R16)
+  search_batch.go:191   0x1002b8350     f102017f        CMP $128, R11
+  search_batch.go:191   0x1002b8354     54000482        BCS 36(PC)
+  search_batch.go:191   0x1002b8358     f82b7950        MOVD R16, (R10)(R11<<3)
+  search_batch.go:192   0x1002b835c     9100056b        ADD $1, R11, R11
+  search_batch.go:192   0x1002b8360     17fffff1        JMP -15(PC)
+  search_batch.go:196   0x1002b8364     f102017f        CMP $128, R11
+  search_batch.go:196   0x1002b8368     540003a8        BHI 29(PC)
+  search_batch.go:184   0x1002b836c     f90067e1        MOVD R1, 200(RSP)
+  search_batch.go:184   0x1002b8370     390297e0        MOVB R0, 165(RSP)
+  search_batch.go:195   0x1002b8374     f940b3f0        MOVD 352(RSP), R16
+  search_batch.go:195   0x1002b8378     f9405a10        MOVD 176(R16), R16
+  search_batch.go:196   0x1002b837c     f8617a6d        MOVD (R19)(R1<<3), R13
+  search_batch.go:195   0x1002b8380     f940dbf1        MOVD 432(RSP), R17
+  search_batch.go:195   0x1002b8384     a900c7f3        STP (R19, R17), 8(RSP)
+  search_batch.go:195   0x1002b8388     f940afe0        MOVD 344(RSP), R0
+  search_batch.go:195   0x1002b838c     aa1003e1        MOVD R16, R1
+  search_batch.go:195   0x1002b8390     f940b7e2        MOVD 360(RSP), R2
+  search_batch.go:195   0x1002b8394     f940bbe3        MOVD 368(RSP), R3
+  search_batch.go:195   0x1002b8398     f940bfe4        MOVD 376(RSP), R4
+  search_batch.go:195   0x1002b839c     f940c7e6        MOVD 392(RSP), R6
+  search_batch.go:195   0x1002b83a0     f940cbe7        MOVD 400(RSP), R7
+  search_batch.go:195   0x1002b83a4     f940cfe8        MOVD 408(RSP), R8
+  search_batch.go:195   0x1002b83a8     f940d3e9        MOVD 416(RSP), R9
+  search_batch.go:195   0x1002b83ac     b27903ec        ORR $128, ZR, R12
+  search_batch.go:195   0x1002b83b0     f94063ee        MOVD 192(RSP), R14
+  search_batch.go:195   0x1002b83b4     3946a3ef        MOVBU 424(RSP), R15
+  search_batch.go:195   0x1002b83b8     97fff9d2        CALL github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatchGroup(SB)
+  search_batch.go:195   0x1002b83bc     394297f0        MOVBU 165(RSP), R16
+  search_batch.go:195   0x1002b83c0     aa000200        ORR R0, R16, R0
+  search_batch.go:184   0x1002b83c4     f940c3e5        MOVD 384(RSP), R5
+  search_batch.go:191   0x1002b83c8     f9408fea        MOVD 280(RSP), R10
+  search_batch.go:184   0x1002b83cc     f94067f0        MOVD 200(RSP), R16
+  search_batch.go:185   0x1002b83d0     f9408bf1        MOVD 272(RSP), R17
+  search_batch.go:185   0x1002b83d4     f94093f3        MOVD 288(RSP), R19
+  search_batch.go:197   0x1002b83d8     17ffffc0        JMP -64(PC)
+  search_batch.go:196   0x1002b83dc     b27903e0        ORR $128, ZR, R0
+  search_batch.go:196   0x1002b83e0     97f73e24        CALL runtime.panicBounds(SB)
+  search_batch.go:191   0x1002b83e4     b27903e0        ORR $128, ZR, R0
+  search_batch.go:191   0x1002b83e8     97f73e22        CALL runtime.panicBounds(SB)
+  search_batch.go:182   0x1002b83ec     b27903e0        ORR $128, ZR, R0
+  search_batch.go:182   0x1002b83f0     97f73e20        CALL runtime.panicBounds(SB)
+  search_batch.go:170   0x1002b83f4     f90067e1        MOVD R1, 200(RSP)
+  search_batch.go:171   0x1002b83f8     f9005ff4        MOVD R20, 184(RSP)
+  search_batch.go:170   0x1002b83fc     39029be3        MOVB R3, 166(RSP)
+  search_batch.go:173   0x1002b8400     f940b3f3        MOVD 352(RSP), R19
+  search_batch.go:173   0x1002b8404     f9405a61        MOVD 176(R19), R1
+  search_batch.go:173   0x1002b8408     f940dbf3        MOVD 432(RSP), R19
+  search_batch.go:173   0x1002b840c     a900cff0        STP (R16, R19), 8(RSP)
+  search_batch.go:174   0x1002b8410     cb02028b        SUB R2, R20, R11
+  search_batch.go:174   0x1002b8414     b27903f0        ORR $128, ZR, R16
+  search_batch.go:174   0x1002b8418     cb02020c        SUB R2, R16, R12
+  search_batch.go:174   0x1002b841c     8b020e2a        ADD R2<<3, R17, R10
+  search_batch.go:173   0x1002b8420     f940afe0        MOVD 344(RSP), R0
+  search_batch.go:173   0x1002b8424     f940b7e2        MOVD 360(RSP), R2
+  search_batch.go:173   0x1002b8428     f940bbe3        MOVD 368(RSP), R3
+  search_batch.go:173   0x1002b842c     f940bfe4        MOVD 376(RSP), R4
+  search_batch.go:173   0x1002b8430     f940c3e5        MOVD 384(RSP), R5
+  search_batch.go:173   0x1002b8434     f940c7e6        MOVD 392(RSP), R6
+  search_batch.go:173   0x1002b8438     f940cbe7        MOVD 400(RSP), R7
+  search_batch.go:173   0x1002b843c     f940cfe8        MOVD 408(RSP), R8
+  search_batch.go:173   0x1002b8440     f940d3e9        MOVD 416(RSP), R9
+  search_batch.go:173   0x1002b8444     f94063ee        MOVD 192(RSP), R14
+  search_batch.go:173   0x1002b8448     3946a3ef        MOVBU 424(RSP), R15
+  search_batch.go:173   0x1002b844c     97fff9ad        CALL github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatchGroup(SB)
+  search_batch.go:173   0x1002b8450     39429bf0        MOVBU 166(RSP), R16
+  search_batch.go:173   0x1002b8454     aa000203        ORR R0, R16, R3
+  search_batch.go:170   0x1002b8458     f94067f0        MOVD 200(RSP), R16
+  search_batch.go:170   0x1002b845c     91000601        ADD $1, R16, R1
+  search_batch.go:170   0x1002b8460     f9405be0        MOVD 176(RSP), R0
+  search_batch.go:170   0x1002b8464     f9405fe2        MOVD 184(RSP), R2
+  search_batch.go:170   0x1002b8468     eb01001f        CMP R1, R0
+  search_batch.go:170   0x1002b846c     540001ed        BLE 15(PC)
+  search_batch.go:170   0x1002b8470     f94093f0        MOVD 288(RSP), R16
+  search_batch.go:170   0x1002b8474     f8617a0d        MOVD (R16)(R1<<3), R13
+  search_batch.go:171   0x1002b8478     f102005f        CMP $128, R2
+  search_batch.go:171   0x1002b847c     54000322        BCS 25(PC)
+  search_batch.go:171   0x1002b8480     f9408ff1        MOVD 280(RSP), R17
+  search_batch.go:171   0x1002b8484     f8627a33        MOVD (R17)(R2<<3), R19
+  search_batch.go:171   0x1002b8488     9348fe74        ASR $8, R19, R20
+  search_batch.go:172   0x1002b848c     d3401e75        UBFX $0, R19, $8, R21
+  search_batch.go:172   0x1002b8490     f8227a35        MOVD R21, (R17)(R2<<3)
+  search_batch.go:174   0x1002b8494     f102029f        CMP $128, R20
+  search_batch.go:174   0x1002b8498     540001e8        BHI 15(PC)
+  search_batch.go:174   0x1002b849c     eb93205f        CMP R19->8, R2
+  search_batch.go:174   0x1002b84a0     54fffaa9        BLS -43(PC)
+  search_batch.go:174   0x1002b84a4     1400000a        JMP 10(PC)
+  search_batch.go:177   0x1002b84a8     390293e3        MOVB R3, 164(RSP)
+  search_batch.go:177   0x1002b84ac     39029fff        MOVB ZR, 167(RSP)
+  search_batch.go:177   0x1002b84b0     f940a3fa        MOVD 320(RSP), R26
+  search_batch.go:177   0x1002b84b4     f9400340        MOVD (R26), R0
+  search_batch.go:177   0x1002b84b8     d63f0000        CALL (R0)
+  search_batch.go:177   0x1002b84bc     394293e0        MOVBU 164(RSP), R0
+  search_batch.go:177   0x1002b84c0     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_batch.go:177   0x1002b84c4     910543ff        ADD $336, RSP, RSP
+  search_batch.go:177   0x1002b84c8     d65f03c0        RET
+  search_batch.go:174   0x1002b84cc     aa1403e0        MOVD R20, R0
+  search_batch.go:174   0x1002b84d0     97f73de8        CALL runtime.panicBounds(SB)
+  search_batch.go:174   0x1002b84d4     aa1403e0        MOVD R20, R0
+  search_batch.go:174   0x1002b84d8     b27903e1        ORR $128, ZR, R1
+  search_batch.go:174   0x1002b84dc     97f73de5        CALL runtime.panicBounds(SB)
+  search_batch.go:171   0x1002b84e0     b27903e0        ORR $128, ZR, R0
+  search_batch.go:171   0x1002b84e4     97f73de3        CALL runtime.panicBounds(SB)
+  search_batch.go:170   0x1002b84e8     b27903e1        ORR $128, ZR, R1
+  search_batch.go:170   0x1002b84ec     97f73de1        CALL runtime.panicBounds(SB)
+  search_batch.go:146   0x1002b84f0     b27903e0        ORR $128, ZR, R0
+  search_batch.go:146   0x1002b84f4     97f73ddf        CALL runtime.panicBounds(SB)
+  search_batch.go:141   0x1002b84f8     aa0203e1        MOVD R2, R1
+  search_batch.go:141   0x1002b84fc     900048c2        ADRP 9535488(PC), R2
+  search_batch.go:141   0x1002b8500     9129c042        ADD $2672, R2, R2
+  search_batch.go:141   0x1002b8504     97f577f7        CALL runtime.panicdottypeE(SB)
+  search_batch.go:135   0x1002b8508     97f73dda        CALL runtime.panicBounds(SB)
+  search_batch.go:135   0x1002b850c     d503201f        NOOP
+  search_batch.go:135   0x1002b8510     97f63488        CALL runtime.deferreturn(SB)
+  search_batch.go:135   0x1002b8514     394293e0        MOVBU 164(RSP), R0
+  search_batch.go:135   0x1002b8518     a97ffbfd        LDP -8(RSP), (R29, R30)
+  search_batch.go:135   0x1002b851c     910543ff        ADD $336, RSP, RSP
+  search_batch.go:135   0x1002b8520     d65f03c0        RET
+  search_batch.go:132   0x1002b8524     a90087e0        STP (R0, R1), 8(RSP)
+  search_batch.go:132   0x1002b8528     a9018fe2        STP (R2, R3), 24(RSP)
+  search_batch.go:132   0x1002b852c     a90297e4        STP (R4, R5), 40(RSP)
+  search_batch.go:132   0x1002b8530     a9039fe6        STP (R6, R7), 56(RSP)
+  search_batch.go:132   0x1002b8534     a904a7e8        STP (R8, R9), 72(RSP)
+  search_batch.go:132   0x1002b8538     390163ea        MOVB R10, 88(RSP)
+  search_batch.go:132   0x1002b853c     f90033eb        MOVD R11, 96(RSP)
+  search_batch.go:132   0x1002b8540     aa1e03e3        MOVD R30, R3
+  search_batch.go:132   0x1002b8544     97f73587        CALL runtime.morestack_noctxt.abi0(SB)
+  search_batch.go:132   0x1002b8548     a94087e0        LDP 8(RSP), (R0, R1)
+  search_batch.go:132   0x1002b854c     a9418fe2        LDP 24(RSP), (R2, R3)
+  search_batch.go:132   0x1002b8550     a94297e4        LDP 40(RSP), (R4, R5)
+  search_batch.go:132   0x1002b8554     a9439fe6        LDP 56(RSP), (R6, R7)
+  search_batch.go:132   0x1002b8558     a944a7e8        LDP 72(RSP), (R8, R9)
+  search_batch.go:132   0x1002b855c     394163ea        MOVBU 88(RSP), R10
+  search_batch.go:132   0x1002b8560     f94033eb        MOVD 96(RSP), R11
+  search_batch.go:132   0x1002b8564     17fffeaf        JMP github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatchChunk(SB)
+  search_batch.go:132   0x1002b8568     00000000        ?
+  search_batch.go:132   0x1002b856c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatch(SB) /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/candidate-src/search_batch.go
+  search_batch.go:60    0x1002b87a0     f9400b90        MOVD 16(R28), R16
+  search_batch.go:60    0x1002b87a4     d10103f1        SUB $64, RSP, R17
+  search_batch.go:60    0x1002b87a8     eb10023f        CMP R16, R17
+  search_batch.go:60    0x1002b87ac     54001dc9        BLS 238(PC)
+  search_batch.go:60    0x1002b87b0     f8140ffe        MOVD.W R30, -192(RSP)
+  search_batch.go:60    0x1002b87b4     f81f83fd        MOVD R29, -8(RSP)
+  search_batch.go:60    0x1002b87b8     d10023fd        SUB $8, RSP, R29
+  search_batch.go:60    0x1002b87bc     f9006fe2        MOVD R2, 216(RSP)
+  search_batch.go:60    0x1002b87c0     f9007be5        MOVD R5, 240(RSP)
+  search_batch.go:60    0x1002b87c4     f9005bff        MOVD ZR, 176(RSP)
+  search_batch.go:60    0x1002b87c8     3901bfff        MOVB ZR, 111(RSP)
+  search_batch.go:60    0x1002b87cc     3901b7ff        MOVB ZR, 109(RSP)
+  search_batch.go:61    0x1002b87d0     eb0300df        CMP R3, R6
+  search_batch.go:61    0x1002b87d4     54001b21        BNE 217(PC)
+  search_batch.go:64    0x1002b87d8     b40013e3        CBZ R3, 159(PC)
+  search_batch.go:61    0x1002b87dc     f90067e0        MOVD R0, 200(RSP)
+  search_batch.go:61    0x1002b87e0     f9006be1        MOVD R1, 208(RSP)
+  search_batch.go:61    0x1002b87e4     390423e8        MOVB R8, 264(RSP)
+  search_batch.go:61    0x1002b87e8     f9008be9        MOVD R9, 272(RSP)
+  search_batch.go:61    0x1002b87ec     f9007be5        MOVD R5, 240(RSP)
+  search_batch.go:61    0x1002b87f0     f90077e4        MOVD R4, 232(RSP)
+  search_batch.go:61    0x1002b87f4     f9006fe2        MOVD R2, 216(RSP)
+  search_batch.go:61    0x1002b87f8     f90073e3        MOVD R3, 224(RSP)
+  search_batch.go:61    0x1002b87fc     f90083e7        MOVD R7, 256(RSP)
+  search_batch.go:61    0x1002b8800     f9007fe6        MOVD R6, 248(RSP)
+  search_batch.go:67    0x1002b8804     f9404421        MOVD 136(R1), R1
+  search_batch.go:67    0x1002b8808     aa0303e2        MOVD R3, R2
+  search_batch.go:67    0x1002b880c     94001d5d        CALL github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).batchContext(SB)
+  search_batch.go:67    0x1002b8810     a90807e0        STP (R0, R1), 128(RSP)
+  search_batch.go:67    0x1002b8814     390243e2        MOVB R2, 144(RSP)
+  search_batch.go:67    0x1002b8818     390247e3        MOVB R3, 145(RSP)
+  search_batch.go:72    0x1002b881c     f94073e3        MOVD 224(RSP), R3
+  search_batch.go:72    0x1002b8820     f100407f        CMP $16, R3
+  search_batch.go:72    0x1002b8824     5400016b        BLT 11(PC)
+  search_batch.go:72    0x1002b8828     f94067e0        MOVD 200(RSP), R0
+  search_batch.go:72    0x1002b882c     3941000c        MOVBU 64(R0), R12
+  search_batch.go:72    0x1002b8830     3600012c        TBZ $0, R12, 9(PC)
+  search_batch.go:72    0x1002b8834     3941040c        MOVBU 65(R0), R12
+  search_batch.go:72    0x1002b8838     370000ec        TBNZ $0, R12, 7(PC)
+  search_batch.go:72    0x1002b883c     3941080c        MOVBU 66(R0), R12
+  search_batch.go:72    0x1002b8840     370000ac        TBNZ $0, R12, 5(PC)
+  search_batch.go:73    0x1002b8844     b24003ec        ORR $1, ZR, R12
+  search_batch.go:73    0x1002b8848     3903c42c        MOVB R12, 241(R1)
+  search_batch.go:73    0x1002b884c     14000003        JMP 3(PC)
+  search_batch.go:90    0x1002b8850     f94067e0        MOVD 200(RSP), R0
+  search_batch.go:72    0x1002b8854     b24003ec        ORR $1, ZR, R12
+  search_batch.go:75    0x1002b8858     f9406bed        MOVD 208(RSP), R13
+  search_batch.go:75    0x1002b885c     f94049ae        MOVD 144(R13), R14
+  search_batch.go:75    0x1002b8860     90fffe2f        ADRP -245760(PC), R15
+  search_batch.go:75    0x1002b8864     911601ef        ADD $1408, R15, R15
+  search_batch.go:75    0x1002b8868     910203e1        ADD $128, RSP, R1
+  search_batch.go:75    0x1002b886c     a90987ef        STP (R15, R1), 152(RSP)
+  search_batch.go:75    0x1002b8870     f90057ee        MOVD R14, 168(RSP)
+  search_batch.go:75    0x1002b8874     910263ee        ADD $152, RSP, R14
+  search_batch.go:75    0x1002b8878     f9005bee        MOVD R14, 176(RSP)
+  search_batch.go:75    0x1002b887c     3901bfec        MOVB R12, 111(RSP)
+  search_batch.go:81    0x1002b8880     540007cb        BLT 62(PC)
+  search_batch.go:90    0x1002b8884     a940080c        LDP (R0), (R12, R2)
+  search_batch.go:90    0x1002b8888     f941adae        MOVD 856(R13), R14
+  search_batch.go:90    0x1002b888c     eb0c01df        CMP R12, R14
+  search_batch.go:90    0x1002b8890     54000040        BEQ 2(PC)
+  search_batch.go:90    0x1002b8894     aa1f03e2        MOVD ZR, R2
+  search_batch.go:93    0x1002b8898     394423ea        MOVBU 264(RSP), R10
+  search_batch.go:93    0x1002b889c     aa0a03ec        MOVD R10, R12
+  search_batch.go:93    0x1002b88a0     3400044c        CBZW R12, 34(PC)
+  search_batch.go:93    0x1002b88a4     54000421        BNE 33(PC)
+  search_batch.go:93    0x1002b88a8     3941804e        MOVBU 96(R2), R14
+  search_batch.go:93    0x1002b88ac     360003ee        TBZ $0, R14, 31(PC)
+  search_batch.go:93    0x1002b88b0     394247ee        MOVBU 145(RSP), R14
+  search_batch.go:93    0x1002b88b4     370003ae        TBNZ $0, R14, 29(PC)
+  search_batch.go:99    0x1002b88b8     71001d9f        CMPW $7, R12
+  search_batch.go:99    0x1002b88bc     540002e1        BNE 23(PC)
+  search_batch.go:99    0x1002b88c0     3941844c        MOVBU 97(R2), R12
+  search_batch.go:99    0x1002b88c4     370002ac        TBNZ $0, R12, 21(PC)
+  search_batch.go:100   0x1002b88c8     f9404da0        MOVD 152(R13), R0
+  search_batch.go:100   0x1002b88cc     f9406fe2        MOVD 216(RSP), R2
+  search_batch.go:100   0x1002b88d0     f94077e4        MOVD 232(RSP), R4
+  search_batch.go:100   0x1002b88d4     f9407be5        MOVD 240(RSP), R5
+  search_batch.go:100   0x1002b88d8     f9407fe6        MOVD 248(RSP), R6
+  search_batch.go:100   0x1002b88dc     f94083e7        MOVD 256(RSP), R7
+  search_batch.go:100   0x1002b88e0     aa1f03e8        MOVD ZR, R8
+  search_batch.go:100   0x1002b88e4     aa1f03e9        MOVD ZR, R9
+  search_batch.go:100   0x1002b88e8     aa1f03ea        MOVD ZR, R10
+  search_batch.go:100   0x1002b88ec     f9408beb        MOVD 272(RSP), R11
+  search_batch.go:100   0x1002b88f0     97fffd38        CALL github.com/typomaker/ruleix.batchLocalSearch[go.shape.[7]int,go.shape.int](SB)
+  search_batch.go:100   0x1002b88f4     3901b7e0        MOVB R0, 109(RSP)
+  search_batch.go:100   0x1002b88f8     3901bfff        MOVB ZR, 111(RSP)

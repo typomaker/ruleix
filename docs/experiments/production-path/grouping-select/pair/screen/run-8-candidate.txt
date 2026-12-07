@@ -1,0 +1,53 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionBatch/Fresh/mixed/100               20000         13437 ns/op           100.0 conditions/request          4.000 output-capacity/offer         22750 p99-ns/request        24916 p99.9-ns/request      96630 rows/index        20000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Fresh/intersectzero/100       20000          2948 ns/op           100.0 conditions/request          0 output-capacity/offer          3167 p99-ns/request         4500 p99.9-ns/request      96630 rows/index        20000 unique-requests         0 B/op          0 allocs/op
+BenchmarkProductionBatch/Repeated/tiny/15              20000          1917 ns/op            15.00 conditions/request             1.000 output-capacity/offer          2542 p99-ns/request         2667 p99.9-ns/request      96630 rows/index          0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width16/interleaved             20000           627.5 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups1/Width128/interleaved            20000          3120 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width16/interleaved             20000           910.2 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width16/contiguous              20000           834.9 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width128/interleaved            20000          4175 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width128/contiguous             20000          3394 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups2/Width128/nil-mix                20000          3325 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width16/interleaved             20000          1063 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width16/contiguous              20000           981.5 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width16/range-miss              20000          1009 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width16/eq-miss                 20000           711.4 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width128/interleaved            20000          4430 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups3/Width128/contiguous             20000          3614 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width16/interleaved             20000          1235 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width16/contiguous              20000          1157 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width128/interleaved            20000          4668 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups4/Width128/contiguous             20000          3837 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width16/interleaved             20000          1963 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width16/contiguous              20000          1846 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width128/interleaved            20000          5835 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups8/Width128/contiguous             20000          4644 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width16/interleaved            20000          3110 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width16/contiguous             20000          3083 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width63/interleaved            20000          4927 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width63/contiguous             20000          4370 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width64/interleaved            20000          4987 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width64/contiguous             20000          4432 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width128/interleaved           20000          7811 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups15/Width128/contiguous            20000          6502 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width16/interleaved            20000          3414 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width16/contiguous             20000          3375 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width63/interleaved            20000          5241 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width63/contiguous             20000          4648 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width64/interleaved            20000          4677 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width64/contiguous             20000          4480 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width128/interleaved           20000          6762 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups16/Width128/contiguous            20000          6417 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width128/interleaved           20000          9370 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups32/Width128/contiguous            20000          9063 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/interleaved          20000         25419 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/contiguous           20000         25423 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/eq-miss              20000         10210 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/missing                   20000         12242 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantNonanchor/Source64/Width1                        20000           194.6 ns/op         0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source8/Width15/rowlater               20000          1870 ns/op           0 B/op          0 allocs/op
+PASS

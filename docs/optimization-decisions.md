@@ -350,3 +350,8 @@ See [evidence and controls](production-path-experiments.md).
 
 Accept direct reuse of the previous complete Between source mask for equal captured endpoints. Preserve class-key lookup for different raws. Untimed class comparisons fall 1464 -> 136 in the returning-class control, with unchanged getter and mask-evaluation budgets. Initial mean flags receive longer paired confirmation; all required checks pass.
 See [evidence and controls](production-path-experiments.md).
+
+## Production path candidate 3 (2026-12-07)
+
+Accept bounded stable posting grouping after the recorded linked-row, metadata and uint8-mark corrections. Return empty chunks before grouping; reuse first-group rows and fuse mark assignment with collection; preserve the bool-marked fused loop for remaining low-diversity groups; hash at width64+ only after an exact four-distinct prefix or sixteen-distinct spread proof. Keep posting identity, group and row order, getter budgets, collision resolution and per-group Local fallback. Temporary row-end tags are removed before filtering; no Index or pool growth. All required checks pass. A two-collision prefix limit and four-collision spread limit keep dense samples on the ordinary loop; captured-reference return removes a caller save but does not reduce the overall ABI frame. Supplemental hit/miss collision controls and late-collision correctness are checked separately from the identical production bank.
+See [evidence and controls](production-path-experiments.md).

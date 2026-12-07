@@ -1,0 +1,38 @@
+Total: 2.20s
+ROUTINE ======================== github.com/typomaker/ruleix.batchMixedPostingGroups[go.shape.[4]int,go.shape.int] in /private/tmp/ruleix-production-path/grouping-pair/pair/candidate-src/batch_posting_pair.go
+      40ms      1.58s (flat, cum) 71.82% of Total
+         .          .      7:func batchMixedPostingGroups[C any, ID comparable](
+         .          .      8:   ix *Index[C, ID], root *allRule[C], local *localContext[C, ID], values []C, found [][]ID,
+         .          .      9:   anchor int, strategy batchStrategy, scratch *batchScratch, work *batchWork, firstCount, start int,
+         .          .     10:) bool {
+         .          .     11:   postings := scratch.postings[:len(values)]
+         .          .     12:   first := postings[scratch.rows[0]]
+         .          .     13:   second := postings[start]
+         .          .     14:   right := len(values) - 1
+         .          .     15:   scratch.rows[right] = start
+      10ms       10ms     16:   for row := start + 1; row < len(postings); row++ {
+      10ms       10ms     17:       posting := postings[row]
+         .          .     18:       if posting == nil {
+         .          .     19:           continue
+         .          .     20:       }
+         .          .     21:       switch posting {
+      10ms       10ms     22:       case first:
+         .          .     23:           scratch.rows[firstCount] = row
+         .          .     24:           firstCount++
+         .          .     25:       case second:
+      10ms       10ms     26:           right--
+         .          .     27:           scratch.rows[right] = row
+         .          .     28:       default:
+         .          .     29:           return batchHashPostingGroups(ix, root, local, values, found,
+         .          .     30:               anchor, strategy, scratch, work, firstCount, right, row)
+         .          .     31:       }
+         .          .     32:   }
+         .          .     33:   // Restore the second partition's row order before any filter is executed.
+         .          .     34:   for left, hi := right, len(values)-1; left < hi; left, hi = left+1, hi-1 {
+         .          .     35:       scratch.rows[left], scratch.rows[hi] = scratch.rows[hi], scratch.rows[left]
+         .          .     36:   }
+         .      840ms     37:   matched := ix.searchBatchGroup(root, local, values, found,
+         .          .     38:       scratch.rows[:firstCount], first, anchor, strategy, scratch, work)
+         .      700ms     39:   return ix.searchBatchGroup(root, local, values, found,
+         .          .     40:       scratch.rows[right:len(values)], second, anchor, strategy, scratch, work) || matched
+         .          .     41:}

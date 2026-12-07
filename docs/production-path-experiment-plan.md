@@ -1,6 +1,6 @@
 # Production search path experiment plan
 
-Status: active; candidates 1 and 4 are accepted; candidate 3 follows.
+Status: active; candidates 1 and 4 are committed (`173fb637`, `c0f3c9db`); candidate 3 is accepted; candidate 2 follows.
 Recorded: 2026-12-07.
 
 ## Outcome and scope
@@ -17,7 +17,7 @@ Execution was approved on 2026-12-07. Original main: `f6e355f4427d22470cfe5f1979
 
 - [x] Candidate 1: repeated equality posting lookups; accepted `eq-final`.
 - [x] Candidate 4: repeated Between boundary-class result searches; accepted `between-final`.
-- [ ] Candidate 3: repeated batch grouping scans.
+- [x] Candidate 3: repeated batch grouping scans; accepted `grouping-asymmetric-clean`.
 - [ ] Candidate 2: Between preparation for eliminated source IDs.
 - [ ] Candidate 5: final tiny-dispatch alive scan.
 - [ ] Cumulative comparison against the original frozen main.

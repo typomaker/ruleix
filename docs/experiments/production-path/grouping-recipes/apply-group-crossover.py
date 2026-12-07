@@ -1,0 +1,4 @@
+from pathlib import Path
+p=Path('batch_posting_groups.go');s=p.read_text();assert 'const batchGroupHashDistinct = 16' in s;s=s.replace('const batchGroupHashDistinct = 16','const batchGroupHashDistinct = 8').replace('at least sixteen groups','at least eight groups');p.write_text(s)
+p=Path('redundant_grouping_benchmark_test.go');s=p.read_text();old='[]int{1, 2, 3, 4, 8, 15, 16, 32, 128}';assert old in s;s=s.replace(old,'[]int{1, 2, 3, 4, 7, 8, 9, 15, 16, 32, 128}');old='groups == 3 || groups == 15 || groups == 16 || groups == 32';assert old in s;s=s.replace(old,'groups == 3 || groups == 7 || groups == 8 || groups == 9 || groups == 15 || groups == 16 || groups == 32');p.write_text(s)
+p=Path('/private/tmp/ruleix-production-path/controls.py');s=p.read_text().replace('g in [3,15,16,32]','g in [3,7,8,9,15,16,32]').replace('for g in [1,2,3,4,8,15,16,32,128]','for g in [1,2,3,4,7,8,9,15,16,32,128]');p.write_text(s)

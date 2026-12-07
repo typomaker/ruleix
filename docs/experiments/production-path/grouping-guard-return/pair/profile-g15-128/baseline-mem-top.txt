@@ -1,0 +1,30 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-07 10:53:53 MSK
+Showing nodes accounting for 21492, 99.92% of 21509 total
+Dropped 19 nodes (cum <= 107)
+      flat  flat%   sum%        cum   cum%
+     16384 76.17% 76.17%      16384 76.17%  regexp/syntax.(*parser).collapse
+      4681 21.76% 97.94%       4681 21.76%  regexp/syntax.(*parser).newRegexp (inline)
+       256  1.19% 99.13%        256  1.19%  regexp.onePassCopy
+       171   0.8% 99.92%        171   0.8%  runtime/pprof.(*protobuf).varint (inline)
+         0     0% 99.92%      21321 99.13%  github.com/typomaker/ruleix_test.BenchmarkRedundantGrouping
+         0     0% 99.92%      21321 99.13%  regexp.Compile (inline)
+         0     0% 99.92%      21321 99.13%  regexp.compile
+         0     0% 99.92%        256  1.19%  regexp.compileOnePass
+         0     0% 99.92%      16384 76.17%  regexp/syntax.(*parser).concat
+         0     0% 99.92%       4681 21.76%  regexp/syntax.(*parser).op
+         0     0% 99.92%      21065 97.94%  regexp/syntax.Parse (inline)
+         0     0% 99.92%      21065 97.94%  regexp/syntax.parse
+         0     0% 99.92%        187  0.87%  runtime/pprof.(*profileBuilder).build
+         0     0% 99.92%        171   0.8%  runtime/pprof.(*profileBuilder).pbSample
+         0     0% 99.92%        171   0.8%  runtime/pprof.(*protobuf).int64 (inline)
+         0     0% 99.92%        171   0.8%  runtime/pprof.(*protobuf).int64s
+         0     0% 99.92%        171   0.8%  runtime/pprof.(*protobuf).uint64 (inline)
+         0     0% 99.92%        187  0.87%  runtime/pprof.profileWriter
+         0     0% 99.92%      21321 99.13%  testing.(*B).Run
+         0     0% 99.92%      21321 99.13%  testing.(*B).run1.func1
+         0     0% 99.92%      21321 99.13%  testing.(*B).runN
+         0     0% 99.92%      21321 99.13%  testing.(*matcher).fullName
+         0     0% 99.92%      21321 99.13%  testing.simpleMatch.matches
+         0     0% 99.92%      21321 99.13%  testing/internal/testdeps.TestDeps.MatchString

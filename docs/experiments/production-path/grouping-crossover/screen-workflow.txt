@@ -1,0 +1,127 @@
+All scalar outputs, getter traces, counts and bool agree
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkProductionBatch/Fresh/intersectzero/100: 2941.5 -> 2906 ns/op (-1.21%)
+BenchmarkProductionBatch/Fresh/intersectzero/100: 3166 -> 3125 p99-ns/request
+BenchmarkProductionBatch/Fresh/intersectzero/100: 8187 -> 5104.5 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/mixed/100: 13468 -> 13418.5 ns/op (-0.37%)
+BenchmarkProductionBatch/Fresh/mixed/100: 22812.5 -> 22771 p99-ns/request
+BenchmarkProductionBatch/Fresh/mixed/100: 25250.5 -> 24937.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/intersectzero/5: 771.35 -> 770.05 ns/op (-0.17%)
+BenchmarkProductionBatch/Repeated/intersectzero/5: 1000 -> 959 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/storezero/5: 481.1 -> 479 ns/op (-0.44%)
+BenchmarkProductionBatch/Repeated/storezero/5: 521 -> 500 p99-ns/request
+BenchmarkProductionBatch/Repeated/tiny/15: 1943 -> 1928.5 ns/op (-0.75%)
+BenchmarkProductionBatch/Repeated/tiny/15: 2584 -> 2604.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/tiny/15: 6604.5 -> 2750 p99.9-ns/request
+BenchmarkRedundantGrouping/Groups1/Width128/all-nil: 591.95 -> 570.75 ns/op (-3.58%)
+BenchmarkRedundantGrouping/Groups1/Width128/interleaved: 3172 -> 3112 ns/op (-1.89%)
+BenchmarkRedundantGrouping/Groups1/Width16/interleaved: 627.75 -> 631.3 ns/op (+0.57%)
+BenchmarkRedundantGrouping/Groups128/Width128/contiguous: 28802 -> 24673 ns/op (-14.34%)
+BenchmarkRedundantGrouping/Groups128/Width128/eq-miss: 14158 -> 10062 ns/op (-28.93%)
+BenchmarkRedundantGrouping/Groups128/Width128/interleaved: 28698.5 -> 24755 ns/op (-13.74%)
+BenchmarkRedundantGrouping/Groups15/Width100/range-miss: 5810 -> 5190.5 ns/op (-10.66%)
+BenchmarkRedundantGrouping/Groups15/Width128/contiguous: 6189 -> 6088.5 ns/op (-1.62%)
+BenchmarkRedundantGrouping/Groups15/Width128/interleaved: 7283 -> 6458.5 ns/op (-11.32%)
+BenchmarkRedundantGrouping/Groups15/Width16/contiguous: 3109 -> 3114.5 ns/op (+0.18%)
+BenchmarkRedundantGrouping/Groups15/Width16/interleaved: 3108.5 -> 3144.5 ns/op (+1.16%)
+BenchmarkRedundantGrouping/Groups15/Width63/contiguous: 4333 -> 4336 ns/op (+0.07%)
+BenchmarkRedundantGrouping/Groups15/Width63/eq-miss: 2637.5 -> 2650.5 ns/op (+0.49%)
+BenchmarkRedundantGrouping/Groups15/Width63/interleaved: 4746 -> 4749.5 ns/op (+0.07%)
+BenchmarkRedundantGrouping/Groups15/Width63/range-miss: 4579 -> 4567.5 ns/op (-0.25%)
+BenchmarkRedundantGrouping/Groups15/Width64/contiguous: 4401.5 -> 4343 ns/op (-1.33%)
+BenchmarkRedundantGrouping/Groups15/Width64/eq-miss: 2644.5 -> 2315.5 ns/op (-12.44%)
+BenchmarkRedundantGrouping/Groups15/Width64/interleaved: 4787.5 -> 4465 ns/op (-6.74%)
+BenchmarkRedundantGrouping/Groups15/Width64/range-miss: 4599 -> 4268.5 ns/op (-7.19%)
+BenchmarkRedundantGrouping/Groups16/Width128/contiguous: 6367 -> 6191 ns/op (-2.76%)
+BenchmarkRedundantGrouping/Groups16/Width128/interleaved: 7491.5 -> 6560 ns/op (-12.43%)
+BenchmarkRedundantGrouping/Groups16/Width16/contiguous: 3265.5 -> 3246 ns/op (-0.60%)
+BenchmarkRedundantGrouping/Groups16/Width16/interleaved: 3272 -> 3250 ns/op (-0.67%)
+BenchmarkRedundantGrouping/Groups16/Width63/contiguous: 4480.5 -> 4471 ns/op (-0.21%)
+BenchmarkRedundantGrouping/Groups16/Width63/eq-miss: 2728 -> 2710.5 ns/op (-0.64%)
+BenchmarkRedundantGrouping/Groups16/Width63/interleaved: 4944 -> 4926 ns/op (-0.36%)
+BenchmarkRedundantGrouping/Groups16/Width63/range-miss: 4748.5 -> 4692.5 ns/op (-1.18%)
+BenchmarkRedundantGrouping/Groups16/Width64/contiguous: 4510.5 -> 4469.5 ns/op (-0.91%)
+BenchmarkRedundantGrouping/Groups16/Width64/eq-miss: 2763 -> 2338.5 ns/op (-15.36%)
+BenchmarkRedundantGrouping/Groups16/Width64/interleaved: 5028 -> 4594.5 ns/op (-8.62%)
+BenchmarkRedundantGrouping/Groups16/Width64/range-miss: 4760 -> 4324.5 ns/op (-9.15%)
+BenchmarkRedundantGrouping/Groups2/Width100/tail-different: 2683 -> 2673.5 ns/op (-0.35%)
+BenchmarkRedundantGrouping/Groups2/Width128/contiguous: 3368 -> 3351.5 ns/op (-0.49%)
+BenchmarkRedundantGrouping/Groups2/Width128/interleaved: 4110.5 -> 4060 ns/op (-1.23%)
+BenchmarkRedundantGrouping/Groups2/Width128/nil-mix: 3323.5 -> 3307.5 ns/op (-0.48%)
+BenchmarkRedundantGrouping/Groups2/Width128/tail-different: 3342.5 -> 3344 ns/op (+0.04%)
+BenchmarkRedundantGrouping/Groups2/Width16/contiguous: 834 -> 814.2 ns/op (-2.37%)
+BenchmarkRedundantGrouping/Groups2/Width16/interleaved: 915.95 -> 899 ns/op (-1.85%)
+BenchmarkRedundantGrouping/Groups3/Width128/contiguous: 3572 -> 3563.5 ns/op (-0.24%)
+BenchmarkRedundantGrouping/Groups3/Width128/interleaved: 4355.5 -> 4362 ns/op (+0.15%)
+BenchmarkRedundantGrouping/Groups3/Width16/contiguous: 976.45 -> 984.2 ns/op (+0.79%)
+BenchmarkRedundantGrouping/Groups3/Width16/eq-miss: 698.6 -> 704 ns/op (+0.77%)
+BenchmarkRedundantGrouping/Groups3/Width16/interleaved: 1051.5 -> 1068.5 ns/op (+1.62%)
+BenchmarkRedundantGrouping/Groups3/Width16/range-miss: 1002.5 -> 1010.5 ns/op (+0.80%)
+BenchmarkRedundantGrouping/Groups32/Width128/contiguous: 9448.5 -> 8764 ns/op (-7.24%)
+BenchmarkRedundantGrouping/Groups32/Width128/interleaved: 12338.5 -> 9022 ns/op (-26.88%)
+BenchmarkRedundantGrouping/Groups4/Width128/contiguous: 3788 -> 3819 ns/op (+0.82%)
+BenchmarkRedundantGrouping/Groups4/Width128/interleaved: 4754 -> 4645 ns/op (-2.29%)
+BenchmarkRedundantGrouping/Groups4/Width16/contiguous: 1154 -> 1148.5 ns/op (-0.48%)
+BenchmarkRedundantGrouping/Groups4/Width16/interleaved: 1227.5 -> 1226.5 ns/op (-0.08%)
+BenchmarkRedundantGrouping/Groups7/Width128/contiguous: 4444 -> 4468 ns/op (+0.54%)
+BenchmarkRedundantGrouping/Groups7/Width128/interleaved: 5333.5 -> 5332.5 ns/op (-0.02%)
+BenchmarkRedundantGrouping/Groups7/Width16/contiguous: 1665.5 -> 1683.5 ns/op (+1.08%)
+BenchmarkRedundantGrouping/Groups7/Width16/interleaved: 1740.5 -> 1744 ns/op (+0.20%)
+BenchmarkRedundantGrouping/Groups7/Width63/contiguous: 2846.5 -> 2834.5 ns/op (-0.42%)
+BenchmarkRedundantGrouping/Groups7/Width63/eq-miss: 1925 -> 1931.5 ns/op (+0.34%)
+BenchmarkRedundantGrouping/Groups7/Width63/interleaved: 3208.5 -> 3218 ns/op (+0.30%)
+BenchmarkRedundantGrouping/Groups7/Width63/range-miss: 3052.5 -> 3054.5 ns/op (+0.07%)
+BenchmarkRedundantGrouping/Groups7/Width64/contiguous: 2852 -> 2869.5 ns/op (+0.61%)
+BenchmarkRedundantGrouping/Groups7/Width64/eq-miss: 1954.5 -> 1966 ns/op (+0.59%)
+BenchmarkRedundantGrouping/Groups7/Width64/interleaved: 3241 -> 3283.5 ns/op (+1.31%)
+BenchmarkRedundantGrouping/Groups7/Width64/range-miss: 3073 -> 3096 ns/op (+0.75%)
+BenchmarkRedundantGrouping/Groups8/Width128/contiguous: 4592 -> 4693.5 ns/op (+2.21%)
+BenchmarkRedundantGrouping/Groups8/Width128/interleaved: 5570.5 -> 5164.5 ns/op (-7.29%)
+BenchmarkRedundantGrouping/Groups8/Width128/nil-mix: 4653 -> 4730 ns/op (+1.65%)
+BenchmarkRedundantGrouping/Groups8/Width16/contiguous: 1840 -> 1864 ns/op (+1.30%)
+BenchmarkRedundantGrouping/Groups8/Width16/interleaved: 1904.5 -> 1933 ns/op (+1.50%)
+BenchmarkRedundantGrouping/Groups8/Width63/contiguous: 3066 -> 3058 ns/op (-0.26%)
+BenchmarkRedundantGrouping/Groups8/Width63/eq-miss: 2032.5 -> 2037.5 ns/op (+0.25%)
+BenchmarkRedundantGrouping/Groups8/Width63/interleaved: 3427 -> 3412.5 ns/op (-0.42%)
+BenchmarkRedundantGrouping/Groups8/Width63/range-miss: 3238.5 -> 3257 ns/op (+0.57%)
+BenchmarkRedundantGrouping/Groups8/Width64/contiguous: 3071 -> 3106.5 ns/op (+1.16%)
+BenchmarkRedundantGrouping/Groups8/Width64/eq-miss: 2056 -> 1912.5 ns/op (-6.98%)
+BenchmarkRedundantGrouping/Groups8/Width64/interleaved: 3448.5 -> 3326.5 ns/op (-3.54%)
+BenchmarkRedundantGrouping/Groups8/Width64/range-miss: 3282.5 -> 3123.5 ns/op (-4.84%)
+BenchmarkRedundantGrouping/Groups9/Width128/contiguous: 4870 -> 4911.5 ns/op (+0.85%)
+BenchmarkRedundantGrouping/Groups9/Width128/interleaved: 5822 -> 5358 ns/op (-7.97%)
+BenchmarkRedundantGrouping/Groups9/Width16/contiguous: 2033 -> 2050.5 ns/op (+0.86%)
+BenchmarkRedundantGrouping/Groups9/Width16/interleaved: 2086 -> 2107.5 ns/op (+1.03%)
+BenchmarkRedundantGrouping/Groups9/Width63/contiguous: 3140 -> 3157 ns/op (+0.54%)
+BenchmarkRedundantGrouping/Groups9/Width63/eq-miss: 2076 -> 2109.5 ns/op (+1.61%)
+BenchmarkRedundantGrouping/Groups9/Width63/interleaved: 3574.5 -> 3568 ns/op (-0.18%)
+BenchmarkRedundantGrouping/Groups9/Width63/range-miss: 3351.5 -> 3391.5 ns/op (+1.19%)
+BenchmarkRedundantGrouping/Groups9/Width64/contiguous: 3167.5 -> 3249.5 ns/op (+2.59%)
+BenchmarkRedundantGrouping/Groups9/Width64/eq-miss: 2100 -> 1953.5 ns/op (-6.98%)
+BenchmarkRedundantGrouping/Groups9/Width64/interleaved: 3627.5 -> 3482.5 ns/op (-4.00%)
+BenchmarkRedundantGrouping/Groups9/Width64/range-miss: 3370 -> 3213 ns/op (-4.66%)
+BenchmarkRedundantMiss/Source64/Width100/first: 12861 -> 12735.5 ns/op (-0.98%)
+BenchmarkRedundantMiss/Source64/Width100/intersection: 27929.5 -> 28071.5 ns/op (+0.51%)
+BenchmarkRedundantMiss/Source80/Width100/missing: 11941 -> 11919.5 ns/op (-0.18%)
+BenchmarkRedundantNonanchor/Source64/Width1: 186.85 -> 188 ns/op (+0.62%)
+BenchmarkRedundantTypedMiss/Source8/Width15/rowlater: 1794 -> 1819.5 ns/op (+1.42%)
+{"benchmark": "BenchmarkRedundantGrouping/Groups3/Width16/interleaved", "unit": "ns/op", "delta_percent": 1.6167379933428538, "p_two_sided": 0.03896103896103896, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkRedundantGrouping/Groups7/Width64/contiguous", "unit": "ns/op", "delta_percent": 0.6136044880785452, "p_two_sided": 0.032467532467532464, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkRedundantGrouping/Groups7/Width64/interleaved", "unit": "ns/op", "delta_percent": 1.3113236655353244, "p_two_sided": 0.015151515151515152, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkRedundantGrouping/Groups7/Width64/range-miss", "unit": "ns/op", "delta_percent": 0.748454279205979, "p_two_sided": 0.023809523809523808, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkRedundantGrouping/Groups8/Width128/contiguous", "unit": "ns/op", "delta_percent": 2.210365853658547, "p_two_sided": 0.0021645021645021645, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkRedundantGrouping/Groups8/Width128/nil-mix", "unit": "ns/op", "delta_percent": 1.6548463356973908, "p_two_sided": 0.04112554112554113, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkRedundantGrouping/Groups8/Width16/interleaved", "unit": "ns/op", "delta_percent": 1.4964557626673702, "p_two_sided": 0.006493506493506494, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkRedundantGrouping/Groups8/Width64/contiguous", "unit": "ns/op", "delta_percent": 1.155975252360797, "p_two_sided": 0.025974025974025976, "state": "slower", "samples_per_variant": [6, 6]}
+Checked 107 latency metrics; exploratory, without multiplicity adjustment.

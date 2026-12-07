@@ -1,0 +1,20 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkRedundantGrouping/Groups3/Width128/interleaved                50000          4479 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width15/hit                             50000          7000 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source8/Width5/mixed                            50000          5521 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/intersection                    50000          5755 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/first                           50000          7083 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/missing                         50000          6817 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantTypedMiss/Source8/Width15/excluded                   50000          5338 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantTypedMiss/Source8/Width100/hit                       50000          5737 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source64/Width1/excluded                   50000          4812 ns/op       17210 B/op         12 allocs/op
+BenchmarkRedundantTypedMiss/Source64/Width1/hit                        50000          4634 ns/op       16954 B/op         10 allocs/op
+BenchmarkRedundantTypedMiss/Source64/Width5/excluded                   50000         10085 ns/op       18922 B/op         38 allocs/op
+BenchmarkRedundantTypedMiss/Source64/Width5/rowlater                   50000          5201 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantTypedMiss/Source80/Width5/hit                        50000          9128 ns/op       18659 B/op         31 allocs/op
+BenchmarkRedundantTypedMiss/Source80/Width15/intersection              50000          5935 ns/op        3112 B/op         34 allocs/op
+BenchmarkRedundantTypedMiss/Source80/Width15/later                     50000          4246 ns/op           0 B/op          0 allocs/op
+PASS

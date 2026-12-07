@@ -1,0 +1,155 @@
+Changed executable lines covered: 152/154 (98.7%)
+batch_posting_groups.go:32 covered count := 1
+batch_posting_groups.go:33 covered rows[0], used[firstRow] = firstRow, true
+batch_posting_groups.go:34 covered for row := firstRow + 1; row < len(postings); row++ {
+batch_posting_groups.go:35 covered posting := postings[row]
+batch_posting_groups.go:36 covered if posting == first {
+batch_posting_groups.go:37 covered used[row] = true
+batch_posting_groups.go:38 covered rows[count] = row
+batch_posting_groups.go:39 covered count++
+batch_posting_groups.go:40 covered continue
+batch_posting_groups.go:42 covered if posting == nil {
+batch_posting_groups.go:43 covered continue
+batch_posting_groups.go:45 covered used[row] = false
+batch_posting_groups.go:46 covered if len(postings) >= batchGroupHashMinRows && batchDiversePostingChunk(postings, firstRow, count, row, work) {
+batch_posting_groups.go:47 covered return batchArrangeHashedPostingGroups(postings, rows, count, row, work), nil
+batch_posting_groups.go:51 covered for i := row + 1; i < len(postings); i++ {
+batch_posting_groups.go:52 covered same := postings[i] == first
+batch_posting_groups.go:53 covered used[i] = same
+batch_posting_groups.go:54 covered if same {
+batch_posting_groups.go:55 covered rows[count] = i
+batch_posting_groups.go:56 covered count++
+batch_posting_groups.go:59 covered return -count, first
+batch_posting_groups.go:61 covered postings[0] = first
+batch_posting_groups.go:62 covered rows[0] |= count << batchGroupRowBits
+batch_posting_groups.go:63 covered return 1, nil
+batch_posting_groups.go:67 covered if work != nil {
+batch_posting_groups.go:68 covered work.peakScratchBytes = max(work.peakScratchBytes,
+batch_posting_groups.go:69 covered uint64(unsafe.Sizeof(batchScratch{})+
+batch_posting_groups.go:70 covered (batchGroupPrefixDistinct+batchGroupSpreadDistinct)*unsafe.Sizeof((*equalitySet)(nil))+64))
+batch_posting_groups.go:72 covered if firstRun > 1 {
+batch_posting_groups.go:73 covered return batchSpreadPostingDiversity(postings, firstRow)
+batch_posting_groups.go:75 covered var seen [batchGroupPrefixDistinct]*equalitySet
+batch_posting_groups.go:76 covered var buckets [4]uint64
+batch_posting_groups.go:77 covered collisions := 0
+batch_posting_groups.go:78 covered seen[0], seen[1] = postings[firstRow], postings[secondRow]
+batch_posting_groups.go:79 covered for _, posting := range seen[:2] {
+batch_posting_groups.go:80 covered bucket := batchPostingGroupBucket(posting)
+batch_posting_groups.go:81 covered buckets[bucket/64] |= uint64(1) << (bucket % 64)
+batch_posting_groups.go:83 covered count := 2
+batch_posting_groups.go:84 covered for row := secondRow + 1; row < len(postings); row++ {
+batch_posting_groups.go:85 covered posting := postings[row]
+batch_posting_groups.go:86 covered if posting == nil {
+batch_posting_groups.go:87 covered continue
+batch_posting_groups.go:89 covered bucket := batchPostingGroupBucket(posting)
+batch_posting_groups.go:90 covered bit := uint64(1) << (bucket % 64)
+batch_posting_groups.go:91 covered if buckets[bucket/64]&bit != 0 {
+batch_posting_groups.go:92 covered collisions++
+batch_posting_groups.go:93 covered if collisions == batchGroupPrefixCollisionLimit {
+batch_posting_groups.go:94 covered return false
+batch_posting_groups.go:96 covered for _, prior := range seen[:count] {
+batch_posting_groups.go:97 covered if posting == prior {
+batch_posting_groups.go:100 covered return count <= 2 && batchSpreadPostingDiversity(postings, firstRow)
+batch_posting_groups.go:104 covered buckets[bucket/64] |= bit
+batch_posting_groups.go:105 covered seen[count] = posting
+batch_posting_groups.go:106 covered count++
+batch_posting_groups.go:107 covered if count == len(seen) {
+batch_posting_groups.go:108 covered return true
+batch_posting_groups.go:111 UNCOVERED return false
+batch_posting_groups.go:115 covered var seen [batchGroupSpreadDistinct]*equalitySet
+batch_posting_groups.go:116 covered var buckets [4]uint64
+batch_posting_groups.go:117 covered collisions := 0
+batch_posting_groups.go:118 covered span := len(postings) - firstRow
+batch_posting_groups.go:119 covered for sample := range seen {
+batch_posting_groups.go:120 covered row := firstRow + (sample*span+batchGroupSpreadDistinct-1)/batchGroupSpreadDistinct
+batch_posting_groups.go:121 covered if row >= len(postings) || postings[row] == nil {
+batch_posting_groups.go:122 covered return false
+batch_posting_groups.go:124 covered posting := postings[row]
+batch_posting_groups.go:125 covered bucket := batchPostingGroupBucket(posting)
+batch_posting_groups.go:126 covered bit := uint64(1) << (bucket % 64)
+batch_posting_groups.go:127 covered if buckets[bucket/64]&bit != 0 {
+batch_posting_groups.go:128 covered collisions++
+batch_posting_groups.go:129 covered if collisions == batchGroupSpreadCollisionLimit {
+batch_posting_groups.go:130 UNCOVERED return false
+batch_posting_groups.go:132 covered for _, prior := range seen[:sample] {
+batch_posting_groups.go:133 covered if posting == prior {
+batch_posting_groups.go:134 covered return false
+batch_posting_groups.go:138 covered buckets[bucket/64] |= bit
+batch_posting_groups.go:139 covered seen[sample] = posting
+batch_posting_groups.go:141 covered return true
+batch_posting_groups.go:152 covered var table [batchPostingGroupBuckets]uint8
+batch_posting_groups.go:153 covered var classes, sizes [batchWidth]uint8
+batch_posting_groups.go:154 covered if work != nil {
+batch_posting_groups.go:155 covered work.peakScratchBytes = max(work.peakScratchBytes,
+batch_posting_groups.go:156 covered uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(table)+unsafe.Sizeof(classes)+unsafe.Sizeof(sizes)))
+batch_posting_groups.go:158 covered first, second := postings[rows[0]], postings[start]
+batch_posting_groups.go:159 covered postings[0], postings[1] = first, second
+batch_posting_groups.go:160 covered table[batchPostingGroupBucket(second)] = 1
+batch_posting_groups.go:161 covered classes[start], sizes[0] = 1, 1
+batch_posting_groups.go:162 covered groups, lastGroup, last := 1, 0, second
+batch_posting_groups.go:163 covered for row := start + 1; row < len(postings); row++ {
+batch_posting_groups.go:164 covered posting := postings[row]
+batch_posting_groups.go:165 covered if posting == nil {
+batch_posting_groups.go:166 covered continue
+batch_posting_groups.go:168 covered if posting == first {
+batch_posting_groups.go:169 covered rows[firstCount] = row
+batch_posting_groups.go:170 covered firstCount++
+batch_posting_groups.go:171 covered continue
+batch_posting_groups.go:173 covered group := lastGroup
+batch_posting_groups.go:174 covered if posting != last {
+batch_posting_groups.go:175 covered bucket := batchPostingGroupBucket(posting)
+batch_posting_groups.go:176 covered for {
+batch_posting_groups.go:177 covered code := table[bucket]
+batch_posting_groups.go:178 covered if code == 0 {
+batch_posting_groups.go:179 covered group = groups
+batch_posting_groups.go:180 covered groups++
+batch_posting_groups.go:181 covered postings[group+1] = posting
+batch_posting_groups.go:182 covered table[bucket] = uint8(group + 1)
+batch_posting_groups.go:183 covered break
+batch_posting_groups.go:185 covered if postings[int(code)] == posting {
+batch_posting_groups.go:186 covered group = int(code) - 1
+batch_posting_groups.go:187 covered break
+batch_posting_groups.go:189 covered bucket = (bucket + 1) & (batchPostingGroupBuckets - 1)
+batch_posting_groups.go:191 covered last, lastGroup = posting, group
+batch_posting_groups.go:193 covered classes[row] = uint8(group + 1)
+batch_posting_groups.go:194 covered sizes[group]++
+batch_posting_groups.go:196 covered end := firstCount
+batch_posting_groups.go:197 covered table[0] = uint8(end)
+batch_posting_groups.go:198 covered for group := 0; group < groups; group++ {
+batch_posting_groups.go:199 covered count := int(sizes[group])
+batch_posting_groups.go:200 covered sizes[group] = uint8(end)
+batch_posting_groups.go:201 covered end += count
+batch_posting_groups.go:202 covered table[group+1] = uint8(end)
+batch_posting_groups.go:204 covered for row := start; row < len(postings); row++ {
+batch_posting_groups.go:205 covered if code := classes[row]; code != 0 {
+batch_posting_groups.go:206 covered group := int(code) - 1
+batch_posting_groups.go:207 covered rows[sizes[group]] = row
+batch_posting_groups.go:208 covered sizes[group]++
+batch_posting_groups.go:215 covered from := 0
+batch_posting_groups.go:216 covered for _, end := range table[:groups+1] {
+batch_posting_groups.go:217 covered rows[from] |= int(end) << batchGroupRowBits
+batch_posting_groups.go:218 covered from = int(end)
+batch_posting_groups.go:220 covered return groups + 1
+batch_posting_groups.go:224 covered address := uintptr(unsafe.Pointer(posting))
+batch_posting_groups.go:225 covered return (address>>4 ^ address>>12) & (batchPostingGroupBuckets - 1)
+search_batch.go:155 covered firstRow := 0
+search_batch.go:156 covered var firstPosting *equalitySet
+search_batch.go:157 covered for firstRow < len(postings) {
+search_batch.go:158 covered firstPosting = postings[firstRow]
+search_batch.go:159 covered if firstPosting != nil {
+search_batch.go:160 covered break
+search_batch.go:162 covered firstRow++
+search_batch.go:164 covered if firstRow == len(postings) {
+search_batch.go:165 covered return false
+search_batch.go:167 covered groups, firstPosting := batchPreparePostingGroups(postings, firstRow, firstPosting, &scratch.rows, &scratch.used, work)
+search_batch.go:168 covered if groups >= 0 {
+search_batch.go:169 covered matched, from := false, 0
+search_batch.go:170 covered for _, posting := range postings[:groups] {
+search_batch.go:171 covered end := scratch.rows[from] >> batchGroupRowBits
+search_batch.go:172 covered scratch.rows[from] &= batchGroupRowMask
+search_batch.go:173 covered matched = ix.searchBatchGroup(root, local, values, found,
+search_batch.go:174 covered scratch.rows[from:end], posting, anchor, strategy, scratch, work) || matched
+search_batch.go:175 covered from = end
+search_batch.go:177 covered return matched
+search_batch.go:181 covered matched := ix.searchBatchGroup(root, local, values, found,
+search_batch.go:182 covered scratch.rows[:-groups], firstPosting, anchor, strategy, scratch, work)

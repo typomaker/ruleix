@@ -1,0 +1,46 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-07 10:45:35 MSK
+Duration: 3.17s, Total samples = 2.73s (86.23%)
+Showing nodes accounting for 2.61s, 95.60% of 2.73s total
+Dropped 43 nodes (cum <= 0.01s)
+      flat  flat%   sum%        cum   cum%
+     0.96s 35.16% 35.16%      2.63s 96.34%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk
+     0.77s 28.21% 63.37%      0.93s 34.07%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).applyBatchMasks
+     0.17s  6.23% 69.60%      1.28s 46.89%  github.com/typomaker/ruleix.batchTypedTinyMasks[go.shape.[4]int]
+     0.11s  4.03% 73.63%      1.46s 53.48%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchGroup
+     0.09s  3.30% 76.92%      0.16s  5.86%  runtime.getitab
+     0.09s  3.30% 80.22%      0.14s  5.13%  runtime.mapaccess2_fast64
+     0.07s  2.56% 82.78%      0.14s  5.13%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.07s  2.56% 85.35%      0.07s  2.56%  runtime.(*itabTableType).find
+     0.05s  1.83% 87.18%      0.05s  1.83%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.03s  1.10% 88.28%      0.21s  7.69%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).batchPostings
+     0.03s  1.10% 89.38%      0.06s  2.20%  github.com/typomaker/ruleix.batchPostingIDs
+     0.03s  1.10% 90.48%      0.03s  1.10%  github.com/typomaker/ruleix.redundantCollisionFixture.func1
+     0.03s  1.10% 91.58%      0.03s  1.10%  internal/runtime/maps.ctrlGroupMatchH2 (inline)
+     0.03s  1.10% 92.67%      0.03s  1.10%  runtime.memmove
+     0.02s  0.73% 93.41%      2.69s 98.53%  github.com/typomaker/ruleix.BenchmarkRedundantGroupingCollision.func1
+     0.02s  0.73% 94.14%      0.03s  1.10%  github.com/typomaker/ruleix.batchEqualityMask
+     0.01s  0.37% 94.51%      0.06s  2.20%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getContainer (inline)
+     0.01s  0.37% 94.87%      0.14s  5.13%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+     0.01s  0.37% 95.24%      0.08s  2.93%  runtime.assertE2I2
+     0.01s  0.37% 95.60%      0.02s  0.73%  runtime.mapIterStart
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.(*Builder[go.shape.[4]int,go.shape.int]).Build
+         0     0% 95.60%      2.65s 97.07%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).Search (inline)
+         0     0% 95.60%      2.65s 97.07%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatch
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.(*allRule[go.shape.[4]int]).insert
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).insert
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).add
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.(*localContext[go.shape.[4]int,go.shape.int]).close
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.Zip[go.shape.[4]int,go.shape.int].func1
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[4]int,go.shape.int]
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[4]int,go.shape.int].func1
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.buildIndex[go.shape.[4]int,go.shape.int]
+         0     0% 95.60%      0.03s  1.10%  github.com/typomaker/ruleix.getOptional[go.shape.[4]int,go.shape.int] (inline)
+         0     0% 95.60%      0.02s  0.73%  github.com/typomaker/ruleix.redundantCollisionFixture
+         0     0% 95.60%      0.03s  1.10%  internal/runtime/maps.ctrlGroup.matchH2 (inline)
+         0     0% 95.60%      0.09s  3.30%  runtime.assertE2I
+         0     0% 95.60%      0.02s  0.73%  runtime/pprof.profileWriter
+         0     0% 95.60%      2.68s 98.17%  testing.(*B).launch
+         0     0% 95.60%      2.69s 98.53%  testing.(*B).runN

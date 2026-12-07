@@ -1,0 +1,73 @@
+Changed executable lines covered: 72/72 (100.0%)
+batch_posting_groups.go:18 covered var table [batchPostingGroupBuckets]uint8
+batch_posting_groups.go:19 covered var heads, tails, next [batchWidth]uint8
+batch_posting_groups.go:20 covered var previousPeak uint64
+batch_posting_groups.go:21 covered if work != nil {
+batch_posting_groups.go:22 covered previousPeak = work.peakScratchBytes
+batch_posting_groups.go:24 covered work.peakScratchBytes = uint64(unsafe.Sizeof(batchScratch{}))
+batch_posting_groups.go:26 covered postings := scratch.postings[:len(values)]
+batch_posting_groups.go:27 covered first := postings[scratch.rows[0]]
+batch_posting_groups.go:30 covered last := postings[start]
+batch_posting_groups.go:31 covered head := uint8(start + 1)
+batch_posting_groups.go:32 covered heads[0], tails[0] = head, head
+batch_posting_groups.go:33 covered table[batchPostingGroupBucket(last)] = 1
+batch_posting_groups.go:34 covered groups, lastGroup := 1, 0
+batch_posting_groups.go:35 covered for row := start + 1; row < len(postings); row++ {
+batch_posting_groups.go:36 covered posting := postings[row]
+batch_posting_groups.go:37 covered if posting == nil {
+batch_posting_groups.go:38 covered continue
+batch_posting_groups.go:40 covered if posting == first {
+batch_posting_groups.go:41 covered scratch.rows[firstCount] = row
+batch_posting_groups.go:42 covered firstCount++
+batch_posting_groups.go:43 covered continue
+batch_posting_groups.go:45 covered group := lastGroup
+batch_posting_groups.go:46 covered if posting != last {
+batch_posting_groups.go:49 covered bucket := batchPostingGroupBucket(posting)
+batch_posting_groups.go:50 covered for {
+batch_posting_groups.go:51 covered code := table[bucket]
+batch_posting_groups.go:52 covered if code == 0 {
+batch_posting_groups.go:53 covered group = groups
+batch_posting_groups.go:54 covered groups++
+batch_posting_groups.go:55 covered table[bucket] = uint8(group + 1)
+batch_posting_groups.go:56 covered heads[group] = uint8(row + 1)
+batch_posting_groups.go:57 covered break
+batch_posting_groups.go:59 covered group = int(code) - 1
+batch_posting_groups.go:60 covered if postings[int(heads[group])-1] == posting {
+batch_posting_groups.go:61 covered break
+batch_posting_groups.go:63 covered bucket = (bucket + 1) & (batchPostingGroupBuckets - 1)
+batch_posting_groups.go:65 covered last, lastGroup = posting, group
+batch_posting_groups.go:67 covered if tail := tails[group]; tail != 0 {
+batch_posting_groups.go:68 covered next[int(tail)-1] = uint8(row + 1)
+batch_posting_groups.go:70 covered tails[group] = uint8(row + 1)
+batch_posting_groups.go:72 covered matched := ix.searchBatchGroup(root, local, values, found,
+batch_posting_groups.go:73 covered scratch.rows[:firstCount], first, anchor, strategy, scratch, work)
+batch_posting_groups.go:74 covered for group := 0; group < groups; group++ {
+batch_posting_groups.go:75 covered head := heads[group]
+batch_posting_groups.go:76 covered posting := postings[int(head)-1]
+batch_posting_groups.go:77 covered count := 0
+batch_posting_groups.go:78 covered for node := head; node != 0; node = next[int(node)-1] {
+batch_posting_groups.go:79 covered scratch.rows[count] = int(node) - 1
+batch_posting_groups.go:80 covered count++
+batch_posting_groups.go:82 covered matched = ix.searchBatchGroup(root, local, values, found,
+batch_posting_groups.go:83 covered scratch.rows[:count], posting, anchor, strategy, scratch, work) || matched
+batch_posting_groups.go:85 covered if work != nil {
+batch_posting_groups.go:86 covered groupBytes := uint64(unsafe.Sizeof(table) + unsafe.Sizeof(heads) + unsafe.Sizeof(tails) + unsafe.Sizeof(next))
+batch_posting_groups.go:87 covered work.peakScratchBytes = max(previousPeak, work.peakScratchBytes+groupBytes)
+batch_posting_groups.go:89 covered return matched
+batch_posting_groups.go:93 covered address := uintptr(unsafe.Pointer(posting))
+batch_posting_groups.go:94 covered return (address>>4 ^ address>>12) & (batchPostingGroupBuckets - 1)
+search_batch.go:154 covered rows := scratch.rows[:]
+search_batch.go:155 covered count := 0
+search_batch.go:156 covered var posting *equalitySet
+search_batch.go:157 covered for row, current := range postings {
+search_batch.go:158 covered if current == nil {
+search_batch.go:161 covered if posting == nil {
+search_batch.go:162 covered posting = current
+search_batch.go:164 covered if current != posting {
+search_batch.go:165 covered return batchMixedPostingGroups(ix, root, local, values, found,
+search_batch.go:166 covered anchor, strategy, scratch, work, count, row)
+search_batch.go:168 covered rows[count] = row
+search_batch.go:169 covered count++
+search_batch.go:171 covered if count == 0 {
+search_batch.go:172 covered return false
+search_batch.go:174 covered return ix.searchBatchGroup(root, local, values, found, rows[:count], posting, anchor, strategy, scratch, work)

@@ -1,0 +1,28 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkProductionBatch/Fresh/medium/100              20000         14250 ns/op           100.0 conditions/request          4.000 output-capacity/offer         18375 p99-ns/request        22041 p99.9-ns/request      96630 rows/index        20000 unique-requests         0 B/op          0 allocs/op
+BenchmarkRedundantEq/String/distinct                   20000         12883 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/interleaved              20000         25085 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGrouping/Groups128/Width128/eq-miss                  20000         10280 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/missing                        20000         22743 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/excluded                       20000         18466 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/mixed                          20000         39260 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source2/Width100/hit                            20000         42067 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantMiss/Source8/Width15/mixed                           20000         14429 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/intersection                   20000         31930 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source8/Width100/first                          20000         42501 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/intersection                  20000         28321 ns/op       15553 B/op        204 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/first                         20000         12741 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source64/Width100/later                         20000         17465 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/later                         20000         17724 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/missing                       20000         12023 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/excluded                      20000         46279 ns/op       36950 B/op        229 allocs/op
+BenchmarkRedundantMiss/Source80/Width100/hit                           20000         52732 ns/op       18915 B/op         33 allocs/op
+BenchmarkRedundantTypedMiss/Source2/Width100/excluded                  20000         18081 ns/op         640 B/op          8 allocs/op
+BenchmarkRedundantTypedMiss/Source8/Width100/excluded                  20000         31129 ns/op         656 B/op          9 allocs/op
+BenchmarkRedundantTypedMiss/Source64/Width15/excluded                  20000         13626 ns/op       20443 B/op         58 allocs/op
+BenchmarkRedundantTypedMiss/Source64/Width100/excluded                 20000         44273 ns/op       33365 B/op        228 allocs/op
+BenchmarkRedundantTypedMiss/Source80/Width5/excluded                   20000         10471 ns/op       19467 B/op         39 allocs/op
+PASS

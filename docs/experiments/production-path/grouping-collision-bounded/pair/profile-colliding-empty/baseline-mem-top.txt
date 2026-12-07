@@ -1,0 +1,21 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-07 09:45:30 MSK
+Showing nodes accounting for 37761, 100% of 37770 total
+Dropped 20 nodes (cum <= 188)
+      flat  flat%   sum%        cum   cum%
+     32768 86.76% 86.76%      32768 86.76%  github.com/typomaker/ruleix.(*equalitySet).add
+      4612 12.21% 98.97%      37761   100%  github.com/typomaker/ruleix.redundantCollisionFixture
+       216  0.57% 99.54%        216  0.57%  github.com/typomaker/ruleix.compileAllEqualityClasses[go.shape.[4]int]
+       165  0.44%   100%      32933 87.19%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).add
+         0     0%   100%      33149 87.77%  github.com/typomaker/ruleix.(*Builder[go.shape.[4]int,go.shape.int]).Build
+         0     0%   100%      32933 87.19%  github.com/typomaker/ruleix.(*allRule[go.shape.[4]int]).insert
+         0     0%   100%      32933 87.19%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).insert
+         0     0%   100%      37761   100%  github.com/typomaker/ruleix.BenchmarkRedundantGroupingCollision.func1
+         0     0%   100%      32933 87.19%  github.com/typomaker/ruleix.Zip[go.shape.[4]int,go.shape.int].func1
+         0     0%   100%      33149 87.77%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[4]int,go.shape.int]
+         0     0%   100%      32933 87.19%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[4]int,go.shape.int].func1
+         0     0%   100%      33149 87.77%  github.com/typomaker/ruleix.buildIndex[go.shape.[4]int,go.shape.int]
+         0     0%   100%        671  1.78%  testing.(*B).launch
+         0     0%   100%      37090 98.20%  testing.(*B).run1.func1
+         0     0%   100%      37761   100%  testing.(*B).runN

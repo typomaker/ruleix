@@ -1,0 +1,13 @@
+goos: darwin
+goarch: arm64
+pkg: github.com/typomaker/ruleix
+cpu: Apple M1 Max
+BenchmarkRedundantGroupingCollision/Width64/spread/hit            100000         12730 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGroupingCollision/Width64/spread/empty          100000          5589 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGroupingCollision/Width64/colliding/hit         100000         13461 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGroupingCollision/Width64/colliding/empty       100000          6527 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGroupingCollision/Width128/spread/hit           100000         25738 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGroupingCollision/Width128/spread/empty         100000         11064 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGroupingCollision/Width128/colliding/hit        100000         29820 ns/op           0 B/op          0 allocs/op
+BenchmarkRedundantGroupingCollision/Width128/colliding/empty      100000         14666 ns/op           0 B/op          0 allocs/op
+PASS

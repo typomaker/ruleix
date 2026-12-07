@@ -1,0 +1,37 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-07 07:05:51 MSK
+Showing nodes accounting for 631188, 99.90% of 631846 total
+Dropped 32 nodes (cum <= 3159)
+Showing top 30 nodes out of 40
+      flat  flat%   sum%        cum   cum%
+    229379 36.30% 36.30%     524309 82.98%  github.com/typomaker/ruleix_test.(*productionDumpRange).UnmarshalJSON
+    147465 23.34% 59.64%     147465 23.34%  encoding/json/v2.makeString
+    147465 23.34% 82.98%     147465 23.34%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+     92406 14.62% 97.61%     616715 97.61%  github.com/typomaker/ruleix_test.readProductionDump
+     10377  1.64% 99.25%      10377  1.64%  runtime.mallocgc
+      4096  0.65% 99.90%       4096  0.65%  regexp/syntax.parse
+         0     0% 99.90%     524309 82.98%  encoding/json.(*Decoder).Decode
+         0     0% 99.90%     294930 46.68%  encoding/json.Unmarshal (inline)
+         0     0% 99.90%     147465 23.34%  encoding/json/internal/jsonwire.AppendUnquote
+         0     0% 99.90%     147465 23.34%  encoding/json/internal/jsonwire.UnquoteMayCopy
+         0     0% 99.90%     524309 82.98%  encoding/json/v2.Unmarshal
+         0     0% 99.90%     524309 82.98%  encoding/json/v2.makeMethodArshaler.func6
+         0     0% 99.90%     294930 46.68%  encoding/json/v2.makeStringArshaler.func2
+         0     0% 99.90%     524309 82.98%  encoding/json/v2.makeStructArshaler.func3
+         0     0% 99.90%     524309 82.98%  encoding/json/v2.unmarshalDecode
+         0     0% 99.90%     617167 97.68%  github.com/typomaker/ruleix_test.BenchmarkProductionBatch
+         0     0% 99.90%     616715 97.61%  github.com/typomaker/ruleix_test.loadProductionDumpBenchmark
+         0     0% 99.90%       4099  0.65%  main.main
+         0     0% 99.90%       4468  0.71%  regexp.Compile (inline)
+         0     0% 99.90%       4468  0.71%  regexp.compile
+         0     0% 99.90%       4096  0.65%  regexp/syntax.Parse (inline)
+         0     0% 99.90%       8192  1.30%  runtime.(*Frames).Next
+         0     0% 99.90%      10377  1.64%  runtime.(*traceAdvancerState).start.func1
+         0     0% 99.90%      10377  1.64%  runtime.(*traceStackTable).dump
+         0     0% 99.90%       8192  1.30%  runtime.concatstring5
+         0     0% 99.90%       8192  1.30%  runtime.concatstrings
+         0     0% 99.90%      10377  1.64%  runtime.dumpStacksRec
+         0     0% 99.90%       8192  1.30%  runtime.funcNameForPrint
+         0     0% 99.90%       4099  0.65%  runtime.main
+         0     0% 99.90%      10377  1.64%  runtime.makeTraceFrames

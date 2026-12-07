@@ -1,0 +1,25 @@
+START prepare.py
+c0f3c9db0fdc6be17c10659d50c487505e33d0b7
+Traceback (most recent call last):
+  File "/private/tmp/ruleix-production-path/run-observed.py", line 136, in <module>
+    runpy.run_path(sys.argv[0], run_name='__main__')
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "docs/experiments/dispatch-candidates/run.py", line 95, in <module>
+    runner.main()
+    ~~~~~~~~~~~^^
+  File "/Users/albertsultanov/Project/ruleix/docs/experiments/public-production/run.py", line 192, in main
+    prepare(args, env)
+    ~~~~~~~^^^^^^^^^^^
+  File "docs/experiments/dispatch-candidates/run.py", line 65, in prepare
+    assert before.read_bytes() == after.read_bytes() == fixture_path.read_bytes()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "/private/tmp/ruleix-production-path/prepare.py", line 9, in <module>
+    subprocess.run(cmd,check=True)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '-B', '/private/tmp/ruleix-production-path/run-observed.py', 'prepare', '--output', '/private/tmp/ruleix-production-path/grouping-asymmetric/pair', '--baseline', 'c0f3c9db0fdc6be17c10659d50c487505e33d0b7', '--candidate', 'c0f3c9db0fdc6be17c10659d50c487505e33d0b7', '--harness', 'f6e355f4427d22470cfe5f19795c2fda8767be2b', '--snapshot', '/private/tmp/ruleix-production-path/grouping-asymmetric/snapshot', '--native-fixture', '/Users/albertsultanov/Project/ruleix/adaptive_batch_benchmark_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/adaptive_small_benchmark_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/adaptive_prefix_benchmark_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/adaptive_missing_benchmark_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/redundant_eq_benchmark_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/redundant_miss_benchmark_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/redundant_production_miss_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/redundant_nonanchor_benchmark_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/redundant_typed_miss_benchmark_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/redundant_between_benchmark_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/redundant_between_prefix_benchmark_test.go', '--native-fixture', '/Users/albertsultanov/Project/ruleix/redundant_grouping_benchmark_test.go']' returned non-zero exit status 1.

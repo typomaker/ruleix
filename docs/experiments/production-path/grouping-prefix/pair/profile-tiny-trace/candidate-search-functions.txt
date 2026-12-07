@@ -1,0 +1,121 @@
+Total: 1.38s
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8]).searchBatch in /private/tmp/ruleix-production-path/grouping-prefix/pair/candidate-src/search_batch.go
+         0       90ms (flat, cum)  6.52% of Total
+         .          .     60:func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batchStrategy, work *batchWork) bool {
+         .          .     61:   if len(conditions) != len(found) {
+         .          .     62:       panic("ruleix: batch destination length differs from conditions")
+         .          .     63:   }
+         .          .     64:   if len(conditions) == 0 {
+         .          .     65:       return false
+         .          .     66:   }
+         .          .     67:   context := ix.batchContext(len(conditions))
+         .          .     68:   local := &context
+         .          .     69:   // The factory initializes the request strategy; only native batches replace it.
+         .          .     70:   // Broad standalone native queries can reuse request-local bitmap results.
+         .          .     71:   // Small or mostly unique keys can pay extra estimation/cache work instead.
+         .          .     72:   if len(conditions) >= 16 && ix.native && !ix.nativeBounded && !ix.nativeEquality {
+         .          .     73:       local.pool.searchFlags = nativeBatchFlag
+         .          .     74:   }
+         .          .     75:   defer local.close()
+         .          .     76:   // Build-proved sources avoid speculative planning for 5–15 conditions.
+         .          .     77:   // Other short shapes keep the established kernel; context and destinations
+         .          .     78:   // are already valid for the complete request.
+         .          .     79:   // Floors 5 and 16 are cost heuristics, not semantic requirements. The short
+         .          .     80:   // path needs a Build-proved globally bounded anchor; see audit short controls.
+         .          .     81:   if len(conditions) < 16 {
+         .          .     82:       if len(conditions) >= 5 && strategy == batchTyped {
+         .          .     83:           if root, ok := ix.root.(*allRule[C]); ok && root.shortBatchAnchor != 0 && !local.observed {
+         .       90ms     84:               return ix.searchShortBatch(root, local, conditions, found, work)
+         .          .     85:           }
+         .          .     86:       }
+         .          .     87:
+         .          .     88:       return batchLocalSearch(local, conditions, found, nil, work)
+         .          .     89:   }
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8]).searchBatchGroup in /private/tmp/ruleix-production-path/grouping-prefix/pair/candidate-src/search_batch.go
+         0       60ms (flat, cum)  4.35% of Total
+         .          .    225:func (ix *Index[C, ID]) searchBatchGroup(
+         .          .    226:   root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, rows []int,
+         .          .    227:   posting *equalitySet, anchor int, strategy batchStrategy, scratch *batchScratch, work *batchWork,
+         .          .    228:) bool {
+         .          .    229:   card := posting.cardinality()
+         .          .    230:   // Required even after the chunk check: a later query can have 65+ IDs.
+         .          .    231:   if card > batchCandidateLimit {
+         .          .    232:       return batchLocalSearch(local, values, found, rows, work)
+         .          .    233:   }
+         .          .    234:   // For a short group, a global empty proof can cost less than decoding a
+         .          .    235:   // wide candidate posting and preparing its bound/wildcard masks.
+         .          .    236:   if strategy == batchTyped && card > 2*allCandidateScanLimit && len(rows) <= 4 &&
+         .          .    237:       batchEveryEmpty(root, values, rows) {
+         .          .    238:       return false
+         .          .    239:   }
+         .          .    240:   ids := batchPostingIDs(posting, scratch.ids[:0])
+         .          .    241:   if work != nil {
+         .          .    242:       work.groups++
+         .          .    243:   }
+         .          .    244:   masks := scratch.masks[:len(rows)]
+         .          .    245:   for i := range len(rows) {
+         .          .    246:       masks[i] = batchAllBits(len(ids))
+         .          .    247:   }
+         .          .    248:   // Only the two core policies are valid here. Preserve Local fallback for a
+         .          .    249:   // non-Typed group; historical algorithms are selected solely by test code.
+         .          .    250:   switch strategy {
+         .          .    251:   case batchTyped:
+         .          .    252:       // The source group is fixed across all operands. Decide once here,
+         .          .    253:       // keeping tiny dispatch out of the legacy wide operand loop.
+         .          .    254:       if card <= 2 {
+         .       50ms    255:           batchTypedTinyMasks(root, values, rows, ids, masks, anchor, work)
+         .          .    256:       } else if root.orderedCandidates != 0 {
+         .       10ms    257:           batchTypedAdaptiveGroups(root, values, rows, ids, masks, anchor, work)
+         .          .    258:       } else {
+         .          .    259:           batchTypedMasks(root, values, rows, ids, masks, anchor, work)
+         .          .    260:       }
+         .          .    261:   default:
+         .          .    262:       return batchLocalSearch(local, values, found, rows, work)
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8]).searchShortBatch in /private/tmp/ruleix-production-path/grouping-prefix/pair/candidate-src/batch_short.go
+         0       90ms (flat, cum)  6.52% of Total
+         .          .     28:func (ix *Index[C, ID]) searchShortBatch(root *allRule[C], local *localContext[C, ID],
+         .          .     29:   values []C, found [][]ID, work *batchWork,
+         .          .     30:) bool {
+         .          .     31:   anchor := int(root.shortBatchAnchor) - 1
+         .          .     32:   source := root.children[anchor].(batchPostingSource[C])
+         .          .     33:   scratch := batchScratchPool.Get().(*batchScratch)
+         .          .     34:   defer func() { clear(scratch.postings[:]); batchScratchPool.Put(scratch) }()
+         .          .     35:   clear(scratch.used[:])
+         .          .     36:   postings := scratch.postings[:len(values)]
+         .       30ms     37:   source.batchPostings(values, postings, work)
+         .          .     38:   // A first-row miss proves nothing about later rows. Return early only when
+         .          .     39:   // every row has its own exact empty proof; mixed batches must keep searching.
+         .          .     40:   if postings[0] == nil {
+         .          .     41:       allEmpty := true
+         .          .     42:       for _, posting := range postings {
+         .          .     43:           allEmpty = allEmpty && posting == nil
+         .          .     44:       }
+         .          .     45:       if allEmpty {
+         .          .     46:           return false
+         .          .     47:       }
+         .          .     48:   } else if shortBatchAllEmpty(root, values, anchor) {
+         .          .     49:       return false
+         .          .     50:   }
+         .          .     51:
+         .          .     52:   if work != nil {
+         .          .     53:       work.peakScratchBytes = max(work.peakScratchBytes, uint64(unsafe.Sizeof(batchScratch{})))
+         .          .     54:   }
+         .          .     55:   matched := false
+         .          .     56:   used, rows := scratch.used[:], scratch.rows[:]
+         .          .     57:   for first := range values {
+         .          .     58:       if used[first] || postings[first] == nil {
+         .          .     59:           continue
+         .          .     60:       }
+         .          .     61:       n := 0
+         .          .     62:       for i := first; i < len(values); i++ {
+         .          .     63:           if !used[i] && postings[i] == postings[first] {
+         .          .     64:               used[i], rows[n] = true, i
+         .          .     65:               n++
+         .          .     66:           }
+         .          .     67:       }
+         .       60ms     68:       matched = ix.searchBatchGroup(
+         .          .     69:           root, local, values, found, rows[:n], postings[first], anchor, batchTyped, scratch, work,
+         .          .     70:       ) || matched
+         .          .     71:   }
+         .          .     72:   return matched
+         .          .     73:}

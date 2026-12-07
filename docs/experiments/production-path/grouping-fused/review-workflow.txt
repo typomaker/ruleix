@@ -1,0 +1,25 @@
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkRedundantGrouping/Groups1/Width128/all-nil: 595 -> 621.25 ns/op (+4.41%)
+BenchmarkRedundantGrouping/Groups1/Width16/interleaved: 634.4 -> 637 ns/op (+0.41%)
+BenchmarkRedundantGrouping/Groups15/Width64/interleaved: 4799.5 -> 4827 ns/op (+0.57%)
+BenchmarkRedundantGrouping/Groups2/Width128/nil-mix: 3343 -> 3308 ns/op (-1.05%)
+BenchmarkRedundantGrouping/Groups2/Width128/tail-different: 3378 -> 3371 ns/op (-0.21%)
+BenchmarkRedundantNonanchor/Source64/Width1: 186.7 -> 188.95 ns/op (+1.21%)
+{"benchmark": "BenchmarkRedundantGrouping/Groups1/Width128/all-nil", "unit": "ns/op", "delta_percent": 4.4117647058823595, "p_two_sided": 0.0021645021645021645, "state": "slower", "samples_per_variant": [6, 6]}
+Checked 6 latency metrics; exploratory, without multiplicity adjustment.
+profile 0 baseline
+profile 1 candidate
+profile 0 baseline
+profile 1 candidate
+FUSED PROFILES FINISHED

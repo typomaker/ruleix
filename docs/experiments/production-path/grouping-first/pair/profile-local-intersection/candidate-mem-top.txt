@@ -1,0 +1,21 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-07 09:34:40 MSK
+Showing nodes accounting for 41153266, 100% of 41162142 total
+Dropped 58 nodes (cum <= 205810)
+      flat  flat%   sum%        cum   cum%
+  40356715 98.04% 98.04%   40356715 98.04%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).clone
+    795527  1.93%   100%     795527  1.93%  github.com/typomaker/ruleix.(*allRule[go.shape.[7]int]).rememberLocalPlan
+      1024 0.0025%   100%   41153782   100%  github.com/typomaker/ruleix_test.BenchmarkRedundantMiss.func1
+         0     0%   100%   40356715 98.04%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).And
+         0     0%   100%   40356715 98.04%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getWritableContainerAtIndex
+         0     0%   100%   41152242   100%  github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).Search (inline)
+         0     0%   100%   41152242   100%  github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).search
+         0     0%   100%   41152242   100%  github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatch
+         0     0%   100%   40356715 98.04%  github.com/typomaker/ruleix.(*allRule[go.shape.[7]int]).intersectRankedInOrderObserved
+         0     0%   100%     795527  1.93%  github.com/typomaker/ruleix.(*allRule[go.shape.[7]int]).rankChildren
+         0     0%   100%   41152242   100%  github.com/typomaker/ruleix.batchLocalSearch[go.shape.[7]int,go.shape.int]
+         0     0%   100%   40356715 98.04%  github.com/typomaker/ruleix.prepareRankedAllCandidates[go.shape.[7]int]
+         0     0%   100%   41152242   100%  github.com/typomaker/ruleix.searchAllMatches[go.shape.[7]int,go.shape.int]
+         0     0%   100%   41152600   100%  testing.(*B).launch
+         0     0%   100%   41159580   100%  testing.(*B).runN

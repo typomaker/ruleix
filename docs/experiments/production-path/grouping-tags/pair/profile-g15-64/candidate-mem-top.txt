@@ -1,0 +1,21 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-07 08:39:00 MSK
+Showing nodes accounting for 2457, 99.80% of 2462 total
+Dropped 6 nodes (cum <= 12)
+      flat  flat%   sum%        cum   cum%
+      1638 66.53% 66.53%       1638 66.53%  regexp/syntax.(*compiler).inst (inline)
+       819 33.27% 99.80%        819 33.27%  github.com/typomaker/ruleix_test.BenchmarkRedundantGrouping.func1
+         0     0% 99.80%       1638 66.53%  github.com/typomaker/ruleix_test.BenchmarkRedundantGrouping
+         0     0% 99.80%       1638 66.53%  regexp.Compile (inline)
+         0     0% 99.80%       1638 66.53%  regexp.compile
+         0     0% 99.80%       1638 66.53%  regexp/syntax.(*compiler).compile
+         0     0% 99.80%       1638 66.53%  regexp/syntax.(*compiler).rune
+         0     0% 99.80%       1638 66.53%  regexp/syntax.Compile
+         0     0% 99.80%       1638 66.53%  testing.(*B).Run
+         0     0% 99.80%        819 33.27%  testing.(*B).launch
+         0     0% 99.80%       1638 66.53%  testing.(*B).run1.func1
+         0     0% 99.80%       2457 99.80%  testing.(*B).runN
+         0     0% 99.80%       1638 66.53%  testing.(*matcher).fullName
+         0     0% 99.80%       1638 66.53%  testing.simpleMatch.matches
+         0     0% 99.80%       1638 66.53%  testing/internal/testdeps.TestDeps.MatchString

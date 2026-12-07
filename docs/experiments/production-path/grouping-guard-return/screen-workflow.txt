@@ -1,0 +1,82 @@
+All scalar outputs, getter traces, counts and bool agree
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkProductionBatch/Fresh/intersectzero/100: 2952.5 -> 2925.5 ns/op (-0.91%)
+BenchmarkProductionBatch/Fresh/intersectzero/100: 3249.5 -> 3187.5 p99-ns/request
+BenchmarkProductionBatch/Fresh/intersectzero/100: 8146 -> 6895.5 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/mixed/100: 13495.5 -> 13536 ns/op (+0.30%)
+BenchmarkProductionBatch/Fresh/mixed/100: 22979 -> 23000 p99-ns/request
+BenchmarkProductionBatch/Fresh/mixed/100: 25854.5 -> 26458.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/intersectzero/5: 769.55 -> 772.6 ns/op (+0.40%)
+BenchmarkProductionBatch/Repeated/intersectzero/5: 895.5 -> 916 p99-ns/request
+BenchmarkProductionBatch/Repeated/intersectzero/5: 1187.5 -> 1000 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/storezero/5: 480.55 -> 483.45 ns/op (+0.60%)
+BenchmarkProductionBatch/Repeated/storezero/5: 542 -> 541.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/storezero/5: 584 -> 604.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/tiny/15: 1923 -> 1931 ns/op (+0.42%)
+BenchmarkProductionBatch/Repeated/tiny/15: 2542 -> 2583.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/tiny/15: 5146 -> 2875 p99.9-ns/request
+BenchmarkRedundantGrouping/Groups1/Width128/all-nil: 592.35 -> 572.85 ns/op (-3.29%)
+BenchmarkRedundantGrouping/Groups1/Width128/interleaved: 3173 -> 3108.5 ns/op (-2.03%)
+BenchmarkRedundantGrouping/Groups1/Width16/interleaved: 637.55 -> 630.2 ns/op (-1.15%)
+BenchmarkRedundantGrouping/Groups128/Width128/contiguous: 28724 -> 24709 ns/op (-13.98%)
+BenchmarkRedundantGrouping/Groups128/Width128/eq-miss: 14193.5 -> 10091 ns/op (-28.90%)
+BenchmarkRedundantGrouping/Groups128/Width128/interleaved: 28838 -> 25005 ns/op (-13.29%)
+BenchmarkRedundantGrouping/Groups15/Width100/range-miss: 5804.5 -> 5799 ns/op (-0.09%)
+BenchmarkRedundantGrouping/Groups15/Width128/contiguous: 6248 -> 6183.5 ns/op (-1.03%)
+BenchmarkRedundantGrouping/Groups15/Width128/interleaved: 7328.5 -> 7278 ns/op (-0.69%)
+BenchmarkRedundantGrouping/Groups15/Width16/contiguous: 3090 -> 3096 ns/op (+0.19%)
+BenchmarkRedundantGrouping/Groups15/Width16/interleaved: 3105 -> 3122 ns/op (+0.55%)
+BenchmarkRedundantGrouping/Groups15/Width63/contiguous: 4328 -> 4353.5 ns/op (+0.59%)
+BenchmarkRedundantGrouping/Groups15/Width63/interleaved: 4749 -> 4746.5 ns/op (-0.05%)
+BenchmarkRedundantGrouping/Groups15/Width64/contiguous: 4363.5 -> 4376.5 ns/op (+0.30%)
+BenchmarkRedundantGrouping/Groups15/Width64/interleaved: 4789.5 -> 4814 ns/op (+0.51%)
+BenchmarkRedundantGrouping/Groups15/Width64/range-miss: 4642 -> 4690.5 ns/op (+1.04%)
+BenchmarkRedundantGrouping/Groups16/Width128/contiguous: 6366.5 -> 6249.5 ns/op (-1.84%)
+BenchmarkRedundantGrouping/Groups16/Width128/interleaved: 7584 -> 6714.5 ns/op (-11.46%)
+BenchmarkRedundantGrouping/Groups16/Width16/contiguous: 3305 -> 3258.5 ns/op (-1.41%)
+BenchmarkRedundantGrouping/Groups16/Width16/interleaved: 3312 -> 3275 ns/op (-1.12%)
+BenchmarkRedundantGrouping/Groups16/Width63/contiguous: 4508 -> 4518 ns/op (+0.22%)
+BenchmarkRedundantGrouping/Groups16/Width63/interleaved: 4968.5 -> 4935 ns/op (-0.67%)
+BenchmarkRedundantGrouping/Groups16/Width64/contiguous: 4566.5 -> 4454 ns/op (-2.46%)
+BenchmarkRedundantGrouping/Groups16/Width64/interleaved: 5002.5 -> 4626 ns/op (-7.53%)
+BenchmarkRedundantGrouping/Groups2/Width100/tail-different: 2688.5 -> 2673.5 ns/op (-0.56%)
+BenchmarkRedundantGrouping/Groups2/Width128/contiguous: 3348 -> 3357 ns/op (+0.27%)
+BenchmarkRedundantGrouping/Groups2/Width128/interleaved: 4107.5 -> 4057.5 ns/op (-1.22%)
+BenchmarkRedundantGrouping/Groups2/Width128/nil-mix: 3289.5 -> 3302.5 ns/op (+0.40%)
+BenchmarkRedundantGrouping/Groups2/Width128/tail-different: 3342 -> 3367.5 ns/op (+0.76%)
+BenchmarkRedundantGrouping/Groups2/Width16/contiguous: 834.9 -> 816.9 ns/op (-2.16%)
+BenchmarkRedundantGrouping/Groups2/Width16/interleaved: 916.9 -> 894.75 ns/op (-2.42%)
+BenchmarkRedundantGrouping/Groups3/Width128/contiguous: 3580.5 -> 3607.5 ns/op (+0.75%)
+BenchmarkRedundantGrouping/Groups3/Width128/interleaved: 4401 -> 4365 ns/op (-0.82%)
+BenchmarkRedundantGrouping/Groups3/Width16/contiguous: 977.75 -> 978.15 ns/op (+0.04%)
+BenchmarkRedundantGrouping/Groups3/Width16/eq-miss: 704.35 -> 700.5 ns/op (-0.55%)
+BenchmarkRedundantGrouping/Groups3/Width16/interleaved: 1057.5 -> 1061.5 ns/op (+0.38%)
+BenchmarkRedundantGrouping/Groups3/Width16/range-miss: 1007 -> 1006.5 ns/op (-0.05%)
+BenchmarkRedundantGrouping/Groups32/Width128/contiguous: 9531.5 -> 8847.5 ns/op (-7.18%)
+BenchmarkRedundantGrouping/Groups32/Width128/interleaved: 12088 -> 9102.5 ns/op (-24.70%)
+BenchmarkRedundantGrouping/Groups4/Width128/contiguous: 3816.5 -> 3806 ns/op (-0.28%)
+BenchmarkRedundantGrouping/Groups4/Width128/interleaved: 4773.5 -> 4644.5 ns/op (-2.70%)
+BenchmarkRedundantGrouping/Groups4/Width16/contiguous: 1164 -> 1151 ns/op (-1.12%)
+BenchmarkRedundantGrouping/Groups4/Width16/interleaved: 1233.5 -> 1226.5 ns/op (-0.57%)
+BenchmarkRedundantGrouping/Groups8/Width128/contiguous: 4611.5 -> 4614.5 ns/op (+0.07%)
+BenchmarkRedundantGrouping/Groups8/Width128/interleaved: 5576.5 -> 5558 ns/op (-0.33%)
+BenchmarkRedundantGrouping/Groups8/Width128/nil-mix: 4667.5 -> 4693 ns/op (+0.55%)
+BenchmarkRedundantGrouping/Groups8/Width16/contiguous: 1846 -> 1845.5 ns/op (-0.03%)
+BenchmarkRedundantGrouping/Groups8/Width16/interleaved: 1915 -> 1915 ns/op (+0.00%)
+BenchmarkRedundantMiss/Source64/Width100/first: 12913.5 -> 12709.5 ns/op (-1.58%)
+BenchmarkRedundantMiss/Source64/Width100/intersection: 27946 -> 27691 ns/op (-0.91%)
+BenchmarkRedundantMiss/Source80/Width100/missing: 12073 -> 11870.5 ns/op (-1.68%)
+BenchmarkRedundantNonanchor/Source64/Width1: 188.95 -> 184.9 ns/op (-2.14%)
+BenchmarkRedundantTypedMiss/Source8/Width15/rowlater: 1832.5 -> 1789.5 ns/op (-2.35%)
+Checked 68 latency metrics; exploratory, without multiplicity adjustment.

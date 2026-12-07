@@ -1,0 +1,31 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-07 10:45:38 MSK
+Showing nodes accounting for 1640, 99.82% of 1643 total
+Dropped 14 nodes (cum <= 8)
+      flat  flat%   sum%        cum   cum%
+      1028 62.57% 62.57%       1469 89.41%  github.com/typomaker/ruleix.redundantCollisionFixture
+       284 17.29% 79.85%        284 17.29%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).add
+       171 10.41% 90.26%        171 10.41%  regexp/syntax.(*compiler).inst (inline)
+       157  9.56% 99.82%        157  9.56%  github.com/typomaker/ruleix.compileAllEqualityClasses[go.shape.[4]int]
+         0     0% 99.82%        441 26.84%  github.com/typomaker/ruleix.(*Builder[go.shape.[4]int,go.shape.int]).Build
+         0     0% 99.82%        284 17.29%  github.com/typomaker/ruleix.(*allRule[go.shape.[4]int]).insert
+         0     0% 99.82%        284 17.29%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).insert
+         0     0% 99.82%        171 10.41%  github.com/typomaker/ruleix.BenchmarkRedundantGroupingCollision
+         0     0% 99.82%       1469 89.41%  github.com/typomaker/ruleix.BenchmarkRedundantGroupingCollision.func1
+         0     0% 99.82%        284 17.29%  github.com/typomaker/ruleix.Zip[go.shape.[4]int,go.shape.int].func1
+         0     0% 99.82%        441 26.84%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[4]int,go.shape.int]
+         0     0% 99.82%        284 17.29%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[4]int,go.shape.int].func1
+         0     0% 99.82%        441 26.84%  github.com/typomaker/ruleix.buildIndex[go.shape.[4]int,go.shape.int]
+         0     0% 99.82%        171 10.41%  regexp.Compile (inline)
+         0     0% 99.82%        171 10.41%  regexp.compile
+         0     0% 99.82%        171 10.41%  regexp/syntax.(*compiler).compile
+         0     0% 99.82%        171 10.41%  regexp/syntax.(*compiler).rune
+         0     0% 99.82%        171 10.41%  regexp/syntax.Compile
+         0     0% 99.82%        171 10.41%  testing.(*B).Run
+         0     0% 99.82%        223 13.57%  testing.(*B).launch
+         0     0% 99.82%       1417 86.24%  testing.(*B).run1.func1
+         0     0% 99.82%       1640 99.82%  testing.(*B).runN
+         0     0% 99.82%        171 10.41%  testing.(*matcher).fullName
+         0     0% 99.82%        171 10.41%  testing.simpleMatch.matches
+         0     0% 99.82%        171 10.41%  testing/internal/testdeps.TestDeps.MatchString

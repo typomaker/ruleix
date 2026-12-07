@@ -1,0 +1,48 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-07 04:54:53 MSK
+Duration: 2.76s, Total samples = 2.39s (86.60%)
+Showing nodes accounting for 2.33s, 97.49% of 2.39s total
+Dropped 10 nodes (cum <= 0.01s)
+Showing top 40 nodes out of 42
+      flat  flat%   sum%        cum   cum%
+     0.55s 23.01% 23.01%      0.82s 34.31%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.int]).applyTinyBatchMasks
+     0.40s 16.74% 39.75%      1.85s 77.41%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchGroup
+     0.27s 11.30% 51.05%      0.40s 16.74%  github.com/typomaker/ruleix.applyEqualityPrefix[go.shape.[4]int,go.shape.int,go.shape.int]
+     0.19s  7.95% 59.00%      0.25s 10.46%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).batchPostings
+     0.10s  4.18% 63.18%      2.25s 94.14%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk
+     0.10s  4.18% 67.36%      0.10s  4.18%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func3
+     0.09s  3.77% 71.13%      0.09s  3.77%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func2
+     0.09s  3.77% 74.90%      0.09s  3.77%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func4
+     0.08s  3.35% 78.24%      2.37s 99.16%  github.com/typomaker/ruleix_test.BenchmarkRedundantGrouping.func1
+     0.07s  2.93% 81.17%      1.42s 59.41%  github.com/typomaker/ruleix.batchTypedTinyMasks[go.shape.[4]int]
+     0.06s  2.51% 83.68%      0.48s 20.08%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).applyBatchMasks
+     0.03s  1.26% 84.94%      0.03s  1.26%  cmp.Compare[go.shape.int]
+     0.03s  1.26% 86.19%      0.06s  2.51%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.03s  1.26% 87.45%      0.03s  1.26%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.03s  1.26% 88.70%      0.03s  1.26%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.int]).tinyBoundMask
+     0.03s  1.26% 89.96%      0.04s  1.67%  github.com/typomaker/ruleix.getOptional[go.shape.[4]int,go.shape.int] (inline)
+     0.03s  1.26% 91.21%      0.03s  1.26%  runtime.(*itabTableType).find
+     0.02s  0.84% 92.05%      0.02s  0.84%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.02s  0.84% 92.89%      0.02s  0.84%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.int]).tinyBounds
+     0.02s  0.84% 93.72%      0.02s  0.84%  github.com/typomaker/ruleix.batchAllBits (inline)
+     0.02s  0.84% 94.56%      0.05s  2.09%  runtime.getitab
+     0.02s  0.84% 95.40%      0.03s  1.26%  runtime.mapaccess2_fast64
+     0.02s  0.84% 96.23%      0.02s  0.84%  runtime.pidlegetSpinning
+     0.01s  0.42% 96.65%      0.02s  0.84%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).candidateMaskPosting
+     0.01s  0.42% 97.07%      0.05s  2.09%  runtime.assertE2I2
+     0.01s  0.42% 97.49%      0.02s  0.84%  sync.(*Pool).Get
+         0     0% 97.49%      0.03s  1.26%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).contains
+         0     0% 97.49%      2.29s 95.82%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).Search (inline)
+         0     0% 97.49%      2.29s 95.82%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatch
+         0     0% 97.49%      0.03s  1.26%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+         0     0% 97.49%      0.03s  1.26%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+         0     0% 97.49%      0.04s  1.67%  github.com/typomaker/ruleix.(*equalitySet).contains
+         0     0% 97.49%      0.03s  1.26%  github.com/typomaker/ruleix.(*localContext[go.shape.[4]int,go.shape.int]).close
+         0     0% 97.49%      0.03s  1.26%  github.com/typomaker/ruleix.batchAnchor[go.shape.[4]int]
+         0     0% 97.49%      0.04s  1.67%  github.com/typomaker/ruleix.batchEqualityMask
+         0     0% 97.49%      0.02s  0.84%  runtime.gopreempt_m (inline)
+         0     0% 97.49%      0.02s  0.84%  runtime.goschedImpl
+         0     0% 97.49%      0.02s  0.84%  runtime.morestack
+         0     0% 97.49%      0.02s  0.84%  runtime.newstack
+         0     0% 97.49%      0.02s  0.84%  runtime.wakep

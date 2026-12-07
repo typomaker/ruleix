@@ -1,0 +1,87 @@
+{
+  "method": "Same index-subset permutation distribution as the original exhaustive rank test; doubled integer ranks preserve ties exactly. Each DP count selects distinct sample positions, including equal-valued positions.",
+  "validation": [
+    {
+      "baseline": [
+        1,
+        2,
+        3
+      ],
+      "candidate": [
+        4,
+        5,
+        6
+      ],
+      "enumeration": 0.1,
+      "dynamic_programming": 0.1
+    },
+    {
+      "baseline": [
+        1,
+        1,
+        1
+      ],
+      "candidate": [
+        1,
+        1,
+        1
+      ],
+      "enumeration": 1.0,
+      "dynamic_programming": 1.0
+    },
+    {
+      "baseline": [
+        0,
+        0,
+        1
+      ],
+      "candidate": [
+        0,
+        1,
+        1
+      ],
+      "enumeration": 1.0,
+      "dynamic_programming": 1.0
+    },
+    {
+      "baseline": [
+        1,
+        8,
+        2,
+        9,
+        3,
+        7
+      ],
+      "candidate": [
+        4,
+        6,
+        5,
+        2,
+        1,
+        8
+      ],
+      "enumeration": 0.7294372294372294,
+      "dynamic_programming": 0.7294372294372294
+    },
+    {
+      "baseline": [
+        100,
+        101,
+        103,
+        101,
+        105,
+        99
+      ],
+      "candidate": [
+        101,
+        103,
+        100,
+        102,
+        105,
+        100
+      ],
+      "enumeration": 0.8095238095238095,
+      "dynamic_programming": 0.8095238095238095
+    }
+  ]
+}

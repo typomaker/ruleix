@@ -1,0 +1,28 @@
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkRedundantGrouping/Groups3/Width16/interleaved: 1053.5 -> 1078 ns/op (+2.33%)
+BenchmarkRedundantGrouping/Groups7/Width64/contiguous: 2852.5 -> 2911 ns/op (+2.05%)
+BenchmarkRedundantGrouping/Groups7/Width64/interleaved: 3237 -> 3305.5 ns/op (+2.12%)
+BenchmarkRedundantGrouping/Groups7/Width64/range-miss: 3085 -> 3125 ns/op (+1.30%)
+BenchmarkRedundantGrouping/Groups8/Width128/contiguous: 4608.5 -> 4707 ns/op (+2.14%)
+BenchmarkRedundantGrouping/Groups8/Width128/nil-mix: 4676 -> 4706.5 ns/op (+0.65%)
+BenchmarkRedundantGrouping/Groups8/Width16/interleaved: 1936 -> 1951 ns/op (+0.77%)
+BenchmarkRedundantGrouping/Groups8/Width64/contiguous: 3051 -> 3125 ns/op (+2.43%)
+{"benchmark": "BenchmarkRedundantGrouping/Groups7/Width64/interleaved", "unit": "ns/op", "delta_percent": 2.116156935434055, "p_two_sided": 0.025974025974025976, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkRedundantGrouping/Groups8/Width128/contiguous", "unit": "ns/op", "delta_percent": 2.137354887707499, "p_two_sided": 0.04112554112554113, "state": "slower", "samples_per_variant": [6, 6]}
+Checked 8 latency metrics; exploratory, without multiplicity adjustment.
+profile 0 baseline
+profile 1 candidate
+profile 0 baseline
+profile 1 candidate
+CROSSOVER REVIEW FINISHED

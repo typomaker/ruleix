@@ -1,0 +1,57 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-07 09:35:02 MSK
+Duration: 1.35s, Total samples = 1.10s (81.25%)
+Showing nodes accounting for 1.10s, 100% of 1.10s total
+Showing top 50 nodes out of 94
+      flat  flat%   sum%        cum   cum%
+     0.73s 66.36% 66.36%      0.73s 66.36%  syscall.rawsyscalln
+     0.16s 14.55% 80.91%      0.16s 14.55%  runtime.kevent
+     0.05s  4.55% 85.45%      0.05s  4.55%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.05s  4.55% 90.00%      0.05s  4.55%  runtime.madvise
+     0.02s  1.82% 91.82%      0.02s  1.82%  internal/runtime/atomic.(*UnsafePointer).Load (inline)
+     0.01s  0.91% 92.73%      0.13s 11.82%  github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).insert
+     0.01s  0.91% 93.64%      0.01s  0.91%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8,go.shape.[16]uint8]).equalityKey (inline)
+     0.01s  0.91% 94.55%      0.03s  2.73%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.string,go.shape.string]).insert
+     0.01s  0.91% 95.45%      0.01s  0.91%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).searchBlock
+     0.01s  0.91% 96.36%      0.01s  0.91%  github.com/typomaker/ruleix_test.productionDumpSchema.func1
+     0.01s  0.91% 97.27%      0.01s  0.91%  internal/runtime/atomic.(*UnsafePointer).StoreNoWB (inline)
+     0.01s  0.91% 98.18%      0.01s  0.91%  runtime.(*pageAlloc).update
+     0.01s  0.91% 99.09%      0.02s  1.82%  runtime.(*spanSet).push
+     0.01s  0.91%   100%      0.01s  0.91%  runtime.(*unwinder).resolveInternal
+         0     0%   100%      0.73s 66.36%  encoding/json.(*Decoder).Decode
+         0     0%   100%      0.73s 66.36%  encoding/json/jsontext.(*Decoder).ReadValue (inline)
+         0     0%   100%      0.73s 66.36%  encoding/json/jsontext.(*decoderState).ReadValue
+         0     0%   100%      0.73s 66.36%  encoding/json/jsontext.(*decoderState).consumeObject
+         0     0%   100%      0.47s 42.73%  encoding/json/jsontext.(*decoderState).consumeString
+         0     0%   100%      0.73s 66.36%  encoding/json/jsontext.(*decoderState).consumeValue
+         0     0%   100%      0.17s 15.45%  encoding/json/jsontext.(*decoderState).consumeWhitespace
+         0     0%   100%      0.73s 66.36%  encoding/json/jsontext.(*decoderState).fetch
+         0     0%   100%      0.05s  4.55%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Add
+         0     0%   100%      0.01s  0.91%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).CheckedAdd
+         0     0%   100%      0.06s  5.45%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).iaddReturnMinimized
+         0     0%   100%      0.01s  0.91%  github.com/stretchr/testify/require.NotEqual
+         0     0%   100%      0.13s 11.82%  github.com/typomaker/ruleix.(*Builder[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8]).Build
+         0     0%   100%      0.03s  2.73%  github.com/typomaker/ruleix.(*betweenRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).insert
+         0     0%   100%      0.01s  0.91%  github.com/typomaker/ruleix.(*compareByRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[3]int]).insert
+         0     0%   100%      0.03s  2.73%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8,go.shape.[16]uint8]).insert
+         0     0%   100%      0.01s  0.91%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).insert
+         0     0%   100%      0.01s  0.91%  github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.bool,go.shape.bool]).insert
+         0     0%   100%      0.02s  1.82%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.[16]uint8]).add
+         0     0%   100%      0.01s  0.91%  github.com/typomaker/ruleix.(*equalitySet).add
+         0     0%   100%      0.02s  1.82%  github.com/typomaker/ruleix.(*orderedIndex[go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).insertWithDuplicateCheck
+         0     0%   100%      0.03s  2.73%  github.com/typomaker/ruleix.(*orderedRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.struct { time.wall uint64; time.ext int64; time.loc *time.Location }]).insert
+         0     0%   100%      0.13s 11.82%  github.com/typomaker/ruleix.Zip[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8].func1
+         0     0%   100%      0.01s  0.91%  github.com/typomaker/ruleix.addOrderedPostingID
+         0     0%   100%      0.13s 11.82%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8]
+         0     0%   100%      0.13s 11.82%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8].func1
+         0     0%   100%      0.13s 11.82%  github.com/typomaker/ruleix.buildIndex[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8]
+         0     0%   100%      0.86s 78.18%  github.com/typomaker/ruleix_test.BenchmarkProductionBatch
+         0     0%   100%      0.02s  1.82%  github.com/typomaker/ruleix_test.BenchmarkProductionBatch.func1.1
+         0     0%   100%      0.73s 66.36%  github.com/typomaker/ruleix_test.loadProductionDumpBenchmark
+         0     0%   100%      0.01s  0.91%  github.com/typomaker/ruleix_test.mutateBatchAbsentKeys
+         0     0%   100%      0.01s  0.91%  github.com/typomaker/ruleix_test.productionBatchCohort
+         0     0%   100%      0.02s  1.82%  github.com/typomaker/ruleix_test.productionBatchRequests
+         0     0%   100%      0.01s  0.91%  github.com/typomaker/ruleix_test.productionDumpBetween.func1
+         0     0%   100%      0.01s  0.91%  github.com/typomaker/ruleix_test.productionDumpRequests
+         0     0%   100%      0.73s 66.36%  github.com/typomaker/ruleix_test.readProductionDump

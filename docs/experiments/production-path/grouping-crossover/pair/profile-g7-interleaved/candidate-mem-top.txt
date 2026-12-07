@@ -1,0 +1,37 @@
+File: candidate.test
+Type: alloc_objects
+Time: 2026-12-07 11:08:41 MSK
+Showing nodes accounting for 15520, 99.94% of 15529 total
+Dropped 8 nodes (cum <= 77)
+Showing top 30 nodes out of 39
+      flat  flat%   sum%        cum   cum%
+      5461 35.17% 35.17%       5461 35.17%  runtime/pprof.allFrames
+      4681 30.14% 65.31%       4681 30.14%  regexp/syntax.(*parser).newRegexp (inline)
+      2503 16.12% 81.43%       2503 16.12%  regexp.makeOnePass
+      2383 15.35% 96.77%       2383 15.35%  regexp/syntax.(*compiler).inst (inline)
+       256  1.65% 98.42%        256  1.65%  regexp.onePassCopy
+       236  1.52% 99.94%        236  1.52%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).add
+         0     0% 99.94%        236  1.52%  github.com/typomaker/ruleix.(*Builder[go.shape.[4]int,go.shape.int]).Build
+         0     0% 99.94%        236  1.52%  github.com/typomaker/ruleix.(*allRule[go.shape.[4]int]).insert
+         0     0% 99.94%        236  1.52%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).insert
+         0     0% 99.94%        236  1.52%  github.com/typomaker/ruleix.Zip[go.shape.[4]int,go.shape.int].func1
+         0     0% 99.94%        236  1.52%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[4]int,go.shape.int]
+         0     0% 99.94%        236  1.52%  github.com/typomaker/ruleix.buildIndexPhysicalAliases[go.shape.[4]int,go.shape.int].func1
+         0     0% 99.94%        236  1.52%  github.com/typomaker/ruleix.buildIndex[go.shape.[4]int,go.shape.int]
+         0     0% 99.94%       9567 61.61%  github.com/typomaker/ruleix_test.BenchmarkRedundantGrouping
+         0     0% 99.94%        236  1.52%  github.com/typomaker/ruleix_test.BenchmarkRedundantGrouping.func1
+         0     0% 99.94%        236  1.52%  github.com/typomaker/ruleix_test.redundantGroupingFixture
+         0     0% 99.94%        257  1.65%  main.main
+         0     0% 99.94%       9823 63.26%  regexp.Compile (inline)
+         0     0% 99.94%       9823 63.26%  regexp.compile
+         0     0% 99.94%       2759 17.77%  regexp.compileOnePass
+         0     0% 99.94%       2383 15.35%  regexp/syntax.(*compiler).compile
+         0     0% 99.94%       2383 15.35%  regexp/syntax.(*compiler).rune
+         0     0% 99.94%       4681 30.14%  regexp/syntax.(*parser).op
+         0     0% 99.94%       2383 15.35%  regexp/syntax.Compile
+         0     0% 99.94%       4681 30.14%  regexp/syntax.Parse (inline)
+         0     0% 99.94%       4681 30.14%  regexp/syntax.parse
+         0     0% 99.94%        257  1.65%  runtime.main
+         0     0% 99.94%       5469 35.22%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0% 99.94%       5469 35.22%  runtime/pprof.(*profileBuilder).build
+         0     0% 99.94%       5469 35.22%  runtime/pprof.profileWriter

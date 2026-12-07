@@ -1,0 +1,57 @@
+Total: 2.19s
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk in /private/tmp/ruleix-production-path/grouping-tags/pair/candidate-src/search_batch.go
+     170ms      2.15s (flat, cum) 98.17% of Total
+         .          .    132:func (ix *Index[C, ID]) searchBatchChunk(
+         .          .    133:   root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, strategy batchStrategy, work *batchWork,
+         .          .    134:) bool {
+         .       40ms    135:   anchor, source, card := batchAnchor(root, values[0], work)
+         .          .    136:   // This first-offer check saves setup; it cannot bound other postings.
+         .          .    137:   // Wildcards/Lossy anchors cannot supply the exact missing-key proof.
+         .          .    138:   if anchor < 0 || card > batchCandidateLimit {
+         .          .    139:       return batchLocalSearch(local, values, found, nil, work)
+         .          .    140:   }
+         .          .    141:   scratch := batchScratchPool.Get().(*batchScratch)
+         .          .    142:   defer func() {
+         .          .    143:       clear(scratch.postings[:])
+         .          .    144:       batchScratchPool.Put(scratch)
+         .          .    145:   }()
+         .          .    146:   postings := scratch.postings[:len(values)]
+         .      210ms    147:   source.batchPostings(values, postings, work)
+         .          .    148:   if work != nil {
+         .          .    149:       work.peakScratchBytes = max(work.peakScratchBytes, uint64(unsafe.Sizeof(batchScratch{})))
+         .          .    150:   }
+         .          .    151:
+         .          .    152:   // Keep classification independent of condition/ID types and leave the legacy
+         .          .    153:   // scan/filter loop intact when a bounded probe cannot justify arranging rows.
+         .          .    154:   groups := batchPreparePostingGroups(postings, &scratch.rows, work)
+         .          .    155:   if groups >= 0 {
+         .          .    156:       matched, from := false, 0
+         .          .    157:       for _, posting := range postings[:groups] {
+         .          .    158:           end := scratch.rows[from] >> batchGroupRowBits
+         .          .    159:           scratch.rows[from] &= batchGroupRowMask
+         .          .    160:           matched = ix.searchBatchGroup(root, local, values, found,
+         .          .    161:               scratch.rows[from:end], posting, anchor, strategy, scratch, work) || matched
+         .          .    162:           from = end
+         .          .    163:       }
+         .          .    164:       return matched
+         .          .    165:   }
+         .          .    166:   clear(scratch.used[:])
+         .          .    167:   matched := false
+         .          .    168:   used, rows := scratch.used[:], scratch.rows[:]
+         .          .    169:   for first := range values {
+         .          .    170:       if used[first] || postings[first] == nil {
+         .          .    171:           continue
+         .          .    172:       }
+         .          .    173:       n := 0
+      90ms       90ms    174:       for i := first; i < len(values); i++ {
+      70ms       70ms    175:           if !used[i] && postings[i] == postings[first] {
+      10ms       10ms    176:               used[i], rows[n] = true, i
+         .          .    177:               n++
+         .          .    178:           }
+         .          .    179:       }
+         .      1.73s    180:       matched = ix.searchBatchGroup(
+         .          .    181:           root, local, values, found, rows[:n], postings[first], anchor, strategy, scratch, work,
+         .          .    182:       ) || matched
+         .          .    183:   }
+         .          .    184:   return matched
+         .          .    185:}

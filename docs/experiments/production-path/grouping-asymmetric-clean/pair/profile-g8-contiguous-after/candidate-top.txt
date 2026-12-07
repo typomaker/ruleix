@@ -1,0 +1,46 @@
+File: candidate.test
+Type: cpu
+Time: 2026-12-07 12:09:51 MSK
+Duration: 2.01s, Total samples = 1.70s (84.50%)
+Showing nodes accounting for 1.70s, 100% of 1.70s total
+      flat  flat%   sum%        cum   cum%
+     0.35s 20.59% 20.59%      0.53s 31.18%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.int]).applyTinyBatchMasks
+     0.21s 12.35% 32.94%      1.43s 84.12%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchGroup
+     0.19s 11.18% 44.12%      0.35s 20.59%  github.com/typomaker/ruleix.applyEqualityPrefix[go.shape.[4]int,go.shape.int,go.shape.int]
+     0.13s  7.65% 51.76%      0.51s 30.00%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).applyBatchMasks
+     0.10s  5.88% 57.65%      1.66s 97.65%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk
+     0.08s  4.71% 62.35%      0.08s  4.71%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.08s  4.71% 67.06%      1.21s 71.18%  github.com/typomaker/ruleix.batchTypedTinyMasks[go.shape.[4]int]
+     0.06s  3.53% 70.59%      0.12s  7.06%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).batchPostings
+     0.05s  2.94% 73.53%      0.05s  2.94%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.int]).tinyBoundMask
+     0.05s  2.94% 76.47%      0.05s  2.94%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func3
+     0.04s  2.35% 78.82%      0.05s  2.94%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.int]).tinyBounds
+     0.04s  2.35% 81.18%      0.04s  2.35%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func2
+     0.04s  2.35% 83.53%      0.04s  2.35%  runtime.(*itabTableType).find
+     0.03s  1.76% 85.29%      0.14s  8.24%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.03s  1.76% 87.06%      1.70s   100%  github.com/typomaker/ruleix_test.BenchmarkRedundantGrouping.func1
+     0.03s  1.76% 88.82%      0.07s  4.12%  runtime.getitab
+     0.02s  1.18% 90.00%      0.02s  1.18%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.02s  1.18% 91.18%      0.02s  1.18%  github.com/typomaker/ruleix.getOptional[go.shape.[4]int,go.shape.int] (inline)
+     0.02s  1.18% 92.35%      0.02s  1.18%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func4
+     0.02s  1.18% 93.53%      0.07s  4.12%  runtime.assertE2I2
+     0.02s  1.18% 94.71%      0.04s  2.35%  runtime.mapaccess2_fast64
+     0.01s  0.59% 95.29%      0.01s  0.59%  cmp.Compare[go.shape.int]
+     0.01s  0.59% 95.88%      0.09s  5.29%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).contains
+     0.01s  0.59% 96.47%      0.11s  6.47%  github.com/typomaker/ruleix.(*equalitySet).contains
+     0.01s  0.59% 97.06%      0.01s  0.59%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.01s  0.59% 97.65%      0.01s  0.59%  github.com/typomaker/ruleix.batchAllBits (inline)
+     0.01s  0.59% 98.24%      0.12s  7.06%  github.com/typomaker/ruleix.batchEqualityMask
+     0.01s  0.59% 98.82%      0.01s  0.59%  github.com/typomaker/ruleix.batchPreparePostingGroups
+     0.01s  0.59% 99.41%      0.01s  0.59%  internal/runtime/maps.ctrlGroupMatchH2 (inline)
+     0.01s  0.59%   100%      0.01s  0.59%  internal/runtime/maps.memHash64AES
+         0     0%   100%      0.02s  1.18%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getContainer (inline)
+         0     0%   100%      1.67s 98.24%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).Search (inline)
+         0     0%   100%      1.67s 98.24%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatch
+         0     0%   100%      0.01s  0.59%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+         0     0%   100%      0.04s  2.35%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+         0     0%   100%      0.01s  0.59%  github.com/typomaker/ruleix.(*localContext[go.shape.[4]int,go.shape.int]).close
+         0     0%   100%      0.01s  0.59%  internal/runtime/maps.ctrlGroup.matchH2 (inline)
+         0     0%   100%      0.02s  1.18%  runtime.assertE2I
+         0     0%   100%      1.70s   100%  testing.(*B).launch
+         0     0%   100%      1.70s   100%  testing.(*B).runN

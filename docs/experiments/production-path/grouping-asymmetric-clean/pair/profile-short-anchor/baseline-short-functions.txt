@@ -1,0 +1,117 @@
+Total: 2.88s
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).batchContext in /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/baseline-src/batch_context.go
+      70ms      280ms (flat, cum)  9.72% of Total
+         .          .      4:func (ix *Index[C, ID]) batchContext(conditionCount int) localContext[C, ID] {
+         .          .      5:   // One context owns the entire request, including Local fallbacks. Sampling
+         .          .      6:   // preserves inspector behavior; observed pools must not leak into fast masks.
+         .          .      7:   // Reset/close bounds all query keys and cached results to this lifetime.
+         .      150ms      8:   localOrdinal := ix.localTelemetry.Add(1)
+         .          .      9:   sampled := localOrdinal%64 == 0
+      10ms       10ms     10:   observed := (ix.rootMetrics != nil || ix.localInspectors != nil) && sampled
+         .          .     11:   pools := &ix.locals
+         .          .     12:   if observed {
+         .          .     13:       pools = &ix.observedLocals
+         .          .     14:   }
+      50ms      110ms     15:   pool, _ := pools.Get().(*bitmapPool)
+         .          .     16:   if pool == nil {
+         .          .     17:       if observed {
+         .          .     18:           pool = newLocalBitmapPool(ix.nodes, ix.localInspectors)
+         .          .     19:       } else {
+         .          .     20:           pool = newLocalBitmapPool(ix.nodes)
+         .          .     21:       }
+         .          .     22:   }
+      10ms       10ms     23:   if observed {
+         .          .     24:       pool.bindRootInspector(ix.rootMetrics)
+         .          .     25:   }
+         .          .     26:   // New and recycled contexts already have the multi-condition mode cleared.
+         .          .     27:   // Initialize the request mode here, outside native batch dispatch.
+         .          .     28:   if conditionCount == 1 {
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatch in /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/baseline-src/search_batch.go
+     120ms      2.80s (flat, cum) 97.22% of Total
+      10ms       10ms     60:func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batchStrategy, work *batchWork) bool {
+         .          .     61:   if len(conditions) != len(found) {
+         .          .     62:       panic("ruleix: batch destination length differs from conditions")
+         .          .     63:   }
+         .          .     64:   if len(conditions) == 0 {
+         .          .     65:       return false
+         .          .     66:   }
+         .      280ms     67:   context := ix.batchContext(len(conditions))
+         .          .     68:   local := &context
+         .          .     69:   // The factory initializes the request strategy; only native batches replace it.
+         .          .     70:   // Broad standalone native queries can reuse request-local bitmap results.
+         .          .     71:   // Small or mostly unique keys can pay extra estimation/cache work instead.
+      20ms       20ms     72:   if len(conditions) >= 16 && ix.native && !ix.nativeBounded && !ix.nativeEquality {
+         .          .     73:       local.pool.searchFlags = nativeBatchFlag
+         .          .     74:   }
+      10ms       10ms     75:   defer local.close()
+         .          .     76:   // Build-proved sources avoid speculative planning for 5–15 conditions.
+         .          .     77:   // Other short shapes keep the established kernel; context and destinations
+         .          .     78:   // are already valid for the complete request.
+         .          .     79:   // Floors 5 and 16 are cost heuristics, not semantic requirements. The short
+         .          .     80:   // path needs a Build-proved globally bounded anchor; see audit short controls.
+         .          .     81:   if len(conditions) < 16 {
+      10ms       10ms     82:       if len(conditions) >= 5 && strategy == batchTyped {
+      20ms       20ms     83:           if root, ok := ix.root.(*allRule[C]); ok && root.shortBatchAnchor != 0 && !local.observed {
+      50ms      2.45s     84:               return ix.searchShortBatch(root, local, conditions, found, work)
+         .          .     85:           }
+         .          .     86:       }
+         .          .     87:
+         .          .     88:       return batchLocalSearch(local, conditions, found, nil, work)
+         .          .     89:   }
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchShortBatch in /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/baseline-src/batch_short.go
+     100ms      1.74s (flat, cum) 60.42% of Total
+      10ms       10ms     28:func (ix *Index[C, ID]) searchShortBatch(root *allRule[C], local *localContext[C, ID],
+         .          .     29:   values []C, found [][]ID, work *batchWork,
+         .          .     30:) bool {
+      10ms       10ms     31:   anchor := int(root.shortBatchAnchor) - 1
+      20ms      110ms     32:   source := root.children[anchor].(batchPostingSource[C])
+         .       30ms     33:   scratch := batchScratchPool.Get().(*batchScratch)
+         .          .     34:   defer func() { clear(scratch.postings[:]); batchScratchPool.Put(scratch) }()
+      10ms       10ms     35:   clear(scratch.used[:])
+         .          .     36:   postings := scratch.postings[:len(values)]
+      30ms      1.32s     37:   source.batchPostings(values, postings, work)
+         .          .     38:   // A first-row miss proves nothing about later rows. Return early only when
+         .          .     39:   // every row has its own exact empty proof; mixed batches must keep searching.
+         .          .     40:   if postings[0] == nil {
+         .          .     41:       allEmpty := true
+      20ms       20ms     42:       for _, posting := range postings {
+         .          .     43:           allEmpty = allEmpty && posting == nil
+         .          .     44:       }
+         .          .     45:       if allEmpty {
+         .      230ms     46:           return false
+         .          .     47:       }
+         .          .     48:   } else if shortBatchAllEmpty(root, values, anchor) {
+         .          .     49:       return false
+         .          .     50:   }
+         .          .     51:
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchShortBatch.func1 in /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/baseline-src/batch_short.go
+      10ms      230ms (flat, cum)  7.99% of Total
+      10ms      230ms     34:   defer func() { clear(scratch.postings[:]); batchScratchPool.Put(scratch) }()
+         .          .     35:   clear(scratch.used[:])
+         .          .     36:   postings := scratch.postings[:len(values)]
+         .          .     37:   source.batchPostings(values, postings, work)
+         .          .     38:   // A first-row miss proves nothing about later rows. Return early only when
+         .          .     39:   // every row has its own exact empty proof; mixed batches must keep searching.
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.[7]int,go.shape.int,go.shape.int]).batchPostings in /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/baseline-src/batch_typed.go
+     200ms      1.29s (flat, cum) 44.79% of Total
+         .          .    186:func (r *eqRule[T, V, K]) batchPostings(values []T, postings []*equalitySet, work *batchWork) {
+         .          .    187:   var previous optionalValue[V]
+         .          .    188:   var posting *equalitySet
+      90ms       90ms    189:   for i, value := range values {
+      10ms      220ms    190:       key := getOptional(r.get, value)
+         .          .    191:       if i == 0 || key != previous {
+         .          .    192:           posting = nil
+         .          .    193:           if key.ok {
+      20ms       20ms    194:               if work != nil {
+         .          .    195:                   work.anchorLookups++
+         .          .    196:               }
+         .      880ms    197:               posting = r.values.get(r.equalityKey(key.value))
+         .          .    198:           }
+         .          .    199:           previous = key
+         .          .    200:       }
+      80ms       80ms    201:       postings[i] = posting
+         .          .    202:   }
+         .          .    203:}
+         .          .    204:
+         .          .    205:func batchEqualityMask(posting *equalitySet, ids []uint32, wildcard uint64) uint64 {
+         .          .    206:   if posting == nil {

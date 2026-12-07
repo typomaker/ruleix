@@ -1,0 +1,49 @@
+Total: 5.21s
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[7]int,go.shape.int]).searchBatch in /private/tmp/ruleix-production-path/grouping-prefix/pair/baseline-src/search_batch.go
+      10ms      5.15s (flat, cum) 98.85% of Total
+         .          .     60:func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batchStrategy, work *batchWork) bool {
+         .          .     61:   if len(conditions) != len(found) {
+         .          .     62:       panic("ruleix: batch destination length differs from conditions")
+         .          .     63:   }
+         .          .     64:   if len(conditions) == 0 {
+         .          .     65:       return false
+         .          .     66:   }
+         .       20ms     67:   context := ix.batchContext(len(conditions))
+         .          .     68:   local := &context
+         .          .     69:   // The factory initializes the request strategy; only native batches replace it.
+         .          .     70:   // Broad standalone native queries can reuse request-local bitmap results.
+         .          .     71:   // Small or mostly unique keys can pay extra estimation/cache work instead.
+         .          .     72:   if len(conditions) >= 16 && ix.native && !ix.nativeBounded && !ix.nativeEquality {
+         .          .     73:       local.pool.searchFlags = nativeBatchFlag
+         .          .     74:   }
+         .          .     75:   defer local.close()
+         .          .     76:   // Build-proved sources avoid speculative planning for 5–15 conditions.
+         .          .     77:   // Other short shapes keep the established kernel; context and destinations
+         .          .     78:   // are already valid for the complete request.
+         .          .     79:   // Floors 5 and 16 are cost heuristics, not semantic requirements. The short
+         .          .     80:   // path needs a Build-proved globally bounded anchor; see audit short controls.
+         .          .     81:   if len(conditions) < 16 {
+         .          .     82:       if len(conditions) >= 5 && strategy == batchTyped {
+         .          .     83:           if root, ok := ix.root.(*allRule[C]); ok && root.shortBatchAnchor != 0 && !local.observed {
+         .          .     84:               return ix.searchShortBatch(root, local, conditions, found, work)
+         .          .     85:           }
+         .          .     86:       }
+         .          .     87:
+         .          .     88:       return batchLocalSearch(local, conditions, found, nil, work)
+         .          .     89:   }
+      10ms       10ms     90:   root, supported := ix.root.(*allRule[C])
+         .          .     91:   // Incomplete direct matching needs bitmap execution; observed calls must
+         .          .     92:   // visit instrumented kernels. Neither guard is a speed-only preference.
+         .          .     93:   if strategy == batchLocal || !supported || !root.directIDComplete || local.observed {
+         .          .     94:       return batchLocalSearch(local, conditions, found, nil, work)
+         .          .     95:   }
+         .          .     96:   // Build's mask capability proves bounded native mask operations for every
+         .          .     97:   // child. Ordinary ordered/Between ID matchers can be much more expensive
+         .          .     98:   // than materializing once and reusing Local caches (notably at 32 IDs).
+         .          .     99:   if strategy == batchTyped && !root.narrowMaskPrepared {
+         .      5.12s    100:       return batchLocalSearch(local, conditions, found, nil, work)
+         .          .    101:   }
+         .          .    102:   matched := false
+         .          .    103:   for start := 0; start < len(conditions); start += batchWidth {
+         .          .    104:       end := min(start+batchWidth, len(conditions))
+         .          .    105:       matched = ix.searchBatchChunk(root, local, conditions[start:end], found[start:end], strategy, work) || matched

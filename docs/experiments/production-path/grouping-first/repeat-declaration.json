@@ -1,0 +1,43 @@
+{
+  "declared_at_unix": 1796624364.6870341,
+  "reason": "One independent reproduction of all three remaining flags. Repeat the complete affected count partitions with identical binaries, patterns and iterations; combine every original and repeat sample without timing-based exclusions. Other disjoint case partitions retain their original six samples.",
+  "flags": [
+    {
+      "benchmark": "BenchmarkRedundantMiss/Source64/Width100/first",
+      "unit": "ns/op",
+      "delta_percent": 0.9902139016748635,
+      "p_two_sided": 0.025974025974025976,
+      "state": "slower",
+      "samples_per_variant": [
+        6,
+        6
+      ]
+    },
+    {
+      "benchmark": "BenchmarkProductionBatch/Repeated/storezero/5",
+      "unit": "ns/op",
+      "delta_percent": 1.239459514375696,
+      "p_two_sided": 0.025974025974025976,
+      "state": "slower",
+      "samples_per_variant": [
+        6,
+        6
+      ]
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups16/Width16/interleaved",
+      "unit": "ns/op",
+      "delta_percent": 1.4235953354535757,
+      "p_two_sided": 0.025974025974025976,
+      "state": "slower",
+      "samples_per_variant": [
+        6,
+        6
+      ]
+    }
+  ],
+  "partitions": [
+    20000,
+    100000
+  ]
+}

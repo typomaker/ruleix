@@ -1,0 +1,51 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-07 08:38:27 MSK
+Duration: 1.86s, Total samples = 1.55s (83.21%)
+Showing nodes accounting for 1.55s, 100% of 1.55s total
+      flat  flat%   sum%        cum   cum%
+     0.32s 20.65% 20.65%      0.46s 29.68%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.int]).applyTinyBatchMasks
+     0.29s 18.71% 39.35%      1.19s 76.77%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchGroup
+     0.18s 11.61% 50.97%      0.26s 16.77%  github.com/typomaker/ruleix.applyEqualityPrefix[go.shape.[4]int,go.shape.int,go.shape.int]
+     0.15s  9.68% 60.65%      0.22s 14.19%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).batchPostings
+     0.08s  5.16% 65.81%      0.08s  5.16%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func2
+     0.06s  3.87% 69.68%      0.06s  3.87%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func3
+     0.05s  3.23% 72.90%      1.48s 95.48%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk
+     0.05s  3.23% 76.13%      0.36s 23.23%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).applyBatchMasks
+     0.05s  3.23% 79.35%      0.88s 56.77%  github.com/typomaker/ruleix.batchTypedTinyMasks[go.shape.[4]int]
+     0.04s  2.58% 81.94%      1.54s 99.35%  github.com/typomaker/ruleix_test.BenchmarkRedundantGrouping.func1
+     0.04s  2.58% 84.52%      0.04s  2.58%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func1
+     0.04s  2.58% 87.10%      0.04s  2.58%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func4
+     0.03s  1.94% 89.03%      0.03s  1.94%  cmp.Compare[go.shape.int]
+     0.03s  1.94% 90.97%      0.03s  1.94%  runtime.mapaccess2_fast64
+     0.02s  1.29% 92.26%      0.05s  3.23%  github.com/RoaringBitmap/roaring/v2.(*Bitmap).Contains
+     0.02s  1.29% 93.55%      0.02s  1.29%  github.com/RoaringBitmap/roaring/v2.binarySearch
+     0.02s  1.29% 94.84%      0.02s  1.29%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.02s  1.29% 96.13%      0.02s  1.29%  github.com/typomaker/ruleix.batchAllBits (inline)
+     0.01s  0.65% 96.77%      0.01s  0.65%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).binarySearch
+     0.01s  0.65% 97.42%      0.01s  0.65%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.int]).tinyBounds
+     0.01s  0.65% 98.06%      0.05s  3.23%  github.com/typomaker/ruleix.getOptional[go.shape.[4]int,go.shape.int] (inline)
+     0.01s  0.65% 98.71%      0.01s  0.65%  runtime.assertE2I
+     0.01s  0.65% 99.35%      0.01s  0.65%  runtime.madvise
+     0.01s  0.65%   100%      0.01s  0.65%  runtime.memclrNoHeapPointers
+         0     0%   100%      0.02s  1.29%  github.com/RoaringBitmap/roaring/v2.(*arrayContainer).contains
+         0     0%   100%      0.01s  0.65%  github.com/RoaringBitmap/roaring/v2.(*roaringArray).getContainer (inline)
+         0     0%   100%      1.50s 96.77%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).Search (inline)
+         0     0%   100%      1.50s 96.77%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatch
+         0     0%   100%      0.01s  0.65%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk.func1
+         0     0%   100%      0.02s  1.29%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+         0     0%   100%      0.01s  0.65%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).candidateMaskPosting
+         0     0%   100%      0.03s  1.94%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+         0     0%   100%      0.03s  1.94%  github.com/typomaker/ruleix.(*equalitySet).contains
+         0     0%   100%      0.02s  1.29%  github.com/typomaker/ruleix.(*localContext[go.shape.[4]int,go.shape.int]).close
+         0     0%   100%      0.01s  0.65%  github.com/typomaker/ruleix.(*smallBetweenRule[go.shape.[4]int,go.shape.int]).tinyBoundMask
+         0     0%   100%      0.01s  0.65%  github.com/typomaker/ruleix.batchAnchor[go.shape.[4]int]
+         0     0%   100%      0.03s  1.94%  github.com/typomaker/ruleix.batchEqualityMask
+         0     0%   100%      0.01s  0.65%  runtime.(*mheap).alloc.func1
+         0     0%   100%      0.01s  0.65%  runtime.(*mheap).allocSpan
+         0     0%   100%      0.01s  0.65%  runtime.memclrHasPointers
+         0     0%   100%      0.01s  0.65%  runtime.sysUsed (inline)
+         0     0%   100%      0.01s  0.65%  runtime.sysUsedOS (inline)
+         0     0%   100%      0.01s  0.65%  runtime.systemstack
+         0     0%   100%      1.54s 99.35%  testing.(*B).launch
+         0     0%   100%      1.54s 99.35%  testing.(*B).runN

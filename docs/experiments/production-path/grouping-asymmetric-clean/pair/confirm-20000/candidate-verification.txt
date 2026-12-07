@@ -1,0 +1,144 @@
+=== RUN   TestDispatchAuditCasesMatchScalar
+=== RUN   TestDispatchAuditCasesMatchScalar/eq-repeat
+=== RUN   TestDispatchAuditCasesMatchScalar/eq-unique-miss
+=== RUN   TestDispatchAuditCasesMatchScalar/eq-wide-repeat
+=== RUN   TestDispatchAuditCasesMatchScalar/eq-wide-unique
+=== RUN   TestDispatchAuditCasesMatchScalar/nine-repeat
+=== RUN   TestDispatchAuditCasesMatchScalar/nine-unique-miss
+=== RUN   TestDispatchAuditCasesMatchScalar/compact-repeat
+=== RUN   TestDispatchAuditCasesMatchScalar/compact-varied
+=== RUN   TestDispatchAuditCasesMatchScalar/compact-unique
+=== RUN   TestDispatchAuditCasesMatchScalar/compact-empty
+=== RUN   TestDispatchAuditCasesMatchScalar/compact-unique-store-empty
+=== RUN   TestDispatchAuditCasesMatchScalar/compact-unique-store-hit
+=== RUN   TestDispatchAuditCasesMatchScalar/ordinary-repeat
+=== RUN   TestDispatchAuditCasesMatchScalar/source-64
+=== RUN   TestDispatchAuditCasesMatchScalar/source-65
+=== RUN   TestDispatchAuditCasesMatchScalar/wildcard
+=== RUN   TestDispatchAuditCasesMatchScalar/first-missing
+=== RUN   TestDispatchAuditCasesMatchScalar/all-missing
+=== RUN   TestDispatchAuditCasesMatchScalar/group-growth
+=== RUN   TestDispatchAuditCasesMatchScalar/tiny-groups-empty
+=== RUN   TestDispatchAuditCasesMatchScalar/tiny-groups-hit
+=== RUN   TestDispatchAuditCasesMatchScalar/excluded
+=== RUN   TestDispatchAuditCasesMatchScalar/native-eq
+=== RUN   TestDispatchAuditCasesMatchScalar/native-wildcard
+=== RUN   TestDispatchAuditCasesMatchScalar/native-gte-small
+=== RUN   TestDispatchAuditCasesMatchScalar/native-gte-repeat
+=== RUN   TestDispatchAuditCasesMatchScalar/native-gte-unique
+--- PASS: TestDispatchAuditCasesMatchScalar (0.07s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/eq-repeat (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/eq-unique-miss (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/eq-wide-repeat (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/eq-wide-unique (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/nine-repeat (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/nine-unique-miss (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/compact-repeat (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/compact-varied (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/compact-unique (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/compact-empty (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/compact-unique-store-empty (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/compact-unique-store-hit (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/ordinary-repeat (0.01s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/source-64 (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/source-65 (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/wildcard (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/first-missing (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/all-missing (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/group-growth (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/tiny-groups-empty (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/tiny-groups-hit (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/excluded (0.00s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/native-eq (0.01s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/native-wildcard (0.01s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/native-gte-small (0.01s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/native-gte-repeat (0.01s)
+    --- PASS: TestDispatchAuditCasesMatchScalar/native-gte-unique (0.01s)
+=== RUN   TestOrderedAllCaptureScalarAdaptive
+--- PASS: TestOrderedAllCaptureScalarAdaptive (0.99s)
+=== RUN   TestOrderedAllCaptureScalarAdaptiveMissing
+--- PASS: TestOrderedAllCaptureScalarAdaptiveMissing (0.00s)
+=== RUN   TestOrderedAllCaptureScalarAdaptivePrefix
+--- PASS: TestOrderedAllCaptureScalarAdaptivePrefix (0.00s)
+=== RUN   TestOrderedAllCaptureScalarAdaptiveSmall
+--- PASS: TestOrderedAllCaptureScalarAdaptiveSmall (0.00s)
+=== RUN   TestProductionFreshStreamAndPublicSearch
+--- PASS: TestProductionFreshStreamAndPublicSearch (0.40s)
+=== RUN   TestProductionPublicOracleBoundariesAndEmptyCalls
+--- PASS: TestProductionPublicOracleBoundariesAndEmptyCalls (0.00s)
+=== RUN   TestProductionDumpPublicSearchMatchesScan
+=== RUN   TestProductionDumpPublicSearchMatchesScan/mixed
+=== RUN   TestProductionDumpPublicSearchMatchesScan/tiny
+    production_dump_local_differential_test.go:23: selected 16 requests for the tiny cohort
+=== RUN   TestProductionDumpPublicSearchMatchesScan/medium
+    production_dump_local_differential_test.go:23: selected 28 requests for the medium cohort
+=== RUN   TestProductionDumpPublicSearchMatchesScan/broad
+    production_dump_local_differential_test.go:23: selected 13 requests for the broad cohort
+=== RUN   TestProductionDumpPublicSearchMatchesScan/zero
+    production_batch_cohort_test.go:87: zero: 64 requests with forced absent keys
+=== RUN   TestProductionDumpPublicSearchMatchesScan/storezero
+    production_batch_cohort_test.go:87: storezero: 64 requests with forced absent keys
+=== RUN   TestProductionDumpPublicSearchMatchesScan/slotzero
+    production_batch_cohort_test.go:87: slotzero: 64 requests with forced absent keys
+=== RUN   TestProductionDumpPublicSearchMatchesScan/intersectzero
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/mixed
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/tiny
+    production_dump_local_differential_test.go:38: selected 16 requests for the tiny cohort
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/medium
+    production_dump_local_differential_test.go:38: selected 28 requests for the medium cohort
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/broad
+    production_dump_local_differential_test.go:38: selected 13 requests for the broad cohort
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/zero
+    production_batch_cohort_test.go:87: zero: 64 requests with forced absent keys
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/storezero
+    production_batch_cohort_test.go:87: storezero: 64 requests with forced absent keys
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/slotzero
+    production_batch_cohort_test.go:87: slotzero: 64 requests with forced absent keys
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/intersectzero
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/rotate
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/identical
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/unrelated
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/partial
+=== RUN   TestProductionDumpPublicSearchMatchesScan/Repeated/alternating
+    production_batch_cohort_test.go:87: alternating: 64 requests with forced absent keys
+--- PASS: TestProductionDumpPublicSearchMatchesScan (2.18s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/mixed (0.11s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/tiny (0.07s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/medium (0.08s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/broad (0.07s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/zero (0.14s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/storezero (0.14s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/slotzero (0.14s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/intersectzero (0.13s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/mixed (0.02s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/tiny (0.01s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/medium (0.01s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/broad (0.01s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/zero (0.04s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/storezero (0.05s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/slotzero (0.04s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/intersectzero (0.04s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/rotate (0.02s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/identical (0.02s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/unrelated (0.02s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/partial (0.01s)
+    --- PASS: TestProductionDumpPublicSearchMatchesScan/Repeated/alternating (0.04s)
+=== RUN   TestProductionDumpPublicRequest
+--- PASS: TestProductionDumpPublicRequest (0.00s)
+=== RUN   TestOrderedAllCaptureScalarRedundantBetween
+--- PASS: TestOrderedAllCaptureScalarRedundantBetween (0.00s)
+=== RUN   TestOrderedAllCaptureScalarRedundantBetweenPrefix
+--- PASS: TestOrderedAllCaptureScalarRedundantBetweenPrefix (0.00s)
+=== RUN   TestOrderedAllCaptureScalarRedundantEq
+--- PASS: TestOrderedAllCaptureScalarRedundantEq (0.00s)
+=== RUN   TestOrderedAllCaptureScalarRedundantGrouping
+--- PASS: TestOrderedAllCaptureScalarRedundantGrouping (0.30s)
+=== RUN   TestOrderedAllCaptureScalarRedundantMiss
+--- PASS: TestOrderedAllCaptureScalarRedundantMiss (0.26s)
+=== RUN   TestOrderedAllCaptureScalarRedundantNonanchor
+--- PASS: TestOrderedAllCaptureScalarRedundantNonanchor (0.03s)
+=== RUN   TestProductionRedundantRangeMissOracle
+--- PASS: TestProductionRedundantRangeMissOracle (1.01s)
+=== RUN   TestOrderedAllCaptureScalarRedundantTypedMiss
+--- PASS: TestOrderedAllCaptureScalarRedundantTypedMiss (0.50s)
+PASS

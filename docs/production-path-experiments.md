@@ -222,3 +222,121 @@ p=0.310, unresolved). No Index, pool or query-lifetime fields are added.
 Warm Typed allocations remain zero; no allocation growth is established.
 Original-dump tests/examples, vet, lint and meaningful race checks pass.
 Changed executable lines covered: 15/15 (100.0%).
+
+## Candidate 3: posting grouping
+
+Current acceptance blockers and corrections: [investigation](production-grouping-investigation.md).
+
+Parent: accepted candidate 4, `c0f3c9db`. `grouping-hash` replaces the repeated
+suffix scans with a common single-posting pass and a call-local mixed-group
+identity table. First-appearance group order and original row order are kept.
+The already classified prefix is carried into mixed processing; the first
+proved different row is seeded once in the refined `grouping-final` source.
+A cached last non-first posting avoids rehashing repeats separated by the first
+posting. Exact pointer comparisons resolve collisions; a 128-row collision
+correctness test also checks the row+1 encoding at row 127.
+
+The initial six-pair 10000-call screen improves 128 distinct postings 15.60%,
+128-posting Eq misses 30.45%, range misses 15.78% and nil mixes 16.53%. One/two
+posting groups and production mixed have no slower flags. These are initial
+controls, not final acceptance or a general production acceleration claim.
+
+Untimed public-equivalent Search diagnostics preserve identical getter-order
+hashes, getter counts, scalar outputs and bool for single/two/128/nil/tail/empty
+and later-oversized modes. For 128 distinct postings, visited grouping positions
+(including linked-row materialization) fall 8384 -> 255, identity comparisons
+8256 -> 295 in this run; collisions can change the latter count. Single posting
+visits fall 256 -> 128; two postings 383 -> 192; all-nil stays 128. No completed
+filter or getter work is replayed. Mixed grouping uses 640 bytes of call-local
+ordinal arrays, with no new Index or pooled-context fields. Its diagnostic peak
+accounts for coexistence with operand scratch.
+
+Later-oversized fallbacks are calibrated separately: the initial wide control
+costs about 444424 ns/call, so 300 calls target about 133 ms; two-group fallbacks
+use 1000 calls. Other controls retain 10000 calls. This avoids spending seconds
+per sample on an unchanged expensive fallback while preserving six paired runs.
+
+## Accepted candidate 3: bounded stable grouping
+
+Final phase `grouping-asymmetric-clean`, exact parent `c0f3c9db`. All unsuccessful layouts,
+reproductions, paired profiles and corrections remain in
+[the grouping investigation](production-grouping-investigation.md).
+The caller scans leading nil postings once and returns immediately for an empty
+chunk. It supplies the first known posting to the non-generic helper. A single
+group avoids the outer scan. For mixed low-diversity chunks, the helper completes
+the first group and returns its negated size; the caller consumes it once before
+the parent's remaining-group loop. Prefix marks are written during capture and
+suffix marks are assigned during collection, replacing a whole-buffer clear.
+Prefix nil marks are never relevant. Other groups retain bool marks and the
+parent's fused grouping/filter loop. Chunks of at least
+64 rows enter hash arrangement only after four distinct prefix postings or
+sixteen distinct spread samples;
+hash bits skip unnecessary probe comparisons but collisions still compare
+pointers. Two reused prefix buckets or four reused spread buckets keep the
+ordinary loop, avoiding the reproduced dense-collision table cost. Conservative probe
+failure preserves that path. The helper returns its captured posting with a
+negative first-group size; assembly confirms the caller no longer saves its old
+reference across preparation. The overall frame did not shrink, and no such
+memory improvement is claimed.
+
+The non-generic helper compacts posting representatives in already processed
+scratch slots and arranges each group's rows in original order. After hashing,
+its table bytes become group ends. Each first row temporarily carries its end
+above eight low ordinal bits; the caller clears the tag before passing rows to
+filters. This preserves bool marks and avoids new pool fields or generic Index
+dictionary entries. All-empty chunks return without a second scan. Getter and
+filter order, destination prefixes, duplicates, output order and bool agree with
+the independent scalar oracle. The source group still independently checks its
+cardinality and keeps Local fallback when later postings exceed 64 IDs.
+
+| Workload | Full matrix | Calibrated confirmation |
+| --- | --- | --- |
+| One group | 3164 -> 3149 ns/op (-0.47%) | 3182 -> 3156.5 ns/op (-0.80%) |
+| Two contiguous groups | 3440 -> 3403.5 ns/op (-1.06%) | 3415.5 -> 3402.5 ns/op (-0.38%) |
+| 15 groups at hash boundary | 4894 -> 4517 ns/op (-7.70%) | 4802 -> 4475.5 ns/op (-6.80%) |
+| 16 groups below hash boundary | 4964 -> 4989 ns/op (+0.50%) | 4990.5 -> 4998 ns/op (+0.15%) |
+| 128 groups | 29221.5 -> 24959 ns/op (-14.59%) | 29644.5 -> 25092 ns/op (-15.36%) |
+| 128-group Eq miss | 14446.5 -> 10142 ns/op (-29.80%) | 14266.5 -> 10105.5 ns/op (-29.17%) |
+| Production mixed/100 | 13543 -> 13538.5 ns/op (-0.03%) | 13598.5 -> 13553 ns/op (-0.33%) |
+| Production empty intersection/100 | 2969.5 -> 2931.5 ns/op (-1.28%) | 2951 -> 2927.5 ns/op (-0.80%) |
+
+Supplemental collision control: 65920 rows, 384 IDs, 32768 distinct two-ID postings; setup chooses matched collision structures rather than identical query keys across allocations. Both variants use identical fixture code and public timed Search. Six 100000-call pairs produce no slower flag for any of the eight cases. Primary production fixtures remain separate and byte-identical.
+
+Colliding/128/empty: 14802.5 -> 14657.5 ns/op (-0.98%, unresolved).
+Colliding/128/hit: 29367.5 -> 29023.5 ns/op (-1.17%, unresolved).
+The before/after CPU profiles and admission rationale are recorded in the grouping investigation.
+
+All broad-screen slower flags receive longer paired confirmation. The combined
+confirmation joins disjoint calibrated case partitions, preserving each metric
+and every original sample in its recorded partition. The short 100 ns anchor-miss
+case uses 24 fixed independent process pairs at two million calls (~200 ms);
+its earlier 10 ms pooled signal remains archived and explicitly reconciled in
+the investigation. Other metrics retain six or twelve paired samples. No
+confirmed slower search flag remains in the adequately timed evidence; this
+does not prove equal latency or universal production acceleration. Original
+exploratory flags remain archived. No-match cases form a separate acceptance
+gate, including all-empty batches, nonanchor misses, first/later ranges, missing
+endpoints, empty intersections, exclusions, tiny/wide/adaptive and Local paths.
+
+Untimed single: visits 256 -> 129, pointer comparisons 128 -> 127, flag writes 256 -> 128, peak fixed live scratch 5504 -> 5504 bytes; 514 getters unchanged.
+Untimed two: visits 383 -> 388, pointer comparisons 192 -> 193, flag writes 256 -> 192, peak fixed live scratch 5504 -> 5504 bytes; 514 getters unchanged.
+Untimed two-contiguous: visits 320 -> 322, pointer comparisons 192 -> 192, flag writes 256 -> 192, peak fixed live scratch 5504 -> 5504 bytes; 514 getters unchanged.
+Untimed three-contiguous: visits 383 -> 385, pointer comparisons 255 -> 255, flag writes 256 -> 213, peak fixed live scratch 5504 -> 5504 bytes; 514 getters unchanged.
+Untimed unique: visits 8384 -> 387, pointer comparisons 8256 -> 292, flag writes 256 -> 2, peak fixed live scratch 5504 -> 5504 bytes; 514 getters unchanged.
+Untimed nil: visits 5589 -> 344, pointer comparisons 5461 -> 174, flag writes 213 -> 2, peak fixed live scratch 5504 -> 5504 bytes; 384 getters unchanged.
+Untimed tail: visits 257 -> 259, pointer comparisons 129 -> 129, flag writes 256 -> 129, peak fixed live scratch 5504 -> 5504 bytes; 514 getters unchanged.
+Untimed eq-miss: visits 8384 -> 387, pointer comparisons 8256 -> 293, flag writes 256 -> 2, peak fixed live scratch 5504 -> 5504 bytes; 260 getters unchanged.
+Untimed range-miss: visits 8384 -> 387, pointer comparisons 8256 -> 294, flag writes 256 -> 2, peak fixed live scratch 5504 -> 5504 bytes; 514 getters unchanged.
+Untimed late: visits 8384 -> 387, pointer comparisons 8256 -> 288, flag writes 256 -> 2, peak fixed live scratch 5504 -> 5504 bytes; 9022 getters unchanged.
+Untimed all-nil: visits 128 -> 128, pointer comparisons 0 -> 0, flag writes 128 -> 0, peak fixed live scratch 3456 -> 3456 bytes; 129 getters unchanged.
+Counters include classification, probing, scattering and legacy scans; they
+run only in separate diagnostic clones. Getter trace and output hashes agree.
+
+Cold Build: 1.55043e+08 -> 1.5539e+08 ns/op (+0.22%).
+Repeated Build: 1.48348e+08 -> 1.47462e+08 ns/op (-0.60%).
+Retained heap: 2.57876e+06 -> 2.57968e+06 retained-B/index (+0.04%).
+
+The explicit resource gate checks 1433 Search/fallback/retained metrics, with longer reproduction of every initial positive Search allocation movement. No confirmed increase remains; retained heap +0.036% is unresolved (p=0.132), not proof of equal memory.
+
+Warm Typed allocations remain zero. Original-dump tests/examples, vet, lint and
+meaningful race checks pass. Changed executable lines covered: 152/154 (98.7%).

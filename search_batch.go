@@ -143,14 +143,43 @@ func (ix *Index[C, ID]) searchBatchChunk(
 		clear(scratch.postings[:])
 		batchScratchPool.Put(scratch)
 	}()
-	clear(scratch.used[:])
 	postings := scratch.postings[:len(values)]
 	source.batchPostings(values, postings, work)
 	if work != nil {
 		work.peakScratchBytes = max(work.peakScratchBytes, uint64(unsafe.Sizeof(batchScratch{})))
 	}
 
-	matched := false
+	// Keep classification independent of condition/ID types and leave the legacy
+	// scan/filter loop intact when a bounded probe cannot justify arranging rows.
+	// Find the first live posting here so an all-empty chunk needs no helper call.
+	firstRow := 0
+	var firstPosting *equalitySet
+	for firstRow < len(postings) {
+		firstPosting = postings[firstRow]
+		if firstPosting != nil {
+			break
+		}
+		firstRow++
+	}
+	if firstRow == len(postings) {
+		return false
+	}
+	groups, firstPosting := batchPreparePostingGroups(postings, firstRow, firstPosting, &scratch.rows, &scratch.used, work)
+	if groups >= 0 {
+		matched, from := false, 0
+		for _, posting := range postings[:groups] {
+			end := scratch.rows[from] >> batchGroupRowBits
+			scratch.rows[from] &= batchGroupRowMask
+			matched = ix.searchBatchGroup(root, local, values, found,
+				scratch.rows[from:end], posting, anchor, strategy, scratch, work) || matched
+			from = end
+		}
+		return matched
+	}
+	// The helper has completed the first group and rewritten every later mark.
+	// Consume it once, then retain the original bool-marked loop for other groups.
+	matched := ix.searchBatchGroup(root, local, values, found,
+		scratch.rows[:-groups], firstPosting, anchor, strategy, scratch, work)
 	used, rows := scratch.used[:], scratch.rows[:]
 	for first := range values {
 		if used[first] || postings[first] == nil {

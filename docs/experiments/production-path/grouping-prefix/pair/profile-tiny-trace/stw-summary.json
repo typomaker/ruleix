@@ -1,0 +1,57 @@
+{
+  "method": "Runtime trace ranges. ReadMemStats stops are common harness behavior, not proof of the candidate tail regression cause. Go testing.StartTimer and StopTimer both call ReadMemStats; per-request sample positions were not recorded.",
+  "summaries": {
+    "baseline": {
+      "stop-the-world (start trace)": {
+        "count": 1,
+        "median_ns": 13632,
+        "max_ns": 13632,
+        "total_ns": 13632
+      },
+      "stop-the-world (GC mark termination)": {
+        "count": 22,
+        "median_ns": 21248.0,
+        "max_ns": 58880,
+        "total_ns": 561600
+      },
+      "stop-the-world (GC sweep termination)": {
+        "count": 21,
+        "median_ns": 19392,
+        "max_ns": 30272,
+        "total_ns": 407872
+      },
+      "stop-the-world (read mem stats)": {
+        "count": 1580,
+        "median_ns": 12672.0,
+        "max_ns": 72896,
+        "total_ns": 21489536
+      }
+    },
+    "candidate": {
+      "stop-the-world (start trace)": {
+        "count": 1,
+        "median_ns": 448,
+        "max_ns": 448,
+        "total_ns": 448
+      },
+      "stop-the-world (GC mark termination)": {
+        "count": 23,
+        "median_ns": 20544,
+        "max_ns": 62848,
+        "total_ns": 647232
+      },
+      "stop-the-world (GC sweep termination)": {
+        "count": 22,
+        "median_ns": 19008.0,
+        "max_ns": 27584,
+        "total_ns": 422720
+      },
+      "stop-the-world (read mem stats)": {
+        "count": 1580,
+        "median_ns": 12608.0,
+        "max_ns": 52800,
+        "total_ns": 21042816
+      }
+    }
+  }
+}

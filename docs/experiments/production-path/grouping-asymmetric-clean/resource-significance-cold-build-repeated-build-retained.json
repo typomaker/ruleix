@@ -1,0 +1,201 @@
+{
+  "method": "Exploratory exact rank permutations, same implementation as latency evidence; no multiplicity correction. A positive first screen requires longer reproduction and profiles before a causal conclusion.",
+  "rows": [
+    {
+      "label": "cold-build",
+      "benchmark": "BenchmarkProductionDumpBuildProbe",
+      "unit": "B/op",
+      "baseline": 10297496.0,
+      "candidate": 10297504.0,
+      "delta_percent": 7.768878957925551e-05,
+      "p_two_sided": 0.22943722943722944,
+      "state": "not resolved",
+      "samples": {
+        "baseline": [
+          10297488.0,
+          10297488.0,
+          10297504.0,
+          10297488.0,
+          10297536.0,
+          10297504.0
+        ],
+        "candidate": [
+          10297504.0,
+          10341600.0,
+          10297504.0,
+          10297488.0,
+          10297552.0,
+          10297504.0
+        ]
+      }
+    },
+    {
+      "label": "cold-build",
+      "benchmark": "BenchmarkProductionDumpBuildProbe",
+      "unit": "allocs/op",
+      "baseline": 46524.0,
+      "candidate": 46524.0,
+      "delta_percent": 0.0,
+      "p_two_sided": 1,
+      "state": "not resolved",
+      "samples": {
+        "baseline": [
+          46524.0,
+          46524.0,
+          46524.0,
+          46524.0,
+          46525.0,
+          46524.0
+        ],
+        "candidate": [
+          46524.0,
+          46529.0,
+          46524.0,
+          46524.0,
+          46525.0,
+          46524.0
+        ]
+      }
+    },
+    {
+      "label": "repeated-build",
+      "benchmark": "BenchmarkProductionDumpBuildProbe",
+      "unit": "B/op",
+      "baseline": 4681799.5,
+      "candidate": 4681804.0,
+      "delta_percent": 9.611688838173649e-05,
+      "p_two_sided": 0.6190476190476191,
+      "state": "not resolved",
+      "samples": {
+        "baseline": [
+          4681799.0,
+          4685468.0,
+          4681799.0,
+          4681806.0,
+          4681794.0,
+          4681800.0
+        ],
+        "candidate": [
+          4681802.0,
+          4681798.0,
+          4685468.0,
+          4681794.0,
+          4685471.0,
+          4681806.0
+        ]
+      }
+    },
+    {
+      "label": "repeated-build",
+      "benchmark": "BenchmarkProductionDumpBuildProbe",
+      "unit": "allocs/op",
+      "baseline": 46368.0,
+      "candidate": 46368.5,
+      "delta_percent": 0.0010783298826755328,
+      "p_two_sided": 1.0,
+      "state": "not resolved",
+      "samples": {
+        "baseline": [
+          46368.0,
+          46369.0,
+          46368.0,
+          46369.0,
+          46368.0,
+          46368.0
+        ],
+        "candidate": [
+          46368.0,
+          46368.0,
+          46369.0,
+          46368.0,
+          46369.0,
+          46369.0
+        ]
+      }
+    },
+    {
+      "label": "retained",
+      "benchmark": "BenchmarkProductionDumpRetainedProbe",
+      "unit": "B/op",
+      "baseline": 4680998.5,
+      "candidate": 4682830.0,
+      "delta_percent": 0.03912626761148896,
+      "p_two_sided": 0.6991341991341992,
+      "state": "not resolved",
+      "samples": {
+        "baseline": [
+          4681003.0,
+          4680994.0,
+          4680991.0,
+          4680998.0,
+          4680999.0,
+          4681002.0
+        ],
+        "candidate": [
+          4684671.0,
+          4680996.0,
+          4680988.0,
+          4684664.0,
+          4680992.0,
+          4684679.0
+        ]
+      }
+    },
+    {
+      "label": "retained",
+      "benchmark": "BenchmarkProductionDumpRetainedProbe",
+      "unit": "allocs/op",
+      "baseline": 46368.0,
+      "candidate": 46368.0,
+      "delta_percent": 0.0,
+      "p_two_sided": 1,
+      "state": "not resolved",
+      "samples": {
+        "baseline": [
+          46368.0,
+          46368.0,
+          46368.0,
+          46368.0,
+          46368.0,
+          46368.0
+        ],
+        "candidate": [
+          46369.0,
+          46368.0,
+          46368.0,
+          46368.0,
+          46368.0,
+          46369.0
+        ]
+      }
+    },
+    {
+      "label": "retained",
+      "benchmark": "BenchmarkProductionDumpRetainedProbe",
+      "unit": "retained-B/index",
+      "baseline": 2578756.5,
+      "candidate": 2579679.5,
+      "delta_percent": 0.03579244492453171,
+      "p_two_sided": 0.13203463203463203,
+      "state": "not resolved",
+      "samples": {
+        "baseline": [
+          2578776.0,
+          2578737.0,
+          2578772.0,
+          2578741.0,
+          2578773.0,
+          2578721.0
+        ],
+        "candidate": [
+          2580636.0,
+          2578736.0,
+          2578788.0,
+          2580571.0,
+          2578756.0,
+          2580605.0
+        ]
+      }
+    }
+  ]
+}

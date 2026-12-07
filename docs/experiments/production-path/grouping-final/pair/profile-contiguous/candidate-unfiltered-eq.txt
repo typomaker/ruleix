@@ -1,0 +1,27 @@
+Total: 2.38s
+ROUTINE ======================== github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).applyBatchMasks in /private/tmp/ruleix-production-path/grouping-final/pair/candidate-src/batch_typed.go
+      50ms      510ms (flat, cum) 21.43% of Total
+         .          .     45:func (r *eqRule[T, V, K]) applyBatchMasks(
+         .          .     46:   values []T, rows []int, ids []uint32, masks []uint64, work *batchWork,
+         .          .     47:) {
+         .          .     48:   var postings [batchWidth]*equalitySet
+      30ms       30ms     49:   var results [batchWidth]uint64
+         .          .     50:   if work != nil {
+         .          .     51:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     52:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(postings)+unsafe.Sizeof(results)))
+         .          .     53:   }
+         .          .     54:   count := 0
+         .          .     55:   var wildcard uint64
+         .          .     56:   for slot, id := range ids {
+         .       10ms     57:       if r.wildcard.Contains(id) {
+         .          .     58:           wildcard |= uint64(1) << slot
+         .          .     59:       }
+         .          .     60:   }
+         .          .     61:   start := 0
+      10ms       10ms     62:   if len(rows) >= 8 {
+      10ms      460ms     63:       start, count = applyEqualityPrefix(r, values, rows, ids, masks, wildcard, postings[:], results[:], work)
+         .          .     64:   }
+         .          .     65:   for i := start; i < len(rows); i++ {
+         .          .     66:       row := rows[i]
+         .          .     67:       if masks[i] == 0 {
+         .          .     68:           continue

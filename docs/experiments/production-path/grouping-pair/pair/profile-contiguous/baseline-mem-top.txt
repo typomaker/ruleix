@@ -1,0 +1,25 @@
+File: baseline.test
+Type: alloc_objects
+Time: 2026-12-07 05:08:51 MSK
+Showing nodes accounting for 7063, 99.87% of 7072 total
+Dropped 18 nodes (cum <= 35)
+      flat  flat%   sum%        cum   cum%
+      4370 61.79% 61.79%       4370 61.79%  runtime/pprof.allFrames
+      2010 28.42% 90.21%       2010 28.42%  regexp/syntax.(*compiler).inst (inline)
+       683  9.66% 99.87%        683  9.66%  regexp.onePassCopy
+         0     0% 99.87%       2693 38.08%  github.com/typomaker/ruleix_test.BenchmarkRedundantGrouping
+         0     0% 99.87%       2693 38.08%  regexp.Compile (inline)
+         0     0% 99.87%       2693 38.08%  regexp.compile
+         0     0% 99.87%        683  9.66%  regexp.compileOnePass
+         0     0% 99.87%       2010 28.42%  regexp/syntax.(*compiler).compile
+         0     0% 99.87%       2010 28.42%  regexp/syntax.(*compiler).rune
+         0     0% 99.87%       2010 28.42%  regexp/syntax.Compile
+         0     0% 99.87%       4376 61.88%  runtime/pprof.(*profileBuilder).appendLocsForStack
+         0     0% 99.87%       4378 61.91%  runtime/pprof.(*profileBuilder).build
+         0     0% 99.87%       4378 61.91%  runtime/pprof.profileWriter
+         0     0% 99.87%       2693 38.08%  testing.(*B).Run
+         0     0% 99.87%       2693 38.08%  testing.(*B).run1.func1
+         0     0% 99.87%       2693 38.08%  testing.(*B).runN
+         0     0% 99.87%       2693 38.08%  testing.(*matcher).fullName
+         0     0% 99.87%       2693 38.08%  testing.simpleMatch.matches
+         0     0% 99.87%       2693 38.08%  testing/internal/testdeps.TestDeps.MatchString

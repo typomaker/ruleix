@@ -1,0 +1,8 @@
+{
+  "declared_unix": 1796633973.865372,
+  "purpose": "Fixed 24 pairs (four predefined order cycles) at 2 million calls, ~200ms per process, for both identical-binary A/A and original parent/candidate A/B. Broader independent process replication addresses variation seen between 10ms and adequately timed controls. Preserve all prior evidence; do not infer a layout/hash-seed cause from variance alone.",
+  "cycles": 4,
+  "samples_per_variant": 24,
+  "iterations_per_sample": 2000000,
+  "statistic": "Same exact rank permutation distribution, computed by validated integer DP instead of enumerating C(48,24) subsets."
+}

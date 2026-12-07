@@ -1,0 +1,154 @@
+Total: 2.68s
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk in /private/tmp/ruleix-production-path/grouping-guard-return-collision/pair/candidate-src/search_batch.go
+     840ms      2.57s (flat, cum) 95.90% of Total
+         .          .    132:func (ix *Index[C, ID]) searchBatchChunk(
+         .          .    133:   root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, strategy batchStrategy, work *batchWork,
+         .          .    134:) bool {
+         .          .    135:   anchor, source, card := batchAnchor(root, values[0], work)
+         .          .    136:   // This first-offer check saves setup; it cannot bound other postings.
+         .          .    137:   // Wildcards/Lossy anchors cannot supply the exact missing-key proof.
+         .          .    138:   if anchor < 0 || card > batchCandidateLimit {
+         .          .    139:       return batchLocalSearch(local, values, found, nil, work)
+         .          .    140:   }
+         .          .    141:   scratch := batchScratchPool.Get().(*batchScratch)
+         .          .    142:   defer func() {
+         .          .    143:       clear(scratch.postings[:])
+         .          .    144:       batchScratchPool.Put(scratch)
+         .          .    145:   }()
+         .          .    146:   postings := scratch.postings[:len(values)]
+         .      250ms    147:   source.batchPostings(values, postings, work)
+         .          .    148:   if work != nil {
+         .          .    149:       work.peakScratchBytes = max(work.peakScratchBytes, uint64(unsafe.Sizeof(batchScratch{})))
+         .          .    150:   }
+         .          .    151:
+         .          .    152:   // Keep classification independent of condition/ID types and leave the legacy
+         .          .    153:   // scan/filter loop intact when a bounded probe cannot justify arranging rows.
+         .          .    154:   // Find the first live posting here so an all-empty chunk needs no helper call.
+         .          .    155:   firstRow := 0
+         .          .    156:   var firstPosting *equalitySet
+         .          .    157:   for firstRow < len(postings) {
+         .          .    158:       firstPosting = postings[firstRow]
+         .          .    159:       if firstPosting != nil {
+         .          .    160:           break
+         .          .    161:       }
+         .          .    162:       firstRow++
+         .          .    163:   }
+         .          .    164:   if firstRow == len(postings) {
+         .          .    165:       return false
+         .          .    166:   }
+         .       30ms    167:   groups, firstPosting := batchPreparePostingGroups(postings, firstRow, firstPosting, &scratch.rows, &scratch.used, work)
+         .          .    168:   if groups >= 0 {
+         .          .    169:       matched, from := false, 0
+         .          .    170:       for _, posting := range postings[:groups] {
+         .          .    171:           end := scratch.rows[from] >> batchGroupRowBits
+         .          .    172:           scratch.rows[from] &= batchGroupRowMask
+         .          .    173:           matched = ix.searchBatchGroup(root, local, values, found,
+         .          .    174:               scratch.rows[from:end], posting, anchor, strategy, scratch, work) || matched
+         .          .    175:           from = end
+         .          .    176:       }
+         .          .    177:       return matched
+         .          .    178:   }
+         .          .    179:   // The helper has completed the first group and rewritten every later mark.
+         .          .    180:   // Consume it once, then retain the original bool-marked loop for other groups.
+         .       20ms    181:   matched := ix.searchBatchGroup(root, local, values, found,
+         .          .    182:       scratch.rows[:-groups], firstPosting, anchor, strategy, scratch, work)
+         .          .    183:   used, rows := scratch.used[:], scratch.rows[:]
+         .          .    184:   for first := range values {
+      30ms       30ms    185:       if used[first] || postings[first] == nil {
+         .          .    186:           continue
+         .          .    187:       }
+         .          .    188:       n := 0
+     290ms      290ms    189:       for i := first; i < len(values); i++ {
+     350ms      350ms    190:           if !used[i] && postings[i] == postings[first] {
+      20ms       20ms    191:               used[i], rows[n] = true, i
+         .          .    192:               n++
+         .          .    193:           }
+         .          .    194:       }
+      30ms      1.44s    195:       matched = ix.searchBatchGroup(
+     110ms      110ms    196:           root, local, values, found, rows[:n], postings[first], anchor, strategy, scratch, work,
+         .          .    197:       ) || matched
+         .          .    198:   }
+      10ms       30ms    199:   return matched
+         .          .    200:}
+         .          .    201:
+         .          .    202:// Only exact equality without wildcard rows proves that a missing posting is
+         .          .    203:// empty. The capability is established from immutable Build-prepared rules.
+         .          .    204:func batchAnchor[T any](root *allRule[T], value T, work *batchWork) (int, batchPostingSource[T], uint64) {
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk.func1 in /private/tmp/ruleix-production-path/grouping-guard-return-collision/pair/candidate-src/search_batch.go
+         0       20ms (flat, cum)  0.75% of Total
+         .          .    142:   defer func() {
+         .       20ms    143:       clear(scratch.postings[:])
+         .          .    144:       batchScratchPool.Put(scratch)
+         .          .    145:   }()
+         .          .    146:   postings := scratch.postings[:len(values)]
+         .          .    147:   source.batchPostings(values, postings, work)
+         .          .    148:   if work != nil {
+ROUTINE ======================== github.com/typomaker/ruleix.batchDiversePostingChunk in /private/tmp/ruleix-production-path/grouping-guard-return-collision/pair/candidate-src/batch_posting_groups.go
+      10ms       10ms (flat, cum)  0.37% of Total
+         .          .     64:func batchDiversePostingChunk(postings []*equalitySet, firstRow, firstRun, secondRow int, work *batchWork) bool {
+         .          .     65:   if work != nil {
+         .          .     66:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     67:           uint64(unsafe.Sizeof(batchScratch{})+2*batchGroupHashDistinct*unsafe.Sizeof((*equalitySet)(nil))+64))
+         .          .     68:   }
+         .          .     69:   if firstRun > 1 {
+         .          .     70:       return batchSpreadPostingDiversity(postings, firstRow)
+         .          .     71:   }
+         .          .     72:   var seen [batchGroupHashDistinct]*equalitySet
+         .          .     73:   var buckets [4]uint64
+         .          .     74:   collisions := 0
+         .          .     75:   seen[0], seen[1] = postings[firstRow], postings[secondRow]
+         .          .     76:   for _, posting := range seen[:2] {
+         .          .     77:       bucket := batchPostingGroupBucket(posting)
+         .          .     78:       buckets[bucket/64] |= uint64(1) << (bucket % 64)
+         .          .     79:   }
+         .          .     80:   count := 2
+         .          .     81:   for row := secondRow + 1; row < len(postings); row++ {
+         .          .     82:       posting := postings[row]
+         .          .     83:       if posting == nil {
+         .          .     84:           continue
+         .          .     85:       }
+         .          .     86:       bucket := batchPostingGroupBucket(posting)
+         .          .     87:       bit := uint64(1) << (bucket % 64)
+         .          .     88:       if buckets[bucket/64]&bit != 0 {
+         .          .     89:           collisions++
+         .          .     90:           if collisions == batchGroupProbeCollisionLimit {
+         .          .     91:               return false
+         .          .     92:           }
+      10ms       10ms     93:           for _, prior := range seen[:count] {
+         .          .     94:               if posting == prior {
+         .          .     95:                   // A leading long second group can hide many later groups. Other
+         .          .     96:                   // early repeats retain the cheap loop without another full probe.
+         .          .     97:                   return count <= 2 && batchSpreadPostingDiversity(postings, firstRow)
+         .          .     98:               }
+ROUTINE ======================== github.com/typomaker/ruleix.batchPreparePostingGroups in /private/tmp/ruleix-production-path/grouping-guard-return-collision/pair/candidate-src/batch_posting_groups.go
+      20ms       30ms (flat, cum)  1.12% of Total
+         .          .     26:func batchPreparePostingGroups(
+         .          .     27:   postings []*equalitySet, firstRow int, first *equalitySet,
+         .          .     28:   rows *[batchWidth]int, used *[batchWidth]bool, work *batchWork,
+         .          .     29:) (int, *equalitySet) {
+         .          .     30:   count := 1
+         .          .     31:   rows[0], used[firstRow] = firstRow, true
+         .          .     32:   for row := firstRow + 1; row < len(postings); row++ {
+         .          .     33:       posting := postings[row]
+         .          .     34:       if posting == first {
+         .          .     35:           used[row] = true
+         .          .     36:           rows[count] = row
+         .          .     37:           count++
+         .          .     38:           continue
+         .          .     39:       }
+         .          .     40:       if posting == nil {
+         .          .     41:           continue
+         .          .     42:       }
+         .          .     43:       used[row] = false
+         .       10ms     44:       if len(postings) >= batchGroupHashMinRows && batchDiversePostingChunk(postings, firstRow, count, row, work) {
+         .          .     45:           return batchArrangeHashedPostingGroups(postings, rows, count, row, work), nil
+         .          .     46:       }
+         .          .     47:       // Prefix rows already belong to this group. Finish only the suffix;
+         .          .     48:       // assigning each mark also replaces a separate whole-buffer clear.
+         .          .     49:       for i := row + 1; i < len(postings); i++ {
+      20ms       20ms     50:           same := postings[i] == first
+         .          .     51:           used[i] = same
+         .          .     52:           if same {
+         .          .     53:               rows[count] = i
+         .          .     54:               count++
+         .          .     55:           }

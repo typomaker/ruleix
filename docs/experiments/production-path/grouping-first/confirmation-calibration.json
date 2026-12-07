@@ -1,0 +1,419 @@
+{
+  "method": "Baseline-only 200ms target, >=2x initial full-matrix calls per case, max100000. Fallbacks retain their own initial counts. Fixed primary production100000. All exploratory flags retained; six interleaved pairs each.",
+  "records": [
+    {
+      "benchmark": "BenchmarkProductionBatch/Fresh/mixed/100",
+      "baseline_ns": 13537.0,
+      "iterations": 100000,
+      "expected_timed_ms": 1353.7
+    },
+    {
+      "benchmark": "BenchmarkProductionBatch/Fresh/intersectzero/100",
+      "baseline_ns": 2953.0,
+      "iterations": 100000,
+      "expected_timed_ms": 295.3
+    },
+    {
+      "benchmark": "BenchmarkProductionBatch/Repeated/tiny/15",
+      "baseline_ns": 1978.5,
+      "iterations": 100000,
+      "expected_timed_ms": 197.85
+    },
+    {
+      "benchmark": "BenchmarkRedundantMiss/Source80/Width100/missing",
+      "baseline_ns": 12374.5,
+      "iterations": 20000,
+      "expected_timed_ms": 247.49
+    },
+    {
+      "benchmark": "BenchmarkRedundantNonanchor/Source64/Width1",
+      "baseline_ns": 189.25,
+      "iterations": 100000,
+      "expected_timed_ms": 18.925
+    },
+    {
+      "benchmark": "BenchmarkRedundantTypedMiss/Source8/Width15/rowlater",
+      "baseline_ns": 1813.0,
+      "iterations": 100000,
+      "expected_timed_ms": 181.3
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups1/Width16/interleaved",
+      "baseline_ns": 643.9000000000001,
+      "iterations": 100000,
+      "expected_timed_ms": 64.39
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups1/Width128/interleaved",
+      "baseline_ns": 3152.5,
+      "iterations": 100000,
+      "expected_timed_ms": 315.25
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups2/Width16/interleaved",
+      "baseline_ns": 914.25,
+      "iterations": 100000,
+      "expected_timed_ms": 91.425
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups2/Width16/contiguous",
+      "baseline_ns": 833.9,
+      "iterations": 100000,
+      "expected_timed_ms": 83.39
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups2/Width128/interleaved",
+      "baseline_ns": 4124.5,
+      "iterations": 50000,
+      "expected_timed_ms": 206.225
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups2/Width128/contiguous",
+      "baseline_ns": 3397.5,
+      "iterations": 100000,
+      "expected_timed_ms": 339.75
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups3/Width16/interleaved",
+      "baseline_ns": 1089.5,
+      "iterations": 100000,
+      "expected_timed_ms": 108.95
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups3/Width16/contiguous",
+      "baseline_ns": 1002.95,
+      "iterations": 100000,
+      "expected_timed_ms": 100.295
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups3/Width128/interleaved",
+      "baseline_ns": 4378.0,
+      "iterations": 50000,
+      "expected_timed_ms": 218.9
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups3/Width128/contiguous",
+      "baseline_ns": 3583.5,
+      "iterations": 100000,
+      "expected_timed_ms": 358.35
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups4/Width16/interleaved",
+      "baseline_ns": 1246.5,
+      "iterations": 100000,
+      "expected_timed_ms": 124.65
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups4/Width16/contiguous",
+      "baseline_ns": 1155.5,
+      "iterations": 100000,
+      "expected_timed_ms": 115.55
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups4/Width128/interleaved",
+      "baseline_ns": 4707.0,
+      "iterations": 50000,
+      "expected_timed_ms": 235.35
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups4/Width128/contiguous",
+      "baseline_ns": 3801.5,
+      "iterations": 100000,
+      "expected_timed_ms": 380.15
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups8/Width16/interleaved",
+      "baseline_ns": 1912.0,
+      "iterations": 100000,
+      "expected_timed_ms": 191.2
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups8/Width16/contiguous",
+      "baseline_ns": 1848.5,
+      "iterations": 100000,
+      "expected_timed_ms": 184.85
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups8/Width128/interleaved",
+      "baseline_ns": 5648.5,
+      "iterations": 50000,
+      "expected_timed_ms": 282.425
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups8/Width128/contiguous",
+      "baseline_ns": 4723.0,
+      "iterations": 50000,
+      "expected_timed_ms": 236.15
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups15/Width16/interleaved",
+      "baseline_ns": 3228.0,
+      "iterations": 100000,
+      "expected_timed_ms": 322.8
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups15/Width16/contiguous",
+      "baseline_ns": 3171.0,
+      "iterations": 100000,
+      "expected_timed_ms": 317.1
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups15/Width128/interleaved",
+      "baseline_ns": 7357.5,
+      "iterations": 50000,
+      "expected_timed_ms": 367.875
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups15/Width128/contiguous",
+      "baseline_ns": 6327.0,
+      "iterations": 50000,
+      "expected_timed_ms": 316.35
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups16/Width16/interleaved",
+      "baseline_ns": 3328.0,
+      "iterations": 100000,
+      "expected_timed_ms": 332.8
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups16/Width16/contiguous",
+      "baseline_ns": 3311.5,
+      "iterations": 100000,
+      "expected_timed_ms": 331.15
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups16/Width128/interleaved",
+      "baseline_ns": 7588.0,
+      "iterations": 50000,
+      "expected_timed_ms": 379.4
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups16/Width128/contiguous",
+      "baseline_ns": 6465.0,
+      "iterations": 50000,
+      "expected_timed_ms": 323.25
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups32/Width128/interleaved",
+      "baseline_ns": 12235.5,
+      "iterations": 20000,
+      "expected_timed_ms": 244.71
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups32/Width128/contiguous",
+      "baseline_ns": 9463.0,
+      "iterations": 50000,
+      "expected_timed_ms": 473.15
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups128/Width128/interleaved",
+      "baseline_ns": 29205.5,
+      "iterations": 20000,
+      "expected_timed_ms": 584.11
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups128/Width128/contiguous",
+      "baseline_ns": 29135.5,
+      "iterations": 20000,
+      "expected_timed_ms": 582.71
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups15/Width63/interleaved",
+      "baseline_ns": 4838.0,
+      "iterations": 50000,
+      "expected_timed_ms": 241.9
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups15/Width63/contiguous",
+      "baseline_ns": 4418.0,
+      "iterations": 50000,
+      "expected_timed_ms": 220.9
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups15/Width64/interleaved",
+      "baseline_ns": 4888.5,
+      "iterations": 50000,
+      "expected_timed_ms": 244.425
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups15/Width64/contiguous",
+      "baseline_ns": 4465.0,
+      "iterations": 50000,
+      "expected_timed_ms": 223.25
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups16/Width63/interleaved",
+      "baseline_ns": 5015.0,
+      "iterations": 50000,
+      "expected_timed_ms": 250.75
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups16/Width63/contiguous",
+      "baseline_ns": 4563.0,
+      "iterations": 50000,
+      "expected_timed_ms": 228.15
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups16/Width64/interleaved",
+      "baseline_ns": 5032.0,
+      "iterations": 50000,
+      "expected_timed_ms": 251.6
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups16/Width64/contiguous",
+      "baseline_ns": 4568.0,
+      "iterations": 50000,
+      "expected_timed_ms": 228.4
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups128/Width128/eq-miss",
+      "baseline_ns": 14291.5,
+      "iterations": 20000,
+      "expected_timed_ms": 285.83
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups2/Width128/nil-mix",
+      "baseline_ns": 3329.5,
+      "iterations": 100000,
+      "expected_timed_ms": 332.95
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups1/Width128/all-nil",
+      "baseline_ns": 590.3,
+      "iterations": 100000,
+      "expected_timed_ms": 59.029999999999994
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups2/Width128/tail-different",
+      "baseline_ns": 3391.5,
+      "iterations": 100000,
+      "expected_timed_ms": 339.15
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups2/Width100/tail-different",
+      "baseline_ns": 2669.5,
+      "iterations": 100000,
+      "expected_timed_ms": 266.95
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups15/Width64/range-miss",
+      "baseline_ns": 4686.5,
+      "iterations": 50000,
+      "expected_timed_ms": 234.325
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups15/Width100/range-miss",
+      "baseline_ns": 5919.0,
+      "iterations": 50000,
+      "expected_timed_ms": 295.95
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups8/Width128/nil-mix",
+      "baseline_ns": 4784.5,
+      "iterations": 50000,
+      "expected_timed_ms": 239.225
+    },
+    {
+      "benchmark": "BenchmarkProductionBatch/Repeated/intersectzero/15",
+      "baseline_ns": 969.2,
+      "iterations": 100000,
+      "expected_timed_ms": 96.92
+    },
+    {
+      "benchmark": "BenchmarkProductionBatch/Repeated/intersectzero/5",
+      "baseline_ns": 789.8,
+      "iterations": 100000,
+      "expected_timed_ms": 78.98
+    },
+    {
+      "benchmark": "BenchmarkProductionBatch/Repeated/storezero/5",
+      "baseline_ns": 479.75,
+      "iterations": 100000,
+      "expected_timed_ms": 47.975
+    },
+    {
+      "benchmark": "BenchmarkProductionBatch/Repeated/zero/1",
+      "baseline_ns": 298.4,
+      "iterations": 100000,
+      "expected_timed_ms": 29.839999999999996
+    },
+    {
+      "benchmark": "BenchmarkRedundantMiss/Source64/Width100/first",
+      "baseline_ns": 12933.0,
+      "iterations": 20000,
+      "expected_timed_ms": 258.66
+    },
+    {
+      "benchmark": "BenchmarkRedundantMiss/Source64/Width100/intersection",
+      "baseline_ns": 27990.0,
+      "iterations": 20000,
+      "expected_timed_ms": 559.8
+    },
+    {
+      "benchmark": "BenchmarkRedundantMiss/Source8/Width5/excluded",
+      "baseline_ns": 2341.5,
+      "iterations": 100000,
+      "expected_timed_ms": 234.15
+    },
+    {
+      "benchmark": "BenchmarkRedundantMiss/Source80/Width100/later",
+      "baseline_ns": 18442.5,
+      "iterations": 20000,
+      "expected_timed_ms": 368.85
+    },
+    {
+      "benchmark": "BenchmarkRedundantMiss/Source80/Width5/equality",
+      "baseline_ns": 470.8,
+      "iterations": 100000,
+      "expected_timed_ms": 47.08
+    },
+    {
+      "benchmark": "BenchmarkRedundantMiss/Source80/Width5/first",
+      "baseline_ns": 915.6500000000001,
+      "iterations": 100000,
+      "expected_timed_ms": 91.56500000000001
+    },
+    {
+      "benchmark": "BenchmarkRedundantMiss/Source80/Width5/later",
+      "baseline_ns": 1173.5,
+      "iterations": 100000,
+      "expected_timed_ms": 117.35
+    },
+    {
+      "benchmark": "BenchmarkRedundantNonanchor/Source64/Width5",
+      "baseline_ns": 396.95000000000005,
+      "iterations": 100000,
+      "expected_timed_ms": 39.69500000000001
+    },
+    {
+      "benchmark": "BenchmarkRedundantNonanchor/Source8/Width1",
+      "baseline_ns": 1128.0,
+      "iterations": 100000,
+      "expected_timed_ms": 112.8
+    },
+    {
+      "benchmark": "BenchmarkRedundantProductionMiss/slot/Width100",
+      "baseline_ns": 10483.0,
+      "iterations": 20000,
+      "expected_timed_ms": 209.66
+    },
+    {
+      "benchmark": "BenchmarkRedundantTypedMiss/Source64/Width100/unionlater",
+      "baseline_ns": 4926.5,
+      "iterations": 50000,
+      "expected_timed_ms": 246.325
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups2/Width100/late-oversize",
+      "baseline_ns": 12736.0,
+      "iterations": 20000,
+      "expected_timed_ms": 254.72
+    },
+    {
+      "benchmark": "BenchmarkRedundantGrouping/Groups2/Width16/late-oversize",
+      "baseline_ns": 7260.5,
+      "iterations": 50000,
+      "expected_timed_ms": 363.025
+    }
+  ]
+}

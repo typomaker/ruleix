@@ -1,0 +1,175 @@
+Total: 1.66s
+ROUTINE ======================== github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk in /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/candidate-src/search_batch.go
+         0      1.60s (flat, cum) 96.39% of Total
+         .          .    132:func (ix *Index[C, ID]) searchBatchChunk(
+         .          .    133:   root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, strategy batchStrategy, work *batchWork,
+         .          .    134:) bool {
+         .       20ms    135:   anchor, source, card := batchAnchor(root, values[0], work)
+         .          .    136:   // This first-offer check saves setup; it cannot bound other postings.
+         .          .    137:   // Wildcards/Lossy anchors cannot supply the exact missing-key proof.
+         .          .    138:   if anchor < 0 || card > batchCandidateLimit {
+         .          .    139:       return batchLocalSearch(local, values, found, nil, work)
+         .          .    140:   }
+         .          .    141:   scratch := batchScratchPool.Get().(*batchScratch)
+         .          .    142:   defer func() {
+         .          .    143:       clear(scratch.postings[:])
+         .          .    144:       batchScratchPool.Put(scratch)
+         .          .    145:   }()
+         .          .    146:   postings := scratch.postings[:len(values)]
+         .      310ms    147:   source.batchPostings(values, postings, work)
+         .          .    148:   if work != nil {
+         .          .    149:       work.peakScratchBytes = max(work.peakScratchBytes, uint64(unsafe.Sizeof(batchScratch{})))
+         .          .    150:   }
+         .          .    151:
+         .          .    152:   // Keep classification independent of condition/ID types and leave the legacy
+         .          .    153:   // scan/filter loop intact when a bounded probe cannot justify arranging rows.
+         .          .    154:   // Find the first live posting here so an all-empty chunk needs no helper call.
+         .          .    155:   firstRow := 0
+         .          .    156:   var firstPosting *equalitySet
+         .          .    157:   for firstRow < len(postings) {
+         .          .    158:       firstPosting = postings[firstRow]
+         .          .    159:       if firstPosting != nil {
+         .          .    160:           break
+         .          .    161:       }
+         .          .    162:       firstRow++
+         .          .    163:   }
+         .          .    164:   if firstRow == len(postings) {
+         .          .    165:       return false
+         .          .    166:   }
+         .      120ms    167:   groups, firstPosting := batchPreparePostingGroups(postings, firstRow, firstPosting, &scratch.rows, &scratch.used, work)
+         .          .    168:   if groups >= 0 {
+         .          .    169:       matched, from := false, 0
+         .          .    170:       for _, posting := range postings[:groups] {
+         .          .    171:           end := scratch.rows[from] >> batchGroupRowBits
+         .          .    172:           scratch.rows[from] &= batchGroupRowMask
+         .      1.15s    173:           matched = ix.searchBatchGroup(root, local, values, found,
+         .          .    174:               scratch.rows[from:end], posting, anchor, strategy, scratch, work) || matched
+         .          .    175:           from = end
+         .          .    176:       }
+         .          .    177:       return matched
+         .          .    178:   }
+ROUTINE ======================== github.com/typomaker/ruleix.batchArrangeHashedPostingGroups in /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/candidate-src/batch_posting_groups.go
+     110ms      110ms (flat, cum)  6.63% of Total
+         .          .    148:func batchArrangeHashedPostingGroups(
+         .          .    149:   postings []*equalitySet, rows *[batchWidth]int,
+         .          .    150:   firstCount, start int, work *batchWork,
+         .          .    151:) int {
+         .          .    152:   var table [batchPostingGroupBuckets]uint8
+         .          .    153:   var classes, sizes [batchWidth]uint8
+         .          .    154:   if work != nil {
+         .          .    155:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .    156:           uint64(unsafe.Sizeof(batchScratch{})+unsafe.Sizeof(table)+unsafe.Sizeof(classes)+unsafe.Sizeof(sizes)))
+         .          .    157:   }
+         .          .    158:   first, second := postings[rows[0]], postings[start]
+         .          .    159:   postings[0], postings[1] = first, second
+         .          .    160:   table[batchPostingGroupBucket(second)] = 1
+         .          .    161:   classes[start], sizes[0] = 1, 1
+         .          .    162:   groups, lastGroup, last := 1, 0, second
+         .          .    163:   for row := start + 1; row < len(postings); row++ {
+         .          .    164:       posting := postings[row]
+         .          .    165:       if posting == nil {
+         .          .    166:           continue
+         .          .    167:       }
+      10ms       10ms    168:       if posting == first {
+         .          .    169:           rows[firstCount] = row
+         .          .    170:           firstCount++
+         .          .    171:           continue
+         .          .    172:       }
+         .          .    173:       group := lastGroup
+         .          .    174:       if posting != last {
+         .          .    175:           bucket := batchPostingGroupBucket(posting)
+         .          .    176:           for {
+      10ms       10ms    177:               code := table[bucket]
+         .          .    178:               if code == 0 {
+         .          .    179:                   group = groups
+         .          .    180:                   groups++
+         .          .    181:                   postings[group+1] = posting
+         .          .    182:                   table[bucket] = uint8(group + 1)
+         .          .    183:                   break
+         .          .    184:               }
+      30ms       30ms    185:               if postings[int(code)] == posting {
+         .          .    186:                   group = int(code) - 1
+         .          .    187:                   break
+         .          .    188:               }
+         .          .    189:               bucket = (bucket + 1) & (batchPostingGroupBuckets - 1)
+         .          .    190:           }
+         .          .    191:           last, lastGroup = posting, group
+         .          .    192:       }
+      10ms       10ms    193:       classes[row] = uint8(group + 1)
+      10ms       10ms    194:       sizes[group]++
+         .          .    195:   }
+         .          .    196:   end := firstCount
+      10ms       10ms    197:   table[0] = uint8(end)
+         .          .    198:   for group := 0; group < groups; group++ {
+         .          .    199:       count := int(sizes[group])
+         .          .    200:       sizes[group] = uint8(end)
+         .          .    201:       end += count
+         .          .    202:       table[group+1] = uint8(end)
+         .          .    203:   }
+         .          .    204:   for row := start; row < len(postings); row++ {
+      10ms       10ms    205:       if code := classes[row]; code != 0 {
+         .          .    206:           group := int(code) - 1
+      20ms       20ms    207:           rows[sizes[group]] = row
+         .          .    208:           sizes[group]++
+         .          .    209:       }
+         .          .    210:   }
+         .          .    211:   // Classification no longer needs table buckets. Reuse those bytes for ends,
+         .          .    212:   // then tag each first row until its group is consumed. The caller clears the
+ROUTINE ======================== github.com/typomaker/ruleix.batchDiversePostingChunk in /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/candidate-src/batch_posting_groups.go
+         0       10ms (flat, cum)   0.6% of Total
+         .          .     66:func batchDiversePostingChunk(postings []*equalitySet, firstRow, firstRun, secondRow int, work *batchWork) bool {
+         .          .     67:   if work != nil {
+         .          .     68:       work.peakScratchBytes = max(work.peakScratchBytes,
+         .          .     69:           uint64(unsafe.Sizeof(batchScratch{})+
+         .          .     70:               (batchGroupPrefixDistinct+batchGroupSpreadDistinct)*unsafe.Sizeof((*equalitySet)(nil))+64))
+         .          .     71:   }
+         .          .     72:   if firstRun > 1 {
+         .          .     73:       return batchSpreadPostingDiversity(postings, firstRow)
+         .          .     74:   }
+         .          .     75:   var seen [batchGroupPrefixDistinct]*equalitySet
+         .          .     76:   var buckets [4]uint64
+         .          .     77:   collisions := 0
+         .          .     78:   seen[0], seen[1] = postings[firstRow], postings[secondRow]
+         .          .     79:   for _, posting := range seen[:2] {
+         .          .     80:       bucket := batchPostingGroupBucket(posting)
+         .          .     81:       buckets[bucket/64] |= uint64(1) << (bucket % 64)
+         .          .     82:   }
+         .          .     83:   count := 2
+         .          .     84:   for row := secondRow + 1; row < len(postings); row++ {
+         .          .     85:       posting := postings[row]
+         .          .     86:       if posting == nil {
+         .          .     87:           continue
+         .          .     88:       }
+         .       10ms     89:       bucket := batchPostingGroupBucket(posting)
+         .          .     90:       bit := uint64(1) << (bucket % 64)
+         .          .     91:       if buckets[bucket/64]&bit != 0 {
+         .          .     92:           collisions++
+         .          .     93:           if collisions == batchGroupPrefixCollisionLimit {
+         .          .     94:               return false
+ROUTINE ======================== github.com/typomaker/ruleix.batchPreparePostingGroups in /private/tmp/ruleix-production-path/grouping-asymmetric-clean/pair/candidate-src/batch_posting_groups.go
+         0      120ms (flat, cum)  7.23% of Total
+         .          .     28:func batchPreparePostingGroups(
+         .          .     29:   postings []*equalitySet, firstRow int, first *equalitySet,
+         .          .     30:   rows *[batchWidth]int, used *[batchWidth]bool, work *batchWork,
+         .          .     31:) (int, *equalitySet) {
+         .          .     32:   count := 1
+         .          .     33:   rows[0], used[firstRow] = firstRow, true
+         .          .     34:   for row := firstRow + 1; row < len(postings); row++ {
+         .          .     35:       posting := postings[row]
+         .          .     36:       if posting == first {
+         .          .     37:           used[row] = true
+         .          .     38:           rows[count] = row
+         .          .     39:           count++
+         .          .     40:           continue
+         .          .     41:       }
+         .          .     42:       if posting == nil {
+         .          .     43:           continue
+         .          .     44:       }
+         .          .     45:       used[row] = false
+         .       10ms     46:       if len(postings) >= batchGroupHashMinRows && batchDiversePostingChunk(postings, firstRow, count, row, work) {
+         .      110ms     47:           return batchArrangeHashedPostingGroups(postings, rows, count, row, work), nil
+         .          .     48:       }
+         .          .     49:       // Prefix rows already belong to this group. Finish only the suffix;
+         .          .     50:       // assigning each mark also replaces a separate whole-buffer clear.
+         .          .     51:       for i := row + 1; i < len(postings); i++ {
+         .          .     52:           same := postings[i] == first

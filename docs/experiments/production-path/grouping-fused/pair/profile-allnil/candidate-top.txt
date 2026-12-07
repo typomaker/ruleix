@@ -1,0 +1,47 @@
+File: candidate.test
+Type: cpu
+Time: 2026-12-07 08:46:46 MSK
+Duration: 1.39s, Total samples = 1.21s (87.25%)
+Showing nodes accounting for 1.21s, 100% of 1.21s total
+      flat  flat%   sum%        cum   cum%
+     0.42s 34.71% 34.71%      0.67s 55.37%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).batchPostings
+     0.25s 20.66% 55.37%      0.25s 20.66%  github.com/typomaker/ruleix_test.redundantGroupingFixture.func1
+     0.19s 15.70% 71.07%      0.19s 15.70%  github.com/typomaker/ruleix.batchPreparePostingGroups
+     0.15s 12.40% 83.47%      1.20s 99.17%  github.com/typomaker/ruleix_test.BenchmarkRedundantGrouping.func1
+     0.03s  2.48% 85.95%      0.03s  2.48%  github.com/typomaker/ruleix.(*localNodeCache).reset
+     0.02s  1.65% 87.60%      0.95s 78.51%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk
+     0.02s  1.65% 89.26%      0.03s  2.48%  runtime.mapIterStart
+     0.02s  1.65% 90.91%      0.02s  1.65%  sync.(*Pool).Get
+     0.01s  0.83% 91.74%      0.03s  2.48%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).batchContext
+     0.01s  0.83% 92.56%      0.07s  5.79%  github.com/typomaker/ruleix.(*bitmapPool).resetLocal
+     0.01s  0.83% 93.39%      0.03s  2.48%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).candidateMaskPosting
+     0.01s  0.83% 94.21%      0.01s  0.83%  github.com/typomaker/ruleix.(*eqRule[go.shape.[4]int,go.shape.int,go.shape.int]).equalityKey (inline)
+     0.01s  0.83% 95.04%      0.05s  4.13%  github.com/typomaker/ruleix.batchAnchor[go.shape.[4]int]
+     0.01s  0.83% 95.87%      0.01s  0.83%  internal/runtime/atomic.(*UnsafePointer).StoreNoWB (inline)
+     0.01s  0.83% 96.69%      0.01s  0.83%  internal/runtime/maps.(*Iter).Init
+     0.01s  0.83% 97.52%      0.01s  0.83%  runtime.getitab
+     0.01s  0.83% 98.35%      0.01s  0.83%  runtime.mapaccess2_fast64
+     0.01s  0.83% 99.17%      0.01s  0.83%  runtime.memclrNoHeapPointers
+     0.01s  0.83%   100%      0.01s  0.83%  sync.(*Pool).pin
+         0     0%   100%      1.05s 86.78%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).Search (inline)
+         0     0%   100%      1.05s 86.78%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatch
+         0     0%   100%      0.02s  1.65%  github.com/typomaker/ruleix.(*Index[go.shape.[4]int,go.shape.int]).searchBatchChunk.func1
+         0     0%   100%      0.01s  0.83%  github.com/typomaker/ruleix.(*equalityIndex[go.shape.int]).get (inline)
+         0     0%   100%      0.07s  5.79%  github.com/typomaker/ruleix.(*localContext[go.shape.[4]int,go.shape.int]).close
+         0     0%   100%      0.24s 19.83%  github.com/typomaker/ruleix.getOptional[go.shape.[4]int,go.shape.int] (inline)
+         0     0%   100%      0.01s  0.83%  internal/runtime/atomic.(*Pointer[go.shape.struct { runtime.spanSetBlockHeader2; runtime.spans [512]runtime.atomicMSpanPointer }]).StoreNoWB (inline)
+         0     0%   100%      0.01s  0.83%  runtime.(*mcache).releaseAll
+         0     0%   100%      0.01s  0.83%  runtime.(*mcentral).uncacheSpan
+         0     0%   100%      0.01s  0.83%  runtime.(*spanSet).push
+         0     0%   100%      0.01s  0.83%  runtime.ReadMemStats
+         0     0%   100%      0.01s  0.83%  runtime.ReadMemStats.func1
+         0     0%   100%      0.01s  0.83%  runtime.assertE2I2
+         0     0%   100%      0.01s  0.83%  runtime.flushallmcaches
+         0     0%   100%      0.01s  0.83%  runtime.flushmcache
+         0     0%   100%      0.01s  0.83%  runtime.memclrHasPointers
+         0     0%   100%      0.01s  0.83%  runtime.readmemstats_m
+         0     0%   100%      0.01s  0.83%  runtime.systemstack
+         0     0%   100%      0.01s  0.83%  sync.(*Pool).Put
+         0     0%   100%      0.01s  0.83%  testing.(*B).StopTimer
+         0     0%   100%      1.21s   100%  testing.(*B).launch
+         0     0%   100%      1.21s   100%  testing.(*B).runN
