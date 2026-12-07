@@ -1,0 +1,23 @@
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkProductionBatch/Repeated/slotzero/5: 480.6 -> 479.85 ns/op (-0.16%)
+BenchmarkProductionBatch/Repeated/slotzero/5: 584 -> 625 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/storezero/1: 392.9 -> 396.35 ns/op (+0.88%)
+BenchmarkProductionBatch/Repeated/zero/1: 304.55 -> 307.45 ns/op (+0.95%)
+BenchmarkProductionBatch/Repeated/zero/15: 437.6 -> 440.05 ns/op (+0.56%)
+BenchmarkProductionBatch/Repeated/zero/15: 459 -> 479.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/zero/15: 542 -> 583.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/zero/5: 339.1 -> 341.9 ns/op (+0.83%)
+BenchmarkProductionBatch/Repeated/zero/5: 458.5 -> 479.5 p99.9-ns/request
+Checked 15 latency metrics; exploratory, without multiplicity adjustment.
+RESULT midpoint70 [{"benchmark": "BenchmarkProductionBatch/Repeated/slotzero/5", "unit": "ns/op", "baseline": 480.6, "candidate": 479.85, "delta_percent": -0.15605493133582504, "samples": {"baseline": [480.0, 482.0, 476.5, 482.8, 478.8, 481.2], "candidate": [478.2, 491.3, 480.2, 479.5, 481.1, 477.9]}}, {"benchmark": "BenchmarkProductionBatch/Repeated/storezero/1", "unit": "ns/op", "baseline": 392.9, "candidate": 396.35, "delta_percent": 0.878086026978897, "samples": {"baseline": [383.5, 393.9, 390.0, 394.7, 391.9, 395.1], "candidate": [398.1, 395.1, 397.6, 390.2, 453.3, 390.3]}}, {"benchmark": "BenchmarkProductionBatch/Repeated/zero/1", "unit": "ns/op", "baseline": 304.55, "candidate": 307.45000000000005, "delta_percent": 0.9522245936627982, "samples": {"baseline": [300.4, 306.8, 306.9, 305.3, 303.8, 303.7], "candidate": [308.3, 306.6, 301.4, 305.6, 319.6, 308.4]}}, {"benchmark": "BenchmarkProductionBatch/Repeated/zero/15", "unit": "ns/op", "baseline": 437.6, "candidate": 440.04999999999995, "delta_percent": 0.5598720292504522, "samples": {"baseline": [437.2, 438.0, 452.6, 441.2, 435.0, 435.8], "candidate": [444.9, 438.9, 432.3, 438.6, 459.6, 441.2]}}, {"benchmark": "BenchmarkProductionBatch/Repeated/zero/5", "unit": "ns/op", "baseline": 339.1, "candidate": 341.9, "delta_percent": 0.8257151282807351, "samples": {"baseline": [342.5, 333.4, 351.4, 339.1, 339.1, 336.9], "candidate": [344.0, 342.8, 330.1, 340.2, 355.7, 341.0]}}]

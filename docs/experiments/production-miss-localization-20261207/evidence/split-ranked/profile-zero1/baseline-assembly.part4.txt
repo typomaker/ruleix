@@ -1,0 +1,480 @@
+  index_search.go:103       0x100221e4c     aa0403e9        MOVD R4, R9
+  index_search.go:117       0x100221e50     aa0803e4        MOVD R8, R4
+  index_search.go:117       0x100221e54     aa0903e5        MOVD R9, R5
+  index_search.go:117       0x100221e58     9400158a        CALL github.com/typomaker/ruleix.appendCandidateMaskMatches[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8](SB)
+  index_search.go:117       0x100221e5c     37000200        TBNZ $0, R0, 16(PC)
+  index_search.go:135       0x100221e60     f9428fe0        MOVD 1304(RSP), R0
+  index_search.go:125       0x100221e64     f94293e1        MOVD 1312(RSP), R1
+  index_search.go:202       0x100221e68     f94297e2        MOVD 1320(RSP), R2
+  index_search.go:202       0x100221e6c     f9429be3        MOVD 1328(RSP), R3
+  index_search.go:202       0x100221e70     f9429fe4        MOVD 1336(RSP), R4
+  index_search.go:126       0x100221e74     f942a3e5        MOVD 1344(RSP), R5
+  index_search.go:237       0x100221e78     f942a7e6        MOVD 1352(RSP), R6
+  index_search.go:132       0x100221e7c     f942abe7        MOVD 1360(RSP), R7
+  index_search.go:237       0x100221e80     f942afe8        MOVD 1368(RSP), R8
+  index_search.go:143       0x100221e84     f942b3e9        MOVD 1376(RSP), R9
+  index_search.go:222       0x100221e88     f942b7ea        MOVD 1384(RSP), R10
+  index_search.go:143       0x100221e8c     f94147eb        MOVD 648(RSP), R11
+  index_search.go:143       0x100221e90     f940bbec        MOVD 368(RSP), R12
+  index_search.go:143       0x100221e94     f940c7ed        MOVD 392(RSP), R13
+  index_search.go:117       0x100221e98     14000007        JMP 7(PC)
+  index_search.go:118       0x100221e9c     a97ffbfd        LDP -8(RSP), (R29, R30)
+  index_search.go:118       0x100221ea0     9111c3ff        ADD $1136, RSP, RSP
+  index_search.go:118       0x100221ea4     d65f03c0        RET
+  index_search.go:115       0x100221ea8     a97ffbfd        LDP -8(RSP), (R29, R30)
+  index_search.go:115       0x100221eac     9111c3ff        ADD $1136, RSP, RSP
+  index_search.go:115       0x100221eb0     d65f03c0        RET
+  index_search.go:121       0x100221eb4     910ac3ee        ADD $688, RSP, R14
+  index_search.go:121       0x100221eb8     b27e03ef        ORR $4, ZR, R15
+  index_search.go:121       0x100221ebc     a8817ddf        STP.P (ZR, ZR), 16(R14)
+  index_search.go:121       0x100221ec0     a8817ddf        STP.P (ZR, ZR), 16(R14)
+  index_search.go:121       0x100221ec4     a8817ddf        STP.P (ZR, ZR), 16(R14)
+  index_search.go:121       0x100221ec8     a8817ddf        STP.P (ZR, ZR), 16(R14)
+  index_search.go:121       0x100221ecc     d10005ef        SUB $1, R15, R15
+  index_search.go:121       0x100221ed0     b5ffff6f        CBNZ R15, -5(PC)
+  index_search.go:122       0x100221ed4     f900d3ff        MOVD ZR, 416(RSP)
+  index_search.go:125       0x100221ed8     f940042e        MOVD 8(R1), R14
+  index_search.go:125       0x100221edc     f10021df        CMP $8, R14
+  index_search.go:125       0x100221ee0     5400008c        BGT 4(PC)
+  index_search.go:125       0x100221ee4     b940642f        MOVWU 100(R1), R15
+  index_search.go:125       0x100221ee8     710101ff        CMPW $64, R15
+  index_search.go:125       0x100221eec     54000309        BLS 24(PC)
+  index_search.go:126       0x100221ef0     aa0503e0        MOVD R5, R0
+  index_search.go:126       0x100221ef4     aa0e03e1        MOVD R14, R1
+  index_search.go:126       0x100221ef8     97fdf45a        CALL github.com/typomaker/ruleix.(*bitmapPool).getRanked(SB)
+  index_search.go:127       0x100221efc     a9403803        LDP (R0), (R3, R14)
+  index_search.go:127       0x100221f00     f9400805        MOVD 16(R0), R5
+  index_search.go:135       0x100221f04     f94293e1        MOVD 1312(RSP), R1
+  index_search.go:202       0x100221f08     f94297e2        MOVD 1320(RSP), R2
+  index_search.go:202       0x100221f0c     f9429fe4        MOVD 1336(RSP), R4
+  index_search.go:237       0x100221f10     f942a7e6        MOVD 1352(RSP), R6
+  index_search.go:132       0x100221f14     f942abe7        MOVD 1360(RSP), R7
+  index_search.go:237       0x100221f18     f942afe8        MOVD 1368(RSP), R8
+  index_search.go:143       0x100221f1c     f942b3e9        MOVD 1376(RSP), R9
+  index_search.go:222       0x100221f20     f942b7ea        MOVD 1384(RSP), R10
+  index_search.go:143       0x100221f24     f94147eb        MOVD 648(RSP), R11
+  index_search.go:143       0x100221f28     f940bbec        MOVD 368(RSP), R12
+  index_search.go:143       0x100221f2c     f940c7ed        MOVD 392(RSP), R13
+  index_search.go:131       0x100221f30     aa0003ef        MOVD R0, R15
+  index_search.go:131       0x100221f34     aa0303f0        MOVD R3, R16
+  index_search.go:131       0x100221f38     aa0503f1        MOVD R5, R17
+  index_search.go:135       0x100221f3c     f9428fe0        MOVD 1304(RSP), R0
+  index_search.go:202       0x100221f40     f9429be3        MOVD 1328(RSP), R3
+  index_search.go:131       0x100221f44     f942a3e5        MOVD 1344(RSP), R5
+  index_search.go:127       0x100221f48     14000004        JMP 4(PC)
+  index_search.go:131       0x100221f4c     aa1f03ef        MOVD ZR, R15
+  index_search.go:121       0x100221f50     910ac3f0        ADD $688, RSP, R16
+  index_search.go:121       0x100221f54     b27d03f1        ORR $8, ZR, R17
+  index_search.go:131       0x100221f58     f901ebef        MOVD R15, 976(RSP)
+  index_search.go:131       0x100221f5c     f94058b3        MOVD 176(R5), R19
+  index_search.go:131       0x100221f60     b4000153        CBZ R19, 10(PC)
+  index_search.go:131       0x100221f64     f94034b4        MOVD 104(R5), R20
+  index_search.go:131       0x100221f68     b5000114        CBNZ R20, 8(PC)
+  index_search.go:132       0x100221f6c     b50000e7        CBNZ R7, 7(PC)
+  index_search.go:132       0x100221f70     3943c0b4        MOVBU 240(R5), R20
+  index_search.go:132       0x100221f74     370000b4        TBNZ $0, R20, 5(PC)
+  index_search.go:132       0x100221f78     f9404c34        MOVD 152(R1), R20
+  index_search.go:132       0x100221f7c     b5000074        CBNZ R20, 3(PC)
+  index_search.go:133       0x100221f80     d2f00014        MOVD $-9223372036854775808, R20
+  index_search.go:133       0x100221f84     f9002674        MOVD R20, 72(R19)
+  index_search.go:131       0x100221f88     f90157f0        MOVD R16, 680(RSP)
+  index_search.go:131       0x100221f8c     f900cbee        MOVD R14, 400(RSP)
+  index_search.go:131       0x100221f90     f900cff1        MOVD R17, 408(RSP)
+  index_search.go:135       0x100221f94     f9400006        MOVD (R0), R6
+  index_search.go:135       0x100221f98     910023e7        ADD $8, RSP, R7
+  index_search.go:135       0x100221f9c     9111e3e8        ADD $1144, RSP, R8
+  index_search.go:135       0x100221fa0     ad404510        FLDPQ (R8), (F16, F17)
+  index_search.go:135       0x100221fa4     ad0044f0        FSTPQ (F16, F17), (R7)
+  index_search.go:135       0x100221fa8     ad414510        FLDPQ 32(R8), (F16, F17)
+  index_search.go:135       0x100221fac     ad0144f0        FSTPQ (F16, F17), 32(R7)
+  index_search.go:135       0x100221fb0     ad424510        FLDPQ 64(R8), (F16, F17)
+  index_search.go:135       0x100221fb4     ad0244f0        FSTPQ (F16, F17), 64(R7)
+  index_search.go:135       0x100221fb8     ad434510        FLDPQ 96(R8), (F16, F17)
+  index_search.go:135       0x100221fbc     ad0344f0        FSTPQ (F16, F17), 96(R7)
+  index_search.go:135       0x100221fc0     ad444510        FLDPQ 128(R8), (F16, F17)
+  index_search.go:135       0x100221fc4     ad0444f0        FSTPQ (F16, F17), 128(R7)
+  index_search.go:135       0x100221fc8     aa0103e0        MOVD R1, R0
+  index_search.go:135       0x100221fcc     aa0603e1        MOVD R6, R1
+  index_search.go:135       0x100221fd0     aa0503e2        MOVD R5, R2
+  index_search.go:135       0x100221fd4     aa1003e3        MOVD R16, R3
+  index_search.go:135       0x100221fd8     aa0e03e4        MOVD R14, R4
+  index_search.go:135       0x100221fdc     aa1103e5        MOVD R17, R5
+  index_search.go:135       0x100221fe0     940036b8        CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).rankChildren(SB)
+  index_search.go:136       0x100221fe4     f942a3e2        MOVD 1344(RSP), R2
+  index_search.go:136       0x100221fe8     f9405846        MOVD 176(R2), R6
+  index_search.go:136       0x100221fec     b40000c6        CBZ R6, 6(PC)
+  index_search.go:136       0x100221ff0     f94024cf        MOVD 72(R6), R15
+  index_search.go:136       0x100221ff4     d2f00010        MOVD $-9223372036854775808, R16
+  index_search.go:136       0x100221ff8     eb1001ff        CMP R16, R15
+  index_search.go:136       0x100221ffc     54000041        BNE 2(PC)
+  index_search.go:137       0x100222000     f90024df        MOVD ZR, 72(R6)
+  index_search.go:139       0x100222004     36005c60        TBZ $0, R0, 739(PC)
+  index_search.go:139       0x100222008     f940cbe0        MOVD 400(RSP), R0
+  index_search.go:139       0x10022200c     b4005c20        CBZ R0, 737(PC)
+  index_search.go:146       0x100222010     f942abe1        MOVD 1360(RSP), R1
+  index_search.go:146       0x100222014     b5000501        CBNZ R1, 40(PC)
+  index_search.go:146       0x100222018     f940584f        MOVD 176(R2), R15
+  index_search.go:146       0x10022201c     b400046f        CBZ R15, 35(PC)
+  index_search.go:147       0x100222020     f94157e3        MOVD 680(RSP), R3
+  index_search.go:147       0x100222024     f9400464        MOVD 8(R3), R4
+  index_search.go:147       0x100222028     f100209f        CMP $8, R4
+  index_search.go:147       0x10022202c     54000069        BLS 3(PC)
+  index_search.go:148       0x100222030     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:147       0x100222034     14000004        JMP 4(PC)
+  index_search.go:147       0x100222038     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:147       0x10022203c     394185f0        MOVBU 97(R15), R16
+  index_search.go:146       0x100222040     360003f0        TBZ $0, R16, 31(PC)
+  index_search.go:148       0x100222044     f9428fe7        MOVD 1304(RSP), R7
+  index_search.go:148       0x100222048     f94000e1        MOVD (R7), R1
+  index_search.go:148       0x10022204c     f9400865        MOVD 16(R3), R5
+  index_search.go:148       0x100222050     39406066        MOVBU 24(R3), R6
+  index_search.go:148       0x100222054     f9400063        MOVD (R3), R3
+  index_search.go:148       0x100222058     910023e7        ADD $8, RSP, R7
+  index_search.go:148       0x10022205c     9111e3e8        ADD $1144, RSP, R8
+  index_search.go:148       0x100222060     ad404510        FLDPQ (R8), (F16, F17)
+  index_search.go:148       0x100222064     ad0044f0        FSTPQ (F16, F17), (R7)
+  index_search.go:148       0x100222068     ad414510        FLDPQ 32(R8), (F16, F17)
+  index_search.go:148       0x10022206c     ad0144f0        FSTPQ (F16, F17), 32(R7)
+  index_search.go:148       0x100222070     ad424510        FLDPQ 64(R8), (F16, F17)
+  index_search.go:148       0x100222074     ad0244f0        FSTPQ (F16, F17), 64(R7)
+  index_search.go:148       0x100222078     ad434510        FLDPQ 96(R8), (F16, F17)
+  index_search.go:148       0x10022207c     ad0344f0        FSTPQ (F16, F17), 96(R7)
+  index_search.go:148       0x100222080     ad444510        FLDPQ 128(R8), (F16, F17)
+  index_search.go:148       0x100222084     ad0444f0        FSTPQ (F16, F17), 128(R7)
+  index_search.go:148       0x100222088     aa0f03e0        MOVD R15, R0
+  index_search.go:148       0x10022208c     94001f6d        CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).rememberCandidateMask(SB)
+  index_search.go:178       0x100222090     f940cbe0        MOVD 400(RSP), R0
+  index_search.go:237       0x100222094     f942abe1        MOVD 1360(RSP), R1
+  index_search.go:155       0x100222098     f942a3e2        MOVD 1344(RSP), R2
+  index_search.go:155       0x10022209c     f94157e3        MOVD 680(RSP), R3
+  index_search.go:154       0x1002220a0     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:148       0x1002220a4     14000006        JMP 6(PC)
+  index_search.go:155       0x1002220a8     f94157e3        MOVD 680(RSP), R3
+  index_search.go:154       0x1002220ac     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:146       0x1002220b0     14000003        JMP 3(PC)
+  index_search.go:155       0x1002220b4     f94157e3        MOVD 680(RSP), R3
+  index_search.go:154       0x1002220b8     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:154       0x1002220bc     b94065f0        MOVWU 100(R15), R16
+  index_search.go:154       0x1002220c0     34000150        CBZW R16, 10(PC)
+  index_search.go:155       0x1002220c4     f9402850        MOVD 80(R2), R16
+  index_search.go:155       0x1002220c8     b40000d0        CBZ R16, 6(PC)
+  index_search.go:155       0x1002220cc     f9400070        MOVD (R3), R16
+  index_search.go:155       0x1002220d0     f100021f        CMP $0, R16
+  index_search.go:155       0x1002220d4     9a9f07f0        CSET NE, R16
+  index_search.go:155       0x1002220d8     d2400210        EOR $1, R16, R16
+  index_search.go:155       0x1002220dc     14000004        JMP 4(PC)
+  index_search.go:155       0x1002220e0     b24003f0        ORR $1, ZR, R16
+  index_search.go:155       0x1002220e4     14000002        JMP 2(PC)
+  index_search.go:154       0x1002220e8     aa1f03f0        MOVD ZR, R16
+  index_search.go:156       0x1002220ec     36000510        TBZ $0, R16, 40(PC)
+  index_search.go:156       0x1002220f0     3941a9f1        MOVBU 106(R15), R17
+  index_search.go:156       0x1002220f4     360004d1        TBZ $0, R17, 38(PC)
+  index_search.go:156       0x1002220f8     f9402851        MOVD 80(R2), R17
+  index_search.go:156       0x1002220fc     b4000491        CBZ R17, 36(PC)
+  index_search.go:156       0x100222100     a940cc71        LDP 8(R3), (R17, R19)
+  index_search.go:156       0x100222104     f100223f        CMP $8, R17
+  index_search.go:156       0x100222108     54000428        BHI 33(PC)
+  index_search.go:159       0x10022210c     a94015e4        LDP (R15), (R4, R5)
+  index_search.go:159       0x100222110     eb1300bf        CMP R19, R5
+  index_search.go:159       0x100222114     54006289        BLS 788(PC)
+  index_search.go:159       0x100222118     f9428fe5        MOVD 1304(RSP), R5
+  index_search.go:159       0x10022211c     f9400ca0        MOVD 24(R5), R0
+  index_search.go:159       0x100222120     8b131084        ADD R19<<4, R4, R4
+  index_search.go:159       0x100222124     a9401081        LDP (R4), (R1, R4)
+  index_search.go:159       0x100222128     910023e5        ADD $8, RSP, R5
+  index_search.go:159       0x10022212c     9111e3e6        ADD $1144, RSP, R6
+  index_search.go:159       0x100222130     ad4044d0        FLDPQ (R6), (F16, F17)
+  index_search.go:159       0x100222134     ad0044b0        FSTPQ (F16, F17), (R5)
+  index_search.go:159       0x100222138     ad4144d0        FLDPQ 32(R6), (F16, F17)
+  index_search.go:159       0x10022213c     ad0144b0        FSTPQ (F16, F17), 32(R5)
+  index_search.go:159       0x100222140     ad4244d0        FLDPQ 64(R6), (F16, F17)
+  index_search.go:159       0x100222144     ad0244b0        FSTPQ (F16, F17), 64(R5)
+  index_search.go:159       0x100222148     ad4344d0        FLDPQ 96(R6), (F16, F17)
+  index_search.go:159       0x10022214c     ad0344b0        FSTPQ (F16, F17), 96(R5)
+  index_search.go:159       0x100222150     ad4444d0        FLDPQ 128(R6), (F16, F17)
+  index_search.go:159       0x100222154     ad0444b0        FSTPQ (F16, F17), 128(R5)
+  index_search.go:159       0x100222158     aa0203e3        MOVD R2, R3
+  index_search.go:159       0x10022215c     aa0403e2        MOVD R4, R2
+  index_search.go:159       0x100222160     94001480        CALL github.com/typomaker/ruleix.cachedCardinality[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }](SB)
+  index_search.go:159       0x100222164     36000061        TBZ $0, R1, 3(PC)
+  index_search.go:159       0x100222168     aa1f03e0        MOVD ZR, R0
+  index_search.go:159       0x10022216c     14000002        JMP 2(PC)
+  index_search.go:159       0x100222170     b24003e0        ORR $1, ZR, R0
+  index_search.go:237       0x100222174     f942abe1        MOVD 1360(RSP), R1
+  index_search.go:178       0x100222178     f942a3e2        MOVD 1344(RSP), R2
+  index_search.go:178       0x10022217c     f94157e3        MOVD 680(RSP), R3
+  index_search.go:166       0x100222180     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:163       0x100222184     aa0003f0        MOVD R0, R16
+  index_search.go:178       0x100222188     f940cbe0        MOVD 400(RSP), R0
+  index_search.go:163       0x10022218c     36000950        TBZ $0, R16, 74(PC)
+  index_search.go:165       0x100222190     f941ebe4        MOVD 976(RSP), R4
+  index_search.go:165       0x100222194     b4000564        CBZ R4, 43(PC)
+  index_search.go:166       0x100222198     b94065e8        MOVWU 100(R15), R8
+  index_search.go:166       0x10022219c     9100fd08        ADD $63, R8, R8
+  index_search.go:166       0x1002221a0     d3467d08        UBFX $6, R8, $26, R8
+  index_search.go:167       0x1002221a4     f9401489        MOVD 40(R4), R9
+  index_search.go:167       0x1002221a8     eb08013f        CMP R8, R9
+  index_search.go:167       0x1002221ac     540001ab        BLT 13(PC)
+  index_search.go:170       0x1002221b0     f9001088        MOVD R8, 32(R4)
+  index_search.go:171       0x1002221b4     b4000408        CBZ R8, 32(PC)
+  index_search.go:171       0x1002221b8     d37df101        LSL $3, R8, R1
+  index_search.go:171       0x1002221bc     f9400c80        MOVD 24(R4), R0
+  index_search.go:171       0x1002221c0     97f996c4        CALL runtime.memclrNoHeapPointers(SB)
+  index_search.go:175       0x1002221c4     f940cbe0        MOVD 400(RSP), R0
+  index_search.go:237       0x1002221c8     f942abe1        MOVD 1360(RSP), R1
+  index_search.go:178       0x1002221cc     f942a3e2        MOVD 1344(RSP), R2
+  index_search.go:175       0x1002221d0     f94157e3        MOVD 680(RSP), R3
+  index_search.go:173       0x1002221d4     f941ebe4        MOVD 976(RSP), R4
+  index_search.go:175       0x1002221d8     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:171       0x1002221dc     14000016        JMP 22(PC)
+  index_search.go:166       0x1002221e0     f900afe8        MOVD R8, 344(RSP)
+  index_search.go:168       0x1002221e4     b0002380        ADRP 4657152(PC), R0
+  index_search.go:168       0x1002221e8     9112c000        ADD $1200, R0, R0
+  index_search.go:168       0x1002221ec     aa0803e1        MOVD R8, R1
+  index_search.go:168       0x1002221f0     aa0103e2        MOVD R1, R2
+  index_search.go:168       0x1002221f4     97f9823b        CALL runtime.makeslice(SB)
+  index_search.go:168       0x1002221f8     f940afe3        MOVD 344(RSP), R3
+  index_search.go:168       0x1002221fc     f941ebe4        MOVD 976(RSP), R4
+  index_search.go:168       0x100222200     a9020c83        STP (R3, R3), 32(R4)
+  index_search.go:168       0x100222204     90002abb        ADRP 5586944(PC), R27
+  index_search.go:168       0x100222208     b94a3363        MOVWU 2608(R27), R3
+  index_search.go:168       0x10022220c     34000083        CBZW R3, 4(PC)
+  index_search.go:168       0x100222210     f9400c88        MOVD 24(R4), R8
+  index_search.go:168       0x100222214     97f995e3        CALL runtime.gcWriteBarrier2(SB)
+  index_search.go:168       0x100222218     a9002320        STP (R0, R8), (R25)
+  index_search.go:168       0x10022221c     f9000c80        MOVD R0, 24(R4)
+  index_search.go:175       0x100222220     f940cbe0        MOVD 400(RSP), R0
+  index_search.go:237       0x100222224     f942abe1        MOVD 1360(RSP), R1
+  index_search.go:178       0x100222228     f942a3e2        MOVD 1344(RSP), R2
+  index_search.go:175       0x10022222c     f94157e3        MOVD 680(RSP), R3
+  index_search.go:175       0x100222230     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:173       0x100222234     a9419885        LDP 24(R4), (R5, R6)
+  index_search.go:173       0x100222238     f9401487        MOVD 40(R4), R7
+  index_search.go:173       0x10022223c     14000004        JMP 4(PC)
+  index_search.go:173       0x100222240     b24003e6        ORR $1, ZR, R6
+  index_search.go:173       0x100222244     b24003e7        ORR $1, ZR, R7
+  index_search.go:122       0x100222248     910683e5        ADD $416, RSP, R5
+  index_search.go:175       0x10022224c     f9428fe8        MOVD 1304(RSP), R8
+  index_search.go:175       0x100222250     f9400101        MOVD (R8), R1
+  index_search.go:175       0x100222254     910023e8        ADD $8, RSP, R8
+  index_search.go:175       0x100222258     9111e3e9        ADD $1144, RSP, R9
+  index_search.go:175       0x10022225c     ad404530        FLDPQ (R9), (F16, F17)
+  index_search.go:175       0x100222260     ad004510        FSTPQ (F16, F17), (R8)
+  index_search.go:175       0x100222264     ad414530        FLDPQ 32(R9), (F16, F17)
+  index_search.go:175       0x100222268     ad014510        FSTPQ (F16, F17), 32(R8)
+  index_search.go:175       0x10022226c     ad424530        FLDPQ 64(R9), (F16, F17)
+  index_search.go:175       0x100222270     ad024510        FSTPQ (F16, F17), 64(R8)
+  index_search.go:175       0x100222274     ad434530        FLDPQ 96(R9), (F16, F17)
+  index_search.go:175       0x100222278     ad034510        FSTPQ (F16, F17), 96(R8)
+  index_search.go:175       0x10022227c     ad444530        FLDPQ 128(R9), (F16, F17)
+  index_search.go:175       0x100222280     ad044510        FSTPQ (F16, F17), 128(R8)
+  index_search.go:175       0x100222284     aa0303e2        MOVD R3, R2
+  index_search.go:175       0x100222288     aa0003e3        MOVD R0, R3
+  index_search.go:175       0x10022228c     f940cfe4        MOVD 408(RSP), R4
+  index_search.go:175       0x100222290     aa0f03e0        MOVD R15, R0
+  index_search.go:175       0x100222294     94002a4b        CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).deduplicateEqualityClasses(SB)
+  index_search.go:178       0x100222298     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:178       0x10022229c     aa0003e3        MOVD R0, R3
+  index_search.go:178       0x1002222a0     aa0103e0        MOVD R1, R0
+  index_search.go:178       0x1002222a4     aa0203e4        MOVD R2, R4
+  index_search.go:237       0x1002222a8     f942abe1        MOVD 1360(RSP), R1
+  index_search.go:178       0x1002222ac     f942a3e2        MOVD 1344(RSP), R2
+  index_search.go:175       0x1002222b0     14000002        JMP 2(PC)
+  index_search.go:178       0x1002222b4     f940cfe4        MOVD 408(RSP), R4
+  index_search.go:178       0x1002222b8     f900cfe4        MOVD R4, 408(RSP)
+  index_search.go:178       0x1002222bc     f90157e3        MOVD R3, 680(RSP)
+  index_search.go:178       0x1002222c0     f900cbe0        MOVD R0, 400(RSP)
+  index_search.go:178       0x1002222c4     3941a9f0        MOVBU 106(R15), R16
+  index_search.go:178       0x1002222c8     36001d30        TBZ $0, R16, 233(PC)
+  index_search.go:178       0x1002222cc     3943c050        MOVBU 240(R2), R16
+  index_search.go:178       0x1002222d0     37001cf0        TBNZ $0, R16, 231(PC)
+  index_search.go:178       0x1002222d4     f9404df0        MOVD 152(R15), R16
+  index_search.go:178       0x1002222d8     b5001cb0        CBNZ R16, 229(PC)
+  index_search.go:179       0x1002222dc     b4005420        CBZ R0, 673(PC)
+  index_search.go:179       0x1002222e0     f9400470        MOVD 8(R3), R16
+  index_search.go:179       0x1002222e4     f100221f        CMP $8, R16
+  index_search.go:179       0x1002222e8     54001c28        BHI 225(PC)
+  index_search.go:180       0x1002222ec     f100061f        CMP $1, R16
+  index_search.go:180       0x1002222f0     54000ac9        BLS 86(PC)
+  index_search.go:180       0x1002222f4     3941adf0        MOVBU 107(R15), R16
+  index_search.go:180       0x1002222f8     34000a90        CBZW R16, 84(PC)
+  index_search.go:181       0x1002222fc     f9428fe4        MOVD 1304(RSP), R4
+  index_search.go:181       0x100222300     f9400081        MOVD (R4), R1
+  index_search.go:181       0x100222304     f9400862        MOVD 16(R3), R2
+  index_search.go:181       0x100222308     aa0f03e0        MOVD R15, R0
+  index_search.go:181       0x10022230c     94002c79        CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).orderedCandidatesAfter(SB)
+  index_search.go:180       0x100222310     37000100        TBNZ $0, R0, 8(PC)
+  index_search.go:193       0x100222314     f940cbe0        MOVD 400(RSP), R0
+  index_search.go:202       0x100222318     f942abe1        MOVD 1360(RSP), R1
+  index_search.go:202       0x10022231c     f942a3e2        MOVD 1344(RSP), R2
+  ranked_bitmap_flags.go:11 0x100222320     f94157e3        MOVD 680(RSP), R3
+  index_search.go:202       0x100222324     f940cfe4        MOVD 408(RSP), R4
+  index_search.go:202       0x100222328     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:180       0x10022232c     14000047        JMP 71(PC)
+  index_search.go:182       0x100222330     f9428fef        MOVD 1304(RSP), R15
+  index_search.go:182       0x100222334     f94011e0        MOVD 32(R15), R0
+  index_search.go:182       0x100222338     910023ef        ADD $8, RSP, R15
+  index_search.go:182       0x10022233c     9111e3f0        ADD $1144, RSP, R16
+  index_search.go:182       0x100222340     ad404610        FLDPQ (R16), (F16, F17)
+  index_search.go:182       0x100222344     ad0045f0        FSTPQ (F16, F17), (R15)
+  index_search.go:182       0x100222348     ad414610        FLDPQ 32(R16), (F16, F17)
+  index_search.go:182       0x10022234c     ad0145f0        FSTPQ (F16, F17), 32(R15)
+  index_search.go:182       0x100222350     ad424610        FLDPQ 64(R16), (F16, F17)
+  index_search.go:182       0x100222354     ad0245f0        FSTPQ (F16, F17), 64(R15)
+  index_search.go:182       0x100222358     ad434610        FLDPQ 96(R16), (F16, F17)
+  index_search.go:182       0x10022235c     ad0345f0        FSTPQ (F16, F17), 96(R15)
+  index_search.go:182       0x100222360     ad444610        FLDPQ 128(R16), (F16, F17)
+  index_search.go:182       0x100222364     ad0445f0        FSTPQ (F16, F17), 128(R15)
+  index_search.go:182       0x100222368     f94293e1        MOVD 1312(RSP), R1
+  index_search.go:182       0x10022236c     f94157e2        MOVD 680(RSP), R2
+  index_search.go:182       0x100222370     f940cbe3        MOVD 400(RSP), R3
+  index_search.go:182       0x100222374     f940cfe4        MOVD 408(RSP), R4
+  index_search.go:182       0x100222378     f942a3e5        MOVD 1344(RSP), R5
+  index_search.go:182       0x10022237c     f942a7e6        MOVD 1352(RSP), R6
+  index_search.go:182       0x100222380     f942abe7        MOVD 1360(RSP), R7
+  index_search.go:182       0x100222384     f942afe8        MOVD 1368(RSP), R8
+  index_search.go:182       0x100222388     f94297e9        MOVD 1320(RSP), R9
+  index_search.go:182       0x10022238c     f9429bea        MOVD 1328(RSP), R10
+  index_search.go:182       0x100222390     f9429feb        MOVD 1336(RSP), R11
+  index_search.go:182       0x100222394     f94147ec        MOVD 648(RSP), R12
+  index_search.go:182       0x100222398     f940bbed        MOVD 368(RSP), R13
+  index_search.go:182       0x10022239c     f940c7ee        MOVD 392(RSP), R14
+  index_search.go:182       0x1002223a0     94001278        CALL github.com/typomaker/ruleix.appendOrderedNativeAll[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8](SB)
+  index_search.go:182       0x1002223a4     37000103        TBNZ $0, R3, 8(PC)
+  index_search.go:193       0x1002223a8     f940cbe0        MOVD 400(RSP), R0
+  index_search.go:202       0x1002223ac     f942abe1        MOVD 1360(RSP), R1
+  index_search.go:202       0x1002223b0     f942a3e2        MOVD 1344(RSP), R2
+  ranked_bitmap_flags.go:11 0x1002223b4     f94157e3        MOVD 680(RSP), R3
+  index_search.go:202       0x1002223b8     f940cfe4        MOVD 408(RSP), R4
+  index_search.go:202       0x1002223bc     f94293ef        MOVD 1312(RSP), R15
+  index_search.go:182       0x1002223c0     14000022        JMP 34(PC)
+  index_search.go:182       0x1002223c4     f900dbe2        MOVD R2, 432(RSP)
+  index_search.go:182       0x1002223c8     f900d7e1        MOVD R1, 424(RSP)
+  index_search.go:182       0x1002223cc     f901dfe0        MOVD R0, 952(RSP)
+  index_search.go:183       0x1002223d0     f9428fe6        MOVD 1304(RSP), R6
+  index_search.go:183       0x1002223d4     f94000c1        MOVD (R6), R1
+  index_search.go:183       0x1002223d8     f94293e0        MOVD 1312(RSP), R0
+  index_search.go:183       0x1002223dc     f942a3e2        MOVD 1344(RSP), R2
+  index_search.go:183       0x1002223e0     f94157e3        MOVD 680(RSP), R3
+  index_search.go:183       0x1002223e4     f940cbe4        MOVD 400(RSP), R4
+  index_search.go:183       0x1002223e8     f940cfe5        MOVD 408(RSP), R5
+  index_search.go:183       0x1002223ec     94002d5d        CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).releaseRanked(SB)
+  index_search.go:184       0x1002223f0     f941ebe0        MOVD 976(RSP), R0
+  index_search.go:184       0x1002223f4     b4000080        CBZ R0, 4(PC)
+  index_search.go:185       0x1002223f8     aa0003e1        MOVD R0, R1
+  index_search.go:185       0x1002223fc     f942a3e0        MOVD 1344(RSP), R0
+  index_search.go:185       0x100222400     97fdf34c        CALL github.com/typomaker/ruleix.(*bitmapPool).putRanked(SB)
+  index_search.go:187       0x100222404     f940d7e0        MOVD 424(RSP), R0
+  index_search.go:187       0x100222408     f940dbe1        MOVD 432(RSP), R1
+  index_search.go:187       0x10022240c     f942b3e2        MOVD 1376(RSP), R2
+  index_search.go:187       0x100222410     a9008440        STP (R0, R1), 8(R2)
+  index_search.go:187       0x100222414     90002abb        ADRP 5586944(PC), R27
+  index_search.go:187       0x100222418     b94a3360        MOVWU 2608(R27), R0
+  index_search.go:187       0x10022241c     35000060        CBNZW R0, 3(PC)
+  index_search.go:187       0x100222420     f941dfe1        MOVD 952(RSP), R1
+  index_search.go:187       0x100222424     14000005        JMP 5(PC)
+  index_search.go:187       0x100222428     f9400040        MOVD (R2), R0
+  index_search.go:187       0x10022242c     97f9955d        CALL runtime.gcWriteBarrier2(SB)
+  index_search.go:187       0x100222430     f941dfe1        MOVD 952(RSP), R1
+  index_search.go:187       0x100222434     a9000321        STP (R1, R0), (R25)
+  index_search.go:187       0x100222438     f9000041        MOVD R1, (R2)
+  index_search.go:188       0x10022243c     a97ffbfd        LDP -8(RSP), (R29, R30)
+  index_search.go:188       0x100222440     9111c3ff        ADD $1136, RSP, RSP
+  index_search.go:188       0x100222444     d65f03c0        RET
+  index_search.go:193       0x100222448     f100081f        CMP $2, R0
+  index_search.go:193       0x10022244c     5400084d        BLE 66(PC)
+  ranked_bitmap_flags.go:11 0x100222450     39406070        MOVBU 24(R3), R16
+  index_search.go:193       0x100222454     36080810        TBZ $1, R16, 64(PC)
+  index_search.go:194       0x100222458     f9428ff0        MOVD 1304(RSP), R16
+  index_search.go:194       0x10022245c     f9401610        MOVD 40(R16), R16
+  index_search.go:194       0x100222460     910023f1        ADD $8, RSP, R17
+  index_search.go:194       0x100222464     9111e3f3        ADD $1144, RSP, R19
+  index_search.go:194       0x100222468     ad404670        FLDPQ (R19), (F16, F17)
+  index_search.go:194       0x10022246c     ad004630        FSTPQ (F16, F17), (R17)
+  index_search.go:194       0x100222470     ad414670        FLDPQ 32(R19), (F16, F17)
+  index_search.go:194       0x100222474     ad014630        FSTPQ (F16, F17), 32(R17)
+  index_search.go:194       0x100222478     ad424670        FLDPQ 64(R19), (F16, F17)
+  index_search.go:194       0x10022247c     ad024630        FSTPQ (F16, F17), 64(R17)
+  index_search.go:194       0x100222480     ad434670        FLDPQ 96(R19), (F16, F17)
+  index_search.go:194       0x100222484     ad034630        FSTPQ (F16, F17), 96(R17)
+  index_search.go:194       0x100222488     ad444670        FLDPQ 128(R19), (F16, F17)
+  index_search.go:194       0x10022248c     ad044630        FSTPQ (F16, F17), 128(R17)
+  index_search.go:194       0x100222490     aa0203e5        MOVD R2, R5
+  index_search.go:194       0x100222494     f942a7e6        MOVD 1352(RSP), R6
+  index_search.go:194       0x100222498     aa0103e7        MOVD R1, R7
+  index_search.go:194       0x10022249c     f942afe8        MOVD 1368(RSP), R8
+  index_search.go:194       0x1002224a0     f94297e9        MOVD 1320(RSP), R9
+  index_search.go:194       0x1002224a4     f9429bea        MOVD 1328(RSP), R10
+  index_search.go:194       0x1002224a8     f9429feb        MOVD 1336(RSP), R11
+  index_search.go:194       0x1002224ac     f94147ec        MOVD 648(RSP), R12
+  index_search.go:194       0x1002224b0     f940bbed        MOVD 368(RSP), R13
+  index_search.go:194       0x1002224b4     f940c7ee        MOVD 392(RSP), R14
+  index_search.go:194       0x1002224b8     aa0f03e1        MOVD R15, R1
+  index_search.go:194       0x1002224bc     aa0303e2        MOVD R3, R2
+  index_search.go:194       0x1002224c0     aa0003e3        MOVD R0, R3
+  index_search.go:194       0x1002224c4     aa1003e0        MOVD R16, R0
+  index_search.go:194       0x1002224c8     94000f3e        CALL github.com/typomaker/ruleix.appendNativeLazyRanked[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8](SB)
+  index_search.go:194       0x1002224cc     36000803        TBZ $0, R3, 64(PC)
+  index_search.go:194       0x1002224d0     f900c3e2        MOVD R2, 384(RSP)
+  index_search.go:194       0x1002224d4     f900b7e1        MOVD R1, 360(RSP)
+  index_search.go:194       0x1002224d8     f90143e0        MOVD R0, 640(RSP)
+  index_search.go:195       0x1002224dc     f9428fe6        MOVD 1304(RSP), R6
+  index_search.go:195       0x1002224e0     f94000c1        MOVD (R6), R1
+  index_search.go:195       0x1002224e4     f94293e0        MOVD 1312(RSP), R0
+  index_search.go:195       0x1002224e8     f942a3e2        MOVD 1344(RSP), R2
+  index_search.go:195       0x1002224ec     f94157e3        MOVD 680(RSP), R3
+  index_search.go:195       0x1002224f0     f940cbe4        MOVD 400(RSP), R4
+  index_search.go:195       0x1002224f4     f940cfe5        MOVD 408(RSP), R5
+  index_search.go:195       0x1002224f8     94002d1a        CALL github.com/typomaker/ruleix.(*allRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" }]).releaseRanked(SB)
+  index_search.go:196       0x1002224fc     f941ebe0        MOVD 976(RSP), R0
+  index_search.go:196       0x100222500     b4000080        CBZ R0, 4(PC)
+  index_search.go:197       0x100222504     aa0003e1        MOVD R0, R1
+  index_search.go:197       0x100222508     f942a3e0        MOVD 1344(RSP), R0
+  index_search.go:197       0x10022250c     97fdf309        CALL github.com/typomaker/ruleix.(*bitmapPool).putRanked(SB)
+  index_search.go:199       0x100222510     f940b7e0        MOVD 360(RSP), R0
+  index_search.go:199       0x100222514     f940c3e1        MOVD 384(RSP), R1
+  index_search.go:199       0x100222518     f942b3e2        MOVD 1376(RSP), R2
+  index_search.go:199       0x10022251c     a9008440        STP (R0, R1), 8(R2)
+  index_search.go:199       0x100222520     90002abb        ADRP 5586944(PC), R27
+  index_search.go:199       0x100222524     b94a3360        MOVWU 2608(R27), R0
+  index_search.go:199       0x100222528     35000060        CBNZW R0, 3(PC)
+  index_search.go:199       0x10022252c     f94143e1        MOVD 640(RSP), R1
+  index_search.go:199       0x100222530     14000005        JMP 5(PC)
+  index_search.go:199       0x100222534     f9400040        MOVD (R2), R0
+  index_search.go:199       0x100222538     97f9951a        CALL runtime.gcWriteBarrier2(SB)
+  index_search.go:199       0x10022253c     f94143e1        MOVD 640(RSP), R1
+  index_search.go:199       0x100222540     a9000321        STP (R1, R0), (R25)
+  index_search.go:199       0x100222544     f9000041        MOVD R1, (R2)
+  index_search.go:200       0x100222548     a97ffbfd        LDP -8(RSP), (R29, R30)
+  index_search.go:200       0x10022254c     9111c3ff        ADD $1136, RSP, RSP
+  index_search.go:200       0x100222550     d65f03c0        RET
+  index_search.go:202       0x100222554     f9428ff0        MOVD 1304(RSP), R16
+  index_search.go:202       0x100222558     f9401a10        MOVD 48(R16), R16
+  index_search.go:202       0x10022255c     910023f1        ADD $8, RSP, R17
+  index_search.go:202       0x100222560     9111e3f3        ADD $1144, RSP, R19
+  index_search.go:202       0x100222564     ad404670        FLDPQ (R19), (F16, F17)
+  index_search.go:202       0x100222568     ad004630        FSTPQ (F16, F17), (R17)
+  index_search.go:202       0x10022256c     ad414670        FLDPQ 32(R19), (F16, F17)
+  index_search.go:202       0x100222570     ad014630        FSTPQ (F16, F17), 32(R17)
+  index_search.go:202       0x100222574     ad424670        FLDPQ 64(R19), (F16, F17)
+  index_search.go:202       0x100222578     ad024630        FSTPQ (F16, F17), 64(R17)
+  index_search.go:202       0x10022257c     ad434670        FLDPQ 96(R19), (F16, F17)
+  index_search.go:202       0x100222580     ad034630        FSTPQ (F16, F17), 96(R17)
+  index_search.go:202       0x100222584     ad444670        FLDPQ 128(R19), (F16, F17)
+  index_search.go:202       0x100222588     ad044630        FSTPQ (F16, F17), 128(R17)
+  index_search.go:202       0x10022258c     aa0203e5        MOVD R2, R5
+  index_search.go:202       0x100222590     f942a7e6        MOVD 1352(RSP), R6
+  index_search.go:202       0x100222594     aa0103e7        MOVD R1, R7
+  index_search.go:202       0x100222598     f942afe8        MOVD 1368(RSP), R8
+  index_search.go:202       0x10022259c     f94297e9        MOVD 1320(RSP), R9
+  index_search.go:202       0x1002225a0     f9429bea        MOVD 1328(RSP), R10
+  index_search.go:202       0x1002225a4     f9429feb        MOVD 1336(RSP), R11
+  index_search.go:202       0x1002225a8     f94147ec        MOVD 648(RSP), R12
+  index_search.go:202       0x1002225ac     f940bbed        MOVD 368(RSP), R13
+  index_search.go:202       0x1002225b0     f940c7ee        MOVD 392(RSP), R14
+  index_search.go:202       0x1002225b4     aa0f03e1        MOVD R15, R1
+  index_search.go:202       0x1002225b8     aa0303e2        MOVD R3, R2
+  index_search.go:202       0x1002225bc     aa0003e3        MOVD R0, R3
+  index_search.go:202       0x1002225c0     aa1003e0        MOVD R16, R0
+  index_search.go:202       0x1002225c4     9400055f        CALL github.com/typomaker/ruleix.appendNativeRanked[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[16]uint8](SB)
+  index_search.go:202       0x1002225c8     37000103        TBNZ $0, R3, 8(PC)

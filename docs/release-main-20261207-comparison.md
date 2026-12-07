@@ -265,3 +265,5 @@ remain outside this comparison. Previous build-memory results are unchanged.
 | Repeated/unrelated/5 | 20000 | 4076.5/3729.5 | -8.51% | 7395.5/6645.5 | 7875/6958 |
 
 See [audit scripts and raw evidence](experiments/release-main-audit-20261207/README.md). No production source changes or optimization experiments were made.
+
+The [early-miss localization follow-up](production-miss-localization.md) independently reproduces zero/1 slowing across f6e355f4 versus its immediate parent. Exact placement-level attribution remains unresolved; a frame-splitting prototype does not remove it and is not adopted.

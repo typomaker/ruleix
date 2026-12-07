@@ -1,0 +1,25 @@
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkProductionBatch/Repeated/slotzero/5: 478 -> 481.25 ns/op (+0.68%)
+BenchmarkProductionBatch/Repeated/slotzero/5: 520.5 -> 541 p99-ns/request
+BenchmarkProductionBatch/Repeated/slotzero/5: 604.5 -> 584 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/storezero/1: 390.95 -> 396.45 ns/op (+1.41%)
+BenchmarkProductionBatch/Repeated/storezero/1: 520.5 -> 583 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/zero/1: 306.5 -> 307.15 ns/op (+0.21%)
+BenchmarkProductionBatch/Repeated/zero/15: 437.2 -> 434 ns/op (-0.73%)
+BenchmarkProductionBatch/Repeated/zero/5: 340.9 -> 338.5 ns/op (-0.70%)
+BenchmarkProductionBatch/Repeated/zero/5: 459 -> 458 p99.9-ns/request
+{"benchmark": "BenchmarkProductionBatch/Repeated/slotzero/5", "unit": "ns/op", "delta_percent": 0.6799163179916246, "p_two_sided": 0.04112554112554113, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkProductionBatch/Repeated/storezero/1", "unit": "ns/op", "delta_percent": 1.406829517841146, "p_two_sided": 0.008658008658008658, "state": "slower", "samples_per_variant": [6, 6]}
+Checked 15 latency metrics; exploratory, without multiplicity adjustment.
+RESULT midpointd9 [{"benchmark": "BenchmarkProductionBatch/Repeated/slotzero/5", "unit": "ns/op", "baseline": 478.0, "candidate": 481.25, "delta_percent": 0.6799163179916246, "samples": {"baseline": [480.8, 476.9, 479.9, 476.6, 475.1, 479.1], "candidate": [480.2, 482.3, 483.6, 480.1, 477.3, 500.3]}}, {"benchmark": "BenchmarkProductionBatch/Repeated/storezero/1", "unit": "ns/op", "baseline": 390.95000000000005, "candidate": 396.45, "delta_percent": 1.406829517841146, "samples": {"baseline": [394.3, 388.7, 392.6, 389.9, 390.1, 391.8], "candidate": [393.6, 397.1, 396.5, 393.8, 400.2, 396.4]}}, {"benchmark": "BenchmarkProductionBatch/Repeated/zero/1", "unit": "ns/op", "baseline": 306.5, "candidate": 307.15, "delta_percent": 0.2120717781402881, "samples": {"baseline": [301.6, 297.8, 310.3, 306.1, 306.9, 307.6], "candidate": [307.7, 306.6, 308.4, 305.3, 308.6, 305.1]}}, {"benchmark": "BenchmarkProductionBatch/Repeated/zero/15", "unit": "ns/op", "baseline": 437.2, "candidate": 434.0, "delta_percent": -0.7319304666056681, "samples": {"baseline": [436.9, 437.5, 439.9, 434.5, 438.4, 436.2], "candidate": [439.4, 434.3, 431.9, 433.0, 433.7, 440.9]}}, {"benchmark": "BenchmarkProductionBatch/Repeated/zero/5", "unit": "ns/op", "baseline": 340.9, "candidate": 338.5, "delta_percent": -0.7040187738339587, "samples": {"baseline": [343.4, 340.1, 346.5, 338.9, 339.1, 341.7], "candidate": [345.3, 338.5, 338.5, 338.5, 335.5, 343.8]}}]

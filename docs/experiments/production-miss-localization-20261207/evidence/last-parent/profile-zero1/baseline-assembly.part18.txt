@@ -1,0 +1,480 @@
+  quantized_equality.go:89  0x10028ff34     d65f03c0        RET
+  quantized_equality.go:87  0x10028ff38     aa1f03e0        MOVD ZR, R0
+  quantized_equality.go:87  0x10028ff3c     aa1f03e1        MOVD ZR, R1
+  quantized_equality.go:87  0x10028ff40     a97ffbfd        LDP -8(RSP), (R29, R30)
+  quantized_equality.go:87  0x10028ff44     910483ff        ADD $288, RSP, RSP
+  quantized_equality.go:87  0x10028ff48     d65f03c0        RET
+  quantized_equality.go:84  0x10028ff4c     f9400860        MOVD 16(R3), R0
+  quantized_equality.go:84  0x10028ff50     b24003e1        ORR $1, ZR, R1
+  quantized_equality.go:84  0x10028ff54     a97ffbfd        LDP -8(RSP), (R29, R30)
+  quantized_equality.go:84  0x10028ff58     910483ff        ADD $288, RSP, RSP
+  quantized_equality.go:84  0x10028ff5c     d65f03c0        RET
+  eq.go:54          0x10028ff60     97f7df44        CALL runtime.panicBounds(SB)
+  eq.go:43          0x10028ff64     f94067e4        MOVD 200(RSP), R4
+  eq.go:43          0x10028ff68     91000480        ADD $1, R4, R0
+  eq.go:44          0x10028ff6c     f940e7e2        MOVD 456(RSP), R2
+  eq.go:43          0x10028ff70     f9406be3        MOVD 208(RSP), R3
+  eq.go:43          0x10028ff74     eb03001f        CMP R3, R0
+  eq.go:43          0x10028ff78     5400028a        BGE 20(PC)
+  eq.go:44          0x10028ff7c     f1000c1f        CMP $3, R0
+  eq.go:44          0x10028ff80     540002c2        BCS 22(PC)
+  eq.go:43          0x10028ff84     f90067e0        MOVD R0, 200(RSP)
+  eq.go:44          0x10028ff88     9101c042        ADD $112, R2, R2
+  eq.go:44          0x10028ff8c     8b001440        ADD R0<<5, R2, R0
+  eq.go:44          0x10028ff90     910363e1        ADD $216, RSP, R1
+  eq.go:44          0x10028ff94     97f5fdab        CALL type:.eq.SS(SB)
+  eq.go:44          0x10028ff98     3607fe60        TBZ $0, R0, -13(PC)
+  eq.go:45          0x10028ff9c     f940e7e2        MOVD 456(RSP), R2
+  eq.go:45          0x10028ffa0     a9459043        LDP 88(R2), (R3, R4)
+  eq.go:45          0x10028ffa4     f94067e5        MOVD 200(RSP), R5
+  eq.go:45          0x10028ffa8     eb0400bf        CMP R4, R5
+  eq.go:45          0x10028ffac     54000142        BCS 10(PC)
+  eq.go:45          0x10028ffb0     d37ceca4        LSL $4, R5, R4
+  eq.go:45          0x10028ffb4     8b040484        ADD R4<<1, R4, R4
+  eq.go:45          0x10028ffb8     8b030084        ADD R3, R4, R4
+  quantized_equality.go:84  0x10028ffbc     aa0203e3        MOVD R2, R3
+  quantized_equality.go:82  0x10028ffc0     aa0403e2        MOVD R4, R2
+  quantized_equality.go:82  0x10028ffc4     17ffffd6        JMP -42(PC)
+  quantized_equality.go:84  0x10028ffc8     aa0203e3        MOVD R2, R3
+  quantized_equality.go:82  0x10028ffcc     aa1f03e2        MOVD ZR, R2
+  quantized_equality.go:82  0x10028ffd0     17ffffd3        JMP -45(PC)
+  eq.go:45          0x10028ffd4     97f7df27        CALL runtime.panicBounds(SB)
+  eq.go:44          0x10028ffd8     97f7df26        CALL runtime.panicBounds(SB)
+  eq.go:44          0x10028ffdc     d503201f        NOOP
+  quantized_equality.go:74  0x10028ffe0     a90a87e0        STP (R0, R1), 168(RSP)
+  quantized_equality.go:74  0x10028ffe4     aa1e03e3        MOVD R30, R3
+  quantized_equality.go:74  0x10028ffe8     97f7d6de        CALL runtime.morestack_noctxt.abi0(SB)
+  quantized_equality.go:74  0x10028ffec     a94a87e0        LDP 168(RSP), (R0, R1)
+  quantized_equality.go:74  0x10028fff0     17ffff70        JMP github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).lookupPlanningBitmap(SB)
+  quantized_equality.go:74  0x10028fff4     00000000        ?
+  quantized_equality.go:74  0x10028fff8     00000000        ?
+  quantized_equality.go:74  0x10028fffc     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).isEmptyKey(SB) /private/tmp/ruleix-miss-localization-20261207/last-parent/baseline-src/local_empty_keys.go
+  local_empty_keys.go:13    0x100291480     f9400b90        MOVD 16(R28), R16
+  local_empty_keys.go:13    0x100291484     d10283f1        SUB $160, RSP, R17
+  local_empty_keys.go:13    0x100291488     eb10023f        CMP R16, R17
+  local_empty_keys.go:13    0x10029148c     54000da9        BLS 109(PC)
+  local_empty_keys.go:13    0x100291490     d10483f4        SUB $288, RSP, R20
+  local_empty_keys.go:13    0x100291494     a93ffa9d        STP (R29, R30), -8(R20)
+  local_empty_keys.go:13    0x100291498     9100029f        MOVD R20, RSP
+  local_empty_keys.go:13    0x10029149c     d10023fd        SUB $8, RSP, R29
+  local_empty_keys.go:15    0x1002914a0     f900e7e0        MOVD R0, 456(RSP)
+  local_empty_keys.go:15    0x1002914a4     f900ebe1        MOVD R1, 464(RSP)
+  local_empty_keys.go:14    0x1002914a8     9103e3e1        ADD $248, RSP, R1
+  local_empty_keys.go:14    0x1002914ac     a9007c3f        STP (ZR, ZR), (R1)
+  local_empty_keys.go:14    0x1002914b0     a9017c3f        STP (ZR, ZR), 16(R1)
+  local_empty_keys.go:14    0x1002914b4     f940041a        MOVD 8(R0), R26
+  local_empty_keys.go:14    0x1002914b8     f9400340        MOVD (R26), R0
+  local_empty_keys.go:14    0x1002914bc     910023e1        ADD $8, RSP, R1
+  local_empty_keys.go:14    0x1002914c0     9104a3e2        ADD $296, RSP, R2
+  local_empty_keys.go:14    0x1002914c4     ad404450        FLDPQ (R2), (F16, F17)
+  local_empty_keys.go:14    0x1002914c8     ad004430        FSTPQ (F16, F17), (R1)
+  local_empty_keys.go:14    0x1002914cc     ad414450        FLDPQ 32(R2), (F16, F17)
+  local_empty_keys.go:14    0x1002914d0     ad014430        FSTPQ (F16, F17), 32(R1)
+  local_empty_keys.go:14    0x1002914d4     ad424450        FLDPQ 64(R2), (F16, F17)
+  local_empty_keys.go:14    0x1002914d8     ad024430        FSTPQ (F16, F17), 64(R1)
+  local_empty_keys.go:14    0x1002914dc     ad434450        FLDPQ 96(R2), (F16, F17)
+  local_empty_keys.go:14    0x1002914e0     ad034430        FSTPQ (F16, F17), 96(R1)
+  local_empty_keys.go:14    0x1002914e4     ad444450        FLDPQ 128(R2), (F16, F17)
+  local_empty_keys.go:14    0x1002914e8     ad044430        FSTPQ (F16, F17), 128(R1)
+  local_empty_keys.go:14    0x1002914ec     d63f0000        CALL (R0)
+  local_empty_keys.go:14    0x1002914f0     9102a3fb        ADD $168, RSP, R27
+  local_empty_keys.go:14    0x1002914f4     ad400760        FLDPQ (R27), (F0, F1)
+  local_empty_keys.go:14    0x1002914f8     9103e3fb        ADD $248, RSP, R27
+  local_empty_keys.go:14    0x1002914fc     ad000760        FSTPQ (F0, F1), (R27)
+  local_empty_keys.go:15    0x100291500     37000060        TBNZ $0, R0, 3(PC)
+  local_empty_keys.go:15    0x100291504     b24003e0        ORR $1, ZR, R0
+  local_empty_keys.go:15    0x100291508     1400002e        JMP 46(PC)
+  eq.go:282         0x10029150c     f940e7e1        MOVD 456(RSP), R1
+  eq.go:282         0x100291510     f940183a        MOVD 48(R1), R26
+  eq.go:282         0x100291514     9103e3fb        ADD $248, RSP, R27
+  eq.go:282         0x100291518     ad400760        FLDPQ (R27), (F0, F1)
+  eq.go:282         0x10029151c     f9400342        MOVD (R26), R2
+  eq.go:282         0x100291520     b9402820        MOVWU 40(R1), R0
+  eq.go:282         0x100291524     910023fb        ADD $8, RSP, R27
+  eq.go:282         0x100291528     ad000760        FSTPQ (F0, F1), (R27)
+  eq.go:282         0x10029152c     d63f0040        CALL (R2)
+  eq.go:282         0x100291530     9100a3fb        ADD $40, RSP, R27
+  eq.go:282         0x100291534     ad400760        FLDPQ (R27), (F0, F1)
+  eq.go:282         0x100291538     9103e3fb        ADD $248, RSP, R27
+  eq.go:282         0x10029153c     ad000760        FSTPQ (F0, F1), (R27)
+  local_empty_keys.go:15    0x100291540     f940ebe1        MOVD 464(RSP), R1
+  local_empty_keys.go:15    0x100291544     f940cc21        MOVD 408(R1), R1
+  local_empty_keys.go:15    0x100291548     9103e3fb        ADD $248, RSP, R27
+  local_empty_keys.go:15    0x10029154c     ad400760        FLDPQ (R27), (F0, F1)
+  local_empty_keys.go:15    0x100291550     910363fb        ADD $216, RSP, R27
+  local_empty_keys.go:15    0x100291554     ad000760        FSTPQ (F0, F1), (R27)
+  eq.go:42          0x100291558     f940e7e2        MOVD 456(RSP), R2
+  eq.go:42          0x10029155c     f9402843        MOVD 80(R2), R3
+  eq.go:42          0x100291560     b50000a3        CBNZ R3, 5(PC)
+  eq.go:43          0x100291564     39434043        MOVBU 208(R2), R3
+  eq.go:43          0x100291568     f9006be3        MOVD R3, 208(RSP)
+  eq.go:43          0x10029156c     aa1f03e0        MOVD ZR, R0
+  eq.go:43          0x100291570     1400001c        JMP 28(PC)
+  eq.go:50          0x100291574     f9401420        MOVD 40(R1), R0
+  eq.go:50          0x100291578     aa0303e1        MOVD R3, R1
+  eq.go:50          0x10029157c     910363e2        ADD $216, RSP, R2
+  eq.go:50          0x100291580     97f5d630        CALL runtime.mapaccess2(SB)
+  eq.go:51          0x100291584     36000161        TBZ $0, R1, 11(PC)
+  eq.go:50          0x100291588     b9400001        MOVWU (R0), R1
+  eq.go:54          0x10029158c     f940e7e2        MOVD 456(RSP), R2
+  eq.go:54          0x100291590     a9458c42        LDP 88(R2), (R2, R3)
+  eq.go:54          0x100291594     aa0103e4        MOVD R1, R4
+  eq.go:54          0x100291598     eb03009f        CMP R3, R4
+  eq.go:54          0x10029159c     54000182        BCS 12(PC)
+  eq.go:54          0x1002915a0     d37c7c21        UBFIZ $4, R1, $32, R1
+  eq.go:54          0x1002915a4     8b010421        ADD R1<<1, R1, R1
+  eq.go:54          0x1002915a8     8b020021        ADD R2, R1, R1
+  local_empty_keys.go:15    0x1002915ac     14000002        JMP 2(PC)
+  local_empty_keys.go:15    0x1002915b0     aa1f03e1        MOVD ZR, R1
+  local_empty_keys.go:15    0x1002915b4     f100003f        CMP $0, R1
+  local_empty_keys.go:15    0x1002915b8     9a9f07e1        CSET NE, R1
+  local_empty_keys.go:15    0x1002915bc     d2400020        EOR $1, R1, R0
+  local_empty_keys.go:15    0x1002915c0     a97ffbfd        LDP -8(RSP), (R29, R30)
+  local_empty_keys.go:15    0x1002915c4     910483ff        ADD $288, RSP, RSP
+  local_empty_keys.go:15    0x1002915c8     d65f03c0        RET
+  eq.go:54          0x1002915cc     97f7d9a9        CALL runtime.panicBounds(SB)
+  eq.go:43          0x1002915d0     f94067e4        MOVD 200(RSP), R4
+  eq.go:43          0x1002915d4     91000480        ADD $1, R4, R0
+  eq.go:44          0x1002915d8     f940e7e2        MOVD 456(RSP), R2
+  eq.go:43          0x1002915dc     f9406be3        MOVD 208(RSP), R3
+  eq.go:43          0x1002915e0     eb03001f        CMP R3, R0
+  eq.go:43          0x1002915e4     5400024a        BGE 18(PC)
+  eq.go:44          0x1002915e8     f1000c1f        CMP $3, R0
+  eq.go:44          0x1002915ec     54000262        BCS 19(PC)
+  eq.go:43          0x1002915f0     f90067e0        MOVD R0, 200(RSP)
+  eq.go:44          0x1002915f4     9101c042        ADD $112, R2, R2
+  eq.go:44          0x1002915f8     8b001440        ADD R0<<5, R2, R0
+  eq.go:44          0x1002915fc     910363e1        ADD $216, RSP, R1
+  eq.go:44          0x100291600     97f5f810        CALL type:.eq.SS(SB)
+  eq.go:44          0x100291604     3607fe60        TBZ $0, R0, -13(PC)
+  eq.go:45          0x100291608     f940e7e1        MOVD 456(RSP), R1
+  eq.go:45          0x10029160c     a9458821        LDP 88(R1), (R1, R2)
+  eq.go:45          0x100291610     f94067e3        MOVD 200(RSP), R3
+  eq.go:45          0x100291614     eb02007f        CMP R2, R3
+  eq.go:45          0x100291618     540000e2        BCS 7(PC)
+  eq.go:45          0x10029161c     d37cec62        LSL $4, R3, R2
+  eq.go:45          0x100291620     8b020442        ADD R2<<1, R2, R2
+  eq.go:45          0x100291624     8b010041        ADD R1, R2, R1
+  local_empty_keys.go:15    0x100291628     17ffffe3        JMP -29(PC)
+  local_empty_keys.go:15    0x10029162c     aa1f03e1        MOVD ZR, R1
+  local_empty_keys.go:15    0x100291630     17ffffe1        JMP -31(PC)
+  eq.go:45          0x100291634     97f7d98f        CALL runtime.panicBounds(SB)
+  eq.go:44          0x100291638     97f7d98e        CALL runtime.panicBounds(SB)
+  eq.go:44          0x10029163c     d503201f        NOOP
+  local_empty_keys.go:13    0x100291640     a90a87e0        STP (R0, R1), 168(RSP)
+  local_empty_keys.go:13    0x100291644     aa1e03e3        MOVD R30, R3
+  local_empty_keys.go:13    0x100291648     97f7d146        CALL runtime.morestack_noctxt.abi0(SB)
+  local_empty_keys.go:13    0x10029164c     a94a87e0        LDP 168(RSP), (R0, R1)
+  local_empty_keys.go:13    0x100291650     17ffff8c        JMP github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).isEmptyKey(SB)
+  local_empty_keys.go:13    0x100291654     00000000        ?
+  local_empty_keys.go:13    0x100291658     00000000        ?
+  local_empty_keys.go:13    0x10029165c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).estimateCardinality(SB) /private/tmp/ruleix-miss-localization-20261207/last-parent/baseline-src/eq.go
+  eq.go:311     0x100293b80     f9400b90        MOVD 16(R28), R16
+  eq.go:311     0x100293b84     d102c3f1        SUB $176, RSP, R17
+  eq.go:311     0x100293b88     eb10023f        CMP R16, R17
+  eq.go:311     0x100293b8c     54000ec9        BLS 118(PC)
+  eq.go:311     0x100293b90     d104c3f4        SUB $304, RSP, R20
+  eq.go:311     0x100293b94     a93ffa9d        STP (R29, R30), -8(R20)
+  eq.go:311     0x100293b98     9100029f        MOVD R20, RSP
+  eq.go:311     0x100293b9c     d10023fd        SUB $8, RSP, R29
+  eq.go:313     0x100293ba0     f900efe0        MOVD R0, 472(RSP)
+  eq.go:313     0x100293ba4     f900f3e1        MOVD R1, 480(RSP)
+  eq.go:312     0x100293ba8     f9400802        MOVD 16(R0), R2
+  eq.go:312     0x100293bac     b9400401        MOVWU 4(R0), R1
+  eq.go:312     0x100293bb0     aa0203e0        MOVD R2, R0
+  eq.go:312     0x100293bb4     97fc3723        CALL github.com/typomaker/ruleix.immutableBitmapCardinality(SB)
+  eq.go:312     0x100293bb8     f9006be0        MOVD R0, 208(RSP)
+  eq.go:313     0x100293bbc     910423e2        ADD $264, RSP, R2
+  eq.go:313     0x100293bc0     a9007c5f        STP (ZR, ZR), (R2)
+  eq.go:313     0x100293bc4     a9017c5f        STP (ZR, ZR), 16(R2)
+  eq.go:313     0x100293bc8     f940efe2        MOVD 472(RSP), R2
+  eq.go:313     0x100293bcc     f940045a        MOVD 8(R2), R26
+  eq.go:313     0x100293bd0     f9400342        MOVD (R26), R2
+  eq.go:313     0x100293bd4     910023e3        ADD $8, RSP, R3
+  eq.go:313     0x100293bd8     9104e3e4        ADD $312, RSP, R4
+  eq.go:313     0x100293bdc     ad404490        FLDPQ (R4), (F16, F17)
+  eq.go:313     0x100293be0     ad004470        FSTPQ (F16, F17), (R3)
+  eq.go:313     0x100293be4     ad414490        FLDPQ 32(R4), (F16, F17)
+  eq.go:313     0x100293be8     ad014470        FSTPQ (F16, F17), 32(R3)
+  eq.go:313     0x100293bec     ad424490        FLDPQ 64(R4), (F16, F17)
+  eq.go:313     0x100293bf0     ad024470        FSTPQ (F16, F17), 64(R3)
+  eq.go:313     0x100293bf4     ad434490        FLDPQ 96(R4), (F16, F17)
+  eq.go:313     0x100293bf8     ad034470        FSTPQ (F16, F17), 96(R3)
+  eq.go:313     0x100293bfc     ad444490        FLDPQ 128(R4), (F16, F17)
+  eq.go:313     0x100293c00     ad044470        FSTPQ (F16, F17), 128(R3)
+  eq.go:313     0x100293c04     d63f0040        CALL (R2)
+  eq.go:313     0x100293c08     9102a3fb        ADD $168, RSP, R27
+  eq.go:313     0x100293c0c     ad400760        FLDPQ (R27), (F0, F1)
+  eq.go:313     0x100293c10     910423fb        ADD $264, RSP, R27
+  eq.go:313     0x100293c14     ad000760        FSTPQ (F0, F1), (R27)
+  eq.go:313     0x100293c18     37000060        TBNZ $0, R0, 3(PC)
+  eq.go:318     0x100293c1c     f9406be0        MOVD 208(RSP), R0
+  eq.go:313     0x100293c20     14000031        JMP 49(PC)
+  eq.go:282     0x100293c24     f940efe1        MOVD 472(RSP), R1
+  eq.go:282     0x100293c28     f940183a        MOVD 48(R1), R26
+  eq.go:282     0x100293c2c     910423fb        ADD $264, RSP, R27
+  eq.go:282     0x100293c30     ad400760        FLDPQ (R27), (F0, F1)
+  eq.go:282     0x100293c34     f9400342        MOVD (R26), R2
+  eq.go:282     0x100293c38     b9402820        MOVWU 40(R1), R0
+  eq.go:282     0x100293c3c     910023fb        ADD $8, RSP, R27
+  eq.go:282     0x100293c40     ad000760        FSTPQ (F0, F1), (R27)
+  eq.go:282     0x100293c44     d63f0040        CALL (R2)
+  eq.go:282     0x100293c48     9100a3fb        ADD $40, RSP, R27
+  eq.go:282     0x100293c4c     ad400760        FLDPQ (R27), (F0, F1)
+  eq.go:282     0x100293c50     910423fb        ADD $264, RSP, R27
+  eq.go:282     0x100293c54     ad000760        FSTPQ (F0, F1), (R27)
+  eq.go:314     0x100293c58     f940f3e1        MOVD 480(RSP), R1
+  eq.go:314     0x100293c5c     f9402c21        MOVD 88(R1), R1
+  eq.go:314     0x100293c60     910423fb        ADD $264, RSP, R27
+  eq.go:314     0x100293c64     ad400760        FLDPQ (R27), (F0, F1)
+  eq.go:314     0x100293c68     9103a3fb        ADD $232, RSP, R27
+  eq.go:314     0x100293c6c     ad000760        FSTPQ (F0, F1), (R27)
+  eq.go:42      0x100293c70     f940efe2        MOVD 472(RSP), R2
+  eq.go:42      0x100293c74     f9402843        MOVD 80(R2), R3
+  eq.go:42      0x100293c78     b50000a3        CBNZ R3, 5(PC)
+  eq.go:43      0x100293c7c     39434043        MOVBU 208(R2), R3
+  eq.go:43      0x100293c80     f90073e3        MOVD R3, 224(RSP)
+  eq.go:43      0x100293c84     aa1f03e0        MOVD ZR, R0
+  eq.go:43      0x100293c88     1400001f        JMP 31(PC)
+  eq.go:50      0x100293c8c     f9401420        MOVD 40(R1), R0
+  eq.go:50      0x100293c90     aa0303e1        MOVD R3, R1
+  eq.go:50      0x100293c94     9103a3e2        ADD $232, RSP, R2
+  eq.go:50      0x100293c98     97f5cc6a        CALL runtime.mapaccess2(SB)
+  eq.go:51      0x100293c9c     36000161        TBZ $0, R1, 11(PC)
+  eq.go:50      0x100293ca0     b9400001        MOVWU (R0), R1
+  eq.go:54      0x100293ca4     f940efe2        MOVD 472(RSP), R2
+  eq.go:54      0x100293ca8     a9458c42        LDP 88(R2), (R2, R3)
+  eq.go:54      0x100293cac     aa0103e4        MOVD R1, R4
+  eq.go:54      0x100293cb0     eb03009f        CMP R3, R4
+  eq.go:54      0x100293cb4     540001e2        BCS 15(PC)
+  eq.go:54      0x100293cb8     d37c7c21        UBFIZ $4, R1, $32, R1
+  eq.go:54      0x100293cbc     8b010421        ADD R1<<1, R1, R1
+  eq.go:54      0x100293cc0     8b020020        ADD R2, R1, R0
+  eq.go:314     0x100293cc4     14000002        JMP 2(PC)
+  eq.go:314     0x100293cc8     aa1f03e0        MOVD ZR, R0
+  eq.go:314     0x100293ccc     b5000060        CBNZ R0, 3(PC)
+  eq.go:314     0x100293cd0     f9406be0        MOVD 208(RSP), R0
+  eq.go:314     0x100293cd4     14000004        JMP 4(PC)
+  eq.go:315     0x100293cd8     97fc2ed6        CALL github.com/typomaker/ruleix.(*equalitySet).cardinality(SB)
+  eq.go:315     0x100293cdc     f9406be1        MOVD 208(RSP), R1
+  eq.go:315     0x100293ce0     8b000020        ADD R0, R1, R0
+  eq.go:318     0x100293ce4     a97ffbfd        LDP -8(RSP), (R29, R30)
+  eq.go:318     0x100293ce8     9104c3ff        ADD $304, RSP, RSP
+  eq.go:318     0x100293cec     d65f03c0        RET
+  eq.go:54      0x100293cf0     97f7cfe0        CALL runtime.panicBounds(SB)
+  eq.go:43      0x100293cf4     f9406fe4        MOVD 216(RSP), R4
+  eq.go:43      0x100293cf8     91000480        ADD $1, R4, R0
+  eq.go:44      0x100293cfc     f940efe2        MOVD 472(RSP), R2
+  eq.go:43      0x100293d00     f94073e3        MOVD 224(RSP), R3
+  eq.go:43      0x100293d04     eb03001f        CMP R3, R0
+  eq.go:43      0x100293d08     5400024a        BGE 18(PC)
+  eq.go:44      0x100293d0c     f1000c1f        CMP $3, R0
+  eq.go:44      0x100293d10     54000262        BCS 19(PC)
+  eq.go:43      0x100293d14     f9006fe0        MOVD R0, 216(RSP)
+  eq.go:44      0x100293d18     9101c042        ADD $112, R2, R2
+  eq.go:44      0x100293d1c     8b001440        ADD R0<<5, R2, R0
+  eq.go:44      0x100293d20     9103a3e1        ADD $232, RSP, R1
+  eq.go:44      0x100293d24     97f5ee47        CALL type:.eq.SS(SB)
+  eq.go:44      0x100293d28     3607fe60        TBZ $0, R0, -13(PC)
+  eq.go:45      0x100293d2c     f940efe1        MOVD 472(RSP), R1
+  eq.go:45      0x100293d30     a9458821        LDP 88(R1), (R1, R2)
+  eq.go:45      0x100293d34     f9406fe3        MOVD 216(RSP), R3
+  eq.go:45      0x100293d38     eb02007f        CMP R2, R3
+  eq.go:45      0x100293d3c     540000e2        BCS 7(PC)
+  eq.go:45      0x100293d40     d37cec62        LSL $4, R3, R2
+  eq.go:45      0x100293d44     8b020442        ADD R2<<1, R2, R2
+  eq.go:45      0x100293d48     8b010040        ADD R1, R2, R0
+  eq.go:314     0x100293d4c     17ffffe0        JMP -32(PC)
+  eq.go:314     0x100293d50     aa1f03e0        MOVD ZR, R0
+  eq.go:314     0x100293d54     17ffffde        JMP -34(PC)
+  eq.go:45      0x100293d58     97f7cfc6        CALL runtime.panicBounds(SB)
+  eq.go:44      0x100293d5c     97f7cfc5        CALL runtime.panicBounds(SB)
+  eq.go:44      0x100293d60     d503201f        NOOP
+  eq.go:311     0x100293d64     a90a87e0        STP (R0, R1), 168(RSP)
+  eq.go:311     0x100293d68     aa1e03e3        MOVD R30, R3
+  eq.go:311     0x100293d6c     97f7c77d        CALL runtime.morestack_noctxt.abi0(SB)
+  eq.go:311     0x100293d70     a94a87e0        LDP 168(RSP), (R0, R1)
+  eq.go:311     0x100293d74     17ffff83        JMP github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).estimateCardinality(SB)
+  eq.go:311     0x100293d78     00000000        ?
+  eq.go:311     0x100293d7c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,[2]string]).lookupPlanningBitmap(SB) /private/tmp/ruleix-miss-localization-20261207/last-parent/baseline-src/quantized_equality.go
+  quantized_equality.go:74  0x100295420     f9400b90        MOVD 16(R28), R16
+  quantized_equality.go:74  0x100295424     d10103f1        SUB $64, RSP, R17
+  quantized_equality.go:74  0x100295428     eb10023f        CMP R16, R17
+  quantized_equality.go:74  0x10029542c     540002c9        BLS 22(PC)
+  quantized_equality.go:74  0x100295430     f8140ffe        MOVD.W R30, -192(RSP)
+  quantized_equality.go:74  0x100295434     f81f83fd        MOVD R29, -8(RSP)
+  quantized_equality.go:74  0x100295438     d10023fd        SUB $8, RSP, R29
+  quantized_equality.go:74  0x10029543c     910023e2        ADD $8, RSP, R2
+  quantized_equality.go:74  0x100295440     910323e3        ADD $200, RSP, R3
+  quantized_equality.go:74  0x100295444     ad404470        FLDPQ (R3), (F16, F17)
+  quantized_equality.go:74  0x100295448     ad004450        FSTPQ (F16, F17), (R2)
+  quantized_equality.go:74  0x10029544c     ad414470        FLDPQ 32(R3), (F16, F17)
+  quantized_equality.go:74  0x100295450     ad014450        FSTPQ (F16, F17), 32(R2)
+  quantized_equality.go:74  0x100295454     ad424470        FLDPQ 64(R3), (F16, F17)
+  quantized_equality.go:74  0x100295458     ad024450        FSTPQ (F16, F17), 64(R2)
+  quantized_equality.go:74  0x10029545c     ad434470        FLDPQ 96(R3), (F16, F17)
+  quantized_equality.go:74  0x100295460     ad034450        FSTPQ (F16, F17), 96(R2)
+  quantized_equality.go:74  0x100295464     ad444470        FLDPQ 128(R3), (F16, F17)
+  quantized_equality.go:74  0x100295468     ad044450        FSTPQ (F16, F17), 128(R2)
+  quantized_equality.go:74  0x10029546c     90001cc1        ADRP 3768320(PC), R1
+  quantized_equality.go:74  0x100295470     91360021        ADD $3456, R1, R1
+  quantized_equality.go:74  0x100295474     97ffea4f        CALL github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).lookupPlanningBitmap(SB)
+  quantized_equality.go:74  0x100295478     f85f83fd        MOVD -8(RSP), R29
+  quantized_equality.go:74  0x10029547c     f84c07fe        MOVD.P 192(RSP), R30
+  quantized_equality.go:74  0x100295480     d65f03c0        RET
+  quantized_equality.go:74  0x100295484     f90057e0        MOVD R0, 168(RSP)
+  quantized_equality.go:74  0x100295488     aa1e03e3        MOVD R30, R3
+  quantized_equality.go:74  0x10029548c     97f7c1b5        CALL runtime.morestack_noctxt.abi0(SB)
+  quantized_equality.go:74  0x100295490     f94057e0        MOVD 168(RSP), R0
+  quantized_equality.go:74  0x100295494     17ffffe3        JMP github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,[2]string]).lookupPlanningBitmap(SB)
+  quantized_equality.go:74  0x100295498     00000000        ?
+  quantized_equality.go:74  0x10029549c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,[2]string]).isEmptyKey(SB) /private/tmp/ruleix-miss-localization-20261207/last-parent/baseline-src/local_empty_keys.go
+  local_empty_keys.go:13    0x100295710     f9400b90        MOVD 16(R28), R16
+  local_empty_keys.go:13    0x100295714     d10103f1        SUB $64, RSP, R17
+  local_empty_keys.go:13    0x100295718     eb10023f        CMP R16, R17
+  local_empty_keys.go:13    0x10029571c     540002c9        BLS 22(PC)
+  local_empty_keys.go:13    0x100295720     f8140ffe        MOVD.W R30, -192(RSP)
+  local_empty_keys.go:13    0x100295724     f81f83fd        MOVD R29, -8(RSP)
+  local_empty_keys.go:13    0x100295728     d10023fd        SUB $8, RSP, R29
+  local_empty_keys.go:13    0x10029572c     910023e2        ADD $8, RSP, R2
+  local_empty_keys.go:13    0x100295730     910323e3        ADD $200, RSP, R3
+  local_empty_keys.go:13    0x100295734     ad404470        FLDPQ (R3), (F16, F17)
+  local_empty_keys.go:13    0x100295738     ad004450        FSTPQ (F16, F17), (R2)
+  local_empty_keys.go:13    0x10029573c     ad414470        FLDPQ 32(R3), (F16, F17)
+  local_empty_keys.go:13    0x100295740     ad014450        FSTPQ (F16, F17), 32(R2)
+  local_empty_keys.go:13    0x100295744     ad424470        FLDPQ 64(R3), (F16, F17)
+  local_empty_keys.go:13    0x100295748     ad024450        FSTPQ (F16, F17), 64(R2)
+  local_empty_keys.go:13    0x10029574c     ad434470        FLDPQ 96(R3), (F16, F17)
+  local_empty_keys.go:13    0x100295750     ad034450        FSTPQ (F16, F17), 96(R2)
+  local_empty_keys.go:13    0x100295754     ad444470        FLDPQ 128(R3), (F16, F17)
+  local_empty_keys.go:13    0x100295758     ad044450        FSTPQ (F16, F17), 128(R2)
+  local_empty_keys.go:13    0x10029575c     90001cc1        ADRP 3768320(PC), R1
+  local_empty_keys.go:13    0x100295760     91360021        ADD $3456, R1, R1
+  local_empty_keys.go:13    0x100295764     97ffef47        CALL github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).isEmptyKey(SB)
+  local_empty_keys.go:13    0x100295768     f85f83fd        MOVD -8(RSP), R29
+  local_empty_keys.go:13    0x10029576c     f84c07fe        MOVD.P 192(RSP), R30
+  local_empty_keys.go:13    0x100295770     d65f03c0        RET
+  local_empty_keys.go:13    0x100295774     f90057e0        MOVD R0, 168(RSP)
+  local_empty_keys.go:13    0x100295778     aa1e03e3        MOVD R30, R3
+  local_empty_keys.go:13    0x10029577c     97f7c0f9        CALL runtime.morestack_noctxt.abi0(SB)
+  local_empty_keys.go:13    0x100295780     f94057e0        MOVD 168(RSP), R0
+  local_empty_keys.go:13    0x100295784     17ffffe3        JMP github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,[2]string]).isEmptyKey(SB)
+  local_empty_keys.go:13    0x100295788     00000000        ?
+  local_empty_keys.go:13    0x10029578c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,[2]string]).estimateCardinality(SB) /private/tmp/ruleix-miss-localization-20261207/last-parent/baseline-src/eq.go
+  eq.go:311     0x100296770     f9400b90        MOVD 16(R28), R16
+  eq.go:311     0x100296774     d10103f1        SUB $64, RSP, R17
+  eq.go:311     0x100296778     eb10023f        CMP R16, R17
+  eq.go:311     0x10029677c     540002c9        BLS 22(PC)
+  eq.go:311     0x100296780     f8140ffe        MOVD.W R30, -192(RSP)
+  eq.go:311     0x100296784     f81f83fd        MOVD R29, -8(RSP)
+  eq.go:311     0x100296788     d10023fd        SUB $8, RSP, R29
+  eq.go:311     0x10029678c     910023e2        ADD $8, RSP, R2
+  eq.go:311     0x100296790     910323e3        ADD $200, RSP, R3
+  eq.go:311     0x100296794     ad404470        FLDPQ (R3), (F16, F17)
+  eq.go:311     0x100296798     ad004450        FSTPQ (F16, F17), (R2)
+  eq.go:311     0x10029679c     ad414470        FLDPQ 32(R3), (F16, F17)
+  eq.go:311     0x1002967a0     ad014450        FSTPQ (F16, F17), 32(R2)
+  eq.go:311     0x1002967a4     ad424470        FLDPQ 64(R3), (F16, F17)
+  eq.go:311     0x1002967a8     ad024450        FSTPQ (F16, F17), 64(R2)
+  eq.go:311     0x1002967ac     ad434470        FLDPQ 96(R3), (F16, F17)
+  eq.go:311     0x1002967b0     ad034450        FSTPQ (F16, F17), 96(R2)
+  eq.go:311     0x1002967b4     ad444470        FLDPQ 128(R3), (F16, F17)
+  eq.go:311     0x1002967b8     ad044450        FSTPQ (F16, F17), 128(R2)
+  eq.go:311     0x1002967bc     f0001ca1        ADRP 3764224(PC), R1
+  eq.go:311     0x1002967c0     91360021        ADD $3456, R1, R1
+  eq.go:311     0x1002967c4     97fff4ef        CALL github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.[2]string]).estimateCardinality(SB)
+  eq.go:311     0x1002967c8     f85f83fd        MOVD -8(RSP), R29
+  eq.go:311     0x1002967cc     f84c07fe        MOVD.P 192(RSP), R30
+  eq.go:311     0x1002967d0     d65f03c0        RET
+  eq.go:311     0x1002967d4     f90057e0        MOVD R0, 168(RSP)
+  eq.go:311     0x1002967d8     aa1e03e3        MOVD R30, R3
+  eq.go:311     0x1002967dc     97f7bce1        CALL runtime.morestack_noctxt.abi0(SB)
+  eq.go:311     0x1002967e0     f94057e0        MOVD 168(RSP), R0
+  eq.go:311     0x1002967e4     17ffffe3        JMP github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,[2]string]).estimateCardinality(SB)
+  eq.go:311     0x1002967e8     00000000        ?
+  eq.go:311     0x1002967ec     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,uint64]).lookupPlanningBitmap(SB) /private/tmp/ruleix-miss-localization-20261207/last-parent/baseline-src/quantized_equality.go
+  quantized_equality.go:74  0x100296d00     f9400b90        MOVD 16(R28), R16
+  quantized_equality.go:74  0x100296d04     d10103f1        SUB $64, RSP, R17
+  quantized_equality.go:74  0x100296d08     eb10023f        CMP R16, R17
+  quantized_equality.go:74  0x100296d0c     540002c9        BLS 22(PC)
+  quantized_equality.go:74  0x100296d10     f8140ffe        MOVD.W R30, -192(RSP)
+  quantized_equality.go:74  0x100296d14     f81f83fd        MOVD R29, -8(RSP)
+  quantized_equality.go:74  0x100296d18     d10023fd        SUB $8, RSP, R29
+  quantized_equality.go:74  0x100296d1c     910023e2        ADD $8, RSP, R2
+  quantized_equality.go:74  0x100296d20     910323e3        ADD $200, RSP, R3
+  quantized_equality.go:74  0x100296d24     ad404470        FLDPQ (R3), (F16, F17)
+  quantized_equality.go:74  0x100296d28     ad004450        FSTPQ (F16, F17), (R2)
+  quantized_equality.go:74  0x100296d2c     ad414470        FLDPQ 32(R3), (F16, F17)
+  quantized_equality.go:74  0x100296d30     ad014450        FSTPQ (F16, F17), 32(R2)
+  quantized_equality.go:74  0x100296d34     ad424470        FLDPQ 64(R3), (F16, F17)
+  quantized_equality.go:74  0x100296d38     ad024450        FSTPQ (F16, F17), 64(R2)
+  quantized_equality.go:74  0x100296d3c     ad434470        FLDPQ 96(R3), (F16, F17)
+  quantized_equality.go:74  0x100296d40     ad034450        FSTPQ (F16, F17), 96(R2)
+  quantized_equality.go:74  0x100296d44     ad444470        FLDPQ 128(R3), (F16, F17)
+  quantized_equality.go:74  0x100296d48     ad044450        FSTPQ (F16, F17), 128(R2)
+  quantized_equality.go:74  0x100296d4c     f0001ca1        ADRP 3764224(PC), R1
+  quantized_equality.go:74  0x100296d50     911c8021        ADD $1824, R1, R1
+  quantized_equality.go:74  0x100296d54     97ffcd4f        CALL github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.uint64]).lookupPlanningBitmap(SB)
+  quantized_equality.go:74  0x100296d58     f85f83fd        MOVD -8(RSP), R29
+  quantized_equality.go:74  0x100296d5c     f84c07fe        MOVD.P 192(RSP), R30
+  quantized_equality.go:74  0x100296d60     d65f03c0        RET
+  quantized_equality.go:74  0x100296d64     f90057e0        MOVD R0, 168(RSP)
+  quantized_equality.go:74  0x100296d68     aa1e03e3        MOVD R30, R3
+  quantized_equality.go:74  0x100296d6c     97f7bb7d        CALL runtime.morestack_noctxt.abi0(SB)
+  quantized_equality.go:74  0x100296d70     f94057e0        MOVD 168(RSP), R0
+  quantized_equality.go:74  0x100296d74     17ffffe3        JMP github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,uint64]).lookupPlanningBitmap(SB)
+  quantized_equality.go:74  0x100296d78     00000000        ?
+  quantized_equality.go:74  0x100296d7c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,uint64]).isEmptyKey(SB) /private/tmp/ruleix-miss-localization-20261207/last-parent/baseline-src/local_empty_keys.go
+  local_empty_keys.go:13    0x100296ff0     f9400b90        MOVD 16(R28), R16
+  local_empty_keys.go:13    0x100296ff4     d10103f1        SUB $64, RSP, R17
+  local_empty_keys.go:13    0x100296ff8     eb10023f        CMP R16, R17
+  local_empty_keys.go:13    0x100296ffc     540002c9        BLS 22(PC)
+  local_empty_keys.go:13    0x100297000     f8140ffe        MOVD.W R30, -192(RSP)
+  local_empty_keys.go:13    0x100297004     f81f83fd        MOVD R29, -8(RSP)
+  local_empty_keys.go:13    0x100297008     d10023fd        SUB $8, RSP, R29
+  local_empty_keys.go:13    0x10029700c     910023e2        ADD $8, RSP, R2
+  local_empty_keys.go:13    0x100297010     910323e3        ADD $200, RSP, R3
+  local_empty_keys.go:13    0x100297014     ad404470        FLDPQ (R3), (F16, F17)
+  local_empty_keys.go:13    0x100297018     ad004450        FSTPQ (F16, F17), (R2)
+  local_empty_keys.go:13    0x10029701c     ad414470        FLDPQ 32(R3), (F16, F17)
+  local_empty_keys.go:13    0x100297020     ad014450        FSTPQ (F16, F17), 32(R2)
+  local_empty_keys.go:13    0x100297024     ad424470        FLDPQ 64(R3), (F16, F17)
+  local_empty_keys.go:13    0x100297028     ad024450        FSTPQ (F16, F17), 64(R2)
+  local_empty_keys.go:13    0x10029702c     ad434470        FLDPQ 96(R3), (F16, F17)
+  local_empty_keys.go:13    0x100297030     ad034450        FSTPQ (F16, F17), 96(R2)
+  local_empty_keys.go:13    0x100297034     ad444470        FLDPQ 128(R3), (F16, F17)
+  local_empty_keys.go:13    0x100297038     ad044450        FSTPQ (F16, F17), 128(R2)
+  local_empty_keys.go:13    0x10029703c     d0001ca1        ADRP 3760128(PC), R1
+  local_empty_keys.go:13    0x100297040     911c8021        ADD $1824, R1, R1
+  local_empty_keys.go:13    0x100297044     97ffd1e3        CALL github.com/typomaker/ruleix.(*eqRule[go.shape.struct { github.com/typomaker/ruleix_test.productionDumpOffer; CustomerUUID github.com/google/uuid.UUID "json:\"customer_uuid\""; Activity github.com/typomaker/ruleix_test.productionDumpRange "json:\"activity\""; SlotTime github.com/typomaker/ruleix_test.productionDumpRange "json:\"slot_time\"" },go.shape.[2]string,go.shape.uint64]).isEmptyKey(SB)
+  local_empty_keys.go:13    0x100297048     f85f83fd        MOVD -8(RSP), R29
+  local_empty_keys.go:13    0x10029704c     f84c07fe        MOVD.P 192(RSP), R30
+  local_empty_keys.go:13    0x100297050     d65f03c0        RET
+  local_empty_keys.go:13    0x100297054     f90057e0        MOVD R0, 168(RSP)
+  local_empty_keys.go:13    0x100297058     aa1e03e3        MOVD R30, R3
+  local_empty_keys.go:13    0x10029705c     97f7bac1        CALL runtime.morestack_noctxt.abi0(SB)
+  local_empty_keys.go:13    0x100297060     f94057e0        MOVD 168(RSP), R0
+  local_empty_keys.go:13    0x100297064     17ffffe3        JMP github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,uint64]).isEmptyKey(SB)
+  local_empty_keys.go:13    0x100297068     00000000        ?
+  local_empty_keys.go:13    0x10029706c     00000000        ?
+
+TEXT github.com/typomaker/ruleix.(*eqRule[github.com/typomaker/ruleix_test.productionDumpConstraint,[2]string,uint64]).estimateCardinality(SB) /private/tmp/ruleix-miss-localization-20261207/last-parent/baseline-src/eq.go
+  eq.go:311     0x100298050     f9400b90        MOVD 16(R28), R16
+  eq.go:311     0x100298054     d10103f1        SUB $64, RSP, R17
+  eq.go:311     0x100298058     eb10023f        CMP R16, R17
+  eq.go:311     0x10029805c     540002c9        BLS 22(PC)
+  eq.go:311     0x100298060     f8140ffe        MOVD.W R30, -192(RSP)

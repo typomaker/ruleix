@@ -329,6 +329,13 @@ counterexamples efficiently.
 
 ## Final acceptance and cumulative comparison
 
+Later [early-miss localization](production-miss-localization.md) reproduces a
+zero/1 slowdown of 1.81–2.66% across the final commit and its immediate parent.
+The original acceptance matrix did not establish this short-miss boundary.
+The adaptive range path is not reached by that query; exact cause and a safe
+correction remain unresolved. The earlier acceptance numbers below are kept as
+historical measurements, not a current guarantee of regression-free Search.
+
 Accepted B source: `rows-runfunc`, exactly matching its
 [prepared production identity](experiments/adaptive-between/rows-runfunc/pair/prepared.json)
 and [lossless source patch](experiments/adaptive-between/rows-runfunc/pair/source.patch.json).
