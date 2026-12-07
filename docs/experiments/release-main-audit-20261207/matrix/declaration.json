@@ -1,0 +1,9 @@
+{
+  "created_unix": 1796672193.090395,
+  "baseline": "a859f9d15e8ff98575d0e7ae4bb2c77fb46491c4",
+  "candidate": "f6e355f4427d22470cfe5f19795c2fda8767be2b",
+  "additional_cases": 54,
+  "selection": "Existing five workload patterns at5/15/100 plus13 production cohorts at16/32/64. Width1 pattern duplicates omitted because they equal previously measured mixed/zero prefixes.",
+  "method": "Six interleaved pairs, existing public timing helper, baseline/candidate common source/fixtures/data. New independent scalar/digest oracle covers all added cases. No implementation changes, no optimization loop.",
+  "image_policy": "Separate test images from first52-case report; production file hashes must match original comparison. Results are not pooled across different harness images."
+}

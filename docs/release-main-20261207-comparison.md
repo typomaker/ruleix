@@ -149,3 +149,119 @@ Zero RSS exit-race observations (19) are retained in the raw logs but are not li
 ## Evidence
 
 See [reproduction and raw data](experiments/release-main-20261207/README.md). Exact source/fixture/binary identities, all measurements, independent confirmation and sampling metadata are preserved. The private dump and executable binaries are excluded.
+
+## Additional degradation audit
+
+The follow-up extends coverage from 52 to 106 distinct cases. The additional
+54 use separate shared test images with identical production hashes to the
+original comparison; measurements from different images are not pooled.
+Five existing patterns (identical, rotate, unrelated, partial, alternating)
+are checked at widths 5/15/100. All thirteen production cohorts are also
+checked at widths 16/32/64. Each case has six interleaved samples per binary,
+150 ms calibration target and a 100,000-call cap. Input, source revisions,
+Go version and runtime settings are unchanged. Independent scalar and result
+digests pass on both revisions, including the added requests.
+
+The largest added mean slowdown is zero/32, 684.5 to 697.1 ns (+1.84%,
+exploratory rank p=0.00866). It has no separate confirmation and does not
+exceed the previously observed short-miss mean slowdowns. Seven of the
+54 added means are positive; the other 47 are lower. The largest added
+p99 increase is +3.39%; the largest added p99.9 increase is also +3.39%.
+No B/op or allocs/op increase occurs in any of the 106 measured cases.
+These observations do not establish equivalence for unmeasured workloads.
+
+### Independent repeats of large initial tails
+
+The initial summary emphasized mean regressions and did not adequately expose
+large tail outliers. All initial samples remain available. Five selected
+cases were independently repeated at 100,000 calls/case with six interleaved
+samples per binary. The earlier storezero/5 confirmation uses 500,000 calls.
+The table reports median process p99.9 values in nanoseconds. Selection and
+rank tests are exploratory, without multiplicity adjustment; lack of
+significance does not establish absence of regression.
+
+| Case | Initial p99.9 delta | Repeat release/main ns | Repeat delta | Repeat rank p |
+| --- | ---: | ---: | ---: | ---: |
+| Repeated/storezero/5 | +206.78% | 604.5/625 | +3.39% | 0.6883 |
+| Fresh/slotzero/100 | +37.21% | 2042/2292 | +12.24% | 0.1970 |
+| Fresh/storezero/100 | +79.19% | 2083/2208.5 | +6.02% | 0.2835 |
+| Fresh/zero/100 | +27.66% | 1896/2000 | +5.49% | 0.1580 |
+| Range/activity/Width15 | +70.15% | 4854.5/4416.5 | -9.02% | 0.0022 |
+| Range/slot/Width15 | +40.57% | 5583.5/5167 | -7.46% | 0.0022 |
+
+The +206.8% storezero/5 spike did not reproduce at that scale. The fresh
+slotzero/100 repeat still has +12.24% p99.9 (2042 to 2292 ns), with rank
+p=0.197; it is an unresolved tail risk, not proof of equality or a confirmed
+12% regression. Other short-miss repeats also retain unresolved positive
+p99.9 differences (zero/15 +7.56%, slotzero/5 +7.02%). No causal attribution
+to a specific optimization, timer, GC or operating-system scheduling is made.
+The independently repeated short-miss mean slowdowns of 2.35–3.05% remain
+reported above; the added coverage does not cancel them.
+
+### Full added matrix
+
+Values are nanoseconds per Search call, medians across six processes. All
+B/op and allocs/op are zero on both sides. Short finite prefixes reuse the
+fixed bank; these are synthetic request distributions over the real dump,
+not measured production traffic. The bank contains 64 deterministic buyer
+requests per cohort; wider live traffic and different data distributions
+remain outside this comparison. Previous build-memory results are unchanged.
+
+| Case | Calls/sample | Mean release/main ns | Mean delta | p99 release/main ns | p99.9 release/main ns |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Boundary/alternating/Width16 | 20000 | 3120.5/2908.5 | -6.79% | 5354/5166.5 | 5458/5270.5 |
+| Boundary/alternating/Width32 | 20000 | 4529.5/4214.5 | -6.95% | 8895.5/8229 | 9250/8479.5 |
+| Boundary/alternating/Width64 | 10000 | 7569/7167 | -5.31% | 14479/13020.5 | 14729.5/13167 |
+| Boundary/broad/Width16 | 20000 | 4214.5/3940 | -6.51% | 5792/5937.5 | 6083/6167 |
+| Boundary/broad/Width32 | 20000 | 6519.5/6084.5 | -6.67% | 9895.5/9083.5 | 10437.5/9562.5 |
+| Boundary/broad/Width64 | 10000 | 11481.5/10284.5 | -10.43% | 16875/14104.5 | 17541/14833.5 |
+| Boundary/identical/Width16 | 20000 | 4306/3899 | -9.45% | 5458/5062.5 | 5688/5270.5 |
+| Boundary/identical/Width32 | 20000 | 6710/6036.5 | -10.04% | 7833.5/7229 | 7979/7520.5 |
+| Boundary/identical/Width64 | 10000 | 11432.5/10167.5 | -11.06% | 13208.5/11500 | 13479/11750 |
+| Boundary/intersectzero/Width16 | 100000 | 1279/1263 | -1.25% | 1416/1375 | 1479.5/1479 |
+| Boundary/intersectzero/Width32 | 50000 | 1824/1810 | -0.77% | 1958.5/1958 | 2063/2083 |
+| Boundary/intersectzero/Width64 | 20000 | 2936/2951 | +0.51% | 3104/3062.5 | 3250.5/3208 |
+| Boundary/medium/Width16 | 20000 | 4176/3699.5 | -11.41% | 5583.5/5291.5 | 5875/5437.5 |
+| Boundary/medium/Width32 | 20000 | 5650/5153 | -8.80% | 8187.5/6770.5 | 8562.5/7166.5 |
+| Boundary/medium/Width64 | 10000 | 9450/8452 | -10.56% | 11833.5/10374.5 | 12438/10958 |
+| Boundary/mixed/Width16 | 20000 | 4022/3632 | -9.70% | 6875/6729 | 7041.5/7000 |
+| Boundary/mixed/Width32 | 20000 | 5498/5040.5 | -8.32% | 11021/9979.5 | 11229/10187.5 |
+| Boundary/mixed/Width64 | 10000 | 8983.5/8168 | -9.08% | 18020.5/15291.5 | 18229.5/15562.5 |
+| Boundary/partial/Width16 | 20000 | 7270.5/6797 | -6.51% | 11875/11104 | 12354/11562.5 |
+| Boundary/partial/Width32 | 10000 | 11211/10538 | -6.00% | 17770.5/16479 | 18145.5/16896 |
+| Boundary/partial/Width64 | 5000 | 18258.5/17339 | -5.04% | 26771/25166.5 | 27354.5/25813 |
+| Boundary/rotate/Width16 | 20000 | 5104.5/4893 | -4.14% | 10854.5/10208.5 | 11062.5/10500.5 |
+| Boundary/rotate/Width32 | 20000 | 7218/6878.5 | -4.70% | 14791.5/13729 | 15125/14083.5 |
+| Boundary/rotate/Width64 | 10000 | 10396/9740 | -6.31% | 19750/18041.5 | 19958/18167 |
+| Boundary/slotzero/Width16 | 100000 | 557.85/555.5 | -0.42% | 625/604.5 | 709/708 |
+| Boundary/slotzero/Width32 | 100000 | 729.1/719.4 | -1.33% | 792/791.5 | 875/834 |
+| Boundary/slotzero/Width64 | 100000 | 1042.5/1047.5 | +0.48% | 1125/1125 | 1187.5/1187.5 |
+| Boundary/storezero/Width16 | 100000 | 560.95/564.75 | +0.68% | 604.5/625 | 687.5/667 |
+| Boundary/storezero/Width32 | 100000 | 751.3/755.7 | +0.59% | 812.5/812.5 | 896/875 |
+| Boundary/storezero/Width64 | 100000 | 1125.5/1123 | -0.22% | 1167/1146 | 1270.5/1229.5 |
+| Boundary/tiny/Width16 | 50000 | 2402.5/2123.5 | -11.61% | 3208.5/2833.5 | 3313/2937.5 |
+| Boundary/tiny/Width32 | 20000 | 3132.5/2850.5 | -9.00% | 3875/3458.5 | 4021/3542 |
+| Boundary/tiny/Width64 | 20000 | 5020/4640 | -7.57% | 6792/5917 | 7166.5/6062.5 |
+| Boundary/unrelated/Width16 | 10000 | 10516.5/9741 | -7.37% | 14459/13500 | 14896/13937.5 |
+| Boundary/unrelated/Width32 | 5000 | 20458.5/18920 | -7.52% | 25958/23854.5 | 26896/24666.5 |
+| Boundary/unrelated/Width64 | 2000 | 39992/36993.5 | -7.50% | 49416.5/45520.5 | 50854/47854 |
+| Boundary/zero/Width16 | 100000 | 504.5/510.35 | +1.16% | 542/542 | 604.5/625 |
+| Boundary/zero/Width32 | 100000 | 684.5/697.1 | +1.84% | 729/750 | 792/792 |
+| Boundary/zero/Width64 | 100000 | 1053.5/1065 | +1.09% | 1125/1125 | 1167/1167 |
+| Repeated/alternating/100 | 10000 | 10608.5/10211 | -3.75% | 19146/17729.5 | 19458/18270.5 |
+| Repeated/alternating/15 | 20000 | 2966.5/2687.5 | -9.41% | 5021/4771.5 | 5167/4917 |
+| Repeated/alternating/5 | 50000 | 1828/1677.5 | -8.23% | 3166.5/2917 | 3334/3062.5 |
+| Repeated/identical/100 | 5000 | 16813/14862.5 | -11.60% | 19479/16458 | 20000/16770.5 |
+| Repeated/identical/15 | 20000 | 4075/3657 | -10.26% | 5229/4791.5 | 5416.5/4917 |
+| Repeated/identical/5 | 50000 | 2450.5/2176.5 | -11.18% | 3625.5/3291.5 | 3771/3520.5 |
+| Repeated/partial/100 | 5000 | 24775.5/23619 | -4.67% | 34896/33104.5 | 35667/33979 |
+| Repeated/partial/15 | 20000 | 6904.5/6404 | -7.25% | 10583/9833.5 | 11000/10229.5 |
+| Repeated/partial/5 | 20000 | 3727/3416 | -8.34% | 5917/5292 | 6375/5625 |
+| Repeated/rotate/100 | 10000 | 13803.5/12852.5 | -6.89% | 25000/22375 | 25250.5/22792 |
+| Repeated/rotate/15 | 20000 | 4858.5/4590 | -5.53% | 10187.5/9583 | 10458.5/9792 |
+| Repeated/rotate/5 | 20000 | 2929.5/2691.5 | -8.12% | 5229.5/5083.5 | 5583.5/5208.5 |
+| Repeated/unrelated/100 | 2000 | 58625.5/55298 | -5.68% | 67396.5/63250 | 71270.5/66396 |
+| Repeated/unrelated/15 | 10000 | 9894.5/9144 | -7.59% | 14125/13229.5 | 14541.5/13646 |
+| Repeated/unrelated/5 | 20000 | 4076.5/3729.5 | -8.51% | 7395.5/6645.5 | 7875/6958 |
+
+See [audit scripts and raw evidence](experiments/release-main-audit-20261207/README.md). No production source changes or optimization experiments were made.
