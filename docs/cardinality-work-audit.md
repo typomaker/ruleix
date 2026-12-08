@@ -162,7 +162,7 @@ layout hypothesis.
 
 ## Reproduction and limitations
 
-[Runner instructions](experiments/cardinality-work/README.md) describe building
+[Runner instructions](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/cardinality-work/README.md) describe building
 the old production source with the common timed harness, exact suite patterns,
 durations and profiling commands. All binaries are prebuilt. Measurements run
 sequentially with a cooperative lock, compiler/test-process checks and recorded
@@ -176,7 +176,7 @@ was unset); opt-in dump tests were skipped. Synthetic production controls use
 38,098 conditions. Results describe these workloads and this machine, not all
 traffic or server tail latency.
 
-[Evidence](experiments/cardinality-work/evidence/provenance.json) identifies
+[Evidence](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/cardinality-work/evidence/provenance.json) identifies
 production revisions and binary hashes separately from checkout build stamps.
 `evidence/final/` holds final raw runs, all samples, medians and significance
 checks; `final-profiles/` holds baseline/parent/final profiles. Intermediate

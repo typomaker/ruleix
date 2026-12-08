@@ -31,7 +31,7 @@ and 1–3 changing store/slot fields between neighbors. Requests are determinist
 and byte-identical across versions. The same schema, generators, oracle and
 measurement code are copied into both builds; only the small public-API adapter
 changes. Fixture hashes and dependencies are recorded in
-[metadata.json](experiments/v082-batch-search/metadata.json).
+[metadata.json](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/v082-batch-search/metadata.json).
 
 | Cohort | Requests | Definition |
 | --- | ---: | --- |
@@ -75,8 +75,8 @@ ID order. It does not call another index method to compute expected matches.
 Existing destination sentinel elements must survive each append.
 
 Per-cohort workload and ordered-result SHA256 digests must match across both
-binaries. The raw [baseline](experiments/v082-batch-search/v082-digest.json) and
-[current](experiments/v082-batch-search/current-digest.json) reports also record
+binaries. The raw [baseline](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/v082-batch-search/v082-digest.json) and
+[current](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/v082-batch-search/current-digest.json) reports also record
 empty-offer counts and equality/activity candidate ranges. In total, the oracle
 checks 441 requests, 44,100 offers and 1,204 returned IDs per version.
 

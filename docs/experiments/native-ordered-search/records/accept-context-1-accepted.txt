@@ -1,8 +1,0 @@
-goos: darwin
-goarch: arm64
-pkg: github.com/typomaker/ruleix
-cpu: Apple M1 Max
-BenchmarkNativeContextRetained/Distinct=1         	     128	       463.5 ns/op	       455.0 closed-B/context	       624.0 open-B/context	     889 B/op	      10 allocs/op
-BenchmarkNativeContextRetained/Distinct=7         	     128	      1590 ns/op	       455.0 closed-B/context	      1296 open-B/context	    2185 B/op	      13 allocs/op
-BenchmarkNativeContextRetained/Distinct=100       	     128	     13608 ns/op	       455.0 closed-B/context	      1296 open-B/context	    2185 B/op	      13 allocs/op
-PASS

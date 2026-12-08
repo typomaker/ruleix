@@ -177,6 +177,6 @@ before analysis on the v2 configuration; the existing compatible v2.14.0
 binary completes successfully. Both logs are retained. Exact commands
 are archived; no source files besides the guard and its tests are changed.
 
-[Scripts, raw measurements, profiles, assembly and source patches](experiments/production-miss-cause-20261208/README.md).
+[Scripts, raw measurements, profiles, assembly and source patches](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/production-miss-cause-20261208/README.md).
 
 The [stable-release versus corrected-source comparison](release-fixed-20261208-comparison.md) freezes v0.10.1 against 5dd2ad0b and independently measures Search, uninstrumented first/repeated Build latency, observed peak heap/RSS and retained memory.

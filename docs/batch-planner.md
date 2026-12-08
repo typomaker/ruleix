@@ -227,7 +227,7 @@ python3 docs/experiments/batch-planner/run.py --phase screen \
   --label sweep --scratch "$(cat /tmp/ruleix-batch-planner-last)"
 ```
 
-The [evidence directory](experiments/batch-planner/README.md) records the exact
+The [evidence directory](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/batch-planner/README.md) records the exact
 variant lists, order, counts, raw results and profile commands used in the
 maintained conclusions. Per-variant source manifests pin generated production
 and fixture files. Historical exploratory variants remain reproducible without

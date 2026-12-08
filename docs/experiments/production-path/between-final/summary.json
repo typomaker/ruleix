@@ -1,6 +1,0 @@
-{
-  "candidate": "4",
-  "commit": "perf: reuse the previous Between mask without searching classes",
-  "performance": "older-class repeat 4457 -> 4117.5 ns/op (-7.62%); production mixed 13849.5 -> 13874.5 ns/op (+0.18%) (see exploratory resolution in the report); no confirmed no-match regressions, unchanged zero warm Typed allocations.",
-  "decision": "Accept direct reuse of the previous complete Between source mask for equal captured endpoints. Preserve class-key lookup for different raws. Untimed class comparisons fall 1464 -> 136 in the returning-class control, with unchanged getter and mask-evaluation budgets. Initial mean flags receive longer paired confirmation; all required checks pass."
-}

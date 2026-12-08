@@ -155,7 +155,7 @@ build tests preserve the builder-statistics contract. Source hashes are frozen
 before measurements and checked again before commit. All 59 unrelated staged
 user deltas are preserved through a separate commit index.
 
-[Scripts, frozen patches, every raw series, profiles and checks](experiments/build-heap-buffers-20261208/README.md).
+[Scripts, frozen patches, every raw series, profiles and checks](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/build-heap-buffers-20261208/README.md).
 
 ## Candidate 2 implementation
 
@@ -240,9 +240,9 @@ summaries from adjacent comparisons, not a new direct paired latency experiment.
 The original RSS collector can sample zero after process exit while the stage
 file still says retained. Supplemental RSS uses the last positive retained-stage
 sample, preserving every raw sample and marking zeros unavailable. See
-[rss-derived.json](experiments/build-heap-buffers-20261208/rss-derived.json) and
-[rss.py](experiments/build-heap-buffers-20261208/rss.py). RSS spans the whole
+[rss-derived.json](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/build-heap-buffers-20261208/rss-derived.json) and
+[rss.py](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/build-heap-buffers-20261208/rss.py). RSS spans the whole
 process and varies substantially; no RSS reduction is claimed. Heap values above
 come directly from MemStats and are unaffected by this correction.
 
-[Candidate2 source, every series, interrupted samples, profiles and checks](experiments/build-heap-buffers-20261208/candidate2/README.md).
+[Candidate2 source, every series, interrupted samples, profiles and checks](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/build-heap-buffers-20261208/candidate2/README.md).

@@ -27,7 +27,7 @@ func (*countsPosting) collectBuildStatistics([]nodeBuildStatistics)            {
 // fixtures, 500000x and six interleaved samples per binary. Equality/512:
 // 529.5 -> 2.2685 ns; native boundary: 104.5 -> 26.535 ns; Between miss:
 // 612.85 -> 398.4 ns; refresh: 116.45 -> 92.165 ns. All cases allocate zero.
-// Exact commands and scope: docs/experiments/cardinality-counts/README.md.
+// Exact commands and scope: docs/cardinality-build-counts.md.
 func BenchmarkCardinalityCounts(b *testing.B) {
 	b.Run("Refresh", benchmarkCountRefresh)
 	b.Run("EqualityBitmap", benchmarkCountEqualityBitmap)

@@ -1,6 +1,0 @@
-{
-  "title": "Captured native preparation and bounded direct results",
-  "commit": "Reuse captured native keys and prepared small results",
-  "performance": "candidate 4 removes repeated native preparation: small native batches improve 33\u201346%, empty/zero batches 72\u201380%, broad/distinct cases are neutral, and the fresh production difference remains statistically unresolved; candidates 1\u20133 are separately documented",
-  "decision": "Accepted after compacting the standalone interface result to remove a reproduced single-request regression. Native cache misses now share one typed key and cardinality estimate with output; bounded results use the existing eight-ID context scratch, zero bounds skip emission work, and native CompareBy materialization reuses its captured value. Build stores the optional single-fragment capability in existing padding; original ranked/query-only and broad bitmap cache paths retain their distinct contracts. Six paired public native samples show 33\u201346% lower small-batch time and 72\u201380% lower empty/zero time, without a significant slower control. Broad/distinct queries are neutral and no production acceleration is established. Source identities, scalar/work-count/concurrency checks, full dump/example tests, coverage and paired CPU/memory/assembly evidence are retained in the candidate report."
-}

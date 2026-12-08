@@ -30,7 +30,7 @@ preparation changes documentation only and reuses its successful evidence:
 - Changed production coverage 38/38 statements (100%); root aggregate 92.9%.
 
 The checks ran with Go 1.27.3 on darwin/arm64, except lint's Go 1.26.0 importer.
-Logs and coverage are in [search result evidence](experiments/search-bool-result).
+Logs and coverage are in [search result evidence](https://github.com/typomaker/ruleix/tree/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/search-bool-result).
 Release-edited files pass whitespace and 500-line checks. No production changes
 were made after verification, so checks are not repeated solely for tagging.
 

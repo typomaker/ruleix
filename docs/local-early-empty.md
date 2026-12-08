@@ -247,5 +247,5 @@ To repeat the independent matrix, set RULEIX_EMPTY_VARIANTS to
 `base a2 b c2 ab ac bc abc`, RULEIX_EMPTY_SEQUENCE to that sequence followed
 by its reverse, and RULEIX_EMPTY_ITERATIONS=40000x. The archived generators also retain
 the initial and capture/scoping iterations. The default runner measures only
-baseline and accepted. [Records and profile summaries](experiments/early-empty/records/)
+baseline and accepted. [Records and profile summaries](https://github.com/typomaker/ruleix/tree/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/early-empty/records)
 include every reported phase, including superseded entry controls.

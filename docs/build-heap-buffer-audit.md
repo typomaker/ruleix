@@ -186,6 +186,6 @@ implementation or candidate performance claim is accepted by this audit.
 
 ## Evidence
 
-[Profile/census sources, raw data and reproduction](experiments/build-heap-buffer-audit-20261208/README.md).
+[Profile/census sources, raw data and reproduction](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/build-heap-buffer-audit-20261208/README.md).
 
 Execution and admission results are maintained in [Build heap experiments](build-heap-experiments.md).

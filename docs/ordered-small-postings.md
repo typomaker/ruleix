@@ -30,7 +30,7 @@ those refs. The final task commit changes no production Go file or dependency.
 
 Apple M1 Max, 64 GiB, macOS 26.6.2 (25G83), Go 1.27.3 darwin/arm64,
 Roaring v2.26.0, GOMAXPROCS=1. Binaries and production source hashes are in
-[experiment records](experiments/ordered-small/records/environment.json).
+[experiment records](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/ordered-small/records/environment.json).
 
 Search controls have 4,096 distinct ordered values and 1, 8, 32, or 128 slots per
 value. CompareBy uses EQ to expose leaf cost; standalone GreaterOrEqual covers
@@ -83,7 +83,7 @@ The released EQ path unions an immutable, search-prepared bitmap. Roaring can
 share its container instead of rebuilding it for the cold query context. The
 native adapter instead calls Add/AddMany into a cleared result bitmap.
 
-[Focused bulk allocation stacks](experiments/ordered-small/records/alloc-bulk-addmany.txt)
+[Focused bulk allocation stacks](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/ordered-small/records/alloc-bulk-addmany.txt)
 attribute 250,005 allocation objects to the Search → visitPosting → AddMany path
 in the fixed 100,000-call run. Of these, 100,001 are new array containers and
 150,002 are array-container growth allocations. The benchmark rounds approximately
@@ -91,10 +91,10 @@ in the fixed 100,000-call run. Of these, 100,001 are new array containers and
 query-time AddMany stack. Build allocations are included in profile totals but
 excluded by that focused query stack.
 
-The [bulk CPU profile](experiments/ordered-small/records/cpu-bulk-eq-top.txt)
+The [bulk CPU profile](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/ordered-small/records/cpu-bulk-eq-top.txt)
 assigns 530ms cumulative samples to AddMany, including 330ms to
 arrayContainer.iaddReturnMinimized. The matched
-[baseline CPU profile](experiments/ordered-small/records/cpu-before-eq-top.txt)
+[baseline CPU profile](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/ordered-small/records/cpu-before-eq-top.txt)
 uses Or/appendCopy and has no query-time native reconstruction. CPU percentages
 also include runtime work; they are not per-request latency measurements.
 
@@ -153,10 +153,10 @@ The bulk candidate also passed the full root test binary.
 The final tree retains these oracle controls and benchmark/profiling harnesses,
 with released production behavior. Full correctness, race, vet, lint, source
 identity, staged-user-change preservation, and artifact checks are recorded in
-[verification](experiments/ordered-small/records/verification.md). Changed
+[verification](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/ordered-small/records/verification.md). Changed
 production-line coverage is not applicable: no production executable line ships.
 
-See the [artifact guide](experiments/ordered-small/README.md) for reproduction,
+See the [artifact guide](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/ordered-small/README.md) for reproduction,
 raw measurements, profiles, and exact source reconstruction. Any future attempt
 should measure direct native result/intersection consumers before replacing
 ordered leaves; this experiment does not establish their performance either way.

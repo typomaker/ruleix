@@ -4,7 +4,7 @@
 
 Baseline production is `360933d`; candidate production is `8f5b64d`.
 The shared harness is `da37b20`. Source hashes, commands and input identity are in
-[the evidence](experiments/cardinality-counts/evidence/provenance.json).
+[the evidence](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/cardinality-counts/evidence/provenance.json).
 The primary production search remains neutral: medians of six million-call
 process means are 15.230 -> 15.2295 microseconds (-0.0033%). Median process p99
 is 26.7295 -> 26.750 microseconds (+0.077%); p99.9 is 36.396 -> 36.187
@@ -222,7 +222,7 @@ The original production snapshot is 96,630 rows / 1,447 distinct modifier IDs,
 SHA256 ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472.
 The local copy is ignored and mode 0600; no original rows are committed.
 The public harness supplies new deterministic batches and an independent scalar
-oracle; see [the protocol](experiments/cardinality-counts/README.md).
+oracle; see [the protocol](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/cardinality-counts/README.md).
 
 Full tests with the original dump and examples pass, as do vet and compatible
 v2.14 lint. Changed executable-line coverage is 269/284 (94.7%). Final artifacts

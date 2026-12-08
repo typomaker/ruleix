@@ -1,8 +1,0 @@
-batch_posting_groups.go:69:1: The line is 131 characters long, which exceeds the maximum of 120 characters. (lll)
-			uint64(unsafe.Sizeof(batchScratch{})+(batchGroupPrefixDistinct+batchGroupSpreadDistinct)*unsafe.Sizeof((*equalitySet)(nil))+64))
-^
-redundant_grouping_benchmark_test.go:144:1: The line is 148 characters long, which exceeds the maximum of 120 characters. (lll)
-		return (groups == 3 || groups == 4 || groups == 5 || groups == 7 || groups == 8 || groups == 9 || groups == 15 || groups == 16 || groups == 32) &&
-^
-2 issues:
-* lll: 2

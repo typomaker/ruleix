@@ -1,9 +1,0 @@
-goos: darwin
-goarch: arm64
-pkg: github.com/typomaker/ruleix
-cpu: Apple M1 Max
-BenchmarkProductionShapeSearch/Index         	   39030	     31529 ns/op	   40805 B/op	      28 allocs/op
-BenchmarkProductionShapeSearch/Local         	 5226877	       230.0 ns/op	       0 B/op	       0 allocs/op
-BenchmarkProductionShapeLossySearch/Index    	   35257	     33159 ns/op	    320895 budget-bytes	      1122 candidates/op	   70672 B/op	      24 allocs/op
-BenchmarkProductionShapeLossySearch/Local    	 2458212	       482.8 ns/op	    320895 budget-bytes	       358.0 candidates/op	       0 B/op	       0 allocs/op
-PASS

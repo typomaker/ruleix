@@ -12,8 +12,8 @@ or experimental strategy bridge.
 The original dump was found in iCloud trash using its filename from previous
 command records. Its verified working copy is `.codex/data/production-dump.json`
 (ignored by Git, permissions 0600); the source is preserved. No production rows
-are committed. [Input recovery](experiments/public-production/evidence/input-recovery.json)
-and [validation](experiments/public-production/evidence/input-validation.json)
+are committed. [Input recovery](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/public-production/evidence/input-recovery.json)
+and [validation](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/public-production/evidence/input-validation.json)
 record the file identity and counts.
 
 The main million-request comparison is almost neutral: 15.4665 → 15.411 µs
@@ -142,7 +142,7 @@ Original production is `8f71207`; initial cardinality candidate is `fe3e041`
 (search behavior from `78fd967`). Immediate previous production is `7ef9073`.
 The final shared-byte candidate is `083d951`; its production files match the
 measured frozen candidate byte-for-byte, as verified in
-[evidence](experiments/public-production/evidence/provenance.json). The identical common harness is
+[evidence](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/public-production/evidence/provenance.json). The identical common harness is
 Git revision `23019df`, reproduced with `prepare --harness 23019df`.
 
 Primary Fresh/Repeated screens use 40,000 calls and three samples per version.
@@ -243,7 +243,7 @@ this real-data comparison. Private context-retention probes are explicitly
 Legacy diagnostics. Historical scripts require their pinned fixture revision;
 old /Local, /Index and /Auto primary paths no longer apply.
 
-[Reproduction](experiments/public-production/README.md) and archived metadata,
+[Reproduction](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/public-production/README.md) and archived metadata,
 raw runs, all samples, profiles, bounded assembly and source overrides preserve
 every measurement stage. Synthetic smoke is only harness validation. These
 measurements describe one snapshot, one generator and a development machine;

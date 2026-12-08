@@ -78,11 +78,11 @@ and documents the intentional test cross-product.
 Candidate 1 verification: original-dump and example tests, vet, lint and targeted
 race tests passed. Changed executable-line coverage is 7/7 (100%). Paired CPU
 and allocation profiles are retained with the final standalone control.
-Evidence: [initial comparison](experiments/between-work/captured/pair/prepared.json),
-[final source identity](experiments/between-work/captured-final/pair/prepared.json),
-[final samples](experiments/between-work/captured-final/pair/final-controls/run-summary.json),
-[single-query confirmation](experiments/between-work/captured-final/pair/final-single/run-summary.json),
-and [coverage](experiments/between-work/captured-final/diff-coverage.txt).
+Evidence: [initial comparison](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/captured/pair/prepared.json),
+[final source identity](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/captured-final/pair/prepared.json),
+[final samples](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/captured-final/pair/final-controls/run-summary.json),
+[single-query confirmation](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/captured-final/pair/final-single/run-summary.json),
+and [coverage](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/captured-final/diff-coverage.txt).
 
 ## Candidate 2: lazy bounded validation
 
@@ -156,11 +156,11 @@ changed executable coverage is 77/78 (98.7%). The public concurrent test checks
 ordinary and packed schemas at widths 1/16/100 against an independent known
 result under the race detector. No index fields or retained query state were
 added, and all measured allocation counts stayed equal.
-Evidence: [prototype](experiments/between-work/prepared/pair/prepared.json),
-[final source](experiments/between-work/prepared-count-first/pair/prepared.json),
-[long singleton control](experiments/between-work/prepared-count-first/pair/singleton-precision/run-summary.json),
-[group confirmations](experiments/between-work/prepared-count-first/pair/final-single/run-summary.json),
-and [coverage](experiments/between-work/prepared-count-first/diff-coverage.txt).
+Evidence: [prototype](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/prepared/pair/prepared.json),
+[final source](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/prepared-count-first/pair/prepared.json),
+[long singleton control](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/prepared-count-first/pair/singleton-precision/run-summary.json),
+[group confirmations](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/prepared-count-first/pair/final-single/run-summary.json),
+and [coverage](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/prepared-count-first/diff-coverage.txt).
 
 ## Candidate 3: tiny Typed Between groups
 
@@ -303,12 +303,12 @@ missing/wildcard bounds, repeated/distinct/equal-boundary values and widths
 1/16/100. Explicit tests verify incoming masks, unsupported prospective Build
 capabilities and non-comparable slice endpoints.
 
-Accepted evidence: [source and common-fixture identities](experiments/between-work/typed-group/pair/prepared.json),
-[long controls](experiments/between-work/typed-group/pair/group-controls/run-summary.json),
-[full short matrix](experiments/between-work/typed-group/pair/group-matrix/run-summary.json),
-[production Fresh matrix](experiments/between-work/typed-group/pair/group-production/run-summary.json),
-[distinct tiny cases](experiments/between-work/typed-group/pair/group-distinct/run-summary.json),
-[coverage](experiments/between-work/typed-group/diff-coverage.txt), and
-[untimed production census](experiments/between-work/typed-direct/route-audit.json).
+Accepted evidence: [source and common-fixture identities](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/typed-group/pair/prepared.json),
+[long controls](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/typed-group/pair/group-controls/run-summary.json),
+[full short matrix](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/typed-group/pair/group-matrix/run-summary.json),
+[production Fresh matrix](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/typed-group/pair/group-production/run-summary.json),
+[distinct tiny cases](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/typed-group/pair/group-distinct/run-summary.json),
+[coverage](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/typed-group/diff-coverage.txt), and
+[untimed production census](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/typed-direct/route-audit.json).
 All archived phases and reproduction instructions are indexed in
-[the evidence directory](experiments/between-work/README.md).
+[the evidence directory](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/README.md).

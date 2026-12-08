@@ -18,7 +18,7 @@ recorded ablation patch. Baseline is unchanged default Typed. This differs from
 [the preceding Local/Typed study](batch-route-verification.md), whose baseline
 was Local; do not combine their labels or attribute its 2.35x gain to this audit.
 
-[Controls and reproduction](experiments/dispatch-audit/README.md) describe source,
+[Controls and reproduction](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-audit/README.md) describe source,
 binary, fixture and input fingerprints, scalar oracles, commands and host lock.
 The original dump has 96,630 rows / 1,447 IDs; its SHA256 is
 `ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472`.
@@ -39,7 +39,7 @@ counts, environment, commands, patches and raw samples accompany each suite.
 Small controls locate large routing effects; small percentage differences remain
 exploratory. Multiple case comparisons are not multiplicity-adjusted.
 
-The full [paired result table](experiments/dispatch-audit/results.md) records all
+The full [paired result table](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-audit/results.md) records all
 17 ablations, including neutral controls and allocations. Selected synthetic
 counterexamples (100 conditions unless noted; times are ns/request):
 
@@ -344,7 +344,7 @@ Boundary, empty-group, native, wildcard, short and capability profiles retain
 both sides for inspection. No synthetic profile proves an optimal global policy.
 
 Full tests with the original dump and examples, `go vet ./...` and
-`golangci-lint run ./...` pass. The [verification evidence](experiments/dispatch-audit/evidence/verification)
+`golangci-lint run ./...` pass. The [verification evidence](https://github.com/typomaker/ruleix/tree/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-audit/evidence/verification)
 includes a token/directive equivalence check for all 84 production Go files.
 Comments adjacent to the benchmark were updated after the measured fixture;
 its executable body remains the pinned fixture's body. No new retained Index

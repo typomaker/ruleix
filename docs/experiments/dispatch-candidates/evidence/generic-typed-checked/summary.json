@@ -1,6 +1,0 @@
-{
-  "title": "Remove unreachable Typed generic operand execution",
-  "performance": "empty-exclusion targeted gains and test-only strategy isolation remain; Typed now has explicit Build capability proofs and no generic operand algorithm. Accepted controls show no significant slower case; modest differences do not establish a general speedup.",
-  "decision": "Accepted existing Local and specialized-batch capability checks before publishing narrow/short eligibility. Query validation fails explicitly on an invalid internal caller, with the generic algorithm retained only in tests. A first intersection-interface variant had a reproduced native response whose exact cause remains unresolved; paired profiles and disassembly are preserved, and a conservative capability-check variant avoids it. No retained fields are added; full tests/vet/lint pass and changed executable coverage is 6/6 (100%).",
-  "commit": "Prove specialized batch capabilities and remove generic Typed execution"
-}

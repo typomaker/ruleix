@@ -152,11 +152,11 @@ accepted/rejected or implementation modified by this reporting task.
 
 ## Evidence and reproduction
 
-The runner is [run.py](experiments/release-v0101-compare/run.py); exact immutable
+The runner is [run.py](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/release-v0101-compare/run.py); exact immutable
 source/common-fixture hashes and compiler commands are in
-[prepared.json](experiments/release-v0101-compare/evidence/prepared.json).
-[comparison.json](experiments/release-v0101-compare/evidence/comparison.json)
+[prepared.json](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/release-v0101-compare/evidence/prepared.json).
+[comparison.json](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/release-v0101-compare/evidence/comparison.json)
 contains all selected numeric results and links them to primary/focused suites.
-The [evidence index](experiments/release-v0101-compare/README.md) records commands,
+The [evidence index](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/release-v0101-compare/README.md) records commands,
 verification, negative samples and the required private dump hash. Raw production
 rows and executable binaries are excluded from the archived evidence.

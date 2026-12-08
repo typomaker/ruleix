@@ -101,7 +101,7 @@ use 10x and fresh/reopened Local probes use 1000x. These tables average samples.
 
 Build mean falls from 170.219 to 161.265 ms; transient allocation rises from 4,734,823 to 4,787,185 bytes (+1.1%). Retained index memory is approximately 2.59 MB in both. Reopened Local retained memory falls from 4,732 to 3,431 bytes. These small two-sample probes describe storage and construction, not tail latency.
 
-Raw [measurements](experiments/v082-early-empty/measurements.txt), [fixture metadata](experiments/v082-early-empty/metadata.json), and correctness logs are archived beside the runner.
+Raw [measurements](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/v082-early-empty/measurements.txt), [fixture metadata](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/v082-early-empty/metadata.json), and correctness logs are archived beside the runner.
 
 ## Reproduction and limits
 

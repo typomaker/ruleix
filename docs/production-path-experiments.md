@@ -114,8 +114,8 @@ candidate commit. Earlier variants remain archived as intermediate evidence.
 ### Accepted candidate 1
 
 Accepted source: `eq-final`, original parent `f6e355f`.
-The [prepared identities](experiments/production-path/eq-final/pair/prepared.json)
-and [lossless patch](experiments/production-path/eq-final/pair/source.patch.json)
+The [prepared identities](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/production-path/eq-final/pair/prepared.json)
+and [lossless patch](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/production-path/eq-final/pair/source.patch.json)
 identify the exact production files. The helper is a free function, with no
 new method capability or retained query state. A group shorter than eight rows
 keeps the existing class loop; eight is a conservative amortization floor,
@@ -185,8 +185,8 @@ recipe and scalar assertions are archived separately from timed binaries.
 ### Accepted candidate 4
 
 Accepted source: `between-final`, exact parent `173fb637`.
-The [prepared identities](experiments/production-path/between-final/pair/prepared.json)
-and [lossless patch](experiments/production-path/between-final/pair/source.patch.json)
+The [prepared identities](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/production-path/between-final/pair/prepared.json)
+and [lossless patch](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/production-path/between-final/pair/source.patch.json)
 record the measured source. The same complete mask can be reused with different
 incoming masks; cache the class result, never the filtered current-row mask.
 

@@ -41,7 +41,7 @@ unnecessary condition transfer. It adds no retained state or Build work.
 
 Accepted. Parent/common harness `a99515ac7aca69d4b52b85f60bf63489d8c0a23e`;
 the immutable candidate snapshot is identified in
-[evidence](experiments/dispatch-candidates/evidence/empty-exclusions/pair/prepared.json).
+[evidence](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/empty-exclusions/pair/prepared.json).
 The final production files must match that snapshot byte for byte.
 
 | Public Search control | Calls/sample | Parent ns | Candidate ns | Change |
@@ -67,7 +67,7 @@ line profiles localized the empty helper call; the equivalent short-circuit
 removes it without new data structures. Build/retained Index layout is unchanged.
 Full original-dump/example tests, vet and lint pass; changed executable coverage
 is 1/1 (100%). Raw coverage is archived losslessly compressed, alongside the
-[raw samples, profiles and verification](experiments/dispatch-candidates/evidence/empty-exclusions/archive.json).
+[raw samples, profiles and verification](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/empty-exclusions/archive.json).
 
 ## 2. Test-only strategies
 
@@ -82,7 +82,7 @@ The generic `batchMask` helper remains temporarily in production for candidate 3
 
 Parent is `ad99dca76ea8c1c6b1174d2f66c8a880db559285`; common harness remains
 `a99515ac7aca69d4b52b85f60bf63489d8c0a23e`. The accepted source is the
-[guard snapshot](experiments/dispatch-candidates/evidence/test-only-strategies-guard/pair/prepared.json),
+[guard snapshot](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/test-only-strategies-guard/pair/prepared.json),
 whose hashes must match the completion commit's production files. Normal timed
 binaries contain none of the six experimental implementations or test bridges.
 
@@ -133,11 +133,11 @@ vet and lint pass; the only added executable production line (Local group
 fallback) has 1/1 changed-line coverage (100%). Deleted/moved unchanged code is
 not falsely reported as new executable code.
 
-[Initial](experiments/dispatch-candidates/evidence/test-only-strategies/archive.json),
-[preflight](experiments/dispatch-candidates/evidence/test-only-strategies-preflight/archive.json),
-[core](experiments/dispatch-candidates/evidence/test-only-strategies-core/archive.json),
-[name-preserving](experiments/dispatch-candidates/evidence/test-only-strategies-stable/archive.json)
-and [accepted](experiments/dispatch-candidates/evidence/test-only-strategies-guard/archive.json)
+[Initial](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/test-only-strategies/archive.json),
+[preflight](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/test-only-strategies-preflight/archive.json),
+[core](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/test-only-strategies-core/archive.json),
+[name-preserving](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/test-only-strategies-stable/archive.json)
+and [accepted](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/test-only-strategies-guard/archive.json)
 evidence distinguish superseded corrections from the completed candidate.
 
 ## 3. Typed generic operand fallback
@@ -152,7 +152,7 @@ production `batch_analysis.go` is removed. No Index/context field is added.
 
 Parent is `198aecdf3c2673d07043434f915f512d581eb7fa`; common harness remains
 `a99515ac7aca69d4b52b85f60bf63489d8c0a23e`. The
-[accepted snapshot](experiments/dispatch-candidates/evidence/generic-typed-checked/pair/prepared.json)
+[accepted snapshot](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/generic-typed-checked/pair/prepared.json)
 records all 83 production file hashes. The Local-only future-operand test proves
 that an operand cannot acquire batch eligibility merely by supporting Local
 masks; a separate helper-boundary test verifies explicit invariant failure.
@@ -186,8 +186,8 @@ two existing capabilities at Build and preserves conditional query validation
 with a precise error. Its paired native profiles and complete control matrix
 retain both sides. Full original-dump/example tests, vet and lint pass;
 changed executable coverage is 6/6 (100%).
-[Initial evidence](experiments/dispatch-candidates/evidence/generic-typed/archive.json)
-and [accepted evidence](experiments/dispatch-candidates/evidence/generic-typed-checked/archive.json)
+[Initial evidence](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/generic-typed/archive.json)
+and [accepted evidence](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/generic-typed-checked/archive.json)
 keep the correction and its limits reviewable.
 
 ## 4. Native miss preparation
@@ -195,7 +195,7 @@ keep the correction and its limits reviewable.
 Accepted after correcting the initial large-result interface. Parent is
 `19ba54fe7929d178a91c5930bc9d6178d95f0a9e`; the common original production/
 dispatch harness remains `a99515ac7aca69d4b52b85f60bf63489d8c0a23e`.
-The [prepared pair](experiments/dispatch-candidates/evidence/native-captured-compact/pair/prepared.json)
+The [prepared pair](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/native-captured-compact/pair/prepared.json)
 identifies the exact production snapshot and an identical supplemental public
 native fixture on both sides. Synthetic rows number 1,024 (2,048 for mixed
 operators); batches have 1/16/100 conditions, with small/large condition structs,
@@ -289,6 +289,6 @@ corrected by extracting the getter case helper and explaining the unchanged
 benchmark matrix. Only result/lint explanation comments differ between the
 measured common benchmark and the committed file; the exact common source and
 comment-only proof are archived. Production matches the measured snapshot byte
-for byte; no runtime edit followed measurements. [Initial evidence](experiments/dispatch-candidates/evidence/native-captured/archive.json)
-and [accepted evidence](experiments/dispatch-candidates/evidence/native-captured-compact/archive.json)
+for byte; no runtime edit followed measurements. [Initial evidence](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/native-captured/archive.json)
+and [accepted evidence](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/native-captured-compact/archive.json)
 preserve source patches, common fixture bytes, profiles, assembly and samples.

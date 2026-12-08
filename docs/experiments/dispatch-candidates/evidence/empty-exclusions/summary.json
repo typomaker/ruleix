@@ -1,6 +1,0 @@
-{
-  "title": "Skip empty batch exclusions",
-  "performance": "empty-exclusion short-circuit improves repeated Eq/compact controls about 19\u201320% and 64 candidates 47.26%; fresh production mixed remains neutral (15.388 \u2192 15.367 us), with unchanged allocations.",
-  "decision": "Accepted an explicit empty-slice short-circuit before the per-ID exclusion helper. Six paired adaptive controls reproduce targeted mask gains without an established mixed-production speedup. Exclusions, observation, output order and context lifetime remain unchanged; full tests/vet/lint pass and changed executable coverage is 100%.",
-  "commit": "Skip empty exclusion calls in typed batch output"
-}

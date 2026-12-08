@@ -158,8 +158,8 @@ the evidence, rather than being silently dropped.
 
 The accepted source is the `group-bounded` snapshot, with threshold two, one
 condition snapshot per row, no final-operand scan, and a bounded union proof.
-Its [prepared identity](experiments/adaptive-between/group-bounded/pair/prepared.json)
-and [lossless production patch](experiments/adaptive-between/group-bounded/pair/source.patch.json)
+Its [prepared identity](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/adaptive-between/group-bounded/pair/prepared.json)
+and [lossless production patch](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/adaptive-between/group-bounded/pair/source.patch.json)
 record the exact code, common fixtures and binaries. Every earlier threshold,
 correction, negative sample and profile remains in the adjacent phase archives.
 The benchmark fixture bodies are unchanged when their nearby result comments
@@ -339,9 +339,9 @@ independent parent/fix Fresh mixed improves 5.46%. Earlier acceptance numbers
 below remain historical measurements, not a universal regression-free guarantee.
 
 Accepted B source: `rows-runfunc`, exactly matching its
-[prepared production identity](experiments/adaptive-between/rows-runfunc/pair/prepared.json)
-and [lossless source patch](experiments/adaptive-between/rows-runfunc/pair/source.patch.json).
-The [cumulative pair](experiments/adaptive-between/final-main/pair/prepared.json)
+[prepared production identity](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/adaptive-between/rows-runfunc/pair/prepared.json)
+and [lossless source patch](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/adaptive-between/rows-runfunc/pair/source.patch.json).
+The [cumulative pair](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/adaptive-between/final-main/pair/prepared.json)
 uses baseline `3238854`, the original frozen main, with the same final production
 files. Its snapshot parent remains `fb79e4e`, correctly recording where the
 candidate was developed; the actual compared baseline hashes and cumulative

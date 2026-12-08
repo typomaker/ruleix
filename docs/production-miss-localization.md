@@ -174,6 +174,6 @@ verification and commands are in the linked archive.
 | f6e355f4 -> split prototype, hits | Repeated/mixed/5 | 2319 | 2319 | +0.00% | 0.7316 |
 | f6e355f4 -> split prototype, hits | Repeated/tiny/5 | 1428.5 | 1431.5 | +0.21% | 0.6753 |
 
-[Reproduction scripts, identities and raw evidence](experiments/production-miss-localization-20261207/README.md).
+[Reproduction scripts, identities and raw evidence](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/production-miss-localization-20261207/README.md).
 
 The [2026-12-08 continuation](production-miss-cause.md) demonstrates cleanup placement sensitivity with two declared relocation controls and accepts an all-nil cache reset guard. The original measurements above remain historical; the continuation preserves adaptive production gains and independently checks the former mean/tail flags. Exact hardware-event attribution remains unmeasured.

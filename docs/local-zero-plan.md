@@ -163,7 +163,7 @@ For CPU profiles, run a compiled comparison binary with
 go tool pprof -top -nodecount=0 ./version.test /tmp/zero.cpu
 ```
 
-[Archived controls and CPU summaries](experiments/local-zero-plan/)
+[Archived controls and CPU summaries](https://github.com/typomaker/ruleix/tree/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/local-zero-plan)
 retain the individual measurements, including the initial nonempty
 runs collected while checks were active. The report distinguishes
 those from the quiet follow-up controls.

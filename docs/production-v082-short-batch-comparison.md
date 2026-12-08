@@ -99,7 +99,7 @@ Candidate-count controls at 15 and 100 conditions:
 | broad/100 | 91.203 → 15.403 | 5.92x | 193.958 → 35.041 | 11101 → 0 | 387 → 0 |
 
 The complete 45-case mean/p99/p99.9/byte/allocation table and per-run logs are
-in the [evidence directory](experiments/v082-short-batch/evidence/comparison.md).
+in the [evidence directory](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/v082-short-batch/evidence/comparison.md).
 All 45 current cases report 0 B/op and 0 allocations/op after warm-up. Old mixed
 requests allocate 1,087–3,014 B and 16–87 objects across the tested sizes.
 All measured means and median p99.9 estimates improve against v0.8.2; no

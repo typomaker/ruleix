@@ -20,19 +20,19 @@ to the candidate side of its accepted benchmark manifest below.
 
 | Version | Production checkpoint | Completed optimization block | Accepted source evidence |
 | --- | --- | --- | --- |
-| v0.10.2 | `083d951f` | Native ordered execution and corrected cardinality planning | [manifest](experiments/public-production/evidence/final/prepared.json) |
-| v0.10.3 | `8f5b64db` | Immutable cardinality facts and captured planning queries | [manifest](experiments/cardinality-counts/evidence/release-final/prepared.json) |
-| v0.10.4 | `ad99dca7` | Skip empty exclusion work | [manifest](experiments/dispatch-candidates/evidence/empty-exclusions/pair/prepared.json) |
-| v0.10.5 | `198aecdf` | Move historical batch strategies out of production | [manifest](experiments/dispatch-candidates/evidence/test-only-strategies-guard/pair/prepared.json) |
-| v0.10.6 | `19ba54fe` | Remove generic Typed dispatch through proven capabilities | [manifest](experiments/dispatch-candidates/evidence/generic-typed-checked/pair/prepared.json) |
-| v0.10.7 | `104e74c6` | Reuse captured native keys and prepared small results | [manifest](experiments/dispatch-candidates/evidence/native-captured-compact/pair/prepared.json) |
-| v0.10.8 | `d9aabc82` | Capture reached ordered bounds once | [manifest](experiments/all-ordered-capture/evidence/source-aware-inline/pair/prepared.json) |
-| v0.10.9 | `501c0248` | Reuse Between bounds in ordinary search | [manifest](experiments/between-work/captured-final/pair/prepared.json) |
-| v0.10.10 | `16d2cdca` | Prepare reached Between bounds once for candidate groups | [manifest](experiments/between-work/prepared-count-first/pair/prepared.json) |
-| v0.10.11 | `3613a973` | Specialize Typed Between for tiny source groups | [manifest](experiments/between-work/typed-group/pair/prepared.json) |
-| v0.10.12 | `5dd2ad0b` | Adaptive Between and repeated posting reuse with early-miss correction | [manifest](experiments/release-fixed-20261208/evidence/pair/prepared.json) |
-| v0.10.13 | `d50a1060` | Size equality-class scratch from physical sources | [manifest](experiments/build-heap-buffers-20261208/candidate1-fused-valid/pair/prepared.json) |
-| v0.10.14 | `9293b67b` | Reuse replaced equality posting buffers during Build | [manifest](experiments/build-heap-buffers-20261208/candidate2/pair/prepared.json) |
+| v0.10.2 | `083d951f` | Native ordered execution and corrected cardinality planning | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/public-production/evidence/final/prepared.json) |
+| v0.10.3 | `8f5b64db` | Immutable cardinality facts and captured planning queries | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/cardinality-counts/evidence/release-final/prepared.json) |
+| v0.10.4 | `ad99dca7` | Skip empty exclusion work | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/empty-exclusions/pair/prepared.json) |
+| v0.10.5 | `198aecdf` | Move historical batch strategies out of production | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/test-only-strategies-guard/pair/prepared.json) |
+| v0.10.6 | `19ba54fe` | Remove generic Typed dispatch through proven capabilities | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/generic-typed-checked/pair/prepared.json) |
+| v0.10.7 | `104e74c6` | Reuse captured native keys and prepared small results | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/dispatch-candidates/evidence/native-captured-compact/pair/prepared.json) |
+| v0.10.8 | `d9aabc82` | Capture reached ordered bounds once | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/all-ordered-capture/evidence/source-aware-inline/pair/prepared.json) |
+| v0.10.9 | `501c0248` | Reuse Between bounds in ordinary search | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/captured-final/pair/prepared.json) |
+| v0.10.10 | `16d2cdca` | Prepare reached Between bounds once for candidate groups | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/prepared-count-first/pair/prepared.json) |
+| v0.10.11 | `3613a973` | Specialize Typed Between for tiny source groups | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/between-work/typed-group/pair/prepared.json) |
+| v0.10.12 | `5dd2ad0b` | Adaptive Between and repeated posting reuse with early-miss correction | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/release-fixed-20261208/evidence/pair/prepared.json) |
+| v0.10.13 | `d50a1060` | Size equality-class scratch from physical sources | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/build-heap-buffers-20261208/candidate1-fused-valid/pair/prepared.json) |
+| v0.10.14 | `9293b67b` | Reuse replaced equality posting buffers during Build | [manifest](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/build-heap-buffers-20261208/candidate2/pair/prepared.json) |
 
 ## Required grouping
 

@@ -1,7 +1,0 @@
-Changed executable lines covered: 6/6 (100.0%)
-eq.go:473 covered r.values.hint = 1 // Final interning ends insertion; include the wildcard source.
-eq.go:475 covered set := &r.values.sets[i]
-eq.go:476 covered set.internBitmaps(interner)
-eq.go:477 covered if set.source != 0 {
-eq.go:478 covered r.values.hint++
-eq.go:482 covered func (r *eqRule[T, V, K]) equalitySourceCount() int { return r.values.hint }

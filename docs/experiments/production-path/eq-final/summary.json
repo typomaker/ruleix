@@ -1,6 +1,0 @@
-{
-  "candidate": "1",
-  "commit": "perf: reuse equality postings across initial repeated query runs",
-  "performance": "empty-intersection/100 4263 -> 3168 ns/op (-25.69%); mixed/100 14263.5 -> 14593.5 ns/op (+2.31%, unresolved, p=0.818); no confirmed no-match regressions, zero warm Typed allocations and neutral retained heap.",
-  "decision": "Accept a bounded initial Eq run cache in a free helper. Preserve the existing loop for short or initially differing runs, consume mismatches once and retain complete posting masks. Negative large-key variants, route proofs, no-match controls and all corrections are archived. Changed production coverage meets the 90% gate."
-}

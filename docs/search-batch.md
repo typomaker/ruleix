@@ -136,7 +136,7 @@ The baseline release is v0.9.0, d47c5a0ce9ec9ad22e26cc1962b506bdf9029eb0.
 The candidate adds four batch source files to that production tree;
 existing production source and dependencies are unchanged. Exact file hashes,
 shared fixtures and raw logs are archived in
-[the experiment bundle](experiments/search-batch/README.md).
+[the experiment bundle](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/search-batch/README.md).
 
 Environment: Apple M1 Max, darwin/arm64, macOS 26.6.2, Go 1.27.3,
 GOMAXPROCS=1. The supplied schema and 96,630 dump rows are unchanged; dump SHA-256
@@ -227,7 +227,7 @@ the formerly exposed wide fallback at 4096 candidates takes 0.610 → 0.600 µs.
 Two short fallback outliers in the initial two-sample screen did not reproduce
 in focused Local/Auto/Auto/Local/Local/Auto confirmation at 40,000 operations:
 32-candidate four/sixteen-offer medians were 5.654/20.988 → 5.613/20.782 µs.
-The [raw confirmation](experiments/search-batch/fallback-verify-1-Local.txt)
+The [raw confirmation](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/search-batch/fallback-verify-1-Local.txt)
 and remaining runs are archived. These controls separate a verified capability
 cliff from short-run drift; they are not a claim of universal optimality.
 
@@ -275,7 +275,7 @@ Both release and candidate produce the same Local/Auto digest over 697 requests,
 `d3b9ad65d45b8d15577575f445011a672c480c21cf7431a67fb884be3d17c7f6`.
 The separate differential fixture also exercises all retained strategies.
 
-`go test ./...` with the full dump and `go test -race ./...` passed. Final focused batch race tests, including concurrent calls, native wildcards and per-offer exclusions, passed after the additional fixtures and dispatch-floor change. golangci-lint v2.12.2 reports zero issues with Go 1.26.0 (its importer cannot decode Go 1.27 export data). New production coverage is 369/374 statements (98.7%); all production changes are new files, so this is diff coverage. The focused [coverage blocks](experiments/search-batch/coverage-new.txt) exclude unmodified source. Python runners pass Ruff and `git diff --check` passes. All changed files stay within 500 lines.
+`go test ./...` with the full dump and `go test -race ./...` passed. Final focused batch race tests, including concurrent calls, native wildcards and per-offer exclusions, passed after the additional fixtures and dispatch-floor change. golangci-lint v2.12.2 reports zero issues with Go 1.26.0 (its importer cannot decode Go 1.27 export data). New production coverage is 369/374 statements (98.7%); all production changes are new files, so this is diff coverage. The focused [coverage blocks](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/search-batch/coverage-new.txt) exclude unmodified source. Python runners pass Ruff and `git diff --check` passes. All changed files stay within 500 lines.
 
 Results describe this dump-derived workload on a development laptop. Wide
 anchors and schemas without a safe exact equality anchor deliberately retain

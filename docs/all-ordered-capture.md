@@ -73,7 +73,7 @@ those separate planning/cache operations.
 ## Results
 
 The accepted source is the
-[source-aware inline snapshot](experiments/all-ordered-capture/evidence/source-aware-inline/pair/prepared.json),
+[source-aware inline snapshot](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/all-ordered-capture/evidence/source-aware-inline/pair/prepared.json),
 whose parent and common production/dispatch harness are the baseline above.
 The final matrix contains 72 routes plus focused confirmations, with exact
 counts in the archived iteration plans. Changed production must match this
@@ -173,11 +173,11 @@ test-fixture corrections are retained with their snapshots.
 The final result comment is updated after measurement; fixture identity proof
 separates that comment from the unchanged common executable harness.
 
-Evidence keeps the [initial screen](experiments/all-ordered-capture/evidence/mask-range/archive.json),
-[full pre-admission screen](experiments/all-ordered-capture/evidence/mask-range-final/archive.json),
-[source counterexample](experiments/all-ordered-capture/evidence/source-control/archive.json),
-[ordinal correction](experiments/all-ordered-capture/evidence/source-aware/archive.json),
-[count correction](experiments/all-ordered-capture/evidence/source-aware-gate/archive.json)
-and [completed implementation](experiments/all-ordered-capture/evidence/source-aware-inline/archive.json).
+Evidence keeps the [initial screen](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/all-ordered-capture/evidence/mask-range/archive.json),
+[full pre-admission screen](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/all-ordered-capture/evidence/mask-range-final/archive.json),
+[source counterexample](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/all-ordered-capture/evidence/source-control/archive.json),
+[ordinal correction](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/all-ordered-capture/evidence/source-aware/archive.json),
+[count correction](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/all-ordered-capture/evidence/source-aware-gate/archive.json)
+and [completed implementation](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/all-ordered-capture/evidence/source-aware-inline/archive.json).
 Earlier snapshots are superseded corrections, not unexplained algorithm
 rejections. Raw production data, binaries and unrelated user work are excluded.

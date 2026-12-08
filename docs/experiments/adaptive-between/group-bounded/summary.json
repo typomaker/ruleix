@@ -1,5 +1,0 @@
-{
-  "commit": "perf: adapt Between routing to tiny surviving unions",
-  "performance": "bounded union-two routing: full Fresh mixed median -1.48%, longer confirmation -0.98% unresolved; zero warm allocations and neutral Build/retained heap.",
-  "decision": "Accept bounded union-two routing with one condition snapshot and no replayed operands. Preserve global boundary-class reuse for wider unions: threshold eight adds 500 comparisons and reproducibly slows the small-condition shared-class control. Conservative admission and early bounded proof remove that regression; production effect remains modest and not consistently resolved. The per-row candidate follows separately."
-}

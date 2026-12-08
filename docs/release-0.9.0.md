@@ -51,11 +51,11 @@ errors are checked, and nested search/build branches are flattened or extracted.
 The Local pool reuse test retries up to 64 times because race instrumentation
 may randomly discard a `sync.Pool.Put`, even with garbage collection disabled.
 Matching and cache policies remain those of the compared a07b9dd implementation.
-Final [diff coverage](experiments/release-0.9.0/diff-coverage.json) is 46/47 changed production statements (97.9%), measured
+Final [diff coverage](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/release-0.9.0/diff-coverage.json) is 46/47 changed production statements (97.9%), measured
 by intersecting `git diff --unified=0` added-line ranges with the coverage blocks
 from `go test -coverprofile=/tmp/ruleix-v090-final.cover ./...`. The release
 commit and annotated `v0.9.0` tag are pushed together to origin.
 
-The [final release gate comparison](experiments/release-0.9.0/README.md) checks
+The [final release gate comparison](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/release-0.9.0/README.md) checks
 all matrix, short and public controls against 453f87d after lint refactoring.
 All allocation metrics agree; request means remain comparable.

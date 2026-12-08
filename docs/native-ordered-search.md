@@ -190,4 +190,4 @@ rare-value controls, and no lower peak Build RSS is claimed.
 
 Exact revisions, source/binary hashes, commands, matched measurements, profiles,
 large-index controls, coverage, and final verification are maintained in the
-[experiment directory](experiments/native-ordered-search/README.md).
+[experiment directory](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/native-ordered-search/README.md).

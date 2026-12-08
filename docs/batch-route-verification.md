@@ -17,8 +17,8 @@ algorithms or data distributions.
 Both variants use production revision `70d89aa`; public fixture revision is
 `da37b20`. Baseline means Local; candidate means Typed in all raw files.
 Only the public strategy constant differs; see the
-[recorded patch](experiments/batch-route/evidence/route.patch) and
-[source identities](experiments/batch-route/evidence/prepared.json).
+[recorded patch](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/batch-route/evidence/route.patch) and
+[source identities](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/batch-route/evidence/prepared.json).
 No SearchOne or strategy bridge/counters are called by the timed harness.
 
 ## Primary result
@@ -143,8 +143,8 @@ banks, so their absolute timings are not mixed with this fresh comparison.
 
 Full original-dump tests, the opt-in diagnostic, vet and lint pass. No production
 statements were changed, so production diff coverage is not applicable.
-[Reproduction](experiments/batch-route/README.md) records exact commands and
-adaptive iteration policy; [evidence](experiments/batch-route/evidence/archive.json)
+[Reproduction](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/batch-route/README.md) records exact commands and
+adaptive iteration policy; [evidence](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/batch-route/evidence/archive.json)
 contains raw samples, source/binary/input identities, checks and profiles.
 The original dump, binaries and source trees stay outside the archive.
 

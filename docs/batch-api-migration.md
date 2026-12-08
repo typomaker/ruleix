@@ -43,14 +43,14 @@ coverage and comparison controls without exposing the old production API.
 Batch contract, differential, fallback and concurrent tests exercise Search.
 All runnable examples use Search; their output is now verified by Go examples.
 `go doc Index` confirms the normal method surface in
-[api-surface.txt](experiments/batch-api-migration/api-surface.txt).
+[api-surface.txt](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/batch-api-migration/api-surface.txt).
 Historical benchmark snapshots remain pinned to their original APIs.
 
 ## Comparable verification
 
 Baseline: `acaa3db032e73412903fa0840ab6c7675119f0de` SearchBatch.
 Candidate: this task's batch-only API, with exact production-source hashes in
-[metadata.json](experiments/batch-api-migration/metadata.json). The report and
+[metadata.json](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/batch-api-migration/metadata.json). The report and
 source are committed together; no unrelated production edits were included.
 
 Environment: Apple M1 Max, darwin/arm64, macOS 26.6.2, Go 1.27.3,
@@ -138,7 +138,7 @@ normal builds and lint pass.
 The two modified preexisting oversized test files were split into focused
 modules; all changed files meet the 500-line limit. Raw measurements, coverage,
 API listing and diagnostic profile summaries are in
-[the evidence directory](experiments/batch-api-migration/README.md).
+[the evidence directory](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/batch-api-migration/README.md).
 
 ## Boolean result extension (v0.10.1)
 

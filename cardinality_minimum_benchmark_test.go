@@ -17,7 +17,7 @@ type countsMinimumFixture struct {
 // M1 Max, Go 1.27.3, GOMAXPROCS=1, GOGC=100; 360933d/8f5b64d, da37b20
 // common fixtures, 1000000x/six interleaved samples: positive 1838 -> 1826.5 ns,
 // rejecting 1101 -> 995.45 ns, zero allocations both. Full history and commands:
-// docs/cardinality-build-counts.md and docs/experiments/cardinality-counts/README.md.
+// docs/cardinality-build-counts.md.
 func BenchmarkCardinalityMinimum(b *testing.B) {
 	for _, reject := range []bool{false, true} {
 		b.Run(fmt.Sprintf("Reject=%t", reject), func(b *testing.B) {
