@@ -1,0 +1,13 @@
+File: baseline.test
+Type: cpu
+Time: 2026-12-08 02:29:41 MSK
+Duration: 2.42s, Total samples = 2.16s (89.38%)
+Active filters:
+   tagfocus=phase=search
+Showing nodes accounting for 1.17s, 54.17% of 2.16s total
+      flat  flat%   sum%        cum   cum%
+     1.17s 54.17% 54.17%      1.17s 54.17%  runtime.kevent
+         0     0% 54.17%      1.17s 54.17%  runtime.netpoll
+         0     0% 54.17%      1.17s 54.17%  runtime.startTheWorld.func1
+         0     0% 54.17%      1.17s 54.17%  runtime.startTheWorldWithSema
+         0     0% 54.17%      1.17s 54.17%  runtime.systemstack

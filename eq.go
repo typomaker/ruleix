@@ -7,9 +7,8 @@ import (
 	"github.com/RoaringBitmap/roaring/v2"
 )
 
-// equalityArrayLimit is the largest equality posting list kept as a compact
-// uint32 slice. Larger lists use Roaring, whose containers become more
-// efficient once the fixed bitmap/object overhead is amortized.
+// equalityArrayLimit keeps small postings inline; larger lists use Roaring
+// once its fixed bitmap/container overhead is amortized.
 const equalityArrayLimit = 32
 
 // equalitySet avoids allocating a full Roaring bitmap for the overwhelmingly
@@ -31,13 +30,12 @@ type equalityIndex[V comparable] struct {
 	sets    []equalitySet
 	keys    [3]V
 	count   uint8
-	hint    int
+	hint    int // Capacity during insertion; visited source count after final interning.
 }
 
 func newEqualityIndex[V comparable](capacity int) equalityIndex[V] {
 	return equalityIndex[V]{sets: make([]equalitySet, 0, capacity), hint: capacity}
 }
-
 func (i *equalityIndex[V]) get(value V) *equalitySet {
 	if i.offsets == nil {
 		for index := range int(i.count) {
@@ -53,7 +51,6 @@ func (i *equalityIndex[V]) get(value V) *equalitySet {
 	}
 	return &i.sets[offset]
 }
-
 func (i *equalityIndex[V]) add(value V, id uint32) {
 	if set := i.get(value); set != nil {
 		set.add(id)
@@ -78,7 +75,6 @@ func (i *equalityIndex[V]) add(value V, id uint32) {
 	i.sets = append(i.sets, equalitySet{single: id})
 	i.offsets[value] = uint32(len(i.sets) - 1)
 }
-
 func (i *equalityIndex[V]) addBitmap(value V, id uint32) {
 	if set := i.get(value); set != nil {
 		if set.bits == nil {
@@ -361,7 +357,6 @@ func (r *eqRule[T, V, K]) search(v T, dst *roaring.Bitmap, pool *bitmapPool) {
 		r.addMatches(value, dst)
 		return
 	}
-
 	cache := equalityCache[V](pool, r.nodeID)
 	if bits, found := comparableValueCacheLookup(cache, value); found {
 		dst.Or(bits)
@@ -475,11 +470,16 @@ func (r *eqRule[T, V, K]) prepareSearch() {
 }
 func (r *eqRule[T, V, K]) internBitmaps(interner *bitmapInterner) {
 	r.wildcardSource = interner.internSource(&r.wildcard)
+	r.values.hint = 1 // Final interning ends insertion; include the wildcard source.
 	for i := range r.values.sets {
-		r.values.sets[i].internBitmaps(interner)
+		set := &r.values.sets[i]
+		set.internBitmaps(interner)
+		if set.source != 0 {
+			r.values.hint++
+		}
 	}
 }
-func (r *eqRule[T, V, K]) equalitySourceCount() int { return 1 + len(r.values.sets) }
+func (r *eqRule[T, V, K]) equalitySourceCount() int { return r.values.hint }
 func (r *eqRule[T, V, K]) visitEqualitySources(visit func(equalitySourcePair)) {
 	visit(equalitySourcePair{wildcard: r.wildcardSource})
 	for i := range r.values.sets {

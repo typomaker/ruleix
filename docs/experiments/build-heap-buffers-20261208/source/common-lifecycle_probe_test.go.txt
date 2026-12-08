@@ -1,0 +1,153 @@
+package ruleix_test
+
+import (
+	"encoding/json"
+	"os"
+	"runtime"
+	"testing"
+	"time"
+
+	"github.com/google/uuid"
+	"github.com/typomaker/ruleix"
+)
+
+type lifecycleObservation struct {
+	PeakHeap uint64
+	PeakSys  uint64
+	Samples  int
+	MaxGapNS int64
+}
+
+type lifecycleObserver struct {
+	ready  chan struct{}
+	arm    chan uint64
+	stop   chan struct{}
+	done   chan lifecycleObservation
+	ticker *time.Ticker
+}
+
+func lifecycleStats() runtime.MemStats {
+	var stats runtime.MemStats
+	runtime.ReadMemStats(&stats)
+	return stats
+}
+
+func lifecycleNewObserver() *lifecycleObserver {
+	o := &lifecycleObserver{ready: make(chan struct{}), arm: make(chan uint64, 1), stop: make(chan struct{}), done: make(chan lifecycleObservation, 1), ticker: time.NewTicker(time.Millisecond)}
+	go func() {
+		close(o.ready)
+		initial := <-o.arm
+		observed := lifecycleObservation{PeakHeap: initial}
+		last := time.Now()
+		sample := func() {
+			stats := lifecycleStats()
+			now := time.Now()
+			observed.MaxGapNS = max(observed.MaxGapNS, now.Sub(last).Nanoseconds())
+			last = now
+			observed.PeakHeap = max(observed.PeakHeap, stats.HeapAlloc)
+			observed.PeakSys = max(observed.PeakSys, stats.Sys)
+			observed.Samples++
+		}
+		for {
+			select {
+			case <-o.ticker.C:
+				sample()
+			case <-o.stop:
+				sample()
+				o.ticker.Stop()
+				o.done <- observed
+				return
+			}
+		}
+	}()
+	<-o.ready
+	return o
+}
+
+func lifecycleMark(t *testing.T, stage string) {
+	t.Helper()
+	if path := os.Getenv("RULEIX_MEMORY_STAGE"); path != "" {
+		if err := os.WriteFile(path, []byte(stage), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+}
+
+// A separate process executes one scenario. The observer never runs in latency
+// benchmarks. Peaks are observed samples, not guarantees against shorter spikes.
+func TestLifecycleMemorySnapshot(t *testing.T) {
+	mode := os.Getenv("RULEIX_MEMORY_SCENARIO")
+	if mode == "" {
+		t.Skip("memory scenario is not selected")
+	}
+	if mode != "cold" && mode != "warm-rebuild" && mode != "clean-rebuild" {
+		t.Fatal("unknown memory scenario")
+	}
+	rows, ids := loadProductionDumpBenchmarkTB(t)
+	builder := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema())
+	observer := lifecycleNewObserver()
+	runtime.GC()
+	runtime.GC()
+	input := lifecycleStats()
+	var old *ruleix.Index[productionDumpConstraint, uuid.UUID]
+	var err error
+	if mode != "cold" {
+		old, err = builder.Build(ruleix.Zip(rows, ids))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if mode == "clean-rebuild" {
+			runtime.GC()
+			runtime.GC()
+		}
+	}
+	lifecycleMark(t, "active")
+	start := lifecycleStats()
+	observer.arm <- start.HeapAlloc
+	current, err := builder.Build(ruleix.Zip(rows, ids))
+	if err != nil {
+		t.Fatal(err)
+	}
+	end := lifecycleStats()
+	lifecycleMark(t, "idle")
+	close(observer.stop)
+	observed := <-observer.done
+	observed.PeakHeap = max(observed.PeakHeap, end.HeapAlloc)
+	observed.PeakSys = max(observed.PeakSys, start.Sys, end.Sys)
+	runtime.KeepAlive(old)
+	old = nil
+	runtime.GC()
+	runtime.GC()
+	after := lifecycleStats()
+	lifecycleMark(t, "retained")
+	// Leave a bounded observation window for the external RSS sampler.
+	time.Sleep(40 * time.Millisecond)
+	runtime.KeepAlive(current)
+	runtime.KeepAlive(builder)
+	runtime.KeepAlive(rows)
+	runtime.KeepAlive(ids)
+	runtime.KeepAlive(observer)
+	result := struct {
+		Scenario           string `json:"scenario"`
+		Rows               int    `json:"rows"`
+		InputHeap          uint64 `json:"input_heap_bytes"`
+		StageStartHeap     uint64 `json:"stage_start_heap_bytes"`
+		PeakHeap           uint64 `json:"observed_peak_heap_bytes"`
+		PeakAboveInput     int64  `json:"peak_above_input_bytes"`
+		EndHeap            uint64 `json:"end_before_gc_heap_bytes"`
+		RetainedHeap       uint64 `json:"post_gc_heap_bytes"`
+		RetainedAboveInput int64  `json:"retained_above_input_bytes"`
+		PostGCHeapSys      uint64 `json:"post_gc_heap_sys_bytes"`
+		PostGCSys          uint64 `json:"post_gc_go_sys_bytes"`
+		Allocated          uint64 `json:"stage_allocated_bytes"`
+		Allocs             uint64 `json:"stage_allocations"`
+		BuildGC            uint32 `json:"gc_cycles_during_stage"`
+		Samples            int    `json:"heap_samples"`
+		MaxGapNS           int64  `json:"heap_max_sampling_gap_ns"`
+	}{mode, len(rows), input.HeapAlloc, start.HeapAlloc, observed.PeakHeap, int64(observed.PeakHeap) - int64(input.HeapAlloc), end.HeapAlloc, after.HeapAlloc, int64(after.HeapAlloc) - int64(input.HeapAlloc), after.HeapSys, after.Sys, end.TotalAlloc - start.TotalAlloc, end.Mallocs - start.Mallocs, end.NumGC - start.NumGC, observed.Samples, observed.MaxGapNS}
+	data, err := json.Marshal(result)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("LIFECYCLE_JSON=%s", data)
+}

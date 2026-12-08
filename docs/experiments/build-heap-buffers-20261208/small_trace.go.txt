@@ -1,0 +1,57 @@
+package ruleix
+
+type HeapSmallTraceBucket struct {
+ Capacity int `json:"capacity"`
+ Acquires int `json:"acquires"`
+ Releases int `json:"releases"`
+ Hits int `json:"hits"`
+ Available int `json:"available"`
+ PeakAvailable int `json:"peak_available"`
+ Dropped int `json:"dropped"`
+}
+
+type HeapSmallTraceModel struct {
+ Limit int `json:"limit"`
+ Buckets [5]HeapSmallTraceBucket `json:"buckets"`
+ ReusedBytes int `json:"reused_bytes"`
+ HeldBytes int `json:"held_bytes"`
+}
+
+var heapSmallModels [3]HeapSmallTraceModel
+var heapSmallUnsupported int
+
+func ResetHeapSmallTrace() {
+ heapSmallModels=[3]HeapSmallTraceModel{}
+ for i,limit:=range []int{32,256,-1} {
+  heapSmallModels[i].Limit=limit
+  for j,capacity:=range []int{2,4,8,16,32} {heapSmallModels[i].Buckets[j].Capacity=capacity}
+ }
+ heapSmallUnsupported=0
+}
+
+func heapSmallTraceAcquire(capacity int) {
+ slot:=-1
+ for i,n:=range []int{2,4,8,16,32} {if n==capacity {slot=i;break}}
+ if slot<0 {heapSmallUnsupported++;return}
+ for i:=range heapSmallModels {
+  m:=&heapSmallModels[i];b:=&m.Buckets[slot];b.Acquires++
+  if b.Available!=0 {b.Available--;b.Hits++;m.ReusedBytes+=capacity*4}
+ }
+}
+
+func heapSmallTraceRelease(capacity int) {
+ slot:=-1
+ for i,n:=range []int{2,4,8,16,32} {if n==capacity {slot=i;break}}
+ if slot<0 {heapSmallUnsupported++;return}
+ for i:=range heapSmallModels {
+  m:=&heapSmallModels[i];b:=&m.Buckets[slot];b.Releases++
+  if m.Limit>=0 && b.Available==m.Limit {b.Dropped++;continue}
+  b.Available++;b.PeakAvailable=max(b.PeakAvailable,b.Available)
+ }
+}
+
+func CollectHeapSmallTrace() struct {Models [3]HeapSmallTraceModel `json:"models"`;Unsupported int `json:"unsupported"`} {
+ out:=heapSmallModels
+ for i:=range out {for _,b:=range out[i].Buckets {out[i].HeldBytes+=b.Available*b.Capacity*4}}
+ return struct {Models [3]HeapSmallTraceModel `json:"models"`;Unsupported int `json:"unsupported"`}{out,heapSmallUnsupported}
+}

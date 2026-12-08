@@ -1,0 +1,87 @@
+package ruleix_test
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"runtime"
+	"runtime/pprof"
+	"testing"
+
+	"github.com/google/uuid"
+	"github.com/typomaker/ruleix"
+)
+
+func auditHeapProfile(t *testing.T, path string) {
+	t.Helper()
+	file, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = pprof.WriteHeapProfile(file); err != nil {
+		t.Fatal(err)
+	}
+	if err = file.Close(); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// Diagnostic allocation/retention attribution only. Profiling overhead must not
+// be used as Build latency or peak-memory acceptance data. Existing normal-rate
+// lifecycle measurements remain the peak-memory baseline.
+func TestBuildHeapAudit(t *testing.T) {
+	mode := os.Getenv("RULEIX_HEAP_AUDIT_MODE")
+	if mode == "" {
+		t.Skip("heap audit mode is not selected")
+	}
+	if runtime.MemProfileRate != 1 {
+		t.Fatal("exact allocation attribution requires memprofilerate1")
+	}
+	if mode != "cold" && mode != "clean-rebuild" {
+		t.Fatal("unknown heap audit mode")
+	}
+	output := os.Getenv("RULEIX_HEAP_AUDIT_DIR")
+	rows, ids := loadProductionDumpBenchmarkTB(t)
+	builder := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema())
+	var old *ruleix.Index[productionDumpConstraint, uuid.UUID]
+	var err error
+	if mode == "clean-rebuild" {
+		old, err = builder.Build(ruleix.Zip(rows, ids))
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	runtime.GC()
+	runtime.GC()
+	auditHeapProfile(t, filepath.Join(output, "before.mem"))
+	var before, end, after runtime.MemStats
+	runtime.ReadMemStats(&before)
+	current, err := builder.Build(ruleix.Zip(rows, ids))
+	if err != nil {
+		t.Fatal(err)
+	}
+	runtime.ReadMemStats(&end)
+	runtime.GC()
+	runtime.GC()
+	runtime.ReadMemStats(&after)
+	auditHeapProfile(t, filepath.Join(output, "after.mem"))
+	runtime.KeepAlive(old)
+	runtime.KeepAlive(current)
+	runtime.KeepAlive(builder)
+	runtime.KeepAlive(rows)
+	runtime.KeepAlive(ids)
+	data, err := json.Marshal(struct {
+		Mode      string `json:"mode"`
+		Rows      int    `json:"rows"`
+		Allocated uint64 `json:"stage_allocated_bytes"`
+		Allocs    uint64 `json:"stage_allocations"`
+		StartHeap uint64 `json:"start_heap_bytes"`
+		EndHeap   uint64 `json:"end_heap_bytes"`
+		AfterHeap uint64 `json:"after_gc_heap_bytes"`
+		GC        uint32 `json:"stage_gc_cycles"`
+	}{mode, len(rows), end.TotalAlloc - before.TotalAlloc, end.Mallocs - before.Mallocs, before.HeapAlloc, end.HeapAlloc, after.HeapAlloc, end.NumGC - before.NumGC})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Log("BUILD_HEAP_AUDIT_JSON=" + string(data))
+}

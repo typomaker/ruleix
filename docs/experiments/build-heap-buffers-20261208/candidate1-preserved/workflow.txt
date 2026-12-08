@@ -1,0 +1,460 @@
+START prepare
+DONE prepare
+START latency
+LATENCY cold-0-baseline
+LATENCY cold-1-candidate
+LATENCY cold-2-candidate
+LATENCY cold-3-baseline
+LATENCY cold-4-baseline
+LATENCY cold-5-candidate
+LATENCY cold-6-baseline
+LATENCY cold-7-candidate
+LATENCY cold-8-candidate
+LATENCY cold-9-baseline
+LATENCY cold-10-baseline
+LATENCY cold-11-candidate
+LATENCY warm-rebuild-0-baseline
+LATENCY warm-rebuild-1-candidate
+LATENCY warm-rebuild-2-candidate
+LATENCY warm-rebuild-3-baseline
+LATENCY warm-rebuild-4-baseline
+LATENCY warm-rebuild-5-candidate
+LATENCY warm-rebuild-6-baseline
+LATENCY warm-rebuild-7-candidate
+LATENCY warm-rebuild-8-candidate
+LATENCY warm-rebuild-9-baseline
+LATENCY warm-rebuild-10-baseline
+LATENCY warm-rebuild-11-candidate
+LATENCY clean-rebuild-0-baseline
+LATENCY clean-rebuild-1-candidate
+LATENCY clean-rebuild-2-candidate
+LATENCY clean-rebuild-3-baseline
+LATENCY clean-rebuild-4-baseline
+LATENCY clean-rebuild-5-candidate
+LATENCY clean-rebuild-6-baseline
+LATENCY clean-rebuild-7-candidate
+LATENCY clean-rebuild-8-candidate
+LATENCY clean-rebuild-9-baseline
+LATENCY clean-rebuild-10-baseline
+LATENCY clean-rebuild-11-candidate
+DONE latency
+START memory
+MEMORY cold-0-baseline
+MEMORY cold-1-candidate
+MEMORY cold-2-candidate
+MEMORY cold-3-baseline
+MEMORY cold-4-baseline
+MEMORY cold-5-candidate
+MEMORY cold-6-baseline
+MEMORY cold-7-candidate
+MEMORY cold-8-candidate
+MEMORY cold-9-baseline
+MEMORY cold-10-baseline
+MEMORY cold-11-candidate
+MEMORY warm-rebuild-0-baseline
+MEMORY warm-rebuild-1-candidate
+MEMORY warm-rebuild-2-candidate
+MEMORY warm-rebuild-3-baseline
+MEMORY warm-rebuild-4-baseline
+MEMORY warm-rebuild-5-candidate
+MEMORY warm-rebuild-6-baseline
+MEMORY warm-rebuild-7-candidate
+MEMORY warm-rebuild-8-candidate
+MEMORY warm-rebuild-9-baseline
+MEMORY warm-rebuild-10-baseline
+MEMORY warm-rebuild-11-candidate
+MEMORY clean-rebuild-0-baseline
+MEMORY clean-rebuild-1-candidate
+MEMORY clean-rebuild-2-candidate
+MEMORY clean-rebuild-3-baseline
+MEMORY clean-rebuild-4-baseline
+MEMORY clean-rebuild-5-candidate
+MEMORY clean-rebuild-6-baseline
+MEMORY clean-rebuild-7-candidate
+MEMORY clean-rebuild-8-candidate
+MEMORY clean-rebuild-9-baseline
+MEMORY clean-rebuild-10-baseline
+MEMORY clean-rebuild-11-candidate
+DONE memory
+START profile
+DONE profile
+START search
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkAuditProductionBoundary/broad/Width64: 10159.5 -> 10336 ns/op (+1.74%)
+BenchmarkAuditProductionBoundary/broad/Width64: 17896 -> 18771 p99.9-ns/request
+BenchmarkAuditProductionBoundary/identical/Width64: 9193.5 -> 9048.5 ns/op (-1.58%)
+BenchmarkAuditProductionBoundary/identical/Width64: 10479 -> 10250 p99-ns/request
+BenchmarkAuditProductionBoundary/identical/Width64: 15209 -> 15041.5 p99.9-ns/request
+BenchmarkAuditProductionBoundary/medium/Width64: 8368 -> 8472.5 ns/op (+1.25%)
+BenchmarkAuditProductionBoundary/medium/Width64: 10334 -> 10771 p99-ns/request
+BenchmarkAuditProductionBoundary/medium/Width64: 14354.5 -> 15083 p99.9-ns/request
+BenchmarkAuditProductionBoundary/mixed/Width64: 8091 -> 8047 ns/op (-0.54%)
+BenchmarkAuditProductionBoundary/mixed/Width64: 15166 -> 15000 p99-ns/request
+BenchmarkAuditProductionBoundary/mixed/Width64: 15896 -> 16229.5 p99.9-ns/request
+BenchmarkAuditProductionBoundary/partial/Width32: 10648.5 -> 10473 ns/op (-1.65%)
+BenchmarkAuditProductionBoundary/partial/Width32: 16541.5 -> 16333.5 p99-ns/request
+BenchmarkAuditProductionBoundary/partial/Width32: 19479.5 -> 18354.5 p99.9-ns/request
+BenchmarkAuditProductionBoundary/rotate/Width64: 9757.5 -> 9725 ns/op (-0.33%)
+BenchmarkAuditProductionBoundary/rotate/Width64: 18083 -> 18291.5 p99-ns/request
+BenchmarkAuditProductionBoundary/rotate/Width64: 18895.5 -> 18750 p99.9-ns/request
+BenchmarkAuditProductionBoundary/unrelated/Width16: 9631 -> 9520 ns/op (-1.15%)
+BenchmarkAuditProductionBoundary/unrelated/Width16: 13333 -> 13312.5 p99-ns/request
+BenchmarkAuditProductionBoundary/unrelated/Width16: 17083.5 -> 17625.5 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/mixed/100: 13442 -> 13571.5 ns/op (+0.96%)
+BenchmarkProductionBatch/Fresh/mixed/100: 22916.5 -> 23083.5 p99-ns/request
+BenchmarkProductionBatch/Fresh/tiny/100: 8867 -> 8945.5 ns/op (+0.89%)
+BenchmarkProductionBatch/Fresh/tiny/100: 11479.5 -> 11854.5 p99-ns/request
+BenchmarkProductionBatch/Fresh/tiny/100: 14896 -> 16062.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/alternating/100: 10113 -> 10131 ns/op (+0.18%)
+BenchmarkProductionBatch/Repeated/alternating/100: 17667 -> 17646 p99-ns/request
+BenchmarkProductionBatch/Repeated/alternating/100: 18479.5 -> 19250 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/broad/100: 14068 -> 14202.5 ns/op (+0.96%)
+BenchmarkProductionBatch/Repeated/broad/100: 18792 -> 19041.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/broad/100: 22375.5 -> 23854.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/identical/100: 13197 -> 13133 ns/op (-0.48%)
+BenchmarkProductionBatch/Repeated/identical/100: 14771 -> 14812.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/medium/100: 11725.5 -> 11747 ns/op (+0.18%)
+BenchmarkProductionBatch/Repeated/medium/100: 14292 -> 14667 p99-ns/request
+BenchmarkProductionBatch/Repeated/medium/100: 18624.5 -> 18812.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/mixed/100: 11080.5 -> 11072 ns/op (-0.08%)
+BenchmarkProductionBatch/Repeated/mixed/100: 19729.5 -> 19854.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/mixed/100: 21000 -> 20646 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/rotate/100: 12799 -> 12916 ns/op (+0.91%)
+BenchmarkProductionBatch/Repeated/rotate/100: 22416.5 -> 22645.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/rotate/100: 23125 -> 23416.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/unrelated/15: 8860 -> 8887.5 ns/op (+0.31%)
+BenchmarkProductionBatch/Repeated/unrelated/15: 12771 -> 12979 p99-ns/request
+BenchmarkProductionBatch/Repeated/unrelated/15: 16375 -> 16583.5 p99.9-ns/request
+BenchmarkRedundantProductionMiss/activity/Width100: 9738 -> 9674.5 ns/op (-0.65%)
+BenchmarkRedundantProductionMiss/activity/Width100: 17021 -> 17104 p99-ns/request
+BenchmarkRedundantProductionMiss/activity/Width100: 18062.5 -> 17771 p99.9-ns/request
+BenchmarkRedundantProductionMiss/mixed/Width100: 11128 -> 10970.5 ns/op (-1.42%)
+BenchmarkRedundantProductionMiss/mixed/Width100: 19729.5 -> 19500 p99-ns/request
+BenchmarkRedundantProductionMiss/mixed/Width100: 20791.5 -> 20333 p99.9-ns/request
+BenchmarkRedundantProductionMiss/slot/Width100: 10567.5 -> 10502.5 ns/op (-0.62%)
+BenchmarkRedundantProductionMiss/slot/Width100: 18854 -> 18750.5 p99-ns/request
+BenchmarkRedundantProductionMiss/slot/Width100: 20229.5 -> 19395.5 p99.9-ns/request
+{"benchmark": "BenchmarkProductionBatch/Repeated/alternating/100", "unit": "p99.9-ns/request", "delta_percent": 4.169485105116477, "p_two_sided": 0.025974025974025976, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkProductionBatch/Repeated/medium/100", "unit": "p99-ns/request", "delta_percent": 2.6238455079764966, "p_two_sided": 0.045454545454545456, "state": "slower", "samples_per_variant": [6, 6]}
+Checked 57 latency metrics; exploratory, without multiplicity adjustment.
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkAuditProductionBoundary/partial/Width64: 17505.5 -> 17272 ns/op (-1.33%)
+BenchmarkAuditProductionBoundary/partial/Width64: 25354.5 -> 25104 p99-ns/request
+BenchmarkAuditProductionBoundary/partial/Width64: 28437.5 -> 27958 p99.9-ns/request
+BenchmarkAuditProductionBoundary/unrelated/Width32: 18448 -> 18496 ns/op (+0.26%)
+BenchmarkAuditProductionBoundary/unrelated/Width32: 24271 -> 23562.5 p99-ns/request
+BenchmarkAuditProductionBoundary/unrelated/Width32: 28062.5 -> 28875 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/broad/100: 16581.5 -> 16759 ns/op (+1.07%)
+BenchmarkProductionBatch/Fresh/broad/100: 23062.5 -> 23667 p99-ns/request
+BenchmarkProductionBatch/Fresh/broad/100: 52146 -> 53229 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/medium/100: 14333 -> 14379.5 ns/op (+0.32%)
+BenchmarkProductionBatch/Fresh/medium/100: 19208.5 -> 19896.5 p99-ns/request
+BenchmarkProductionBatch/Fresh/medium/100: 22833.5 -> 22979.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/partial/100: 23505.5 -> 23663 ns/op (+0.67%)
+BenchmarkProductionBatch/Repeated/partial/100: 32875 -> 33374.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/partial/100: 36416.5 -> 38062.5 p99.9-ns/request
+Checked 15 latency metrics; exploratory, without multiplicity adjustment.
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkAuditProductionBoundary/intersectzero/Width16: 977 -> 969.15 ns/op (-0.80%)
+BenchmarkAuditProductionBoundary/intersectzero/Width16: 1084 -> 1083.5 p99-ns/request
+BenchmarkAuditProductionBoundary/intersectzero/Width16: 1208 -> 1167 p99.9-ns/request
+BenchmarkAuditProductionBoundary/slotzero/Width16: 460.3 -> 461 ns/op (+0.15%)
+BenchmarkAuditProductionBoundary/slotzero/Width16: 500 -> 520.5 p99-ns/request
+BenchmarkAuditProductionBoundary/slotzero/Width32: 636.65 -> 623.15 ns/op (-2.12%)
+BenchmarkAuditProductionBoundary/slotzero/Width32: 708 -> 667 p99-ns/request
+BenchmarkAuditProductionBoundary/slotzero/Width32: 792 -> 750 p99.9-ns/request
+BenchmarkAuditProductionBoundary/slotzero/Width64: 938.6 -> 931.05 ns/op (-0.80%)
+BenchmarkAuditProductionBoundary/slotzero/Width64: 1104 -> 1042 p99.9-ns/request
+BenchmarkAuditProductionBoundary/storezero/Width16: 481 -> 480.45 ns/op (-0.11%)
+BenchmarkAuditProductionBoundary/storezero/Width16: 541 -> 500 p99-ns/request
+BenchmarkAuditProductionBoundary/storezero/Width32: 663.1 -> 658.95 ns/op (-0.63%)
+BenchmarkAuditProductionBoundary/storezero/Width64: 1023 -> 1023.5 ns/op (+0.05%)
+BenchmarkAuditProductionBoundary/zero/Width16: 424.5 -> 424.45 ns/op (-0.01%)
+BenchmarkAuditProductionBoundary/zero/Width16: 458.5 -> 459 p99-ns/request
+BenchmarkAuditProductionBoundary/zero/Width32: 604.55 -> 606.4 ns/op (+0.31%)
+BenchmarkAuditProductionBoundary/zero/Width32: 625 -> 666 p99-ns/request
+BenchmarkAuditProductionBoundary/zero/Width64: 969.35 -> 971.95 ns/op (+0.27%)
+BenchmarkAuditProductionBoundary/zero/Width64: 1000 -> 1041.5 p99-ns/request
+BenchmarkAuditProductionBoundary/zero/Width64: 1083.5 -> 1125 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/slotzero/100: 1303 -> 1306.5 ns/op (+0.27%)
+BenchmarkProductionBatch/Fresh/slotzero/100: 1396 -> 1417 p99-ns/request
+BenchmarkProductionBatch/Fresh/slotzero/100: 1979 -> 2375 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/zero/100: 1377.5 -> 1378 ns/op (+0.04%)
+BenchmarkProductionBatch/Fresh/zero/100: 1437.5 -> 1417 p99-ns/request
+BenchmarkProductionBatch/Fresh/zero/100: 2041 -> 2312.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/intersectzero/15: 886.05 -> 878.1 ns/op (-0.90%)
+BenchmarkProductionBatch/Repeated/intersectzero/15: 1000 -> 979.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/intersectzero/15: 1188 -> 1083.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/intersectzero/5: 697.2 -> 697.95 ns/op (+0.11%)
+BenchmarkProductionBatch/Repeated/intersectzero/5: 916.5 -> 917 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/slotzero/1: 339.65 -> 345.3 ns/op (+1.66%)
+BenchmarkProductionBatch/Repeated/slotzero/1: 500 -> 520.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/slotzero/100: 1298.5 -> 1297.5 ns/op (-0.08%)
+BenchmarkProductionBatch/Repeated/slotzero/100: 1354.5 -> 1334 p99-ns/request
+BenchmarkProductionBatch/Repeated/slotzero/100: 1604 -> 3896 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/slotzero/15: 671.3 -> 672.15 ns/op (+0.13%)
+BenchmarkProductionBatch/Repeated/slotzero/15: 750 -> 729.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/slotzero/15: 792 -> 812.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/slotzero/5: 396.65 -> 391.3 ns/op (-1.35%)
+BenchmarkProductionBatch/Repeated/slotzero/5: 541 -> 520.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/storezero/1: 299.8 -> 305.4 ns/op (+1.87%)
+BenchmarkProductionBatch/Repeated/storezero/1: 333.5 -> 334 p99-ns/request
+BenchmarkProductionBatch/Repeated/storezero/1: 416.5 -> 437.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/storezero/15: 759.65 -> 758.1 ns/op (-0.20%)
+BenchmarkProductionBatch/Repeated/storezero/15: 833.5 -> 833 p99-ns/request
+BenchmarkProductionBatch/Repeated/storezero/5: 401.7 -> 398.6 ns/op (-0.77%)
+BenchmarkProductionBatch/Repeated/storezero/5: 417 -> 458 p99-ns/request
+BenchmarkProductionBatch/Repeated/zero/1: 205.5 -> 204.95 ns/op (-0.27%)
+BenchmarkProductionBatch/Repeated/zero/1: 292 -> 312.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/zero/100: 1378 -> 1375.5 ns/op (-0.18%)
+BenchmarkProductionBatch/Repeated/zero/100: 1437.5 -> 1417 p99-ns/request
+BenchmarkProductionBatch/Repeated/zero/100: 1541.5 -> 6167 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/zero/15: 345.2 -> 344.9 ns/op (-0.09%)
+BenchmarkProductionBatch/Repeated/zero/15: 458.5 -> 459 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/zero/5: 245.2 -> 246.1 ns/op (+0.37%)
+{"benchmark": "BenchmarkProductionBatch/Fresh/slotzero/100", "unit": "ns/op", "delta_percent": 0.26861089792786785, "p_two_sided": 0.032467532467532464, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkProductionBatch/Fresh/slotzero/100", "unit": "p99.9-ns/request", "delta_percent": 20.01010611419909, "p_two_sided": 0.04112554112554113, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkProductionBatch/Repeated/storezero/1", "unit": "ns/op", "delta_percent": 1.867911941294187, "p_two_sided": 0.017316017316017316, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkProductionBatch/Repeated/storezero/1", "unit": "p99.9-ns/request", "delta_percent": 5.042016806722693, "p_two_sided": 0.04329004329004329, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkProductionBatch/Repeated/zero/100", "unit": "p99.9-ns/request", "delta_percent": 300.06487187804083, "p_two_sided": 0.02813852813852814, "state": "slower", "samples_per_variant": [6, 6]}
+Checked 75 latency metrics; exploratory, without multiplicity adjustment.
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkAuditProductionBoundary/intersectzero/Width32: 1307.5 -> 1307 ns/op (-0.04%)
+BenchmarkAuditProductionBoundary/intersectzero/Width32: 1500 -> 1520.5 p99.9-ns/request
+BenchmarkAuditProductionBoundary/intersectzero/Width64: 2005 -> 2014.5 ns/op (+0.47%)
+BenchmarkAuditProductionBoundary/intersectzero/Width64: 2104.5 -> 2125 p99-ns/request
+BenchmarkAuditProductionBoundary/intersectzero/Width64: 2208.5 -> 2271 p99.9-ns/request
+BenchmarkAuditProductionBoundary/tiny/Width16: 1976.5 -> 1999.5 ns/op (+1.16%)
+BenchmarkAuditProductionBoundary/tiny/Width16: 2604.5 -> 2625 p99-ns/request
+BenchmarkAuditProductionBoundary/tiny/Width16: 2688 -> 2750 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/storezero/100: 1432.5 -> 1434 ns/op (+0.10%)
+BenchmarkProductionBatch/Fresh/storezero/100: 1896 -> 1875 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/alternating/15: 2541 -> 2568.5 ns/op (+1.08%)
+BenchmarkProductionBatch/Repeated/alternating/15: 4520.5 -> 4624.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/alternating/15: 4667 -> 4688 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/alternating/5: 1583.5 -> 1588 ns/op (+0.28%)
+BenchmarkProductionBatch/Repeated/alternating/5: 2916.5 -> 3000 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/broad/1: 2762.5 -> 2756 ns/op (-0.24%)
+BenchmarkProductionBatch/Repeated/broad/1: 5167 -> 5312.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/broad/1: 28770.5 -> 28375 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/broad/5: 2222 -> 2293.5 ns/op (+3.22%)
+BenchmarkProductionBatch/Repeated/broad/5: 2854 -> 2937.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/broad/5: 3042 -> 3250 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/identical/5: 2031.5 -> 2029 ns/op (-0.12%)
+BenchmarkProductionBatch/Repeated/identical/5: 2999.5 -> 2958.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/identical/5: 3063 -> 3208 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/intersectzero/1: 1705.5 -> 1683.5 ns/op (-1.29%)
+BenchmarkProductionBatch/Repeated/intersectzero/1: 3917 -> 3687.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/intersectzero/1: 27354 -> 26687.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/medium/1: 1844 -> 1883.5 ns/op (+2.14%)
+BenchmarkProductionBatch/Repeated/medium/1: 3687 -> 3708.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/medium/1: 27021.5 -> 27312.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/medium/5: 2163 -> 2038.5 ns/op (-5.76%)
+BenchmarkProductionBatch/Repeated/medium/5: 2812 -> 2750 p99-ns/request
+BenchmarkProductionBatch/Repeated/medium/5: 3145.5 -> 3166.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/mixed/1: 1989.5 -> 1999.5 ns/op (+0.50%)
+BenchmarkProductionBatch/Repeated/mixed/1: 4250 -> 4229.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/mixed/1: 26958.5 -> 27624.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/mixed/5: 2240.5 -> 2251 ns/op (+0.47%)
+BenchmarkProductionBatch/Repeated/mixed/5: 3583.5 -> 3625 p99-ns/request
+BenchmarkProductionBatch/Repeated/mixed/5: 3771.5 -> 3896 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/rotate/5: 2645.5 -> 2637 ns/op (-0.32%)
+BenchmarkProductionBatch/Repeated/rotate/5: 5250 -> 5166.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/storezero/100: 1431 -> 1430.5 ns/op (-0.03%)
+BenchmarkProductionBatch/Repeated/storezero/100: 1458.5 -> 1500 p99-ns/request
+BenchmarkProductionBatch/Repeated/storezero/100: 1604.5 -> 1584 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/tiny/1: 1636 -> 1647.5 ns/op (+0.70%)
+BenchmarkProductionBatch/Repeated/tiny/1: 3291.5 -> 3416.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/tiny/1: 26604 -> 26583.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/tiny/15: 1846.5 -> 1849 ns/op (+0.14%)
+BenchmarkProductionBatch/Repeated/tiny/15: 2500 -> 2520.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/tiny/5: 1355 -> 1361 ns/op (+0.44%)
+BenchmarkProductionBatch/Repeated/tiny/5: 1750 -> 1791.5 p99.9-ns/request
+BenchmarkRedundantProductionMiss/activity/Width1: 1470 -> 1472 ns/op (+0.14%)
+BenchmarkRedundantProductionMiss/activity/Width1: 3313 -> 3312.5 p99-ns/request
+BenchmarkRedundantProductionMiss/activity/Width1: 26979 -> 27124.5 p99.9-ns/request
+BenchmarkRedundantProductionMiss/activity/Width15: 2717.5 -> 2684 ns/op (-1.23%)
+BenchmarkRedundantProductionMiss/activity/Width15: 4187 -> 4104 p99-ns/request
+BenchmarkRedundantProductionMiss/activity/Width15: 4333.5 -> 4354 p99.9-ns/request
+BenchmarkRedundantProductionMiss/activity/Width5: 1881 -> 1901 ns/op (+1.06%)
+BenchmarkRedundantProductionMiss/activity/Width5: 3104.5 -> 3187 p99-ns/request
+BenchmarkRedundantProductionMiss/activity/Width5: 3270.5 -> 3375 p99.9-ns/request
+BenchmarkRedundantProductionMiss/mixed/Width1: 1569.5 -> 1596.5 ns/op (+1.72%)
+BenchmarkRedundantProductionMiss/mixed/Width1: 3292 -> 3333.5 p99-ns/request
+BenchmarkRedundantProductionMiss/mixed/Width1: 17604 -> 13875 p99.9-ns/request
+BenchmarkRedundantProductionMiss/mixed/Width5: 2189 -> 2208 ns/op (+0.87%)
+BenchmarkRedundantProductionMiss/mixed/Width5: 3541.5 -> 3542 p99-ns/request
+BenchmarkRedundantProductionMiss/mixed/Width5: 3667 -> 3688 p99.9-ns/request
+BenchmarkRedundantProductionMiss/slot/Width1: 1619.5 -> 1595 ns/op (-1.51%)
+BenchmarkRedundantProductionMiss/slot/Width1: 3520.5 -> 3375 p99-ns/request
+BenchmarkRedundantProductionMiss/slot/Width1: 26562.5 -> 17062.5 p99.9-ns/request
+BenchmarkRedundantProductionMiss/slot/Width5: 2122 -> 2107.5 ns/op (-0.68%)
+BenchmarkRedundantProductionMiss/slot/Width5: 3541.5 -> 3478.5 p99-ns/request
+BenchmarkRedundantProductionMiss/slot/Width5: 3604.5 -> 3625 p99.9-ns/request
+{"benchmark": "BenchmarkProductionBatch/Repeated/alternating/15", "unit": "p99-ns/request", "delta_percent": 2.300630461232167, "p_two_sided": 0.012987012987012988, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkProductionBatch/Repeated/mixed/1", "unit": "p99.9-ns/request", "delta_percent": 2.470463861119865, "p_two_sided": 0.04112554112554113, "state": "slower", "samples_per_variant": [6, 6]}
+Checked 78 latency metrics; exploratory, without multiplicity adjustment.
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkAuditProductionBoundary/alternating/Width16: 2764 -> 2731 ns/op (-1.19%)
+BenchmarkAuditProductionBoundary/alternating/Width16: 4729.5 -> 4687 p99-ns/request
+BenchmarkAuditProductionBoundary/alternating/Width16: 4979 -> 4812 p99.9-ns/request
+BenchmarkAuditProductionBoundary/alternating/Width32: 4131.5 -> 4111 ns/op (-0.50%)
+BenchmarkAuditProductionBoundary/alternating/Width32: 8104 -> 8083.5 p99-ns/request
+BenchmarkAuditProductionBoundary/alternating/Width32: 8875 -> 8438 p99.9-ns/request
+BenchmarkAuditProductionBoundary/alternating/Width64: 7034.5 -> 6974 ns/op (-0.86%)
+BenchmarkAuditProductionBoundary/alternating/Width64: 12937.5 -> 12666.5 p99-ns/request
+BenchmarkAuditProductionBoundary/alternating/Width64: 13187 -> 12833.5 p99.9-ns/request
+BenchmarkAuditProductionBoundary/broad/Width16: 3726.5 -> 3600 ns/op (-3.39%)
+BenchmarkAuditProductionBoundary/broad/Width16: 5479 -> 5354.5 p99-ns/request
+BenchmarkAuditProductionBoundary/broad/Width16: 5791.5 -> 5770.5 p99.9-ns/request
+BenchmarkAuditProductionBoundary/broad/Width32: 5683.5 -> 5760.5 ns/op (+1.35%)
+BenchmarkAuditProductionBoundary/broad/Width32: 8500.5 -> 8583.5 p99-ns/request
+BenchmarkAuditProductionBoundary/broad/Width32: 9229 -> 9146 p99.9-ns/request
+BenchmarkAuditProductionBoundary/identical/Width16: 3407.5 -> 3470.5 ns/op (+1.85%)
+BenchmarkAuditProductionBoundary/identical/Width16: 4333.5 -> 4520.5 p99-ns/request
+BenchmarkAuditProductionBoundary/identical/Width16: 4438 -> 4667 p99.9-ns/request
+BenchmarkAuditProductionBoundary/identical/Width32: 5325.5 -> 5344 ns/op (+0.35%)
+BenchmarkAuditProductionBoundary/identical/Width32: 6375 -> 6437.5 p99-ns/request
+BenchmarkAuditProductionBoundary/medium/Width16: 3515.5 -> 3544 ns/op (+0.81%)
+BenchmarkAuditProductionBoundary/medium/Width16: 4958.5 -> 5062 p99-ns/request
+BenchmarkAuditProductionBoundary/medium/Width16: 5229.5 -> 5375 p99.9-ns/request
+BenchmarkAuditProductionBoundary/medium/Width32: 4983.5 -> 4973 ns/op (-0.21%)
+BenchmarkAuditProductionBoundary/medium/Width32: 6625 -> 6604.5 p99-ns/request
+BenchmarkAuditProductionBoundary/medium/Width32: 6958.5 -> 7187.5 p99.9-ns/request
+BenchmarkAuditProductionBoundary/mixed/Width16: 3502.5 -> 3452.5 ns/op (-1.43%)
+BenchmarkAuditProductionBoundary/mixed/Width16: 6458 -> 6417 p99-ns/request
+BenchmarkAuditProductionBoundary/mixed/Width16: 6542 -> 6541.5 p99.9-ns/request
+BenchmarkAuditProductionBoundary/mixed/Width32: 4852 -> 4898 ns/op (+0.95%)
+BenchmarkAuditProductionBoundary/mixed/Width32: 9562.5 -> 9625.5 p99-ns/request
+BenchmarkAuditProductionBoundary/mixed/Width32: 9729.5 -> 9917 p99.9-ns/request
+BenchmarkAuditProductionBoundary/partial/Width16: 6617.5 -> 6612 ns/op (-0.08%)
+BenchmarkAuditProductionBoundary/partial/Width16: 10666.5 -> 10646 p99-ns/request
+BenchmarkAuditProductionBoundary/partial/Width16: 11250.5 -> 11292 p99.9-ns/request
+BenchmarkAuditProductionBoundary/rotate/Width16: 4777.5 -> 4821.5 ns/op (+0.92%)
+BenchmarkAuditProductionBoundary/rotate/Width16: 10062.5 -> 10167 p99-ns/request
+BenchmarkAuditProductionBoundary/rotate/Width16: 10354.5 -> 10375 p99.9-ns/request
+BenchmarkAuditProductionBoundary/rotate/Width32: 6775.5 -> 6777.5 ns/op (+0.03%)
+BenchmarkAuditProductionBoundary/rotate/Width32: 13604 -> 13646 p99-ns/request
+BenchmarkAuditProductionBoundary/rotate/Width32: 13937.5 -> 13833.5 p99.9-ns/request
+BenchmarkAuditProductionBoundary/tiny/Width32: 2723 -> 2741.5 ns/op (+0.68%)
+BenchmarkAuditProductionBoundary/tiny/Width32: 3292 -> 3374.5 p99-ns/request
+BenchmarkAuditProductionBoundary/tiny/Width32: 3458.5 -> 3708.5 p99.9-ns/request
+BenchmarkAuditProductionBoundary/tiny/Width64: 4487 -> 4498 ns/op (+0.25%)
+BenchmarkAuditProductionBoundary/tiny/Width64: 5584 -> 5625 p99-ns/request
+BenchmarkAuditProductionBoundary/tiny/Width64: 5771 -> 6041.5 p99.9-ns/request
+BenchmarkProductionBatch/Fresh/intersectzero/100: 2818 -> 2822 ns/op (+0.14%)
+BenchmarkProductionBatch/Fresh/intersectzero/100: 2958 -> 3000 p99-ns/request
+BenchmarkProductionBatch/Fresh/intersectzero/100: 3625 -> 3896 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/broad/15: 3368.5 -> 3437.5 ns/op (+2.05%)
+BenchmarkProductionBatch/Repeated/broad/15: 5041.5 -> 5125 p99-ns/request
+BenchmarkProductionBatch/Repeated/broad/15: 6416.5 -> 5604.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/identical/15: 3221.5 -> 3264 ns/op (+1.32%)
+BenchmarkProductionBatch/Repeated/identical/15: 4167 -> 4250 p99-ns/request
+BenchmarkProductionBatch/Repeated/identical/15: 4416.5 -> 4354.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/intersectzero/100: 2801 -> 2799 ns/op (-0.07%)
+BenchmarkProductionBatch/Repeated/intersectzero/100: 2916.5 -> 2937.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/intersectzero/100: 3166.5 -> 3125 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/medium/15: 3327.5 -> 3226.5 ns/op (-3.04%)
+BenchmarkProductionBatch/Repeated/medium/15: 4750 -> 4708.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/medium/15: 5125 -> 5062 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/mixed/15: 3252 -> 3305 ns/op (+1.63%)
+BenchmarkProductionBatch/Repeated/mixed/15: 6083 -> 6208 p99-ns/request
+BenchmarkProductionBatch/Repeated/mixed/15: 6208.5 -> 6354.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/partial/15: 6255.5 -> 6254 ns/op (-0.02%)
+BenchmarkProductionBatch/Repeated/partial/15: 9479 -> 9416.5 p99-ns/request
+BenchmarkProductionBatch/Repeated/partial/15: 10125 -> 9979 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/partial/5: 3249.5 -> 3244.5 ns/op (-0.15%)
+BenchmarkProductionBatch/Repeated/partial/5: 4895.5 -> 4834 p99-ns/request
+BenchmarkProductionBatch/Repeated/partial/5: 5500 -> 5145.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/rotate/15: 4549 -> 4537 ns/op (-0.26%)
+BenchmarkProductionBatch/Repeated/rotate/15: 9417 -> 9375 p99-ns/request
+BenchmarkProductionBatch/Repeated/rotate/15: 9750 -> 9604.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/tiny/100: 6439.5 -> 6426 ns/op (-0.21%)
+BenchmarkProductionBatch/Repeated/tiny/100: 7896 -> 7896.5 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/unrelated/5: 3503 -> 3481.5 ns/op (-0.61%)
+BenchmarkProductionBatch/Repeated/unrelated/5: 6041.5 -> 6021 p99-ns/request
+BenchmarkProductionBatch/Repeated/unrelated/5: 6416.5 -> 6333.5 p99.9-ns/request
+BenchmarkRedundantProductionMiss/mixed/Width15: 3233.5 -> 3235.5 ns/op (+0.06%)
+BenchmarkRedundantProductionMiss/mixed/Width15: 5833 -> 5854.5 p99-ns/request
+BenchmarkRedundantProductionMiss/mixed/Width15: 5959 -> 6062.5 p99.9-ns/request
+BenchmarkRedundantProductionMiss/slot/Width15: 3059 -> 3055.5 ns/op (-0.11%)
+BenchmarkRedundantProductionMiss/slot/Width15: 5062.5 -> 4937.5 p99.9-ns/request
+{"benchmark": "BenchmarkProductionBatch/Repeated/mixed/15", "unit": "ns/op", "delta_percent": 1.6297662976629823, "p_two_sided": 0.0367965367965368, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkProductionBatch/Repeated/mixed/15", "unit": "p99-ns/request", "delta_percent": 2.054907118198268, "p_two_sided": 0.006493506493506494, "state": "slower", "samples_per_variant": [6, 6]}
+{"benchmark": "BenchmarkProductionBatch/Repeated/mixed/15", "unit": "p99.9-ns/request", "delta_percent": 2.3516147217524264, "p_two_sided": 0.030303030303030304, "state": "slower", "samples_per_variant": [6, 6]}
+Checked 87 latency metrics; exploratory, without multiplicity adjustment.
+review 0 baseline
+review 1 candidate
+review 2 candidate
+review 3 baseline
+review 4 baseline
+review 5 candidate
+review 6 baseline
+review 7 candidate
+review 8 candidate
+review 9 baseline
+review 10 baseline
+review 11 candidate
+BenchmarkAuditProductionBoundary/unrelated/Width64: 34776 -> 34907.5 ns/op (+0.38%)
+BenchmarkAuditProductionBoundary/unrelated/Width64: 42562.5 -> 42729 p99-ns/request
+BenchmarkAuditProductionBoundary/unrelated/Width64: 47812.5 -> 48000 p99.9-ns/request
+BenchmarkProductionBatch/Repeated/unrelated/100: 50734 -> 50655.5 ns/op (-0.15%)
+BenchmarkProductionBatch/Repeated/unrelated/100: 58249.5 -> 57958 p99-ns/request
+BenchmarkProductionBatch/Repeated/unrelated/100: 68562.5 -> 71937.5 p99.9-ns/request
+Checked 6 latency metrics; exploratory, without multiplicity adjustment.
+DONE search

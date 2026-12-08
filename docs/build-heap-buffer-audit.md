@@ -187,3 +187,5 @@ implementation or candidate performance claim is accepted by this audit.
 ## Evidence
 
 [Profile/census sources, raw data and reproduction](experiments/build-heap-buffer-audit-20261208/README.md).
+
+Execution and admission results are maintained in [Build heap experiments](build-heap-experiments.md).

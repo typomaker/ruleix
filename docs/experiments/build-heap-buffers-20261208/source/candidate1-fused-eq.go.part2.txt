@@ -1,0 +1,24 @@
+		if set.source != 0 {
+			r.values.hint++
+		}
+	}
+}
+func (r *eqRule[T, V, K]) equalitySourceCount() int { return r.values.hint }
+func (r *eqRule[T, V, K]) visitEqualitySources(visit func(equalitySourcePair)) {
+	visit(equalitySourcePair{wildcard: r.wildcardSource})
+	for i := range r.values.sets {
+		set := r.values.sets[i]
+		if set.source != 0 {
+			visit(equalitySourcePair{wildcard: r.wildcardSource, posting: set.source})
+		}
+	}
+}
+func (r *eqRule[T, V, K]) assignEqualityClasses(classes map[equalitySourcePair]uint32) {
+	r.wildcardClass = classes[equalitySourcePair{wildcard: r.wildcardSource}]
+	for i := range r.values.sets {
+		set := &r.values.sets[i]
+		if set.source != 0 {
+			set.class = classes[equalitySourcePair{wildcard: r.wildcardSource, posting: set.source}]
+		}
+	}
+}
