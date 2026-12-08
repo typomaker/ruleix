@@ -36,8 +36,17 @@ updated only when a new canonical entry point is required.
 - Develop every feature in its own dedicated branch created from `main`, using
   a separate Git worktree for that branch. Keep each feature's working files
   isolated from other tasks.
-- Use task-specific directories for build outputs, temporary files, profiles,
-  and measurement results. Do not reuse or overwrite another task's artifacts.
+- Store all project-generated temporary files in task-specific subdirectories
+  of the project-root `.tmp/` directory. This includes build outputs, scratch
+  code, test binaries, logs, profiles, raw measurement results, and temporary
+  reports. Do not store project scratch artifacts outside the project directory,
+  including in `/tmp` or `/private/tmp`. Configure temporary and output paths
+  accordingly, and remove disposable task artifacts after use. Do not reuse or
+  overwrite another task's artifacts.
+- Keep `/.tmp/` in `.gitignore`. Never stage or commit `.tmp/` or its contents,
+  including by force-adding ignored files. Temporary reports and raw working
+  artifacts belong in `.tmp/`; maintained project documentation belongs in
+  `docs/`.
 - Run benchmarks sequentially on the same machine across all tasks and
   worktrees. Coordinate exclusive measurement runs so that benchmarks do not
   overlap with other benchmarks or resource-intensive builds and tests. Git
