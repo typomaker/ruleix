@@ -44,7 +44,7 @@ complete evidence remain <=500 lines per text file.
 ## Status
 
 - Candidate 1: accept the fused interning count after all gates below.
-- Candidate 2: bounded Build-local prototype prepared; actual measurements pending.
+- Candidate 2: accept bounded, lazily admitted Build-local reuse after the gates below.
 
 ## Candidate 1: equality-class scratch reservation
 
@@ -125,7 +125,7 @@ bin. Counters/trace and this ownership argument precede production measurement.
 ## Candidate 1 final admission
 
 Accept the fused existing-traversal counter, with no second posting scan. No
-Search speedup is claimed. All106 scalar/boundary digests match; the 32 selected
+Search speedup is claimed. All 106 scalar/boundary digests match; the 32 selected
 independent confirmations show no resolved slower metric. A separately declared
 12-process-per-variant broad/5 series (100000 calls each, no sample pooling)
 reports mean-0.88% (p=.600), p99+0.73% (p=.853), p99.9-1.15% (p=.966).
@@ -156,3 +156,93 @@ before measurements and checked again before commit. All 59 unrelated staged
 user deltas are preserved through a separate commit index.
 
 [Scripts, frozen patches, every raw series, profiles and checks](experiments/build-heap-buffers-20261208/README.md).
+
+## Candidate 2 implementation
+
+The frozen patch compares d50a1060298358ac22989e62775c6b5e8f6cb260 with
+candidate2/pair/prepared.json. The workspace manager is 16 bytes on arm64;
+its bin headers allocate a 4096-byte slab only on the 1024th eligible release.
+Earlier released arrays are discarded normally. This limits overhead on small
+builds; the trace above is a pre-admission potential ceiling, not a prediction
+of admitted pool hits. Five bins still hold at most 32 arrays each.
+
+Only full Build enables the mutable wrapper; standalone state construction keeps
+its concrete Eq type. The allocator shares one workspace across Eq children;
+published Eq layouts remain unchanged. UInt32 buffers need no pointer clearing:
+acquisition resets length, growth copies all visible IDs, insertion writes new
+entries and conversion copies into Roaring before returning the array. Tests
+explicitly reuse a converted 32-ID array for a different posting and prove that
+old bitmap values and new small-posting IDs cannot alias or expose stale IDs.
+
+## Candidate 2 final admission
+
+Accept bounded reuse of replaced buffers. These are measurements against the
+accepted candidate1 parent d50a1060, not against an unaccepted intermediate.
+The original dump, P1/GOGC100 and six-process interleaving remain unchanged.
+The original fixed iteration plan is retained. An unexpected Go process caused
+the harness to stop before the next run. Its start time was unavailable, so the
+previous whole group and partial group were excluded and replayed; all excluded
+samples and the predetermined replay selection remain evidence.
+
+| Mode | Allocated MB before/after | Peak above input MB before/after | Retained above input MB before/after | Build ms before/after |
+| --- | --- | --- | --- | --- |
+| cold | 9.4153 / 9.1470 | 9.4158 / 9.1475 | 2.7369 / 2.7246 | 150.473 / 149.590 |
+| warm-rebuild | 3.2985 / 3.0302 | 12.7143 / 12.1777 | 2.5695 / 2.5568 | 145.674 / 148.130 |
+| clean-rebuild | 3.2989 / 3.0306 | 6.0362 / 5.7581 | 2.5692 / 2.5566 | 146.501 / 147.102 |
+
+Normal allocation falls 268304 bytes per Build. Rate1 profiles attribute small
+array allocation to 778176->505360 bytes; bin headers add 4096 temporary bytes,
+with other small metadata accounting for the remaining net cost. Bin-header
+storage does not survive in the final in-use profile. Retained small-array
+allocation is 482320->469712 bytes; total Build-attributed retention is
+2736736->2724304 bytes. Logical posting IDs and representation thresholds stay
+unchanged. Allocation packing is a plausible explanation for the small retained
+saving; an exact per-object packing attribution was not established.
+
+The initial warm Build mean difference prompted an independent repeat:
+146.064->146.549 ms, p=.589, so no resolved Build slowdown or speedup is claimed.
+All 106 Search cases and scalar/boundary digests pass, including early and late
+empty results. All 12 selected independent confirmations are retained. The
+Fresh broad/100 p99.9 signal remains visible there: initial+2.75%, independent
++3.46% (exploratory p=.0303). Before admission, matched CPU/allocation profiles
+and one fixed12-process-per-variant focused series were declared and collected.
+The focused series reports mean+0.118% (p=.325), p99-0.363% (p=.211), and
+p99.9+0.082% (p=.660). It does not reproduce the tail slowdown. No source or
+binary changes occurred between these series and no samples were pooled or
+repeated adaptively until favorable. CPU profiles are dominated by benchmark
+start/stop bookkeeping and do not resolve this small tail difference; no exact
+CPU-cause claim is made. Finite sampling cannot exclude arbitrary small changes.
+
+Full dump/examples tests, vet, v2 lint and targeted race pass. Changed executable
+coverage is 85/85 (100%). Tests cover bounded bins, nil/unsupported fallback,
+copy-before-release, sorted insertion/duplicates,32->bitmap conversion, lazy
+admission and concurrent old-index readers during differently sized rebuilds.
+A converted array is actually reused by a different posting without changing
+the old bitmap or exposing stale IDs. Builder hints and published Eq layouts
+retain their existing contracts. The buffer helpers are called by insertion;
+Search does not call them. All 59 unrelated staged user deltas remain protected.
+
+This is workload-dependent reuse, not a universal Build speedup: small/singleton
+builds still carry lightweight temporary manager/wrapper bookkeeping, while the
+4096-byte slab is deferred until 1024 eligible releases. The benchmark binary
+also grows 11929554->12634322 bytes, including generated code/debug/type metadata;
+heap, binary size and whole-process RSS are distinct measurements.
+
+## Combined memory checkpoint and RSS correction
+
+Adjacent parent comparisons imply allocation about 10.2881->9.1470 MB cold
+(-11.1%) and 4.1717->3.0306 MB clean rebuild (-27.4%). Additional observed heap
+peaks above input are about 10.29->9.15 MB cold,14.46->12.18 MB rebuild without
+GC and 6.91->5.76 MB clean rebuild. Post-GC index-plus-builder heap is about
+2.737->2.725 MB cold and 2.569->2.557 MB after rebuild. These are endpoint
+summaries from adjacent comparisons, not a new direct paired latency experiment.
+
+The original RSS collector can sample zero after process exit while the stage
+file still says retained. Supplemental RSS uses the last positive retained-stage
+sample, preserving every raw sample and marking zeros unavailable. See
+[rss-derived.json](experiments/build-heap-buffers-20261208/rss-derived.json) and
+[rss.py](experiments/build-heap-buffers-20261208/rss.py). RSS spans the whole
+process and varies substantially; no RSS reduction is claimed. Heap values above
+come directly from MemStats and are unaffected by this correction.
+
+[Candidate2 source, every series, interrupted samples, profiles and checks](experiments/build-heap-buffers-20261208/candidate2/README.md).

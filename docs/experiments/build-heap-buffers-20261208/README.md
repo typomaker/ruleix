@@ -26,3 +26,5 @@ All scripts serialize heavy work via /private/tmp/ruleix-benchmark.lock. Use the
 compatible v2 linter path recorded by checks.py. Do not mix independent series or
 rate1 profiles with normal-rate timing. archive.json records normalization and
 hashes; original source hashes in prepared.json are the acceptance authority.
+
+[Candidate2 measurements and admission](candidate2/README.md) add bounded reuse, lazy admission, complete checks and the fixed focused tail comparison. Supplemental RSS is corrected by rss.py without changing raw data.

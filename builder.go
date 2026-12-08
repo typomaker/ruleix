@@ -118,7 +118,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	if entries == nil {
 		return nil, buildStatistics{}, fmt.Errorf("ruleix: nil entry sequence")
 	}
-	ids := &nodeIDAllocator{}
+	ids := &nodeIDAllocator{reuseEqualityBuffers: true}
 	state := schema.newState(ids, hints)
 	if err := validateLossyPolicies(state, "Lossy"); err != nil {
 		return nil, buildStatistics{}, err

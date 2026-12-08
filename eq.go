@@ -51,9 +51,11 @@ func (i *equalityIndex[V]) get(value V) *equalitySet {
 	}
 	return &i.sets[offset]
 }
-func (i *equalityIndex[V]) add(value V, id uint32) {
+func (i *equalityIndex[V]) add(value V, id uint32) { i.addWithBuffers(value, id, nil) }
+
+func (i *equalityIndex[V]) addWithBuffers(value V, id uint32, buffers *equalityBuildBuffers) {
 	if set := i.get(value); set != nil {
-		set.add(id)
+		set.addWithBuffers(id, buffers)
 		return
 	}
 	if i.offsets == nil && i.count < uint8(len(i.keys)) {
@@ -135,52 +137,6 @@ func (i *equalityIndex[V]) visit(visit func(V, *equalitySet)) {
 	for key, offset := range i.offsets {
 		visit(key, &i.sets[offset])
 	}
-}
-
-func (s *equalitySet) add(id uint32) {
-	if s.bits != nil {
-		if s.source != 0 {
-			s.source, s.class = 0, 0
-		}
-		s.bits.Add(id)
-		return
-	}
-	if s.small == nil {
-		if s.single == id {
-			return
-		}
-		if s.single < id {
-			s.small = []uint32{s.single, id}
-		} else {
-			s.small = []uint32{id, s.single}
-		}
-		return
-	}
-	if len(s.small) < equalityArrayLimit {
-		if id > s.small[len(s.small)-1] {
-			s.small = append(s.small, id)
-			return
-		}
-		pos, found := slices.BinarySearch(s.small, id)
-		if found {
-			return
-		}
-		s.small = append(s.small, 0)
-		copy(s.small[pos+1:], s.small[pos:])
-		s.small[pos] = id
-		return
-	}
-	if _, found := slices.BinarySearch(s.small, id); found {
-		return
-	}
-	s.bits = roaring.New()
-	// AddMany eagerly chooses a dense bitmap container for some sparse batches.
-	// Incremental Add preserves Roaring's compact array container here.
-	for _, existing := range s.small {
-		s.bits.Add(existing)
-	}
-	s.bits.Add(id)
-	s.small = nil
 }
 
 func (s *equalitySet) cardinality() uint64 {
@@ -284,12 +240,19 @@ func (r *eqRule[T, V, K]) canonicalDescriptor() canonicalRuleDescriptor {
 }
 func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics) Rule[T] {
 	id := ids.allocate()
-	return &eqRule[T, V, K]{
+	state := &eqRule[T, V, K]{
 		nodeID: id, get: r.get, codec: r.codec,
 		encode: r.encode, coarsen: r.coarsen, less: r.less, firstGeneration: r.firstGeneration,
 		wildcard: roaring.New(),
 		values:   newEqualityIndex[K](capacityHint(hints.node(id).equalityValues)),
 	}
+	if !ids.reuseEqualityBuffers {
+		return state
+	}
+	if ids.equalityBuffers == nil {
+		ids.equalityBuffers = new(equalityBuildBuffers)
+	}
+	return &equalityBuildRule[T, V, K]{eqRule: state, buffers: ids.equalityBuffers}
 }
 func (*eqRule[T, V, K]) validate(T) error { return nil }
 func (r *eqRule[T, V, K]) insert(v T, id uint32) {

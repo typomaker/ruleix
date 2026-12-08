@@ -1,0 +1,86 @@
+Changed executable lines covered: 85/85 (100.0%)
+builder.go:121 covered ids := &nodeIDAllocator{reuseEqualityBuffers: true}
+eq.go:54 covered func (i *equalityIndex[V]) add(value V, id uint32) { i.addWithBuffers(value, id, nil) }
+eq.go:58 covered set.addWithBuffers(id, buffers)
+eq.go:243 covered state := &eqRule[T, V, K]{
+eq.go:249 covered if !ids.reuseEqualityBuffers {
+eq.go:250 covered return state
+eq.go:252 covered if ids.equalityBuffers == nil {
+eq.go:253 covered ids.equalityBuffers = new(equalityBuildBuffers)
+eq.go:255 covered return &equalityBuildRule[T, V, K]{eqRule: state, buffers: ids.equalityBuffers}
+equality_build_buffers.go:23 covered switch capacity {
+equality_build_buffers.go:25 covered return 0
+equality_build_buffers.go:27 covered return 1
+equality_build_buffers.go:29 covered return 2
+equality_build_buffers.go:31 covered return 3
+equality_build_buffers.go:33 covered return 4
+equality_build_buffers.go:35 covered return -1
+equality_build_buffers.go:40 covered slot := equalityBufferSlot(capacity)
+equality_build_buffers.go:41 covered if b != nil && slot >= 0 && b.counts[slot] != 0 {
+equality_build_buffers.go:42 covered b.counts[slot]--
+equality_build_buffers.go:43 covered last := b.counts[slot]
+equality_build_buffers.go:44 covered buffer := b.bins[slot][last]
+equality_build_buffers.go:45 covered b.bins[slot][last] = nil
+equality_build_buffers.go:46 covered return buffer[:0]
+equality_build_buffers.go:48 covered return make([]uint32, 0, capacity)
+equality_build_buffers.go:52 covered if b == nil {
+equality_build_buffers.go:53 covered return
+equality_build_buffers.go:55 covered slot := equalityBufferSlot(cap(buffer))
+equality_build_buffers.go:56 covered if slot < 0 {
+equality_build_buffers.go:57 covered return
+equality_build_buffers.go:59 covered if b.bins == nil {
+equality_build_buffers.go:60 covered b.released++
+equality_build_buffers.go:61 covered if b.released < equalityBufferAdmission {
+equality_build_buffers.go:62 covered return
+equality_build_buffers.go:64 covered b.bins = new([5][32][]uint32)
+equality_build_buffers.go:66 covered if b.counts[slot] == 32 {
+equality_build_buffers.go:67 covered return
+equality_build_buffers.go:69 covered b.bins[slot][b.counts[slot]] = buffer[:0]
+equality_build_buffers.go:70 covered b.counts[slot]++
+equality_build_buffers.go:74 covered if b == nil || len(buffer) < cap(buffer) {
+equality_build_buffers.go:75 covered return append(buffer, id)
+equality_build_buffers.go:77 covered grown := b.acquire(2 * cap(buffer))
+equality_build_buffers.go:78 covered grown = append(grown, buffer...)
+equality_build_buffers.go:79 covered grown = append(grown, id)
+equality_build_buffers.go:81 covered b.release(buffer)
+equality_build_buffers.go:82 covered return grown
+equality_build_buffers.go:94 covered value, ok := r.get(v)
+equality_build_buffers.go:95 covered if !ok {
+equality_build_buffers.go:96 covered r.wildcardCount = 0
+equality_build_buffers.go:97 covered r.wildcard.Add(id)
+equality_build_buffers.go:98 covered return
+equality_build_buffers.go:100 covered r.values.addWithBuffers(r.equalityKey(value), id, r.buffers)
+equality_build_buffers.go:103 covered func (s *equalitySet) add(id uint32) { s.addWithBuffers(id, nil) }
+equality_build_buffers.go:106 covered if s.bits != nil {
+equality_build_buffers.go:107 covered if s.source != 0 {
+equality_build_buffers.go:108 covered s.source, s.class = 0, 0
+equality_build_buffers.go:110 covered s.bits.Add(id)
+equality_build_buffers.go:111 covered return
+equality_build_buffers.go:113 covered if s.small == nil {
+equality_build_buffers.go:114 covered if s.single == id {
+equality_build_buffers.go:115 covered return
+equality_build_buffers.go:117 covered if s.single < id {
+equality_build_buffers.go:118 covered s.small = buffers.acquire(2)[:2]
+equality_build_buffers.go:119 covered s.small[0], s.small[1] = s.single, id
+equality_build_buffers.go:121 covered s.small = buffers.acquire(2)[:2]
+equality_build_buffers.go:122 covered s.small[0], s.small[1] = id, s.single
+equality_build_buffers.go:124 covered return
+equality_build_buffers.go:126 covered if len(s.small) < equalityArrayLimit {
+equality_build_buffers.go:127 covered if id > s.small[len(s.small)-1] {
+equality_build_buffers.go:128 covered s.small = buffers.append(s.small, id)
+equality_build_buffers.go:129 covered return
+equality_build_buffers.go:131 covered pos, found := slices.BinarySearch(s.small, id)
+equality_build_buffers.go:132 covered if found {
+equality_build_buffers.go:133 covered return
+equality_build_buffers.go:135 covered s.small = buffers.append(s.small, 0)
+equality_build_buffers.go:136 covered copy(s.small[pos+1:], s.small[pos:])
+equality_build_buffers.go:137 covered s.small[pos] = id
+equality_build_buffers.go:138 covered return
+equality_build_buffers.go:140 covered if _, found := slices.BinarySearch(s.small, id); found {
+equality_build_buffers.go:141 covered return
+equality_build_buffers.go:143 covered s.bits = roaring.New()
+equality_build_buffers.go:146 covered for _, existing := range s.small {
+equality_build_buffers.go:147 covered s.bits.Add(existing)
+equality_build_buffers.go:149 covered s.bits.Add(id)
+equality_build_buffers.go:150 covered buffers.release(s.small)
+equality_build_buffers.go:151 covered s.small = nil
