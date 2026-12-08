@@ -1,0 +1,201 @@
+package ruleix_test
+
+import (
+	"encoding/binary"
+	"fmt"
+	"iter"
+	"slices"
+	"testing"
+
+	"github.com/google/uuid"
+	"github.com/typomaker/ruleix"
+)
+
+type scaleSeed struct {
+	rows                         []productionDumpConstraint
+	ids                          []uuid.UUID
+	ranks                        [][3]uint64
+	modifiers, customers, stores map[uuid.UUID]uint64
+	order                        []uuid.UUID
+}
+
+func scaleRank(m map[uuid.UUID]uint64, id uuid.UUID) uint64 {
+	if rank, ok := m[id]; ok {
+		return rank
+	}
+	rank := uint64(len(m))
+	m[id] = rank
+	return rank
+}
+
+func scaleNewSeed(rows []productionDumpConstraint, ids []uuid.UUID) *scaleSeed {
+	s := &scaleSeed{rows: rows, ids: ids, ranks: make([][3]uint64, len(rows)), modifiers: make(map[uuid.UUID]uint64), customers: make(map[uuid.UUID]uint64), stores: make(map[uuid.UUID]uint64)}
+	for i, row := range rows {
+		if _, ok := s.modifiers[ids[i]]; !ok {
+			s.order = append(s.order, ids[i])
+		}
+		s.ranks[i] = [3]uint64{scaleRank(s.modifiers, ids[i]), scaleRank(s.customers, row.CustomerUUID), scaleRank(s.stores, row.StoreUUID)}
+	}
+	return s
+}
+
+// Odd multiplication and XOR bijectively scramble the ordinal, so UUID sorting
+// cannot accidentally satisfy the first-insertion-order correctness checks.
+func scaleUUID(kind byte, ordinal uint64) uuid.UUID {
+	id := uuid.UUID{0x52, 0x58, 0x53, 0x43, kind, 0, 0x40, 1}
+	binary.BigEndian.PutUint64(id[8:], ordinal*0x9e3779b97f4a7c15^0xa5a5a5a5a5a5a5a5)
+	return id
+}
+
+func (s *scaleSeed) item(copyIndex uint64, i int) (productionDumpConstraint, uuid.UUID) {
+	row := s.rows[i]
+	rank := s.ranks[i]
+	row.CustomerUUID = scaleUUID(2, copyIndex*uint64(len(s.customers))+rank[1]+1)
+	row.StoreUUID = scaleUUID(3, copyIndex*uint64(len(s.stores))+rank[2]+1)
+	return row, scaleUUID(1, copyIndex*uint64(len(s.modifiers))+rank[0]+1)
+}
+
+type scaleCounter struct{ Calls, Rows int }
+
+func (s *scaleSeed) stream(n int, counter *scaleCounter) iter.Seq2[productionDumpConstraint, uuid.UUID] {
+	return func(yield func(productionDumpConstraint, uuid.UUID) bool) {
+		counter.Calls++
+		for i := range n {
+			row, id := s.item(uint64(i/len(s.rows)), i%len(s.rows))
+			counter.Rows++
+			if !yield(row, id) {
+				return
+			}
+		}
+	}
+}
+
+func (s *scaleSeed) counts(n int) map[string]int {
+	full, tail := n/len(s.rows), n%len(s.rows)
+	a, b, c := make(map[uuid.UUID]bool), make(map[uuid.UUID]bool), make(map[uuid.UUID]bool)
+	days, types := make(map[string]bool), make(map[string]bool)
+	activity, slots := make(map[[2]int64]bool), make(map[[2]int64]bool)
+	for i, row := range s.rows {
+		days[row.SlotDay] = true
+		types[row.SlotType] = true
+		activity[[2]int64{row.Activity.since.Unix(), row.Activity.until.Unix()}] = true
+		slots[[2]int64{row.SlotTime.since.Unix(), row.SlotTime.until.Unix()}] = true
+		if i < tail {
+			a[s.ids[i]] = true
+			b[row.CustomerUUID] = true
+			c[row.StoreUUID] = true
+		}
+	}
+	return map[string]int{"rows": n, "full_copies": full, "partial_copy_rows": tail, "unique_ids": full*len(s.modifiers) + len(a), "unique_customers": full*len(s.customers) + len(b), "unique_stores": full*len(s.stores) + len(c), "slot_days": len(days), "slot_types": len(types), "activity_pairs": len(activity), "slot_time_pairs": len(slots)}
+}
+
+// Independent scalar union per ID, with each predicate evaluated over source
+// rows. This preserves current repeated-ID semantics even across different rows.
+func (s *scaleSeed) expected(q productionDumpConstraint, copyIndex uint64, count int) []uuid.UUID {
+	masks := make(map[uuid.UUID]uint8, len(s.modifiers))
+	for i, row := range s.rows[:count] {
+		var m uint8
+		if !row.Activity.since.After(q.Activity.since) {
+			m |= 1
+		}
+		if !row.Activity.until.Before(q.Activity.until) {
+			m |= 2
+		}
+		if !row.SlotTime.since.After(q.SlotTime.since) {
+			m |= 4
+		}
+		if !row.SlotTime.until.Before(q.SlotTime.until) {
+			m |= 8
+		}
+		if row.CustomerUUID == q.CustomerUUID {
+			m |= 16
+		}
+		if row.StoreUUID == q.StoreUUID {
+			m |= 32
+		}
+		if row.SlotDay == q.SlotDay {
+			m |= 64
+		}
+		if row.SlotType == q.SlotType {
+			m |= 128
+		}
+		masks[s.ids[i]] |= m
+	}
+	var out []uuid.UUID
+	for _, id := range s.order {
+		if masks[id] == 255 {
+			out = append(out, scaleUUID(1, copyIndex*uint64(len(s.modifiers))+s.modifiers[id]+1))
+		}
+	}
+	return out
+}
+
+func (s *scaleSeed) validate(t testing.TB, index *ruleix.Index[productionDumpConstraint, uuid.UUID], n int) int {
+	t.Helper()
+	var queries []productionDumpConstraint
+	var wants [][]uuid.UUID
+	if n > 0 {
+		last := (n - 1) / len(s.rows)
+		seen := make(map[int]bool)
+		for _, cohort := range []int{0, last / 2, last} {
+			if seen[cohort] {
+				continue
+			}
+			seen[cohort] = true
+			count := min(len(s.rows), n-cohort*len(s.rows))
+			for _, i := range []int{0, count / 3, count / 2, count - 1} {
+				base := s.rows[i]
+				query, _ := s.item(uint64(cohort), i)
+				queries = append(queries, query)
+				wants = append(wants, s.expected(base, uint64(cohort), count))
+			}
+		}
+	}
+	query, _ := s.item(0, 0)
+	query.CustomerUUID = scaleUUID(2, 1<<60)
+	queries = append(queries, query)
+	wants = append(wants, nil)
+	found := make([][]uuid.UUID, len(queries))
+	prefix := scaleUUID(9, 1)
+	matched := false
+	for i := range wants {
+		matched = matched || len(wants[i]) != 0
+		if i%2 == 0 {
+			found[i] = []uuid.UUID{prefix}
+			wants[i] = append([]uuid.UUID{prefix}, wants[i]...)
+		}
+	}
+	if got := index.Search(queries, found); got != matched {
+		t.Fatalf("Search bool mismatch: got %v want %v", got, matched)
+	}
+	for i := range wants {
+		if !slices.Equal(found[i], wants[i]) {
+			t.Fatalf("scaled Search mismatch at sample%d: got%d IDs want%d", i, len(found[i]), len(wants[i]))
+		}
+	}
+	return len(queries)
+}
+
+func TestScaleModelSmall(t *testing.T) {
+	rows, ids := productionStreamFixture()
+	s := scaleNewSeed(rows, ids)
+	for _, n := range []int{0, 1, len(rows), len(rows) + 1, 2*len(rows) + 7} {
+		t.Run(fmt.Sprint(n), func(t *testing.T) {
+			var counter scaleCounter
+			builder := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema())
+			index, err := builder.Build(s.stream(n, &counter))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if counter.Calls != 1 || counter.Rows != n {
+				t.Fatal("wrong emitted count", counter)
+			}
+			s.validate(t, index, n)
+		})
+	}
+	var stop scaleCounter
+	s.stream(20, &stop)(func(productionDumpConstraint, uuid.UUID) bool { return stop.Rows < 3 })
+	if stop.Calls != 1 || stop.Rows != 3 {
+		t.Fatal("iterator ignored early stop", stop)
+	}
+}

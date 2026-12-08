@@ -1,0 +1,162 @@
+package ruleix_test
+
+import (
+	"encoding/json"
+	"os"
+	"reflect"
+	"runtime"
+	"testing"
+	"time"
+	"unsafe"
+
+	"github.com/google/uuid"
+	"github.com/typomaker/ruleix"
+)
+
+func scaleMem() runtime.MemStats { var m runtime.MemStats; runtime.ReadMemStats(&m); return m }
+func scaleMark(t *testing.T, stage string) {
+	t.Helper()
+	if p := os.Getenv("RULEIX_SCALE_STAGE"); p != "" {
+		if e := os.WriteFile(p, []byte(stage), 0600); e != nil {
+			t.Fatal(e)
+		}
+	}
+}
+
+type scaleObservation struct {
+	Heap, Inuse, Managed, Sys uint64
+	Samples                   int
+	MaxGapNS                  int64
+}
+
+type scaleObserver struct {
+	arm  chan runtime.MemStats
+	stop chan struct{}
+	done chan scaleObservation
+}
+
+func scaleNewObserver() *scaleObserver {
+	o := &scaleObserver{make(chan runtime.MemStats, 1), make(chan struct{}), make(chan scaleObservation, 1)}
+	go func() {
+		initial := <-o.arm
+		v := scaleObservation{Heap: initial.HeapAlloc, Inuse: initial.HeapInuse, Managed: initial.Sys - initial.HeapReleased, Sys: initial.Sys}
+		last := time.Now()
+		tick := time.NewTicker(5 * time.Millisecond)
+		defer tick.Stop()
+		sample := func() {
+			m := scaleMem()
+			now := time.Now()
+			v.MaxGapNS = max(v.MaxGapNS, now.Sub(last).Nanoseconds())
+			last = now
+			v.Heap = max(v.Heap, m.HeapAlloc)
+			v.Inuse = max(v.Inuse, m.HeapInuse)
+			v.Managed = max(v.Managed, m.Sys-m.HeapReleased)
+			v.Sys = max(v.Sys, m.Sys)
+			v.Samples++
+		}
+		for {
+			select {
+			case <-tick.C:
+				sample()
+			case <-o.stop:
+				sample()
+				o.done <- v
+				return
+			}
+		}
+	}()
+	return o
+}
+
+// Memory-only diagnostic: timing includes sampling and must not be presented
+// as an uninstrumented Build benchmark. Latest local results are in the report.
+func TestScaleTenMillionMemory(t *testing.T) {
+	mode := os.Getenv("RULEIX_SCALE_MODE")
+	if mode == "" {
+		t.Skip("select a scale memory mode")
+	}
+	if mode != "cold" && mode != "clean-rebuild" {
+		t.Fatal("unknown mode")
+	}
+	const n = 10_000_000
+	rows, ids := loadProductionDumpBenchmarkTB(t)
+	seed := scaleNewSeed(rows, ids)
+	counts := seed.counts(n)
+	schema := productionDumpSchema()
+	builder := ruleix.New[productionDumpConstraint, uuid.UUID](schema)
+	observer := scaleNewObserver()
+	runtime.GC()
+	runtime.GC()
+	base := scaleMem()
+	var old *ruleix.Index[productionDumpConstraint, uuid.UUID]
+	if mode == "clean-rebuild" {
+		scaleMark(t, "preparing")
+		var previous scaleCounter
+		var err error
+		old, err = builder.Build(seed.stream(n, &previous))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if previous.Calls != 1 || previous.Rows != n {
+			t.Fatal("wrong old build emission count")
+		}
+		runtime.GC()
+		runtime.GC()
+	}
+	start := scaleMem()
+	scaleMark(t, "active")
+	observer.arm <- start
+	began := time.Now()
+	var counter scaleCounter
+	current, err := builder.Build(seed.stream(n, &counter))
+	if err != nil {
+		t.Fatal(err)
+	}
+	elapsed := time.Since(began)
+	end := scaleMem()
+	close(observer.stop)
+	observed := <-observer.done
+	scaleMark(t, "idle")
+	if counter.Calls != 1 || counter.Rows != n {
+		t.Fatal("wrong target emission count", counter)
+	}
+	if reflect.ValueOf(current).Elem().FieldByName("values").Len() != counts["unique_ids"] {
+		t.Fatal("unexpected unique ID count")
+	}
+	runtime.KeepAlive(old)
+	old = nil
+	runtime.GC()
+	runtime.GC()
+	after := scaleMem()
+	scaleMark(t, "retained-with-builder")
+	time.Sleep(200 * time.Millisecond)
+	runtime.KeepAlive(builder)
+	builder = nil
+	runtime.GC()
+	runtime.GC()
+	only := scaleMem()
+	scaleMark(t, "retained-index")
+	time.Sleep(300 * time.Millisecond)
+	result := map[string]any{
+		"scenario": mode, "counts": counts, "emitted": counter, "sample_period_ns": int64(5 * time.Millisecond), "diagnostic_duration_ns": elapsed.Nanoseconds(),
+		"fixture_baseline_heap_bytes": base.HeapAlloc, "stage_start_heap_bytes": start.HeapAlloc,
+		"observed_peak_heap_bytes": max(observed.Heap, end.HeapAlloc), "observed_peak_heap_inuse_bytes": max(observed.Inuse, end.HeapInuse), "observed_peak_managed_bytes": max(observed.Managed, end.Sys-end.HeapReleased), "observed_peak_go_sys_bytes": max(observed.Sys, end.Sys),
+		"peak_heap_above_fixture_bytes": int64(max(observed.Heap, end.HeapAlloc)) - int64(base.HeapAlloc),
+		"end_heap_before_gc_bytes":      end.HeapAlloc, "post_gc_index_builder_heap_bytes": after.HeapAlloc, "post_gc_index_builder_above_fixture_bytes": int64(after.HeapAlloc) - int64(base.HeapAlloc),
+		"post_gc_index_heap_bytes": only.HeapAlloc, "post_gc_index_above_fixture_bytes": int64(only.HeapAlloc) - int64(base.HeapAlloc),
+		"post_gc_heap_inuse_bytes": only.HeapInuse, "post_gc_go_sys_bytes": only.Sys, "post_gc_managed_bytes": only.Sys - only.HeapReleased,
+		"stage_allocated_bytes": end.TotalAlloc - start.TotalAlloc, "stage_allocations": end.Mallocs - start.Mallocs, "gc_cycles_during_stage": end.NumGC - start.NumGC,
+		"heap_samples": observed.Samples, "max_heap_sample_gap_ns": observed.MaxGapNS,
+		"constraint_struct_bytes": unsafe.Sizeof(productionDumpConstraint{}), "id_struct_bytes": unsafe.Sizeof(uuid.UUID{}), "materialized_input_struct_payload_estimate_bytes": uint64(n) * (uint64(unsafe.Sizeof(productionDumpConstraint{})) + uint64(unsafe.Sizeof(uuid.UUID{}))),
+	}
+	result["validated_query_samples"] = seed.validate(t, current, n)
+	encoded, err := json.Marshal(result)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Log("SCALE_MEMORY_JSON=" + string(encoded))
+	runtime.KeepAlive(current)
+	runtime.KeepAlive(seed)
+	runtime.KeepAlive(schema)
+	runtime.KeepAlive(observer)
+}
