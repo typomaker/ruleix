@@ -54,7 +54,9 @@ updated only when a new canonical entry point is required.
 - After a feature is fully implemented, all acceptance criteria are met, and
   all required checks pass, merge its branch into `main`.
 - After fully completing each assigned task, create a Git commit containing all
-  changes related to that task.
+  changes related to that task. Read-only reviews, audits, investigations, and
+  verification tasks do not require a commit when no repository changes were
+  requested or needed. Do not create files solely to make such a task committable.
 - Before committing, run the appropriate checks and `git diff --check`.
 - Changed production code must have at least 90% test coverage. Measure coverage
   over the executable lines added or modified by the task (diff coverage), not
@@ -69,9 +71,15 @@ updated only when a new canonical entry point is required.
   task that changes it. Move logically related content into focused modules or
   documents; if the excess consists of obsolete historical data, remove it
   instead.
-- Document every change, report, verification, and experiment in `docs/` as
-  part of the same task. Update an existing document when possible; create a
-  focused document when no suitable canonical document exists.
+- Create standalone reports, audit documents, verification summaries, and
+  supporting report artifacts only when the user explicitly requests them.
+  Report ordinary review, audit, investigation, and verification results in
+  chat by default. A request to check or review code is not a request to create
+  a report file. This rule takes precedence over general documentation and
+  commit requirements for those tasks.
+- Document implemented changes and accepted or rejected experiments in the
+  relevant canonical document as part of the same task. Update an existing
+  document when possible; do not generate a separate task report by default.
 - When adding or changing a benchmark, include a nearby comment with the latest
   local results and enough run parameters to make future measurements
   comparable. Update the relevant canonical document in `docs/` as well.
@@ -114,11 +122,14 @@ updated only when a new canonical entry point is required.
 
 ## Documentation ownership
 
-The `docs/` directory is the canonical source of truth for Ruleix. Code,
-benchmarks, and task reports must not be the only record of a completed change,
-verification, or experiment.
+The `docs/` directory is the canonical source of truth for Ruleix's maintained
+contracts, implementation decisions, and experiment results. Code and
+benchmarks must not be the only record of implemented changes or accepted or
+rejected experiments. Read-only reviews and verification results belong in
+chat unless the user explicitly requests a saved report.
 
-Every task must update the relevant canonical document in the same commit:
+Tasks that implement changes or accept or reject experiments must update the
+relevant canonical document in the same commit:
 
 - architecture and implementation changes belong in
   [`index-architecture.md`](index-architecture.md);
