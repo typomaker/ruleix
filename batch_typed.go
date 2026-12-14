@@ -53,9 +53,12 @@ func (r *eqRule[T, V, K]) applyBatchMasks(
 	}
 	count := 0
 	var wildcard uint64
-	for slot, id := range ids {
-		if r.wildcard.Contains(id) {
-			wildcard |= uint64(1) << slot
+	// An empty wildcard cannot add any candidate. Skip the entire ID scan.
+	if !r.wildcard.IsEmpty() {
+		for slot, id := range ids {
+			if r.wildcard.Contains(id) {
+				wildcard |= uint64(1) << slot
+			}
 		}
 	}
 	start := 0
