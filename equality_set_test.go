@@ -2,6 +2,7 @@ package ruleix
 
 import (
 	"testing"
+	"unsafe"
 
 	"github.com/RoaringBitmap/roaring/v2"
 	"github.com/stretchr/testify/require"
@@ -10,18 +11,18 @@ import (
 func TestEqualitySetTransitions(t *testing.T) {
 	set := newEqualitySet(1)
 	require.Equal(t, uint64(1), set.cardinality())
-	require.Nil(t, set.small)
+	require.Nil(t, set.smallIDs())
 	require.Nil(t, set.bits)
 
 	for id := uint32(2); id <= equalityArrayLimit; id++ {
 		set.add(id)
 	}
-	require.Len(t, set.small, equalityArrayLimit)
+	require.Len(t, set.smallIDs(), equalityArrayLimit)
 	require.Nil(t, set.bits)
 	require.Equal(t, uint64(equalityArrayLimit), set.cardinality())
 
 	set.add(equalityArrayLimit + 1)
-	require.Nil(t, set.small)
+	require.Nil(t, set.smallIDs())
 	require.NotNil(t, set.bits)
 	require.Equal(t, uint64(equalityArrayLimit+1), set.cardinality())
 
@@ -75,4 +76,30 @@ func BenchmarkEqualityPostingSearch(b *testing.B) {
 	}
 	b.Run("Adaptive", func(b *testing.B) { bench(b, adaptive.addTo) })
 	b.Run("Roaring", func(b *testing.B) { bench(b, func(dst *roaring.Bitmap) { dst.Or(legacy) }) })
+}
+
+func TestShortPostingStorage(t *testing.T) {
+	if unsafe.Sizeof(uintptr(0)) == 8 {
+		require.Equal(t, uintptr(32), unsafe.Sizeof(equalitySet{}))
+	}
+	set := newEqualitySet(100)
+	for id := uint32(1); id < equalityArrayLimit; id++ {
+		set.add(id)
+		ids := set.smallIDs()
+		require.Equal(t, len(ids), cap(ids))
+		require.Equal(t, id, ids[id-1])
+		require.Equal(t, uint32(100), ids[id])
+		require.True(t, set.contains(id))
+		require.GreaterOrEqual(t, set.capacity, set.size)
+		clone := set.clone()
+		require.Equal(t, ids, clone.smallIDs())
+		require.NotSame(t, set.data, clone.data)
+		clone.add(0)
+		require.False(t, set.contains(0))
+	}
+	set.add(0)
+	require.Nil(t, set.data)
+	require.Zero(t, set.capacity)
+	require.Zero(t, set.size)
+	require.True(t, set.contains(100))
 }

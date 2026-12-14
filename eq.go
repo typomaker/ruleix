@@ -16,11 +16,23 @@ const equalityArrayLimit = 32
 // order; repeated external IDs may arrive out of order, so add keeps the small
 // representation sorted for binary duplicate checks and Roaring conversion.
 type equalitySet struct {
-	single uint32
-	small  []uint32
-	bits   *roaring.Bitmap
-	source physicalSourceID
-	class  uint32
+	bits           *roaring.Bitmap
+	data           *uint32
+	single         uint32
+	size, capacity uint8
+	source         physicalSourceID
+	class          uint32
+}
+
+// Short lists never grow past equalityArrayLimit. A typed pointer keeps the
+// allocation visible to GC. Only insertion may use the spare capacity.
+func (s *equalitySet) smallIDs() []uint32 {
+	return unsafe.Slice(s.data, s.size)
+}
+
+func (s *equalitySet) setSmall(ids []uint32) {
+	s.data = unsafe.SliceData(ids)
+	s.size, s.capacity = uint8(len(ids)), uint8(cap(ids))
 }
 
 func newEqualitySet(id uint32) *equalitySet { return &equalitySet{single: id} }
@@ -82,7 +94,8 @@ func (i *equalityIndex[V]) addBitmap(value V, id uint32) {
 		if set.bits == nil {
 			bits := roaring.New()
 			set.addTo(bits)
-			set.bits, set.small = bits, nil
+			set.bits = bits
+			set.setSmall(nil)
 		}
 		if set.source != 0 {
 			set.source, set.class = 0, 0
@@ -120,7 +133,7 @@ func (i *equalityIndex[V]) addSet(value V, incoming *equalitySet) {
 func (s *equalitySet) clone() equalitySet {
 	clone := *s
 	clone.source, clone.class = 0, 0
-	clone.small = slices.Clone(s.small)
+	clone.setSmall(slices.Clone(s.smallIDs()))
 	if s.bits != nil {
 		clone.bits = s.bits.Clone()
 	}
@@ -146,8 +159,8 @@ func (s *equalitySet) cardinality() uint64 {
 		}
 		return s.bits.GetCardinality()
 	}
-	if s.small != nil {
-		return uint64(len(s.small))
+	if s.data != nil {
+		return uint64(s.size)
 	}
 	return 1
 }
@@ -157,8 +170,8 @@ func (s *equalitySet) addTo(dst *roaring.Bitmap) {
 		dst.Or(s.bits)
 		return
 	}
-	if s.small != nil {
-		for _, id := range s.small {
+	if s.data != nil {
+		for _, id := range s.smallIDs() {
 			dst.Add(id)
 		}
 		return
@@ -170,7 +183,8 @@ func (s *equalitySet) addToSet(dst *equalitySet) {
 	if dst.bits == nil {
 		bits := roaring.New()
 		dst.addTo(bits)
-		dst.bits, dst.small = bits, nil
+		dst.bits = bits
+		dst.setSmall(nil)
 	}
 	if dst.source != 0 {
 		dst.source, dst.class = 0, 0
@@ -200,8 +214,8 @@ func (s *equalitySet) contains(id uint32) bool {
 	if s.bits != nil {
 		return s.bits.Contains(id)
 	}
-	if s.small != nil {
-		_, found := slices.BinarySearch(s.small, id)
+	if s.data != nil {
+		_, found := slices.BinarySearch(s.smallIDs(), id)
 		return found
 	}
 	return s.single == id

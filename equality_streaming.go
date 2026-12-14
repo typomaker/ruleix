@@ -15,8 +15,8 @@ func equalitySetBytes(s *equalitySet) uint64 {
 	if s.bits != nil {
 		return bitmapBytes(s.bits)
 	}
-	if s.small != nil {
-		return uint64(len(s.small)) * 4
+	if s.data != nil {
+		return uint64(s.size) * 4
 	}
 	return 4
 }

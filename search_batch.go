@@ -239,8 +239,8 @@ func batchPostingIDs(posting *equalitySet, dst []uint32) []uint32 {
 		})
 		return dst
 	}
-	if posting.small != nil {
-		return append(dst, posting.small...)
+	if posting.data != nil {
+		return append(dst, posting.smallIDs()...)
 	}
 	return append(dst, posting.single)
 }

@@ -100,10 +100,10 @@ func (r *allRule[T]) rememberCandidateMask(pool *bitmapPool, v T, first rankedBi
 	}
 	m.source, m.first, m.count = posting, first.childIdx, uint8(card)
 	if posting.bits == nil {
-		if posting.small == nil {
+		if posting.data == nil {
 			m.ids[0] = posting.single
 		} else {
-			copy(m.ids[:], posting.small)
+			copy(m.ids[:], posting.smallIDs())
 		}
 	} else {
 		n := 0

@@ -309,8 +309,8 @@ func strictEqualitySetAllMatches[T any](
 		}
 		return true
 	}
-	if set.small != nil {
-		for _, id := range set.small {
+	if set.data != nil {
+		for _, id := range set.smallIDs() {
 			if !matched(id) {
 				return false
 			}
@@ -333,8 +333,8 @@ func strictEqualityFilterSet[T any](
 		set.bits.Iterate(add)
 		return
 	}
-	if set.small != nil {
-		for _, id := range set.small {
+	if set.data != nil {
+		for _, id := range set.smallIDs() {
 			add(id)
 		}
 		return

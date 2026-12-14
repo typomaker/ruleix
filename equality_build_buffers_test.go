@@ -56,11 +56,11 @@ func TestEqualityBuildBuffersPostingRepresentations(t *testing.T) {
 		for _, id := range []uint32{20, 10, 30, 10, 20, 30} {
 			set.addWithBuffers(id, buffers)
 		}
-		require.Equal(t, []uint32{10, 20, 30}, set.small)
+		require.Equal(t, []uint32{10, 20, 30}, set.smallIDs())
 		for id := uint32(0); id < 40; id++ {
 			set.addWithBuffers(id, buffers)
 		}
-		require.Nil(t, set.small)
+		require.Nil(t, set.smallIDs())
 		require.Equal(t, uint64(40), set.bits.GetCardinality())
 		set.source, set.class = 1, 2
 		set.addWithBuffers(40, buffers)
@@ -74,10 +74,10 @@ func TestEqualityBuildBuffersPostingRepresentations(t *testing.T) {
 	for id := uint32(1); id < 32; id++ {
 		set.addWithBuffers(id, buffers)
 	}
-	original := &set.small[0]
+	original := &set.smallIDs()[0]
 	set.addWithBuffers(3, buffers)
 	require.Nil(t, set.bits)
-	require.Same(t, original, &set.small[0])
+	require.Same(t, original, &set.smallIDs()[0])
 	require.Zero(t, buffers.counts[4])
 }
 
@@ -92,7 +92,7 @@ func TestEqualityBuildWrapperDisappearsBeforePublication(t *testing.T) {
 	first.insert(8, 1)
 	first.insert(9, 2)
 	require.True(t, first.wildcard.Contains(4))
-	require.Equal(t, []uint32{0, 1}, first.values.get(8).small)
+	require.Equal(t, []uint32{0, 1}, first.values.get(8).smallIDs())
 	require.Same(t, first.eqRule, first.optimize(5))
 	// A later builder receives a different workspace; the earlier posting survives.
 	other := schema.newState(&nodeIDAllocator{reuseEqualityBuffers: true}, nil).(*equalityBuildRule[int, int, int])
@@ -100,7 +100,7 @@ func TestEqualityBuildWrapperDisappearsBeforePublication(t *testing.T) {
 	for id := uint32(0); id < 50; id++ {
 		other.insert(8, id)
 	}
-	require.Equal(t, []uint32{0, 1}, first.values.get(8).small)
+	require.Equal(t, []uint32{0, 1}, first.values.get(8).smallIDs())
 }
 
 func TestEqualityBuildBuffersConcurrentOldIndexReaders(t *testing.T) {
@@ -190,14 +190,14 @@ func TestEqualityBuildBuffersReuseConvertedPostingWithoutAliasing(t *testing.T) 
 	for id := uint32(1); id < 32; id++ {
 		first.addWithBuffers(id, buffers)
 	}
-	original := &first.small[0]
+	original := &first.smallIDs()[0]
 	first.addWithBuffers(32, buffers)
-	require.Nil(t, first.small)
+	require.Nil(t, first.smallIDs())
 	second := equalitySet{single: 100}
 	for id := uint32(101); id < 132; id++ {
 		second.addWithBuffers(id, buffers)
 	}
-	require.Same(t, original, &second.small[0])
+	require.Same(t, original, &second.smallIDs()[0])
 	for id := uint32(0); id < 33; id++ {
 		require.True(t, first.bits.Contains(id))
 	}

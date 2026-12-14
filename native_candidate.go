@@ -69,8 +69,8 @@ func resolveNativeCandidate[T any](r Rule[T], v T, pool *bitmapPool) (nativeCand
 		set, wildcard := resolver.resolveCandidatePosting(v)
 		result := nativeCandidate{wildcard: wildcard}
 		if set != nil {
-			result.bits, result.ids = set.bits, set.small
-			result.single, result.one = set.single, set.bits == nil && set.small == nil
+			result.bits, result.ids = set.bits, set.smallIDs()
+			result.single, result.one = set.single, set.bits == nil && set.data == nil
 		}
 		return result, true
 	}
