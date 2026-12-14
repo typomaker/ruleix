@@ -372,3 +372,26 @@ Accept one Build-local workspace, five 32-entry capacity bins, and lazy allocati
 ## Release only completed optimization checkpoints (2026-12-08)
 
 Group retained optimization work with its necessary corrections before tagging. v0.10.2-v0.10.14 select 13 accepted source checkpoints rather than every intermediate commit: skip the reverted Sync lineage, minimum-only ordering and still-regressing request/adaptive states. Each complete root production file set is byte-matched to the candidate side of its archived accepted manifest; final release documentation preserves9293b67b source exactly. Retain all workload and measurement limits, including documented native-packing Build tradeoffs under the owner-prioritized Search policy. This publication changes no production code and makes no new timing claim. See [release selection, identities and publication checks](optimization-release-checkpoints.md).
+
+## Equality memory optimization (open)
+
+Start from main at 14c31d2f. Target 20–30% less retained heap if supported
+by evidence. Preserve the API, Exact and Lossy results, Build performance
+and every Search path including Local and Batch. Track peak heap, allocation
+traffic and GC separately from index-only retention. Run comparisons serially
+against the previous accepted state, profile and address regressions before
+deciding. Require correctness checks and at least 90% changed-line coverage.
+
+| Stage | Experiment or check | Status |
+| --- | --- | --- |
+| 0 | Measure original dump Build, Search and streamed 10M baseline | Open |
+| 1 | Count posting sizes, distinct contents and duplicate payload | Open |
+| 2 | Reduce equalitySet descriptor size | Open |
+| 3 | Pack short ID arrays into shared storage | Open |
+| 4 | Share identical short postings safely after insertion | Open |
+| 5 | Choose layout per field from measured distributions | Open |
+| 6 | Evaluate unique.Handle for repeated comparable keys | Open |
+| 7 | Verify cumulative changes on 10M rows and all public search routes | Open |
+
+Select experiments using measured distributions. Keep comparable checkpoints
+in [performance history](performance-history.md). Record each decision here.
