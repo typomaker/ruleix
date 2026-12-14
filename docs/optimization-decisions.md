@@ -385,7 +385,7 @@ deciding. Require correctness checks and at least 90% changed-line coverage.
 | Stage | Experiment or check | Status |
 | --- | --- | --- |
 | 0 | Measure original dump Build, Search and streamed 10M baseline | Open |
-| 1 | Count posting sizes, distinct contents and duplicate payload | Open |
+| 1 | Count posting sizes, distinct contents and duplicate payload | Measured |
 | 2 | Reduce equalitySet descriptor size | Open |
 | 3 | Pack short ID arrays into shared storage | Open |
 | 4 | Share identical short postings safely after insertion | Open |
@@ -395,3 +395,17 @@ deciding. Require correctness checks and at least 90% changed-line coverage.
 
 Select experiments using measured distributions. Keep comparable checkpoints
 in [performance history](performance-history.md). Record each decision here.
+
+At 14c31d2f, group the [original dump](production-public-benchmark.md) by
+customer UUID, assign first-seen modifier ordinals and compare sorted sets
+of distinct ordinals exactly. Of 25,911 keys, 7,215 have one ID, 18,696 have
+2–20 and none have more. There are 6,275 distinct sets including 5,688
+distinct multi-ID lists. Short lists contain 357,660 bytes of uint32 payload,
+of which 240,048 bytes repeat. Rounding each capacity to a power of two
+models 102,228 more spare bytes. Of 29 store keys, 16 have short lists and
+none repeat. Three day keys and one type key all use bitmap postings.
+For the [10M stream](ten-million-index-memory.md), the 47,110-row tail
+contributes 87,112 repeated customer bytes and 28,320 modeled spare bytes.
+With 103 full copies this gives 24,812,056 repeated bytes and 10,557,804
+modeled spare bytes before allocator rounding. These are payload estimates,
+not measurements of recoverable heap.
