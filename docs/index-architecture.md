@@ -96,19 +96,16 @@ Rule-схема + поток (constraint, external ID)
 
 ### Equality (`Include`)
 
-Индекс хранит отдельный wildcard posting и отображение конкретного значения в
-множество ID. До трёх уникальных значений build-отображение обходится без `map`;
-posting одного ID хранится одним `uint32`, небольшие postings — отсортированным
-`[]uint32`, а более крупные переводятся в Roaring. Результат запроса — wildcard
-плюс posting точного значения. Отсутствующее значение запроса возвращает
-только wildcard. После сборки листья с одним, двумя, тремя или четырьмя
-конкретными значениями полностью заменяются отдельными immutable unary, binary,
-ternary или quaternary структурами. Для четырёх значений ключи восстанавливаются
-по ordinal из временной build-map. Готовые структуры удерживают только getter,
-wildcard, inline-ключи и postings; build-time `map`, slice и capacity hints в
-готовый индекс не входят. При пяти и более значениях сохраняется общее
-map-backed представление: строковый miss уже не даёт устойчивого выигрыша от
-пяти развёрнутых сравнений и регрессирует на шести.
+A missing query matches the wildcard alone. A present key adds its posting.
+Up to three keys use inline slots. The fourth promotes lookup to a map of
+keys to uint32 offsets. A singleton stores its ID directly. A short list
+stores 2–32 sorted distinct IDs through a GC-visible typed pointer and byte
+length and capacity. Only Build uses spare capacity. Larger lists use Roaring.
+The descriptor occupies 32 bytes on 64-bit targets. During final interning,
+four exact matches in a 128-key prefix admit a 4,096-slot scratch table.
+Only equal short lists share storage. Collisions evict candidates, preserving
+independent descriptors, ordinals and logical counts. The table dies before
+publication. Query lookup and external IDs need no global interning.
 
 ### Exclusion (`Exclude`)
 

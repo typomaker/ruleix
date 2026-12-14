@@ -387,9 +387,9 @@ deciding. Require correctness checks and at least 90% changed-line coverage.
 | 0 | Measure original dump Build, Search and streamed 10M baseline | Measured |
 | 1 | Count posting sizes, distinct contents and duplicate payload | Measured |
 | 2 | Reduce equalitySet descriptor size | Under verification |
-| 3 | Pack short ID arrays into shared storage | Open |
-| 4 | Share identical short postings safely after insertion | Open |
-| 5 | Choose layout per field from measured distributions | Open |
+| 3 | Pack short ID arrays into shared storage | Measured alternative |
+| 4 | Share identical short postings safely after insertion | Under verification |
+| 5 | Choose layout per field from measured distributions | Under verification |
 | 6 | Evaluate unique.Handle for repeated comparable keys | Modeled and measured |
 | 7 | Verify cumulative changes on 10M rows and all public search routes | Open |
 
@@ -424,3 +424,33 @@ and 13.92 vs 54.73 ns/op, all zero allocations. This isolated key model
 does not measure Ruleix Search. The original schema has disjoint UUID roles
 and four inline category keys. No production Handle conversion is proposed.
 A Handle of a pointer would compare identity, and slices are not comparable.
+
+### Short posting experiments
+
+At the [checkpoint settings](performance-history.md#equality-memory-checkpoints-2026-12-15),
+compare 49377d83 (compact), f1499d99 (disjoint spare tails) and e0af9614
+(bounded exact sharing). Rotate the order over three processes per variant.
+Original dump Build/Retained probes at 8x and ProductionBatch/Fresh at 5000x,
+medians below. These screening runs used the full test binary for compact
+and focused fixtures for the other two. They guide layout selection only.
+
+| Variant | Retained B/index | Build ms | Build B/op | Allocations | Mixed / broad ns |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Compact | 2,125,956 | 149.68 | 3,112,764 | 25,595 | 13,332 / 16,514 |
+| Pack tails | 2,071,480 | 150.57 | 3,112,756 | 25,594 | 13,484 / 16,771 |
+| Share lists | 1,869,122 | 150.68 | 3,112,741 | 25,594 | 13,425 / 16,643 |
+
+Tail packing needs disjoint slack of the right size. Sharing recovers about
+4.7 times as many bytes on this input without requiring spare capacity.
+Keep packing as an alternative for low-repetition fields. Candidate 20d3f42e
+samples a prefix to avoid initializing 16 KiB of scratch for sparse or
+uniformly unique fields. The sample is a heuristic. Full ID comparison
+protects correctness on collisions and skew. No search-time sampling occurs.
+
+At 14c31d2f vs 49377d83 four 120ms Eq/LowCardinality/Miss runs suggested
+35.85 → 38.86 ns. Ten alternating 500ms pairs gave 34.31 → 34.53 ns
+with no allocations. Paired 3s CPU profiles show map lookup and pool work
+on this miss, which never reads a short list. The initial gap did not
+reproduce. BuildProbe CPU and allocation profiles (16x) attribute 19.06 →
+14.41 MiB of sampled allocation to UUID equality index reservation. Mixed
+Fresh CPU profiles used 60,000 requests per variant.
