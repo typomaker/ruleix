@@ -447,6 +447,9 @@ func (r *eqRule[T, V, K]) prepareSearch() {
 }
 func (r *eqRule[T, V, K]) internBitmaps(interner *bitmapInterner) {
 	r.wildcardSource = interner.internSource(&r.wildcard)
+	if repeatedShortLists(r.values.sets) {
+		internShortLists(r.values.sets)
+	}
 	r.values.hint = 1 // Final interning ends insertion; include the wildcard source.
 	for i := range r.values.sets {
 		set := &r.values.sets[i]
