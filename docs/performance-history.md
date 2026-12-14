@@ -1,14 +1,11 @@
 # Performance history
 
-This document contains the canonical comparable release and checkpoint
-measurements for Ruleix. Raw output, one-off harnesses, and investigation
-diaries are not retained in the working tree; Git preserves them at the
-revisions named below.
+This registry compares release and experimental checkpoints. No single benchmark represents aggregate release performance. The [2026-12-04 compact ordered-posting comparison](ordered-small-postings.md) records exact release-based checkpoints, paired CPU/allocation/live-heap profiles and 5M-row controls; a 14% small-control memory saving was rejected after EQ search regressed from 198.9 to 349.0 ns with added allocations despite mitigation. The [direct native consumer comparison](native-ordered-search.md) separately measures packed singleton/list execution, mixed native/bitmap consumers and five-million-entry controls: packing reduced synthetic distinct-EQ retained heap from 980.51 to 335.51 MB, with 11.7% more cumulative Build allocation; final cache/All corrections and production negative controls remain separately identified.
 
-Ruleix does not yet have a single aggregate release benchmark. Therefore the
-changelog must not imply that every release has an overall benchmark result.
-Once the benchmark is defined, each release should report its result here and
-link to this document. The [2026-12-04 compact ordered-posting comparison](ordered-small-postings.md) records exact release-based checkpoints, paired CPU/allocation/live-heap profiles and 5M-row controls; a 14% small-control memory saving was rejected after EQ search regressed from 198.9 to 349.0 ns with added allocations despite mitigation. The [direct native consumer comparison](native-ordered-search.md) separately measures packed singleton/list execution, mixed native/bitmap consumers and five-million-entry controls: packing reduced synthetic distinct-EQ retained heap from 980.51 to 335.51 MB, with 11.7% more cumulative Build allocation; final cache/All corrections and production negative controls remain separately identified.
+## Equality memory checkpoints (2026-12-15)
+
+Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, P1/GOGC100, no memory limit, shared benchmark lock. Original dump, 14c31d2f vs 49377d83, four interleaved pairs (ABBA twice), medians. Run compiled tests with `-test.run=^$ -test.bench='^BenchmarkProductionDump(Build|Retained)Probe$' -test.benchtime=8x -test.benchmem`. Build 150.031 → 149.621 ms, 3,794,769 → 3,112,749 B/op, both 25,594 allocs/op. Retained 2,573,040 → 2,125,955 B/index.
+[Scale fixture](ten-million-index-memory.md) linked with the full package tests, one process per revision and mode, 13 oracle checks each. Cold/rebuilt retained MB 275.00/277.76 → 248.45/232.50. Sampled heap peaks above fixture 521.33/566.66 → 439.00/494.85 MB, cumulative allocation 923.43/291.66 → 791.38/246.40 MB, GC cycles 8/0 on both. Single observations, no RSS measurement or latency conclusion. See [decision status](optimization-decisions.md#equality-memory-optimization-open).
 
 ## Measurement policy
 

@@ -384,13 +384,13 @@ deciding. Require correctness checks and at least 90% changed-line coverage.
 
 | Stage | Experiment or check | Status |
 | --- | --- | --- |
-| 0 | Measure original dump Build, Search and streamed 10M baseline | Open |
+| 0 | Measure original dump Build, Search and streamed 10M baseline | Measured |
 | 1 | Count posting sizes, distinct contents and duplicate payload | Measured |
-| 2 | Reduce equalitySet descriptor size | Open |
+| 2 | Reduce equalitySet descriptor size | Under verification |
 | 3 | Pack short ID arrays into shared storage | Open |
 | 4 | Share identical short postings safely after insertion | Open |
 | 5 | Choose layout per field from measured distributions | Open |
-| 6 | Evaluate unique.Handle for repeated comparable keys | Open |
+| 6 | Evaluate unique.Handle for repeated comparable keys | Modeled and measured |
 | 7 | Verify cumulative changes on 10M rows and all public search routes | Open |
 
 Select experiments using measured distributions. Keep comparable checkpoints
@@ -409,3 +409,18 @@ contributes 87,112 repeated customer bytes and 28,320 modeled spare bytes.
 With 103 full copies this gives 24,812,056 repeated bytes and 10,557,804
 modeled spare bytes before allocator rounding. These are payload estimates,
 not measurements of recoverable heap.
+
+### Comparable key control
+
+On the [checkpoint host](performance-history.md#equality-memory-checkpoints-2026-12-15)
+at 49377d83, compare a standalone map keyed by two uint64 words (i, 31i)
+with one keyed by unique.Make of those same words. Both use uint32 offsets,
+preallocate 25,911 entries per map and keep the input alive. Median incremental
+HeapAlloc after two GCs in three fresh processes per case, including live
+interning state, was 0.836 vs 5.677 MB for one map and 6.953 vs 9.799 MB for
+eight maps sharing all keys. For cyclic hits over three and 25,911 keys,
+five 300ms samples of direct lookup vs Make plus lookup gave 9.58 vs 24.96
+and 13.92 vs 54.73 ns/op, all zero allocations. This isolated key model
+does not measure Ruleix Search. The original schema has disjoint UUID roles
+and four inline category keys. No production Handle conversion is proposed.
+A Handle of a pointer would compare identity, and slices are not comparable.
