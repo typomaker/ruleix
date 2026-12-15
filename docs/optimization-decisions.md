@@ -489,3 +489,12 @@ Accept 5db63d04 with the [measured limits](performance-history.md#equality-memor
 Six alternating 30,000x Repeated pairs across eleven modes at 0/1/5/15 rows measured broad/5 at 2,173.5 → 2,026.5 ns. Repeat alternating, identical, mixed, rotate and unrelated at 120,000x for 0/1 rows. All ten median differences were within 2%. LegacyProductionDumpFreshLocal100 at 10,000x was 31,925.5 → 31,690.5 ns. LocalExcludeReuse/HotWithInterlopers/Local at 600ms was 3,465 → 3,450 ns. Eq/HighCardinality/Miss initially measured 30.39 → 33.07 ns. Thirty independent alternating 300ms pairs gave 31.04 → 31.145 ns, zero allocations, paired mean difference +0.48 ns (approximate 95% t interval −0.25 to +1.22 ns). Three-second CPU profiles showed map lookup and pool work. No reproducible regression established. These samples cannot exclude smaller effects.
 
 Full tests including the dump, race, vet, diff check and 90/90 changed executable lines passed. Use golangci-lint v2.14.0 for Go 1.27.3 export data. The pinned v2.12.2 could not decode it. No public API or lossy precision policy changed.
+
+## Rebuild allocation plan (open)
+
+Start at 736f5693. Target 215–225 MB or less for a clean 10M rebuild, with at most 2 MB additional retained Builder memory. Compare each step with its predecessor, including distribution shifts, exact and lossy behavior, old-index ownership, failed builds and public Search. Use exclusive sequential measurements, profiles and [comparable checkpoints](performance-history.md).
+1. Measure per-field history and adaptive capacity reservations.
+2. Adapt short-list reuse to observed demand.
+3. Investigate early list sharing with exact checks and copy-on-write.
+4. Reduce temporary external ID lookup storage.
+5. Evaluate Roaring container reservation and validate the combined result.
