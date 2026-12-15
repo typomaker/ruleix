@@ -377,3 +377,5 @@ do not establish a general slowdown for a standalone radius check.
 
 [Adaptive All order](all-batch-order.md#production-controls) repeats
 both workloads against 78fab1e2 with the same inputs and oracle.
+[Spatial index selection](geo-grid.md#production-workloads) repeats them
+against 3c0dc627 under both forced grids and the adaptive planner.

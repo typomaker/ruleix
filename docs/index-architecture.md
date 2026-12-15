@@ -27,7 +27,7 @@ Ruleix решает обратную задачу поиска: по одном�
 результаты уникальны и возвращаются в порядке первого появления внешнего ID.
 Несколько входных записей с одним внешним ID дополняют одно логическое правило.
 
-[WithinRadiusBy](geo-radius.md) uses a packed 3D BVH, direct ID checks and
+[WithinRadiusBy](geo-radius.md) uses [adaptive dense and sparse grids or a packed 3D BVH](geo-grid.md), direct ID checks and
 [adaptive batch groups](geo-radius.md#adaptive-geographic-groups) and [multiword All groups](search-batch.md#multiword-groups). [Build-time group preparation](prepared-groups.md) uses free BVH capacity for immutable posting projections. [Adaptive All order](all-batch-order.md) ranks residual probes per group and preserves immutable column identities.
 
 ## Общая схема

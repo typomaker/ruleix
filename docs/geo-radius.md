@@ -20,8 +20,11 @@ precision near π. Negative zero represents the entire globe.
 
 ## Traversal and composition
 
-Up to 12 circles use a linear scan. Larger inputs split at the median along
-the widest center axis until each leaf fits that limit. The bounding boxes
+Up to 12 circles use a linear scan. Build chooses between a packed BVH
+and [dense or sparse grids](geo-grid.md) using the circle distribution,
+projected coverage, available storage and other All operands. The grids
+reuse the direct chains and root bound described here. The BVH splits along
+the widest center axis at the median until each leaf fits that limit. The bounding boxes
 enclose the circles, with outward rounding for floating-point error.
 Caps larger than a hemisphere use a conservative full-sphere bound.
 Nodes occupy a single preorder slice. A miss jumps to the first node beyond

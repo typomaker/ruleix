@@ -92,6 +92,7 @@ func buildIndex[C any, ID comparable](
 		// add a wrapper or another operation to the published search path.
 		enableStreaming: true,
 		groups:          adaptiveGroup,
+		grid:            defaultGrid,
 	})
 }
 
@@ -109,6 +110,7 @@ type buildOptions struct {
 	observeWorkingUsage      func(usage, target uint64)
 	disableBetweenCompaction bool
 	groups                   groupFeatures
+	grid                     gridMode
 }
 
 //nolint:gocognit // The build pipeline is intentionally kept in one linear ownership scope.
@@ -283,6 +285,9 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		for _, compact := range betweenCompactors {
 			compact.compactBounds(interner.singletonRefs, work)
 		}
+	}
+	if !hasMemoryLimit && accountingErr == nil {
+		planGeoIndexes(ix.root, options.grid)
 	}
 	prepareRuleSearch(ix.observedRoot)
 	prepareRuleSearch(ix.root)

@@ -87,6 +87,7 @@ func (n *geoNode) contains(q geoVector) bool {
 }
 
 type geoTree struct {
+	grid    *geoGrid
 	circles []geoCircle
 	nodes   []geoNode
 	heads   []int // One-based links preserve every circle of a repeated ID.
@@ -96,7 +97,7 @@ func (t *geoTree) prepare() {
 	if len(t.circles) == 0 || t.heads != nil {
 		return
 	}
-	if len(t.circles) > geoLeafSize {
+	if t.grid == nil && len(t.circles) > geoLeafSize {
 		t.build(0, len(t.circles))
 	}
 	var last uint32
@@ -150,6 +151,10 @@ func (t *geoTree) build(start, end int) {
 }
 
 func (t *geoTree) search(q geoVector, dst *roaring.Bitmap) {
+	if t.grid != nil {
+		t.grid.search(t, q, dst)
+		return
+	}
 	if len(t.nodes) == 0 {
 		scanCircles(t.circles, q, dst)
 		return
