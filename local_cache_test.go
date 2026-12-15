@@ -59,21 +59,21 @@ func TestLocalCloseResetsNodeCachesAndReturnsInternalContext(t *testing.T) {
 		Zip([]constraint{{value: 1}}, []int{7}),
 	)
 	require.NoError(t, err)
-	local := index.TestLocal()
+	local := index.batchContext(0)
 	var matches []int
-	local.SearchOne(constraint{value: 1}, &matches)
+	local.index.search(constraint{value: 1}, &matches, local.pool)
 	cache := local.pool.local[0].equality
 	require.NotNil(t, cache)
 	pool := local.pool
 
-	local.Close()
+	local.close()
 	require.Same(t, cache, pool.local[0].equality)
-	require.PanicsWithValue(t, "ruleix: closed context", func() { local.SearchOne(constraint{}, &matches) })
-	require.NotPanics(t, local.Close)
+	require.PanicsWithValue(t, "ruleix: closed context", local.requireOpen)
+	require.NotPanics(t, local.close)
 
-	reused := index.TestLocal()
+	reused := index.batchContext(0)
 	matches = matches[:0]
-	reused.SearchOne(constraint{value: 1}, &matches)
+	reused.index.search(constraint{value: 1}, &matches, reused.pool)
 	require.Equal(t, []int{7}, matches)
 	if reused.pool == pool {
 		require.Same(t, cache, reused.pool.local[0].equality)
@@ -83,7 +83,7 @@ func TestLocalCloseResetsNodeCachesAndReturnsInternalContext(t *testing.T) {
 		// still create a valid cold cache on first use.
 		require.NotNil(t, reused.pool.local[0].equality)
 	}
-	reused.Close()
+	reused.close()
 }
 
 func TestResetLocalReturnsCachedBitmapsToScratchPool(t *testing.T) {
@@ -120,7 +120,7 @@ func TestEqualityExposesOnlyWarmLocalBitmap(t *testing.T) {
 		[]int{1, 2, 3},
 	))
 	require.NoError(t, err)
-	local := index.TestLocal()
+	local := index.batchContext(0)
 	rule := index.root.(*eqRule[constraint, int, int])
 	query := constraint{value: 2}
 
@@ -129,7 +129,7 @@ func TestEqualityExposesOnlyWarmLocalBitmap(t *testing.T) {
 	var matches []int
 	for range 2 {
 		matches = matches[:0]
-		local.SearchOne(query, &matches)
+		local.index.search(query, &matches, local.pool)
 	}
 	bits, found := rule.lookupCachedBitmap(query, local.pool)
 	require.True(t, found)
@@ -156,13 +156,13 @@ func TestLocalContextsCanBeAcquiredAndClosedConcurrently(t *testing.T) {
 		go func() {
 			defer workers.Done()
 			for range 100 {
-				local := index.TestLocal()
+				local := index.batchContext(0)
 				var matches []int
-				local.SearchOne(constraint{value: 1}, &matches)
+				local.index.search(constraint{value: 1}, &matches, local.pool)
 				if len(matches) != 1 || matches[0] != 1 {
 					t.Errorf("matches = %v, want [1]", matches)
 				}
-				local.Close()
+				local.close()
 			}
 		}()
 	}
@@ -183,12 +183,12 @@ func TestAllUsesWarmOrderedLocalBitmapsDuringPlanning(t *testing.T) {
 	}
 	index, err := New[constraint, int](schema).Build(Zip(constraints, ids))
 	require.NoError(t, err)
-	local := index.TestLocal()
+	local := index.batchContext(0)
 	query := constraint{minimum: 12, maximum: 20}
 	var matches []int
 	for range 2 {
 		matches = matches[:0]
-		local.SearchOne(query, &matches)
+		local.index.search(query, &matches, local.pool)
 	}
 
 	root := index.root.(*allRule[constraint])
@@ -202,37 +202,8 @@ func TestAllUsesWarmOrderedLocalBitmapsDuringPlanning(t *testing.T) {
 		require.False(t, child.isOwned())
 	}
 	pool := local.pool
-	local.Close()
+	local.close()
 	require.Nil(t, pool.allPlans)
-}
-
-var benchmarkLocalLifecycle *bitmapPool
-
-func BenchmarkLocalLifecycleReuse(b *testing.B) {
-	type constraint struct{ value int }
-	index, err := New[constraint, int](Include(func(v constraint) (int, bool) { return v.value, true })).Build(
-		Zip([]constraint{{value: 1}}, []int{1}),
-	)
-	if err != nil {
-		b.Fatal(err)
-	}
-
-	b.Run("Fresh", func(b *testing.B) {
-		b.ReportAllocs()
-		for range b.N {
-			pool := newLocalBitmapPool(index.nodes)
-			pool.resetLocal()
-			benchmarkLocalLifecycle = pool
-		}
-	})
-	b.Run("Reused", func(b *testing.B) {
-		b.ReportAllocs()
-		for range b.N {
-			local := index.TestLocal()
-			benchmarkLocalLifecycle = local.pool
-			local.Close()
-		}
-	})
 }
 
 func TestBetweenCacheRetainsEveryEntry(t *testing.T) {
@@ -243,7 +214,7 @@ func TestBetweenCacheRetainsEveryEntry(t *testing.T) {
 	sequence := Zip(entries, []int{1})
 	index, err := New[interval, int](schema).Build(sequence)
 	require.NoError(t, err)
-	local := index.TestLocal()
+	local := index.batchContext(0)
 
 	queries := []interval{
 		{from: pointer(10), until: pointer(20)},
@@ -255,7 +226,7 @@ func TestBetweenCacheRetainsEveryEntry(t *testing.T) {
 	var matches []int
 	for _, query := range queries {
 		matches = matches[:0]
-		local.SearchOne(query, &matches)
+		local.index.search(query, &matches, local.pool)
 	}
 
 	rule := index.root.(*betweenRule[interval, int])
@@ -280,7 +251,7 @@ func TestBetweenCacheClearsMissingBounds(t *testing.T) {
 		[]int{1},
 	))
 	require.NoError(t, err)
-	local := index.TestLocal()
+	local := index.batchContext(0)
 
 	for _, query := range []interval{
 		{from: pointer(&bound{id: 10}), until: pointer(&bound{id: 20})},
@@ -289,7 +260,7 @@ func TestBetweenCacheClearsMissingBounds(t *testing.T) {
 		{},
 	} {
 		var matches []int
-		local.SearchOne(query, &matches)
+		local.index.search(query, &matches, local.pool)
 	}
 
 	rule := index.root.(*betweenRule[interval, *bound])
@@ -315,7 +286,7 @@ func TestBetweenCacheRetainsUnboundedWorkingSet(t *testing.T) {
 		[]int{1},
 	))
 	require.NoError(t, err)
-	local := index.TestLocal()
+	local := index.batchContext(0)
 	queries := make([]interval, 128)
 	for value := range queries {
 		queries[value] = interval{from: pointer(value), until: pointer(value + 20)}
@@ -324,7 +295,7 @@ func TestBetweenCacheRetainsUnboundedWorkingSet(t *testing.T) {
 	var matches []int
 	for _, query := range queries {
 		matches = matches[:0]
-		local.SearchOne(query, &matches)
+		local.index.search(query, &matches, local.pool)
 	}
 
 	rule := index.root.(*betweenRule[interval, int])
@@ -356,8 +327,8 @@ func TestBetweenCacheOrdersOverflowByComparatorAndPresence(t *testing.T) {
 		[]int{1, 2, 3, 4},
 	))
 	require.NoError(t, err)
-	local := index.TestLocal()
-	defer local.Close()
+	local := index.batchContext(0)
+	defer local.close()
 
 	queries := []interval{
 		{at(7), at(8)}, {at(8), at(9)}, {at(5), at(9)}, {at(4), at(6)},
@@ -366,8 +337,10 @@ func TestBetweenCacheOrdersOverflowByComparatorAndPresence(t *testing.T) {
 	assertMatches := func(query interval) {
 		t.Helper()
 		var expected, actual []int
-		index.SearchOne(query, &expected)
-		local.SearchOne(query, &actual)
+		expectedRows := [][]int{expected}
+		index.Search([]interval{query}, expectedRows)
+		expected = expectedRows[0]
+		local.index.search(query, &actual, local.pool)
 		require.Equal(t, expected, actual)
 	}
 	for _, query := range queries {
@@ -418,11 +391,11 @@ func TestLocalCachesEqualityBitmapAfterFirstUse(t *testing.T) {
 		return value.value, true
 	})).Build(Zip([]constraint{{value: 1}, {value: 2}}, []int{1, 2}))
 	require.NoError(t, err)
-	local := index.TestLocal()
+	local := index.batchContext(0)
 	query := constraint{value: 1}
 
 	var matches []int
-	local.SearchOne(query, &matches)
+	local.index.search(query, &matches, local.pool)
 	cache := local.pool.local[0].equality.(*valueBitmapCache[int])
 	require.True(t, cache.entries[0].initialized)
 	require.Equal(t, []int{1}, matches)
@@ -441,16 +414,18 @@ func TestLocalAllResultCacheRetainsUnboundedQueries(t *testing.T) {
 		GreaterOrEqual(func(value constraint) (int, bool) { return value.score, true }, cmp.Compare[int]),
 	)).Build(Zip(constraints, ids))
 	require.NoError(t, err)
-	local := index.TestLocal()
-	t.Cleanup(local.Close)
+	local := index.batchContext(0)
+	t.Cleanup(local.close)
 
 	for round := range 4 {
 		for value := range 6 {
 			for range 3 {
 				query := constraint{group: value, score: value*10 + 5}
 				var want, got []int
-				index.SearchOne(query, &want)
-				local.SearchOne(query, &got)
+				wantRows := [][]int{want}
+				index.Search([]constraint{query}, wantRows)
+				want = wantRows[0]
+				local.index.search(query, &got, local.pool)
 				require.Equal(t, want, got, "round %d, value %d", round, value)
 			}
 		}

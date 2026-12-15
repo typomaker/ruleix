@@ -56,12 +56,12 @@ func TestAllMaterializesFiltersInEstimatedCardinalityOrder(t *testing.T) {
 	ix, err := New[int, string](All[int](left, right)).Build(entries)
 	require.NoError(t, err)
 
-	var dst []string
-	ix.SearchOne(1, &dst)
+	var dstRows [1][]string
+	ix.Search([]int{1}, dstRows[:])
 	require.Equal(t, []string{"right", "left"}, order)
 
 	order = nil
-	dst = dst[:0]
-	ix.SearchOne(2, &dst)
+	dstRows[0] = dstRows[0][:0]
+	ix.Search([]int{2}, dstRows[:])
 	require.Equal(t, []string{"left", "right"}, order)
 }

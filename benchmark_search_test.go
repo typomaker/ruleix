@@ -3,6 +3,7 @@ package ruleix_test
 
 import (
 	"cmp"
+	"fmt"
 	"testing"
 
 	"github.com/typomaker/ruleix"
@@ -41,6 +42,8 @@ func benchmarkEqIndex(b *testing.B, highCardinality bool) *ruleix.Index[benchmar
 	})
 }
 
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (LowCardinality/Hit)
+// 1200 ns/op, 426 B/op, 6 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkEq(b *testing.B) {
 	for _, high := range []bool{false, true} {
 		cardinality := "LowCardinality"
@@ -54,7 +57,9 @@ func BenchmarkEq(b *testing.B) {
 			b.ResetTimer()
 			for i := 0; i < b.N; i++ {
 				benchmarkIntResult = benchmarkIntResult[:0]
-				ix.SearchOne(query, &benchmarkIntResult)
+				found := [][]int{benchmarkIntResult}
+				ix.Search([]benchmarkEquality{query}, found)
+				benchmarkIntResult = found[0]
 			}
 		})
 		b.Run(cardinality+"/Miss", func(b *testing.B) {
@@ -64,7 +69,9 @@ func BenchmarkEq(b *testing.B) {
 			b.ResetTimer()
 			for i := 0; i < b.N; i++ {
 				benchmarkIntResult = benchmarkIntResult[:0]
-				ix.SearchOne(query, &benchmarkIntResult)
+				found := [][]int{benchmarkIntResult}
+				ix.Search([]benchmarkEquality{query}, found)
+				benchmarkIntResult = found[0]
 			}
 		})
 	}
@@ -76,33 +83,51 @@ func BenchmarkEq(b *testing.B) {
 		b.ResetTimer()
 		for i := 0; i < b.N; i++ {
 			benchmarkIntResult = benchmarkIntResult[:0]
-			ix.SearchOne(query, &benchmarkIntResult)
+			found := [][]int{benchmarkIntResult}
+			ix.Search([]benchmarkEquality{query}, found)
+			benchmarkIntResult = found[0]
 		}
 	})
 }
 
-func BenchmarkLocalCreation(b *testing.B) {
-	ix := benchmarkEqIndex(b, true)
-	b.Run("Cold", func(b *testing.B) {
-		b.ReportAllocs()
-		for range b.N {
-			benchmarkLocalResult = ix.TestLocal()
-		}
-	})
-	b.Run("Primed", func(b *testing.B) {
-		query := benchmarkEquality{optional: benchmarkPtr(42)}
-		var dst []int
-		b.ReportAllocs()
-		for range b.N {
-			local := ix.TestLocal()
-			dst = dst[:0]
-			local.SearchOne(query, &dst)
-			benchmarkLocalResult = local
-		}
-	})
+// Both cases process the same 100 conditions per operation. Only the batch
+// can share request-local work. Reuse caller-owned result storage in both.
+func benchmarkSearchRequests[C any, ID comparable](b *testing.B, index *ruleix.Index[C, ID], queries []C) {
+	b.Helper()
+	const width = 100
+	if len(queries) == 0 || len(queries)%width != 0 {
+		b.Fatal("expected complete 100-condition requests")
+	}
+	for _, size := range []int{1, width} {
+		b.Run(fmt.Sprintf("Batch=%d", size), func(b *testing.B) {
+			found := make([][]ID, width)
+
+			for start := 0; start < len(queries); start += width {
+				index.Search(queries[start:start+width], found)
+				for i := range found {
+					found[i] = found[i][:0]
+				}
+			}
+			b.ReportAllocs()
+			b.ResetTimer()
+			for n := range b.N {
+				start := n % (len(queries) / width) * width
+				batch := queries[start : start+width]
+				for i := range found {
+					found[i] = found[i][:0]
+				}
+				for i := 0; i < len(batch); i += size {
+					index.Search(batch[i:i+size], found[i:i+size])
+				}
+			}
+			b.ReportMetric(width, "conditions/op")
+		})
+	}
 }
 
-func BenchmarkLocalEqualityReuse(b *testing.B) {
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Batch=100)
+// 103050 ns/op, 58896 B/op, 34 allocs/op. See docs/production-public-benchmark.md.
+func BenchmarkBatchEqualityReuse(b *testing.B) {
 	type query struct{ store, region *int }
 	ix := buildGenerated(b, ruleix.All(
 		ruleix.Include(ruleix.GetterFromPointer(func(v query) *int { return v.store })),
@@ -125,27 +150,11 @@ func BenchmarkLocalEqualityReuse(b *testing.B) {
 	})
 	store, regions := 10, [2]int{20, 30}
 
-	for _, local := range []bool{false, true} {
-		name := "Index"
-		if local {
-			name = "Local"
-		}
-		b.Run(name, func(b *testing.B) {
-			searcher := ix.TestLocal()
-			var dst []int
-			b.ReportAllocs()
-			b.ResetTimer()
-			for n := 0; n < b.N; n++ {
-				q := query{store: &store, region: &regions[n&1]}
-				dst = dst[:0]
-				if local {
-					searcher.SearchOne(q, &dst)
-				} else {
-					ix.SearchOne(q, &dst)
-				}
-			}
-		})
+	queries := make([]query, 100)
+	for n := range queries {
+		queries[n] = query{store: &store, region: &regions[n&1]}
 	}
+	benchmarkSearchRequests(b, ix, queries)
 }
 
 func benchmarkOrderedIndex(b *testing.B, kind string) *ruleix.Index[benchmarkRange, int] {
@@ -166,6 +175,8 @@ func benchmarkOrderedIndex(b *testing.B, kind string) *ruleix.Index[benchmarkRan
 	})
 }
 
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (GTE/Start)
+// 1250 ns/op, 72 B/op, 1 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkOrdered(b *testing.B) {
 	positions := []struct {
 		name  string
@@ -180,14 +191,21 @@ func BenchmarkOrdered(b *testing.B) {
 				b.ResetTimer()
 				for i := 0; i < b.N; i++ {
 					benchmarkIntResult = benchmarkIntResult[:0]
-					ix.SearchOne(query, &benchmarkIntResult)
+					found := [][]int{benchmarkIntResult}
+					ix.Search([]benchmarkRange{query}, found)
+					benchmarkIntResult = found[0]
 				}
 			})
 		}
 	}
 }
 
-func BenchmarkLocalOrderedReuse(b *testing.B) {
+// Eleven complete requests include every key in the 1,024-key working set.
+const benchmarkSequenceLength = 11 * 100
+
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Repeat/Batch=100)
+// 2025592 ns/op, 155133 B/op, 211 allocs/op. See docs/production-public-benchmark.md.
+func BenchmarkBatchOrderedReuse(b *testing.B) {
 	ix := benchmarkOrderedIndex(b, "GTE")
 	modes := []struct {
 		name  string
@@ -201,32 +219,20 @@ func BenchmarkLocalOrderedReuse(b *testing.B) {
 		{"WorkingSet1024", func(n int) int { return n % 1_024 }},
 	}
 	for _, mode := range modes {
-		for _, local := range []bool{false, true} {
-			name := mode.name + "/Index"
-			if local {
-				name = mode.name + "/Local"
+		b.Run(mode.name, func(b *testing.B) {
+			queries := make([]benchmarkRange, benchmarkSequenceLength)
+			for n := range queries {
+				value := mode.value(n)
+				queries[n] = benchmarkRange{value: &value}
 			}
-			b.Run(name, func(b *testing.B) {
-				searcher := ix.TestLocal()
-				var dst []int
-				b.ReportAllocs()
-				b.ResetTimer()
-				for n := 0; n < b.N; n++ {
-					value := mode.value(n)
-					query := benchmarkRange{value: &value}
-					dst = dst[:0]
-					if local {
-						searcher.SearchOne(query, &dst)
-					} else {
-						ix.SearchOne(query, &dst)
-					}
-				}
-			})
-		}
+			benchmarkSearchRequests(b, ix, queries)
+		})
 	}
 }
 
-func BenchmarkLocalCompareByReuse(b *testing.B) {
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Repeat/Batch=100)
+// 1812204 ns/op, 146128 B/op, 208 allocs/op. See docs/production-public-benchmark.md.
+func BenchmarkBatchCompareByReuse(b *testing.B) {
 	ix := benchmarkOrderedIndex(b, "CompareBy")
 	modes := []struct {
 		name  string
@@ -238,31 +244,19 @@ func BenchmarkLocalCompareByReuse(b *testing.B) {
 		{"WorkingSet1024", func(n int) int { return n % 1_024 }},
 	}
 	for _, mode := range modes {
-		for _, local := range []bool{false, true} {
-			name := mode.name + "/Index"
-			if local {
-				name = mode.name + "/Local"
+		b.Run(mode.name, func(b *testing.B) {
+			queries := make([]benchmarkRange, benchmarkSequenceLength)
+			for n := range queries {
+				value := mode.value(n)
+				queries[n] = benchmarkRange{value: &value}
 			}
-			b.Run(name, func(b *testing.B) {
-				searcher := ix.TestLocal()
-				var dst []int
-				b.ReportAllocs()
-				b.ResetTimer()
-				for n := 0; n < b.N; n++ {
-					value := mode.value(n)
-					query := benchmarkRange{value: &value}
-					dst = dst[:0]
-					if local {
-						searcher.SearchOne(query, &dst)
-					} else {
-						ix.SearchOne(query, &dst)
-					}
-				}
-			})
-		}
+			benchmarkSearchRequests(b, ix, queries)
+		})
 	}
 }
 
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke
+// 127433 ns/op, 57437 B/op, 24 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkBetweenManyUniqueBounds(b *testing.B) {
 	ix := buildGenerated(b, ruleix.Between(ruleix.GetterFromPointer(func(v benchmarkInterval) *int { return v.from }), ruleix.GetterFromPointer(func(v benchmarkInterval) *int { return v.until }), cmp.Compare[int]), benchmarkEntries, func(n int) (benchmarkInterval, int) {
 		return benchmarkInterval{from: benchmarkPtr(n), until: benchmarkPtr(benchmarkEntries*2 - n)}, n
@@ -275,10 +269,14 @@ func BenchmarkBetweenManyUniqueBounds(b *testing.B) {
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
 		benchmarkIntResult = benchmarkIntResult[:0]
-		ix.SearchOne(query, &benchmarkIntResult)
+		found := [][]int{benchmarkIntResult}
+		ix.Search([]benchmarkInterval{query}, found)
+		benchmarkIntResult = found[0]
 	}
 }
 
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Specialized)
+// 2654 ns/op, 8400 B/op, 7 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkBetweenNarrowIntersection(b *testing.B) {
 	from := func(v benchmarkInterval) *int { return v.from }
 	until := func(v benchmarkInterval) *int { return v.until }
@@ -308,13 +306,17 @@ func BenchmarkBetweenNarrowIntersection(b *testing.B) {
 			b.ResetTimer()
 			for i := 0; i < b.N; i++ {
 				benchmarkIntResult = benchmarkIntResult[:0]
-				ix.SearchOne(query, &benchmarkIntResult)
+				found := [][]int{benchmarkIntResult}
+				ix.Search([]benchmarkInterval{query}, found)
+				benchmarkIntResult = found[0]
 			}
 		})
 	}
 }
 
-func BenchmarkLocalBetweenReuse(b *testing.B) {
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Repeat/Batch=100)
+// 6717 ns/op, 8251 B/op, 4 allocs/op. See docs/production-public-benchmark.md.
+func BenchmarkBatchBetweenReuse(b *testing.B) {
 	ix := buildGenerated(b, ruleix.Between(ruleix.GetterFromPointer(func(v benchmarkInterval) *int { return v.from }), ruleix.GetterFromPointer(func(v benchmarkInterval) *int { return v.until }), cmp.Compare[int]), benchmarkEntries, func(n int) (benchmarkInterval, int) {
 		switch {
 		case n == 0:
@@ -337,32 +339,20 @@ func BenchmarkLocalBetweenReuse(b *testing.B) {
 		{"WorkingSet1024", func(n int) (int, int) { return n % 1_024, 7_000 }},
 	}
 	for _, mode := range modes {
-		for _, local := range []bool{false, true} {
-			name := mode.name + "/Index"
-			if local {
-				name = mode.name + "/Local"
+		b.Run(mode.name, func(b *testing.B) {
+			queries := make([]benchmarkInterval, benchmarkSequenceLength)
+			for n := range queries {
+				from, until := mode.value(n)
+				queries[n] = benchmarkInterval{from: &from, until: &until}
 			}
-			b.Run(name, func(b *testing.B) {
-				searcher := ix.TestLocal()
-				var dst []int
-				b.ReportAllocs()
-				b.ResetTimer()
-				for n := 0; n < b.N; n++ {
-					from, until := mode.value(n)
-					query := benchmarkInterval{from: &from, until: &until}
-					dst = dst[:0]
-					if local {
-						searcher.SearchOne(query, &dst)
-					} else {
-						ix.SearchOne(query, &dst)
-					}
-				}
-			})
-		}
+			benchmarkSearchRequests(b, ix, queries)
+		})
 	}
 }
 
-func BenchmarkLocalExcludeReuse(b *testing.B) {
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Repeat/Batch=100)
+// 603125 ns/op, 1659990 B/op, 1017 allocs/op. See docs/production-public-benchmark.md.
+func BenchmarkBatchExcludeReuse(b *testing.B) {
 	const entries = 32
 	ix := buildGenerated(b, ruleix.Exclude(ruleix.GetterFromPointer(func(v benchmarkRange) *int { return v.value })), entries, func(n int) (benchmarkRange, int) {
 		value := n & 1
@@ -378,31 +368,19 @@ func BenchmarkLocalExcludeReuse(b *testing.B) {
 		{"WorkingSet1024", func(n int) int { return n % 1_024 }},
 	}
 	for _, mode := range modes {
-		for _, local := range []bool{false, true} {
-			name := mode.name + "/Index"
-			if local {
-				name = mode.name + "/Local"
+		b.Run(mode.name, func(b *testing.B) {
+			queries := make([]benchmarkRange, benchmarkSequenceLength)
+			for n := range queries {
+				value := mode.value(n)
+				queries[n] = benchmarkRange{value: &value}
 			}
-			b.Run(name, func(b *testing.B) {
-				searcher := ix.TestLocal()
-				var dst []int
-				b.ReportAllocs()
-				b.ResetTimer()
-				for n := 0; n < b.N; n++ {
-					value := mode.value(n)
-					query := benchmarkRange{value: &value}
-					dst = dst[:0]
-					if local {
-						searcher.SearchOne(query, &dst)
-					} else {
-						ix.SearchOne(query, &dst)
-					}
-				}
-			})
-		}
+			benchmarkSearchRequests(b, ix, queries)
+		})
 	}
 }
 
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Specialized)
+// 36788 ns/op, 19645 B/op, 17 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkBetweenSelectiveSide(b *testing.B) {
 	from := func(v benchmarkInterval) *int { return v.from }
 	until := func(v benchmarkInterval) *int { return v.until }
@@ -425,12 +403,16 @@ func BenchmarkBetweenSelectiveSide(b *testing.B) {
 			b.ResetTimer()
 			for i := 0; i < b.N; i++ {
 				benchmarkIntResult = benchmarkIntResult[:0]
-				ix.SearchOne(query, &benchmarkIntResult)
+				found := [][]int{benchmarkIntResult}
+				ix.Search([]benchmarkInterval{query}, found)
+				benchmarkIntResult = found[0]
 			}
 		})
 	}
 }
 
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (GTE)
+// 35938 ns/op, 1250 B/op, 4 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkFilterWildcard(b *testing.B) {
 	tests := []struct {
 		name   string
@@ -451,7 +433,9 @@ func BenchmarkFilterWildcard(b *testing.B) {
 			b.ResetTimer()
 			for i := 0; i < b.N; i++ {
 				benchmarkIntResult = benchmarkIntResult[:0]
-				ix.SearchOne(query, &benchmarkIntResult)
+				found := [][]int{benchmarkIntResult}
+				ix.Search([]benchmarkRange{query}, found)
+				benchmarkIntResult = found[0]
 			}
 		})
 	}

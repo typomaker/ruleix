@@ -90,8 +90,9 @@ func TestExactEqualityDoesNotRequireLossyCodec(t *testing.T) {
 	)
 	require.NoError(t, err)
 
-	var matches []int
-	index.SearchOne(constraints[0], &matches)
+	var matchesRows [1][]int
+	index.Search([]codecFixtureConstraint[fixtureInterfaceStruct]{constraints[0]}, matchesRows[:])
+	matches := matchesRows[0]
 	require.Equal(t, []int{1}, matches)
 }
 
@@ -204,24 +205,25 @@ func testCodecFixture[V comparable](t *testing.T, name string, values []V, wantS
 		for _, query := range append(values, *new(V)) {
 			for _, present := range []bool{true, false} {
 				input := codecFixtureConstraint[V]{value: query, present: present}
-				var want, got []int
-				exact.SearchOne(input, &want)
-				lossy.SearchOne(input, &got)
+				var wantRows, gotRows [1][]int
+				exact.Search([]codecFixtureConstraint[V]{input}, wantRows[:])
+				lossy.Search([]codecFixtureConstraint[V]{input}, gotRows[:])
+				want, got := wantRows[0], gotRows[0]
 				requireSupersetComparable(t, want, got)
 				candidateTotal += len(got)
 				queryCount++
 			}
 		}
 
-		local := lossy.TestLocal()
-		defer local.Close()
+		local := lossy.batchContext(0)
+		defer local.close()
 		query := codecFixtureConstraint[V]{value: values[0], present: true}
 		matches := make([]int, 0, len(ids))
-		local.SearchOne(query, &matches)
-		local.SearchOne(query, &matches)
+		local.index.search(query, &matches, local.pool)
+		local.index.search(query, &matches, local.pool)
 		allocs := testing.AllocsPerRun(100, func() {
 			matches = matches[:0]
-			local.SearchOne(query, &matches)
+			local.index.search(query, &matches, local.pool)
 		})
 		if !codecFixtureRaceEnabled {
 			require.Zero(t, allocs)
@@ -376,17 +378,17 @@ func benchmarkLossyCompiledScalarCodec[V comparable](b *testing.B, name string, 
 		if err != nil {
 			b.Fatal(err)
 		}
-		local := index.TestLocal()
-		defer local.Close()
+		local := index.batchContext(0)
+		defer local.close()
 		query := codecFixtureConstraint[V]{value: value(entries / 2), present: true}
 		result := make([]int, 0, 8)
-		local.SearchOne(query, &result)
-		local.SearchOne(query, &result)
+		local.index.search(query, &result, local.pool)
+		local.index.search(query, &result, local.pool)
 		b.ReportAllocs()
 		b.ResetTimer()
 		for range b.N {
 			result = result[:0]
-			local.SearchOne(query, &result)
+			local.index.search(query, &result, local.pool)
 		}
 		codecFixtureBenchmarkResult = result
 	})

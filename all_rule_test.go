@@ -45,8 +45,9 @@ func TestIndexSearchMaterializesUnderestimatedWideAllChildren(t *testing.T) {
 			index, err := New[int, int](All(children...)).Build(Zip(entries, externalIDs))
 			require.NoError(t, err)
 
-			var got []int
-			index.SearchOne(0, &got)
+			var gotRows [1][]int
+			index.Search([]int{0}, gotRows[:])
+			got := gotRows[0]
 			require.Equal(t, []int{5, 6, 7, 8, 9, 10, 11, 12, 13, 14}, got)
 		})
 	}

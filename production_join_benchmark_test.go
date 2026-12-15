@@ -1,7 +1,6 @@
 package ruleix_test
 
 import (
-	"runtime"
 	"testing"
 
 	"github.com/typomaker/ruleix"
@@ -68,12 +67,10 @@ func TestProductionJoinQueriesFollowSingleDimensionSteps(t *testing.T) {
 	}
 }
 
-// BenchmarkProductionJoinLocal models one joined Cartesian batch of 100
-// queries. Adjacent queries change one of four dimensions while reusing the
-// other three. Run with GOMAXPROCS=1 and compare identical copies of this file.
-// Apple M1 Max, Go 1.26, 300ms x5 medians: Index 1,770,979 ns/batch;
-// cold Local 1,198,984 ns/batch; warm Local 237,107 ns/batch and 0 allocs/op.
-func BenchmarkProductionJoinLocal(b *testing.B) {
+// Each operation covers the entire Cartesian sequence in the same order.
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Batch=100)
+// 1430079 ns/op, 626769 B/op, 2141 allocs/op. See docs/production-public-benchmark.md.
+func BenchmarkProductionJoin(b *testing.B) {
 	constraints, ids := productionBenchmarkData()
 	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
 		productionBenchmarkSchema(),
@@ -82,77 +79,5 @@ func BenchmarkProductionJoinLocal(b *testing.B) {
 		b.Fatal(err)
 	}
 	queries := productionJoinQueries()
-	searchBatch := func(
-		search func(productionBenchmarkConstraint, *[]productionBenchmarkID) bool,
-		matches *[]productionBenchmarkID,
-	) {
-		for _, query := range queries {
-			*matches = (*matches)[:0]
-			search(query, matches)
-		}
-		runtime.KeepAlive(*matches)
-	}
-
-	b.Run("IndexBatch100", func(b *testing.B) {
-		matches := make([]productionBenchmarkID, 0, productionBenchmarkEntries)
-		b.ReportAllocs()
-		for range b.N {
-			searchBatch(index.SearchOne, &matches)
-		}
-	})
-	b.Run("LocalColdBatch100", func(b *testing.B) {
-		matches := make([]productionBenchmarkID, 0, productionBenchmarkEntries)
-		b.ReportAllocs()
-		for range b.N {
-			local := index.TestLocal()
-			searchBatch(local.SearchOne, &matches)
-			local.Close()
-		}
-	})
-	b.Run("LocalWarmBatch100", func(b *testing.B) {
-		local := index.TestLocal()
-		b.Cleanup(local.Close)
-		matches := make([]productionBenchmarkID, 0, productionBenchmarkEntries)
-		searchBatch(local.SearchOne, &matches)
-		b.ReportAllocs()
-		b.ResetTimer()
-		for range b.N {
-			searchBatch(local.SearchOne, &matches)
-		}
-	})
-}
-
-// BenchmarkProductionJoinLocalRetainedMemory reports the live heap retained by
-// one Local after its complete 100-query Cartesian batch has been cached.
-// Apple M1 Max, Go 1.26, 20x x3 median: 241,258 retained-B/Local.
-func BenchmarkProductionJoinLocalRetainedMemory(b *testing.B) {
-	constraints, ids := productionBenchmarkData()
-	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
-		productionBenchmarkSchema(),
-	).Build(ruleix.Zip(constraints, ids))
-	if err != nil {
-		b.Fatal(err)
-	}
-	queries := productionJoinQueries()
-	runtime.GC()
-	runtime.GC()
-	before := heapAlloc()
-	locals := make([]*ruleix.TestContext[productionBenchmarkConstraint, productionBenchmarkID], b.N)
-	for iteration := range b.N {
-		local := index.TestLocal()
-		var matches []productionBenchmarkID
-		for _, query := range queries {
-			matches = matches[:0]
-			local.SearchOne(query, &matches)
-		}
-		locals[iteration] = local
-	}
-	runtime.GC()
-	runtime.GC()
-	after := heapAlloc()
-	b.ReportMetric(float64(after-before)/float64(b.N), "retained-B/Local")
-	for _, local := range locals {
-		local.Close()
-	}
-	runtime.KeepAlive(index)
+	benchmarkSearchRequests(b, index, queries)
 }

@@ -23,14 +23,16 @@ func TestLocalCandidateMaskChecksSourceAndClearsOnClose(t *testing.T) {
 	}
 	index, err := New[offer, int](schema).Build(Zip(rows, ids))
 	require.NoError(t, err)
-	local := index.TestLocal()
-	defer local.Close()
+	local := index.batchContext(0)
+	defer local.close()
 	mask := local.pool.candidateMask
 
 	check := func(query offer) {
 		t.Helper()
 		want, got := []int{-1}, []int{-1}
-		require.Equal(t, index.SearchOne(query, &want), local.SearchOne(query, &got))
+		wantRows := [][]int{want}
+		require.Equal(t, index.Search([]offer{query}, wantRows), local.index.search(query, &got, local.pool))
+		want = wantRows[0]
 		require.ElementsMatch(t, want, got)
 	}
 	check(offer{group: 0, slot: 0})
@@ -53,7 +55,7 @@ func TestLocalCandidateMaskChecksSourceAndClearsOnClose(t *testing.T) {
 	check(offer{group: 1, slot: -1})
 	check(offer{group: 1, slot: 1})
 	require.NotNil(t, mask.source)
-	local.Close()
+	local.close()
 	require.Zero(t, *mask)
 }
 
@@ -95,17 +97,17 @@ func TestCandidateMaskStorageIsLocalAndUnobserved(t *testing.T) {
 	index, err := New[int, int](Inspect(&inspector, Include(get))).Build(Zip([]int{1}, []int{1}))
 	require.NoError(t, err)
 	require.Nil(t, index.pool.candidateMask)
-	local := index.TestLocal()
+	local := index.batchContext(0)
 	require.NotNil(t, local.pool.candidateMask)
-	local.Close()
+	local.close()
 
 	index.localTelemetry.Store(63)
-	observed := index.TestLocal()
-	defer observed.Close()
+	observed := index.batchContext(0)
+	defer observed.close()
 	require.True(t, observed.observed)
 	require.Nil(t, observed.pool.candidateMask)
 	var matches []int
-	require.True(t, observed.SearchOne(1, &matches))
+	require.True(t, observed.index.search(1, &matches, observed.pool))
 	require.Equal(t, []int{1}, matches)
 }
 

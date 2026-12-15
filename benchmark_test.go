@@ -6,7 +6,6 @@ import (
 	"testing"
 
 	"github.com/RoaringBitmap/roaring/v2"
-	"github.com/typomaker/ruleix"
 )
 
 const (
@@ -17,7 +16,6 @@ const (
 var (
 	benchmarkStringResult []string
 	benchmarkIntResult    []int
-	benchmarkLocalResult  *ruleix.TestContext[benchmarkEquality, int]
 	benchmarkBitmapResult *roaring.Bitmap
 	benchmarkBitmapStats  roaring.Statistics
 	benchmarkBytesResult  []byte

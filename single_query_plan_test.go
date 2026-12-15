@@ -84,7 +84,7 @@ func checkSingleNativeCondition(t *testing.T, shape string, slots int, lossy boo
 		query := nativeConsumerFixture{a: key, b: (key + 1) % 1024, group: key % 7}
 		want := nativeConsumerWant(shape, rows, ids, query)
 		var reference []int
-		index.SearchOne(query, &reference)
+		index.search(query, &reference, index.pool)
 		for range 2 {
 			found := [][]int{{-42}}
 			changed := index.Search([]nativeConsumerFixture{query}, found)

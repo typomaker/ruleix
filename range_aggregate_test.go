@@ -98,10 +98,10 @@ func TestAllFiltersCandidatesThroughBetween(t *testing.T) {
 	}
 
 	require.Equal(t, want, search(ix, query))
-	local := ix.TestLocal()
-	var got []int
-	local.SearchOne(query, &got)
-	require.Equal(t, want, got)
+	rows := make([][]int, 2)
+	ix.Search([]categorizedInterval{query, query}, rows)
+	require.Equal(t, want, rows[0])
+	require.Equal(t, want, rows[1])
 }
 
 func TestAllFiltersCandidatesThroughOrderedRule(t *testing.T) {
@@ -123,8 +123,9 @@ func TestAllFiltersCandidatesThroughOrderedRule(t *testing.T) {
 		t.Fatal(err)
 	}
 	query := constraint{group: 3, value: 1_000}
-	var got []int
-	index.SearchOne(query, &got)
+	var gotRows [1][]int
+	index.Search([]constraint{query}, gotRows[:])
+	got := gotRows[0]
 	for _, id := range got {
 		if id%7 != 3 || id > 1_000 {
 			t.Fatalf("unexpected match %d", id)

@@ -73,6 +73,8 @@ func TestBetweenCompactionKeepsSharedSingletons(t *testing.T) {
 // Apple M1 Max, Go 1.27.3, five 180 ms runs at 32,768 intervals:
 // Index went from 5.33 to 0.21 us/op for one equality candidate and from
 // 79.60 to 0.51 us/op for eight. See docs/between-compact-bounds.md.
+// M1 Max, Go 1.27.3, CPU=1, 1x smoke (One/Index/Baseline)
+// 66333 ns/op, 1968 B/op, 26 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkCompactBetween(b *testing.B) {
 	const size = 32768
 	for _, shape := range []struct {
@@ -92,7 +94,7 @@ func BenchmarkCompactBetween(b *testing.B) {
 			stored[i] = betweenIDFixture{category: i % (size / shape.candidates), from: key, until: size + key}
 			ids[i] = i
 		}
-		for _, path := range []string{"Index", "Local", "Build"} {
+		for _, path := range []string{"Index", "Build"} {
 			if path == "Build" && shape.candidates != 1 {
 				continue
 			}
@@ -154,8 +156,8 @@ func checkCompactBetween(
 	if (packed.compact != nil) != expectPacked {
 		t.Fatalf("compaction active = %t, want %t", packed.compact != nil, expectPacked)
 	}
-	local := candidate.TestLocal()
-	defer local.Close()
+	local := candidate.batchContext(0)
+	defer local.close()
 	for i := -2113; i < 6200; i += 19 {
 		q := betweenIDFixture{(i + 2113) % 128, i, i + 4200, i%7 == 0, i%9 == 0}
 		if got, want := packed.estimateCardinality(q), original.estimateCardinality(q); got != want {
@@ -167,9 +169,13 @@ func checkCompactBetween(
 			}
 		}
 		var want, got, warm []int
-		baseline.SearchOne(q, &want)
-		candidate.SearchOne(q, &got)
-		local.SearchOne(q, &warm)
+		wantRows := [][]int{want}
+		baseline.Search([]betweenIDFixture{q}, wantRows)
+		want = wantRows[0]
+		gotRows := [][]int{got}
+		candidate.Search([]betweenIDFixture{q}, gotRows)
+		got = gotRows[0]
+		local.index.search(q, &warm, local.pool)
 		if !slices.Equal(got, want) || !slices.Equal(warm, want) {
 			t.Fatalf("query %+v Index=%v Local=%v want=%v", q, got, warm, want)
 		}
@@ -201,17 +207,11 @@ func benchmarkCompactBetweenCase(
 		return
 	}
 	index := build()
-	search := index.SearchOne
-	if path == "Local" {
-		local := index.TestLocal()
-		defer local.Close()
-		search = local.SearchOne
-	}
-	out := make([]int, 0, candidates)
+	found := [][]int{make([]int, 0, candidates)}
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
 		q := betweenIDFixture{category: i % min(size/candidates, 1024), from: 3*size/4 + i%61, until: 5*size/4 + i%59}
-		out = out[:0]
-		search(q, &out)
+		found[0] = found[0][:0]
+		index.Search([]betweenIDFixture{q}, found)
 	}
 }

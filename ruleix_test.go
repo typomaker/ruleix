@@ -52,9 +52,9 @@ type ModifierUUID string
 
 func ptr[T any](v T) *T { return &v }
 func search[C any, ID comparable](ix *ruleix.Index[C, ID], value C) []ID {
-	var dst []ID
-	ix.SearchOne(value, &dst)
-	return dst
+	var dstRows [1][]ID
+	ix.Search([]C{value}, dstRows[:])
+	return dstRows[0]
 }
 func buildZip[C any, ID comparable](
 	t testing.TB,
@@ -267,7 +267,9 @@ func TestConcurrentSearchAndBitmapReuse(t *testing.T) {
 			var dst []int
 			for j := 0; j < 50; j++ {
 				dst = dst[:0]
-				ix.SearchOne(CustomerOrderCount{Operator: ptr(ruleix.OperatorGTE), Total: 49}, &dst)
+				dstRows := [][]int{dst}
+				ix.Search([]CustomerOrderCount{{Operator: ptr(ruleix.OperatorGTE), Total: 49}}, dstRows)
+				dst = dstRows[0]
 				lengths <- len(dst)
 			}
 		}()
@@ -287,7 +289,9 @@ func TestSearchDeduplicatesAndAppendsToDestination(t *testing.T) {
 	dst := make([]string, 1, 8)
 	dst[0] = "existing"
 	before := &dst[0]
-	require.True(t, ix.SearchOne(benchmarkEquality{required: 1}, &dst))
+	dstRows := [][]string{dst}
+	require.True(t, ix.Search([]benchmarkEquality{{required: 1}}, dstRows))
+	dst = dstRows[0]
 	require.Equal(t, []string{"existing", "same", "other"}, dst)
 	require.Same(t, before, &dst[0])
 }
@@ -298,22 +302,23 @@ func TestSearchReportsWhetherCurrentCallMatched(t *testing.T) {
 		[]string{"match"})
 
 	dst := []string{"existing"}
-	require.False(t, ix.SearchOne(benchmarkEquality{required: 2}, &dst))
+	dstRows := [][]string{dst}
+	require.False(t, ix.Search([]benchmarkEquality{{required: 2}}, dstRows))
+	dst = dstRows[0]
 	require.Equal(t, []string{"existing"}, dst)
-	require.True(t, ix.SearchOne(benchmarkEquality{required: 1}, &dst))
+	require.True(t, ix.Search([]benchmarkEquality{{required: 1}}, dstRows))
+	dst = dstRows[0]
 	require.Equal(t, []string{"existing", "match"}, dst)
 }
 
-func TestLocalSearchReportsWhetherCurrentCallMatched(t *testing.T) {
+func TestSearchReusesEmptyResultRow(t *testing.T) {
 	ix := buildZip(t, ruleix.Include(ruleix.GetterFromPointer(func(v benchmarkEquality) *int { return &v.required })),
 		[]benchmarkEquality{{required: 1}},
 		[]string{"match"})
-	local := ix.TestLocal()
-
-	var dst []string
-	require.False(t, local.SearchOne(benchmarkEquality{required: 2}, &dst))
-	require.True(t, local.SearchOne(benchmarkEquality{required: 1}, &dst))
-	require.Equal(t, []string{"match"}, dst)
+	rows := make([][]string, 1)
+	require.False(t, ix.Search([]benchmarkEquality{{required: 2}}, rows))
+	require.True(t, ix.Search([]benchmarkEquality{{required: 1}}, rows))
+	require.Equal(t, []string{"match"}, rows[0])
 }
 
 func TestEqNilStoredValueMatchesConcreteSearchValue(t *testing.T) {
@@ -367,6 +372,8 @@ func TestSearchUpdatesDestinationWhenItGrows(t *testing.T) {
 	}
 	ix := buildZip(t, ruleix.Include(ruleix.GetterFromPointer(func(v benchmarkEquality) *int { return &v.required })), constraints, ids)
 	dst := make([]int, 0, 1)
-	ix.SearchOne(benchmarkEquality{required: 1}, &dst)
+	dstRows := [][]int{dst}
+	ix.Search([]benchmarkEquality{{required: 1}}, dstRows)
+	dst = dstRows[0]
 	require.Equal(t, []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}, dst)
 }

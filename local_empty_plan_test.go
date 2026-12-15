@@ -17,12 +17,14 @@ func TestLocalEmptyPlanTransitions(t *testing.T) {
 	root, ok := index.root.(*allRule[query])
 	require.True(t, ok)
 	for lifetime := range 2 {
-		local := index.TestLocal()
+		local := index.batchContext(0)
 		require.Nil(t, local.pool.allPlans)
 		for i, value := range []query{{99, 2}, {99, 1}, {1, 2}, {99, 2}, {2, 1}, {1, 2}} {
 			got, want := []int{-1}, []int{-1}
-			found := local.SearchOne(value, &got)
-			require.Equal(t, index.SearchOne(value, &want), found, "lifetime %d query %d", lifetime, i)
+			found := local.index.search(value, &got, local.pool)
+			wantRows := [][]int{want}
+			require.Equal(t, index.Search([]query{value}, wantRows), found, "lifetime %d query %d", lifetime, i)
+			want = wantRows[0]
 			require.Equal(t, want, got)
 			if i < 2 {
 				require.Nil(t, local.pool.allPlans, "misses must not create plans")
@@ -33,6 +35,6 @@ func TestLocalEmptyPlanTransitions(t *testing.T) {
 				require.NotNil(t, local.pool.allPlans[root], "a subsequent hit must still prepare its plan")
 			}
 		}
-		local.Close()
+		local.close()
 	}
 }

@@ -261,9 +261,10 @@ func TestNestedLossyRandomizedSupersetAndDeterministicDiagnostics(t *testing.T) 
 						namePresent: random.Intn(4) != 0, minimumPresent: random.Intn(4) != 0,
 						maximumPresent: random.Intn(4) != 0, thresholdPresent: random.Intn(4) != 0,
 					}
-					var want, got []int
-					exactIndex.SearchOne(query, &want)
-					approximate.SearchOne(query, &got)
+					var wantRows, gotRows [1][]int
+					exactIndex.Search([]nestedLossyConstraint{query}, wantRows[:])
+					approximate.Search([]nestedLossyConstraint{query}, gotRows[:])
+					want, got := wantRows[0], gotRows[0]
 					requireSupersetComparable(t, want, got)
 				}
 			}

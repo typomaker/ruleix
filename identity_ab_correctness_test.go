@@ -79,9 +79,10 @@ func TestIdentityABEqualityCorrectnessMatrix(t *testing.T) {
 					}
 					queries := []identityMatrixConstraint{{}, concrete, constraints[0], constraints[len(constraints)/2]}
 					for queryIndex, query := range queries {
-						var want, got []int
-						baseline.index.SearchOne(query, &want)
-						integrated.index.SearchOne(query, &got)
+						var wantRows, gotRows [1][]int
+						baseline.index.Search([]identityMatrixConstraint{query}, wantRows[:])
+						integrated.index.Search([]identityMatrixConstraint{query}, gotRows[:])
+						want, got := wantRows[0], gotRows[0]
 						require.Equal(t, want, got, "query %d, classes=%d, counters=%+v",
 							queryIndex, integrated.index.root.(*allRule[identityMatrixConstraint]).equalityClassCount,
 							*integrated.counters)
@@ -147,9 +148,10 @@ func TestIdentityABCanonicalRangeAliasesAndCoincidentOperations(t *testing.T) {
 			require.Len(t, integrated.index.root.(*allRule[identityMatrixConstraint]).children, 1,
 				"canonical aliases must compile to one operation")
 			for _, query := range entries {
-				var want, got []int
-				baseline.index.SearchOne(query, &want)
-				integrated.index.SearchOne(query, &got)
+				var wantRows, gotRows [1][]int
+				baseline.index.Search([]identityMatrixConstraint{query}, wantRows[:])
+				integrated.index.Search([]identityMatrixConstraint{query}, gotRows[:])
+				want, got := wantRows[0], gotRows[0]
 				require.Equal(t, want, got)
 			}
 			for i := range baselineInspectors {
@@ -184,9 +186,10 @@ func FuzzIdentityABEqualityDifferential(f *testing.F) {
 				query.values[child] = (value + child) % classes
 				query.present[child] = (value+child)%4 != 0
 			}
-			var want, got []int
-			baseline.index.SearchOne(query, &want)
-			integrated.index.SearchOne(query, &got)
+			var wantRows, gotRows [1][]int
+			baseline.index.Search([]identityMatrixConstraint{query}, wantRows[:])
+			integrated.index.Search([]identityMatrixConstraint{query}, gotRows[:])
+			want, got := wantRows[0], gotRows[0]
 			require.Equal(t, want, got)
 		}
 	})

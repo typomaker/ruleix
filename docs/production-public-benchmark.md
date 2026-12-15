@@ -248,3 +248,41 @@ raw runs, all samples, profiles, bounded assembly and source overrides preserve
 every measurement stage. Synthetic smoke is only harness validation. These
 measurements describe one snapshot, one generator and a development machine;
 they do not guarantee all production traffic or server tail latency.
+
+## Comparing individual and batched requests
+
+The search test suite now uses the public batch API for functional checks.
+Tests that inspect cache state or need an independent execution path call the
+internal kernel directly. The test-only single-condition methods and exported
+context handles have been removed. To reproduce historical private context
+measurements, use the test files at the original revision.
+
+In the batch reuse benchmarks and `BenchmarkProductionJoin`, one operation
+processes 100 conditions in the same order. `Batch=1` makes 100 public calls
+and `Batch=100` makes one. Both reuse caller-owned output buffers. Each
+`Search` call owns its context, so cached work can only be shared within
+that call. The rotating 1,024-key cases cycle through eleven requests.
+`BenchmarkBatchShapes` uses the requested length as the operation size and
+compares individual calls with a single batch. The parallel production case
+runs five independent 20-condition requests per operation.
+
+The older synthetic ProductionShape controls above retain their original
+unit of one request per operation. Their batch sizes carry different amounts
+of work. Historical timings of manually retained contexts cannot serve as
+baselines for the new public calls.
+
+### Public API migration smoke run
+
+On 2026-12-15 the migration based on `ccae5495` ran on an Apple M1 Max
+with Go 1.27.3, darwin/arm64, GOMAXPROCS=1 and GOGC=100. The ordinary
+test binary ran with `-test.run='^$' -test.cpu=1 -test.benchmem` and
+`-test.benchtime=10x` for the public reuse comparisons. The build, batch
+shape and Between experiment checks used 1x. The scale screen completed
+all six 10,000-entry cases. The larger matrix was interrupted and is excluded.
+These short samples verify the harness and are unsuitable for regression
+decisions. The benchmark comments identify representative cases.
+
+| ProductionJoin, 100 conditions | ns/op | B/op | allocs/op |
+| --- | ---: | ---: | ---: |
+| 100 individual calls | 9,632,183 | 1,418,249 | 2,003 |
+| One batch | 1,430,079 | 626,769 | 2,141 |

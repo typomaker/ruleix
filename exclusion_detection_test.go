@@ -52,11 +52,14 @@ func TestAllExclusionsMatchAcrossCandidateScanThresholds(t *testing.T) {
 		require.NoError(t, err)
 
 		query := constraint{included: 1, excluded: 1}
-		var got []int
-		index.SearchOne(query, &got)
+		var gotRows [1][]int
+		index.Search([]constraint{query}, gotRows[:])
+		got := gotRows[0]
 		require.Equal(t, want, got)
 		got = got[:0]
-		index.TestLocal().SearchOne(query, &got)
+		local := index.batchContext(0)
+		local.index.search(query, &got, local.pool)
+		local.close()
 		require.Equal(t, want, got)
 	}
 }

@@ -7,9 +7,9 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// Screening uses Go 1.27.3 / M1 Max / GOMAXPROCS=1 and includes Local
-// acquisition, batch analysis and Close. See docs/search-batch.md for final
-// results and the measured single-offer fallback threshold.
+// Individual and Batch process the same conditions through the public API.
+// M1 Max, Go 1.27.3, CPU=1, 1x smoke (8/common/100/Batch)
+// 74333 ns/op, 648 B/op, 9 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkBatchShapes(b *testing.B) {
 	for _, candidates := range []int{1, 8, 16, 32, 64, 65, 256, 4096} {
 		b.Run(fmt.Sprint(candidates), func(b *testing.B) {
@@ -24,7 +24,7 @@ func BenchmarkBatchShapes(b *testing.B) {
 				b.Run(mode, func(b *testing.B) {
 					for _, length := range []int{1, 2, 4, 16, 100} {
 						b.Run(fmt.Sprint(length), func(b *testing.B) {
-							for _, strategy := range []string{"Local", "Auto"} {
+							for _, strategy := range []string{"Individual", "Batch"} {
 								b.Run(strategy, func(b *testing.B) {
 									benchmarkBatchShapeCase(b, index, mode, length, strategy)
 								})
@@ -49,11 +49,9 @@ func benchmarkBatchShapeCase(b *testing.B, index *Index[batchFixture, int], mode
 		}
 	}
 	want := make([][]int, length)
-	local := index.TestLocal()
-	for i, query := range queries {
-		local.SearchOne(query, &want[i])
+	for i := range queries {
+		index.Search(queries[i:i+1], want[i:i+1])
 	}
-	local.Close()
 	index.Search(queries, found)
 	require.Equal(b, want, found)
 	if mode == "empty" {
@@ -66,14 +64,12 @@ func benchmarkBatchShapeCase(b *testing.B, index *Index[batchFixture, int], mode
 		for i := range found {
 			found[i] = found[i][:0]
 		}
-		if strategy == "Auto" {
+		if strategy == "Batch" {
 			index.Search(queries, found)
 		} else {
-			local := index.TestLocal()
-			for i, query := range queries {
-				local.SearchOne(query, &found[i])
+			for i := range queries {
+				index.Search(queries[i:i+1], found[i:i+1])
 			}
-			local.Close()
 		}
 	}
 }

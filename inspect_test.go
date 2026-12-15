@@ -111,10 +111,10 @@ func TestInspectDoesNotEnableLocalRangePruning(t *testing.T) {
 	require.NoError(t, err)
 
 	index.localTelemetry.Store(63)
-	local := index.TestLocal()
+	local := index.batchContext(0)
 	var dst []int
-	require.False(t, local.SearchOne(constraint{first: 1, second: 20}, &dst))
-	local.Close()
+	require.False(t, local.index.search(constraint{first: 1, second: 20}, &dst, local.pool))
+	local.close()
 
 	require.Zero(
 		t, inspector.Snapshot().RangePruning(),
@@ -148,9 +148,10 @@ func TestInspectIsTransparentAndReportsCompiledStrategy(t *testing.T) {
 	require.NoError(t, err)
 
 	for _, query := range []inspectConstraint{{country: "DE", tier: "gold"}, {country: "US", tier: "silver"}, {}} {
-		var got, want []string
-		inspectedIndex.SearchOne(query, &got)
-		plainIndex.SearchOne(query, &want)
+		var gotRows, wantRows [1][]string
+		inspectedIndex.Search([]inspectConstraint{query}, gotRows[:])
+		plainIndex.Search([]inspectConstraint{query}, wantRows[:])
+		got, want := gotRows[0], wantRows[0]
 		require.Equal(t, want, got)
 	}
 	snapshot := country.Snapshot()
@@ -232,16 +233,16 @@ func TestInspectReportsCumulativeLocalCacheMetrics(t *testing.T) {
 	))
 	require.NoError(t, err)
 	index.localTelemetry.Store(63)
-	local := index.TestLocal()
+	local := index.batchContext(0)
 	var dst []string
 	for range 3 {
 		dst = dst[:0]
-		local.SearchOne(inspectConstraint{country: "DE"}, &dst)
+		local.index.search(inspectConstraint{country: "DE"}, &dst, local.pool)
 	}
 	snapshot := inspector.Snapshot()
 	require.Zero(t, snapshot.CacheHit(), "open Local metrics remain buffered")
 	require.Zero(t, snapshot.CacheMiss(), "open Local metrics remain buffered")
-	local.Close()
+	local.close()
 	snapshot = inspector.Snapshot()
 	require.Equal(t, Histogram{One: 3}, snapshot.ResultCardinality())
 	require.Equal(t, uint64(2), snapshot.CacheHit())
@@ -261,20 +262,21 @@ func TestInspectSamplesTelemetryWithoutInstrumentingOrdinarySearches(t *testing.
 	require.NoError(t, err)
 
 	var dst []string
-	require.True(t, index.SearchOne(inspectConstraint{country: "DE"}, &dst))
-	ordinary := index.TestLocal()
+	require.True(t, index.search(inspectConstraint{country: "DE"}, &dst, index.pool))
+	ordinary := index.batchContext(0)
 	dst = dst[:0]
-	require.True(t, ordinary.SearchOne(inspectConstraint{country: "DE"}, &dst))
-	ordinary.Close()
+	require.True(t, ordinary.index.search(inspectConstraint{country: "DE"}, &dst, ordinary.pool))
+	ordinary.close()
 	require.Equal(t, Histogram{}, inspector.Snapshot().ResultCardinality())
 
 	for range 62 {
-		index.TestLocal().Close()
+		context := index.batchContext(0)
+		context.close()
 	}
-	selected := index.TestLocal()
+	selected := index.batchContext(0)
 	dst = dst[:0]
-	require.True(t, selected.SearchOne(inspectConstraint{country: "DE"}, &dst))
-	selected.Close()
+	require.True(t, selected.index.search(inspectConstraint{country: "DE"}, &dst, selected.pool))
+	selected.close()
 	require.Equal(t, Histogram{One: 1}, inspector.Snapshot().ResultCardinality())
 }
 
@@ -301,26 +303,26 @@ func TestInspectKeepsRetiredCacheExpansionCounterAtZero(t *testing.T) {
 		for range 6 {
 			for _, query := range queries {
 				dst = dst[:0]
-				local.SearchOne(query, &dst)
+				local.index.search(query, &dst, local.pool)
 			}
 		}
 	}
 
 	index.localTelemetry.Store(63)
-	first := index.TestLocal()
-	warm(first)
+	first := index.batchContext(0)
+	warm(&first)
 	snapshot := inspector.Snapshot()
 	require.Zero(t, snapshot.CacheExpansion(), "open Local metrics remain buffered")
-	first.Close()
+	first.close()
 	snapshot = inspector.Snapshot()
 	require.Zero(t, snapshot.CacheExpansion(), "unbounded caches do not expand between fixed capacities")
 
 	index.localTelemetry.Store(63)
-	second := index.TestLocal()
-	warm(second)
+	second := index.batchContext(0)
+	warm(&second)
 	snapshot = inspector.Snapshot()
 	require.Zero(t, snapshot.CacheExpansion(), "open Local metrics remain buffered")
-	second.Close()
+	second.close()
 	require.Zero(t, inspector.Snapshot().CacheExpansion(), "the compatibility counter remains retired")
 }
 

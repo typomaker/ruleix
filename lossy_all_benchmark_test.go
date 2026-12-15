@@ -109,6 +109,8 @@ func BenchmarkLossyAllOrderedPlanning(b *testing.B) {
 	}
 }
 
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Exact)
+// 3267 ns/op, 1136 B/op, 9 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkLossyAllSearchQuality(b *testing.B) {
 	constraints, ids := lossyAllBenchmarkData(lossyAllBenchmarkEntries)
 	const children = 4
@@ -135,7 +137,9 @@ func BenchmarkLossyAllSearchQuality(b *testing.B) {
 			var totalMatches uint64
 			for _, query := range queries {
 				matches = matches[:0]
-				index.SearchOne(query, &matches)
+				matchesRows := [][]int{matches}
+				index.Search([]lossyAllBenchmarkConstraint{query}, matchesRows)
+				matches = matchesRows[0]
 				totalMatches += uint64(len(matches))
 			}
 			exactMatches := uint64(len(queries))
@@ -145,7 +149,9 @@ func BenchmarkLossyAllSearchQuality(b *testing.B) {
 			b.ResetTimer()
 			for i := range b.N {
 				matches = matches[:0]
-				index.SearchOne(queries[i%len(queries)], &matches)
+				matchesRows := [][]int{matches}
+				index.Search([]lossyAllBenchmarkConstraint{queries[i%len(queries)]}, matchesRows)
+				matches = matchesRows[0]
 			}
 			b.ReportMetric(float64(totalMatches)/float64(len(queries)), "candidates/query")
 			b.ReportMetric(float64(falsePositives)/float64(possibleFalsePositives), "false-positive-rate")
@@ -154,21 +160,9 @@ func BenchmarkLossyAllSearchQuality(b *testing.B) {
 	}
 }
 
-// BenchmarkLossyAllSearchRuntime isolates the Index and Local search paths for
-// CPU and allocation profiles. On Apple M1 Max with Go 1.26.0, 10k entries,
-// four equality children, either one repeated or 256 rotating queries, and the
-// command below, Exact measured IndexRepeated 502-506 ns/op, 32 B/op,
-// 2 allocs/op; LocalRepeated 355-361 ns/op, 0 B/op, 0 allocs/op;
-// IndexRotating 514-520 ns/op, 32 B/op, 2 allocs/op; and LocalRotating
-// 542-550 ns/op, 32 B/op, 2 allocs/op. Budget50 measured IndexRepeated
-// 241-242 ns/op, 0 B/op, 0 allocs/op; LocalRepeated 247-255 ns/op, 0 B/op,
-// 0 allocs/op; IndexRotating 369-374 ns/op, 0 B/op, 0 allocs/op; and
-// LocalRotating 477-481 ns/op, 0 B/op, 0 allocs/op. Budget25 measured
-// IndexRepeated 289-291 ns/op, 0 B/op, 0 allocs/op; LocalRepeated
-// 319-322 ns/op, 0 B/op, 0 allocs/op; IndexRotating 440-444 ns/op, 4 B/op,
-// 0 allocs/op; and LocalRotating 515-519 ns/op, 5 B/op, 0 allocs/op.
-//
-//	go test -run '^$' -bench '^BenchmarkLossyAllSearchRuntime/' -benchmem -benchtime=1s -count=3 .
+// Repeated and rotating inputs each cover 100 conditions per operation.
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Budget100/Repeated/Batch=100)
+// 17667 ns/op, 0 B/op, 0 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkLossyAllSearchRuntime(b *testing.B) {
 	constraints, ids := lossyAllBenchmarkData(lossyAllBenchmarkEntries)
 	const children = 4
@@ -184,35 +178,32 @@ func BenchmarkLossyAllSearchRuntime(b *testing.B) {
 			if err != nil {
 				b.Fatal(err)
 			}
-			for _, test := range []struct {
-				name     string
-				local    bool
-				rotating bool
-			}{
-				{name: "IndexRepeated"},
-				{name: "LocalRepeated", local: true},
-				{name: "IndexRotating", rotating: true},
-				{name: "LocalRotating", local: true, rotating: true},
-			} {
-				b.Run(test.name, func(b *testing.B) {
-					searcher := index.TestLocal()
-					defer searcher.Close()
-					var matches []int
-					b.ReportAllocs()
-					b.ResetTimer()
-					for i := range b.N {
-						matches = matches[:0]
-						query := queries[0]
-						if test.rotating {
-							query = queries[i%len(queries)]
+			for _, mode := range []string{"Repeated", "Rotating"} {
+				for _, size := range []int{1, 100} {
+					b.Run(fmt.Sprintf("%s/Batch=%d", mode, size), func(b *testing.B) {
+						sequence := make([]lossyAllBenchmarkConstraint, len(queries)+99)
+						for i := range sequence {
+							sequence[i] = queries[0]
+							if mode == "Rotating" {
+								sequence[i] = queries[i%len(queries)]
+							}
 						}
-						if test.local {
-							searcher.SearchOne(query, &matches)
-						} else {
-							index.SearchOne(query, &matches)
+						found := make([][]int, 100)
+						index.Search(sequence[:100], found)
+						b.ReportAllocs()
+						b.ResetTimer()
+						for n := range b.N {
+							start := n * 100 % len(queries)
+							batch := sequence[start : start+100]
+							for i := range found {
+								found[i] = found[i][:0]
+							}
+							for i := 0; i < len(batch); i += size {
+								index.Search(batch[i:i+size], found[i:i+size])
+							}
 						}
-					}
-				})
+					})
+				}
 			}
 			lossyAllBenchmarkIndex = index
 		})
@@ -221,6 +212,9 @@ func BenchmarkLossyAllSearchRuntime(b *testing.B) {
 
 // BenchmarkLossyScaleSearch measures latency, allocation traffic, candidate
 // amplification, and observed false positives over the same scale matrix.
+//
+// M1 Max, Go 1.27.3, CPU=1, 1x smoke (Entries10000/Equality/Budget100)
+// 7209 ns/op, 1144 B/op, 9 allocs/op. See docs/production-public-benchmark.md.
 //
 //nolint:gocognit // The benchmark matrix stays together to preserve comparability.
 func BenchmarkLossyScaleSearch(b *testing.B) {
@@ -243,7 +237,9 @@ func BenchmarkLossyScaleSearch(b *testing.B) {
 			var exactTotal uint64
 			for _, query := range queries {
 				exactMatches = exactMatches[:0]
-				exactIndex.SearchOne(query, &exactMatches)
+				exactMatchesRows := [][]int{exactMatches}
+				exactIndex.Search([]lossyAllBenchmarkConstraint{query}, exactMatchesRows)
+				exactMatches = exactMatchesRows[0]
 				exactTotal += uint64(len(exactMatches))
 			}
 
@@ -265,7 +261,9 @@ func BenchmarkLossyScaleSearch(b *testing.B) {
 					var totalMatches uint64
 					for _, query := range queries {
 						matches = matches[:0]
-						index.SearchOne(query, &matches)
+						matchesRows := [][]int{matches}
+						index.Search([]lossyAllBenchmarkConstraint{query}, matchesRows)
+						matches = matchesRows[0]
 						totalMatches += uint64(len(matches))
 					}
 					falsePositives := totalMatches - exactTotal
@@ -275,7 +273,9 @@ func BenchmarkLossyScaleSearch(b *testing.B) {
 					b.ResetTimer()
 					for i := range b.N {
 						matches = matches[:0]
-						index.SearchOne(queries[i%len(queries)], &matches)
+						matchesRows := [][]int{matches}
+						index.Search([]lossyAllBenchmarkConstraint{queries[i%len(queries)]}, matchesRows)
+						matches = matchesRows[0]
 					}
 					b.ReportMetric(float64(totalMatches)/float64(len(queries)), "candidates/query")
 					b.ReportMetric(float64(accountedBytes), "accounted-B/index")

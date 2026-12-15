@@ -94,17 +94,24 @@ func TestAllAdaptiveExecutorMatchesMaterializeAllOracle(t *testing.T) {
 				}
 
 				want := materializeAllOracle(index, query)
-				var got []int
-				index.SearchOne(query, &got)
+				var gotRows [1][]int
+				index.Search([]allComparisonConstraint{query}, gotRows[:])
+				got := gotRows[0]
 				require.Equal(t, want, got, "query %d", queryNumber)
 
-				local := index.TestLocal()
+				// The uncached executor can intersect shared wildcards and filter
+				// candidate bitmaps that a request-local plan validates directly.
+				var uncached []int
+				index.search(query, &uncached, index.pool)
+				require.Equal(t, want, uncached, "uncached query %d", queryNumber)
+
+				local := index.batchContext(0)
 				for attempt := range 2 {
 					var localGot []int
-					local.SearchOne(query, &localGot)
+					local.index.search(query, &localGot, local.pool)
 					require.Equal(t, want, localGot, "local query %d attempt %d", queryNumber, attempt)
 				}
-				local.Close()
+				local.close()
 			}
 		})
 	}
@@ -166,21 +173,24 @@ func FuzzAllAdaptiveExecutorMatchesMaterializeAllOracle(f *testing.F) {
 		}
 
 		want := materializeAllOracle(index, query)
-		var got []int
-		index.SearchOne(query, &got)
+		var gotRows [1][]int
+		index.Search([]allComparisonConstraint{query}, gotRows[:])
+		got := gotRows[0]
 		require.Equal(t, want, got)
 
-		local := index.TestLocal()
-		defer local.Close()
+		local := index.batchContext(0)
+		defer local.close()
 		for attempt := range 2 {
 			got = got[:0]
-			local.SearchOne(query, &got)
+			local.index.search(query, &got, local.pool)
 			require.Equal(t, want, got, "warm Local attempt %d", attempt)
 		}
 
 		lossyWant := materializeAllOracle(lossyIndex, query)
 		got = got[:0]
-		lossyIndex.SearchOne(query, &got)
+		gotRows[0] = got
+		lossyIndex.Search([]allComparisonConstraint{query}, gotRows[:])
+		got = gotRows[0]
 		requireOrderedSubset(t, lossyWant, got)
 	})
 }

@@ -135,14 +135,15 @@ func TestBetweenIDExperiment(t *testing.T) {
 					t.Fatalf("lossy=%t query=%+v id=%d got=%t want=%t", lossy, q, id, got, want)
 				}
 			}
-			var want, got []int
-			index.SearchOne(q, &want)
+			var wantRows, gotRows [1][]int
+			index.Search([]betweenIDFixture{q}, wantRows[:])
 			root.execution[position].directID = matcher
-			index.SearchOne(q, &got)
-			local := index.TestLocal()
+			index.Search([]betweenIDFixture{q}, gotRows[:])
+			want, got := wantRows[0], gotRows[0]
+			local := index.batchContext(0)
 			var localGot []int
-			local.SearchOne(q, &localGot)
-			local.Close()
+			local.index.search(q, &localGot, local.pool)
+			local.close()
 			root.execution[position].directID = old
 			if !slices.Equal(got, want) || !slices.Equal(localGot, want) {
 				t.Fatalf("lossy=%t query=%+v Index=%v Local=%v want=%v", lossy, q, got, localGot, want)
@@ -157,6 +158,8 @@ var betweenIDExperimentSink any
 // measured 4.74 → 0.20 us/op for Index with one candidate and 75.38 → 0.51
 // us/op with eight. The table adds 262,200 retained bytes. See
 // docs/between-id-experiment.md for commands, Local, and Build results.
+// M1 Max, Go 1.27.3, CPU=1, 1x smoke (One/Index/Baseline)
+// 54208 ns/op, 664 B/op, 9 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkBetweenIDExperiment(b *testing.B) {
 	const size = 32768
 	for _, candidates := range []int{1, 8} {
@@ -170,7 +173,7 @@ func BenchmarkBetweenIDExperiment(b *testing.B) {
 			stored[i] = betweenIDFixture{category: i % (size / candidates), from: i, until: size + i}
 			ids[i] = i
 		}
-		for _, path := range []string{"Index", "Local", "Build"} {
+		for _, path := range []string{"Index", "Build"} {
 			if path == "Build" && candidates == 8 {
 				continue
 			}
@@ -208,15 +211,9 @@ func benchmarkBetweenIDCase(
 		matcher := newBetweenIDMatcher(rule, size)
 		root.execution[position].directID = matcher
 	}
-	search := index.SearchOne
-	if path == "Local" {
-		local := index.TestLocal()
-		defer local.Close()
-		search = local.SearchOne
-	}
-	out := make([]int, 0, candidates)
+	found := [][]int{make([]int, 0, candidates)}
 	q := betweenIDFixture{from: 3 * size / 4, until: 5 * size / 4}
-	search(q, &out)
+	index.Search([]betweenIDFixture{q}, found)
 	b.ResetTimer()
 	if variant == "Table" {
 		matcher := root.execution[position].directID.(*betweenIDMatcher)
@@ -225,7 +222,7 @@ func benchmarkBetweenIDCase(
 	}
 	for n := 0; n < b.N; n++ {
 		q.category = n & 1023
-		out = out[:0]
-		search(q, &out)
+		found[0] = found[0][:0]
+		index.Search([]betweenIDFixture{q}, found)
 	}
 }

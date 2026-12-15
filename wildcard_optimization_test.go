@@ -19,8 +19,9 @@ func TestBuildOptimizesWildcardRoot(t *testing.T) {
 	require.IsType(t, &matchAllRule[constraint]{}, index.root)
 
 	query := constraint{value: optimizationPointer(42)}
-	var matches []int
-	index.SearchOne(query, &matches)
+	var matchesRows [1][]int
+	index.Search([]constraint{query}, matchesRows[:])
+	matches := matchesRows[0]
 	require.Equal(t, []int{1, 2}, matches)
 }
 
@@ -38,8 +39,9 @@ func TestBuildRemovesWildcardChildrenFromAll(t *testing.T) {
 	require.NoError(t, err)
 	require.IsType(t, &eqRule[constraint, int, int]{}, index.root)
 
-	var matches []int
-	index.SearchOne(constraint{concrete: &two}, &matches)
+	var matchesRows [1][]int
+	index.Search([]constraint{{concrete: &two}}, matchesRows[:])
+	matches := matchesRows[0]
 	require.Equal(t, []int{2}, matches)
 }
 
@@ -61,11 +63,14 @@ func TestBuildKeepsUnaryEqualityOnIntegerKeys(t *testing.T) {
 		{constraint{value: &trueValue}, []int{2}},
 		{constraint{}, []int{2}},
 	} {
-		var matches []int
-		index.SearchOne(tt.query, &matches)
+		var matchesRows [1][]int
+		index.Search([]constraint{tt.query}, matchesRows[:])
+		matches := matchesRows[0]
 		require.Equal(t, tt.want, matches)
 		matches = nil
-		index.TestLocal().SearchOne(tt.query, &matches)
+		local := index.batchContext(0)
+		local.index.search(tt.query, &matches, local.pool)
+		local.close()
 		require.Equal(t, tt.want, matches)
 	}
 }
@@ -88,8 +93,9 @@ func TestBuildKeepsBinaryEqualityOnIntegerKeys(t *testing.T) {
 		{constraint{value: &trueValue}, []int{2, 3}},
 		{constraint{}, []int{3}},
 	} {
-		var matches []int
-		index.SearchOne(tt.query, &matches)
+		var matchesRows [1][]int
+		index.Search([]constraint{tt.query}, matchesRows[:])
+		matches := matchesRows[0]
 		require.Equal(t, tt.want, matches)
 	}
 }
@@ -114,11 +120,14 @@ func TestBuildKeepsTernaryEqualityOnIntegerKeys(t *testing.T) {
 		{constraint{value: &missing}, []int{4}},
 		{constraint{}, []int{4}},
 	} {
-		var matches []int
-		index.SearchOne(tt.query, &matches)
+		var matchesRows [1][]int
+		index.Search([]constraint{tt.query}, matchesRows[:])
+		matches := matchesRows[0]
 		require.Equal(t, tt.want, matches)
 		matches = nil
-		index.TestLocal().SearchOne(tt.query, &matches)
+		local := index.batchContext(0)
+		local.index.search(tt.query, &matches, local.pool)
+		local.close()
 		require.Equal(t, tt.want, matches)
 	}
 }
@@ -134,13 +143,16 @@ func TestBuildKeepsQuaternaryEqualityOnIntegerKeys(t *testing.T) {
 	require.IsType(t, &eqRule[constraint, int, int]{}, index.root)
 
 	for i := range 4 {
-		var matches []int
-		index.SearchOne(constraint{value: &values[i]}, &matches)
+		var matchesRows [1][]int
+		index.Search([]constraint{{value: &values[i]}}, matchesRows[:])
+		matches := matchesRows[0]
 		require.Equal(t, []int{i + 1, 5}, matches)
 	}
 	for _, query := range []constraint{{value: &values[4]}, {}} {
 		var matches []int
-		index.TestLocal().SearchOne(query, &matches)
+		local := index.batchContext(0)
+		local.index.search(query, &matches, local.pool)
+		local.close()
 		require.Equal(t, []int{5}, matches)
 	}
 }
@@ -162,8 +174,9 @@ func TestBuildOptimizesWildcardBetween(t *testing.T) {
 	require.NoError(t, err)
 	require.IsType(t, &matchAllRule[constraint]{}, index.root)
 
-	var matches []int
-	index.SearchOne(constraint{from: optimizationPointer(10), until: optimizationPointer(20)}, &matches)
+	var matchesRows [1][]int
+	index.Search([]constraint{{from: optimizationPointer(10), until: optimizationPointer(20)}}, matchesRows[:])
+	matches := matchesRows[0]
 	require.Equal(t, []int{1, 2}, matches)
 }
 
@@ -181,8 +194,9 @@ func TestBuildKeepsWildcardExcludeWithConcreteExclusions(t *testing.T) {
 	require.Len(t, root.children, 1)
 	require.IsType(t, &matchAllRule[constraint]{}, root.children[0])
 
-	var matches []int
-	index.SearchOne(constraint{excluded: &excluded}, &matches)
+	var matchesRows [1][]int
+	index.Search([]constraint{{excluded: &excluded}}, matchesRows[:])
+	matches := matchesRows[0]
 	require.Equal(t, []int{2}, matches)
 }
 
@@ -225,9 +239,18 @@ func TestAllSharesInternedPartialEqualityWildcards(t *testing.T) {
 	require.Equal(t, uint64(7), ranked[0].card)
 	root.releaseRanked(index.pool, ranked)
 
-	for _, search := range []func(constraint, *[]int) bool{index.SearchOne, index.TestLocal().SearchOne} {
+	// A missing second key eliminates concrete matches but retains wildcards.
+	ranked = []rankedBitmap{{childIdx: 0}, {childIdx: 1}}
+	ranked = root.collectSharedWildcards(constraint{left: &one}, index.pool, ranked)
+	require.Len(t, ranked, 1)
+	require.True(t, ranked[0].bits.Equals(left.wildcard))
+	root.releaseRanked(index.pool, ranked)
+
+	local := index.batchContext(0)
+	defer local.close()
+	for _, pool := range []*bitmapPool{index.pool, local.pool} {
 		var matches []int
-		search(constraint{left: &one, right: &one}, &matches)
+		index.search(constraint{left: &one, right: &one}, &matches, pool)
 		require.Equal(t, []int{0, 1, 2, 3, 4, 5, 6}, matches)
 	}
 }
@@ -275,8 +298,9 @@ func TestAllChecksInternedEqualityPostingOnce(t *testing.T) {
 	ranked = root.deduplicateEqualityClasses(constraint{left: &one, right: &one}, ranked, checked[:])
 	require.Len(t, ranked, 1)
 
-	var matches []int
-	index.SearchOne(constraint{left: &one, right: &one}, &matches)
+	var matchesRows [1][]int
+	index.Search([]constraint{{left: &one, right: &one}}, matchesRows[:])
+	matches := matchesRows[0]
 	require.Equal(t, ids, matches)
 }
 

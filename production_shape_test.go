@@ -121,13 +121,15 @@ func assertProductionSearches(
 	want []productionBenchmarkID,
 ) {
 	t.Helper()
-	var indexMatches []productionBenchmarkID
-	index.SearchOne(query, &indexMatches)
+	var indexMatchesRows [1][]productionBenchmarkID
+	index.Search([]productionBenchmarkConstraint{query}, indexMatchesRows[:])
+	indexMatches := indexMatchesRows[0]
 	require.Equal(t, want, indexMatches)
 
-	var localMatches []productionBenchmarkID
-	index.TestLocal().SearchOne(query, &localMatches)
-	require.Equal(t, want, localMatches)
+	rows := make([][]productionBenchmarkID, 2)
+	index.Search([]productionBenchmarkConstraint{query, query}, rows)
+	require.Equal(t, want, rows[0])
+	require.Equal(t, want, rows[1])
 }
 
 func TestProductionShapeAllFieldsRejectMismatches(t *testing.T) {
@@ -294,13 +296,15 @@ func TestProductionShapePlatformMatching(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			var indexMatches []productionBenchmarkID
-			index.SearchOne(tt.query, &indexMatches)
+			var indexMatchesRows [1][]productionBenchmarkID
+			index.Search([]productionBenchmarkConstraint{tt.query}, indexMatchesRows[:])
+			indexMatches := indexMatchesRows[0]
 			require.Equal(t, tt.want, indexMatches)
 
-			var localMatches []productionBenchmarkID
-			index.TestLocal().SearchOne(tt.query, &localMatches)
-			require.Equal(t, tt.want, localMatches)
+			rows := make([][]productionBenchmarkID, 2)
+			index.Search([]productionBenchmarkConstraint{tt.query, tt.query}, rows)
+			require.Equal(t, tt.want, rows[0])
+			require.Equal(t, tt.want, rows[1])
 		})
 	}
 }
@@ -331,9 +335,10 @@ func TestProductionShapeLossyNeverDropsExactMatches(t *testing.T) {
 
 	for day := range 365 {
 		query := productionBenchmarkQuery(day)
-		var exactMatches, approximateMatches []productionBenchmarkID
-		exact.SearchOne(query, &exactMatches)
-		approximate.SearchOne(query, &approximateMatches)
+		var exactMatchesRows, approximateMatchesRows [1][]productionBenchmarkID
+		exact.Search([]productionBenchmarkConstraint{query}, exactMatchesRows[:])
+		approximate.Search([]productionBenchmarkConstraint{query}, approximateMatchesRows[:])
+		exactMatches, approximateMatches := exactMatchesRows[0], approximateMatchesRows[0]
 		available := make(map[productionBenchmarkID]struct{}, len(approximateMatches))
 		for _, id := range approximateMatches {
 			available[id] = struct{}{}
@@ -365,9 +370,10 @@ func TestProductionShapeStreamingLossyKeepsExactMatches(t *testing.T) {
 	).Build(ruleix.Zip(constraints, ids))
 	require.NoError(t, err)
 	for _, day := range []int{100, 101} {
-		var exactMatches, approximateMatches []productionBenchmarkID
-		exact.SearchOne(productionBenchmarkQuery(day), &exactMatches)
-		index.SearchOne(productionBenchmarkQuery(day), &approximateMatches)
+		var exactMatchesRows, approximateMatchesRows [1][]productionBenchmarkID
+		exact.Search([]productionBenchmarkConstraint{productionBenchmarkQuery(day)}, exactMatchesRows[:])
+		index.Search([]productionBenchmarkConstraint{productionBenchmarkQuery(day)}, approximateMatchesRows[:])
+		exactMatches, approximateMatches := exactMatchesRows[0], approximateMatchesRows[0]
 		available := make(map[productionBenchmarkID]struct{}, len(approximateMatches))
 		for _, id := range approximateMatches {
 			available[id] = struct{}{}

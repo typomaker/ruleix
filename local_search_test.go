@@ -3,6 +3,7 @@ package ruleix_test
 
 import (
 	"cmp"
+	"slices"
 	"sync"
 	"testing"
 
@@ -10,7 +11,7 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-func TestLocalSearchCachesEqualityNodesWithoutChangingResults(t *testing.T) {
+func TestBatchSearchRepeatsEqualityNodesWithoutChangingResults(t *testing.T) {
 	type pair struct{ store, region *int }
 	ix := buildZip(t, ruleix.All(
 		ruleix.Include(ruleix.GetterFromPointer(func(v pair) *int { return v.store })),
@@ -22,100 +23,100 @@ func TestLocalSearchCachesEqualityNodesWithoutChangingResults(t *testing.T) {
 		{store: ptr(10), region: ptr(30)},
 		{store: ptr(11), region: ptr(20)},
 	}, []string{"global", "store", "region-20", "region-30", "other-store"})
-	local := ix.TestLocal()
-
-	var got []string
-	local.SearchOne(pair{store: ptr(10), region: ptr(20)}, &got)
-	require.Equal(t, []string{"global", "store", "region-20"}, got)
-	got = got[:0]
-	local.SearchOne(pair{store: ptr(10), region: ptr(30)}, &got)
-	require.Equal(t, []string{"global", "store", "region-30"}, got)
-	got = got[:0]
-	local.SearchOne(pair{}, &got)
-	require.Equal(t, []string{"global"}, got)
-	got = got[:0]
-	local.SearchOne(pair{store: ptr(10), region: ptr(20)}, &got)
-	require.Equal(t, []string{"global", "store", "region-20"}, got)
+	queries := []pair{
+		{store: ptr(10), region: ptr(20)},
+		{store: ptr(10), region: ptr(30)},
+		{},
+		{store: ptr(10), region: ptr(20)},
+	}
+	found := make([][]string, len(queries))
+	ix.Search(queries, found)
+	require.Equal(t, [][]string{
+		{"global", "store", "region-20"},
+		{"global", "store", "region-30"},
+		{"global"},
+		{"global", "store", "region-20"},
+	}, found)
 }
 
-func TestLocalSearchPanicsWithNilDestination(t *testing.T) {
+func TestSearchRejectsMissingDestinationRow(t *testing.T) {
 	ix := buildZip(t, ruleix.Include(ruleix.GetterFromPointer(func(v benchmarkEquality) *int { return v.optional })),
 		[]benchmarkEquality{{optional: ptr(1)}}, []int{1})
-	require.PanicsWithValue(t, "ruleix: nil search destination", func() {
-		ix.TestLocal().SearchOne(benchmarkEquality{optional: ptr(1)}, nil)
+	require.PanicsWithValue(t, "ruleix: batch destination length differs from conditions", func() {
+		ix.Search([]benchmarkEquality{{optional: ptr(1)}}, nil)
 	})
 }
 
-func TestLocalSearchCachesOrderedNodesWithoutChangingResults(t *testing.T) {
+func TestBatchSearchRepeatsOrderedNodesWithoutChangingResults(t *testing.T) {
 	ix := buildZip(t, ruleix.GreaterOrEqual(ruleix.GetterFromPointer(func(v benchmarkRange) *int { return v.value }), cmp.Compare[int]), []benchmarkRange{
 		{},
 		{value: ptr(5)},
 		{value: ptr(10)},
 		{value: ptr(15)},
 	}, []string{"wildcard", "five", "ten", "fifteen"})
-	local := ix.TestLocal()
-
-	var got []string
-	local.SearchOne(benchmarkRange{value: ptr(10)}, &got)
-	require.Equal(t, []string{"wildcard", "five", "ten"}, got)
-	got = got[:0]
-	local.SearchOne(benchmarkRange{value: ptr(15)}, &got)
-	require.Equal(t, []string{"wildcard", "five", "ten", "fifteen"}, got)
-	got = got[:0]
-	local.SearchOne(benchmarkRange{}, &got)
-	require.Equal(t, []string{"wildcard"}, got)
-	got = got[:0]
-	local.SearchOne(benchmarkRange{value: ptr(10)}, &got)
-	require.Equal(t, []string{"wildcard", "five", "ten"}, got)
+	queries := []benchmarkRange{
+		{value: ptr(10)},
+		{value: ptr(15)},
+		{},
+		{value: ptr(10)},
+	}
+	found := make([][]string, len(queries))
+	ix.Search(queries, found)
+	require.Equal(t, [][]string{
+		{"wildcard", "five", "ten"},
+		{"wildcard", "five", "ten", "fifteen"},
+		{"wildcard"},
+		{"wildcard", "five", "ten"},
+	}, found)
 }
 
-func TestLocalSearchCompareByMatchesIndexSearch(t *testing.T) {
+func TestBatchSearchCompareBy(t *testing.T) {
 	ix := buildZip(t, ruleix.CompareBy(ruleix.GetterFromPointer(func(v benchmarkRange) *int { return v.value }), ruleix.GetterFromPointer(func(v benchmarkRange) *ruleix.Operator { return v.operator }), cmp.Compare[int]), []benchmarkRange{
 		{},
 		{operator: ptr(ruleix.OperatorEQ), value: ptr(10)},
 		{operator: ptr(ruleix.OperatorGTE), value: ptr(5)},
 		{operator: ptr(ruleix.OperatorLTE), value: ptr(15)},
 	}, []string{"wildcard", "ten", "five", "fifteen"})
-	local := ix.TestLocal()
-
-	var got []string
-	local.SearchOne(benchmarkRange{operator: ptr(ruleix.OperatorGTE), value: ptr(10)}, &got)
-	require.Equal(t, []string{"wildcard", "ten", "five", "fifteen"}, got)
-	got = got[:0]
-	local.SearchOne(benchmarkRange{operator: ptr(ruleix.OperatorLTE), value: ptr(10)}, &got)
-	require.Equal(t, []string{"wildcard", "ten", "five", "fifteen"}, got)
-	got = got[:0]
-	local.SearchOne(benchmarkRange{operator: ptr(ruleix.OperatorGTE)}, &got)
-	require.Equal(t, []string{"wildcard"}, got)
-	got = got[:0]
-	local.SearchOne(benchmarkRange{}, &got)
-	require.Equal(t, []string{"wildcard"}, got)
+	queries := []benchmarkRange{
+		{operator: ptr(ruleix.OperatorGTE), value: ptr(10)},
+		{operator: ptr(ruleix.OperatorLTE), value: ptr(10)},
+		{operator: ptr(ruleix.OperatorGTE)},
+		{},
+	}
+	found := make([][]string, len(queries))
+	ix.Search(queries, found)
+	require.Equal(t, [][]string{
+		{"wildcard", "ten", "five", "fifteen"},
+		{"wildcard", "ten", "five", "fifteen"},
+		{"wildcard"},
+		{"wildcard"},
+	}, found)
 }
 
-func TestLocalSearchCachesBetweenNodesWithoutChangingResults(t *testing.T) {
+func TestBatchSearchRepeatsBetweenNodesWithoutChangingResults(t *testing.T) {
 	ix := buildZip(t, ruleix.Between(ruleix.GetterFromPointer(func(v benchmarkInterval) *int { return v.from }), ruleix.GetterFromPointer(func(v benchmarkInterval) *int { return v.until }), cmp.Compare[int]), []benchmarkInterval{
 		{},
 		{from: ptr(0), until: ptr(20)},
 		{from: ptr(5), until: ptr(15)},
 		{from: ptr(10), until: ptr(30)},
 	}, []string{"wildcard", "wide", "middle", "late"})
-	local := ix.TestLocal()
-
-	var got []string
-	local.SearchOne(benchmarkInterval{from: ptr(10), until: ptr(15)}, &got)
-	require.Equal(t, []string{"wildcard", "wide", "middle", "late"}, got)
-	got = got[:0]
-	local.SearchOne(benchmarkInterval{from: ptr(15), until: ptr(25)}, &got)
-	require.Equal(t, []string{"wildcard", "late"}, got)
-	got = got[:0]
-	local.SearchOne(benchmarkInterval{}, &got)
-	require.Equal(t, []string{"wildcard"}, got)
-	got = got[:0]
-	local.SearchOne(benchmarkInterval{from: ptr(10), until: ptr(15)}, &got)
-	require.Equal(t, []string{"wildcard", "wide", "middle", "late"}, got)
+	queries := []benchmarkInterval{
+		{from: ptr(10), until: ptr(15)},
+		{from: ptr(15), until: ptr(25)},
+		{},
+		{from: ptr(10), until: ptr(15)},
+	}
+	found := make([][]string, len(queries))
+	ix.Search(queries, found)
+	require.Equal(t, [][]string{
+		{"wildcard", "wide", "middle", "late"},
+		{"wildcard", "late"},
+		{"wildcard"},
+		{"wildcard", "wide", "middle", "late"},
+	}, found)
 }
 
-func TestLocalSearchCachesExclusionsWithoutChangingResults(t *testing.T) {
+func TestBatchSearchRepeatsExclusionsWithoutChangingResults(t *testing.T) {
 	type platformConstraint struct{ platform *string }
 	ix := buildZip(t, ruleix.Exclude(ruleix.GetterFromPointer(func(v platformConstraint) *string { return v.platform })),
 		[]platformConstraint{
@@ -124,23 +125,23 @@ func TestLocalSearchCachesExclusionsWithoutChangingResults(t *testing.T) {
 			{platform: ptr("ios")},
 			{platform: ptr("ios")},
 		}, []string{"wildcard", "both", "both", "ios-only"})
-	local := ix.TestLocal()
-
-	var got []string
-	local.SearchOne(platformConstraint{platform: ptr("android")}, &got)
-	require.Equal(t, []string{"wildcard", "ios-only"}, got)
-	got = got[:0]
-	local.SearchOne(platformConstraint{platform: ptr("ios")}, &got)
-	require.Equal(t, []string{"wildcard"}, got)
-	got = got[:0]
-	local.SearchOne(platformConstraint{}, &got)
-	require.Equal(t, []string{"wildcard", "both", "ios-only"}, got)
-	got = got[:0]
-	local.SearchOne(platformConstraint{platform: ptr("android")}, &got)
-	require.Equal(t, []string{"wildcard", "ios-only"}, got)
+	queries := []platformConstraint{
+		{platform: ptr("android")},
+		{platform: ptr("ios")},
+		{},
+		{platform: ptr("android")},
+	}
+	found := make([][]string, len(queries))
+	ix.Search(queries, found)
+	require.Equal(t, [][]string{
+		{"wildcard", "ios-only"},
+		{"wildcard"},
+		{"wildcard", "both", "ios-only"},
+		{"wildcard", "ios-only"},
+	}, found)
 }
 
-func TestSeparateLocalsSupportConcurrentSearch(t *testing.T) {
+func TestConcurrentSearchWithSeparateDestinations(t *testing.T) {
 	ix := buildZip(t, ruleix.All(
 		ruleix.Include(ruleix.GetterFromPointer(func(v benchmarkAllValue) *int { return v.a })),
 		ruleix.GreaterOrEqual(ruleix.GetterFromPointer(func(v benchmarkAllValue) *int { return v.b }), cmp.Compare[int]),
@@ -156,12 +157,12 @@ func TestSeparateLocalsSupportConcurrentSearch(t *testing.T) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			local := ix.TestLocal()
-			var got []int
+			queries := []benchmarkAllValue{{a: ptr(1), b: ptr(2)}}
+			var found [1][]int
 			for range 50 {
-				got = got[:0]
-				local.SearchOne(benchmarkAllValue{a: ptr(1), b: ptr(2)}, &got)
-				results <- append([]int(nil), got...)
+				found[0] = found[0][:0]
+				ix.Search(queries, found[:])
+				results <- append([]int(nil), found[0]...)
 			}
 		}()
 	}
@@ -172,7 +173,7 @@ func TestSeparateLocalsSupportConcurrentSearch(t *testing.T) {
 	}
 }
 
-func TestLocalNestedAllMatchesIndexSearch(t *testing.T) {
+func TestNestedAllBatchMatchesIndividualSearch(t *testing.T) {
 	type mixed struct {
 		country   *string
 		minimum   *int
@@ -214,13 +215,10 @@ func TestLocalNestedAllMatchesIndexSearch(t *testing.T) {
 			operator: ptr(ruleix.OperatorEQ), threshold: ptr(15),
 		},
 	}
-	local := ix.TestLocal()
-	for range 3 {
-		for _, query := range queries {
-			var want, got []string
-			ix.SearchOne(query, &want)
-			local.SearchOne(query, &got)
-			require.Equal(t, want, got)
-		}
+	batch := slices.Repeat(queries, 3)
+	found := make([][]string, len(batch))
+	ix.Search(batch, found)
+	for i, query := range batch {
+		require.Equal(t, search(ix, query), found[i])
 	}
 }

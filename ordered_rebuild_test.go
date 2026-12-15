@@ -245,8 +245,9 @@ func TestStreamingOrderedNeighborRebuildKeepsLowEdgeMatches(t *testing.T) {
 		false, nil, buildOptions{compilePhysicalAliases: true, enableStreaming: true},
 	)
 	require.NoError(t, err)
-	var matches []int
-	index.SearchOne(lossyDifferentialConstraint{value: -13001, valuePresent: true}, &matches)
+	var matchesRows [1][]int
+	index.Search([]lossyDifferentialConstraint{{value: -13001, valuePresent: true}}, matchesRows[:])
+	matches := matchesRows[0]
 	require.Contains(t, matches, 1)
 }
 
@@ -270,9 +271,10 @@ func TestComparatorBoundaryStreamingBuildRespectsHardLimit(t *testing.T) {
 	require.LessOrEqual(t, usage, limit)
 	require.Equal(t, RuleModeLossy, inspector.Snapshot().Mode())
 	for _, query := range []boundaryFixture{{"a", -1}, {"m", 4096}, {"z", len(constraints)}} {
-		var want, got []int
-		exact.SearchOne(query, &want)
-		lossy.SearchOne(query, &got)
+		var wantRows, gotRows [1][]int
+		exact.Search([]boundaryFixture{query}, wantRows[:])
+		lossy.Search([]boundaryFixture{query}, gotRows[:])
+		want, got := wantRows[0], gotRows[0]
 		gotSet := make(map[int]struct{}, len(got))
 		for _, id := range got {
 			gotSet[id] = struct{}{}

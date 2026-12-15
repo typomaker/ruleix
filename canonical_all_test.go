@@ -67,8 +67,12 @@ func TestBuildCanonicalizesRepeatedExactAllChildren(t *testing.T) {
 					var want, got []int
 					single, err := New[canonicalConstraint, int](shared).Build(Zip(constraints, ids))
 					require.NoError(t, err)
-					single.SearchOne(constraints[1], &want)
-					index.SearchOne(constraints[1], &got)
+					wantRows := [][]int{want}
+					single.Search([]canonicalConstraint{constraints[1]}, wantRows)
+					want = wantRows[0]
+					gotRows := [][]int{got}
+					index.Search([]canonicalConstraint{constraints[1]}, gotRows)
+					got = gotRows[0]
 					require.Equal(t, want, got)
 				})
 			}
@@ -162,10 +166,10 @@ func TestBuildCanonicalizationPreservesSeparateInspectSites(t *testing.T) {
 	observed := index.observedRoot.(*allRule[canonicalConstraint]).children[0].(*inspectedRuntimeRule[canonicalConstraint])
 	require.Len(t, observed.aliases, 1)
 
-	var matches []int
-	index.pool.observeRuntime = true
-	index.SearchOne(constraints[0], &matches)
-	require.Equal(t, []int{10}, matches)
+	index.localTelemetry.Store(63)
+	var matchesRows [1][]int
+	index.Search([]canonicalConstraint{constraints[0]}, matchesRows[:])
+	require.Equal(t, []int{10}, matchesRows[0])
 	require.Equal(t, first.Snapshot().ResultCardinality(), second.Snapshot().ResultCardinality())
 	require.Equal(t, uint64(1), first.Snapshot().ResultCardinality().One)
 }
@@ -183,8 +187,9 @@ func TestIdentityABRetainsBaselineAndCompilesIntegratedAliases(t *testing.T) {
 	require.Len(t, baseline.index.root.(*allRule[canonicalConstraint]).children, 4)
 	require.Len(t, integrated.index.root.(*allRule[canonicalConstraint]).children, 1)
 
-	var baselineMatches, integratedMatches []int
-	baseline.index.SearchOne(constraints[0], &baselineMatches)
-	integrated.index.SearchOne(constraints[0], &integratedMatches)
+	var baselineMatchesRows, integratedMatchesRows [1][]int
+	baseline.index.Search([]canonicalConstraint{constraints[0]}, baselineMatchesRows[:])
+	integrated.index.Search([]canonicalConstraint{constraints[0]}, integratedMatchesRows[:])
+	baselineMatches, integratedMatches := baselineMatchesRows[0], integratedMatchesRows[0]
 	require.Equal(t, baselineMatches, integratedMatches)
 }

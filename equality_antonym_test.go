@@ -54,9 +54,10 @@ func TestStrictEqualityAntonymDifferential(t *testing.T) {
 				if queryIndex%5 != 0 {
 					query.name = antonymPointer(string(rune('a' + random.Intn(16))))
 				}
-				var baselineMatches, integratedMatches []int
-				baseline.SearchOne(query, &baselineMatches)
-				integrated.SearchOne(query, &integratedMatches)
+				var baselineMatchesRows, integratedMatchesRows [1][]int
+				baseline.Search([]strictAntonymConstraint{query}, baselineMatchesRows[:])
+				integrated.Search([]strictAntonymConstraint{query}, integratedMatchesRows[:])
+				baselineMatches, integratedMatches := baselineMatchesRows[0], integratedMatchesRows[0]
 				require.Equal(
 					t, baselineMatches, integratedMatches,
 					"compressed=%v iteration=%d query=%d", compressed, iteration, queryIndex,
@@ -125,16 +126,20 @@ func TestStrictEqualityAntonymSearch(t *testing.T) {
 			root := index.root.(*allRule[strictAntonymConstraint])
 			require.Len(t, root.children, 1)
 			require.IsType(t, &strictEqualityAntonymRule[strictAntonymConstraint]{}, root.children[0])
-			local := index.TestLocal()
-			t.Cleanup(local.Close)
+			local := index.batchContext(0)
+			t.Cleanup(local.close)
 			for _, query := range queries {
 				t.Run(query.name, func(t *testing.T) {
-					var got []int
-					index.SearchOne(query.value, &got)
+					var gotRows [1][]int
+					index.Search([]strictAntonymConstraint{query.value}, gotRows[:])
+					got := gotRows[0]
 					require.Equal(t, query.want, got)
+					var uncached []int
+					index.search(query.value, &uncached, index.pool)
+					require.Equal(t, query.want, uncached)
 					for range 4 {
 						got = got[:0]
-						local.SearchOne(query.value, &got)
+						local.index.search(query.value, &got, local.pool)
 						require.Equal(t, query.want, got)
 					}
 				})
@@ -206,10 +211,11 @@ func TestStrictEqualityAntonymChoosesOneDeterministicPartner(t *testing.T) {
 		pair.right[1].sharedWildcard(),
 		"one component must retain the interned wildcard shared by its whole side",
 	)
-	var got []int
-	index.SearchOne(ambiguousAntonymConstraint{
+	var gotRows [1][]int
+	index.Search([]ambiguousAntonymConstraint{{
 		first: antonymPointer(1), second: antonymPointer(3), third: antonymPointer(3),
-	}, &got)
+	}}, gotRows[:])
+	got := gotRows[0]
 	require.Equal(t, []int{0, 2}, got)
 }
 
@@ -222,11 +228,14 @@ func TestStrictEqualityAntonymHandlesEmptyWildcardAndMatchAll(t *testing.T) {
 		Zip(constraints, []int{1, 2, 3}),
 	)
 	require.NoError(t, err)
-	var got []int
-	index.SearchOne(strictAntonymConstraint{id: antonymPointer(2)}, &got)
+	var gotRows [1][]int
+	index.Search([]strictAntonymConstraint{{id: antonymPointer(2)}}, gotRows[:])
+	got := gotRows[0]
 	require.Equal(t, []int{2}, got)
 	got = nil
-	index.SearchOne(strictAntonymConstraint{}, &got)
+	gotRows[0] = got
+	index.Search([]strictAntonymConstraint{{}}, gotRows[:])
+	got = gotRows[0]
 	require.Empty(t, got)
 }
 
@@ -339,8 +348,9 @@ func TestStrictEqualityAntonymCompilesThreeByThreeComponent(t *testing.T) {
 				}
 			}
 			want := matchAntonymGraphConstraints(constraints, query, 6)
-			var got []int
-			compiled.SearchOne(query, &got)
+			var gotRows [1][]int
+			compiled.Search([]antonymGraphConstraint{query}, gotRows[:])
+			got := gotRows[0]
 			require.Equal(t, want, got, "compressed=%v iteration=%d query=%v", compressed, iteration, query)
 		}
 	}
@@ -418,8 +428,9 @@ func TestStrictEqualityAntonymLargeComponentPaths(t *testing.T) {
 		query.values[field] = antonymPointer(7)
 	}
 
-	var got []int
-	index.SearchOne(query, &got)
+	var gotRows [1][]int
+	index.Search([]antonymGraphConstraint{query}, gotRows[:])
+	got := gotRows[0]
 	require.Len(t, got, len(constraints))
 	require.True(t, component.matchesID(query, 0))
 	require.Equal(t, uint64(6*allEqualityDirectIDWork), component.directIDWork())
@@ -431,7 +442,9 @@ func TestStrictEqualityAntonymLargeComponentPaths(t *testing.T) {
 
 	query.values[1] = antonymPointer(8)
 	got = got[:0]
-	index.SearchOne(query, &got)
+	gotRows[0] = got
+	index.Search([]antonymGraphConstraint{query}, gotRows[:])
+	got = gotRows[0]
 	require.Len(t, got, sideSize)
 	filtered := roaring.New()
 	strictEqualityFilterSet(set, component.left, 0, query, filtered)
@@ -460,8 +473,9 @@ func TestStrictEqualityAntonymOrdersWidePostings(t *testing.T) {
 		for field := range 8 {
 			query.values[field] = antonymPointer(residue % modulus[field%4])
 		}
-		var got []int
-		index.SearchOne(query, &got)
+		var gotRows [1][]int
+		index.Search([]antonymGraphConstraint{query}, gotRows[:])
+		got := gotRows[0]
 		require.Equal(t, matchAntonymGraphConstraints(constraints, query, 8), got)
 	}
 }

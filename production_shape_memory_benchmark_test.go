@@ -9,10 +9,8 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
-// BenchmarkProductionShapeEqualityOnlySearch last local run (Apple M1 Max):
-// go test -run '^$' -bench '^BenchmarkProductionShapeEqualityOnlySearch$' -benchmem -benchtime=500ms -count=5 .
-// v0.8.2/current medians at 300ms x5: Index 15,579/15,430 ns/op; Local
-// 222.5/222.8 ns/op. Allocation classes remain 20/0.
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Repeated/Batch=1)
+// 26304 ns/op, 15365 B/op, 24 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkProductionShapeEqualityOnlySearch(b *testing.B) {
 	constraints, ids := productionBenchmarkData()
 	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
@@ -25,34 +23,13 @@ func BenchmarkProductionShapeEqualityOnlySearch(b *testing.B) {
 		productionBenchmarkQuery(100),
 		productionBenchmarkQuery(101),
 	}
-	for _, local := range []bool{false, true} {
-		name := "Index"
-		if local {
-			name = "Local"
-		}
-		b.Run(name, func(b *testing.B) {
-			searcher := index.TestLocal()
-			b.Cleanup(searcher.Close)
-			matches := make([]productionBenchmarkID, 0, productionBenchmarkEntries)
-			b.ReportAllocs()
-			b.ResetTimer()
-			for i := range b.N {
-				query := queries[i%len(queries)]
-				matches = matches[:0]
-				if local {
-					searcher.SearchOne(query, &matches)
-				} else {
-					index.SearchOne(query, &matches)
-				}
-			}
-		})
-	}
+	benchmarkPublicProductionShape(b, index, queries[:], len(constraints), 0)
 }
 
-// BenchmarkProductionShapeParallelLocalBatch100 last local run (Apple M1 Max):
-// go test -run '^$' -bench '^BenchmarkProductionShapeParallelLocalBatch100$' -benchmem -benchtime=500ms -count=5 .
-// Median: 46,506 ns/op, 465.1 ns/search, 370 B/op, 1 alloc/op.
-func BenchmarkProductionShapeParallelLocalBatch100(b *testing.B) {
+// Each worker owns a 20-condition request and its destination buffers.
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke
+// 1530983 ns/op, 800522 B/op, 713 allocs/op. See docs/production-public-benchmark.md.
+func BenchmarkProductionShapeParallelBatch100(b *testing.B) {
 	const (
 		workers           = 5
 		searchesPerWorker = 20
@@ -83,14 +60,12 @@ func BenchmarkProductionShapeParallelLocalBatch100(b *testing.B) {
 		jobs[worker] = make(chan job, 1)
 		go func(jobs <-chan job) {
 			defer workersDone.Done()
-			local := index.TestLocal()
-			defer local.Close()
-			matches := make([]productionBenchmarkID, 0, productionBenchmarkEntries)
+			found := make([][]productionBenchmarkID, searchesPerWorker)
 			for work := range jobs {
-				for _, query := range work.queries {
-					matches = matches[:0]
-					local.SearchOne(query, &matches)
+				for i := range found {
+					found[i] = found[i][:0]
 				}
+				index.Search(work.queries, found)
 				work.done.Done()
 			}
 		}(jobs[worker])
@@ -203,82 +178,6 @@ func benchmarkProductionRetainedMemory(
 	perIndex := float64(retained) / float64(b.N)
 	b.ReportMetric(perIndex, "retained-B/index")
 	b.ReportMetric(perIndex/float64(len(constraints)), "retained-B/ID")
-}
-
-// BenchmarkProductionShapeLocalRetainedMemory measures the incremental live
-// heap of one Local while keeping its shared Index and caller-owned result
-// storage in the baseline. Warm alternates the same two queries as the search
-// benchmark, while Adaptive cycles four queries to exercise cache growth.
-// Last local run (Apple M1 Max):
-// go test -run '^$' -bench '^BenchmarkProductionShapeLocalRetainedMemory$' -benchmem -benchtime=3x -count=3 .
-// Cold: 2,968; Warm: 91,003; Adaptive: 107,845; Adversarial: 73,984
-// retained-B/local.
-//
-//nolint:gocognit // The retained-memory cases must share identical fixture construction.
-func BenchmarkProductionShapeLocalRetainedMemory(b *testing.B) {
-	constraints, ids := productionBenchmarkData()
-	index, err := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](
-		productionBenchmarkSchema(),
-	).Build(ruleix.Zip(constraints, ids))
-	if err != nil {
-		b.Fatal(err)
-	}
-	queries := [...]productionBenchmarkConstraint{
-		productionBenchmarkQuery(100),
-		productionBenchmarkQuery(101),
-		productionBenchmarkQuery(102),
-		productionBenchmarkQuery(103),
-	}
-
-	for _, mode := range []struct {
-		name    string
-		queries int
-	}{{"Cold", 0}, {"Warm", 2}, {"Adaptive", 4}, {"Adversarial", -1}} {
-		name := mode.name
-		b.Run(name, func(b *testing.B) {
-			locals := make([]*ruleix.TestContext[productionBenchmarkConstraint, productionBenchmarkID], b.N)
-			matches := make([]productionBenchmarkID, 0, productionBenchmarkEntries)
-			runtime.GC()
-			runtime.GC()
-			before := heapAlloc()
-
-			b.ResetTimer()
-			for i := range b.N {
-				local := index.TestLocal()
-				if mode.queries < 0 {
-					for value := 100; value < 356; value++ {
-						matches = matches[:0]
-						local.SearchOne(productionBenchmarkQuery(value), &matches)
-					}
-				} else if mode.queries > 0 {
-					for range 6 {
-						for _, query := range queries[:mode.queries] {
-							matches = matches[:0]
-							local.SearchOne(query, &matches)
-						}
-					}
-				}
-				locals[i] = local
-			}
-			b.StopTimer()
-
-			runtime.GC()
-			runtime.GC()
-			after := heapAlloc()
-			runtime.KeepAlive(index)
-			runtime.KeepAlive(locals)
-			runtime.KeepAlive(matches)
-
-			var retained uint64
-			if after > before {
-				retained = after - before
-			}
-			b.ReportMetric(float64(retained)/float64(b.N), "retained-B/local")
-			for _, local := range locals {
-				local.Close()
-			}
-		})
-	}
 }
 
 func heapAlloc() uint64 {

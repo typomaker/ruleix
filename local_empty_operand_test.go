@@ -23,12 +23,14 @@ func TestLocalEmptyOperandTracksValuesAndPreservesSource(t *testing.T) {
 	require.NoError(t, err)
 	root := index.root.(*allRule[pair])
 	require.Equal(t, uint8(3), root.emptyKeys)
-	local := index.TestLocal()
-	defer local.Close()
+	local := index.batchContext(0)
+	defer local.close()
 	check := func(v pair) {
 		t.Helper()
 		got, want := []int{-1}, []int{-1}
-		require.Equal(t, index.SearchOne(v, &want), local.SearchOne(v, &got))
+		wantRows := [][]int{want}
+		require.Equal(t, index.Search([]pair{v}, wantRows), local.index.search(v, &got, local.pool))
+		want = wantRows[0]
 		require.Equal(t, want, got)
 	}
 	check(pair{99, 1})
@@ -48,14 +50,14 @@ func TestLocalEmptyOperandTracksValuesAndPreservesSource(t *testing.T) {
 	require.Same(t, source, local.pool.candidateMask.source)
 	check(pair{1, 1})
 	require.Same(t, source, local.pool.candidateMask.source)
-	other := index.TestLocal()
-	defer other.Close()
+	other := index.batchContext(0)
+	defer other.close()
 	var output []int
-	other.SearchOne(pair{1, 99}, &output)
+	other.index.search(pair{1, 99}, &output, other.pool)
 	require.Equal(t, -2, other.pool.candidateMask.first)
 	require.Same(t, source, local.pool.candidateMask.source)
 	mask := local.pool.candidateMask
-	local.Close()
+	local.close()
 	require.Zero(t, *mask)
 }
 
@@ -72,17 +74,17 @@ func TestLocalEmptyOperandLargeGroupFallsBack(t *testing.T) {
 	require.Len(t, root.children, 9)
 	require.Zero(t, root.emptyKeys)
 	require.Zero(t, root.emptyOrder)
-	local := index.TestLocal()
-	defer local.Close()
+	local := index.batchContext(0)
+	defer local.close()
 	missing := query{1, 1, 1, 1, 1, 1, 1, 1, 99}
 	for range 2 {
 		var got []int
-		require.False(t, local.SearchOne(missing, &got))
+		require.False(t, local.index.search(missing, &got, local.pool))
 		require.Empty(t, got)
 	}
 	require.Equal(t, -9, local.pool.candidateMask.first)
 	var got []int
-	require.True(t, local.SearchOne(query{1, 1, 1, 1, 1, 1, 1, 1, 1}, &got))
+	require.True(t, local.index.search(query{1, 1, 1, 1, 1, 1, 1, 1, 1}, &got, local.pool))
 	require.Equal(t, []int{7}, got)
 }
 

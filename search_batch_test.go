@@ -33,12 +33,12 @@ func checkBatchAgainstLocal[T any](t *testing.T, index *Index[T, int], condition
 	t.Helper()
 	matched := false
 	want := make([][]int, len(conditions))
-	local := index.TestLocal()
+	local := index.batchContext(0)
 	for i, condition := range conditions {
 		want[i] = []int{-7}
-		matched = local.SearchOne(condition, &want[i]) || matched
+		matched = local.index.search(condition, &want[i], local.pool) || matched
 	}
-	local.Close()
+	local.close()
 	for _, strategy := range []batchStrategy{
 		batchLocal, batchCommon, batchFull, batchStaged, batchLazy, batchSubgroups, batchCandidates, batchTyped,
 	} {
@@ -197,12 +197,12 @@ func TestSearchBatchConcurrent(t *testing.T) {
 	require.NoError(t, err)
 	queries := make([]batchFixture, 100)
 	want := make([][]int, len(queries))
-	local := index.TestLocal()
+	local := index.batchContext(0)
 	for i := range queries {
 		queries[i] = batchFixture{group: i % 8, store: i % 3, slot: i % 4, from: 15, until: 15}
-		local.SearchOne(queries[i], &want[i])
+		local.index.search(queries[i], &want[i], local.pool)
 	}
-	local.Close()
+	local.close()
 	var group sync.WaitGroup
 	failures := make(chan int, 8)
 	for range 8 {

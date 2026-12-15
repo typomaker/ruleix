@@ -38,9 +38,10 @@ func verifyLossySuperset[T any, ID comparable](
 		)
 	}
 	for _, query := range queries {
-		var want, got []ID
-		exact.SearchOne(query, &want)
-		approximate.SearchOne(query, &got)
+		var wantRows, gotRows [1][]ID
+		exact.Search([]T{query}, wantRows[:])
+		approximate.Search([]T{query}, gotRows[:])
+		want, got := wantRows[0], gotRows[0]
 		requireSupersetComparable(t, want, got)
 	}
 }
@@ -195,9 +196,10 @@ func TestLossyEqualityNeverDropsExactMatches(t *testing.T) {
 	).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 	for i := 0; i < len(constraints); i += 37 {
-		var want, got []int
-		exact.SearchOne(constraints[i], &want)
-		approximate.SearchOne(constraints[i], &got)
+		var wantRows, gotRows [1][]int
+		exact.Search([]lossyConstraint{constraints[i]}, wantRows[:])
+		approximate.Search([]lossyConstraint{constraints[i]}, gotRows[:])
+		want, got := wantRows[0], gotRows[0]
 		requireSuperset(t, want, got)
 	}
 	require.Equal(t, RuleModeLossy, inspector.Snapshot().Mode())
@@ -222,9 +224,10 @@ func TestLossyOrderedNeverDropsExactMatches(t *testing.T) {
 	require.NoError(t, err)
 	for q := int64(-1100); q <= 1100; q += 53 {
 		query := lossyConstraint{minimum: q, present: true}
-		var want, got []int
-		exact.SearchOne(query, &want)
-		approximate.SearchOne(query, &got)
+		var wantRows, gotRows [1][]int
+		exact.Search([]lossyConstraint{query}, wantRows[:])
+		approximate.Search([]lossyConstraint{query}, gotRows[:])
+		want, got := wantRows[0], gotRows[0]
 		requireSuperset(t, want, got)
 	}
 }

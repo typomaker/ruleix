@@ -3,6 +3,8 @@ package ruleix
 import (
 	"slices"
 	"testing"
+
+	"github.com/RoaringBitmap/roaring/v2"
 )
 
 func TestSmallBetweenBoundsPreserveDirectMatching(t *testing.T) {
@@ -25,8 +27,8 @@ func TestSmallBetweenBoundsPreserveDirectMatching(t *testing.T) {
 	if !ok {
 		t.Fatal("expected compact endpoint dictionary")
 	}
-	local := index.TestLocal()
-	defer local.Close()
+	local := index.batchContext(0)
+	defer local.close()
 	for i := -5; i < 36; i++ {
 		query := betweenIDFixture{(i + 5) % 16, i, i + 19, i%5 == 0, i%7 == 0}
 		for id := range uint32(count) {
@@ -36,8 +38,10 @@ func TestSmallBetweenBoundsPreserveDirectMatching(t *testing.T) {
 			}
 		}
 		var want, got []int
-		index.SearchOne(query, &want)
-		local.SearchOne(query, &got)
+		wantRows := [][]int{want}
+		index.Search([]betweenIDFixture{query}, wantRows)
+		want = wantRows[0]
+		local.index.search(query, &got, local.pool)
 		if !slices.Equal(got, want) {
 			t.Fatalf("query %+v Local=%v Index=%v", query, got, want)
 		}
@@ -60,5 +64,35 @@ func TestSmallBetweenBoundsLeavesLargePairDictionariesUnchanged(t *testing.T) {
 	_, root, _, child := buildBetweenIDFixture(t, stored, ids, false, 0, false)
 	if _, ok := root.execution[child].directID.(*smallBetweenRule[betweenIDFixture, int]); ok {
 		t.Fatal("oversized pair dictionary should use ordinary bound lookup")
+	}
+}
+
+// A broad interval can match many rows while rejecting every candidate
+// from the category posting. The borrowed posting must survive filtering.
+func TestBetweenFilterEmptiesRankedIntersection(t *testing.T) {
+	const count = 512
+	stored := make([]betweenIDFixture, count)
+	ids := make([]int, count)
+	candidates := roaring.New()
+	for i := range stored {
+		stored[i] = betweenIDFixture{from: i, until: count + i}
+		ids[i] = i
+		if i >= count-32 {
+			stored[i].category = 1
+			candidates.Add(uint32(i))
+		}
+	}
+	index, root, _, child := buildBetweenIDFixture(t, stored, ids, false, 0, false)
+	query := betweenIDFixture{category: 1, from: count / 2, until: count}
+	ranked := []rankedBitmap{
+		{childIdx: 1 - child, bits: candidates, card: candidates.GetCardinality()},
+		{childIdx: child, card: count/2 + 1},
+	}
+	dst := roaring.New()
+	if root.intersectRankedInOrderObserved(query, dst, index.pool, ranked, nil, nil) || !dst.IsEmpty() {
+		t.Fatalf("unexpected interval matches: %v", dst)
+	}
+	if candidates.GetCardinality() != 32 {
+		t.Fatal("filter modified the category posting")
 	}
 }

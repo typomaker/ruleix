@@ -104,9 +104,15 @@ func TestIdentityABModesUsePublicRootAllContract(t *testing.T) {
 			for child := range 4 {
 				query.values[child] = 1
 			}
+			var gotRows [1][]int
+			harness.index.Search([]identityABConstraint{query}, gotRows[:])
+			require.Len(t, gotRows[0], 256)
+			// A single public condition can skip the mask plan. Exercise the
+			// uncached kernel separately to verify its physical operation counts.
+			*harness.counters = allExecutionCounters{}
 			var got []int
-			harness.index.SearchOne(query, &got)
-			require.Len(t, got, 256)
+			harness.index.search(query, &got, harness.index.pool)
+			require.Equal(t, gotRows[0], got)
 			if mode == identityBaseline {
 				baseline = append([]int(nil), got...)
 			} else {
@@ -234,17 +240,17 @@ func TestIntegratedIdentityWarmLocalSkipsClassLookups(t *testing.T) {
 	for child := range 8 {
 		query.values[child] = 1
 	}
-	local := harness.index.TestLocal()
-	defer local.Close()
+	local := harness.index.batchContext(0)
+	defer local.close()
 	var matches []int
 	for range 4 {
 		matches = matches[:0]
-		local.SearchOne(query, &matches)
+		local.index.search(query, &matches, local.pool)
 	}
 
 	before := harness.counters.maskTests
 	matches = matches[:0]
-	local.SearchOne(query, &matches)
+	local.index.search(query, &matches, local.pool)
 	require.Equal(t, before, harness.counters.maskTests,
 		"stable cached operands must bypass equality-class lookup")
 }

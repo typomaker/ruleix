@@ -41,15 +41,15 @@ func TestBuilderCreatesIndependentIndexes(t *testing.T) {
 	second, err := builder.Build(secondEntries)
 	require.NoError(t, err)
 
-	var got []string
-	first.SearchOne(buildConstraint{value: 20, operator: ptr(ruleix.OperatorGTE)}, &got)
-	require.Equal(t, []string{"first"}, got)
-	got = got[:0]
-	second.SearchOne(buildConstraint{value: 10, operator: ptr(ruleix.OperatorGTE)}, &got)
-	require.Empty(t, got)
-	got = got[:0]
-	second.SearchOne(buildConstraint{value: 20, operator: ptr(ruleix.OperatorGTE)}, &got)
-	require.Equal(t, []string{"second"}, got)
+	var gotRows [1][]string
+	first.Search([]buildConstraint{{value: 20, operator: ptr(ruleix.OperatorGTE)}}, gotRows[:])
+	require.Equal(t, []string{"first"}, gotRows[0])
+	gotRows[0] = gotRows[0][:0]
+	second.Search([]buildConstraint{{value: 10, operator: ptr(ruleix.OperatorGTE)}}, gotRows[:])
+	require.Empty(t, gotRows[0])
+	gotRows[0] = gotRows[0][:0]
+	second.Search([]buildConstraint{{value: 20, operator: ptr(ruleix.OperatorGTE)}}, gotRows[:])
+	require.Equal(t, []string{"second"}, gotRows[0])
 }
 
 func TestSchemaBuildsIndependentIndexes(t *testing.T) {
@@ -72,19 +72,19 @@ func TestSchemaBuildsIndependentIndexes(t *testing.T) {
 	second, err := ruleix.New[buildConstraint, string](schema).Build(secondEntries)
 	require.NoError(t, err)
 
-	var got []string
-	first.SearchOne(buildConstraint{value: 10}, &got)
-	require.Equal(t, []string{"first"}, got)
-	got = got[:0]
-	first.SearchOne(buildConstraint{value: 20}, &got)
-	require.Empty(t, got, "the later build must not mutate the first index")
+	var gotRows [1][]string
+	first.Search([]buildConstraint{{value: 10}}, gotRows[:])
+	require.Equal(t, []string{"first"}, gotRows[0])
+	gotRows[0] = gotRows[0][:0]
+	first.Search([]buildConstraint{{value: 20}}, gotRows[:])
+	require.Empty(t, gotRows[0], "the later build must not mutate the first index")
 
-	got = got[:0]
-	second.SearchOne(buildConstraint{value: 20}, &got)
-	require.Equal(t, []string{"second"}, got)
-	got = got[:0]
-	second.SearchOne(buildConstraint{value: 10}, &got)
-	require.Empty(t, got, "indexes must not share mutable posting lists")
+	gotRows[0] = gotRows[0][:0]
+	second.Search([]buildConstraint{{value: 20}}, gotRows[:])
+	require.Equal(t, []string{"second"}, gotRows[0])
+	gotRows[0] = gotRows[0][:0]
+	second.Search([]buildConstraint{{value: 10}}, gotRows[:])
+	require.Empty(t, gotRows[0], "indexes must not share mutable posting lists")
 }
 
 func TestBuiltIndexSupportsConcurrentSearch(t *testing.T) {
@@ -100,7 +100,9 @@ func TestBuiltIndexSupportsConcurrentSearch(t *testing.T) {
 			var got []int
 			for i := 0; i < 100; i++ {
 				got = got[:0]
-				ix.SearchOne(buildConstraint{value: 20, operator: ptr(ruleix.OperatorGTE)}, &got)
+				gotRows := [][]int{got}
+				ix.Search([]buildConstraint{{value: 20, operator: ptr(ruleix.OperatorGTE)}}, gotRows)
+				got = gotRows[0]
 				require.Equal(t, []int{1}, got)
 			}
 		}()
@@ -127,8 +129,9 @@ func TestBuildConsumesInputOnceAndAssignsStableIDs(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, 3, consumed, "Build must consume the input exactly once")
 
-	var got []string
-	index.SearchOne(30, &got)
+	var gotRows [1][]string
+	index.Search([]int{30}, gotRows[:])
+	got := gotRows[0]
 	require.Equal(t, []string{"first"}, got, "Build must preserve assigned internal IDs")
 }
 
@@ -151,8 +154,9 @@ func TestBuildDoesNotRetainConstraintsUntilInputIsConsumed(t *testing.T) {
 	require.NoError(t, err)
 
 	for value := 1; value <= 3; value++ {
-		var got []int
-		index.SearchOne(&mutableConstraint{value: value}, &got)
+		var gotRows [1][]int
+		index.Search([]*mutableConstraint{&mutableConstraint{value: value}}, gotRows[:])
+		got := gotRows[0]
 		require.Equal(t, []int{value}, got)
 	}
 }

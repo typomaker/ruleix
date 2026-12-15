@@ -103,8 +103,8 @@ func checkSingletonPublicQueries(t *testing.T, rows, queries [][2]int, ids []int
 	require.NoError(t, err)
 	found := make([][]int, len(queries))
 	index.Search(queries, found)
-	local := index.TestLocal()
-	defer local.Close()
+	local := index.batchContext(0)
+	defer local.close()
 	for repeat := range 3 {
 		for i, query := range queries {
 			var want []int
@@ -114,9 +114,11 @@ func checkSingletonPublicQueries(t *testing.T, rows, queries [][2]int, ids []int
 				}
 			}
 			var single, cached []int
-			ok := index.SearchOne(query, &single)
+			singleRows := [][]int{single}
+			ok := index.Search([][2]int{query}, singleRows)
+			single = singleRows[0]
 			require.Equal(t, len(single) != 0, ok)
-			local.SearchOne(query, &cached)
+			local.index.search(query, &cached, local.pool)
 			if lossy {
 				require.Subset(t, single, want)
 				require.Subset(t, cached, want)
@@ -209,6 +211,8 @@ var auditBitmapSink *roaring.Bitmap
 // Empty unsupported operand: 203.9 -> 75.44 ns, unchanged 32 B and 2 allocs/op.
 // Exact run parameters and paired profiles: docs/cardinality-work-audit.md.
 // These controls separate repeated cache traversal from candidate materialization.
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (NarrowOrderedFirst)
+// 983.3 ns/op, 82 B/op, 1 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkCardinalityWork(b *testing.B) {
 	for _, kind := range []string{"Ordered", "CompareBy"} {
 		b.Run(kind+"CacheHit", func(b *testing.B) {
@@ -241,12 +245,12 @@ func BenchmarkCardinalityWork(b *testing.B) {
 			b.Fatal(err)
 		}
 		query := [2]int{0, 15}
-		var found []int
+		var found [1][]int
 		b.ReportAllocs()
 		b.ResetTimer()
 		for range b.N {
-			found = found[:0]
-			index.SearchOne(query, &found)
+			found[0] = found[0][:0]
+			index.Search([][2]int{query}, found[:])
 		}
 	})
 	b.Run("EmptyUnsupported", func(b *testing.B) {
@@ -272,6 +276,8 @@ func BenchmarkCardinalityWork(b *testing.B) {
 // Singleton positive/late-empty: 433.1/137.4 -> 332.0/97.29 ns, zero allocations.
 // Full controls and run parameters: docs/cardinality-work-audit.md.
 // A later empty operand must remain cheap even after finding a singleton.
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke (Candidates=1/LaterEmpty=false)
+// 1408 ns/op, 82 B/op, 1 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkCardinalityNarrowOrder(b *testing.B) {
 	for _, count := range []int{1, 8, 16} {
 		for _, empty := range []bool{false, true} {
@@ -292,12 +298,12 @@ func BenchmarkCardinalityNarrowOrder(b *testing.B) {
 				if empty {
 					query[1] = -1
 				}
-				var found []int
+				var found [1][]int
 				b.ReportAllocs()
 				b.ResetTimer()
 				for range b.N {
-					found = found[:0]
-					index.SearchOne(query, &found)
+					found[0] = found[0][:0]
+					index.Search([][2]int{query}, found[:])
 				}
 			})
 		}

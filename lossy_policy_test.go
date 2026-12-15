@@ -141,8 +141,9 @@ func TestNestedLossyPoliciesRespectInnerAndOuterCaps(t *testing.T) {
 			require.True(t, ok)
 			require.Equal(t, min(tc.inner, tc.outer), innerLimit)
 
-			var got []int
-			index.SearchOne(lossyConstraint{name: "nested-17", present: true}, &got)
+			var gotRows [1][]int
+			index.Search([]lossyConstraint{{name: "nested-17", present: true}}, gotRows[:])
+			got := gotRows[0]
 			require.Contains(t, got, 17)
 		})
 	}
@@ -181,9 +182,10 @@ func TestLossyAllNeverDropsExactMatches(t *testing.T) {
 	require.NoError(t, err)
 	for i := 0; i < 100; i++ {
 		query := lossyConstraint{name: fmt.Sprintf("customer-%d", i*19), minimum: int64(i*23 - 1000), present: true}
-		var want, got []int
-		exact.SearchOne(query, &want)
-		approximate.SearchOne(query, &got)
+		var wantRows, gotRows [1][]int
+		exact.Search([]lossyConstraint{query}, wantRows[:])
+		approximate.Search([]lossyConstraint{query}, gotRows[:])
+		want, got := wantRows[0], gotRows[0]
 		requireSuperset(t, want, got)
 	}
 	snapshot := inspector.Snapshot()
@@ -258,9 +260,10 @@ func TestLossyCompositeProductionValueTypesNeverDropExactMatches(t *testing.T) {
 		_, modeAvailable := inspector.Snapshot().MemoryUsage()
 		require.True(t, modeAvailable)
 		for i := range constraints {
-			var want, got []int
-			exact.SearchOne(constraints[i], &want)
-			approximate.SearchOne(constraints[i], &got)
+			var wantRows, gotRows [1][]int
+			exact.Search([]constraint{constraints[i]}, wantRows[:])
+			approximate.Search([]constraint{constraints[i]}, gotRows[:])
+			want, got := wantRows[0], gotRows[0]
 			gotSet := make(map[int]struct{}, len(got))
 			for _, id := range got {
 				gotSet[id] = struct{}{}
@@ -357,8 +360,9 @@ func TestLossyAllRedistributesBudgetForMinimumViableChildren(t *testing.T) {
 	))).Build(Zip(constraints, ids))
 	require.NoError(t, err)
 
-	var matches []int
-	index.SearchOne(lossyConstraint{name: "customer-17"}, &matches)
+	var matchesRows [1][]int
+	index.Search([]lossyConstraint{{name: "customer-17"}}, matchesRows[:])
+	matches := matchesRows[0]
 	require.Contains(t, matches, 17)
 	usage, ok := inspector.Snapshot().MemoryUsage()
 	require.True(t, ok)

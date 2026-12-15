@@ -97,10 +97,9 @@ func BenchmarkBitmapPoolRareWide(b *testing.B) {
 	}
 }
 
-// BenchmarkBitmapPoolParallelSearch compares the shared Index scratch pool
-// with an otherwise identical search that starts with an empty pool. RunParallel
-// exercises sync.Pool's per-P reuse and contention behavior instead of only
-// measuring a serial best case.
+// Each parallel worker reuses its own result buffer across public calls.
+// M1 Max, Go 1.27.3, CPU=1, 10x smoke
+// 41479 ns/op, 18080 B/op, 45 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkBitmapPoolParallelSearch(b *testing.B) {
 	ptr := func(value int) *int { return &value }
 	schema := All(
@@ -127,26 +126,18 @@ func BenchmarkBitmapPoolParallelSearch(b *testing.B) {
 	}
 	query := bitmapPoolBenchmarkConstraint{a: ptr(1), b: ptr(1), c: ptr(1), d: ptr(1)}
 
-	for _, benchmark := range []struct {
-		name   string
-		search func(*[]int)
-	}{
-		{name: "Reuse", search: func(dst *[]int) { index.SearchOne(query, dst) }},
-		{name: "Fresh", search: func(dst *[]int) { index.search(query, dst, newBitmapPool()) }},
-	} {
-		b.Run(benchmark.name, func(b *testing.B) {
-			b.ReportAllocs()
-			b.RunParallel(func(pb *testing.PB) {
-				matches := make([]int, 0, entries/100)
-				for pb.Next() {
-					matches = matches[:0]
-					benchmark.search(&matches)
-					if len(matches) != entries/100 {
-						b.Errorf("got %d matches", len(matches))
-						return
-					}
-				}
-			})
-		})
-	}
+	queries := []bitmapPoolBenchmarkConstraint{query}
+	b.ReportAllocs()
+	b.ResetTimer()
+	b.RunParallel(func(pb *testing.PB) {
+		found := [][]int{make([]int, 0, entries/100)}
+		for pb.Next() {
+			found[0] = found[0][:0]
+			index.Search(queries, found)
+			if len(found[0]) != entries/100 {
+				b.Errorf("got %d matches", len(found[0]))
+				return
+			}
+		}
+	})
 }

@@ -62,8 +62,9 @@ func TestBuildFinalizesBetweenAndCompareByPrecisionState(t *testing.T) {
 	require.Nil(t, comparison.build)
 	require.NotNil(t, comparison.equalityLookup)
 
-	var matches []int
-	compareIndex.SearchOne(finalizedOrderedFixture{value: 63}, &matches)
+	var matchesRows [1][]int
+	compareIndex.Search([]finalizedOrderedFixture{{value: 63}}, matchesRows[:])
+	matches := matchesRows[0]
 	require.Contains(t, matches, 63)
 }
 

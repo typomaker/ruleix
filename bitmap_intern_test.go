@@ -37,8 +37,9 @@ func TestBuildInternsEqualPostingBitmaps(t *testing.T) {
 	require.Equal(t, left.values.sets[0].source, right.values.sets[0].source)
 	require.NotEqual(t, left.wildcardSource, left.values.sets[0].source)
 
-	var matches []int
-	index.SearchOne(constraint{left: &concrete, right: &concrete}, &matches)
+	var matchesRows [1][]int
+	index.Search([]constraint{{left: &concrete, right: &concrete}}, matchesRows[:])
+	matches := matchesRows[0]
 	require.Len(t, matches, len(constraints))
 }
 

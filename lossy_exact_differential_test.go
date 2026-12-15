@@ -92,19 +92,20 @@ func assertLossyDifferentialSuperset(
 	require.True(t, streamed, "fixture must cross the streaming pressure threshold")
 	require.Equal(t, RuleModeLossy, inspector.Snapshot().Mode(), "fixture must compile a lossy representation")
 
-	exactLocal, approximateLocal := exact.TestLocal(), approximate.TestLocal()
-	defer exactLocal.Close()
-	defer approximateLocal.Close()
+	exactLocal, approximateLocal := exact.batchContext(0), approximate.batchContext(0)
+	defer exactLocal.close()
+	defer approximateLocal.close()
 	for queryIndex, query := range queries {
-		var exactMatches, approximateMatches []int
-		exact.SearchOne(query, &exactMatches)
-		approximate.SearchOne(query, &approximateMatches)
+		var exactMatchesRows, approximateMatchesRows [1][]int
+		exact.Search([]lossyDifferentialConstraint{query}, exactMatchesRows[:])
+		approximate.Search([]lossyDifferentialConstraint{query}, approximateMatchesRows[:])
+		exactMatches, approximateMatches := exactMatchesRows[0], approximateMatchesRows[0]
 		requireSupersetComparable(t, exactMatches, approximateMatches)
 
 		for pass := range 2 {
 			var exactLocalMatches, approximateLocalMatches []int
-			exactLocal.SearchOne(query, &exactLocalMatches)
-			approximateLocal.SearchOne(query, &approximateLocalMatches)
+			exactLocal.index.search(query, &exactLocalMatches, exactLocal.pool)
+			approximateLocal.index.search(query, &approximateLocalMatches, approximateLocal.pool)
 			require.Equalf(t, exactMatches, exactLocalMatches, "exact Local differs at query %d pass %d", queryIndex, pass)
 			requireSupersetComparable(t, exactMatches, approximateLocalMatches)
 		}
@@ -207,19 +208,20 @@ func TestIdentityLossyDifferentialEverySupportedRule(t *testing.T) {
 				buildOptions{compilePhysicalAliases: true, enableStreaming: true, identityLossy: true},
 			)
 			require.NoError(t, err)
-			exactLocal, identityLocal := exact.TestLocal(), identity.TestLocal()
-			defer exactLocal.Close()
-			defer identityLocal.Close()
+			exactLocal, identityLocal := exact.batchContext(0), identity.batchContext(0)
+			defer exactLocal.close()
+			defer identityLocal.close()
 			for queryIndex, query := range queries {
-				var want, got []int
-				exact.SearchOne(query, &want)
-				identity.SearchOne(query, &got)
-				require.Equalf(t, want, got, "Index.SearchOne query %d", queryIndex)
+				var wantRows, gotRows [1][]int
+				exact.Search([]lossyDifferentialConstraint{query}, wantRows[:])
+				identity.Search([]lossyDifferentialConstraint{query}, gotRows[:])
+				want, got := wantRows[0], gotRows[0]
+				require.Equalf(t, want, got, "Index.Search query %d", queryIndex)
 				for pass := range 3 {
 					want, got = want[:0], got[:0]
-					exactLocal.SearchOne(query, &want)
-					identityLocal.SearchOne(query, &got)
-					require.Equalf(t, want, got, "Local.SearchOne query %d pass %d", queryIndex, pass)
+					exactLocal.index.search(query, &want, exactLocal.pool)
+					identityLocal.index.search(query, &got, identityLocal.pool)
+					require.Equalf(t, want, got, "the local search kernel query %d pass %d", queryIndex, pass)
 				}
 			}
 		})
