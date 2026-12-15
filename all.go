@@ -50,9 +50,11 @@ type allRule[T any] struct {
 	duplicateEquality    *allDuplicateEquality[T]
 	// Tests may search an internal rule before prepareSearch. Runtime indexes
 	// set this flag and can distinguish an exact schema from an unprepared one.
-	planningPrepared bool
-	geoLimit         uint16
-	geoDirectGroups  bool
+	planningPrepared         bool
+	geoLimit                 uint16
+	geoDirectGroups          bool
+	order                    operandOrder
+	circleChild, uniformKeys uint8
 	// executionCounters is nil in ordinary indexes. The internal A/B harness
 	// attaches it to make executor work observable without adding a public mode
 	// or API.

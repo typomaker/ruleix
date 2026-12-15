@@ -374,3 +374,6 @@ ABBA order, 10,000 fresh mixed requests per process. The medians were
 sample at d27ef12d (1.80 s). The large difference between schemas
 already exists without Build-time candidate preparation. These data
 do not establish a general slowdown for a standalone radius check.
+
+[Adaptive All order](all-batch-order.md#production-controls) repeats
+both workloads against 78fab1e2 with the same inputs and oracle.

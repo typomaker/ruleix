@@ -12,7 +12,8 @@ search, arbitrary intersections, unprepared keys and oversized groups.
 Observed requests keep their instrumented execution.
 
 Each projection follows ascending internal ID order. Operand order is the
-existing equality-first order. Slices point into index-owned slabs. Requests
+existing equality-first storage order. [Adaptive evaluation](all-batch-order.md)
+permutes operand and column references together in request scratch. Slices point into index-owned slabs. Requests
 own masks, row keys and destinations. No cached query results cross requests.
 Circle indices point into the final BVH permutation. A repeated ID still
 walks its entire one-based chain. Every stored circle contributes to the

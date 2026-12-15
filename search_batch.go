@@ -286,23 +286,23 @@ func (ix *Index[C, ID]) searchBatchGroup(
 	}
 	// Only the two core policies are valid here. Preserve Local fallback for a
 	// non-Typed group; historical algorithms are selected solely by test code.
-	switch strategy {
-	case batchTyped:
-		// The source group is fixed across all operands. Decide once here,
-		// keeping tiny dispatch out of the legacy wide operand loop.
-		if root.geoDirectGroups && directGeoGroup(len(rows), card) {
-			for i, row := range rows {
-				masks[i] = root.directGeoMask(values[row], ids, anchor, work)
-			}
-		} else if card <= 2 {
-			batchTypedTinyMasks(root, values, rows, ids, masks, anchor, work)
-		} else if root.orderedCandidates != 0 {
-			batchTypedAdaptiveGroups(root, values, rows, ids, masks, anchor, work)
-		} else {
-			batchTypedMasks(root, values, rows, ids, masks, anchor, work)
-		}
-	default:
+	if strategy != batchTyped {
 		return batchLocalSearch(local, values, found, rows, work)
+	}
+	// The source group is fixed across all operands. Decide once here,
+	// keeping tiny dispatch out of the legacy wide operand loop.
+	if root.useOrder(anchor, len(ids), len(rows)) {
+		root.orderedMasks(values, rows, ids, masks, anchor, work)
+	} else if root.geoDirectGroups && directGeoGroup(len(rows), card) {
+		for i, row := range rows {
+			masks[i] = root.directGeoMask(values[row], ids, anchor, work)
+		}
+	} else if card <= 2 {
+		batchTypedTinyMasks(root, values, rows, ids, masks, anchor, work)
+	} else if root.orderedCandidates != 0 {
+		batchTypedAdaptiveGroups(root, values, rows, ids, masks, anchor, work)
+	} else {
+		batchTypedMasks(root, values, rows, ids, masks, anchor, work)
 	}
 
 	// Keep exclusions at the output edge and append in internal insertion order.

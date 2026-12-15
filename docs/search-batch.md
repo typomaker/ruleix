@@ -46,8 +46,8 @@ own optional getter values and comparator semantics define its query keys.
 4. For single-word groups, before decoding more than 16 candidates for a subgroup of at most four
    offers, test whether every offer has an exact global empty proof. This
    avoids wide mask preparation for very short out-of-range calls. Otherwise
-   maintain a uint64 candidate mask for each offer. Process equality operands
-   before range operands and stop once every mask in a subgroup is empty.
+   maintain a uint64 candidate mask for each offer. Start with the [adaptive group order](all-batch-order.md)
+   when admitted and stop once every mask in a subgroup is empty.
 5. Equality uses immutable concrete-posting identity plus its wildcard mask.
    Compiled Between uses exact boundary-position pairs from the Build dictionary,
    including presence and wildcard semantics. Equal physical result keys reuse
@@ -88,7 +88,7 @@ The existing pool owns posting groups. Stack scratch belongs to one group,
 independent of row count. No pointers to a query or index survive the call.
 Reuse prepared IDs or decode once in increasing internal ID order. Keep the last
 partial word masked. Resolve each remaining posting, compiled boundary
-pair and unit vector once per row. Equality comes first. Missing values
+pair and unit vector once per row. Equality leads the fallback order. Missing values
 retain the individual wildcard semantics of each operand. A disjoint
 bitmap pair above the direct geographic threshold can skip all words if
 the secondary equality has no wildcards. Equal prepared keys within a group

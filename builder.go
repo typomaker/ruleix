@@ -289,6 +289,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	if r, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil && len(ix.exclusions) == 0 {
 		r.prepareNarrowMaskOperands()
 		ix.prepared = r.prepareGroups(options.groups)
+		r.prepareOrder(defaultOrder)
 	}
 	//nolint:nestif // Native publication remains in one ownership phase after bitmap preparation.
 	if len(inspections) == 0 && supportsNativeExecution(ix.root) {

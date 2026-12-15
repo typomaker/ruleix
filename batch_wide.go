@@ -208,11 +208,16 @@ func wideOperands[C any](root *allRule[C], anchor int, ops *[7]wideOperand[C]) i
 }
 
 func prepareWideRow[C any](
-	g *preparedGroup, ops []wideOperand[C], checks []wideCheck, value C, previous bool,
+	g *preparedGroup, ops []wideOperand[C], checks []wideCheck, value C, row int, sample *orderSample,
 ) (same, reuse bool) {
-	same = previous
+	same = row != 0
 	for j, op := range ops {
-		p := op.prepareWide(value)
+		var p wideCheck
+		if sample != nil && row < sample.n && (!sample.leadOnly || j == 0) {
+			p = sample.probes[row][sample.slots[j]]
+		} else {
+			p = op.prepareWide(value)
+		}
 		if p.geo.valid && g != nil && g.columns != nil {
 			if box := g.columns[j].box; box != nil && !box.contains(p.geo.q) {
 				p.geo.valid = false
@@ -241,6 +246,17 @@ func (ix *Index[C, ID]) searchWideGroup(
 		return batchLocalSearch(local, values, found, rows, work)
 	}
 	var storage [wideLimit]uint32
+	if root.useOrder(anchor, int(posting.cardinality()), len(rows)) {
+		return ix.orderedWide(root, values, found, rows, posting, anchor, wide, work, ops, g, storage[:0])
+	}
+	return ix.runWideGroup(values, found, rows, posting, wide, work, ops, g, nil, storage[:0])
+}
+
+func (ix *Index[C, ID]) runWideGroup(
+	values []C, found [][]ID, rows []int, posting *equalitySet, wide bool, work *batchWork,
+	ops []wideOperand[C], g *preparedGroup, sample *orderSample, storage []uint32,
+) bool {
+	n := len(ops)
 	var ids []uint32
 	if g != nil {
 		ids = g.ids
@@ -250,15 +266,15 @@ func (ix *Index[C, ID]) searchWideGroup(
 	var checks [7]wideCheck
 	if work != nil {
 		work.groups++
-		scratch := unsafe.Sizeof(batchScratch{}) + unsafe.Sizeof(storage) + 2*unsafe.Sizeof(result) +
-			unsafe.Sizeof(checks) + unsafe.Sizeof(buf)
+		scratch := unsafe.Sizeof(batchScratch{}) + unsafe.Sizeof([wideLimit]uint32{}) + 2*unsafe.Sizeof(result) +
+			unsafe.Sizeof(checks) + unsafe.Sizeof([7]wideOperand[C]{})
 		work.peakScratchBytes = max(work.peakScratchBytes, uint64(scratch))
 	}
 	var last []ID
 	var disjoint bool
 	matched := false
 	for k, row := range rows {
-		same, reuse := prepareWideRow(g, ops, checks[:n], values[row], k != 0)
+		same, reuse := prepareWideRow(g, ops, checks[:n], values[row], k, sample)
 		// Beyond the direct Geo limit the bitmap planner can prove an
 		// empty equality intersection cheaply. Preserve that shortcut and
 		// memoize the proof until the leading posting changes.

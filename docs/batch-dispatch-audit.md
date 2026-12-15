@@ -171,7 +171,7 @@ The reverse-order control improves `compact-empty` and
 It worsens `compact-unique-store-hit`, where range work does not reject anything.
 This paired empty/hit case prevents recommending “ranges first” globally. A
 future policy should compare saved checks with proof cost; no learned or adaptive
-policy is installed by this audit.
+policy is installed by this audit. The later [adaptive order study](all-batch-order.md) measures query-dependent ranking and repeated keys.
 
 ### Specialized versus generic operand work
 
