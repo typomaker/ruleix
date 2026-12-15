@@ -130,6 +130,10 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		uniqueIDCapacity = capacityHint(hints.uniqueIDs)
 	}
 	values := make([]ID, 0, uniqueIDCapacity)
+	table := newRebuildIDs(uniqueIDCapacity)
+	if table != nil {
+		uniqueIDCapacity = 0
+	}
 	internalIDs := make(map[ID]uint32, uniqueIDCapacity)
 	var buildErr error
 	entryIndex := 0
@@ -143,10 +147,8 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 			buildErr = fmt.Errorf("ruleix: entry %d: %w", entryIndex, err)
 			return false
 		}
-		internalID, exists := internalIDs[id]
+		internalID, exists := resolveID(table, internalIDs, values, id)
 		if !exists {
-			internalID = uint32(len(values))
-			internalIDs[id] = internalID
 			values = append(values, id)
 		}
 		// Reuse the ID lookup to avoid checking known-new IDs in ordered postings.
