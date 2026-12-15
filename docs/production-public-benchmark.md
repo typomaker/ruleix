@@ -1,5 +1,7 @@
 # Public production request benchmark
 
+See [House radius](#house-radius) for the current geographic benchmark.
+
 See [Exact cell keys and late radius checks](geo-exact.md) for the comparison with Packed BVH and adaptive grids.
 
 See [All intersections](all-intersections.md) for the five equality strategies, adaptive results and memory probes.
@@ -296,7 +298,118 @@ budget matrix readable. The 10x smoke check for Budget100/Repeated/Batch=100
 on M1 Max, Go 1.27.3, GOMAXPROCS=1 and GOGC=100 reported 8,525 ns/op,
 0 B/op and 0 allocs/op. This is a harness check only.
 
+## House radius
+
+This is the current geographic counterpart of the public UUID benchmark.
+The engine is unchanged from 1a05ec28. Both schemas use the same dump
+and deterministic Fresh streams. The historical store-wide comparison
+below used different data and cannot serve as a before/after timing.
+
+There are no addresses in the dump. For each of 25,911 buyers sort their
+distinct modifiers by decreasing buyer count, breaking ties by UUID.
+Sort buyers lexicographically by those lists with UUID as the last tie
+breaker. Split into consecutive groups of the target occupancy, with one
+possibly smaller tail. This puts similar offers together and can understate
+coverage growth relative to unrelated residents. These are synthetic
+scenarios, not estimates of actual occupancy or geography.
+
+Cycle the homes across four synthetic cities and eight districts per city.
+Residents have stable, distinct point offsets (PCG 1234,7919). Centers are
+over 90 m apart. Each modifier covers the union of the 30 m circles of the
+homes containing at least one original buyer. Keep the first occurrence of
+each home, modifier, store, weekday, slot type and interval tuple. A buyer
+can gain offers from neighbors. All residents of a home have the same
+eligibility for the same offer and time. The absent-buyer control uses a
+point outside all cities. Generating data and projecting queries are untimed.
+
+Run on the commit introducing this section with RULEIX_PRODUCTION_DUMP set.
+Apple M1 Max, darwin/arm64, Go 1.27.3. Measure one process at a time.
+The timed binary includes production files and the public fixture tests,
+with the same heapAlloc helper as the full suite. Diagnostics run separately.
+
+```sh
+export GOMAXPROCS=1 GOGC=100
+go test -run '^TestHouseRadius' -count=1 -v .
+go test -run '^$' -bench '^BenchmarkProductionBatch$/^Fresh$/.*/^100$' -benchtime=10000x -benchmem .
+go test -run '^$' -bench '^BenchmarkProductionHouseRadius$/.*/^Fresh$/.*/^100$' -benchtime=10000x -benchmem .
+go test -run '^$' -bench '^BenchmarkProductionHouseCost$/.*/^(Build|Retained)$' -benchtime=12x -benchmem .
+go test -run '^$' -bench '^BenchmarkProductionHouseCost$/.*/^Peak$' -benchtime=1x -benchmem .
+```
+
+Repeat mixed and all cost probes twice more. Tables use the median of
+three per-run metrics for those cases. The other cohorts have one run.
+Times in µs per 100-offer request. The mean includes destination reset
+and timing overhead. Quantiles measure Search itself. All mixed searches
+used preallocated outputs and reported zero bytes and allocations per call.
+
+| Residents | Mean | p50 | p95 | p99 | p99.9 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| UUID | 12.43 | 12.17 | 16.83 | 19.29 | 36.42 |
+| 10 | 447.07 | 432.96 | 593.67 | 784.29 | 2659.71 |
+| 30 | 341.84 | 333.67 | 427.42 | 554.38 | 1874.04 |
+| 50 | 315.57 | 309.58 | 389.46 | 497.46 | 1686.88 |
+| 100 | 280.74 | 275.58 | 341.83 | 440.96 | 1429.58 |
+| 200 | 246.11 | 241.0 | 298.62 | 393.96 | 1185.5 |
+
+Build reuses a builder. Peak measures the HeapAlloc increase for one
+cold build with GC disabled, excluding fixture storage. This is a heap
+upper estimate for the normal GC policy, not RSS. Retained measures
+the post-GC delta for 12 live indexes divided by 12.
+
+| Residents | Build ms | Allocated B | Allocations | Peak B | Retained B |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| UUID | 121.45 | 2743810 | 25457 | 6364240 | 1856640 |
+| 10 | 47.08 | 10362836 | 3669 | 10620984 | 1855419 |
+| 30 | 34.03 | 7487406 | 3665 | 7745592 | 1339325 |
+| 50 | 30.44 | 7413687 | 3666 | 7671864 | 1265596 |
+| 100 | 25.69 | 6234031 | 3664 | 6492216 | 1167283 |
+| 200 | 22.02 | 4612004 | 3662 | 4870200 | 1068987 |
+
+Cohorts retain the UUID classification. An empty buyer/store intersection
+can become a hit through a neighbor. Mean time in µs follows.
+
+| Cohort | UUID | 10 | 30 | 50 | 100 | 200 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| tiny | 8.58 | 445.24 | 327.31 | 320.93 | 288.21 | 256.31 |
+| medium | 12.92 | 430.22 | 338.63 | 317.75 | 281.47 | 243.12 |
+| broad | 14.5 | 387.38 | 323.5 | 297.44 | 263.38 | 233.63 |
+| zero | 1.36 | 162.01 | 142.47 | 136.93 | 133.14 | 129.05 |
+| storezero | 1.42 | 1.41 | 1.44 | 1.46 | 1.4 | 1.43 |
+| slotzero | 1.33 | 1.23 | 1.28 | 1.26 | 1.26 | 1.28 |
+| intersectzero | 2.82 | 56.17 | 50.6 | 46.74 | 45.0 | 43.24 |
+
+TestHouseRadiusDump checks every original row, disjoint homes, modifier
+identity and ordered results against independent scans. Links count
+buyer/modifier pairs before store and time filtering. Eligible counts
+those modifiers per buyer averaged over the 6,400 mixed bank offers.
+Hits and returned IDs are totals across that bank. The shortest exact
+posting per offer before reuse averaged 6.08 IDs for UUID and 87.65
+for all home cases. The last column counts actual circle tests per
+100-offer Fresh request in a separate instrumented 10,000-request run.
+
+| Residents | Homes | Rows | Links | Eligible | Hits | IDs | Circle tests |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| UUID | — | 96630 | 96630 | 6.08 | 526 | 624 | — |
+| 10 | 2592 | 25980 | 259791 | 17.75 | 987 | 1779 | 36920 |
+| 30 | 864 | 19602 | 587871 | 37.03 | 1463 | 3747 | 27240 |
+| 50 | 519 | 17931 | 896121 | 56.11 | 1835 | 5615 | 24563 |
+| 100 | 260 | 15873 | 1586321 | 93.36 | 2393 | 9249 | 20886 |
+| 200 | 130 | 13854 | 2764748 | 157.09 | 2851 | 15302 | 17050 |
+
+All five indexes built a packed BVH. Counters at geoCircle.contains and
+geoTree.search, reset after warmup, found no full-tree searches. All
+filters exact postings and follows each candidate's circle list. At 50
+residents a modifier spans up to 61 homes. The 10,000-request mixed CPU
+profile (pprof tagfocus phase=search, focus Search or searchBatch) spent
+50.8% cumulatively in projectedCircle and 12.4% in geoTree.matches.
+Fewer house links per modifier help even as the result count increases.
+The 25.4× gap at 50 residents includes different eligibility, loss of a
+selective UUID posting and repeated circle checks. It is not a standalone
+distance-computation benchmark.
+
 ## One radius per store
+
+Historical fixture through 1a05ec28. Run its commands at that revision.
 
 The opt-in BenchmarkProductionStoreRadius uses the original dump and
 BenchmarkProductionBatch/Fresh request stream. It replaces only the buyer

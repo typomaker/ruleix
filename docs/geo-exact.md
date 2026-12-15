@@ -67,6 +67,8 @@ The circle array is compacted in place after coverage construction.
 ## Reproduction
 
 Apple M1 Max, darwin/arm64, Go 1.27.3, GOMAXPROCS=1, GOGC=100.
+The StoreRadius commands refer to the historical harness. See [House radius](production-public-benchmark.md#house-radius) for its replacement.
+
 Baseline 7eea03f1. Candidate production diff SHA-256
 `1239f3266fa44b827728a1a8ed0eed51afab964357bdbeff0bdf03596569d7ed`
 from `git diff 7eea03f1 -- '*.go' ':!*test.go'`. Compare the untagged parent and untagged candidate

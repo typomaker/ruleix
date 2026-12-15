@@ -89,6 +89,8 @@ RULEIX_WIDE_HOLDOUT=1 RULEIX_GEO_HOLDOUT=1 go test -run '^$' -bench '^Benchmark(
 RULEIX_SCALE_MODE=cold go test -run '^TestScaleTenMillionMemory$' -v
 ```
 
+The StoreRadius commands refer to the historical harness. See [House radius](production-public-benchmark.md#house-radius) for its replacement.
+
 For Wide time only public mode 4 and compare with ordered Direct. For Geo
 Dispatch time mode 2 and preserve the reference checks. Wrap fixture Build
 in sampleBuild, keeping rows and IDs live. This removes unrelated timings

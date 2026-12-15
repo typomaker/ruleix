@@ -14,6 +14,8 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
+// House comparison on the 1a05ec28 engine, M1 Max Go 1.27.3, GOMAXPROCS=1 GOGC=100,
+// 3 x 10000x Fresh/mixed/100 UUID p50 12.17 us, p95 16.83 us. See docs/production-public-benchmark.md.
 // Store-radius comparison on e3424c7f, M1 Max Go 1.27.3, GOMAXPROCS=1 GOGC=100,
 // 2 x 10000x, Fresh/mixed/100 UUID 13,940.5 ns, p99 23,791.5 ns, zero allocations.
 // BenchmarkProductionBatch measures public Search with unique 100-condition
@@ -128,6 +130,8 @@ func benchmarkProductionStream[T any](
 		b.StopTimer()
 	}
 	slices.Sort(samples)
+	b.ReportMetric(float64(samples[(50*len(samples)+99)/100-1].Nanoseconds()), "p50-ns/request")
+	b.ReportMetric(float64(samples[(95*len(samples)+99)/100-1].Nanoseconds()), "p95-ns/request")
 	b.ReportMetric(float64(samples[(99*len(samples)+99)/100-1].Nanoseconds()), "p99-ns/request")
 	b.ReportMetric(float64(samples[(999*len(samples)+999)/1000-1].Nanoseconds()), "p99.9-ns/request")
 	b.ReportMetric(float64(length), "conditions/request")
