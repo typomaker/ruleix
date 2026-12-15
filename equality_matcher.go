@@ -25,7 +25,9 @@ func intersectEqualitySet(set *equalitySet, dst *roaring.Bitmap, pool *bitmapPoo
 		return
 	}
 	if set.bits != nil {
-		dst.And(set.bits)
+		if intersectionMode(set.capacity) != intersectionFull {
+			dst.And(set.bits)
+		}
 		return
 	}
 	concrete := pool.get()

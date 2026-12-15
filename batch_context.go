@@ -18,6 +18,7 @@ func (ix *Index[C, ID]) batchContext(conditionCount int) localContext[C, ID] {
 			pool = newLocalBitmapPool(ix.nodes, ix.localInspectors)
 		} else {
 			pool = newLocalBitmapPool(ix.nodes)
+			pool.fullPostingSize = ix.pool.fullPostingSize
 		}
 	}
 	if observed {

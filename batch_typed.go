@@ -209,10 +209,5 @@ func batchEqualityMask(posting *equalitySet, ids []uint32, wildcard uint64) uint
 	if posting == nil {
 		return wildcard
 	}
-	for slot, id := range ids {
-		if posting.contains(id) {
-			wildcard |= uint64(1) << slot
-		}
-	}
-	return wildcard
+	return wildcard | posting.intersectSlots(ids, batchAllBits(len(ids))&^wildcard)
 }

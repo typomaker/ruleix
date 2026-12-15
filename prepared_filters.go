@@ -34,12 +34,7 @@ func (g *preparedGroup) filter(check *wideCheck, j, word int, ids []uint32, acti
 	}
 	matched := active & c.wild[word]
 	if check.set != nil {
-		for left := active &^ matched; left != 0; left &= left - 1 {
-			i := bits.TrailingZeros64(left)
-			if check.set.contains(ids[i]) {
-				matched |= 1 << i
-			}
-		}
+		matched |= check.set.intersectSlots(ids, active&^matched)
 	}
 	return matched
 }

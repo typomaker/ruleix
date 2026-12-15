@@ -25,6 +25,8 @@ type bitmapPool struct {
 	rootObserver   inspectorRuntimeObserver
 	observeRuntime bool
 	searchFlags    uint8
+	// Occupies padding. A full posting is an identity operand for And.
+	fullPostingSize uint32
 }
 
 func (p *bitmapPool) isNativeBatch() bool { return p.searchFlags&nativeBatchFlag != 0 }

@@ -148,7 +148,9 @@ func appendBitmapAllMatches[ID comparable](
 			if bits.IsEmpty() {
 				break
 			}
-			bits.And(child.bits)
+			if !pool.isFullPosting(child.bits) {
+				bits.And(child.bits)
+			}
 		}
 		if excluded != nil {
 			bits.AndNot(excluded)
@@ -157,9 +159,11 @@ func appendBitmapAllMatches[ID comparable](
 		pool.put(bits)
 		return result
 	}
-	postings := inline[:len(rankedChildren)]
-	for i := range rankedChildren {
-		postings[i] = rankedChildren[i].bits
+	postings := inline[:0]
+	for _, child := range rankedChildren {
+		if len(postings) == 0 || !pool.isFullPosting(child.bits) {
+			postings = append(postings, child.bits)
+		}
 	}
 	bits := roaring.FastAnd(postings...)
 	if excluded != nil {

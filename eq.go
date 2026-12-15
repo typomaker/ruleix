@@ -15,6 +15,8 @@ const equalityArrayLimit = 32
 // common one-ID equality value. Canonical IDs usually arrive in increasing
 // order; repeated external IDs may arrive out of order, so add keeps the small
 // representation sorted for binary duplicate checks and Roaring conversion.
+// After Build a bitmap may repurpose capacity and data for an immutable
+// intersection strategy and its projection. size stays zero in that case.
 type equalitySet struct {
 	cellMask
 	bits           *roaring.Bitmap
@@ -208,6 +210,12 @@ func (s *equalitySet) contains(id uint32) bool {
 		return hit
 	}
 	if s.bits != nil {
+		switch intersectionMode(s.capacity) {
+		case intersectionDense, intersectionBits, intersectionAdaptiveDense:
+			return s.denseHit(id)
+		case intersectionFull:
+			return uint64(id) < s.cardinality()
+		}
 		return s.bits.Contains(id)
 	}
 	if s.data != nil {

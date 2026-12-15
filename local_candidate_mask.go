@@ -221,6 +221,9 @@ func (r *allRule[T]) applyPreparedCandidateMask(
 
 func (r *eqRule[T, V, K]) applyCandidateMask(v T, ids []uint32, mask uint64) uint64 {
 	set, wildcard := r.resolveCandidatePosting(v)
+	if set != nil && set.bits != nil && set.capacity != 0 && wildcard.IsEmpty() {
+		return set.intersectSlots(ids, mask)
+	}
 	survivors := uint64(0)
 	for mask != 0 {
 		slot := bits.TrailingZeros64(mask)

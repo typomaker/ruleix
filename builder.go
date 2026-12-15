@@ -293,6 +293,12 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	if !hasMemoryLimit && accountingErr == nil {
 		planGeoIndexes(ix.root, options.grid)
 	}
+	if root, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil &&
+		len(inspections) == 0 && len(ix.exclusions) == 0 && !ix.hasCells() {
+		if root.prepareIntersections(len(ix.values), defaultIntersection) {
+			ix.pool.fullPostingSize = uint32(len(ix.values))
+		}
+	}
 	prepareRuleSearch(ix.observedRoot)
 	prepareRuleSearch(ix.root)
 	if r, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil && len(ix.exclusions) == 0 {

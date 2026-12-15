@@ -140,7 +140,9 @@ func (r *allRule[T]) intersectRankedInOrderObserved(
 			}
 			return false
 		}
-		dst.And(bits)
+		if !pool.isFullPosting(bits) {
+			dst.And(bits)
+		}
 		if r.executionCounters != nil {
 			r.executionCounters.intersections++
 		}

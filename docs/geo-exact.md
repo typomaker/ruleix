@@ -7,6 +7,8 @@ The experimental code is compiled with `-tags ruleix_exactgrid`.
 Use the test environment switch only for the benchmark or scan named
 below. No environment switch is read by the library.
 
+The subsequent [All intersection comparison](all-intersections.md) uses the normal spatial plan on both sides.
+
 ## Candidate generation
 
 Project unit vectors using the two axes that remain after dropping

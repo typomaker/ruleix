@@ -1,5 +1,7 @@
 # Batch search
 
+[Adaptive equality intersections](all-intersections.md) apply to candidate masks and whole bitmap operations.
+
 ## Contract and status
 
 `Index.Search(conditions []T, found [][]ID) bool` appends each condition's

@@ -68,6 +68,9 @@ func (p *wideCheck) filter(ids []uint32, active uint64) uint64 {
 	if p.bounds != nil {
 		return p.filterBounds(ids, active)
 	}
+	if p.set != nil && p.wildcard == nil {
+		return p.set.intersectSlots(ids, active)
+	}
 	result := active
 	if p.set == nil && p.wildcard == nil {
 		return 0
@@ -167,7 +170,12 @@ func (g *preparedGroup) chunkedFilter(ids []uint32, checks []wideCheck, out []ui
 
 // Wide applies each operand to all live words before advancing. Cache the
 // first operand independently when later queries change only the suffix.
-func (g *preparedGroup) wideFilter(ids []uint32, checks []wideCheck, out, prefix []uint64, reuse bool) {
+func (g *preparedGroup) wideFilter(
+	posting *equalitySet, ids []uint32, checks []wideCheck, out, prefix []uint64, reuse bool,
+) {
+	if !reuse && checks[0].wildcard == nil {
+		reuse = intersectPrefix(posting, checks[0].set, ids, prefix)
+	}
 	if !reuse {
 		for i := range prefix {
 			block := ids[i*64 : min(len(ids), i*64+64)]
@@ -281,7 +289,8 @@ func (ix *Index[C, ID]) runWideGroup(
 		if !reuse && large {
 			set := checks[0].set
 			disjoint = set != nil && checks[0].wildcard == nil && posting.bits != nil &&
-				set.bits != nil && !posting.bits.Intersects(set.bits)
+				set.bits != nil && intersectionMode(set.capacity) != intersectionFull &&
+				intersectionMode(posting.capacity) != intersectionFull && !posting.bits.Intersects(set.bits)
 		}
 		if disjoint {
 			continue
@@ -295,7 +304,7 @@ func (ix *Index[C, ID]) runWideGroup(
 		}
 		words := (len(ids) + 63) / 64
 		if wide {
-			g.wideFilter(ids, checks[:n], result[:words], first[:words], reuse)
+			g.wideFilter(posting, ids, checks[:n], result[:words], first[:words], reuse)
 		} else {
 			g.chunkedFilter(ids, checks[:n], result[:words])
 		}
