@@ -15,3 +15,21 @@ func addEqualityMatches[K comparable](
 		}
 	}
 }
+
+// intersectEqualitySet keeps immutable bitmap postings on the direct And
+// path. Only compact array/singleton postings need a temporary bitmap because
+// Roaring cannot intersect a bitmap with those native representations.
+func intersectEqualitySet(set *equalitySet, dst *roaring.Bitmap, pool *bitmapPool) {
+	if set == nil {
+		dst.Clear()
+		return
+	}
+	if set.bits != nil {
+		dst.And(set.bits)
+		return
+	}
+	concrete := pool.get()
+	set.addTo(concrete)
+	dst.And(concrete)
+	pool.put(concrete)
+}

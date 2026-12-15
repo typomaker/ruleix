@@ -1,5 +1,7 @@
 # WithinRadiusBy
 
+See [Exact cell keys and late radius checks](geo-exact.md) for the comparison with Packed BVH and adaptive grids.
+
 Each stored point defines a closed spherical cap. Latitude must be in
 [-90, 90] and longitude in [-180, 180] degrees. Build rejects invalid centers
 and missing, negative or nonfinite radii. Without a center the ID is a

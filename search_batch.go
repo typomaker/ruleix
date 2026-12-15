@@ -64,6 +64,9 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	if len(conditions) == 0 {
 		return false
 	}
+	if ix.hasCells() {
+		return ix.cellSearch(conditions, found, strategy, work)
+	}
 	context := ix.batchContext(len(conditions))
 	local := &context
 	// The factory initializes the request strategy; only native batches replace it.

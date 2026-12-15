@@ -1,5 +1,7 @@
 # Public production request benchmark
 
+See [Exact cell keys and late radius checks](geo-exact.md) for the comparison with Packed BVH and adaptive grids.
+
 ## Outcome
 
 `BenchmarkProductionBatch` now measures one public `Index.Search` call per

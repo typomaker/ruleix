@@ -1,5 +1,7 @@
 # Spatial index selection for WithinRadiusBy
 
+See [Exact cell keys and late radius checks](geo-exact.md) for the comparison with Packed BVH and adaptive grids.
+
 ## Contract and planning
 
 The public getters and [spherical distance contract](geo-radius.md)

@@ -16,6 +16,7 @@ const equalityArrayLimit = 32
 // order; repeated external IDs may arrive out of order, so add keeps the small
 // representation sorted for binary duplicate checks and Roaring conversion.
 type equalitySet struct {
+	cellMask
 	bits           *roaring.Bitmap
 	data           *uint32
 	single         uint32
@@ -202,25 +203,10 @@ func (s *equalitySet) addToSet(dst *equalitySet) {
 	s.addTo(dst.bits)
 }
 
-// intersectEqualitySet keeps immutable bitmap postings on the direct And
-// path. Only compact array/singleton postings need a temporary bitmap because
-// Roaring cannot intersect a bitmap with those native representations.
-func intersectEqualitySet(set *equalitySet, dst *roaring.Bitmap, pool *bitmapPool) {
-	if set == nil {
-		dst.Clear()
-		return
-	}
-	if set.bits != nil {
-		dst.And(set.bits)
-		return
-	}
-	concrete := pool.get()
-	set.addTo(concrete)
-	dst.And(concrete)
-	pool.put(concrete)
-}
-
 func (s *equalitySet) contains(id uint32) bool {
+	if ok, hit := s.maskHit(id); ok {
+		return hit
+	}
 	if s.bits != nil {
 		return s.bits.Contains(id)
 	}

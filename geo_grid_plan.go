@@ -15,8 +15,6 @@ const (
 	gridSparse
 )
 
-const defaultGrid = gridAuto
-
 // Exact partitions in All already use the BVH's spare capacity for
 // prepared columns. Keep this plan where Search can bypass spatial lookup.
 func planGeoIndexes[T any](rule Rule[T], mode gridMode) {

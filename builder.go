@@ -22,6 +22,7 @@ type Builder[C any, ID comparable] struct {
 // Index maps query values to the unique IDs of all matching stored constraints.
 // It is immutable after Build and safe for concurrent calls to Search.
 type Index[C any, ID comparable] struct {
+	cellPlan[C]
 	root               Rule[C]
 	observedRoot       Rule[C]
 	rootMetrics        *inspectorRuntime
@@ -252,6 +253,9 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	if root, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil {
 		prepareSmallBetweenChildren(root)
 	}
+	if err := ix.compileCells(&options, hasMemoryLimit || accountingErr != nil || len(inspections) != 0); err != nil {
+		return nil, buildStatistics{}, err
+	}
 	ix.observedRoot, ix.observedExclusions = ix.root, ix.exclusions
 	if len(inspections) != 0 {
 		ix.root = removeRuntimeInspectors(ix.root)
@@ -311,6 +315,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		}
 	}
 	ix.nodes = int(ids.next)
+	ix.finishCells()
 	for _, inspection := range inspections {
 		for _, id := range inspection.nodes {
 			if ix.localInspectors == nil {
