@@ -138,16 +138,20 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		uniqueIDCapacity = 0
 	}
 	internalIDs := make(map[ID]uint32, uniqueIDCapacity)
-	var buildErr error
-	entryIndex := 0
+	// Capture one progress record so the additional lookup table does not
+	// push the iterator closure into a larger allocation class.
+	var progress struct {
+		err     error
+		entries int
+	}
 	streaming := false
 	entries(func(constraint C, id ID) bool {
 		if uint64(len(values)) > math.MaxUint32 {
-			buildErr = fmt.Errorf("ruleix: at most 2^32 rules are supported")
+			progress.err = fmt.Errorf("ruleix: at most 2^32 rules are supported")
 			return false
 		}
 		if err := state.validate(constraint); err != nil {
-			buildErr = fmt.Errorf("ruleix: entry %d: %w", entryIndex, err)
+			progress.err = fmt.Errorf("ruleix: entry %d: %w", progress.entries, err)
 			return false
 		}
 		var internalID uint32
@@ -167,17 +171,17 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		// Reuse the ID lookup to avoid checking known-new IDs in ordered postings.
 		ids.repeatedID = exists
 		state.insert(constraint, internalID)
-		entryIndex++
-		if shouldCheckBuildPressure(options, entryIndex) {
-			state, streaming, buildErr = applyBuildPressure(state, streaming, options.observeWorkingUsage)
-			if buildErr != nil {
+		progress.entries++
+		if shouldCheckBuildPressure(options, progress.entries) {
+			state, streaming, progress.err = applyBuildPressure(state, streaming, options.observeWorkingUsage)
+			if progress.err != nil {
 				return false
 			}
 		}
 		return true
 	})
-	if buildErr != nil {
-		return nil, buildStatistics{}, buildErr
+	if progress.err != nil {
+		return nil, buildStatistics{}, progress.err
 	}
 	for p := ids.equalityBuffers.prefixes(); p != nil; p = p.next {
 		p.finish()
@@ -202,7 +206,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		return nil, buildStatistics{}, err
 	}
 	ix.root = unwrapStreamingAdaptiveLeaves(ix.root)
-	statistics := buildStatistics{entries: entryIndex, uniqueIDs: len(ix.values)}
+	statistics := buildStatistics{entries: progress.entries, uniqueIDs: len(ix.values)}
 	if collectStatistics {
 		statistics.nodes = make([]nodeBuildStatistics, int(ids.next))
 		ix.root.collectBuildStatistics(statistics.nodes)
