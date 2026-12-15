@@ -34,7 +34,6 @@ func (s *equalitySet) setSmall(ids []uint32) {
 	s.data = unsafe.SliceData(ids)
 	s.size, s.capacity = uint8(len(ids)), uint8(cap(ids))
 }
-
 func newEqualitySet(id uint32) *equalitySet { return &equalitySet{single: id} }
 
 type equalityIndex[V comparable] struct {
@@ -282,7 +281,8 @@ func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics)
 	}
 	rule := &equalityBuildRule[T, V, K]{eqRule: state, buffers: ids.equalityBuffers}
 	if hints != nil && hints.uniqueIDs >= 1024 && state.values.hint == 0 {
-		r := &prefixBuildRule[T, V, K]{equalityBuildRule: rule, prefix: wildcardPrefix{next: ids.prefixes, bitmap: state.wildcard}}
+		r := &prefixBuildRule[T, V, K]{equalityBuildRule: rule,
+			prefix: wildcardPrefix{next: ids.prefixes, bitmap: state.wildcard}}
 		ids.prefixes = &r.prefix
 		return r
 	}
