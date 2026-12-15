@@ -373,7 +373,7 @@ Accept one Build-local workspace, five 32-entry capacity bins, and lazy allocati
 
 Group retained optimization work with its necessary corrections before tagging. v0.10.2-v0.10.14 select 13 accepted source checkpoints rather than every intermediate commit: skip the reverted Sync lineage, minimum-only ordering and still-regressing request/adaptive states. Each complete root production file set is byte-matched to the candidate side of its archived accepted manifest; final release documentation preserves9293b67b source exactly. Retain all workload and measurement limits, including documented native-packing Build tradeoffs under the owner-prioritized Search policy. This publication changes no production code and makes no new timing claim. See [release selection, identities and publication checks](optimization-release-checkpoints.md).
 
-## Equality memory optimization (open)
+## Equality memory optimization (accepted)
 
 Start from main at 14c31d2f. Target 20–30% less retained heap if supported
 by evidence. Preserve the API, Exact and Lossy results, Build performance
@@ -386,12 +386,12 @@ deciding. Require correctness checks and at least 90% changed-line coverage.
 | --- | --- | --- |
 | 0 | Measure original dump Build, Search and streamed 10M baseline | Measured |
 | 1 | Count posting sizes, distinct contents and duplicate payload | Measured |
-| 2 | Reduce equalitySet descriptor size | Under verification |
+| 2 | Reduce equalitySet descriptor size | Accepted |
 | 3 | Pack short ID arrays into shared storage | Measured alternative |
-| 4 | Share identical short postings safely after insertion | Under verification |
-| 5 | Choose layout per field from measured distributions | Under verification |
+| 4 | Share identical short postings safely after insertion | Accepted |
+| 5 | Choose layout per field from measured distributions | Accepted |
 | 6 | Evaluate unique.Handle for repeated comparable keys | Modeled and measured |
-| 7 | Verify cumulative changes on 10M rows and all public search routes | Open |
+| 7 | Verify cumulative changes on 10M rows and all public search routes | Checked |
 
 Select experiments using measured distributions. Keep comparable checkpoints
 in [performance history](performance-history.md). Record each decision here.
@@ -481,3 +481,11 @@ Baseline / 5002d9ed / 5db63d04 allocated 1,197,301 / 1,202,695 / 1,191,784
 B/op at 16 IDs and 1,157,679 / 1,163,071 / 1,157,663 at 32 IDs. Flat sampled
 allocation at equalityIndex.addWithBuffers was 150.56 / 157.79 / 136.29 MiB.
 These growth boundaries are runtime-specific.
+
+### Final checks against 14c31d2f
+
+Accept 5db63d04 with the [measured limits](performance-history.md#equality-memory-checkpoints-2026-12-15). Use the same full fixtures including the scale tests. Four alternating pairs covered 112 cases including Build. ProductionBatch 2,000x Fresh/mixed/100 was 13,362 → 13,282 ns. Run Eq, AllSkewedEquality, LocalEqualityReuse, LocalExcludeReuse, AllWithExclusions, LocalAllCardinalityReuse, ProductionShape{,Lossy,EqualityOnly}Search and BuildEqualityCardinality at 200ms. Six alternating 1,000x pairs for 16/32 IDs showed +0.46/+0.47% Build time, with 1,197,287 → 1,191,768 and 1,157,680 → 1,157,664 B/op.
+
+Six alternating 30,000x Repeated pairs across eleven modes at 0/1/5/15 rows measured broad/5 at 2,173.5 → 2,026.5 ns. Repeat alternating, identical, mixed, rotate and unrelated at 120,000x for 0/1 rows. All ten median differences were within 2%. LegacyProductionDumpFreshLocal100 at 10,000x was 31,925.5 → 31,690.5 ns. LocalExcludeReuse/HotWithInterlopers/Local at 600ms was 3,465 → 3,450 ns. Eq/HighCardinality/Miss initially measured 30.39 → 33.07 ns. Thirty independent alternating 300ms pairs gave 31.04 → 31.145 ns, zero allocations, paired mean difference +0.48 ns (approximate 95% t interval −0.25 to +1.22 ns). Three-second CPU profiles showed map lookup and pool work. No reproducible regression established. These samples cannot exclude smaller effects.
+
+Full tests including the dump, race, vet, diff check and 90/90 changed executable lines passed. Use golangci-lint v2.14.0 for Go 1.27.3 export data. The pinned v2.12.2 could not decode it. No public API or lossy precision policy changed.
