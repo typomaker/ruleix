@@ -280,7 +280,13 @@ func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics)
 	if state.values.hint >= 65536 {
 		ids.equalityBuffers.large = true
 	}
-	return &equalityBuildRule[T, V, K]{eqRule: state, buffers: ids.equalityBuffers}
+	rule := &equalityBuildRule[T, V, K]{eqRule: state, buffers: ids.equalityBuffers}
+	if hints != nil && hints.uniqueIDs >= 4096 && state.values.hint == 0 {
+		r := &prefixBuildRule[T, V, K]{equalityBuildRule: rule, prefix: wildcardPrefix{next: ids.prefixes, bitmap: state.wildcard}}
+		ids.prefixes = &r.prefix
+		return r
+	}
+	return rule
 }
 func (*eqRule[T, V, K]) validate(T) error { return nil }
 func (r *eqRule[T, V, K]) insert(v T, id uint32) {

@@ -285,6 +285,7 @@ func newMatchAllRule[T any](bits *roaring.Bitmap) Rule[T] {
 type nodeID uint32
 
 type nodeIDAllocator struct {
+	prefixes             *wildcardPrefix
 	equalityBuffers      *equalityBuildBuffers
 	reuseEqualityBuffers bool
 	repeatedID           bool

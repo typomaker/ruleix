@@ -125,6 +125,9 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		return nil, buildStatistics{}, err
 	}
 	_, _, hasMemoryLimit, accountingErr := lossyBuildPressure(state)
+	for p := ids.prefixes; p != nil; p = p.next {
+		p.enabled = !hasMemoryLimit && accountingErr == nil
+	}
 	uniqueIDCapacity := 0
 	if hints != nil {
 		uniqueIDCapacity = capacityHint(hints.uniqueIDs)
@@ -165,6 +168,9 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	})
 	if buildErr != nil {
 		return nil, buildStatistics{}, buildErr
+	}
+	for p := ids.prefixes; p != nil; p = p.next {
+		p.finish()
 	}
 	if !streaming && options.observeWorkingUsage != nil {
 		usage, target, hasTarget, pressureErr := lossyBuildPressure(state)
