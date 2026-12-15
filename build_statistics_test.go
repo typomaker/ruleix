@@ -132,8 +132,8 @@ func TestBuildCollectsCompactPerNodeStatistics(t *testing.T) {
 	require.Equal(t, 4, statistics.uniqueIDs)
 	require.Len(t, statistics.nodes, 5, "structural All nodes must not receive statistics slots")
 
-	require.Equal(t, 2, statistics.nodes[0].equalityValues)
-	require.Equal(t, 2, statistics.nodes[1].equalityValues)
+	require.Equal(t, uint32(2), statistics.nodes[0].equalityValues)
+	require.Equal(t, uint32(2), statistics.nodes[1].equalityValues)
 	require.Equal(t, orderedBuildStatistics{uniqueValues: 3, blocks: 1}, statistics.nodes[2].ordered)
 	require.Equal(t, [2]orderedBuildStatistics{
 		{uniqueValues: 3, blocks: 1},

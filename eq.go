@@ -281,7 +281,7 @@ func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics)
 		ids.equalityBuffers.large = true
 	}
 	rule := &equalityBuildRule[T, V, K]{eqRule: state, buffers: ids.equalityBuffers}
-	if hints != nil && hints.uniqueIDs >= 4096 && state.values.hint == 0 {
+	if hints != nil && hints.uniqueIDs >= 1024 && state.values.hint == 0 {
 		r := &prefixBuildRule[T, V, K]{equalityBuildRule: rule, prefix: wildcardPrefix{next: ids.prefixes, bitmap: state.wildcard}}
 		ids.prefixes = &r.prefix
 		return r
@@ -456,7 +456,7 @@ func (r *eqRule[T, V, K]) optimize(total uint64) Rule[T] {
 	return r
 }
 func (r *eqRule[T, V, K]) collectBuildStatistics(stats []nodeBuildStatistics) {
-	stats[r.nodeID].equalityValues = len(r.values.sets)
+	stats[r.nodeID].equalityValues = equalityObservation(len(r.values.sets))
 }
 func (r *eqRule[T, V, K]) prepareSearch() {
 	r.wildcardCount = encodeImmutableCardinality(r.wildcard.GetCardinality())

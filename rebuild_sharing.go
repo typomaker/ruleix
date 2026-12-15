@@ -1,10 +1,11 @@
 package ruleix
 
 import (
-	"github.com/RoaringBitmap/roaring/v2"
 	"math/bits"
 	"slices"
 	"unsafe"
+
+	"github.com/RoaringBitmap/roaring/v2"
 )
 
 // Visit disjoint windows once, leaving recent keys mutable until they have

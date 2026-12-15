@@ -395,8 +395,8 @@ type orderedBuildStatistics struct {
 }
 
 type nodeBuildStatistics struct {
-	equalityValues   int
-	previousEquality int
+	equalityValues   uint32
+	previousEquality uint32
 	ordered          orderedBuildStatistics
 	between          [2]orderedBuildStatistics
 	compareBy        [5]orderedBuildStatistics

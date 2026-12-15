@@ -94,5 +94,5 @@ func (r *notRule[T, V]) internBitmaps(interner *bitmapInterner) {
 	}
 }
 func (r *notRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics) {
-	stats[r.nodeID].equalityValues = len(r.values.sets)
+	stats[r.nodeID].equalityValues = equalityObservation(len(r.values.sets))
 }
