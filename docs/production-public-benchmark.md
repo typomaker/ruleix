@@ -286,3 +286,8 @@ decisions. The benchmark comments identify representative cases.
 | --- | ---: | ---: | ---: |
 | 100 individual calls | 9,632,183 | 1,418,249 | 2,003 |
 | One batch | 1,430,079 | 626,769 | 2,141 |
+
+The Lossy All runtime control extracts its per-batch loop to keep the
+budget matrix readable. The 10x smoke check for Budget100/Repeated/Batch=100
+on M1 Max, Go 1.27.3, GOMAXPROCS=1 and GOGC=100 reported 8,525 ns/op,
+0 B/op and 0 allocs/op. This is a harness check only.

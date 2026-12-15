@@ -162,7 +162,7 @@ func BenchmarkLossyAllSearchQuality(b *testing.B) {
 
 // Repeated and rotating inputs each cover 100 conditions per operation.
 // M1 Max, Go 1.27.3, CPU=1, 10x smoke (Budget100/Repeated/Batch=100)
-// 17667 ns/op, 0 B/op, 0 allocs/op. See docs/production-public-benchmark.md.
+// 8525 ns/op, 0 B/op, 0 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkLossyAllSearchRuntime(b *testing.B) {
 	constraints, ids := lossyAllBenchmarkData(lossyAllBenchmarkEntries)
 	const children = 4
@@ -181,32 +181,39 @@ func BenchmarkLossyAllSearchRuntime(b *testing.B) {
 			for _, mode := range []string{"Repeated", "Rotating"} {
 				for _, size := range []int{1, 100} {
 					b.Run(fmt.Sprintf("%s/Batch=%d", mode, size), func(b *testing.B) {
-						sequence := make([]lossyAllBenchmarkConstraint, len(queries)+99)
-						for i := range sequence {
-							sequence[i] = queries[0]
-							if mode == "Rotating" {
-								sequence[i] = queries[i%len(queries)]
-							}
-						}
-						found := make([][]int, 100)
-						index.Search(sequence[:100], found)
-						b.ReportAllocs()
-						b.ResetTimer()
-						for n := range b.N {
-							start := n * 100 % len(queries)
-							batch := sequence[start : start+100]
-							for i := range found {
-								found[i] = found[i][:0]
-							}
-							for i := 0; i < len(batch); i += size {
-								index.Search(batch[i:i+size], found[i:i+size])
-							}
-						}
+						benchmarkLossyAllBatch(b, index, queries, mode, size)
 					})
 				}
 			}
 			lossyAllBenchmarkIndex = index
 		})
+	}
+}
+
+func benchmarkLossyAllBatch(
+	b *testing.B, index *Index[lossyAllBenchmarkConstraint, int],
+	queries []lossyAllBenchmarkConstraint, mode string, size int,
+) {
+	sequence := make([]lossyAllBenchmarkConstraint, len(queries)+99)
+	for i := range sequence {
+		sequence[i] = queries[0]
+		if mode == "Rotating" {
+			sequence[i] = queries[i%len(queries)]
+		}
+	}
+	found := make([][]int, 100)
+	index.Search(sequence[:100], found)
+	b.ReportAllocs()
+	b.ResetTimer()
+	for n := range b.N {
+		start := n * 100 % len(queries)
+		batch := sequence[start : start+100]
+		for i := range found {
+			found[i] = found[i][:0]
+		}
+		for i := 0; i < len(batch); i += size {
+			index.Search(batch[i:i+size], found[i:i+size])
+		}
 	}
 }
 
