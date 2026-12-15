@@ -107,6 +107,7 @@ Runnable examples cover [multiple columns](examples/multiple_columns),
 | `Less` | The query value is less than the stored value. |
 | `Between` | The stored interval fully covers the query interval. |
 | `CompareBy` | The comparison operator stored with the constraint evaluates to true. |
+| `WithinRadiusBy` | The query point falls inside or on the stored circle. |
 | `All` | Every child rule matches. |
 
 For ordinary filters, a missing stored value is a wildcard and matches every
@@ -122,6 +123,20 @@ stored.from <= query.from AND query.until <= stored.until
 Either stored bound may be a wildcard. `CompareBy` supports `OperatorEQ`,
 `OperatorLT`, `OperatorLTE`, `OperatorGT`, and `OperatorGTE`. Its query-side
 operator is ignored; the operator belongs to each stored constraint.
+
+`WithinRadiusBy` reads the radius in meters only during Build. The point getter
+returns the stored center during Build and the point to test during Search.
+
+```go
+ruleix.WithinRadiusBy(
+    func(c Constraint) (ruleix.GeoPoint, bool) { return c.Location, c.HasLocation },
+    func(c Constraint) (float64, bool) { return c.RadiusMeters, c.HasRadius },
+)
+```
+
+Use `GeoPoint{Lat: 55.75, Lon: 37.62}` for coordinates in degrees. Each present
+center requires a finite nonnegative radius. A missing center is a wildcard.
+See [spherical distance and boundary behavior](docs/geo-radius.md).
 
 ## Building an index
 
