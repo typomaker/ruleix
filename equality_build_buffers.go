@@ -137,6 +137,10 @@ func (s *equalitySet) addWithBuffers(id uint32, buffers *equalityBuildBuffers) {
 		}
 		return
 	}
+	if s.capacity == 0 {
+		s.extendShared(id, buffers)
+		return
+	}
 	small := unsafe.Slice(s.data, s.capacity)[:s.size]
 	if len(small) < equalityArrayLimit {
 		if id > small[len(small)-1] {

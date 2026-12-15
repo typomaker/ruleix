@@ -98,6 +98,9 @@ func (i *equalityIndex[V]) addWithBuffers(value V, id uint32, buffers *equalityB
 	}
 	i.sets = append(i.sets, equalitySet{single: id})
 	i.offsets[value] = uint32(len(i.sets) - 1)
+	if len(i.sets)%rebuildWindow == 0 && i.hint >= 65536 && buffers != nil {
+		shareMatureLists(i.sets, buffers)
+	}
 }
 func (i *equalityIndex[V]) addBitmap(value V, id uint32) {
 	if set := i.get(value); set != nil {
