@@ -6,7 +6,7 @@ This registry compares release and experimental checkpoints. Git preserves raw o
 
 Compare remote tag v0.10.14 (e0b52de7) with local main ab4a8875 before release. Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, GOMAXPROCS=1, GOGC=100, GOMEMLIMIT=off, shared exclusive benchmark lock. Use the private 96,630-row, 1,447-ID dump identified below. All arrows go from tag to main. Use median process results from six alternating pairs (ABBA three times) unless noted. Workload frequencies are synthetic.
 
-**Release decision. Hold ab4a8875.** The default Go 1.27.3 arm64 binary reproducibly regressed on short misses. Larger mixed batches and memory improved. Retest the short paths on the target deployment toolchain after addressing the reset cost. No production code was changed during this audit.
+**The short-miss hold on ab4a8875 is resolved at 8252ccec.** The original audit below found slower cleanup on Go 1.27.3 arm64. The [follow-up against the tag and d181d102](production-miss-cause.md#inline-the-empty-node-check-2026-12-15) measured 52.20 / 64.31 / 32.38 ns for reset and 136.00 / 146.25 / 113.65 ns for a single absent customer. The 136-case screen and independent repeats found no confirmed public Search regression against the tag. At 10M rows clean rebuild retained 277.765 / 205.201 / 205.201 MB. See the follow-up for tail uncertainty and sampled peaks. Target-platform runtime performance remains unverified.
 
 Both revisions passed go test ./..., go test -race ./... and go vet ./... with the dump. Main also passed Go 1.24.0 tests, Linux/amd64 cross-compilation and the CI-pinned golangci-lint v2.12.2 with Go 1.24.0 export data. No Linux runtime or live traffic test was performed.
 

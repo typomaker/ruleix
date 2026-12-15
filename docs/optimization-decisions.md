@@ -360,6 +360,7 @@ See [evidence and controls](production-path-experiments.md).
 
 Accept an all-nil guard before the node cache reset array and type-test loop. Preserve the existing reset path for every populated or typed-nil cache interface, with unchanged objects, observers, epochs, pooling and retained layouts. Two declared source relocations demonstrate the early-miss path's sensitivity to placement after the 368-byte helper insertion; exact hardware-event attribution is unmeasured. Remove redundant cleanup work while retaining adaptive Between: independent parent/fix zero/1 improves 35.30% and Fresh mixed/100 5.46%. Full 52/106-case screens, independent repeats of all 16 initial tail increases above 10% and both main mean increases above 1%, scalar digests, tests/vet/v2 lint/race and 2/2 changed-line coverage pass. No new Index/context fields or query work.
 See [cause, correction, caveats and raw evidence](production-miss-cause.md).
+On 2026-12-15 accept the [inlined caller check](production-miss-cause.md#inline-the-empty-node-check-2026-12-15) at 8252ccec. This skips the non-inlined reset call on empty nodes. Reset on 25 empty nodes fell from 64.31 to 32.38 ns (v0.10.14 measured 52.20 ns). All nine direct miss controls improved on both tested Go versions with no extra state.
 
 ## Count physical equality sources during interning (2026-12-08)
 

@@ -34,6 +34,7 @@ func TestNodeCacheResetPreservesEveryPopulatedSlot(t *testing.T) {
 			case "exclusion":
 				node.exclusion = resetter
 			}
+			require.False(t, node.empty())
 			before := node
 			node.reset(pool)
 			require.Equal(t, 1, resetter.calls)
@@ -45,6 +46,7 @@ func TestNodeCacheResetPreservesEveryPopulatedSlot(t *testing.T) {
 
 func TestNodeCacheResetLeavesUninitializedSlotsEmpty(t *testing.T) {
 	node := localNodeCache{}
+	require.True(t, node.empty())
 	node.reset(nil)
 	require.Equal(t, localNodeCache{}, node)
 }
@@ -68,4 +70,10 @@ func TestResetLocalSkipsOnlyEmptyNodes(t *testing.T) {
 			require.Same(t, pool, slots[i].pool)
 		}
 	}
+}
+
+func TestLocalNodeCacheTypedNilIsPopulated(t *testing.T) {
+	var typedNil *countedNodeCacheReset
+	node := localNodeCache{exclusion: typedNil}
+	require.False(t, node.empty())
 }

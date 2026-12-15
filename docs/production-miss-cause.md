@@ -180,3 +180,87 @@ are archived; no source files besides the guard and its tests are changed.
 [Scripts, raw measurements, profiles, assembly and source patches](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/production-miss-cause-20261208/README.md).
 
 The [stable-release versus corrected-source comparison](release-fixed-20261208-comparison.md) freezes v0.10.1 against 5dd2ad0b and independently measures Search, uninstrumented first/repeated Build latency, observed peak heap/RSS and retained memory.
+
+## Inline the empty-node check (2026-12-15)
+
+The [release audit](performance-history.md#release-audit-against-v01014-2026-12-15) found a short-miss regression on Go 1.27.3. The previous all-nil guard avoided the interface array but still entered a non-inlined method once per node. The dump schema has 25 nodes. At 8252ccec the pool checks all five interface fields in place before calling the existing reset loop. A typed nil interface remains populated. Object reuse, epochs, plans, observer flushing and scratch ownership are unchanged. No state was added to the pool or index.
+
+Use three binaries in the following order in tables. A is v0.10.14 (e0b52de7), B is main before the change (d181d102), C is 8252ccec. Same original dump, hardware and Go settings as the release audit. Compile identical fixtures for all three including the scale, direct and context probes. Run each operation serially under the shared benchmark lock. Six process samples per version, medians. Direct controls use CABBAC, ACB BCA, BAC CAB. The public matrix uses ABC CBA, BCA ACB, CAB BAC.
+
+### Focused controls
+
+Use the uninterrupted public loop and 25-node context procedure from the release audit. Run 500,000 iterations per case with -test.benchmem. All rows below measured zero bytes and allocations per operation. Values are ns/op.
+
+| Case | Tag | Before | Fix |
+| --- | ---: | ---: | ---: |
+| Reset only | 52.20 | 64.31 | 32.38 |
+| Open and close | 64.64 | 75.49 | 43.09 |
+| Lookup within open context | 43.42 | 42.16 | 42.57 |
+| Absent customer / 1 | 136.00 | 146.25 | 113.65 |
+| Absent store / 1 | 226.75 | 237.75 | 205.00 |
+| Absent slot type / 1 | 265.85 | 276.70 | 241.35 |
+| Absent customer / 5 | 171.40 | 180.95 | 146.10 |
+| Absent customer / 16 | 347.50 | 356.85 | 333.90 |
+
+The reset and all nine combinations of the three absent fields with 1, 5 or 16 conditions were faster in every paired comparison against both references. On the width-one customer miss, three-second CPU profiles filtered to phase=search attributed 1.46, 1.45 and 1.12 sampled seconds to resetLocal, respectively. Profile runs executed 26.56, 24.94 and 32.21 million measured iterations. Allocation profiles include setup. Go tool objdump on the arm64 fix shows the empty checks in resetLocal before the conditional call to localNodeCache.reset. This removes calls for empty nodes without depending on symbol addresses.
+
+### Layout and compiler controls
+
+For each layout repeat six interleaved triples at 500,000 calls per sample. With -trimpath, the nine direct miss medians improved by 2.56–15.92% on Go 1.24.0 and 3.56–17.51% on Go 1.27.3 against the tag. All nine also improved against the parent on both toolchains. Additional Go 1.27.3 linker controls use the same dump and width-one absent customer. These are sensitivity tests, not required compiler flags.
+
+| Build | Tag ns | Before ns | Fix ns |
+| --- | ---: | ---: | ---: |
+| Go 1.24.0 -trimpath | 133.15 | 133.75 | 111.95 |
+| Go 1.27.3 -trimpath | 136.75 | 147.00 | 112.80 |
+| -ldflags=-funcalign=64 | 148.40 | 148.25 | 116.60 |
+| -ldflags=-randlayout=3 | 135.90 | 136.60 | 113.80 |
+| -ldflags=-randlayout=4 | 140.25 | 145.25 | 114.30 |
+
+### Public matrix and allocation controls
+
+Follow the [release audit](performance-history.md#release-audit-against-v01014-2026-12-15) with the same 136 cases at 10,000 calls each. All three builds passed the scan oracle and produced byte-identical result and workload digests. Times below are ns/request. Each cell gives tag / before / fix. All listed rows reported 0 B/op and 0 allocs/op.
+
+| Case | Mean | p99 | p99.9 |
+| --- | ---: | ---: | ---: |
+| Repeated absent customer / 1 | 191.25 / 200.45 / 173.10 | 208 / 209 / 167 | 250 / 250 / 229.5 |
+| Repeated absent customer / 5 | 232.15 / 242.55 / 212.40 | 250 / 250 / 209 | 333 / 334 / 292 |
+| Absent customer / 16 | 402.85 / 411.35 / 378.30 | 417 / 417 / 396 | 500 / 521 / 459 |
+| Fresh mixed / 100 | 13,406 / 13,280.5 / 13,247 | 22,750.5 / 22,458 / 22,395.5 | 29,291.5 / 25,417 / 26,146 |
+| Rebuilt mixed / 100 | 11,081.5 / 10,949.5 / 10,852 | 19,625 / 19,229.5 / 19,270.5 | 19,937.5 / 19,958 / 19,896 |
+
+No nonempty case showed a median mean increase above 2% against either reference. No median bytes or allocations per request increased. Repeat all 52 cases with a mean, p99 or p99.9 increase above 2% against either reference at 60,000 calls. The 2% threshold selects repeats. It does not establish a regression or prove equivalence. After a second Build on the same builder, the scan checks and both ordered-result digests also matched the tag.
+
+At 60,000 calls only empty requests exceeded that threshold for the mean. Time the same empty Search path without per-call clocks at 30 million iterations. Medians were 2.055 / 2.048 / 2.067 ns, zero allocations. Among nonempty cases only Fresh mixed/100 and Repeated broad/100 exceeded the threshold against the tag at p99.9 (+7.69% and +5.81%). Neither did at p99.
+
+Repeat the eight nonempty tail signals against either reference at 100,000 calls. None exceeded 2% against the tag for mean, p99 or p99.9. Fresh mixed/100 p99.9 was 27,437 / 26,021 / 25,854 ns and Repeated broad/100 was 21,833.5 / 20,000 / 21,125 ns. Against the parent, four repeated cases still exceeded 2% at p99.9. Approximate paired 95% t intervals for the mean of six process differences included zero in each case. Medium/5 was +70 ± 284 ns, medium/100 −70 ± 1,989, broad/100 +284 ± 1,604 and partial/15 +431 ± 734. These tail estimates remain imprecise. Neither repeat increased median B/op or allocs/op.
+
+### Build and memory
+
+Same lifecycle fixtures and commands as the release audit. Six interleaved triples, with timing and memory in separate processes. Heap measurements subtract live input. Peak includes any live old index and retention includes the builder. Median GC cycles during each timed stage were zero.
+
+| Dump mode | Time ms | Allocated B | Allocations | Peak MB | Retained MB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cold | 149.08 / 148.88 / 149.14 | 9,146,904 / 6,353,312 / 6,353,312 | 25,742 / 25,740 / 25,740 | 9.147 / 6.353 / 6.353 | 2.725 / 1.859 / 1.859 |
+| Warm rebuild | 146.35 / 101.56 / 101.53 | 3,030,144 / 2,413,272 / 2,413,272 | 25,573 / 25,420 / 25,420 | 12.177 / 8.767 / 8.767 | 2.557 / 1.862 / 1.862 |
+| Clean rebuild | 147.64 / 101.74 / 101.57 | 3,030,528 / 2,413,648 / 2,413,648 | 25,579.5 / 25,426 / 25,426 | 5.755 / 4.272 / 4.272 | 2.557 / 1.862 / 1.862 |
+
+Use TestScaleTenMillionMemory as in the release audit. Three fresh triples per mode (ABC, CAB, BCA), 10M rows and 150,006 IDs. All 234 scalar checks passed. Decimal MB above the fixture. The retained index excludes the builder, which added 3,424 bytes in every run.
+
+| 10M mode | Allocated MB | Allocations | Sampled peak MB | Retained index MB | GC cycles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cold | 923.425 / 754.304 / 754.304 | 2,228,909 / 2,228,908 / 2,228,909 | 521.18 / 399.18 / 410.31 | 274.996 / 214.333 / 214.336 | 8 / 9 / 9 |
+| Clean rebuild | 291.657 / 219.868 / 219.868 | 2,220,034 / 1,165,189 / 1,165,189 | 564.11 / 434.21 / 432.58 | 277.765 / 205.201 / 205.201 | 1 / 0 / 1 |
+
+The cold peak median rose 2.8% from the parent, with overlapping ranges (398.53–402.19 and 398.51–413.47 MB). The tag ranged from 443.03 to 582.32 MB. Sampling HeapAlloc at 5 ms plus endpoints can miss peaks. These three samples support savings against the tag but cannot resolve a small peak difference against the parent. Cold allocation bytes were identical at the median for parent and fix. The only production change runs in request cleanup.
+
+### Private context lifetime
+
+Compile each revision with the same legacy_search_test.go and production_legacy_context_probe_test.go. Run `-test.run=^$ -test.bench='^BenchmarkLegacyProductionDump(FreshLocal100|LocalRetainedProbe)$' -test.benchmem` using the public matrix order. Both diagnostics hold fresh contexts open and close them after timing. At 1,000 iterations the retained probe measured 32,010 / 33,620 / 33,447.5 ns and 3,826.5 / 3,829 / 3,830 B/op. Retention was 3,427 bytes per context on all three builds.
+
+At 10,000 iterations the initial timing and byte differences did not reproduce. The retained probe measured 33,430 / 33,352.5 / 33,213.5 ns with 3,835 B/op, 26 allocations and 3,427 retained bytes throughout. FreshLocal100 measured 32,971.5 / 33,157.5 / 33,027.5 ns with 3,838 / 3,838 / 3,837 B/op and 26 allocations. Separate 30,000-iteration CPU and allocation profiles include dump loading and teardown. They cannot isolate the cause of the short-run variation.
+
+With GOGC=off at 10,000 iterations, the retained probe measured 31,802 / 31,500.5 / 31,596.5 ns, 3,839 B/op, 26 allocations and 3,427 retained bytes. The explicit collections around the heap sample still run.
+
+### Verification
+
+The fix passed go test ./... with the dump on Go 1.24.0 and 1.27.3, go vet ./..., go test -race -timeout=20m ./..., golangci-lint v2.12.2 with Go 1.24.0 export data and a Go 1.24.0 linux/amd64 cross-build. The Go 1.27.3 coverage profile covered all three changed executable lines against d181d102. Tests exercise every cache field, typed nil detection and repeated resets across a sparse 70-node pool. Measurements are local to macOS arm64. No Linux runtime or live traffic was measured.
