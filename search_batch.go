@@ -26,8 +26,8 @@ const (
 	batchTyped batchStrategy = 7
 )
 
-// Width bounds request scratch; the candidate limit is a hard uint64 capacity,
-// not a performance threshold. Each group must independently satisfy it.
+// Width bounds request scratch. A narrow group fits in one word.
+// Larger groups must independently qualify for multiword processing.
 const batchWidth = 128
 const batchCandidateLimit = 64
 
@@ -73,36 +73,36 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 		local.pool.searchFlags = nativeBatchFlag
 	}
 	defer local.close()
-	// Build-proved sources avoid speculative planning for 5–15 conditions.
-	// Other short shapes keep the established kernel; context and destinations
-	// are already valid for the complete request.
-	// Floors 5 and 16 are cost heuristics, not semantic requirements. The short
-	// path needs a Build-proved globally bounded anchor; see audit short controls.
-	if len(conditions) < 16 {
-		if len(conditions) >= 5 && strategy == batchTyped {
-			if root, ok := ix.root.(*allRule[C]); ok && root.shortBatchAnchor != 0 && !local.observed {
-				return ix.searchShortBatch(root, local, conditions, found, work)
-			}
-		}
-
+	// A proved short anchor avoids speculative planning. Compiled ranges and Geo
+	// also justify checking the actual anchor on short unbounded requests.
+	if len(conditions) < 5 || strategy != batchTyped || local.observed {
 		return batchLocalSearch(local, conditions, found, nil, work)
 	}
 	root, supported := ix.root.(*allRule[C])
 	// Incomplete direct matching needs bitmap execution; observed calls must
 	// visit instrumented kernels. Neither guard is a speed-only preference.
-	if strategy == batchLocal || !supported || !root.directIDComplete || local.observed {
+	if !supported || !root.directIDComplete {
 		return batchLocalSearch(local, conditions, found, nil, work)
 	}
 	// Build's mask capability proves bounded native mask operations for every
 	// child. Ordinary ordered/Between ID matchers can be much more expensive
 	// than materializing once and reusing Local caches (notably at 32 IDs).
-	if strategy == batchTyped && !root.narrowMaskPrepared {
+	if !root.narrowMaskPrepared {
 		return batchLocalSearch(local, conditions, found, nil, work)
+	}
+	short := len(conditions) < 16
+	if short {
+		if root.shortBatchAnchor != 0 {
+			return ix.searchShortBatch(root, local, conditions, found, work)
+		}
+		if root.orderedCandidates == 0 && root.geoLimit == 0 {
+			return batchLocalSearch(local, conditions, found, nil, work)
+		}
 	}
 	matched := false
 	for start := 0; start < len(conditions); start += batchWidth {
 		end := min(start+batchWidth, len(conditions))
-		matched = ix.searchBatchChunk(root, local, conditions[start:end], found[start:end], strategy, work) || matched
+		matched = ix.searchBatchChunk(root, local, conditions[start:end], found[start:end], short, work) || matched
 	}
 	return matched
 }
@@ -130,12 +130,13 @@ func batchLocalSearch[C any, ID comparable](
 }
 
 func (ix *Index[C, ID]) searchBatchChunk(
-	root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, strategy batchStrategy, work *batchWork,
+	root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, short bool, work *batchWork,
 ) bool {
 	anchor, source, card := batchAnchor(root, values[0], work)
 	// This first-offer check saves setup; it cannot bound other postings.
 	// Wildcards/Lossy anchors cannot supply the exact missing-key proof.
-	if anchor < 0 || card > batchCandidateLimit {
+	if anchor < 0 || card > batchCandidateLimit && !root.useWidePosting(card) ||
+		short && card <= batchCandidateLimit {
 		return batchLocalSearch(local, values, found, nil, work)
 	}
 	scratch := batchScratchPool.Get().(*batchScratch)
@@ -171,7 +172,7 @@ func (ix *Index[C, ID]) searchBatchChunk(
 			end := scratch.rows[from] >> batchGroupRowBits
 			scratch.rows[from] &= batchGroupRowMask
 			matched = ix.searchBatchGroup(root, local, values, found,
-				scratch.rows[from:end], posting, anchor, strategy, scratch, work) || matched
+				scratch.rows[from:end], posting, anchor, batchTyped, scratch, work) || matched
 			from = end
 		}
 		return matched
@@ -179,7 +180,7 @@ func (ix *Index[C, ID]) searchBatchChunk(
 	// The helper has completed the first group and rewritten every later mark.
 	// Consume it once, then retain the original bool-marked loop for other groups.
 	matched := ix.searchBatchGroup(root, local, values, found,
-		scratch.rows[:-groups], firstPosting, anchor, strategy, scratch, work)
+		scratch.rows[:-groups], firstPosting, anchor, batchTyped, scratch, work)
 	used, rows := scratch.used[:], scratch.rows[:]
 	for first := range values {
 		if used[first] || postings[first] == nil {
@@ -193,7 +194,7 @@ func (ix *Index[C, ID]) searchBatchChunk(
 			}
 		}
 		matched = ix.searchBatchGroup(
-			root, local, values, found, rows[:n], postings[first], anchor, strategy, scratch, work,
+			root, local, values, found, rows[:n], postings[first], anchor, batchTyped, scratch, work,
 		) || matched
 	}
 	return matched
@@ -254,6 +255,9 @@ func (ix *Index[C, ID]) searchBatchGroup(
 	card := posting.cardinality()
 	// Required even after the chunk check: a later query can have 65+ IDs.
 	if card > batchCandidateLimit {
+		if strategy == batchTyped && root.useWidePosting(card) {
+			return ix.searchMultiwordGroup(root, local, values, found, rows, posting, anchor, work)
+		}
 		return batchLocalSearch(local, values, found, rows, work)
 	}
 	// For a short group, a global empty proof can cost less than decoding a

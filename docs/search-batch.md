@@ -31,19 +31,19 @@ own optional getter values and comparator semantics define its query keys.
 
 1. Validate outer lengths. The call owns a stack-allocated private context using
    the established pool acquisition, observation and release protocol.
-   Calls with fewer than five conditions use it directly. Build-proved bounded sources also enable native masks for 5–15 conditions; other short shapes keep the kernel. The owned context and destination pointers
+   Calls with fewer than five conditions use it directly. For 5–15 conditions a proved short anchor takes priority. Compiled ranges and geography may also use a measured multiword posting. The owned context and destination pointers
    are valid, so this path invokes the same internal search core without
    repeating per-condition open-context and nil-pointer checks.
 2. Require Build's existing native-mask capability for the All root. This
-   currently covers groups of two to eight equality/compiled-Between operands;
+   covers two to eight equality, compiled Between and geographic operands;
    other shapes retain Local execution before batch analysis. Choose a selective
    exact equality operand without wildcard rows. A missing key is a complete empty-result proof. A leading
-   posting wider than 64 candidates takes the existing Local execution path.
+   posting outside the admitted range keeps Local execution.
 3. Resolve anchor postings over at most 128 offers at a time. Repeated exact
    values reuse one lookup. Group actual offers by immutable posting identity;
    missing postings drop only their associated offers. Each subgroup preserves
-   its original destination index. Wide later subgroups use the same Local.
-4. Before decoding more than 16 candidates for a subgroup of at most four
+   its original destination index. Check every later subgroup against its own capacity.
+4. For single-word groups, before decoding more than 16 candidates for a subgroup of at most four
    offers, test whether every offer has an exact global empty proof. This
    avoids wide mask preparation for very short out-of-range calls. Otherwise
    maintain a uint64 candidate mask for each offer. Process equality operands
@@ -58,11 +58,42 @@ own optional getter values and comparator semantics define its query keys.
    experiment controls can still exercise direct matchers independently.
    Apply exclusions per surviving ID and append each offer's ordered results.
 
-The 64-candidate bound is the native mask capacity. The 128-offer chunk bounds
+The 64-candidate bound is the capacity of one mask word. The 128-offer chunk bounds
 analysis storage and contains the supplied 100-offer request; larger calls are
 processed in chunks without changing result association. These are capacity
 limits, not inferred customer semantics. Chunking does not release the owned
 Local, so a call still has at most one Local context.
+
+## Multiword groups
+
+For an exact anchor of 65–2,048 IDs, require a compiled Between or
+WithinRadiusBy operand. Equality-only intersections keep the bitmap path.
+A short request without a proven short anchor must also pass the multiword
+test on its first posting. An oversized leading posting takes the whole
+chunk to Local. A later oversized posting sends only its group to Local.
+
+The 2,048 limit bounds per-group ID storage to 32 words per mask and 8 KiB for
+decoded IDs. This is the upper end of the measured range.
+
+* **Direct** streams an isolated two-child compiled Between group from its bitmap.
+* **Chunked Typed** runs a block of at most 64 IDs through all remaining
+  predicates. Empty blocks skip the rest of the chain.
+* **Wide Typed** runs one predicate across all live words, stopping on
+  extinction. Use it with at least two rows and two residual predicates.
+  Reuse the leading mask if its prepared key repeats, including when a
+  point changes. A single residual predicate has no reusable prefix apart
+  from the complete result, which both kernels already reuse.
+
+The existing pool owns posting groups. Stack scratch belongs to one group,
+independent of row count. No pointers to a query or index survive the call.
+Decode each needed posting once in increasing internal ID order. Keep the last
+partial word masked. Resolve each remaining posting, compiled boundary
+pair and unit vector once per row. Equality comes first. Missing values
+retain the individual wildcard semantics of each operand. A disjoint
+bitmap pair above the direct geographic threshold can skip all words if
+the secondary equality has no wildcards. Equal prepared keys within a group
+allow copying just the appended suffix to an independent destination.
+Exclusions disable this route at Build. No public selector is added.
 
 ## Alternatives and diagnosis
 
@@ -289,3 +320,177 @@ from cost heuristics and test-only strategies, with inline source rationale,
 unique-key reuse, small-native, empty-exclusion and conservative eligibility
 counterexamples without changing production dispatch or overriding this study's
 ordinary-Between regression evidence.
+## Multiword measurements
+
+Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, GOMAXPROCS=1, GOGC=100.
+Baseline ccae5495. Use SHA-256 of
+`git diff ccae5495 -- '*.go' ':!*test.go'` for production source identity.
+The initial sweep used unchanged public dispatch with forced kernels
+(batch_wide.go SHA-256
+`566507328261c3f71626445c281caf29feb9fffb8c99ad9ee1639213047fa4a4`).
+The adaptive holdout used production diff
+`5d21fd00a537c4f243928f2ad131c28c30052c376177654cc1e0cf52a8c1ca2e`.
+The final pass also preserves narrow trailing chunks of long requests and
+streams a singleton compiled interval directly from its bitmap. Measured
+production diff SHA-256
+`82435e2c743dff56c86baf51bdcdc21a6e4d11bfc4ead92b64fc3be89d0cc01a`.
+The final lint cleanup flattened the singleton guard and applied De Morgan’s
+law to two conditions. Its production diff SHA-256 is
+`7da7af42845e14bce53ad6254ea40525f4c65b1da6b7b2255b7926e397c52c66`.
+
+Run `go test -run '^$' -bench '^BenchmarkWideMatrix$' -benchtime=1x -v .`
+with the environment above, first with seed 11, then with
+`RULEIX_WIDE_HOLDOUT=1` for seed 7919. Each sweep has 28,740 cells.
+Use `RULEIX_WIDE_SHAPE=B` to repeat just the interval cases. Each CELL line
+lists shape, K, width, group size, survival, pattern, five times in ns/call
+and five first-round process byte deltas per call. Columns are Direct,
+Current, Chunked, Wide and Adaptive. Verify ordered results and counts
+before timing. Use the median of three rotated rounds with reused outputs.
+Short samples are for screening. GC can evict pooled contexts between
+modes. Use focused benchmem and warmed allocation tests for allocation claims.
+
+The anchor is Include. E adds Include, B adds a compiled Between, G adds
+WithinRadiusBy. EG and BG combine them in that order. Shuffle internal IDs.
+Reserve two padding groups to keep E broader than the anchor. Cap group
+count at min(128, floor(16384/K) − 2) for the compact interval dictionary.
+Skip cells requiring more distinct groups. Use each feasible combination of
+K = 1/8/16/32/63/64/65/96/128/192/256/384/512/1024/2048,
+width = 1/5/15/16/50/100/128, group = 1/2/4/8/16/32/64/100 and
+0/10/50/100% survivors rounded to whole IDs. Patterns 0/1/2 are varying,
+repeated and mixed inputs. Different raw bounds can resolve to the same
+boundary key. The initial E control has a fixed tag. Holdout E rotates
+membership by tag. EG varies points with a stable equality prefix.
+
+Direct scans the known gate row by row with prepared predicates, valid
+points and no wildcards. Current uses public Search in the initial run.
+For the holdout it uses the unchanged narrow route or the prior Local
+fallback with the initial anchor lookup at width ≥16. Each cell has
+uniform K. Forced kernels include grouping even below normal admission.
+The initial sweep used a linear grouping loop, then the holdout matched
+the production grouping helper. Compare modes **within** a sweep.
+
+### Selection and profiles
+
+At K > 64 and W ≥ 5 the initial 3,120 cells per shape gave median
+Chunked/Current and Wide/Current time ratios of 1.79/1.75 for E, 0.14/0.14
+for B, 0.49/0.49 for G, 0.59/0.25 for EG and 0.01/0.01 for BG.
+The large BG ratio reflects expensive bitmap materialization on this dense
+synthetic dataset. It is not a forecast for sparse real-world circles.
+For K ≤ 512 in this range, holdout EG had Wide/Chunked 0.99 for singletons
+and 0.59 for larger groups. BG gave 0.99 and 0.73. G and B were within
+2% with just one residual predicate. Reuse requires a second row and a
+suffix. Extra per-word population thresholds were unnecessary.
+
+For focused profiles run the indicated subbenchmarks separately with
+`-run '^$' -benchmem -cpuprofile cpu.out -memprofile mem.out` in task
+scratch. Inspect CPU and alloc_space with `go tool pprof -top`.
+All timings below include the search context and output reset.
+
+* **Keep bitmap intersection for E.** BenchmarkWideFocus/E/K65/G1,
+  W=100, 10% survival, 1s per mode. Current took 176.56 µs (52,890 B,
+  712 allocations, including result storage and Roaring clones). Forced
+  Wide took 289.25 µs (0 allocations), with 64% flat CPU in Roaring binary
+  search. Reusing the previous appended suffix and improving grouping
+  gave 172.70/280.50 µs and left 61% in binary search. A sorted merge
+  trial decoded the secondary posting into a second 2,048-ID buffer
+  when it fit, then advanced both cursors. This replaced binary search
+  with repeated secondary decoding, taking 368.82 µs versus 168.71 µs
+  for Current. The merge accounted for 79% cumulative CPU, including
+  31% flat in the ID copy callback. The trial added no hot allocation
+  but loses on a broad secondary posting per singleton. Trial batch_wide.go
+  SHA-256 `4dbb8d56f4655fd6e7c1827c146cc9355a936bc83ba48af5c6ff74fbffd443aa`.
+* **Stream isolated intervals.** BenchmarkWideSingleton/K96, W=16, all
+  distinct gates, repeated bounds, zero matches. Two interleaved pairs
+  at 120ms gave 10.63 µs for Current, 11.49 µs for Chunked and 8.27 µs
+  after streaming. Current allocated 5,128 B and 41 objects, both new
+  paths zero. Separate 700ms profiles showed 13% in ID copying and 27%
+  in the mask filter before streaming. Both disappeared from the new
+  profile. The retained operation was the dictionary check (41%).
+* **Skip disjoint postings before decoding.** Holdout EG at K=2,048,
+  W=5, G=1 and zero survival initially took 96.92 µs for varying points
+  versus 86.46 µs in Current. Deferring ID expansion until after the
+  bitmap intersection proof gave 80.08 versus 83.50 µs on repeat.
+  The intermediate streaming and deferred-decode diff SHA-256 was
+  `2aea01dbc06f338560b1cf3f1c4754d8b2cc7982f49bc7cd1efe46169c36b917`.
+* **Dense interval words.** At 50% survival in BenchmarkWideControls/B/K512/W100,
+  G=4, repeated raw bounds, Current took 140.81 µs, versus 167.98 µs
+  for per-bit checks and 67.59 µs for dense prefix checks. These are
+  two interleaved pairs at 300ms. Current allocated 94,900 B and 193
+  objects versus 0 B and 0 objects for the final path. At 800ms, CPU
+  profiles showed matchesBounds plus filterBounds at 63% flat before
+  and filterBounds at 27% after. For a contiguous low mask without
+  wildcards, test three unsigned differences per packed pair. Ordinals
+  and limits fit in nine bits, so underflow sets bit 31. Sparse words
+  and wildcards retain individual checks. Tests exhaust every query
+  boundary combination against representative endpoint pairs.
+
+### Holdout and public controls
+
+Median of per-cell ratios to Current, 3,120 cells per row with K > 64
+and W ≥ 5. The table uses the independent sweep with the focused B and
+EG repeats after their respective fixes. BG predates the dense interval
+change, so that row measures the earlier sparse-bit loop. Current is always 1.00.
+Ratios below one mean faster execution.
+
+| After Include | Direct | Chunked | Wide | Adaptive |
+| --- | ---: | ---: | ---: | ---: |
+| Include | 4.30 | 2.39 | 2.33 | 1.01 |
+| Between | 0.33 | 0.086 | 0.085 | 0.088 |
+| Geo | 0.65 | 0.48 | 0.48 | 0.48 |
+| Include + Geo | 0.72 | 0.57 | 0.23 | 0.23 |
+| Between + Geo | 0.019 | 0.011 | 0.009 | 0.009 |
+
+The E row reuses the same Local algorithm as Current. The test control
+bypasses some public dispatch. For each of the other four shapes the
+warmed public path had zero allocations in TestWidePublicAllocations
+at K=65/256/512/1024/2048, W=100, G=32. The matrix recorded 0 B/call
+for Adaptive throughout those four rows. Both mask kernels use existing
+pooled grouping storage plus stack arrays. They add no per-index cache.
+
+Cross-check separate binaries built from ccae5495 and final, ABBA twice,
+median ns/call. Run BenchmarkCost in docs/experiments/geo/cost_test.go with
+`-bench '^BenchmarkCost$/^(GateGeo|GateEqGeo|GateEqGTEGeo|GateEq)$/^K(1|8|16|32|64|65|256)$/^W(1|100)$' -benchtime=100ms -benchmem -run '^$'`.
+The following W=100 rows had 0 B/op and 0 allocs/op on both versions.
+
+| Shape | K | Current | Adaptive |
+| --- | ---: | ---: | ---: |
+| GateGeo | 65 | 151,306 | 101,205 |
+| GateGeo | 256 | 462,170 | 239,889 |
+| GateEqGeo | 65 | 384,459 | 289,198 |
+| GateEqGeo | 256 | 985,274 | 551,409 |
+
+GateEqGTEGeo/K65/W100 includes CompareBy and stays on Local, 13.19 →
+13.32 ms with 3,255 allocations on both. With RULEIX_PRODUCTION_DUMP
+pointing to the private 96,630-row fixture, use
+`-bench '^BenchmarkProductionBatch$/^Fresh$/^(mixed|tiny|broad|zero)$/^100$' -benchtime=10000x -benchmem -run '^$'`.
+Mixed measured 13,740 → 13,641 ns, tiny 9,074 → 8,994 ns, broad
+17,087 → 17,165 ns and zero 1,393 → 1,376 ns. All reported 0 allocs/op
+and 0–1 B/op. These small differences do not establish an overall gain.
+For the first ABBA also run BenchmarkProductionDump(Build|Retained)Probe
+at 12x. Build measured 120.40 → 114.81 ms, 2,744,254 → 2,742,412 B/op
+and 25,447 allocations on both. Retained bytes/index were 1,858,749 →
+1,857,838. Build and index layout did not change.
+
+Two 300ms interleaved pairs of BenchmarkWideControls also checked G/K192
+at W=5 and W=15. The final adaptive medians were 12.64 and about 20 µs,
+versus 23.82 and 61.54 µs for Current. For disjoint EG/K2048/W5 the
+same control was noisy (53.74 → 59.21 µs despite the earlier improvement).
+Three further interleaved 400ms runs gave 56.36 → 55.19 µs, 20,946 →
+0 B/op and 14 → 0 allocs/op. At 1s the Roaring intersection proof
+accounted for 95% cumulative CPU. Swapping the two immutable operands
+took 53.85 µs versus 54.08 µs for its control, with 92% still in the same
+proof. The short disjoint case has no established latency advantage.
+
+For the 14 public controls with an initial slowdown above 5%, repeat each
+affected shape and width at 300ms, ABBA twice. The largest remaining
+differences were GateGeo/K64/W100 and GateEqGeo/K16/W100. Four more
+interleaved pairs at 2,500x gave 162.10 → 170.78 and 119.67 → 121.83 µs.
+For GateGeo/K64/W100 alone, six final interleaved pairs at 10,000x
+(ABBA BAAB ABBA) gave 148.65 → 152.89 µs, 0 B/op and 0 allocs/op.
+Each binary won three pairs. Times spanned 95.64–161.95 and
+102.26–165.32 µs. Separate 20,000x profiles measured 99.26 → 128.23 µs
+with 92% of CPU in searchBatchGroup on both sides. The largest change
+was in unchanged geoTree.matches. Neither profile reached multiword
+processing. The runs do not establish parity or a consistent slowdown
+at 64. Recheck that boundary on a dedicated host before treating small
+differences as reliable.

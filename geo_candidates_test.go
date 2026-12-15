@@ -13,7 +13,7 @@ func geoGroup() Rule[geoRow] {
 }
 
 func TestGeoCandidateRoutes(t *testing.T) {
-	for _, n := range []int{1, 2, 8, 16, 32, 64, 65, 256, 513} {
+	for _, n := range []int{1, 2, 8, 16, 32, 64, 65, 256, 513, 2048, 2049} {
 		rows, ids := geoFixture(n)
 		for i := range rows {
 			rows[i].group = 1
@@ -58,7 +58,7 @@ func TestGeoCandidateRoutes(t *testing.T) {
 			var work batchWork
 			require.True(t, ix.searchBatch(queries, dst, batchTyped, &work))
 			require.Equal(t, want, dst, "n=%d w=%d", n, w)
-			require.Equal(t, w >= 5 && n <= 64, work.groups > 0, "n=%d w=%d", n, w)
+			require.Equal(t, w >= 5 && n <= wideLimit, work.groups > 0, "n=%d w=%d", n, w)
 		}
 	}
 }

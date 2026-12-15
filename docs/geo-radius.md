@@ -244,7 +244,7 @@ PCG stream, 10,000 varying queries and preallocated W=100 outputs from
 [BenchmarkCost](experiments/geo/cost_test.go). Rotate the three matrix
 modes on one warmed index for 21 rounds of max(100, floor(3000/K)) calls
 per mode. The table shows median µs/request. All measured zero allocations.
-For K above 64 the Typed mask is unavailable, so only the common fallback
+At this checkpoint K above 64 exceeded one mask, so only the common fallback
 is meaningful. Differences between those control timings reflect noise.
 
 | K | Direct | Typed | Adaptive |
@@ -275,3 +275,5 @@ iteration counts rechecked GateGeo at K=64/65. W=1 (120,000x) measured
 101.79 → 92.94 and 114.24 → 112.44 µs, all with zero allocations.
 GateEqGTEGeo/K65/W100 (30x) measured 12.56 → 12.51 ms, 3,232 allocs/op
 on both. No reproducible regression was established across these controls.
+
+The later [multiword planner](search-batch.md#multiword-groups) extends eligible All batches through 2,048 candidates.

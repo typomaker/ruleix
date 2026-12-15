@@ -28,7 +28,7 @@ Ruleix решает обратную задачу поиска: по одном�
 Несколько входных записей с одним внешним ID дополняют одно логическое правило.
 
 [WithinRadiusBy](geo-radius.md) uses a packed 3D BVH, direct ID checks and
-[adaptive batch groups](geo-radius.md#adaptive-geographic-groups).
+[adaptive batch groups](geo-radius.md#adaptive-geographic-groups) and [multiword All groups](search-batch.md#multiword-groups).
 
 ## Общая схема
 ```text
