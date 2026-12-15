@@ -197,7 +197,9 @@ func (p *bitmapPool) resetLocal() {
 	p.allPlans = nil
 	p.cacheEpoch++
 	for i := range p.local {
-		p.local[i].reset(p)
+		if node := &p.local[i]; !node.empty() {
+			node.reset(p)
+		}
 	}
 }
 
