@@ -2,6 +2,91 @@
 
 This registry compares release and experimental checkpoints. Git preserves raw output and one-off harnesses at the named revisions. Until an aggregate release benchmark exists, the changelog must avoid overall speed claims. Once defined, record it here for each release and link from the changelog. The [2026-12-04 compact ordered-posting comparison](ordered-small-postings.md) records exact release-based checkpoints, paired CPU/allocation/live-heap profiles and 5M-row controls; a 14% small-control memory saving was rejected after EQ search regressed from 198.9 to 349.0 ns with added allocations despite mitigation. The [direct native consumer comparison](native-ordered-search.md) separately measures packed singleton/list execution, mixed native/bitmap consumers and five-million-entry controls: packing reduced synthetic distinct-EQ retained heap from 980.51 to 335.51 MB, with 11.7% more cumulative Build allocation; final cache/All corrections and production negative controls remain separately identified.
 
+## Release audit against v0.10.14 (2026-12-15)
+
+Compare remote tag v0.10.14 (e0b52de7) with local main ab4a8875 before release. Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, GOMAXPROCS=1, GOGC=100, GOMEMLIMIT=off, shared exclusive benchmark lock. Use the private 96,630-row, 1,447-ID dump identified below. All arrows go from tag to main. Use median process results from six alternating pairs (ABBA three times) unless noted. Workload frequencies are synthetic.
+
+**Release decision. Hold ab4a8875.** The default Go 1.27.3 arm64 binary reproducibly regressed on short misses. Larger mixed batches and memory improved. Retest the short paths on the target deployment toolchain after addressing the reset cost. No production code was changed during this audit.
+
+Both revisions passed go test ./..., go test -race ./... and go vet ./... with the dump. Main also passed Go 1.24.0 tests, Linux/amd64 cross-compilation and the CI-pinned golangci-lint v2.12.2 with Go 1.24.0 export data. No Linux runtime or live traffic test was performed.
+
+### Public Search
+
+Compile each revision's production Go files and module manifests with the same [public fixtures](experiments/public-production/run.py) from ab4a8875 and the four Go probes in `docs/experiments/release-fixed-20261208` at v0.10.14. Run `-test.run=^TestProduction` and repeat after another Build on the same builder. Scan comparisons passed including range misses. Byte-identical workload and ordered-result digests covered 4,509 requests (186,737 conditions) plus 3,051 boundary requests (116,464 conditions) on each pass.
+
+Run `-test.run=^$ -test.bench='^Benchmark(ProductionBatch|AuditProductionBoundary|RedundantProductionMiss|AfterBuild)$' -test.benchtime=10000x -test.benchmem`. AfterBuild calls benchmarkPublicProductionCase on the second index with the first live, using repeated mixed, identical, zero and intersectzero banks at 1/15/100 conditions. Across 136 cases no median B/op or allocs/op increased. Times below are ns per request. Means include destination reset and clock overhead. Percentiles use individual timed Search calls.
+
+| 100 conditions | Mean | p99 | p99.9 |
+| --- | ---: | ---: | ---: |
+| Fresh mixed | 13,498.5 → 13,281.5 | 22,791.5 → 22,479.5 | 25,021 → 25,249.5 |
+| Fresh broad | 16,607 → 16,431.5 | 23,000 → 22,667 | 54,229 → 50,562.5 |
+| Fresh absent customer | 1,366.5 → 1,361 | 1,437.5 → 1,375 | 1,979 → 1,791.5 |
+| Fresh empty intersection | 2,834 → 2,763 | 3,041.5 → 2,958 | 3,833 → 3,791.5 |
+| Repeated identical | 13,065.5 → 12,955 | 14,438 → 14,395.5 | 19,895.5 → 18,791.5 |
+| Repeated mixed after rebuild | 11,116.5 → 10,929 | 19,687.5 → 19,271 | 20,833 → 19,812.5 |
+
+### Short miss regression
+
+Recheck all 19 cases where mean, p99 or p99.9 increased by more than 2% at 10,000 calls. Six independent 60,000-call pairs reproduced six mean increases above 2%. For an absent customer at width 16, mean rose from 408.7 to 430.2 ns, p99 from 417 to 458.5 and p99.9 from 500 to 542. All six means were higher. At 100,000 calls this mean gap narrowed to 405.25 → 413.30 ns. Tail samples are quantized in roughly 42 ns increments. The 42 → 83 ns empty-batch p99.9 occurred in only three of six paired increases. Avoid treating those percentages as reliable tail estimates.
+
+For an independent control, build the original dump once, warm the entire repeated request bank, preallocate 16 output IDs per condition and force GC. Time only a loop resetting destination lengths and calling public Search with bank[i % len(bank)][:width]. No per-request clock. Six alternating 200,000-call pairs measured absent customer/store/slot at width one at 138.9 → 149.2, 231.4 → 243.45 and 270.65 → 280.25 ns. All 18 paired differences were positive. These misses returned no IDs and incurred no per-request allocations.
+
+Six alternating forward/reverse passes across historical commits, absent customer. Timed harness at 100,000 calls, uninterrupted control at 400,000. Median ns per call.
+
+| Width and method | v0.10.14 | 49377d83 | 20d3f42e | 5002d9ed | 736f5693 | ab4a8875 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 timed | 193.10 | 205.85 | 196.45 | 193.10 | 195.85 | 203.95 |
+| 1 uninterrupted | 135.55 | 145.20 | 135.10 | 135.55 | 134.65 | 146.60 |
+| 5 uninterrupted | 171.85 | 180.10 | 170.65 | 167.45 | 168.75 | 181.50 |
+| 16 uninterrupted | 350.55 | 358.15 | 347.45 | 349.15 | 346.60 | 359.60 |
+
+A separate six-pass 500,000-call width-one series from 736f5693 through 95d0d6c9, 7abf4962, 0defbea3, 341a6381, cb7d27ea, 18e8dcd0, 88a70bfc and ab4a8875 measured 135.25, 141.25, 147.85, 134.95, 135.70, 137.75, 137.10, 145.60 and 147.70 ns. The latest sustained step is between 18e8dcd0 and 88a70bfc. Similar shifts in both directions prevent attribution to a single algorithm.
+
+CPU profiles at 3s for the uninterrupted width-one and width-16 paths, phase=search, and alloc_space profiles included the tag, intermediate revisions and main. On width one, resetLocal accounted for 1.39 of 4.84 sampled seconds on the tag versus 1.64 of 4.85 on main. Width 16 showed 0.70 of 5.07 versus 0.84 of 5.02. Allocation profiles include setup. An absent anchor returns before reading a short list. Cache cleanup source is unchanged. Sample counts alone cannot isolate the cause.
+
+### Toolchain and layout controls
+
+Compile the uninterrupted control with -trimpath. Six 500,000-call pairs per toolchain covered absent customer, store and slot type at 1/5/16 conditions. On Go 1.24.0 all nine median changes were within 1.5%. On Go 1.27.3 one-condition misses were 137.25 → 148.25 ns (+8.01%), 230.8 → 241.9 (+4.81%) and 269.3 → 278.65 (+3.47%). Each of the 18 paired one-condition changes on Go 1.27.3 was positive.
+
+On Go 1.27.3 compare default linking, -ldflags=-funcalign=64 and -ldflags=-randlayout=N for N=1…8. Use six 500,000-call pairs per layout with a test-only reset benchmark linked alongside the public loop. For absent customer/1, default linking gave 137.0 → 145.05 ns. Across all 20 binaries the localNodeCache.reset entry address modulo 64 from go tool nm separated faster (16 or 48, 135.55–137.50 ns) from slower (0 or 32, 145.05–150.10 ns) samples. Seed 4 reversed the order at 150.10 → 136.15 ns. Linker settings move multiple functions. This association cannot establish a specific hardware cause or guarantee a workaround.
+
+A separate test-only control used the actual 25-node dump context. Six interleaved pairs of 500,000 iterations each measured public Search, opening and closing a single-condition context, repeated resetLocal on its pool, and repeated private lookup of the same missing customer within one open context. The control changed the linked test binary. Times below are median ns/op. These isolated loops are diagnostic and cannot be added to predict public latency.
+
+| Link mode | Public miss | Open and close | Reset only | Reused lookup |
+| --- | ---: | ---: | ---: | ---: |
+| Default | 138.70 → 146.70 | 64.50 → 76.21 | 52.19 → 64.23 | 42.86 → 42.73 |
+| Function alignment 64 | 146.75 → 145.70 | 76.72 → 76.22 | 64.31 → 64.31 | 42.62 → 41.81 |
+| Random layout 3 | 135.25 → 135.95 | 64.55 → 64.76 | 52.14 → 52.24 | 42.82 → 42.56 |
+| Random layout 4 | 146.00 → 149.00 | 77.73 → 76.69 | 64.12 → 65.03 | 42.34 → 42.11 |
+
+All six default pairs showed slower cleanup. The mean paired reset difference was +11.94 ns (approximate 95% t interval +11.45 to +12.43). This localizes a layout-sensitive cost in request cleanup. The isolated lookup had no consistent slowdown. Test a cleanup change across layouts and rerun the public matrix before release.
+
+### Build and rebuild
+
+Use TestLifecycleLatencySnapshot and TestLifecycleMemorySnapshot in separate processes with RULEIX_LATENCY_SCENARIO or RULEIX_MEMORY_SCENARIO set to cold, warm-rebuild or clean-rebuild. Warm retains the first index, clean also forces two GCs before the target. Times exclude sampling. Peak HeapAlloc includes the old index, sampled at 1 ms plus endpoints. Retention includes the builder and one index after two GCs. Both subtract live input. Decimal MB, zero median GC cycles during each timed stage.
+
+| Dump mode | Time ms | Allocated MB | Allocations | Peak MB | Retained MB |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cold | 149.63 → 150.50 | 9.147 → 6.353 | 25,742 → 25,740.5 | 9.147 → 6.353 | 2.725 → 1.859 |
+| Warm rebuild | 147.09 → 101.88 | 3.030 → 2.413 | 25,573 → 25,420 | 12.177 → 8.767 | 2.557 → 1.862 |
+| Clean rebuild | 150.69 → 102.47 | 3.031 → 2.414 | 25,579 → 25,426 | 5.755 → 4.272 | 2.557 → 1.862 |
+
+Use the [scale generator](experiments/ten-million-memory/README.md) with five copies (483,150 rows). Copy the seeded builder for each scenario, keep the old index live, force two GCs before timing, sample TotalAlloc around Build and check the new index with the scalar oracle. Growth uses previous builds of four and five copies. Shift rotates customer UUIDs forward 317 rows modulo the dump. These are synthetic changes.
+
+| Rebuild | Time ms | Allocated MB | Allocations |
+| --- | ---: | ---: | ---: |
+| Stable | 678.43 → 532.59 | 16.383 → 12.857 | 111,454 → 67,105 |
+| Grow to six copies | 793.97 → 639.38 | 25.301 → 14.036 | 132,750 → 76,902 |
+| Shrink to four | 573.41 → 430.12 | 15.825 → 12.512 | 90,166 → 56,860 |
+| Shift | 705.76 → 528.47 | 16.360 → 13.532 | 111,244 → 100,939 |
+
+Run TestScaleTenMillionMemory in three fresh pairs per mode (AB, BA, AB) with RULEIX_SCALE_MODE=cold or clean-rebuild, one pass over 10M rows and 150,006 IDs. Sample HeapAlloc every 5 ms plus endpoints. Peak above fixture can miss spikes and includes the live old index on rebuild. Retention excludes the builder after GC. The builder increment was 3,424 bytes throughout. All 156 scalar checks passed. These are heap diagnostics, not latency or RSS measurements.
+
+| 10M mode | Allocated MB | Allocations | Sampled peak MB | Retained index MB | Median GC cycles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cold | 923.43 → 754.30 | 2,228,909 → 2,228,908 | 582.49 → 395.27 | 275.00 → 214.34 | 9 → 9 |
+| Clean rebuild | 291.66 → 219.87 | 2,220,034 → 1,165,189 | 565.97 → 433.78 | 277.77 → 205.20 | 1 → 1 |
+
 ## Rebuild allocation checkpoints (2026-12-15)
 
 Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, GOMAXPROCS=1, GOGC=100, GOMEMLIMIT=off, exclusive sequential runs. Use the private dump identified below. Compare 736f5693 with e69db7da. [Five intermediate measurements and decisions](optimization-decisions.md#rebuild-allocation-optimization-accepted) use the same host and scale model.
@@ -67,12 +152,7 @@ workload. Verified with `go test ./...` and `git diff --check`.
 
 ### Comparator-ordered `Between` cache overflow
 
-The baseline was `9884d08` and the candidate was its working tree with
-comparator-ordered `Between` overflow. Runs used Apple M1 Max, macOS 26.6.2,
-Go 1.27.3, and `GOMAXPROCS=1`. Both binaries use the same snapshot and harness
-described above. For quantiles, record elapsed time around each complete
-request into a preallocated slice and compute nearest-rank percentiles after
-the benchmark timer stops.
+The baseline was `9884d08` and the candidate was its working tree with comparator-ordered `Between` overflow. Runs used Apple M1 Max, macOS 26.6.2, Go 1.27.3, and `GOMAXPROCS=1`. Both binaries use the same snapshot and harness described above. For quantiles, record elapsed time around each complete request into a preallocated slice and compute nearest-rank percentiles after the benchmark timer stops.
 
 Three interleaved runs of 50,000 requests each gave these per-request medians:
 
@@ -84,116 +164,35 @@ Three interleaved runs of 50,000 requests each gave these per-request medians:
 | Bytes allocated | 2,391 | 2,391 |
 | Allocations | 63 | 63 |
 
-p99.9 varied from 256.50 to 273.83 µs across the baseline runs and from
-258.08 to 343.29 µs across the candidate runs. The complete request shows
-no consistent tail-latency improvement. The 70,000-request CPU and
-allocation profiles also showed that bitmap planning and candidate
-validation remain substantial parts of request processing.
+p99.9 varied from 256.50 to 273.83 µs across the baseline runs and from 258.08 to 343.29 µs across the candidate runs. The complete request shows no consistent tail-latency improvement. The 70,000-request CPU and allocation profiles also showed that bitmap planning and candidate validation remain substantial parts of request processing.
 
-In a separate alternating 30,000-request comparison with `v0.8.2`
-(`7f32ddc`), median p99.9 was 187.56 µs on the tag and 246.79 µs on ordered
-overflow. The same harness was built against the tag's dependencies and
-Go 1.23 module language version, with a Go 1.24 build constraint on the
-benchmark file for `testing.B.Loop`.
+In a separate alternating 30,000-request comparison with `v0.8.2` (`7f32ddc`), median p99.9 was 187.56 µs on the tag and 246.79 µs on ordered overflow. The same harness was built against the tag's dependencies and Go 1.23 module language version, with a Go 1.24 build constraint on the benchmark file for `testing.B.Loop`.
 
-In `BenchmarkLocalBetweenReuse`, interleaved 250 ms Repeat, Alternate,
-Cycle3, and Cycle4 Local controls stayed within 1 ns/op of their baseline
-medians (60.7, 68.5, 71.6, and 74.0 ns/op), with 16 B/op and one allocation
-each. A separate `WorkingSet1024/Local` profile run with
-`-benchtime=3000000x -cpuprofile -memprofile` moved from 1,274 to 127 ns/op
-with 18 B/op and one allocation in both samples. Cumulative CPU samples
-inside cache lookup fell from 3.08 s in the linear scan to 0.10 s in the
-binary search. The fixed iteration count avoids different warmup
-amortization in the allocation metrics.
+In `BenchmarkLocalBetweenReuse`, interleaved 250 ms Repeat, Alternate, Cycle3, and Cycle4 Local controls stayed within 1 ns/op of their baseline medians (60.7, 68.5, 71.6, and 74.0 ns/op), with 16 B/op and one allocation each. A separate `WorkingSet1024/Local` profile run with `-benchtime=3000000x -cpuprofile -memprofile` moved from 1,274 to 127 ns/op with 18 B/op and one allocation in both samples. Cumulative CPU samples inside cache lookup fell from 3.08 s in the linear scan to 0.10 s in the binary search. The fixed iteration count avoids different warmup amortization in the allocation metrics.
 
-The retained-Local gate used `BenchmarkProductionShapeLocalRetainedMemory`
-with `-benchtime=100x` and two runs per binary in alternating order. Cold,
-warm, adaptive, and adversarial shapes held about 2,968, 94,192, 112,928, and
-2,221,721 retained bytes per Local on both binaries. The index build uses the
-same representation in both revisions.
+The retained-Local gate used `BenchmarkProductionShapeLocalRetainedMemory` with `-benchtime=100x` and two runs per binary in alternating order. Cold, warm, adaptive, and adversarial shapes held about 2,968, 94,192, 112,928, and 2,221,721 retained bytes per Local on both binaries. The index build uses the same representation in both revisions.
 
-Broad controls used `BenchmarkProductionJoinLocal` and
-`BenchmarkProductionShapeLocalClose` at 200 ms and
-`BenchmarkProductionShapeLossySearch` at 400 ms. Cold joined batches
-remained near 1.20 ms with approximately 629,570 B/op, and the close
-control remained near 247 µs with approximately 155,930 B/op. Lossy Local
-search stayed near 431–435 ns/op with zero allocations.
+Broad controls used `BenchmarkProductionJoinLocal` and `BenchmarkProductionShapeLocalClose` at 200 ms and `BenchmarkProductionShapeLossySearch` at 400 ms. Cold joined batches remained near 1.20 ms with approximately 629,570 B/op, and the close control remained near 247 µs with approximately 155,930 B/op. Lossy Local search stayed near 431–435 ns/op with zero allocations.
 
-The test suite covers comparator-equivalent timestamps, missing bounds, and
-insertion and lookup across the overflow cutover. The changed executable
-lines had 100% coverage (31 of 31) from `go test -covermode=count ./...`.
+The test suite covers comparator-equivalent timestamps, missing bounds, and insertion and lookup across the overflow cutover. The changed executable lines had 100% coverage (31 of 31) from `go test -covermode=count ./...`.
 
 #### `All` plan refresh experiment
 
-The first trial removed the second saved-plan lookup after ranking fresh
-operands. `TestCompactBetweenMatchesBaseline` found extra matches because the
-failed saved plan had left bitmaps in slots with a different operand order.
-Overwriting the bitmap on every freshly ranked operand corrected all
-differential tests. With that correction, removing the refresh reduced
-dump p99 from 191.17 to 177.54 µs and p99.9 from 263.08 to 223.13 µs in
-interleaved runs of 50,000 requests, with 2,391 to 2,159 B/request and
-63 allocations on both variants.
+The first trial removed the second saved-plan lookup after ranking fresh operands. `TestCompactBetweenMatchesBaseline` found extra matches because the failed saved plan had left bitmaps in slots with a different operand order. Overwriting the bitmap on every freshly ranked operand corrected all differential tests. With that correction, removing the refresh reduced dump p99 from 191.17 to 177.54 µs and p99.9 from 263.08 to 223.13 µs in interleaved runs of 50,000 requests, with 2,391 to 2,159 B/request and 63 allocations on both variants.
 
-The unrestricted omission increased `ProductionShapeLocalClose` from
-246.45 to 412.97 µs and from approximately 155,908 to 157,694 B/op in
-5,000-iteration profile runs. Cumulative CPU in
-`intersectRankedInOrderObserved` grew from 0.12 to 0.44 s. Candidate
-validation within that path grew from 0.03 to 0.26 s as broad searches
-lost the cheaper validation that the refreshed plan made available.
-The interleaved 200 ms cold joined-batch control also slowed from about
-1.21 to 1.42 ms. Scope checks included warm joined batches, exact cache
-hits, lossy searches, and skewed equality.
+The unrestricted omission increased `ProductionShapeLocalClose` from 246.45 to 412.97 µs and from approximately 155,908 to 157,694 B/op in 5,000-iteration profile runs. Cumulative CPU in `intersectRankedInOrderObserved` grew from 0.12 to 0.44 s. Candidate validation within that path grew from 0.03 to 0.26 s as broad searches lost the cheaper validation that the refreshed plan made available. The interleaved 200 ms cold joined-batch control also slowed from about 1.21 to 1.42 ms. Scope checks included warm joined batches, exact cache hits, lossy searches, and skewed equality.
 
-Skipping refresh only when the first ranked bitmap was already available
-with at most eight candidates and all operands supported direct validation
-preserved the cold controls. That variant and ordered overflow alone had
-similar request times. In three 30,000-request interleaved runs, their
-p99.9 ranges were 246.58–275.38 and 254.88–257.04 µs, respectively. In
-70,000-request profiles they measured 254.00 and 253.29 µs. Neither refresh
-variant is included in the candidate. Improving plan refresh remains open.
+Skipping refresh only when the first ranked bitmap was already available with at most eight candidates and all operands supported direct validation preserved the cold controls. That variant and ordered overflow alone had similar request times. In three 30,000-request interleaved runs, their p99.9 ranges were 246.58–275.38 and 254.88–257.04 µs, respectively. In 70,000-request profiles they measured 254.00 and 253.29 µs. Neither refresh variant is included in the candidate. Improving plan refresh remains open.
 
 ### Candidate cardinality and the request tail
 
-At `419334a`, 51 of the 64 buyers in the dump workload had at most eight
-distinct modifier IDs in their customer UUID posting. The other 13 had
-9–16 IDs. In a mixed 50,000-request run, 41 of the 51 observations at or
-above the global p99.9 came from the 13 buyers. Within the two groups,
-p99 was 94.42 and 214.38 µs, respectively. Group membership uses the raw
-customer posting before other predicates.
+At `419334a`, 51 of the 64 buyers in the dump workload had at most eight distinct modifier IDs in their customer UUID posting. The other 13 had 9–16 IDs. In a mixed 50,000-request run, 41 of the 51 observations at or above the global p99.9 came from the 13 buyers. Within the two groups, p99 was 94.42 and 214.38 µs, respectively. Group membership uses the raw customer posting before other predicates.
 
-Separate 60,000-request profile runs selected one group at a time via a
-temporary benchmark overlay. Hardware, toolchain, snapshot and
-`GOMAXPROCS` matched the preceding checkpoint. The up-to-eight-ID group
-averaged 67.19 µs and 802 B/op (11 allocs/op). The larger group averaged
-134.35 µs and 8,630 B/op (269 allocs/op). In the larger group's CPU profile,
-`validateCandidateBitmap` accounted for 3.29 of 8.18 sampled seconds,
-including 2.70 s in `Between.matchesID`. The second saved-plan lookup
-after ranking fresh operands accounted for 0.03 s.
+Separate 60,000-request profile runs selected one group at a time via a temporary benchmark overlay. Hardware, toolchain, snapshot and `GOMAXPROCS` matched the preceding checkpoint. The up-to-eight-ID group averaged 67.19 µs and 802 B/op (11 allocs/op). The larger group averaged 134.35 µs and 8,630 B/op (269 allocs/op). In the larger group's CPU profile, `validateCandidateBitmap` accounted for 3.29 of 8.18 sampled seconds, including 2.70 s in `Between.matchesID`. The second saved-plan lookup after ranking fresh operands accounted for 0.03 s.
 
-A trial reused child bitmaps from an unsuccessful saved-plan evaluation
-by restoring schema order before ranking again. Across three interleaved
-30,000-request samples per binary, baseline and trial medians were 85.37
-and 85.88 µs mean, 205.25 and 206.29 µs p99, and 281.79 and 282.83 µs
-p99.9. Both allocated 2,392 B and 63 objects per request. A 60,000-request
-profile restricted to larger buyer postings confirmed that the trial
-did not remove the dominant per-ID range validation. The bitmap reuse
-trial did not establish a reduction in tail latency.
+A trial reused child bitmaps from an unsuccessful saved-plan evaluation by restoring schema order before ranking again. Across three interleaved 30,000-request samples per binary, baseline and trial medians were 85.37 and 85.88 µs mean, 205.25 and 206.29 µs p99, and 281.79 and 282.83 µs p99.9. Both allocated 2,392 B and 63 objects per request. A 60,000-request profile restricted to larger buyer postings confirmed that the trial did not remove the dominant per-ID range validation. The bitmap reuse trial did not establish a reduction in tail latency.
 
-Two targeted validation trials also left the dominant work in place.
-The first applied the existing candidate filter when an unmaterialized
-range-like operand ranked first for 9–32 candidates. The second skipped
-per-posting probes after a failed whole-block membership test in
-descending ordered lookup. Two interleaved 35,000-request runs per
-binary, selected from the larger buyer group, left allocations at
-8,629 B/op and 269 allocs/op. The p99 ranges were 224–247 µs for the
-baseline, 234–249 µs for the filter, and 231–232 µs for the whole-block
-probe. Their 60,000-request profiles gave 2.54, 2.53, and 2.49 sampled
-CPU seconds in candidate validation. Neither variant established a
-net speedup.
-Expanding the filter to other ranked operands and probing the aggregate
-before scanning partially covered blocks also left the larger-buyer
-mean near 135–143 µs with 269 allocations per request. The modified
-paths remained outside the production patch.
+Two targeted validation trials also left the dominant work in place. The first applied the existing candidate filter when an unmaterialized range-like operand ranked first for 9–32 candidates. The second skipped per-posting probes after a failed whole-block membership test in descending ordered lookup. Two interleaved 35,000-request runs per binary, selected from the larger buyer group, left allocations at 8,629 B/op and 269 allocs/op. The p99 ranges were 224–247 µs for the baseline, 234–249 µs for the filter, and 231–232 µs for the whole-block probe. Their 60,000-request profiles gave 2.54, 2.53, and 2.49 sampled CPU seconds in candidate validation. Neither variant established a net speedup. Expanding the filter to other ranked operands and probing the aggregate before scanning partially covered blocks also left the larger-buyer mean near 135–143 µs with 269 allocations per request. The modified paths remained outside the production patch.
 
 #### Direct validation of ready Local candidates
 
