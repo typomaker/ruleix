@@ -63,6 +63,18 @@ func (i *equalityIndex[V]) get(value V) *equalitySet {
 	}
 	return &i.sets[offset]
 }
+
+// Keep the first key cheap. Once a second key arrives, grow to the full
+// inline key count instead of allocating separate two- and four-slot arrays.
+func (i *equalityIndex[V]) appendInline(value V, set equalitySet) {
+	if cap(i.sets) == 1 && len(i.sets) == 1 {
+		i.sets = slices.Grow(i.sets, len(i.keys)-1)
+	}
+	i.keys[i.count] = value
+	i.count++
+	i.sets = append(i.sets, set)
+}
+
 func (i *equalityIndex[V]) add(value V, id uint32) { i.addWithBuffers(value, id, nil) }
 
 func (i *equalityIndex[V]) addWithBuffers(value V, id uint32, buffers *equalityBuildBuffers) {
@@ -71,9 +83,7 @@ func (i *equalityIndex[V]) addWithBuffers(value V, id uint32, buffers *equalityB
 		return
 	}
 	if i.offsets == nil && i.count < uint8(len(i.keys)) {
-		i.keys[i.count] = value
-		i.count++
-		i.sets = append(i.sets, equalitySet{single: id})
+		i.appendInline(value, equalitySet{single: id})
 		return
 	}
 	if i.offsets == nil {
@@ -114,9 +124,7 @@ func (i *equalityIndex[V]) addSet(value V, incoming *equalitySet) {
 		return
 	}
 	if i.offsets == nil && i.count < uint8(len(i.keys)) {
-		i.keys[i.count] = value
-		i.count++
-		i.sets = append(i.sets, incoming.clone())
+		i.appendInline(value, incoming.clone())
 		return
 	}
 	if i.offsets == nil {

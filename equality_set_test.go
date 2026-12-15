@@ -103,3 +103,18 @@ func TestShortPostingStorage(t *testing.T) {
 	require.Zero(t, set.size)
 	require.True(t, set.contains(100))
 }
+
+func TestEqualityInlineGrowth(t *testing.T) {
+	index := newEqualityIndex[int](0)
+	index.add(1, 10)
+	require.Equal(t, 1, cap(index.sets))
+	index.add(2, 20)
+	require.GreaterOrEqual(t, cap(index.sets), len(index.keys))
+	first := index.get(1)
+	index.addSet(3, newEqualitySet(30))
+	require.Same(t, first, index.get(1))
+	index.add(4, 40)
+	for key := 1; key <= 4; key++ {
+		require.True(t, index.get(key).contains(uint32(key*10)))
+	}
+}
