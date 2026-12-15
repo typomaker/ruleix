@@ -291,3 +291,86 @@ The Lossy All runtime control extracts its per-batch loop to keep the
 budget matrix readable. The 10x smoke check for Budget100/Repeated/Batch=100
 on M1 Max, Go 1.27.3, GOMAXPROCS=1 and GOGC=100 reported 8,525 ns/op,
 0 B/op and 0 allocs/op. This is a harness check only.
+
+## One radius per store
+
+The opt-in BenchmarkProductionStoreRadius uses the original dump and
+BenchmarkProductionBatch/Fresh request stream. It replaces only the buyer
+Include with WithinRadiusBy. Each shop owns one center and one radius.
+Keep the first occurrence of each (modifier ID, store, weekday, slot type,
+activity interval, slot interval) tuple. The 96,630 input rows become 1,447
+conditions for the same 1,447 modifier IDs at 29 stores. Different modifiers
+at one store must remain independently returnable. No location or buyer
+identity from the dump is published.
+
+The dump has no coordinates. Place each distinct buyer and store in a
+synthetic rectangle using PCG(1234,7919) in first-appearance order. For
+each store count its k distinct buyers. Put the radius halfway between
+the kth and next nearest of all 25,911 synthetic buyers, or one meter
+past the last buyer if everyone qualifies. The resulting radii span
+606–4,221 m. This preserves the per-store buyer count, not the identity
+of buyers or the overlap between stores. All modifiers for the same
+store inherit that circle, even if they had different customer lists.
+Actual business eligibility and demand require real coordinates and
+store radii. Deployment would supply the store circles directly.
+
+One buyer point is shared by the 100 offers in each request. Request
+generation, calibration, grouping and translation to typed rows happen
+outside the timers. The index receives no customer UUID. A synthetic
+absent customer maps to a point outside the city. Cohorts are selected
+by the original UUID distribution. An absent customer/store intersection
+can become a real hit after the substitution. Use TestStoreRadiusDump
+with RULEIX_PRODUCTION_DUMP to verify counts and compare ordered results
+on the 6,400 mixed bank offers with a separate great-circle scan.
+
+### Reproduction and measurements
+
+M1 Max, Go 1.27.3, darwin/arm64, GOMAXPROCS=1, GOGC=100, library
+e3424c7f, the fixture in this section's commit. Set RULEIX_PRODUCTION_DUMP
+to the original snapshot. Run each schema separately in ABBA order.
+Use the following selectors with `go test -run '^$' -benchmem`.
+
+- Search at `-benchtime=10000x` with
+  `-bench '^BenchmarkProduction(Batch|StoreRadius)$/^Fresh$/.*/^100$'`.
+- Build and live heap at `-benchtime=12x` with
+  `-bench '^BenchmarkProduction(Dump(Build|Retained)Probe|StoreRadius(Build|Retained))$'`.
+
+Medians of two processes per schema. The original UUID control and
+new store variant share the timed loop. Times below are µs per fresh
+request. Coverage and matches per offer are measured during warmup over
+the original bank, before random walks. Every Search cohort reported
+0 B/op and 0 allocs/op with reused output buffers.
+
+| Cohort | Mean UUID → radius | p99 UUID → radius | Bank hit % | Bank matches/offer |
+| --- | --- | --- | --- | --- |
+| mixed | 13.94 → 361.46 | 23.79 → 1190.31 | 8.22 → 13.64 | 0.0975 → 3.129 |
+| tiny | 9.23 → 360.59 | 12.63 → 1187.06 | 3.31 → 12.31 | 0.0331 → 2.730 |
+| medium | 14.77 → 377.31 | 18.67 → 1235.69 | 9.61 → 14.96 | 0.115 → 3.451 |
+| broad | 17.02 → 363.27 | 23.69 → 1227.25 | 12.69 → 14.85 | 0.158 → 3.572 |
+| zero | 1.40 → 357.16 | 1.48 → 1185.27 | 0 → 0 | 0 → 0 |
+| storezero | 1.47 → 1.38 | 1.60 → 3.27 | 0 → 0 | 0 → 0 |
+| slotzero | 1.33 → 1.23 | 1.50 → 2.04 | 0 → 0 | 0 → 0 |
+| intersectzero | 2.87 → 31.72 | 3.27 → 57.65 | 0 → 4.89 | 0 → 0.502 |
+
+| Cost | UUID | Store radius |
+| --- | ---: | ---: |
+| Input conditions | 96,630 | 1,447 |
+| Build ms | 114.23 | 2.03 |
+| Allocated B/build | 2,744,258 | 769,674 |
+| Allocations/build | 25,447 | 3,639 |
+| Retained B/index | 1,859,662 | 198,095 |
+
+On mixed requests the average latency ratio was 25.9×. The number of
+results per bank offer rose 32×. The outside-city miss cost 357 µs
+despite an empty output. CPU profiles at 10,000 mixed requests with
+`-cpuprofile` and `go tool pprof -tagfocus=phase=search -top` showed
+1.76 s in Roaring binary search out of 3.11 s of listed Search samples.
+The equality-first multiword path checks residual postings before Geo.
+The original customer posting is no longer available as a selective anchor.
+
+Run the identical store-radius fixture at d27ef12d and e3424c7f in
+ABBA order, 10,000 fresh mixed requests per process. The medians were
+362.18 and 357.65 µs. Roaring binary search was also the largest CPU
+sample at d27ef12d (1.80 s). The large difference between schemas
+already exists without Build-time candidate preparation. These data
+do not establish a general slowdown for a standalone radius check.

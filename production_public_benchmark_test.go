@@ -14,6 +14,8 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
+// Store-radius comparison on e3424c7f, M1 Max Go 1.27.3, GOMAXPROCS=1 GOGC=100,
+// 2 x 10000x, Fresh/mixed/100 UUID 13,940.5 ns, p99 23,791.5 ns, zero allocations.
 // BenchmarkProductionBatch measures public Search with unique 100-condition
 // Fresh requests and separate Repeated controls. Original dump: 96,630 rows,
 // 1,447 distinct IDs. M1 Max, Go 1.27.3, GOMAXPROCS=1, GOGC=100; 1,000,000x,
@@ -67,6 +69,16 @@ func benchmarkPublicProductionCase(
 	b *testing.B, index *ruleix.Index[productionDumpConstraint, uuid.UUID],
 	bank [][]productionDumpConstraint, fresh bool, length, rows int,
 ) {
+	benchmarkProductionStream(b, index, bank, fresh, length, rows,
+		func(dst, src []productionDumpConstraint) { copy(dst, src) })
+}
+
+// Both schemas use exactly the same stream. Translate the native input
+// before starting the timer and measure the same public Search call.
+func benchmarkProductionStream[T any](
+	b *testing.B, index *ruleix.Index[T, uuid.UUID], bank [][]productionDumpConstraint,
+	fresh bool, length, rows int, project func([]T, []productionDumpConstraint),
+) {
 	require.NotEmpty(b, bank)
 	for _, request := range bank {
 		require.Len(b, request, productionDumpOffersPerRequest)
@@ -78,26 +90,18 @@ func benchmarkPublicProductionCase(
 	// Every Fresh offer belongs to the bank. Its maximum observed output length
 	// therefore bounds every generated offer without reserving the entire index.
 	found := make([][]uuid.UUID, length)
-	outputCapacity := 0
 	reset := func() {
 		for i := range found {
 			found[i] = found[i][:0]
 		}
 	}
-	for range 2 {
-		for _, request := range bank {
-			reset()
-			index.Search(request[:length], found)
-			for _, matches := range found {
-				outputCapacity = max(outputCapacity, len(matches))
-			}
-		}
-	}
+	outputCapacity, hits, matches := warmProductionBank(index, bank, found, project, reset)
 	for i := range found {
 		found[i] = make([]uuid.UUID, 0, outputCapacity)
 	}
 	const chunkSize = 256
-	chunk := make([]productionDumpConstraint, chunkSize*length)
+	chunk := make([]T, chunkSize*length)
+	raw := make([]productionDumpConstraint, length)
 	samples := make([]time.Duration, b.N)
 	// Normalize the live heap after building, warming and allocating samples.
 	// Short controls must not inherit a preceding benchmark's GC trigger point.
@@ -110,7 +114,8 @@ func benchmarkPublicProductionCase(
 		count := min(chunkSize, b.N-start)
 		pprof.SetGoroutineLabels(generation)
 		for j := range count {
-			stream.fill(b, chunk[j*length:(j+1)*length])
+			stream.fill(b, raw)
+			project(chunk[j*length:(j+1)*length], raw)
 		}
 		pprof.SetGoroutineLabels(search)
 		b.StartTimer()
@@ -128,7 +133,36 @@ func benchmarkPublicProductionCase(
 	b.ReportMetric(float64(length), "conditions/request")
 	b.ReportMetric(float64(rows), "rows/index")
 	b.ReportMetric(float64(outputCapacity), "output-capacity/offer")
+	if length > 0 {
+		offers := float64(length * len(bank))
+		b.ReportMetric(float64(matches)/offers, "bank-matches/offer")
+		b.ReportMetric(float64(hits)/offers, "bank-hit-fraction")
+	}
 	if fresh {
 		b.ReportMetric(float64(len(stream.seen)), "unique-requests")
 	}
+}
+
+func warmProductionBank[T any](
+	index *ruleix.Index[T, uuid.UUID], bank [][]productionDumpConstraint, found [][]uuid.UUID,
+	project func([]T, []productionDumpConstraint), reset func(),
+) (capacity, hits, matches int) {
+	length := len(found)
+	warm := make([]T, length)
+
+	for pass := range 2 {
+		for _, request := range bank {
+			reset()
+			project(warm, request[:length])
+			index.Search(warm, found)
+			for _, result := range found {
+				if pass == 0 && len(result) > 0 {
+					hits++
+					matches += len(result)
+				}
+				capacity = max(capacity, len(result))
+			}
+		}
+	}
+	return capacity, hits, matches
 }
