@@ -16,7 +16,7 @@ Ruleix решает обратную задачу поиска: по одном�
 
 | Сущность | Ответственность |
 | --- | --- |
-| `Builder[C, ID]` | Хранит декларативную схему и статистические подсказки от последней успешной сборки. |
+| `Builder[C, ID]` | Owns the schema and successful build hints, including two equality counts per node. |
 | `Rule[C]` | Закрытый интерфейс узла: валидация и вставка при сборке, оценка кардинальности и поиск во время запроса. |
 | `Index[C, ID]` | Неизменяемое скомпилированное дерево, таблица внешних ID, пул временных bitmap и вынесенные исключения. |
 | Private `localContext[C, ID]` | One batch-owned cache context, released automatically on return. |
@@ -57,8 +57,7 @@ Rule-схема + поток (constraint, external ID)
 `Builder.Build` создаёт новое состояние схемы на каждый вызов. Сборка проходит
 следующие стадии:
 
-1. Для каждого узла выделяется стабильный номер, создаются пустые build-time
-   структуры и применяются capacity hints от предыдущей успешной сборки.
+1. Assign stable node numbers and reserve from successful build statistics. Growth in large equality fields can raise the usual 5% margin to 25%.
 2. Входной поток читается один раз. Каждая запись валидируется, внешний ID
    дедуплицируется и переводится во внутренний `uint32`, после чего ID
    добавляется во все относящиеся к ограничению postings. See [ordered Build and Local planning](build-and-local-lookup.md) for duplicate insertion and interning.
@@ -85,9 +84,9 @@ Rule-схема + поток (constraint, external ID)
 10. Ordered-структуры и остальные узлы подготавливаются к поиску; Roaring
    bitmap переводятся в copy-on-write режим до публикации индекса.
 
-Новая статистика и snapshots инспекторов публикуются только после полностью
-успешной сборки. Ошибка не повреждает ранее построенный индекс и не заменяет
-подсказки последней успешной сборки.
+Only a successful Build publishes new hints and inspector snapshots. A failed Build leaves previous indexes and statistics intact. Large temporary ID tables store ordinals and check the actual external keys in the output vector. A bounded probe falls back to a normal map.
+
+Large equality rebuilds can recycle duplicate arrays in disjoint windows after exact comparison. Non-nil data with zero capacity marks both owners read-only during insertion. A new ID detaches the list or promotes it to a bitmap. Without streaming memory accounting, previously empty fields can accumulate a contiguous wildcard prefix until input ends or diverges. All scratch belongs to one Build. See the [rebuild decisions](optimization-decisions.md#rebuild-allocation-optimization-accepted).
 
 ## Физические представления
 Все postings содержат плотные внутренние ID. Основной формат для средних и

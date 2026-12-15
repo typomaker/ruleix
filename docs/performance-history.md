@@ -2,6 +2,27 @@
 
 This registry compares release and experimental checkpoints. Git preserves raw output and one-off harnesses at the named revisions. Until an aggregate release benchmark exists, the changelog must avoid overall speed claims. Once defined, record it here for each release and link from the changelog. The [2026-12-04 compact ordered-posting comparison](ordered-small-postings.md) records exact release-based checkpoints, paired CPU/allocation/live-heap profiles and 5M-row controls; a 14% small-control memory saving was rejected after EQ search regressed from 198.9 to 349.0 ns with added allocations despite mitigation. The [direct native consumer comparison](native-ordered-search.md) separately measures packed singleton/list execution, mixed native/bitmap consumers and five-million-entry controls: packing reduced synthetic distinct-EQ retained heap from 980.51 to 335.51 MB, with 11.7% more cumulative Build allocation; final cache/All corrections and production negative controls remain separately identified.
 
+## Rebuild allocation checkpoints (2026-12-15)
+
+Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, GOMAXPROCS=1, GOGC=100, GOMEMLIMIT=off, exclusive sequential runs. Use the private dump identified below. Compare 736f5693 with e69db7da. [Five intermediate measurements and decisions](optimization-decisions.md#rebuild-allocation-optimization-accepted) use the same host and scale model.
+
+Compile production sources with the public production fixtures, scale model, heapAlloc helper and [memory probe](experiments/ten-million-memory/README.md). Run `-test.run=^TestScaleTenMillionMemory$ -test.v` in a fresh process with RULEIX_SCALE_MODE=cold or clean-rebuild. Rebuild holds the old index live. Sample HeapAlloc every 5 ms, subtract fixture heap and force GC for retention. Decimal MB. Sampling can miss peaks. This measures neither RSS nor uninstrumented latency.
+
+Three interleaved pairs per mode (AB, BA, AB), medians. All 156 sampled query checks passed.
+
+| Mode | Allocated MB | Allocations | Retained index MB | Sampled peak MB | GC cycles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Cold | 754.306 → 754.304 | 2,228,908 → 2,228,908 | 214.336 → 214.336 | 402.218 → 396.699 | 8 → 9 |
+| Clean rebuild | 246.396 → 219.868 | 2,220,034 → 1,165,189 | 205.782 → 205.201 | 456.605 → 432.707 | 1 → 1 |
+
+The post-GC difference between index plus builder and index alone was 3,424 bytes on both revisions. Both cold GC counts ranged from 8 to 9, with sampled peaks varying from 333.52 to 410.25 MB across processes. Clean rebuild saved 10.77% of cumulative bytes and 47.51% of allocations. Retained index size changed by less than 0.3%.
+
+For distribution checks use the same stream generator. Seed a builder with ten copies (966,300 rows), copy it per case and sample TotalAlloc around Build after two GCs. Keep the old index live. For sustained growth insert two prior builds of nine then ten copies. For the shift replace each customer UUID with the one 317 rows ahead modulo the dump length. Sample 13 scalar checks per resulting index. Profile stable and repeated cases separately with StartCPUProfile and heap snapshots before and after Build, MemProfileRate=16,384, pprof -alloc_space -base. Profile estimates include instrumentation.
+
+Allocation MB per rebuild on the ten-copy stream, baseline → candidate. Stable 27.447 → 25.111, second consecutive repeat 27.447 → 25.111, +0.5% rows after a repeat 27.490 → 25.149, growth from 9 to 10 to 11 copies 39.205 → 26.261, drop to 8 copies 26.306 → 24.310, shifted customers 27.399 → 26.597. Each case used one iterator call. These are individual observations. Changing ID overlap changes the available sharing.
+
+Original dump, full package tests, four alternating pairs (ABBA twice), medians. Run `-test.run=^$ -test.bench='^BenchmarkProductionDump(Build|Retained)Probe$' -test.benchtime=8x -test.benchmem`. Build uses a fresh builder per process and reuses it across the eight calls. Time 149.360 → 110.525 ms/op, 3,068,213 → 2,905,799 B/op and 25,594.5 → 25,460 allocs/op. Retained 1,858,598 → 1,857,426 B/index. LegacyProductionDumpLocalRetainedProbe at 500x measured 3,427 B/Local on both. ProductionBatch/Fresh/mixed/100 at 2,000x measured 13,248.5 → 13,146 ns, 3 B/op and zero reported allocations/op on both. See the [control runs](optimization-decisions.md#cold-build-and-search-controls).
+
 ## Equality memory checkpoints (2026-12-15)
 
 Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, P1/GOGC100, no memory limit, shared benchmark lock. Original dump, 14c31d2f vs 49377d83, four interleaved pairs (ABBA twice), medians. Run compiled tests with `-test.run=^$ -test.bench='^BenchmarkProductionDump(Build|Retained)Probe$' -test.benchtime=8x -test.benchmem`. Build 150.031 → 149.621 ms, 3,794,769 → 3,112,749 B/op, both 25,594 allocs/op. Retained 2,573,040 → 2,125,955 B/index.
@@ -26,32 +47,11 @@ The final 5db63d04 run used the same scale fixtures linked with the full package
 
 ## Production dump Local request benchmark
 
-`BenchmarkProductionDumpLocalRequest100` builds the supplied selection
-schema from a November 17, 2026 JSON snapshot with 96,630 constraint rows
-and 1,447 distinct modifier UUIDs. Each row uses `modifier_uuid` as the
-result ID. Columns outside the schema are ignored. Schema fields that are
-NULL throughout the snapshot contribute wildcard rules, and the loader
-rejects non-null values in those columns. The dump stays outside Git.
-Its SHA-256 is
-`ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472`.
+`BenchmarkProductionDumpLocalRequest100` builds the supplied selection schema from a November 17, 2026 JSON snapshot with 96,630 constraint rows and 1,447 distinct modifier UUIDs. Each row uses `modifier_uuid` as the result ID. Columns outside the schema are ignored. Schema fields that are NULL throughout the snapshot contribute wildcard rules, and the loader rejects non-null values in those columns. The dump stays outside Git. Its SHA-256 is `ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472`.
 
-The workload cycles through 64 distinct customers. Each request starts at
-one observed offer for that customer and takes 100 distinct offers from the
-snapshot's 150 observed store and slot combinations, ordered by store, day,
-type, and slot midpoint. Customer UUID and activity time stay fixed within
-the request. The activity time is the latest activity start in the dump.
-Across the 6,336 adjacent offer pairs, 4,354 change one field, 1,128 change
-two, and 854 change three. A separate scan of the snapshot predicts 526
-offers with at least one matching modifier across the 6,400 offers. These
-sequences are generated from indexed conditions and the actual production
-request distribution is unknown.
+The workload cycles through 64 distinct customers. Each request starts at one observed offer for that customer and takes 100 distinct offers from the snapshot's 150 observed store and slot combinations, ordered by store, day, type, and slot midpoint. Customer UUID and activity time stay fixed within the request. The activity time is the latest activity start in the dump. Across the 6,336 adjacent offer pairs, 4,354 change one field, 1,128 change two, and 854 change three. A separate scan of the snapshot predicts 526 offers with at least one matching modifier across the 6,400 offers. These sequences are generated from indexed conditions and the actual production request distribution is unknown.
 
-One benchmark operation opens a Local, searches the offers sequentially
-while reusing the result slice, and closes the Local. Loading, index
-construction, offer generation, and request validation run outside the
-timer. `TestProductionDumpLocalRequest` uses a small inline snapshot to
-check adjacent offer changes, hits, misses, and modifier UUID deduplication
-without requiring an external file.
+One benchmark operation opens a Local, searches the offers sequentially while reusing the result slice, and closes the Local. Loading, index construction, offer generation, and request validation run outside the timer. `TestProductionDumpLocalRequest` uses a small inline snapshot to check adjacent offer changes, hits, misses, and modifier UUID deduplication without requiring an external file.
 
 ```sh
 RULEIX_PRODUCTION_DUMP=/path/to/snapshot.json GOMAXPROCS=1 \
