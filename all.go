@@ -51,6 +51,7 @@ type allRule[T any] struct {
 	// Tests may search an internal rule before prepareSearch. Runtime indexes
 	// set this flag and can distinguish an exact schema from an unprepared one.
 	planningPrepared bool
+	geoLimit         uint16
 	// executionCounters is nil in ordinary indexes. The internal A/B harness
 	// attaches it to make executor work observable without adding a public mode
 	// or API.
@@ -175,6 +176,7 @@ func (r *allRule[T]) prepareSearch() {
 	}
 	r.prepareEmptyOrder()
 	r.prepareEmptyKeys()
+	r.prepareGeoCandidates()
 	r.planningPrepared = true
 }
 

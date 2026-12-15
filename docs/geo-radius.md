@@ -28,8 +28,8 @@ Nodes occupy a single preorder slice. A miss jumps to the first node beyond
 the subtree. Overlapping or very large circles can require a full scan.
 Storage is linear in circles and dense internal IDs.
 
-All uses its existing cost model to switch to direct ID checks after a
-selective operand. One-based links into the same circle slice preserve all
+All can test candidates directly after a selective operand.
+One-based links into the same circle slice preserve all
 centers for each ID without copying coordinates. Large candidate sets can
 instead intersect the bitmap produced by tree traversal. Planning uses a
 conservative upper bound, counting only wildcards for points outside the
@@ -55,3 +55,103 @@ in [-5°, 5°) on each axis and radii in [0, 50 km). Build is outside timing.
 
 These numbers describe one repeated point. They do not measure fresh-query
 latency, retained memory or worst-case overlap.
+
+## Candidate and batch execution
+
+An unobserved All with up to eight directly matchable operands can use an
+exact Include without stored wildcards as a source of candidate IDs. The
+smallest such posting determines traversal order. A missing source proves
+the result empty. Build stores the direct limit in existing All padding.
+For equality and geographic checks the limit is 512 IDs. Other matchers
+such as CompareBy lower it to 64 to bound potentially expensive ID lookups.
+Larger sets, exclusions and sampled inspection retain the ordinary planner.
+The direct path resolves postings and converts each query point once per
+geographic operand. It writes accepted IDs directly to the caller's slice.
+
+WithinRadiusBy can also participate in the Typed batch plan alongside
+equality and eligible small Between operands. The existing dispatch selects
+short batches (5–15 conditions) with a Build-proved bounded source, and
+ordinary groups at 16 or more conditions. Each row visits only set bits in
+its own mask, including slot 63. Empty masks skip point extraction.
+A group with more than 64 IDs falls back to local search, which can still
+use the direct path. Neither execution plan changes the public schema or
+retains a point in the published index. CompareBy remains outside Typed.
+
+### Comparison protocol
+
+The [reusable benchmark](experiments/geo/cost_test.go) reproduces the local
+fixture on 102,400 shuffled IDs. PCG seeds 11 and 42 generate centers and
+points around a grid of zones, radii from 300 to 800 m and 10,000 varying
+queries. Each gate retains K IDs, all of which pass the other predicates.
+Zones hold 256 rows (260 for K=65 to keep each gate within one zone).
+The incomplete final gate is excluded from query generation. W is the
+number of conditions per public Search. Destination slices are preallocated.
+Standalone GTE uses a fixed threshold. Compound GTE varies by zone.
+
+On Apple M1 Max, darwin/arm64, Go 1.27.3, use the same test file with
+each checkout and run sequentially from its module root:
+
+```sh
+GOMAXPROCS=1 GOGC=100 go test -run '^$' -bench '^BenchmarkCost$' \
+  -benchtime=180ms -count=3 -benchmem ./docs/experiments/geo/cost_test.go
+```
+
+Baseline 9a541756. The direct stage adds all.go, index_search.go and
+geo_candidates.go changes. The final stage also includes geo_masks.go
+and local_candidate_mask.go. SHA-256 of the respective production diffs
+from the baseline using Git's default patch format:
+
+- Direct `d68e4d68f9cc6355d8c55fb5744c8e6f2c172475810fefcdc1b9f098a203688a`
+- Final `59369c5e7c64923801f6f448eac9f11b2b9ca0146f74368fad4f0c737bb88a2a`
+
+### Median search results
+
+GateEqGeo combines two Include operands and WithinRadiusBy. Times below
+are microseconds per complete call. The last column records baseline B/op
+and allocations/op at W=100. Both optimized stages measured 0 B/op and
+0 allocations/op at W=1 and W=100 in every row of this table.
+
+| K | W=1 base | W=1 final | W=100 base | Direct | Final | Speedup | Base bytes / allocs |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1.158 | 0.320 | 93.62 | 24.24 | 31.53 | 2.97× | 15013 / 320 |
+| 8 | 1.924 | 0.771 | 176.03 | 69.05 | 82.43 | 2.14× | 19367 / 592 |
+| 16 | 3.299 | 1.197 | 1490.65 | 142.08 | 117.89 | 12.64× | 186958 / 2667 |
+| 32 | 5.168 | 1.547 | 1547.83 | 193.62 | 146.75 | 10.55× | 201122 / 2890 |
+| 64 | 7.882 | 2.920 | 1623.57 | 284.31 | 264.18 | 6.15× | 175186 / 1904 |
+| 65 | 8.126 | 3.552 | 1607.58 | 303.48 | 369.13 | 4.36× | 175384 / 1904 |
+| 256 | 14.561 | 9.750 | 1589.40 | 879.06 | 988.29 | 1.61× | 215300 / 1904 |
+
+At W=100, the final two-Include control without geography took 19.88,
+44.20, 73.26, 113.11, 201.93, 202.65 and 248.92 µs for the seven K values
+above. The added cost for K=32 was about 336 ns per condition. With
+CompareBy GTE as a fourth operand, the K=32 batch went from 13.38 ms
+to 0.82 ms via direct checks. Above 64, that mixed schema retained its
+general execution path and allocations. Geography alone still uses the BVH.
+
+Four alternating direct/final pairs at 250ms for GateEqGeo/W100 gave
+32.66/35.10, 79.58/81.85, 136.34/117.28, 211.73/217.53 and 389.02/367.49
+µs for K=1, 8, 16, 32 and 64 respectively. Grouping has a setup cost and
+did not consistently beat the intermediate direct path for distinct
+postings. The combined improvement over the original implementation
+includes the elimination of bitmap materialization. At 65 and 256 the
+final path still uses direct checks, so differences from the intermediate
+stage there do not reflect a new mask kernel.
+
+Production controls used the existing BenchmarkProductionBatch/Fresh
+fixture with the original 96,630 rows, 100 conditions, four alternating
+pairs, 5,000 requests per sample and the same environment. Median ns per
+request for baseline and final were 14,423 and 13,849.5 (mixed), 9,362.5
+and 9,077.5 (tiny), 17,710 and 17,320.5 (broad), 1,392 and 1,408 (zero).
+All reported zero allocations/op with 0–3 B/op. These controls have no
+geographic predicates. Short-run differences include host variability.
+
+The sequential GateEqGTEGeo/K256/W100 result initially rose from 12.58
+to 14.21 ms. Four interleaved pairs at 90ms did not reproduce that change.
+Medians were 13.783 and 13.735 ms with 4,746,146 B/op each. At K=65 the
+same control measured 13.046 and 13.015 ms, while K=32 went from 13.780
+to 0.928 ms. The latter path reported zero B/op and allocations/op.
+A standalone ByEQ/K1/W1 timing difference also disappeared in six
+alternating 500ms pairs (314.25 to 302.0 ns, zero allocations on both).
+Repeating Fresh broad and zero for four alternating pairs of 20,000
+requests gave 17,818 to 17,604 ns (1 B/op each) and 1,460.5 to 1,423.5 ns
+(0 B/op each). No reproducible slowdown was established on those controls.

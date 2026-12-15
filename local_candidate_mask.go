@@ -23,7 +23,7 @@ type candidateMaskOperand[T any] interface {
 // The 8-child ceiling belongs to the Local uint8 operand plan, not uint64
 // candidate capacity. Batch admission currently reuses this proof and can
 // conservatively reject otherwise suitable 9-child roots; see the dispatch audit.
-// Eq and smallBetween implement both capabilities. Build proves both explicitly
+// Eq, smallBetween and geographic rules implement both capabilities. Build proves both explicitly
 // before either public batch route can use an unchecked specialized dispatch.
 func (r *allRule[T]) prepareNarrowMaskOperands() {
 	r.shortBatchAnchor = 0
@@ -43,8 +43,7 @@ func (r *allRule[T]) prepareNarrowMaskOperands() {
 		if _, ok := child.(candidateMaskSource[T]); ok {
 			equality |= uint8(1) << i
 		} else if _, ok := child.(tinyBatchMaskOperand[T]); !ok {
-			// Non-equality operands must also support endpoint capture for tiny
-			// Typed groups. Current admissions remain Eq and small Between.
+			// Non-equality operands must also handle tiny groups and sparse rows.
 			return
 		}
 	}

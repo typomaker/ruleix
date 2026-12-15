@@ -1,8 +1,8 @@
 # Optimization registry
 
 This document is the canonical registry of Ruleix performance work. It records
-outcomes rather than chronological working notes. Detailed patches, profiles,
-and removed benchmark harnesses remain available in Git.
+outcomes and supporting measurements.
+[Accepted geographic candidate and batch execution](geo-radius.md#candidate-and-batch-execution).
 
 Statuses are **accepted**, **rejected**, or **open**. Numbers are measurements
 only when an entry identifies a baseline and candidate; otherwise the entry is

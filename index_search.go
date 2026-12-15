@@ -101,6 +101,10 @@ func searchAllMatches[C any, ID comparable](
 	// Whole-result reuse is safe only for the same query proof and no exclusions.
 	// Candidate-mask reuse separately verifies posting identity on every offer.
 	if len(exclusions) == 0 {
+		if root.geoLimit != 0 && !pool.observeRuntime && root.executionCounters == nil &&
+			appendGeoCandidates(root, value, values, dst) {
+			return
+		}
 		if cached := root.loadLocalQueryResult(pool, value); cached != nil {
 			for _, id := range cached.ids {
 				result = append(result, values[id])
