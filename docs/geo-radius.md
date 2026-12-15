@@ -155,3 +155,123 @@ alternating 500ms pairs (314.25 to 302.0 ns, zero allocations on both).
 Repeating Fresh broad and zero for four alternating pairs of 20,000
 requests gave 17,818 to 17,604 ns (1 B/op each) and 1,460.5 to 1,423.5 ns
 (0 B/op each). No reproducible slowdown was established on those controls.
+
+## Adaptive geographic groups
+
+Build marks eligible All roots in existing padding. The child rules must
+support the existing Typed plan and include a geographic operand. All
+equality operands must be exact and wildcard-free. Geographic wildcards
+remain supported. CompareBy and groups with more than 64 IDs keep their
+previous fallback. The public API and the limits on batch admission are
+unchanged.
+
+Once the anchor posting has been decoded, choose independently for each
+group, including the last partial group. K is the posting cardinality and G
+is the number of conditions sharing that posting in the current chunk.
+
+| G | K | Method |
+| --- | --- | --- |
+| 1 | 1–64 | Direct checks on the decoded IDs |
+| 2 | 1–4 | Direct checks on each row |
+| 2 | 5–64 | Typed |
+| 3 or more | 1–64 | Typed |
+
+Direct checks reuse the anchor, process exact equalities first and stop on
+an empty mask. While every slot is live, an exact equality can use the full
+posting loop without probing an empty wildcard bitmap per ID. After any
+rejection, process only active bits at their original positions. Geography
+uses one point conversion per reached row. There is no separate population
+count, selectivity sample or second evaluation of previous filters.
+The choice requires no retained arrays or additional request buffers.
+
+### Calibration and validation
+
+Baseline `bf9c3e1f`. Candidate SHA-256 of
+`git diff bf9c3e1f HEAD -- '*.go' ':!*test.go'` is
+`faf9462f605e6cbba76d4dc1f61c4287e28d39f29478e3168e10fb2fff17544c`.
+Apple M1 Max, darwin/arm64, Go 1.27.3, GOMAXPROCS=1, GOGC=100.
+Run the [matrix](../geo_dispatch_benchmark_test.go) sequentially:
+
+```sh
+for holdout in 0 1; do
+  RULEIX_GEO_HOLDOUT=$holdout GOMAXPROCS=1 GOGC=100 go test . \
+    -run '^$' -bench '^BenchmarkGeoDispatchMatrix$' -benchtime=1x -v
+done
+```
+
+Each CELL line reports K, width, target group size, target survivor
+percentage, repeated-point flag, median ns/request for Direct, Typed and
+Adaptive, then total observed malloc counts across three timed samples
+for each mode. The enclosing benchmark time includes setup. Direct forces
+the existing local candidate scan. Typed disables only adaptive group
+selection. Adaptive uses public Search. Neither forced control changes
+the existing fallback for unsupported widths or cardinalities.
+
+Each seed covers 3,920 cells with 102,400 shuffled records, radii of
+300–800 m, 14 cardinalities from 1 to 512, seven widths from 1 to 128
+and group sizes up to the request width. The second equality retains
+0%, 10%, 50% or 100% of each posting, rounded to the nearest ID.
+Coordinates repeat or vary within a bank. All retained points pass the
+radius check. Wide fallback cells can repeat a group when the number of
+distinct postings is insufficient. Verify exact result order against
+Direct before timing, rotate the modes, and use the median of three short
+samples per cell. PCG seeds (11, 42) and (7919, 42) separate calibration
+and validation. Short samples are for threshold selection, not tail latency.
+
+The initial singleton trial used ordinary per-candidate equality checks.
+In a focused 1.2 s CPU profile at K=32, W=100, G=1 and 100% survival,
+Roaring Contains accounted for 35% cumulative CPU versus 25% with Typed.
+Skipping per-ID empty-wildcard probes reduced that share to 28% in the
+follow-up. Profiled batch times moved from 82.7 to 64.7 µs versus Typed
+controls of 73.9 and 72.1 µs. Both controls and both trials reported zero
+allocations/op. In the refined sweep at G=2, direct/Typed median ratios
+were 0.84, 0.90, 0.89 and 0.95 for K=1–4. K=5–8 ranged from 0.95 to 1.02
+overall but rose to 1.05–1.15 at zero survivors. G=3 already ranged from
+0.98 to 1.15. The conservative cutoff avoids predicting later rejections.
+
+On independent queries, the median Adaptive/Typed ratio was 0.809 across
+480 singleton cells and 0.891 across 144 narrow pair cells. For 1,024
+cells with full groups staying on Typed, the median paired difference was
+−0.17 ns per condition (ratio 0.998). This is within measurement noise.
+There was no clear benefit to another branch for repeated coordinates or
+a separate active-count threshold. No Adaptive allocations were observed
+in the timed matrix. The Typed control recorded one malloc in total.
+
+### Previous fixture and controls
+
+For the previous GateEqGeo fixture, use the same zone and gate getters,
+PCG stream, 10,000 varying queries and preallocated W=100 outputs from
+[BenchmarkCost](experiments/geo/cost_test.go). Rotate the three matrix
+modes on one warmed index for 21 rounds of max(100, floor(3000/K)) calls
+per mode. The table shows median µs/request. All measured zero allocations.
+For K above 64 the Typed mask is unavailable, so only the common fallback
+is meaningful. Differences between those control timings reflect noise.
+
+| K | Direct | Typed | Adaptive |
+| ---: | ---: | ---: | ---: |
+| 1 | 26.24 | 26.23 | 21.36 |
+| 8 | 57.41 | 57.35 | 51.57 |
+| 16 | 100.38 | 104.78 | 95.71 |
+| 32 | 151.49 | 146.86 | 142.81 |
+| 64 | 342.20 | 334.03 | 329.91 |
+| 65 | 381.00 | 385.36 | 362.98 |
+| 256 | 1,192.12 | 1,187.01 | 1,156.68 |
+
+A separate baseline/candidate comparison used four interleaved pairs of
+BenchmarkCost at 100ms for GateGeo, GateEqGeo, GateEq and GateEqGTEGeo
+at both widths. The mixed CompareBy schema keeps its existing path.
+BenchmarkProductionBatch/Fresh at 10,000x with the original 96,630 rows
+and W=100 measured 14,293 → 14,119.5 ns (mixed), 9,390 → 9,318.5 (tiny),
+17,713.5 → 17,888.5 (broad), and 1,460 → 1,400.5 (zero). Each reported
+0 allocations/op and the same median bytes (1, 0, 1 and 0 respectively).
+
+Four further alternating pairs at 300ms gave 337.80 → 326.61 µs for
+GateEqGeo/K64/W100 and 346.88 → 351.63 µs for K=65 (fallback). Fresh
+broad at 20,000x measured 17,674.5 → 17,589 ns with 1 B/op and 0 allocs/op.
+Some short controls varied by more than 5%, including single-condition
+calls that never enter group selection. Six interleaved pairs with fixed
+iteration counts rechecked GateGeo at K=64/65. W=1 (120,000x) measured
+1,138.5 → 1,135.5 and 1,148.5 → 1,183 ns. W=100 (1,500x) measured
+101.79 → 92.94 and 114.24 → 112.44 µs, all with zero allocations.
+GateEqGTEGeo/K65/W100 (30x) measured 12.56 → 12.51 ms, 3,232 allocs/op
+on both. No reproducible regression was established across these controls.

@@ -27,6 +27,7 @@ type candidateMaskOperand[T any] interface {
 // before either public batch route can use an unchecked specialized dispatch.
 func (r *allRule[T]) prepareNarrowMaskOperands() {
 	r.shortBatchAnchor = 0
+	r.geoDirectGroups = false
 	if len(r.children) < 2 || len(r.children) > 8 {
 		return
 	}
@@ -59,6 +60,9 @@ func (r *allRule[T]) prepareNarrowMaskOperands() {
 	}
 
 	r.maskEqualityOrder = equality
+	// A wildcard or coarsened equality operand can reuse a group-wide mask.
+	// Keep it on Typed and reserve direct groups for exact postings.
+	r.geoDirectGroups = r.geoLimit != 0 && r.emptyKeys == equality
 }
 
 type candidateMaskSource[T any] interface {

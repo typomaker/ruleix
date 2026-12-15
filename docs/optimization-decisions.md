@@ -2,7 +2,7 @@
 
 This document is the canonical registry of Ruleix performance work. It records
 outcomes and supporting measurements.
-[Accepted geographic candidate and batch execution](geo-radius.md#candidate-and-batch-execution).
+[Geographic execution](geo-radius.md#candidate-and-batch-execution) and [adaptive group selection](geo-radius.md#adaptive-geographic-groups) are accepted.
 
 Statuses are **accepted**, **rejected**, or **open**. Numbers are measurements
 only when an entry identifies a baseline and candidate; otherwise the entry is

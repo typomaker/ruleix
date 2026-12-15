@@ -52,6 +52,7 @@ type allRule[T any] struct {
 	// set this flag and can distinguish an exact schema from an unprepared one.
 	planningPrepared bool
 	geoLimit         uint16
+	geoDirectGroups  bool
 	// executionCounters is nil in ordinary indexes. The internal A/B harness
 	// attaches it to make executor work observable without adding a public mode
 	// or API.

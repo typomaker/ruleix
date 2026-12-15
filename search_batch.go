@@ -276,7 +276,11 @@ func (ix *Index[C, ID]) searchBatchGroup(
 	case batchTyped:
 		// The source group is fixed across all operands. Decide once here,
 		// keeping tiny dispatch out of the legacy wide operand loop.
-		if card <= 2 {
+		if root.geoDirectGroups && directGeoGroup(len(rows), card) {
+			for i, row := range rows {
+				masks[i] = root.directGeoMask(values[row], ids, anchor, work)
+			}
+		} else if card <= 2 {
 			batchTypedTinyMasks(root, values, rows, ids, masks, anchor, work)
 		} else if root.orderedCandidates != 0 {
 			batchTypedAdaptiveGroups(root, values, rows, ids, masks, anchor, work)
