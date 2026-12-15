@@ -454,3 +454,30 @@ on this miss, which never reads a short list. The initial gap did not
 reproduce. BuildProbe CPU and allocation profiles (16x) attribute 19.06 →
 14.41 MiB of sampled allocation to UUID equality index reservation. Mixed
 Fresh CPU profiles used 60,000 requests per variant.
+
+### Search and allocation controls
+
+Under the same host settings, a preliminary mismatched test linkage (full
+baseline plus scale tests vs adaptive without scale tests) gave 2,195.5 vs
+2,386 ns for ProductionBatch/Repeated/broad/5 in six alternating 25,000x
+pairs. Do not attribute this to sharing. With the scale tests linked on both
+sides, four 10,000x rounds alternating forward and reverse order measured
+2,209.5 / 2,203.5 / 2,206.5 / 2,034 ns for 14c31d2f, 49377d83, 20d3f42e
+and 5002d9ed. The corresponding broad/15 medians were 3,341 / 3,312 /
+3,341 / 3,145.5 ns. A focused fixture independently measured broad/5 at
+2,185 / 2,242 / 2,189.5 / 2,016 ns. Empty wildcard masks stay zero, so
+5002d9ed skips the redundant Contains loop. Matched CPU and allocation
+profiles at 1,000,000x recorded 2,139 → 1,982 ns, zero allocations. CPU
+sampling was dominated by runtime.kevent and cannot explain the earlier
+linkage sensitivity. Six matched 25,000x pairs confirmed 2,172 → 2,012 ns
+against the baseline. Single-row results varied and require separate checks.
+
+BuildEqualityCardinality/IDsPerValue at 1,000x with CPU and allocation
+profiles reproduced extra bytes for 16 and 32 IDs. At 313 descriptors Go
+grew capacity to 575 instead of 341, and at 625 to 1,023 instead of 682.
+Cumulative array payload rose by 5,344 bytes in both cases. At the second
+key 5db63d04 reserves space for the remaining inline keys together.
+Baseline / 5002d9ed / 5db63d04 allocated 1,197,301 / 1,202,695 / 1,191,784
+B/op at 16 IDs and 1,157,679 / 1,163,071 / 1,157,663 at 32 IDs. Flat sampled
+allocation at equalityIndex.addWithBuffers was 150.56 / 157.79 / 136.29 MiB.
+These growth boundaries are runtime-specific.

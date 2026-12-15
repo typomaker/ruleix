@@ -97,7 +97,8 @@ Rule-схема + поток (constraint, external ID)
 ### Equality (`Include`)
 
 A missing query matches the wildcard alone. A present key adds its posting.
-Up to three keys use inline slots. The fourth promotes lookup to a map of
+Up to three keys use inline slots. Cold insertion of the second key reserves
+space for all three postings. The fourth promotes lookup to a map of
 keys to uint32 offsets. A singleton stores its ID directly. A short list
 stores 2–32 sorted distinct IDs through a GC-visible typed pointer and byte
 length and capacity. Only Build uses spare capacity. Larger lists use Roaring.
