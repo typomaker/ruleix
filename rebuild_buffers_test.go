@@ -11,12 +11,12 @@ func TestRebuildBufferOverflow(t *testing.T) {
 	for range 32 {
 		b.release(make([]uint32, 4))
 	}
-	require.Nil(t, b.overflow)
+	require.Nil(t, b.bins.overflow[1])
 	for range rebuildBinLimit + 1 {
 		b.release(make([]uint32, 4))
 	}
-	require.Len(t, b.overflow[1], rebuildBinLimit)
-	require.Nil(t, b.overflow[2])
+	require.Len(t, b.bins.overflow[1], rebuildBinLimit)
+	require.Nil(t, b.bins.overflow[2])
 	seen := make(map[*uint32]bool)
 	for range 32 + rebuildBinLimit + 1 {
 		list := b.acquire(4)
@@ -25,5 +25,5 @@ func TestRebuildBufferOverflow(t *testing.T) {
 		require.False(t, seen[ptr])
 		seen[ptr] = true
 	}
-	require.Empty(t, b.overflow[1])
+	require.Empty(t, b.bins.overflow[1])
 }

@@ -12,14 +12,33 @@ import (
 // A 32-entry limit captures most row-order reuse without a persistent pool or locks.
 const equalityBufferAdmission = 1024
 
-// The bin headers are allocated only after substantial replaced-array traffic.
-// Small/singleton builds keep just the lightweight workspace without a 4KB slab.
+// Allocate the slab only for substantial replacement traffic or prefix tracking.
+// Small/singleton builds keep just the lightweight workspace without a pointer slab.
 type equalityBuildBuffers struct {
-	bins     *[5][32][]uint32
+	bins     *equalityBins
 	counts   [5]uint8
-	released uint16
 	large    bool
-	overflow *rebuildBins
+	released uint16
+}
+
+type equalityBins struct {
+	small    [5][32]*uint32
+	overflow rebuildBins
+	prefixes *wildcardPrefix
+}
+
+func (b *equalityBuildBuffers) storage() *equalityBins {
+	if b.bins == nil {
+		b.bins = new(equalityBins)
+	}
+	return b.bins
+}
+
+func (b *equalityBuildBuffers) prefixes() *wildcardPrefix {
+	if b == nil || b.bins == nil {
+		return nil
+	}
+	return b.bins.prefixes
 }
 
 func equalityBufferSlot(capacity int) int {
@@ -44,12 +63,12 @@ func (b *equalityBuildBuffers) acquire(capacity int) []uint32 {
 	if b != nil && slot >= 0 && b.counts[slot] != 0 {
 		b.counts[slot]--
 		last := b.counts[slot]
-		buffer := b.bins[slot][last]
-		b.bins[slot][last] = nil
-		return buffer[:0]
+		buffer := b.bins.small[slot][last]
+		b.bins.small[slot][last] = nil
+		return unsafe.Slice(buffer, capacity)[:0]
 	}
-	if b != nil && b.overflow != nil && slot >= 0 {
-		if id := b.overflow.pop(slot); id != nil {
+	if b != nil && b.large && b.bins != nil && slot >= 0 {
+		if id := b.bins.overflow.pop(slot); id != nil {
 			return unsafe.Slice(id, capacity)[:0]
 		}
 	}
@@ -64,23 +83,20 @@ func (b *equalityBuildBuffers) release(buffer []uint32) {
 	if slot < 0 {
 		return
 	}
-	if b.bins == nil {
+	if b.released < equalityBufferAdmission {
 		b.released++
 		if b.released < equalityBufferAdmission {
 			return
 		}
-		b.bins = new([5][32][]uint32)
+		b.storage()
 	}
 	if b.counts[slot] == 32 {
 		if b.large {
-			if b.overflow == nil {
-				b.overflow = new(rebuildBins)
-			}
-			b.overflow.push(slot, unsafe.SliceData(buffer))
+			b.bins.overflow.push(slot, unsafe.SliceData(buffer))
 		}
 		return
 	}
-	b.bins[slot][b.counts[slot]] = buffer[:0]
+	b.bins.small[slot][b.counts[slot]] = unsafe.SliceData(buffer)
 	b.counts[slot]++
 }
 

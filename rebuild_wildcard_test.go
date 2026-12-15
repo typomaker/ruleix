@@ -45,10 +45,10 @@ func TestRebuildWildcardGapAndRepeat(t *testing.T) {
 	ids := &nodeIDAllocator{reuseEqualityBuffers: true}
 	schema := Include(func(v int) (int, bool) { return v, false })
 	state := schema.newState(ids, &buildStatistics{uniqueIDs: 5000}).(*prefixBuildRule[int, int, int])
-	ids.prefixes.enabled = true
+	ids.equalityBuffers.prefixes().enabled = true
 	for _, id := range []uint32{0, 1, 0, 4, 3} {
 		state.insert(0, id)
 	}
-	ids.prefixes.finish()
+	ids.equalityBuffers.prefixes().finish()
 	require.Equal(t, []uint32{0, 1, 3, 4}, state.wildcard.ToArray())
 }

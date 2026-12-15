@@ -22,18 +22,16 @@ func newRebuildIDs(expected int) *rebuildIDs {
 }
 
 func resolveID[ID comparable](table *rebuildIDs, fallback map[ID]uint32, values []ID, id ID) (uint32, bool) {
-	if table != nil {
-		hash := int(maphash.Comparable(table.seed, id))
-		for i := range 16 {
-			slot := &table.slots[(hash+i)&(len(table.slots)-1)]
-			if *slot == 0 {
-				next := uint32(len(values))
-				*slot = next + 1
-				return next, false
-			}
-			if values[*slot-1] == id {
-				return *slot - 1, true
-			}
+	hash := int(maphash.Comparable(table.seed, id))
+	for i := range 16 {
+		slot := &table.slots[(hash+i)&(len(table.slots)-1)]
+		if *slot == 0 {
+			next := uint32(len(values))
+			*slot = next + 1
+			return next, false
+		}
+		if values[*slot-1] == id {
+			return *slot - 1, true
 		}
 	}
 	ordinal, ok := fallback[id]

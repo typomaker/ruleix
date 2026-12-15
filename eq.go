@@ -282,8 +282,8 @@ func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics)
 	rule := &equalityBuildRule[T, V, K]{eqRule: state, buffers: ids.equalityBuffers}
 	if hints != nil && hints.uniqueIDs >= 1024 && state.values.hint == 0 {
 		r := &prefixBuildRule[T, V, K]{equalityBuildRule: rule,
-			prefix: wildcardPrefix{next: ids.prefixes, bitmap: state.wildcard}}
-		ids.prefixes = &r.prefix
+			prefix: wildcardPrefix{next: rule.buffers.prefixes(), bitmap: state.wildcard}}
+		rule.buffers.storage().prefixes = &r.prefix
 		return r
 	}
 	return rule

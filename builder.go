@@ -125,7 +125,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		return nil, buildStatistics{}, err
 	}
 	_, _, hasMemoryLimit, accountingErr := lossyBuildPressure(state)
-	for p := ids.prefixes; p != nil; p = p.next {
+	for p := ids.equalityBuffers.prefixes(); p != nil; p = p.next {
 		p.enabled = !hasMemoryLimit && accountingErr == nil
 	}
 	uniqueIDCapacity := 0
@@ -150,7 +150,17 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 			buildErr = fmt.Errorf("ruleix: entry %d: %w", entryIndex, err)
 			return false
 		}
-		internalID, exists := resolveID(table, internalIDs, values, id)
+		var internalID uint32
+		var exists bool
+		if table == nil {
+			internalID, exists = internalIDs[id]
+			if !exists {
+				internalID = uint32(len(values))
+				internalIDs[id] = internalID
+			}
+		} else {
+			internalID, exists = resolveID(table, internalIDs, values, id)
+		}
 		if !exists {
 			values = append(values, id)
 		}
@@ -169,7 +179,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	if buildErr != nil {
 		return nil, buildStatistics{}, buildErr
 	}
-	for p := ids.prefixes; p != nil; p = p.next {
+	for p := ids.equalityBuffers.prefixes(); p != nil; p = p.next {
 		p.finish()
 	}
 	if !streaming && options.observeWorkingUsage != nil {
