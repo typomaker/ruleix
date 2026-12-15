@@ -2,7 +2,7 @@
 
 This document is the canonical registry of Ruleix performance work. It records
 outcomes and supporting measurements.
-[Geographic execution](geo-radius.md#candidate-and-batch-execution), [adaptive group selection](geo-radius.md#adaptive-geographic-groups) and [multiword All groups](search-batch.md#multiword-groups) are accepted.
+[Geographic execution](geo-radius.md#candidate-and-batch-execution), [adaptive group selection](geo-radius.md#adaptive-geographic-groups) and [multiword All groups](search-batch.md#multiword-groups) are accepted. [Build-time group selection](prepared-groups.md) reserves memory for projections from BVH slack. It retains the bitmap and limits block bounds to spatially separated blocks.
 
 Statuses are **accepted**, **rejected**, or **open**. Numbers are measurements
 only when an entry identifies a baseline and candidate; otherwise the entry is

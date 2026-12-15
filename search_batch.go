@@ -56,7 +56,7 @@ type batchPostingSource[T any] interface {
 }
 
 // Capabilities come from All's existing Build-prepared execution descriptors.
-// No batch-specific state is retained in an Index or a recycled Local.
+// Prepared masks are immutable. Recycled contexts never retain a plan.
 func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batchStrategy, work *batchWork) bool {
 	if len(conditions) != len(found) {
 		panic("ruleix: batch destination length differs from conditions")
@@ -266,7 +266,17 @@ func (ix *Index[C, ID]) searchBatchGroup(
 		batchEveryEmpty(root, values, rows) {
 		return false
 	}
-	ids := batchPostingIDs(posting, scratch.ids[:0])
+	var ids []uint32
+	if g := ix.prepared.lookup(anchor, posting); g != nil {
+		if g.columns != nil {
+			reuse := len(rows) > 1 && len(root.children) > 2
+			return ix.searchWideGroup(root, local, values, found, rows, posting, anchor, reuse, work)
+		}
+		ids = g.ids
+	}
+	if ids == nil {
+		ids = batchPostingIDs(posting, scratch.ids[:0])
+	}
 	if work != nil {
 		work.groups++
 	}

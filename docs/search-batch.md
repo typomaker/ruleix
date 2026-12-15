@@ -25,8 +25,8 @@ miss cohorts, independent scalar correctness checks and ordered query digests.
 ## Selected execution
 
 The planner reuses the execution descriptors and physical representations
-already prepared by Build. There is no reflection, customer-field recognition,
-new Index field, new context field or batch-specific Build traversal. A rule's
+already prepared by Build. Eligible geographic roots can retain an immutable
+[posting projection](prepared-groups.md) in the index. A rule's
 own optional getter values and comparator semantics define its query keys.
 
 1. Validate outer lengths. The call owns a stack-allocated private context using
@@ -86,7 +86,7 @@ decoded IDs. This is the upper end of the measured range.
 
 The existing pool owns posting groups. Stack scratch belongs to one group,
 independent of row count. No pointers to a query or index survive the call.
-Decode each needed posting once in increasing internal ID order. Keep the last
+Reuse prepared IDs or decode once in increasing internal ID order. Keep the last
 partial word masked. Resolve each remaining posting, compiled boundary
 pair and unit vector once per row. Equality comes first. Missing values
 retain the individual wildcard semantics of each operand. A disjoint

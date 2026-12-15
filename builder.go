@@ -38,6 +38,7 @@ type Index[C any, ID comparable] struct {
 	observedLocals     sync.Pool
 	localTelemetry     atomic.Uint64
 	localInspectors    [][]*inspectorRuntime
+	prepared           *preparedPlan[C]
 }
 
 // localContext keeps per-node cached results for one batch.
@@ -90,6 +91,7 @@ func buildIndex[C any, ID comparable](
 		// iterator. Compiled leaves accept later values directly, so this does not
 		// add a wrapper or another operation to the published search path.
 		enableStreaming: true,
+		groups:          adaptiveGroup,
 	})
 }
 
@@ -106,6 +108,7 @@ type buildOptions struct {
 	identityLossy            bool
 	observeWorkingUsage      func(usage, target uint64)
 	disableBetweenCompaction bool
+	groups                   groupFeatures
 }
 
 //nolint:gocognit // The build pipeline is intentionally kept in one linear ownership scope.
@@ -285,6 +288,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	prepareRuleSearch(ix.root)
 	if r, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil && len(ix.exclusions) == 0 {
 		r.prepareNarrowMaskOperands()
+		ix.prepared = r.prepareGroups(options.groups)
 	}
 	//nolint:nestif // Native publication remains in one ownership phase after bitmap preparation.
 	if len(inspections) == 0 && supportsNativeExecution(ix.root) {

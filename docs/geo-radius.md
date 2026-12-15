@@ -277,3 +277,99 @@ GateEqGTEGeo/K65/W100 (30x) measured 12.56 → 12.51 ms, 3,232 allocs/op
 on both. No reproducible regression was established across these controls.
 
 The later [multiword planner](search-batch.md#multiword-groups) extends eligible All batches through 2,048 candidates.
+
+## Prepared group controls
+
+These measurements use the [Build preparation study](prepared-groups.md)
+environment, sources, feature names and request widths. The first column
+of each comparison is d27ef12d. The second uses adaptive preparation.
+
+### Shuffled geographic fixture
+
+Use docs/experiments/geo/cost_test.go with 102,400 IDs and
+`-run '^$' -bench '^BenchmarkCost$/^(GateGeo|GateEqGeo|GateEqGTEGeo|GateEq)$/^K(1|8|16|32|64|65|256)$/^W(1|100)$' -benchtime=100ms -benchmem`.
+Two processes per version in ABBA order. Medians in µs/request at W=100.
+The ordered CompareBy control takes the existing fallback.
+
+| K | GateGeo | GateEqGeo | GateEq | GateEqGTEGeo |
+| --- | --- | --- | --- | --- |
+| 1 | 12.06 → 12.18 | 22.74 → 23.29 | 18.00 → 18.59 | 61.40 → 55.21 |
+| 8 | 25.38 → 22.38 | 63.95 → 59.08 | 45.06 → 42.22 | 294.98 → 271.78 |
+| 16 | 36.46 → 30.89 | 99.40 → 93.07 | 67.86 → 68.71 | 519.64 → 493.70 |
+| 32 | 69.32 → 55.29 | 184.09 → 165.45 | 119.57 → 113.36 | 935.76 → 941.56 |
+| 64 | 159.93 → 109.79 | 331.14 → 318.68 | 212.44 → 209.28 | 1792.86 → 1733.85 |
+| 65 | 112.80 → 86.00 | 322.75 → 282.79 | 195.32 → 189.54 | 13056.34 → 13134.05 |
+| 256 | 242.85 → 191.64 | 574.35 → 621.25 | 247.99 → 244.65 | 13749.80 → 13470.75 |
+
+A separate 100ms screen per mode uses the same public fixture with
+only the internal Build feature constant changed in a staging copy.
+Columns are W=100 µs/request. Unavailable projections are no-ops.
+
+| Mode | Geo65 | Geo256 | EqGeo65 | EqGeo256 |
+| --- | --- | --- | --- | --- |
+| Base | 112.36 | 259.54 | 300.75 | 570.23 |
+| A | 100.20 | 275.43 | 307.21 | 617.21 |
+| B | 100.84 | 239.03 | 307.01 | 527.18 |
+| C | 121.33 | 314.68 | 331.93 | 679.96 |
+| D | 148.16 | 327.06 | 360.26 | 751.15 |
+| E | 165.64 | 261.77 | 342.22 | 601.69 |
+| F | 136.25 | 314.13 | 354.53 | 652.81 |
+| G | 140.84 | 289.59 | 351.64 | 656.53 |
+| AB | 110.95 | 215.20 | 328.44 | 586.04 |
+| ABCD | 99.35 | 212.73 | 336.17 | 619.00 |
+| ABE | 90.02 | 200.08 | 298.50 | 537.39 |
+| ABEF | 103.25 | 188.29 | 299.16 | 557.97 |
+| ABEG | 88.08 | 257.01 | 278.61 | 517.32 |
+| ABEFG | 79.40 | 180.42 | 278.62 | 525.96 |
+| All | 92.95 | 180.61 | 290.39 | 510.05 |
+| -A | 108.39 | 171.40 | 279.98 | 547.80 |
+| -B | 102.93 | 228.78 | 306.92 | 551.59 |
+| -C | 72.11 | 183.66 | 346.43 | 501.80 |
+| -D | 75.44 | 167.32 | 275.99 | 508.75 |
+| -E | 86.17 | 195.04 | 287.12 | 572.05 |
+| -F | 102.84 | 169.03 | 315.33 | 506.72 |
+| -G | 73.44 | 173.78 | 272.17 | 489.24 |
+| H | 89.30 | 199.97 | 281.37 | 535.26 |
+
+### Geographic Build detail
+
+For the same K256 fixture, use the sampled Build protocol above, then
+100 warmup and 256 timed batches cycling through the original 10,000
+queries. One process, one build per mode and shape. Each cell below lists
+Build ms / allocated and peak MB / allocation count / live B per ID /
+Search p50 and p99 µs / break-even requests. Warmed Search reported
+0 B/op and 0 allocs/op. Single samples are sensitive to scheduling.
+
+| Mode | GateGeo | GateEqGeo |
+| --- | --- | --- |
+| Base | 83.51 / 44.587 / 13776 / 91.03 / 231.79 / 283.75 / – | 72.77 / 45.519 / 26420 / 91.25 / 539.50 / 626.92 / – |
+| A | 66.10 / 44.587 / 13778 / 91.03 / 230.25 / 250.00 / 0 | 70.82 / 45.519 / 26423 / 91.25 / 538.54 / 615.42 / 0 |
+| B | 66.15 / 45.035 / 13784 / 95.32 / 178.42 / 192.12 / 0 | 70.64 / 45.967 / 26428 / 95.55 / 512.92 / 620.79 / 0 |
+| C | 65.97 / 44.587 / 13776 / 91.03 / 231.83 / 275.17 / – | 71.85 / 45.519 / 26420 / 91.25 / 585.29 / 761.58 / – |
+| D | 66.08 / 44.587 / 13776 / 91.03 / 232.62 / 260.33 / – | 70.74 / 45.519 / 26420 / 91.25 / 539.46 / 572.83 / 0 |
+| E | 66.43 / 45.092 / 13785 / 95.88 / 208.50 / 225.46 / 0 | 71.07 / 46.073 / 26429 / 96.59 / 517.08 / 592.62 / 0 |
+| F | 67.05 / 44.703 / 13785 / 92.08 / 232.75 / 242.96 / – | 72.23 / 45.684 / 26430 / 92.79 / 542.54 / 604.33 / – |
+| G | 67.36 / 44.765 / 13785 / 92.68 / 232.62 / 329.04 / – | 71.39 / 45.746 / 26429 / 93.39 / 541.58 / 613.25 / – |
+| AB | 66.48 / 45.035 / 13785 / 95.32 / 176.92 / 185.71 / 0 | 70.42 / 45.967 / 26429 / 95.55 / 485.12 / 534.79 / 0 |
+| ABCD | 67.91 / 45.035 / 13785 / 95.32 / 176.75 / 184.38 / 0 | 70.48 / 45.967 / 26429 / 95.55 / 482.88 / 575.21 / 0 |
+| ABE | 66.92 / 45.502 / 13787 / 99.88 / 154.12 / 163.08 / 0 | 70.84 / 46.483 / 26431 / 100.59 / 460.08 / 490.38 / 0 |
+| ABEF | 67.44 / 45.522 / 13788 / 100.08 / 155.08 / 208.21 / 0 | 71.55 / 46.504 / 26432 / 100.79 / 463.92 / 595.12 / 0 |
+| ABEG | 67.90 / 45.584 / 13788 / 100.68 / 155.00 / 166.12 / 0 | 72.19 / 46.565 / 26432 / 101.39 / 461.00 / 510.29 / 0 |
+| ABEFG | 67.47 / 45.604 / 13789 / 100.88 / 155.62 / 233.04 / 0 | 72.17 / 46.585 / 26433 / 101.59 / 464.00 / 670.58 / 0 |
+| All | 69.20 / 45.604 / 13790 / 100.88 / 160.54 / 204.79 / 0 | 72.87 / 46.585 / 26433 / 101.59 / 461.12 / 490.67 / 2 |
+| -A | 68.34 / 45.604 / 13788 / 100.88 / 157.08 / 201.54 / 0 | 72.08 / 46.585 / 26432 / 101.59 / 461.67 / 492.33 / 0 |
+| -B | 68.49 / 45.195 / 13788 / 96.88 / 209.08 / 220.50 / 0 | 73.48 / 46.176 / 26432 / 97.59 / 518.21 / 612.79 / 34 |
+| -C | 67.53 / 45.604 / 13789 / 100.88 / 155.71 / 165.54 / 0 | 72.72 / 46.585 / 26433 / 101.59 / 463.25 / 510.96 / 0 |
+| -D | 68.53 / 45.604 / 13789 / 100.88 / 155.83 / 163.96 / 0 | 72.01 / 46.585 / 26433 / 101.59 / 458.75 / 493.67 / 0 |
+| -E | 67.96 / 45.195 / 13788 / 96.88 / 179.21 / 190.46 / 0 | 72.61 / 46.176 / 26432 / 97.59 / 486.79 / 533.67 / 0 |
+| -F | 67.55 / 45.584 / 13788 / 100.68 / 156.67 / 178.21 / 0 | 71.78 / 46.565 / 26432 / 101.39 / 462.42 / 501.25 / 0 |
+| -G | 67.53 / 45.522 / 13788 / 100.08 / 155.21 / 169.79 / 0 | 72.28 / 46.504 / 26432 / 100.79 / 467.38 / 632.00 / 0 |
+| H | 67.45 / 51.720 / 13789 / 90.19 / 197.58 / 230.29 / 0 | 71.90 / 52.652 / 26433 / 90.41 / 483.04 / 576.17 / 0 |
+
+The short GateEqGeo/K256 screen included a 705 µs candidate outlier.
+Repeat K64 and K256 at W100 for 500ms, ABBA then BAAB, four samples
+per binary. GateEqGeo measured 297.31 → 284.96 µs and 568.30 → 519.12 µs.
+GateGeo measured 111.85 → 97.30 µs and 250.88 → 179.87 µs. Both shapes
+reported zero allocations. Separate one-second GateEqGeo/K256 CPU profiles
+showed 27% and 35% flat time in Roaring binary search. The initial increase
+did not reproduce. K64 does not use a prepared group.

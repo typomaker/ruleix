@@ -151,12 +151,12 @@ func appendWideBounds[ID comparable](p wideCheck, posting *equalitySet, values [
 }
 
 // Chunked keeps just one live word through the entire predicate chain.
-func chunkedFilter(ids []uint32, checks []wideCheck, out []uint64) {
+func (g *preparedGroup) chunkedFilter(ids []uint32, checks []wideCheck, out []uint64) {
 	for i := range out {
 		block := ids[i*64 : min(len(ids), i*64+64)]
 		mask := batchAllBits(len(block))
 		for j := range checks {
-			mask = checks[j].filter(block, mask)
+			mask = g.filter(&checks[j], j, i, block, mask)
 			if mask == 0 {
 				break
 			}
@@ -167,11 +167,11 @@ func chunkedFilter(ids []uint32, checks []wideCheck, out []uint64) {
 
 // Wide applies each operand to all live words before advancing. Cache the
 // first operand independently when later queries change only the suffix.
-func wideFilter(ids []uint32, checks []wideCheck, out, prefix []uint64, reuse bool) {
+func (g *preparedGroup) wideFilter(ids []uint32, checks []wideCheck, out, prefix []uint64, reuse bool) {
 	if !reuse {
 		for i := range prefix {
 			block := ids[i*64 : min(len(ids), i*64+64)]
-			prefix[i] = checks[0].filter(block, batchAllBits(len(block)))
+			prefix[i] = g.filter(&checks[0], 0, i, block, batchAllBits(len(block)))
 		}
 	}
 	copy(out, prefix)
@@ -179,7 +179,7 @@ func wideFilter(ids []uint32, checks []wideCheck, out, prefix []uint64, reuse bo
 		alive := false
 		for i, mask := range out {
 			if mask != 0 {
-				out[i] = checks[j].filter(ids[i*64:], mask)
+				out[i] = g.filter(&checks[j], j, i, ids[i*64:], mask)
 				alive = alive || out[i] != 0
 			}
 		}
@@ -207,10 +207,17 @@ func wideOperands[C any](root *allRule[C], anchor int, ops *[7]wideOperand[C]) i
 	return n
 }
 
-func prepareWideRow[C any](ops []wideOperand[C], checks []wideCheck, value C, previous bool) (same, reuse bool) {
+func prepareWideRow[C any](
+	g *preparedGroup, ops []wideOperand[C], checks []wideCheck, value C, previous bool,
+) (same, reuse bool) {
 	same = previous
 	for j, op := range ops {
 		p := op.prepareWide(value)
+		if p.geo.valid && g != nil && g.columns != nil {
+			if box := g.columns[j].box; box != nil && !box.contains(p.geo.q) {
+				p.geo.valid = false
+			}
+		}
 		same = same && p == checks[j]
 		if j == 0 {
 			reuse = same
@@ -224,8 +231,10 @@ func (ix *Index[C, ID]) searchWideGroup(
 	root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, rows []int,
 	posting *equalitySet, anchor int, wide bool, work *batchWork,
 ) bool {
-	var ops [7]wideOperand[C]
-	n := wideOperands(root, anchor, &ops)
+	var buf [7]wideOperand[C]
+	ops := ix.prepared.operands(root, anchor, &buf)
+	n := len(ops)
+	g := ix.prepared.lookup(anchor, posting)
 	// Build disables native masks for exclusions. Reusing the previous output
 	// also requires that there be no per-condition exclusion at the output edge.
 	if n == 0 || len(ix.exclusions) != 0 {
@@ -233,20 +242,23 @@ func (ix *Index[C, ID]) searchWideGroup(
 	}
 	var storage [wideLimit]uint32
 	var ids []uint32
+	if g != nil {
+		ids = g.ids
+	}
 	large := posting.cardinality() > allCheapDirectIDScanLimit
 	var result, first wideWords
 	var checks [7]wideCheck
 	if work != nil {
 		work.groups++
 		scratch := unsafe.Sizeof(batchScratch{}) + unsafe.Sizeof(storage) + 2*unsafe.Sizeof(result) +
-			unsafe.Sizeof(checks) + unsafe.Sizeof(ops)
+			unsafe.Sizeof(checks) + unsafe.Sizeof(buf)
 		work.peakScratchBytes = max(work.peakScratchBytes, uint64(scratch))
 	}
 	var last []ID
 	var disjoint bool
 	matched := false
 	for k, row := range rows {
-		same, reuse := prepareWideRow(ops[:n], checks[:n], values[row], k != 0)
+		same, reuse := prepareWideRow(g, ops, checks[:n], values[row], k != 0)
 		// Beyond the direct Geo limit the bitmap planner can prove an
 		// empty equality intersection cheaply. Preserve that shortcut and
 		// memoize the proof until the leading posting changes.
@@ -267,9 +279,9 @@ func (ix *Index[C, ID]) searchWideGroup(
 		}
 		words := (len(ids) + 63) / 64
 		if wide {
-			wideFilter(ids, checks[:n], result[:words], first[:words], reuse)
+			g.wideFilter(ids, checks[:n], result[:words], first[:words], reuse)
 		} else {
-			chunkedFilter(ids, checks[:n], result[:words])
+			g.chunkedFilter(ids, checks[:n], result[:words])
 		}
 		dst := found[row]
 		for i, mask := range result[:words] {
@@ -289,7 +301,8 @@ func (ix *Index[C, ID]) searchMultiwordGroup(
 	root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, rows []int,
 	posting *equalitySet, anchor int, work *batchWork,
 ) bool {
-	if len(rows) != 1 || len(root.children) != 2 || root.orderedCandidates == 0 || posting.bits == nil {
+	if len(rows) != 1 || len(root.children) != 2 || root.orderedCandidates == 0 ||
+		posting.bits == nil || ix.prepared.lookup(anchor, posting) != nil {
 		reusePrefix := len(rows) > 1 && len(root.children) > 2
 		return ix.searchWideGroup(root, local, values, found, rows, posting, anchor, reusePrefix, work)
 	}
