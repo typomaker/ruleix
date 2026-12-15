@@ -18,6 +18,8 @@ type equalityBuildBuffers struct {
 	bins     *[5][32][]uint32
 	counts   [5]uint8
 	released uint16
+	large    bool
+	overflow *rebuildBins
 }
 
 func equalityBufferSlot(capacity int) int {
@@ -46,6 +48,11 @@ func (b *equalityBuildBuffers) acquire(capacity int) []uint32 {
 		b.bins[slot][last] = nil
 		return buffer[:0]
 	}
+	if b != nil && b.overflow != nil && slot >= 0 {
+		if id := b.overflow.pop(slot); id != nil {
+			return unsafe.Slice(id, capacity)[:0]
+		}
+	}
 	return make([]uint32, 0, capacity)
 }
 
@@ -65,6 +72,12 @@ func (b *equalityBuildBuffers) release(buffer []uint32) {
 		b.bins = new([5][32][]uint32)
 	}
 	if b.counts[slot] == 32 {
+		if b.large {
+			if b.overflow == nil {
+				b.overflow = new(rebuildBins)
+			}
+			b.overflow.push(slot, unsafe.SliceData(buffer))
+		}
 		return
 	}
 	b.bins[slot][b.counts[slot]] = buffer[:0]

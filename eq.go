@@ -274,6 +274,9 @@ func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics)
 	if ids.equalityBuffers == nil {
 		ids.equalityBuffers = new(equalityBuildBuffers)
 	}
+	if state.values.hint >= 65536 {
+		ids.equalityBuffers.large = true
+	}
 	return &equalityBuildRule[T, V, K]{eqRule: state, buffers: ids.equalityBuffers}
 }
 func (*eqRule[T, V, K]) validate(T) error { return nil }
