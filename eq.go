@@ -266,7 +266,7 @@ func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics)
 		nodeID: id, get: r.get, codec: r.codec,
 		encode: r.encode, coarsen: r.coarsen, less: r.less, firstGeneration: r.firstGeneration,
 		wildcard: roaring.New(),
-		values:   newEqualityIndex[K](capacityHint(hints.node(id).equalityValues)),
+		values:   newEqualityIndex[K](hints.node(id).equalityCapacity()),
 	}
 	if !ids.reuseEqualityBuffers {
 		return state

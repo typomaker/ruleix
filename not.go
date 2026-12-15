@@ -30,7 +30,7 @@ func (r *notRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatistics) R
 	return &notRule[T, V]{
 		nodeID: id,
 		get:    r.get,
-		values: newEqualityIndex[V](capacityHint(hints.node(id).equalityValues)),
+		values: newEqualityIndex[V](hints.node(id).equalityCapacity()),
 	}
 }
 func (*notRule[T, V]) validate(T) error { return nil }

@@ -394,10 +394,11 @@ type orderedBuildStatistics struct {
 }
 
 type nodeBuildStatistics struct {
-	equalityValues int
-	ordered        orderedBuildStatistics
-	between        [2]orderedBuildStatistics
-	compareBy      [5]orderedBuildStatistics
+	equalityValues   int
+	previousEquality int
+	ordered          orderedBuildStatistics
+	between          [2]orderedBuildStatistics
+	compareBy        [5]orderedBuildStatistics
 }
 
 type buildStatistics struct {

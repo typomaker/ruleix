@@ -72,6 +72,7 @@ func (b *Builder[C, ID]) Build(entries iter.Seq2[C, ID]) (*Index[C, ID], error) 
 	// Publish statistics only after the input sequence has returned and the
 	// complete index has passed validation. Failed builds must leave the last
 	// successful hints intact for the next rebuild.
+	statistics.rememberEquality(&b.hints)
 	b.hints = statistics
 	return ix, nil
 }
