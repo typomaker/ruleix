@@ -27,9 +27,9 @@ func TestHouseRadiusFixture(t *testing.T) {
 	rows[6].StoreUUID = id(11)
 	f := makeHouseRadiusFixture(rows, ids, 2)
 	require.Equal(t, f, makeHouseRadiusFixture(rows, ids, 2))
-	require.Equal(t, []int{2, 2, 1}, f.occupancy)
-	require.Len(t, f.rows, 6)
-	require.Equal(t, ids[1:], f.ids)
+	require.Equal(t, []int{1, 1, 1, 1, 1}, f.occupancy)
+	require.Len(t, f.rows, 7)
+	require.Equal(t, ids, f.ids)
 	ix, err := ruleix.New[houseRadiusRow, uuid.UUID](houseRadiusSchema()).Build(ruleix.Zip(f.rows, f.ids))
 	require.NoError(t, err)
 	q := make([]houseRadiusRow, len(rows)+1)
@@ -39,7 +39,7 @@ func TestHouseRadiusFixture(t *testing.T) {
 	dst := make([][]uuid.UUID, len(q))
 	require.True(t, ix.Search(q, dst))
 	require.Equal(t, []uuid.UUID{id(20), id(21)}, dst[0])
-	require.Equal(t, dst[0], dst[2])
+	require.Equal(t, []uuid.UUID{id(20)}, dst[2])
 	require.Equal(t, []uuid.UUID{id(20)}, dst[1])
 	require.Equal(t, []uuid.UUID{id(22)}, dst[4])
 	require.Empty(t, dst[len(rows)])
@@ -76,6 +76,7 @@ func TestHouseRadiusDump(t *testing.T) {
 		t.Run(fmt.Sprint(size), func(t *testing.T) {
 			f := makeHouseRadiusFixture(rows, ids, size)
 			links, largest := f.checkHomes(t, rows, ids, size)
+			require.Equal(t, eligibleLinks(original), links)
 			ix, err := ruleix.New[houseRadiusRow, uuid.UUID](houseRadiusSchema()).Build(ruleix.Zip(f.rows, f.ids))
 			require.NoError(t, err)
 			var total houseCounts
@@ -94,9 +95,10 @@ func TestHouseRadiusDump(t *testing.T) {
 func (f *houseRadiusFixture) checkHomes(
 	t *testing.T, rows []productionDumpConstraint, ids []uuid.UUID, size int) (int, int) {
 	t.Helper()
-	require.Equal(t, (len(f.buyers)+size-1)/size, len(f.centers))
+	require.Len(t, f.home, len(f.buyers))
 	for i, p := range f.centers {
-		require.Equal(t, min(size, len(f.buyers)-i*size), f.occupancy[i])
+		require.Positive(t, f.occupancy[i])
+		require.LessOrEqual(t, f.occupancy[i], size)
 		for _, other := range f.centers[:i] {
 			if houseDistance(p, other) <= 2*houseMeters {
 				t.Fatal("overlapping homes")
@@ -183,9 +185,7 @@ func (c *houseCounts) verify(t *testing.T, f *houseRadiusFixture, ix *ruleix.Ind
 		slices.SortFunc(want, func(a, b uuid.UUID) int { return original.ranks[a] - original.ranks[b] })
 		require.True(t, slices.Equal(want, dst[i]), "offer %d expected %d matches, got %d", i, len(want), len(dst[i]))
 		require.Len(t, slices.Compact(dst[i]), len(want))
-		for _, id := range original.matches(req[i]) {
-			require.Contains(t, want, id)
-		}
+		require.True(t, slices.Equal(original.matches(req[i]), dst[i]), "UUID mismatch at offer %d", i)
 		if len(want) > 0 {
 			c.hits++
 			c.matches += len(want)
@@ -193,4 +193,95 @@ func (c *houseCounts) verify(t *testing.T, f *houseRadiusFixture, ix *ruleix.Ind
 		}
 	}
 	require.Equal(t, anyHit, found)
+}
+
+func eligibleLinks(o productionScanOracle) int {
+	n := 0
+	for _, positions := range o.buyers {
+		seen := make(map[uuid.UUID]bool)
+		for _, j := range positions {
+			seen[o.ids[j]] = true
+		}
+		n += len(seen)
+	}
+	return n
+}
+
+func TestHouseGroups(t *testing.T) {
+	id := func(n byte) uuid.UUID { return uuid.UUID{n} }
+	a := productionDumpConstraint{productionDumpOffer: productionDumpOffer{id(10), "mon", "fast"}}
+	b := a
+	b.StoreUUID = id(11)
+	var rows []productionDumpConstraint
+	var ids []uuid.UUID
+	add := func(buyer, modifier byte, row productionDumpConstraint) {
+		row.CustomerUUID = id(buyer)
+		rows = append(rows, row)
+		ids = append(ids, id(modifier))
+	}
+	// Order and duplicate rows do not change a buyer's profile.
+	add(1, 20, a)
+	add(1, 21, b)
+	add(2, 21, b)
+	add(2, 20, a)
+	add(2, 20, a)
+	add(3, 20, a)
+	add(3, 21, b)
+	for i, change := range []func(*productionDumpConstraint){
+		func(r *productionDumpConstraint) { r.StoreUUID = id(12) },
+		func(r *productionDumpConstraint) { r.SlotDay = "tue" },
+		func(r *productionDumpConstraint) { r.SlotType = "slow" },
+		func(r *productionDumpConstraint) { r.Activity.until = time.Unix(1, 0) },
+		func(r *productionDumpConstraint) { r.SlotTime.since = time.Unix(1, 0) },
+	} {
+		r := a
+		change(&r)
+		add(byte(i+4), 20, r)
+		add(byte(i+4), 21, b)
+	}
+	add(9, 22, a)
+	add(9, 21, b)
+	f := makeHouseRadiusFixture(rows, ids, 2)
+	require.Len(t, f.centers, 8)
+	require.Equal(t, f.home[id(1)], f.home[id(2)])
+	require.NotEqual(t, f.home[id(1)], f.home[id(3)])
+	require.Len(t, f.rows, 16)
+	require.Len(t, makeHouseRadiusFixture(rows, ids, 50).centers, 7)
+}
+
+// The exhaustive mode replays exactly the timed streams, outside the timer.
+// The default covers every source offer, including the absent-key cohorts.
+func TestHouseRadiusFreshParity(t *testing.T) {
+	if os.Getenv("RULEIX_PRODUCTION_DUMP") == "" {
+		t.Skip("set RULEIX_PRODUCTION_DUMP to compare ordered results")
+	}
+	rows, ids := loadProductionDumpBenchmarkTB(t)
+	original, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
+	require.NoError(t, err)
+	f := makeHouseRadiusFixture(rows, ids, 50)
+	geo, err := ruleix.New[houseRadiusRow, uuid.UUID](houseRadiusSchema()).Build(ruleix.Zip(f.rows, f.ids))
+	require.NoError(t, err)
+	full := os.Getenv("RULEIX_HOUSE_FULL") == "1"
+	for _, mode := range houseCohorts {
+		bank := productionBatchRequests(t, rows, ids, mode)
+		stream := newProductionRequestStream(t, bank, full)
+		count := len(bank)
+		if full {
+			count = 10000
+		}
+		raw := make([]productionDumpConstraint, productionDumpOffersPerRequest)
+		q := make([]houseRadiusRow, len(raw))
+		want, got := make([][]uuid.UUID, len(q)), make([][]uuid.UUID, len(q))
+		for j := range count {
+			stream.fill(t, raw)
+			f.project(q, raw)
+			for i := range q {
+				want[i], got[i] = want[i][:0], got[i][:0]
+			}
+			if original.Search(raw, want) != geo.Search(q, got) || !slices.EqualFunc(want, got, slices.Equal[[]uuid.UUID]) {
+				t.Fatalf("UUID and radius results differ for %s request %d", mode, j)
+			}
+		}
+		t.Logf("%s: %d matching requests", mode, count)
+	}
 }

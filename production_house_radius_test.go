@@ -40,37 +40,48 @@ func houseDistance(a, b ruleix.GeoPoint) float64 {
 	return 2 * 6371008.8 * math.Asin(math.Sqrt(min(1, h)))
 }
 
-// Order buyers by their lists of modifiers, most frequent modifier first.
-// Adjacent lists share a prefix where possible. UUIDs break every tie,
-// keeping the same buyer order across occupancies and map iteration orders.
-func houseBuyerOrder(rows []productionDumpConstraint, ids []uuid.UUID) []uuid.UUID {
-	offers := make(map[uuid.UUID][]uuid.UUID)
-	for i, r := range rows {
-		offers[r.CustomerUUID] = append(offers[r.CustomerUUID], ids[i])
-	}
-	var buyers []uuid.UUID
-	frequency := make(map[uuid.UUID]int)
-	for buyer, list := range offers {
-		buyers = append(buyers, buyer)
-		slices.SortFunc(list, compareHouseUUID)
-		offers[buyer] = slices.Compact(list)
-		for _, id := range offers[buyer] {
-			frequency[id]++
-		}
-	}
-	compare := func(a, b uuid.UUID) int {
-		return cmp.Or(cmp.Compare(frequency[b], frequency[a]), compareHouseUUID(a, b))
-	}
-	for _, list := range offers {
-		slices.SortFunc(list, compare)
-	}
-	slices.SortFunc(buyers, func(a, b uuid.UUID) int {
-		return cmp.Or(slices.CompareFunc(offers[a], offers[b], compare), compareHouseUUID(a, b))
-	})
-	return buyers
+type houseCondition struct {
+	id             uuid.UUID
+	offer          productionDumpOffer
+	activity, slot productionDumpRange
 }
 
-func compareHouseUUID(a, b uuid.UUID) int { return bytes.Compare(a[:], b[:]) }
+func conditionForHouse(r productionDumpConstraint, id uuid.UUID) houseCondition {
+	return houseCondition{id, r.productionDumpOffer, r.Activity, r.SlotTime}
+}
+
+// Assign stable ordinals to complete non-buyer tuples in input order.
+// A home may split a class at the occupancy cap but never join two classes.
+func houseGroups(rows []productionDumpConstraint, ids []uuid.UUID, limit int) [][]uuid.UUID {
+	ordinals := make(map[houseCondition]int)
+	profiles := make(map[uuid.UUID][]int)
+	for i, r := range rows {
+		k := conditionForHouse(r, ids[i])
+		if ordinals[k] == 0 {
+			ordinals[k] = len(ordinals) + 1
+		}
+		profiles[r.CustomerUUID] = append(profiles[r.CustomerUUID], ordinals[k])
+	}
+	buyers := make([]uuid.UUID, 0, len(profiles))
+	for buyer, list := range profiles {
+		slices.Sort(list)
+		profiles[buyer] = slices.Compact(list)
+		buyers = append(buyers, buyer)
+	}
+	slices.SortFunc(buyers, func(a, b uuid.UUID) int {
+		return cmp.Or(slices.Compare(profiles[a], profiles[b]), bytes.Compare(a[:], b[:]))
+	})
+	var groups [][]uuid.UUID
+	for len(buyers) > 0 {
+		n := 1
+		for n < min(len(buyers), limit) && slices.Equal(profiles[buyers[0]], profiles[buyers[n]]) {
+			n++
+		}
+		groups = append(groups, buyers[:n:n])
+		buyers = buyers[n:]
+	}
+	return groups
+}
 
 // Four synthetic cities, eight districts per city and 10 x 10 homes per
 // district. Separate neighboring centers by over 90 m. Cycle through cities
@@ -86,18 +97,16 @@ func houseCenter(i int) ruleix.GeoPoint {
 func makeHouseRadiusFixture(rows []productionDumpConstraint, ids []uuid.UUID, size int) houseRadiusFixture {
 	f := houseRadiusFixture{buyers: make(map[uuid.UUID]ruleix.GeoPoint), home: make(map[uuid.UUID]int)}
 	rng := rand.New(rand.NewPCG(1234, 7919))
-	for i, buyer := range houseBuyerOrder(rows, ids) {
-		h := i / size
-		if h == len(f.centers) {
-			f.centers = append(f.centers, houseCenter(h))
-			f.occupancy = append(f.occupancy, 0)
+	for h, group := range houseGroups(rows, ids, size) {
+		f.centers = append(f.centers, houseCenter(h))
+		f.occupancy = append(f.occupancy, len(group))
+		for _, buyer := range group {
+			p := f.centers[h]
+			// Different resident positions, all comfortably inside their own circle.
+			p.Lat += (rng.Float64() - .5) * .0002
+			p.Lon += (rng.Float64() - .5) * .0003
+			f.buyers[buyer], f.home[buyer] = p, h
 		}
-		p := f.centers[h]
-		// Different resident positions, all comfortably inside their own circle.
-		p.Lat += (rng.Float64() - .5) * .0002
-		p.Lon += (rng.Float64() - .5) * .0003
-		f.buyers[buyer], f.home[buyer] = p, h
-		f.occupancy[h]++
 	}
 	f.collapse(rows, ids)
 	return f
@@ -105,15 +114,13 @@ func makeHouseRadiusFixture(rows []productionDumpConstraint, ids []uuid.UUID, si
 
 func (f *houseRadiusFixture) collapse(rows []productionDumpConstraint, ids []uuid.UUID) {
 	type key struct {
-		house          int
-		id             uuid.UUID
-		offer          productionDumpOffer
-		activity, slot productionDumpRange
+		house     int
+		condition houseCondition
 	}
 	seen := make(map[key]struct{})
 	for i, r := range rows {
 		h := f.home[r.CustomerUUID]
-		k := key{h, ids[i], r.productionDumpOffer, r.Activity, r.SlotTime}
+		k := key{h, conditionForHouse(r, ids[i])}
 		if _, exists := seen[k]; exists {
 			continue
 		}

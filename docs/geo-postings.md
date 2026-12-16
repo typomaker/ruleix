@@ -62,12 +62,17 @@ ID through the reverse edges. No schema field or operand order is fixed.
 
 ## Reproduction
 
+The following House measurements use expanded coverage at d9a25a09.
+Use that revision of the fixture for these historical results. The
+[current House comparison](production-public-benchmark.md#house-radius)
+preserves existing customer eligibility and reports a different plan.
+
 Baseline 81682976 and the production changes in the commit introducing
 this document. Measured production diff SHA-256
 `3b23ecd6295a284a94fcc9a222b9af80200f862ee0ea55d9a1c06ce7111a25fd`
 using `git diff --cached -- '*.go' ':!*test.go'` before commit. Apple M1 Max, darwin/arm64, Go 1.27.3, GOMAXPROCS=1,
 GOGC=100. Runs were serialized. The
-[public House commands and data generation](production-public-benchmark.md#house-radius)
+public House commands and data generation at d9a25a09
 apply unchanged, including the UUID control. The local dump contains no
 real addresses. The requests use synthetic 30 m homes, four cities and
 eight districts per city. The same 10,000 Fresh requests per cohort

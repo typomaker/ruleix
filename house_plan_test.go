@@ -11,6 +11,8 @@ func HousePlanForTest[T any, ID comparable](ix *Index[T, ID], q []T) (string, in
 			continue
 		}
 		switch {
+		case geo.tree.post != nil && geo.tree.post.features&geoExactCells != 0:
+			kind = "Exact"
 		case geo.tree.grid != nil && geo.tree.grid.keys != nil:
 			kind = "sparse"
 		case geo.tree.grid != nil:

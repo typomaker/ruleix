@@ -11,10 +11,15 @@ import (
 	"github.com/typomaker/ruleix"
 )
 
+var houseCohorts = []string{
+	"mixed", "tiny", "medium", "broad", "zero", "storezero", "slotzero", "intersectzero"}
+
+// Occupancy limits apply within one exact eligibility class.
 var houseSizes = [...]int{10, 30, 50, 100, 200}
 
-// M1 Max Go 1.27.3, 3 x 10000x, Fresh/mixed/100 at 50 residents:
-// 315.57 us, p99 497.46 us, zero allocations. See docs/production-public-benchmark.md.
+// M1 Max Go 1.27.3, Fresh/mixed/100, cap 50, equal UUID eligibility.
+// Initial 10000x adaptive run 453.95 us, p99 666.00 us, zero allocations.
+// See docs/production-public-benchmark.md for repeats and forced plans.
 // Same Fresh cohorts, offers and request stream as BenchmarkProductionBatch.
 // Run with GOMAXPROCS=1 GOGC=100 -benchtime=10000x -benchmem.
 func BenchmarkProductionHouseRadius(b *testing.B) {
@@ -25,8 +30,7 @@ func BenchmarkProductionHouseRadius(b *testing.B) {
 			index, err := ruleix.New[houseRadiusRow, uuid.UUID](houseRadiusSchema()).Build(ruleix.Zip(f.rows, f.ids))
 			require.NoError(b, err)
 			b.Run("Fresh", func(b *testing.B) {
-				for _, mode := range []string{
-					"mixed", "tiny", "medium", "broad", "zero", "storezero", "slotzero", "intersectzero"} {
+				for _, mode := range houseCohorts {
 					b.Run(mode+"/100", func(b *testing.B) {
 						bank := productionBatchRequests(b, rows, ids, mode)
 						benchmarkProductionStream(b, index, bank, true, productionDumpOffersPerRequest, len(f.rows), f.project)
@@ -38,8 +42,8 @@ func BenchmarkProductionHouseRadius(b *testing.B) {
 	}
 }
 
-// M1 Max Go 1.27.3, GOMAXPROCS=1 GOGC=100, three samples, 50 residents:
-// 30.44 ms, 7413687 allocated B, 7671864 peak B, 1265596 retained B.
+// M1 Max Go 1.27.3, GOMAXPROCS=1 GOGC=100, cap 50, adaptive.
+// 59.03 ms, 14666480 allocated B, 14941 kB peak, 2134 kB retained.
 // Run Build and Retained at 12x. Fixture preparation stays outside Build.
 // Peak at 1x measures a single cold Build with collection disabled.
 func BenchmarkProductionHouseCost(b *testing.B) {
