@@ -199,16 +199,27 @@ func (g *geoGrid) pack(cs []geoCircle) []geoCircle {
 		next[i] = n
 		n += count
 	}
-	packed := make([]geoCircle, len(cs))
+
 	for i := range cs {
 		x, y := g.cell(cs[i].center, 0)
 		j := (y-g.originY)*g.width + x - g.originX
-		packed[next[j]] = cs[i]
-		cs[i].next = next[j]
+		cs[i].next = uint32(next[j])
 		next[j]++
 	}
 	for i, ref := range g.refs {
-		g.refs[i] = ref&^gridOffset | uint32(cs[ref&gridOffset].next)
+		g.refs[i] = ref&^gridOffset | cs[ref&gridOffset].next
 	}
-	return packed
+	// Move each circle to its final position before reusing next for ID chains.
+	permuteCircles(cs)
+	return cs
+}
+
+func permuteCircles(cs []geoCircle) {
+	for i := range cs {
+		for int(cs[i].next) != i {
+			j := cs[i].next
+			cs[i], cs[j] = cs[j], cs[i]
+		}
+		cs[i].next = 0
+	}
 }

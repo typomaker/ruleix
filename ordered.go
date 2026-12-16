@@ -216,7 +216,7 @@ func (r *orderedRule[T, V]) canonicalDescriptor() canonicalRuleDescriptor {
 }
 func (r *orderedRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatistics) Rule[T] {
 	id := ids.allocate()
-	state := r.newStateWithID(id, hints.node(id).ordered)
+	state := r.newStateWithID(id, hints.orderSize(hints.node(id).ordered, 1))
 	state.build.repeatedID = &ids.repeatedID
 	return state
 }

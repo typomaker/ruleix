@@ -179,6 +179,20 @@ if err != nil {
 }
 ```
 
+If you know roughly how many rows will arrive, pass the estimate when you
+create the builder. Count each call to `Add`, including wildcards and repeated IDs.
+
+```go
+b := schema.NewBuilder(ruleix.WithExpectedRows(len(constraints)))
+```
+
+The estimate applies only to this builder. It sets no limit on the input.
+Zero uses the schema forecast. A negative count or nil option causes a setup
+error. The last valid count wins when all options are valid. The schema learns
+from successful builds, including empty ones. Its [size forecasts](docs/build-and-local-lookup.md#build-sizing)
+increase immediately and decrease gradually. `Schema.Build` and `Zip` still
+consume the input once without a row estimate.
+
 Each builder creates one new index, which may be empty. `Add` processes
 each entry immediately. Setup errors surface on the first `Add` or `Build`.
 Both methods keep returning the first error. After success, both reject

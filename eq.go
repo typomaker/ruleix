@@ -84,6 +84,7 @@ func (i *equalityIndex[V]) addWithBuffers(value V, id uint32, buffers *equalityB
 		set.addWithBuffers(id, buffers)
 		return
 	}
+	i.maybeReserve(buffers)
 	if i.offsets == nil && i.count < uint8(len(i.keys)) {
 		i.appendInline(value, equalitySet{single: id})
 		return
@@ -128,6 +129,7 @@ func (i *equalityIndex[V]) addSet(value V, incoming *equalitySet) {
 		incoming.addToSet(set)
 		return
 	}
+	i.maybeReserve(nil)
 	if i.offsets == nil && i.count < uint8(len(i.keys)) {
 		i.appendInline(value, incoming.clone())
 		return
@@ -262,7 +264,7 @@ func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics)
 		nodeID: id, get: r.get, codec: r.codec,
 		encode: r.encode, coarsen: r.coarsen, less: r.less, firstGeneration: r.firstGeneration,
 		wildcard: roaring.New(),
-		values:   newEqualityIndex[K](hints.node(id).equalityCapacity()),
+		values:   sizedEquality[K](hints, id),
 	}
 	if !ids.reuseEqualityBuffers {
 		return state
@@ -270,7 +272,7 @@ func (r *eqRule[T, V, K]) newState(ids *nodeIDAllocator, hints *buildStatistics)
 	if ids.equalityBuffers == nil {
 		ids.equalityBuffers = new(equalityBuildBuffers)
 	}
-	if state.values.hint >= 65536 {
+	if state.values.hint >= 65536 || state.values.hint <= -65536 {
 		ids.equalityBuffers.large = true
 	}
 	rule := &equalityBuildRule[T, V, K]{eqRule: state, buffers: ids.equalityBuffers}
@@ -450,7 +452,8 @@ func (r *eqRule[T, V, K]) optimize(total uint64) Rule[T] {
 	return r
 }
 func (r *eqRule[T, V, K]) collectBuildStatistics(stats []nodeBuildStatistics) {
-	stats[r.nodeID].equalityValues = equalityObservation(len(r.values.sets))
+	r.values.finishSizing()
+	stats[r.nodeID].equalityValues = saturatedCount(len(r.values.sets))
 }
 func (r *eqRule[T, V, K]) prepareSearch() {
 	r.wildcardCount = encodeImmutableCardinality(r.wildcard.GetCardinality())

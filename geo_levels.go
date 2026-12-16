@@ -166,13 +166,7 @@ func (p levelPolicy) assign(f gridFrame, cs []geoCircle, groups levelBuckets) (l
 // the packed Exact directory builder. Restore original offsets before
 // publication. Neither adjacency table nor the circle array is permuted.
 func (s *levelScratch) makeLevel(f gridFrame, cs []geoCircle, ids []uint32, shift uint, budget int) (geoLevel, bool) {
-	if cap(s.local) < len(ids) {
-		s.local = make([]geoCircle, len(ids))
-	}
-	local := s.local[:len(ids)]
-	for j, k := range ids {
-		local[j] = cs[k]
-	}
+	local := s.levelCircles(cs, ids)
 	stats, _ := gridSummary(local)
 	stats.x, stats.y = f.x, f.y
 	frame := gridFrame{x: f.x, y: f.y, scale: math.Ldexp(f.scale, -int(shift))}
@@ -399,4 +393,29 @@ func levelSpacing(cs []geoCircle) float64 {
 	}
 	x, y, z := hi[0]-lo[0], hi[1]-lo[1], hi[2]-lo[2]
 	return math.Sqrt(max(x*y, y*z, z*x) / float64(len(cs)))
+}
+
+// A single level in original order can use the input directly. Merged
+// buckets may contain every circle in a different order.
+func (s *levelScratch) levelCircles(cs []geoCircle, ids []uint32) []geoCircle {
+	if len(ids) == len(cs) {
+		ordered := true
+		for j, k := range ids {
+			if uint32(j) != k {
+				ordered = false
+				break
+			}
+		}
+		if ordered {
+			return cs
+		}
+	}
+	if cap(s.local) < len(ids) {
+		s.local = make([]geoCircle, len(ids))
+	}
+	local := s.local[:len(ids)]
+	for j, k := range ids {
+		local[j] = cs[k]
+	}
+	return local
 }

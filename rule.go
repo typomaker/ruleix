@@ -285,6 +285,7 @@ func newMatchAllRule[T any](bits *roaring.Bitmap) Rule[T] {
 type nodeID uint32
 
 type nodeIDAllocator struct {
+	circles              *circleBuffer
 	equalityBuffers      *equalityBuildBuffers
 	reuseEqualityBuffers bool
 	repeatedID           bool
@@ -394,17 +395,18 @@ type orderedBuildStatistics struct {
 }
 
 type nodeBuildStatistics struct {
-	equalityValues   uint32
-	previousEquality uint32
-	ordered          orderedBuildStatistics
-	between          [2]orderedBuildStatistics
-	compareBy        [5]orderedBuildStatistics
+	equalityValues uint32
+	circles        uint32
+	ordered        orderedBuildStatistics
+	between        [2]orderedBuildStatistics
+	compareBy      [5]orderedBuildStatistics
 }
 
 type buildStatistics struct {
-	entries   int
-	uniqueIDs int
-	nodes     []nodeBuildStatistics
+	forecast, expected int
+	entries            int
+	uniqueIDs          int
+	nodes              []nodeBuildStatistics
 }
 
 // capacityHint adds five percent to the last observed size. It saturates at

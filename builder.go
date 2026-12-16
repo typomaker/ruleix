@@ -97,6 +97,7 @@ func buildIndex[C any, ID comparable](
 // fixtures compare the one-pass streaming policy with exact-first planning
 // without expanding the public build contract.
 type buildOptions struct {
+	expected               int
 	fallback               func(*geoTree)
 	compilePhysicalAliases bool
 	compileStrictAntonyms  bool
@@ -137,6 +138,8 @@ func (b *Builder[C, ID]) finish(collectStatistics bool) (*Index[C, ID], buildSta
 	// Only the ordered ID slice is needed during compilation.
 	b.table, b.internalIDs = nil, nil
 	ids, state, options := b.ids, b.state, b.options
+	ids.finishCircles()
+	b.values = trimExcess(b.values)
 	hasMemoryLimit, accountingErr := b.hasMemoryLimit, b.accountingErr
 	for p := ids.equalityBuffers.prefixes(); p != nil; p = p.next {
 		p.finish()

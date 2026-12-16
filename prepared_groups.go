@@ -64,7 +64,7 @@ func (r *smallBetweenRule[T, V]) groupData() groupInput {
 	return groupInput{wild: nonemptyWildcard(r.from.wildcard), until: nonemptyWildcard(r.until.wildcard), bounds: r.bounds}
 }
 func (r *geoRule[T]) groupData() groupInput {
-	if r.tree.post != nil && r.tree.post.features&geoIntern != 0 {
+	if uint64(len(r.tree.circles)) > uint64(^uint32(0)) || r.tree.post != nil && r.tree.post.features&geoIntern != 0 {
 		return groupInput{wild: nonemptyWildcard(r.wildcard)}
 	}
 	return groupInput{wild: nonemptyWildcard(r.wildcard), tree: &r.tree}
@@ -284,7 +284,7 @@ func (s *groupStorage) fill(c *groupColumn, in groupInput, ids []uint32, pos gro
 func (c *groupColumn) addGeo(t *geoTree, slot int, id uint32) {
 	link := t.heads[id]
 	if c.heads != nil {
-		c.heads[slot] = uint32(link)
+		c.heads[slot] = link
 	}
 	if c.box == nil && c.blocks == nil {
 		return

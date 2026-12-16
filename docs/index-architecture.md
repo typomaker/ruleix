@@ -16,7 +16,7 @@ Ruleix решает обратную задачу поиска: по одном�
 
 | Сущность | Ответственность |
 | --- | --- |
-| `Schema[C, ID]` | Owns the rule tree and successful build hints, including two equality counts per node. |
+| `Schema[C, ID]` | Owns the rule tree and one smoothed forecast per sizing counter. |
 | `Builder[C, ID]` | Owns one build, including the private rule state, ID lookup and streaming memory checks. |
 | `Rule[C]` | Закрытый интерфейс узла: валидация и вставка при сборке, оценка кардинальности и поиск во время запроса. |
 | `Index[C, ID]` | Неизменяемое скомпилированное дерево, таблица внешних ID, пул временных bitmap и вынесенные исключения. |
@@ -59,7 +59,7 @@ Rule-схема + поток (constraint, external ID)
 
 ## Сборка индекса
 `Schema.Build` checks for nil input, calls `NewBuilder`, stops iteration on the first `Add` error and calls `Builder.Build`. Invalid policies prevent iteration. Both entry points share these stages:
-1. Assign stable node numbers and reserve from successful build statistics. Growth in large equality fields can raise the usual 5% margin to 25%.
+1. Assign stable node numbers and reserve from successful build statistics. An optional `NewBuilder(WithExpectedRows(n))` scales reservations for this build. [Build sizing](build-and-local-lookup.md#build-sizing) covers each rule, compact geographic storage and deferred allocation.
 2. Входной поток читается один раз. Каждая запись валидируется, внешний ID
    дедуплицируется и переводится во внутренний `uint32`, после чего ID
    добавляется во все относящиеся к ограничению postings. See [ordered Build and Local planning](build-and-local-lookup.md) for duplicate insertion and interning.
@@ -85,6 +85,8 @@ Rule-схема + поток (constraint, external ID)
    [`strict-equality-antonyms.md`](strict-equality-antonyms.md).
 10. Ordered-структуры и остальные узлы подготавливаются к поиску; Roaring
    bitmap переводятся в copy-on-write режим до публикации индекса.
+
+Geographic compilation consumes contiguous circles. Unknown-size builds flatten full chunks once. Grid and group permutations borrow the link field before ID chains are installed. One-based links use 32 bits with native-width chains above the link limit.
 
 Only a successful Build publishes new hints and inspector snapshots. A failed Build leaves previous indexes and statistics intact. Large temporary ID tables store ordinals and check the actual external keys in the output vector. A bounded probe falls back to a normal map.
 
@@ -466,7 +468,7 @@ search path нет reflection. Интерфейсы остаются типиз�
 ## Параллелизм и жизненный цикл
 - `Index` неизменяем после `Build`; `Search` конкурентен.
 - Each Search call owns an independent private context and caller-owned outputs.
-- Builders may interleave. Serialize shared schema access, including finalization. Only the last successful completion updates hints. Published indexes remain independent.
+- Builders may interleave. Serialize shared schema access, including finalization. Every successful completion updates the current forecasts in completion order. Published indexes remain independent.
 - A builder consumes each entry immediately. Setup, insertion and finalization failures persist. Success closes the builder. Discarding an unfinished builder publishes nothing.
 - Максимальное число уникальных внешних ID ограничено пространством `uint32`.
 

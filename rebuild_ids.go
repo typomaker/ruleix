@@ -41,3 +41,51 @@ func resolveID[ID comparable](table *rebuildIDs, fallback map[ID]uint32, values 
 	}
 	return ordinal, ok
 }
+
+// Delay large reservations until enough distinct IDs arrive. Rehashing only
+// needs the ordered output keys, including keys in the overflow map.
+func (b *Builder[C, ID]) growIDs() {
+	n := len(b.values)
+	expected := n + 1
+	if b.reservation > 0 && b.reservation == b.options.expected && b.entries > n+n/16 && n < 131072 {
+		b.reservation = 0
+		return
+	}
+	if b.reservation > 0 && n >= reserveAt(b.reservation) {
+		expected = max(expected, b.reservation)
+		b.reservation = 0
+	}
+	if expected > 1<<29 {
+		return
+	}
+	table := newRebuildIDs(expected)
+	if table == nil {
+		m := make(map[ID]uint32, expected)
+		for key, id := range b.internalIDs {
+			m[key] = id
+		}
+		b.internalIDs = m
+	} else {
+		fallback := make(map[ID]uint32)
+		for j, id := range b.values {
+			resolveID(table, fallback, b.values[:j], id)
+		}
+		b.table, b.internalIDs = table, fallback
+	}
+	if expected > cap(b.values) {
+		b.values = resizeBuffer(b.values, max(expected, 2*n))
+	}
+}
+
+// Before switching tables, let the Go map absorb small or very repetitive
+// inputs. Rebuild the ordinal table at 75 percent occupancy at most.
+func nextPromotion(reservation int, table *rebuildIDs) int {
+	n := 131072
+	if table != nil {
+		n = len(table.slots) / 4 * 3
+	}
+	if reservation > 0 {
+		n = min(n, reserveAt(reservation))
+	}
+	return n
+}

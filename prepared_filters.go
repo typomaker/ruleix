@@ -75,7 +75,7 @@ func (c *groupColumn) filterGeo(p *geoProbe, word int, ids []uint32, active uint
 }
 
 func projectedCircle(p *geoProbe, head uint32) bool {
-	for link := int(head); link != 0; {
+	for link := head; link != 0; {
 		circle := &p.tree.circles[link-1]
 		if circle.contains(p.q) {
 			return true

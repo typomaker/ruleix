@@ -120,7 +120,7 @@ func (r *compareByRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatist
 		operator:       r.operator,
 		compare:        r.compare,
 		wildcard:       roaring.New(),
-		hints:          hints.node(id).compareBy,
+		hints:          hints.operatorSizes(id),
 		build:          &compareByBuildState{},
 		equalityLookup: exactOrderedEquality[V],
 	}

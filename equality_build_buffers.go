@@ -15,10 +15,11 @@ const equalityBufferAdmission = 1024
 // Allocate the slab only for substantial replacement traffic or prefix tracking.
 // Small/singleton builds keep just the lightweight workspace without a pointer slab.
 type equalityBuildBuffers struct {
-	bins     *equalityBins
-	counts   [5]uint8
-	large    bool
-	released uint16
+	bins       *equalityBins
+	sampleRows int
+	counts     [5]uint8
+	large      bool
+	released   uint16
 }
 
 type equalityBins struct {

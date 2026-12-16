@@ -98,8 +98,6 @@ func TestIncrementalRules(t *testing.T) {
 	}
 	for name, rule := range rules {
 		t.Run(name, func(t *testing.T) {
-			s := New[int, int](rule)
-			b := s.NewBuilder()
 			entries := func(yield func(int, int) bool) {
 				for i := range 4096 {
 					if !yield(i, i%3072) {
@@ -107,18 +105,25 @@ func TestIncrementalRules(t *testing.T) {
 					}
 				}
 			}
-			for c, id := range entries {
-				require.NoError(t, b.Add(c, id))
-			}
-			actual, err := b.Build()
-			require.NoError(t, err)
 			expected, err := New[int, int](rule).Build(entries)
 			require.NoError(t, err)
 			queries := []int{0, 3, 2048, 4095, 4096}
-			want, got := make([][]int, len(queries)), make([][]int, len(queries))
+			want := make([][]int, len(queries))
 			expected.Search(queries, want)
-			actual.Search(queries, got)
-			require.Equal(t, want, got)
+			for _, size := range []int{0, 1, 4096, 1000000} {
+				s := New[int, int](rule)
+				for range 2 {
+					b := s.NewBuilder(WithExpectedRows(size))
+					for c, id := range entries {
+						require.NoError(t, b.Add(c, id))
+					}
+					actual, err := b.Build()
+					require.NoError(t, err)
+					got := make([][]int, len(queries))
+					actual.Search(queries, got)
+					require.Equal(t, want, got, "expected rows %d", size)
+				}
+			}
 		})
 	}
 }
@@ -141,7 +146,8 @@ func TestIncrementalLargeRebuild(t *testing.T) {
 	s := New[int, int](Include(incrementalValue))
 	s.hints.uniqueIDs = 65536
 	b := s.NewBuilder()
-	require.NotNil(t, b.table)
+	require.Nil(t, b.table)
+	require.Equal(t, capacityHint(65536), b.reservation)
 	for _, id := range []int{9, 7, 9} {
 		require.NoError(t, b.Add(1, id))
 	}

@@ -30,7 +30,7 @@ func (r *notRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatistics) R
 	return &notRule[T, V]{
 		nodeID: id,
 		get:    r.get,
-		values: newEqualityIndex[V](hints.node(id).equalityCapacity()),
+		values: sizedEquality[V](hints, id),
 	}
 }
 func (*notRule[T, V]) validate(T) error { return nil }
@@ -94,5 +94,6 @@ func (r *notRule[T, V]) internBitmaps(interner *bitmapInterner) {
 	}
 }
 func (r *notRule[T, V]) collectBuildStatistics(stats []nodeBuildStatistics) {
-	stats[r.nodeID].equalityValues = equalityObservation(len(r.values.sets))
+	r.values.finishSizing()
+	stats[r.nodeID].equalityValues = saturatedCount(len(r.values.sets))
 }

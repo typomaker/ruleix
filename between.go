@@ -81,8 +81,8 @@ func (r *betweenRule[T, V]) newState(ids *nodeIDAllocator, hints *buildStatistic
 	// components whose future statistics belong to this node.
 	id := ids.allocate()
 	hint := hints.node(id)
-	from := r.from.newStateWithID(id, hint.between[0])
-	until := r.until.newStateWithID(id, hint.between[1])
+	from := r.from.newStateWithID(id, hints.orderSize(hint.between[0], 1))
+	until := r.until.newStateWithID(id, hints.orderSize(hint.between[1], 1))
 	from.build.repeatedID, until.build.repeatedID = &ids.repeatedID, &ids.repeatedID
 	return &betweenRule[T, V]{nodeID: id, from: from, until: until}
 }

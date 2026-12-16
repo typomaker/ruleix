@@ -34,7 +34,7 @@ type geoCircle struct {
 	center geoVector
 	chord2 float64
 	id     uint32
-	next   int
+	next   uint32
 }
 
 func newGeoCircle(p GeoPoint, meters float64, id uint32) geoCircle {
@@ -88,7 +88,8 @@ type geoTree struct {
 	grid    *geoGrid
 	circles []geoCircle
 	box     *geoNode
-	heads   []int // One-based links preserve every circle of a repeated ID.
+	wide    *wideCircleLinks
+	heads   []uint32 // One-based links preserve every circle of a repeated ID.
 }
 
 func (t *geoTree) prepare() {
@@ -96,18 +97,23 @@ func (t *geoTree) prepare() {
 		return
 	}
 	if t.post != nil && t.post.features&geoIntern != 0 {
-		t.heads = []int{}
+		t.heads = []uint32{}
 		return
 	}
 	var last uint32
 	for i := range t.circles {
 		last = max(last, t.circles[i].id)
 	}
-	t.heads = make([]int, int(last)+1)
+	if uint64(len(t.circles)) > math.MaxUint32 {
+		t.wide = makeWideLinks(t.circles, int(last)+1)
+		t.heads = []uint32{}
+		return
+	}
+	t.heads = make([]uint32, int(last)+1)
 	for i := range t.circles {
 		c := &t.circles[i]
 		c.next = t.heads[c.id]
-		t.heads[c.id] = i + 1
+		t.heads[c.id] = uint32(i + 1)
 	}
 }
 
@@ -150,6 +156,9 @@ func (t *geoTree) matches(q geoVector, id uint32) bool {
 		return false
 	}
 	if uint64(id) >= uint64(len(t.heads)) {
+		if t.wide != nil {
+			return t.wide.matches(t.circles, q, id)
+		}
 		return false
 	}
 	for link := t.heads[id]; link != 0; {
@@ -184,4 +193,29 @@ func (t *geoTree) queryCover(q geoVector, out geoOutput) {
 		}
 		i = next
 	}
+}
+
+// Repeated IDs can produce more than 2^32-1 circles. Keep native-width
+// links out of the hot array without falling back to a scan for those IDs.
+type wideCircleLinks struct{ heads, next []int }
+
+func makeWideLinks(cs []geoCircle, count int) *wideCircleLinks {
+	w := &wideCircleLinks{heads: make([]int, count), next: make([]int, len(cs))}
+	for j := range cs {
+		id := cs[j].id
+		w.next[j] = w.heads[id]
+		w.heads[id] = j + 1
+	}
+	return w
+}
+func (w *wideCircleLinks) matches(cs []geoCircle, q geoVector, id uint32) bool {
+	if uint64(id) >= uint64(len(w.heads)) {
+		return false
+	}
+	for k := w.heads[id]; k != 0; k = w.next[k-1] {
+		if cs[k-1].contains(q) {
+			return true
+		}
+	}
+	return false
 }

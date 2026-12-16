@@ -91,21 +91,13 @@ func packCoverGroups[T any](r *allRule[T], limited bool) {
 		counts[i] = next
 		next += k
 	}
-	// Assign stable destinations before moving any circle. A permutation
-	// takes one integer per link instead of a second full circle array.
-	dst := make([]uint32, len(cs))
+	// The ID chains are not built yet. Reuse next for stable destinations.
 	for i, shape := range cs {
 		g := groups[shape.id]
-		dst[i] = uint32(counts[g])
+		cs[i].next = uint32(counts[g])
 		counts[g]++
 	}
-	for i := range dst {
-		for dst[i] != uint32(i) {
-			j := dst[i]
-			cs[i], cs[j] = cs[j], cs[i]
-			dst[i], dst[j] = dst[j], dst[i]
-		}
-	}
+	permuteCircles(cs)
 }
 
 // Four column masks and four row masks share four words up to 32
