@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestSingleQuerySkipsOnlyUnreusableNarrowNativePlans(t *testing.T) {
+func TestSingleQuerySkipsUnreusablePlans(t *testing.T) {
 	for _, test := range []struct {
 		single, native bool
 		count          int
@@ -17,8 +17,10 @@ func TestSingleQuerySkipsOnlyUnreusableNarrowNativePlans(t *testing.T) {
 		{true, true, 1, false},
 		{true, true, 8, false},
 		{false, true, 1, true},
-		{true, false, 1, true},
-		{true, true, 16, true},
+		{true, false, 1, false},
+		{true, true, 16, false},
+		{false, true, 16, true},
+		{false, false, 16, true},
 	} {
 		t.Run(fmt.Sprintf("single=%t/native=%t/count=%d", test.single, test.native, test.count), func(t *testing.T) {
 			ids := make([]uint32, test.count)

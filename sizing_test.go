@@ -187,3 +187,42 @@ func TestSizingLinkWidths(t *testing.T) {
 	require.Equal(t, []geoCircle{cs[2], cs[0], cs[1]}, scratch.levelCircles(cs, []uint32{2, 0, 1}))
 	require.Same(t, &cs[0], &scratch.levelCircles(cs, []uint32{0, 1, 2})[0])
 }
+
+func TestSizingMeasuredEqualitySample(t *testing.T) {
+	h := buildStatistics{forecast: 100000, nodes: []nodeBuildStatistics{{equalityValues: 100000}}}
+	idx := sizedEquality[int](&h, 0)
+	buffers := &equalityBuildBuffers{sampleRows: -1}
+	const expected = 101000
+	const sample = expected / 128
+	for j := range sample {
+		idx.addWithBuffers(j, uint32(j), buffers)
+		if j == 9 {
+			require.Less(t, cap(idx.sets), 32)
+		}
+	}
+	require.Equal(t, sample, cap(idx.sets))
+	require.Equal(t, -expected, idx.hint)
+	idx.addWithBuffers(0, 0, buffers)
+	require.Equal(t, sample, cap(idx.sets))
+	idx.addWithBuffers(sample, sample, buffers)
+	require.Equal(t, expected, cap(idx.sets))
+	idx.finishSizing()
+	require.Equal(t, sample+1, cap(idx.sets))
+	for j := range sample + 1 {
+		require.Equal(t, uint32(j), idx.get(j).single)
+	}
+}
+
+func TestSizingTrimsIncompleteSample(t *testing.T) {
+	h := buildStatistics{forecast: 1000000, nodes: []nodeBuildStatistics{{equalityValues: 1000000}}}
+	idx := sizedEquality[int](&h, 0)
+	buffers := &equalityBuildBuffers{sampleRows: -1}
+	for j := range 257 {
+		idx.addWithBuffers(j, uint32(j), buffers)
+	}
+	require.Greater(t, cap(idx.sets), 4096)
+	idx.finishSizing()
+	require.Equal(t, 257, cap(idx.sets))
+	require.Len(t, idx.offsets, 257)
+	require.Equal(t, uint32(256), idx.get(256).single)
+}

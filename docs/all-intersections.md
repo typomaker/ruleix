@@ -48,6 +48,13 @@ This matters even when both operands happen to occupy one machine word.
   every live ID. The 1,024-ID full-survival EG case gained 2,072 bytes per
   affected intersection. Restrict compression to full postings and bypass
   identity intersections, including in recycled Local contexts.
+  Move borrowed, proved full postings past the active operand slice before
+  costing the remaining intersections. Keep the first source and preserve
+  owned buffers for release. Estimated cardinality alone cannot prove identity.
+  An identity also leaves the candidate count unchanged. Skip the decision
+  to switch to per-ID validation until an actual narrowing step, even when
+  compression puts the full posting first among remaining operands.
+  See the [scaled release control](release-0.11.0.md#full-postings).
 * The five forced strategies are internal controls. They use the same
   anchor and residual filters as adaptive Search. Forcing applies where a
   posting and budget permit it. Singletons, wildcards, cached answers and

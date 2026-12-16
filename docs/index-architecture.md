@@ -59,7 +59,7 @@ Rule-схема + поток (constraint, external ID)
 
 ## Сборка индекса
 `Schema.Build` checks for nil input, calls `NewBuilder`, stops iteration on the first `Add` error and calls `Builder.Build`. Invalid policies prevent iteration. Both entry points share these stages:
-1. Assign stable node numbers and reserve from successful build statistics. An optional `NewBuilder(WithSizeHint(n))` scales reservations for this build. [Build sizing](build-and-local-lookup.md#build-sizing) covers each rule, compact geographic storage and deferred allocation.
+1. [Full postings](release-0.11.0.md#full-postings) cannot trigger per-ID validation by themselves. [Release sizing](release-0.11.0.md#reservations) stages large equality reservations and promotes the external ID map at 65,536 distinct values. Assign stable node numbers and reserve from successful build statistics. An optional `NewBuilder(WithSizeHint(n))` scales reservations for this build. [Build sizing](build-and-local-lookup.md#build-sizing) covers each rule, compact geographic storage and deferred allocation.
 2. Входной поток читается один раз. Каждая запись валидируется, внешний ID
    дедуплицируется и переводится во внутренний `uint32`, после чего ID
    добавляется во все относящиеся к ограничению postings. See [ordered Build and Local planning](build-and-local-lookup.md) for duplicate insertion and interning.

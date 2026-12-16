@@ -47,13 +47,17 @@ func resolveID[ID comparable](table *rebuildIDs, fallback map[ID]uint32, values 
 func (b *Builder[C, ID]) growIDs() {
 	n := len(b.values)
 	expected := n + 1
-	if b.reservation > 0 && b.reservation == b.options.expected && b.entries > n+n/16 && n < 131072 {
+	if b.reservation > 0 && b.reservation == b.options.expected && b.entries > n+n/16 && n < 65536 {
 		b.reservation = 0
 		return
 	}
 	if b.reservation > 0 && n >= reserveAt(b.reservation) {
 		expected = max(expected, b.reservation)
 		b.reservation = 0
+	}
+	if n == 65536 && b.table == nil {
+		// Leave room for growth when switching from the ordinary map.
+		expected = max(expected, 2*n)
 	}
 	if expected > 1<<29 {
 		return
@@ -80,7 +84,7 @@ func (b *Builder[C, ID]) growIDs() {
 // Before switching tables, let the Go map absorb small or very repetitive
 // inputs. Rebuild the ordinal table at 75 percent occupancy at most.
 func nextPromotion(reservation int, table *rebuildIDs) int {
-	n := 131072
+	n := 65536
 	if table != nil {
 		n = len(table.slots) / 4 * 3
 	}

@@ -1,0 +1,320 @@
+package ruleix_test
+
+import (
+	"cmp"
+	"fmt"
+	"os"
+	"runtime"
+	"runtime/debug"
+	"slices"
+	"testing"
+	"time"
+
+	"github.com/google/uuid"
+	rev2 "github.com/typomaker/ruleix"
+	rev0 "github.com/typomaker/ruleix/rev0"
+	rev1 "github.com/typomaker/ruleix/rev1"
+)
+
+type probe[T any, ID comparable] interface {
+	Search([]T, [][]ID) bool
+	ProbeLocal([]T, [][]ID) bool
+}
+
+type factory[T any, ID comparable] func() (probe[T, ID], error)
+
+func makeProduction(rows []productionDumpConstraint, ids []uuid.UUID) factory[productionDumpConstraint, uuid.UUID] {
+	s := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema())
+	return func() (probe[productionDumpConstraint, uuid.UUID], error) { return s.Build(ruleix.Zip(rows, ids)) }
+}
+
+func makeScaled(seed *scaleSeed) factory[productionDumpConstraint, uuid.UUID] {
+	s := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema())
+	return func() (probe[productionDumpConstraint, uuid.UUID], error) {
+		return s.Build(seed.stream(10000000, new(scaleCounter)))
+	}
+}
+
+func makeSynthetic(mode string, rows, ids []int) factory[int, int] {
+	key := func(v int) (int, bool) { return v, true }
+	high := func(v int) (int, bool) { return v + 8, true }
+	mod := func(v int) (int, bool) { return v % 32, true }
+	op := func(v int) (ruleix.Operator, bool) { return ruleix.Operator(v % 5), true }
+	between := ruleix.Between(key, high, cmp.Compare[int])
+	var rule ruleix.Rule[int]
+	switch mode {
+	case "Exact":
+		rule = ruleix.Include(key)
+	case "Exclude":
+		rule = ruleix.Exclude(mod)
+	case "Between":
+		rule = between
+	case "CompareBy":
+		rule = ruleix.CompareBy(key, op, cmp.Compare[int])
+	case "All":
+		rule = ruleix.All(ruleix.Include(mod), between, ruleix.Exclude(func(v int) (int, bool) { return v % 17, v%13 == 0 }))
+	case "Lossy":
+		rule = ruleix.Lossy(ruleix.Include(key), ruleix.MemoryLimit(32<<10))
+	}
+	s := ruleix.New[int, int](rule)
+	return func() (probe[int, int], error) { return s.Build(ruleix.Zip(rows, ids)) }
+}
+
+// End factories
+
+func construct[T any, ID comparable](t *testing.T, name string, fs []factory[T, ID]) []probe[T, ID] {
+	ix := make([]probe[T, ID], len(fs))
+	for k := range fs {
+		j := (k + startRevision) % len(fs)
+		f := fs[j]
+		for round := range 2 {
+			runtime.GC()
+			runtime.GC()
+			var a, z, live runtime.MemStats
+			previous := debug.SetGCPercent(100)
+			if name != "Scaled" {
+				debug.SetGCPercent(-1)
+			}
+			runtime.ReadMemStats(&a)
+			start := time.Now()
+			next, err := f()
+			elapsed := time.Since(start)
+			runtime.ReadMemStats(&z)
+			debug.SetGCPercent(previous)
+			if err != nil {
+				t.Fatal(name, j, err)
+			}
+			runtime.GC()
+			runtime.ReadMemStats(&live)
+			fmt.Println("BUILD", name, j, round, elapsed.Nanoseconds(), z.TotalAlloc-a.TotalAlloc, z.Mallocs-a.Mallocs, int64(live.HeapAlloc)-int64(a.HeapAlloc))
+			runtime.KeepAlive(ix[j])
+			ix[j] = next
+		}
+	}
+	runtime.KeepAlive(fs)
+	return ix
+}
+
+func reset[ID comparable](dst [][]ID) {
+	for i := range dst {
+		dst[i] = dst[i][:0]
+	}
+}
+
+func compare[T any, ID comparable](t *testing.T, name string, indexes []probe[T, ID], bank [][]T, n int) {
+	t.Helper()
+	var calls []func([]T, [][]ID) bool
+	for _, ix := range indexes {
+		calls = append(calls, ix.Search, ix.ProbeLocal)
+	}
+	dst := make([][][]ID, len(calls))
+	times := make([][]int64, len(calls))
+	bytes, objects := make([]uint64, len(calls)), make([]uint64, len(calls))
+	for i := range calls {
+		dst[i] = make([][]ID, len(bank[0]))
+		times[i] = make([]int64, n)
+	}
+	for r, q := range bank {
+		var want bool
+		for i, f := range calls {
+			reset(dst[i])
+			ok := f(q, dst[i])
+			if i == 0 {
+				want = ok
+				continue
+			}
+			if want != ok || !slices.EqualFunc(dst[i], dst[0], slices.Equal[[]ID]) {
+				t.Fatalf("%s revision/route %d request %d differs", name, i, r)
+			}
+		}
+	}
+	runtime.GC()
+	step := 128
+	if os.Getenv("ONLY") == "tail" || os.Getenv("ONLY") == "focus" || os.Getenv("ONLY") == "rescale" {
+		// Avoid repeating the same half-bank and GC phase in every block.
+		step = 31
+	}
+	var a, z runtime.MemStats
+	for j := 0; j < n; j += step {
+		for k := range calls {
+			i := (k + j/step) % len(calls)
+			f := calls[i]
+			runtime.ReadMemStats(&a)
+			for r := j; r < min(n, j+step); r++ {
+				reset(dst[i])
+				q := bank[r%len(bank)]
+				start := time.Now()
+				f(q, dst[i])
+				times[i][r] = time.Since(start).Nanoseconds()
+			}
+			runtime.ReadMemStats(&z)
+			bytes[i] += z.TotalAlloc - a.TotalAlloc
+			objects[i] += z.Mallocs - a.Mallocs
+		}
+	}
+	for i, s := range times {
+		var total int64
+		for _, v := range s {
+			total += v
+		}
+		slices.Sort(s)
+		fmt.Println("SEARCH", name, i/2, i%2, float64(total)/float64(n), s[(n+1)/2-1], s[(95*n+99)/100-1], s[(99*n+99)/100-1], s[(999*n+999)/1000-1], float64(bytes[i])/float64(n), float64(objects[i])/float64(n))
+	}
+}
+
+var startRevision int
+
+// Apple M1 Max, Go 1.27.3, GOMAXPROCS=1 GOGC=100, one run, 10k Fresh batches.
+// Mixed/100 mean Search 16.68 / 15.37 / 13.15 us, forced Local 37.40 / 37.04 / 31.31 us
+// for v0.10.1 / v0.10.15 / v0.11.0. See docs/release-0.11.0.md for the other modes.
+func TestPairedRelease(t *testing.T) {
+	if os.Getenv("ONLY") == "miss" {
+		rows, ids := loadProductionDumpBenchmarkTB(t)
+		ix := construct(t, "UUID", []factory[productionDumpConstraint, uuid.UUID]{
+			makeProduction0(rows, ids), makeProduction1(rows, ids), makeProduction2(rows, ids),
+		})
+		for _, mode := range []string{"alternating", "zero"} {
+			bank := productionBatchRequests(t, rows, ids, mode)
+			checkMissBlocks(t, ix, bank)
+		}
+		return
+	}
+	if os.Getenv("ONLY") == "build" {
+		startRevision = (startRevision + 1) % 3
+	}
+	if os.Getenv("ONLY") == "scale" || os.Getenv("ONLY") == "rescale" {
+		seed := scaleNewSeed(loadProductionDumpBenchmarkTB(t))
+		ix := construct(t, "Scaled", []factory[productionDumpConstraint, uuid.UUID]{
+			makeScaled0(seed), makeScaled1(seed), makeScaled2(seed),
+		})
+		for _, width := range []int{1, 100} {
+			bank := make([][]productionDumpConstraint, 512)
+			for i := range bank {
+				for j := range width {
+					n := ((i*100 + j) * 7919) % 10000000
+					q, _ := seed.item(uint64(n/len(seed.rows)), n%len(seed.rows))
+					bank[i] = append(bank[i], q)
+				}
+			}
+			runs, count := 1, 10000
+			if os.Getenv("ONLY") == "rescale" {
+				runs, count = 3, 4096
+				if width == 1 {
+					count = 65536
+				}
+			}
+			for range runs {
+				compare(t, fmt.Sprintf("Scaled/%d", width), ix, bank, count)
+			}
+		}
+		return
+	}
+	focus := os.Getenv("ONLY") == "focus"
+	if os.Getenv("ONLY") != "tail" && os.Getenv("ONLY") != "prod" && os.Getenv("ONLY") != "short" {
+		rows, ids := make([]int, 1024), make([]int, 1024)
+		for i := range rows {
+			rows[i] = (i * 7919) % 1024
+			ids[i] = i
+		}
+		for _, mode := range []string{"Exact", "Exclude", "Between", "CompareBy", "All", "Lossy"} {
+			ix := construct(t, mode, []factory[int, int]{makeSynthetic0(mode, rows, ids), makeSynthetic1(mode, rows, ids), makeSynthetic2(mode, rows, ids)})
+			if os.Getenv("ONLY") == "build" {
+				continue
+			}
+			for _, width := range []int{1, 16} {
+				count := 2048
+				if focus {
+					if !((mode == "All" && width == 1) || mode == "Exact" || mode == "Lossy") {
+						continue
+					}
+					count = 32768
+				}
+				bank := make([][]int, 256)
+				for j := range bank {
+					for k := range width {
+						bank[j] = append(bank[j], (j*97+k*11)%1100)
+					}
+				}
+				compare(t, fmt.Sprintf("%s/%d", mode, width), ix, bank, count)
+			}
+		}
+	}
+	if os.Getenv("ONLY") == "synthetic" || os.Getenv("ONLY") == "build" {
+		return
+	}
+	rows, ids := loadProductionDumpBenchmarkTB(t)
+	ix := construct(t, "UUID", []factory[productionDumpConstraint, uuid.UUID]{makeProduction0(rows, ids), makeProduction1(rows, ids), makeProduction2(rows, ids)})
+	if os.Getenv("ONLY") == "tail" {
+		for _, tc := range []struct {
+			mode  string
+			width int
+		}{{"storezero", 16}, {"storezero", 32}, {"storezero", 1}, {"zero", 5}, {"tiny", 100}, {"slot", 1}, {"identical", 15}} {
+			mode := tc.mode
+			if mode == "slot" {
+				mode = "mixed"
+			}
+			bank := productionBatchRequests(t, rows, ids, mode)
+			for i := range bank {
+				bank[i] = bank[i][:tc.width]
+				if tc.mode == "slot" {
+					epoch := time.Unix(0, 0).UTC()
+					bank[i][0].SlotTime = productionDumpRange{epoch, epoch}
+				}
+			}
+			compare(t, fmt.Sprintf("Tail/%s/%d", tc.mode, tc.width), ix, bank, 65536)
+		}
+		return
+	}
+	for _, mode := range []string{"mixed", "tiny", "medium", "broad", "zero", "storezero", "slotzero", "intersectzero"} {
+		if focus {
+			bank := productionBatchRequests(t, rows, ids, mode)
+			for i := range bank {
+				bank[i] = bank[i][:1]
+			}
+			compare(t, "Repeated/"+mode+"/1", ix, bank, 32768)
+			continue
+		}
+		if os.Getenv("ONLY") == "short" {
+			bank := productionBatchRequests(t, rows, ids, mode)
+			for _, width := range []int{64, 32, 16, 15, 5, 1, 0} {
+				for i := range bank {
+					bank[i] = bank[i][:width]
+				}
+				compare(t, fmt.Sprintf("Repeated/%s/%d", mode, width), ix, bank, 8192)
+			}
+			continue
+		}
+		stream := newProductionRequestStream(t, productionBatchRequests(t, rows, ids, mode), true)
+		bank := make([][]productionDumpConstraint, 10000)
+		for i := range bank {
+			bank[i] = make([]productionDumpConstraint, 100)
+			stream.fill(t, bank[i])
+		}
+		compare(t, mode+"/100", ix, bank, len(bank))
+	}
+}
+
+// The first offer in both banks has an absent customer. Amortize the
+// clock over 1,024 requests and rotate the starting revision each block.
+func checkMissBlocks(t *testing.T, ix []probe[productionDumpConstraint, uuid.UUID], bank [][]productionDumpConstraint) {
+	const blocks, size = 1024, 1024
+	for _, width := range []int{0, 1} {
+		dst := make([][]uuid.UUID, width)
+		ns := make([]int64, len(ix))
+		for block := range blocks {
+			for k := range ix {
+				j := (block + k) % len(ix)
+				start := time.Now()
+				for i := range size {
+					if ix[j].Search(bank[(block*size+i)%len(bank)][:width], dst) {
+						t.Fatal("expected miss")
+					}
+				}
+				ns[j] += time.Since(start).Nanoseconds()
+			}
+		}
+		for j := range ix {
+			fmt.Println("MISS", width, j, float64(ns[j])/(blocks*size))
+		}
+	}
+}

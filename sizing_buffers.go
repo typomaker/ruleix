@@ -37,10 +37,13 @@ func (i *equalityIndex[V]) reserveSets(n int) {
 }
 
 func (i *equalityIndex[V]) finishSizing() {
+	// An unfinished sample still owns its intermediate map and slice.
+	if i.hint < 0 {
+		i.hint = cap(i.sets)
+	}
 	if i.hint-len(i.sets) > max(512, len(i.sets)/4) {
 		i.reserveSets(len(i.sets))
 	}
-	i.hint = max(0, i.hint)
 }
 
 // Full chunks keep their storage until the single copy before compilation.
@@ -86,13 +89,28 @@ func (ids *nodeIDAllocator) finishCircles() {
 }
 
 func (i *equalityIndex[V]) maybeReserve(buffers *equalityBuildBuffers) {
-	if i.hint < 0 && len(i.sets) == reserveAt(-i.hint) {
+	if i.hint >= 0 {
+		return
+	}
+	expected := -i.hint
+	at := reserveAt(expected)
+	if buffers != nil && buffers.sampleRows < 0 {
+		// A measured distinct count warrants a smaller confirmation sample.
+		// Reserve the sample once to avoid growing both containers repeatedly.
+		at = max(256, expected/128)
+		if len(i.sets) == 256 && at > 256 {
+			i.reserveSets(at)
+			i.hint = -expected
+			return
+		}
+	}
+	if len(i.sets) == at {
 		// A cold count estimates rows, not distinct keys. Repeated keys
 		// or wildcards in the prefix make that upper bound unreliable.
 		if buffers != nil && buffers.sampleRows > len(i.sets)+len(i.sets)/16 {
 			i.hint = 0
 			return
 		}
-		i.reserveSets(-i.hint)
+		i.reserveSets(expected)
 	}
 }

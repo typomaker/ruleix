@@ -285,6 +285,7 @@ semantics.
 - [Inspection API](docs/inspect-api.md)
 - [Optimization decisions](docs/optimization-decisions.md)
 - [Performance history](docs/performance-history.md)
+- [Migrating to v0.11.0](docs/release-0.11.0.md)
 - [Changelog](CHANGELOG.md)
 - [Roadmap](ROADMAP.md)
 

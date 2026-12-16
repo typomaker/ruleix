@@ -8,6 +8,29 @@ The 2026-12-08 releases mark verified historical optimization checkpoints.
 Intermediate fixes are included in each completed block, not released separately.
 See [release selection and evidence](docs/optimization-release-checkpoints.md).
 
+## [0.11.0] - 2026-12-16
+
+### Added
+
+- Match query points against stored geographic circles with `GeoPoint` and `WithinRadiusBy`. A batch can reuse lookups for repeated points.
+- Use `Schema.NewBuilder`, `Add` and `Build` to route constraints into independent indexes in one pass. `WithSizeHint(n)` provides an optional estimate of the number of additions.
+
+### Changed
+
+- **Breaking for explicit builder types.** `New` returns `*Schema[C, ID]`. Replace explicit reusable `*Builder[C, ID]` types with `*Schema[C, ID]`. The new `Builder` is single-use. Calls using `schema := ruleix.New[C, ID](rule)` followed by `schema.Build(entries)` continue to work.
+- Choose candidate checks, rule order and spatial indexes adaptively. Successful builds update smoothed sizing forecasts.
+- See the [migration guide and release measurements](docs/release-0.11.0.md).
+
+### Fixed
+
+- A compressed posting containing every ID no longer triggers a premature switch to individual candidate checks in `All`.
+
+## [0.10.15] - 2026-12-15
+
+### Changed
+
+- Compact short equality postings, reuse rebuild storage and skip reset calls for empty local caches. See the [release verification](docs/production-miss-cause.md#inline-the-empty-node-check-2026-12-15).
+
 ## [0.10.14] - 2026-12-08
 
 ### Changed
@@ -125,6 +148,8 @@ See [release selection and evidence](docs/optimization-release-checkpoints.md).
 
 Older entries are preserved in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 
+[0.11.0]: https://github.com/typomaker/ruleix/compare/v0.10.15...v0.11.0
+[0.10.15]: https://github.com/typomaker/ruleix/compare/v0.10.14...v0.10.15
 [0.10.14]: https://github.com/typomaker/ruleix/compare/v0.10.13...v0.10.14
 [0.10.13]: https://github.com/typomaker/ruleix/compare/v0.10.12...v0.10.13
 [0.10.12]: https://github.com/typomaker/ruleix/compare/v0.10.11...v0.10.12
@@ -138,7 +163,7 @@ Older entries are preserved in [CHANGELOG-ARCHIVE.md](CHANGELOG-ARCHIVE.md).
 [0.10.4]: https://github.com/typomaker/ruleix/compare/v0.10.3...v0.10.4
 [0.10.3]: https://github.com/typomaker/ruleix/compare/v0.10.2...v0.10.3
 [0.10.2]: https://github.com/typomaker/ruleix/compare/v0.10.1...v0.10.2
-[Unreleased]: https://github.com/typomaker/ruleix/compare/v0.10.14...HEAD
+[Unreleased]: https://github.com/typomaker/ruleix/compare/v0.11.0...HEAD
 [0.10.1]: https://github.com/typomaker/ruleix/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/typomaker/ruleix/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/typomaker/ruleix/compare/v0.8.4...v0.9.0

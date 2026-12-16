@@ -9,7 +9,7 @@
 `Index.Search(conditions []T, found [][]ID) bool` appends each condition's
 matches to `found[i]`, preserving first-insertion ID order and existing results.
 Outer lengths must agree; a mismatch panics before any result changes. Empty
-batches return false. The result is true iff this call appends any match;
+batches [return false before executor setup](release-0.11.0.md#empty-requests-and-release-check). The result is true iff this call appends any match;
 existing destination contents do not count and all conditions are processed.
 Inner destinations must have independent backing storage
 and must not overlap input storage. Getters and comparators must be stable;

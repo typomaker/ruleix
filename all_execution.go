@@ -59,6 +59,18 @@ func (r *allRule[T]) intersectRankedInOrderObserved(
 	if pool.local == nil && r.sharedWildcardGroups != nil {
 		rankedChildren = r.collectSharedWildcards(v, pool, rankedChildren)
 	}
+	// Full immutable postings cannot narrow this source. Keep their slots
+	// in the caller's slice and exclude them from cost-based selection.
+	if n := pool.fullPostingSize; n != 0 {
+		for i := len(rankedChildren) - 1; i > 0; i-- {
+			child := &rankedChildren[i]
+			if child.card == uint64(n) && child.bits != nil && !child.isOwned() && pool.isFullPosting(child.bits) {
+				last := len(rankedChildren) - 1
+				*child, rankedChildren[last] = rankedChildren[last], *child
+				rankedChildren = rankedChildren[:last]
+			}
+		}
+	}
 	for i := range rankedChildren {
 		if i > 0 {
 			next := i + selectNextBitmapOperation(rankedChildren[i:])
@@ -140,9 +152,12 @@ func (r *allRule[T]) intersectRankedInOrderObserved(
 			}
 			return false
 		}
-		if !pool.isFullPosting(bits) {
-			dst.And(bits)
+		if pool.isFullPosting(bits) {
+			// Compression can rank the identity first. It removed no IDs, so
+			// let a selective operand narrow the set before repricing direct checks.
+			continue
 		}
+		dst.And(bits)
 		if r.executionCounters != nil {
 			r.executionCounters.intersections++
 		}

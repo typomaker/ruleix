@@ -243,3 +243,44 @@ func checkFullFallback(t *testing.T, shape string) {
 		require.Equal(t, uint32(len(ix.values)), local.pool.fullPostingSize)
 	}
 }
+
+func TestFullPostingDoesNotTriggerDirectValidation(t *testing.T) {
+	const n = 150006
+	full, first, even := roaring.New(), roaring.New(), roaring.New()
+	full.AddRange(0, n)
+	full.RunOptimize()
+	first.AddRange(0, 32)
+	for id := uint32(0); id < n; id += 2 {
+		even.Add(id)
+	}
+	r := &allRule[int]{
+		children:          []Rule[int]{&countingRule{}, &countingRule{}, &countingRule{}},
+		executionCounters: new(allExecutionCounters),
+	}
+	r.prepareSearch()
+	pool := newLocalBitmapPool(0)
+	pool.fullPostingSize = n
+	ranked := []rankedBitmap{
+		{childIdx: 0, bits: first, card: first.GetCardinality()},
+		{childIdx: 1, bits: even, card: even.GetCardinality()},
+		{childIdx: 2, bits: full, card: full.GetCardinality()},
+	}
+	require.Equal(t, 1, selectNextBitmapOperation(ranked[1:]))
+	require.True(t, r.shouldValidateRemaining(first.GetCardinality(), ranked[1:2]))
+	dst := roaring.New()
+	require.True(t, r.intersectRankedInOrderObserved(0, dst, pool, ranked, nil, nil))
+	require.True(t, dst.Equals(roaring.And(first, even)))
+	require.Equal(t, uint64(1), r.executionCounters.intersections)
+	require.Zero(t, r.executionCounters.containsChecks)
+	require.Same(t, full, ranked[2].bits)
+
+	// A temporary posting must remain reachable by the caller for release.
+	dst.Clear()
+	ranked[2].flags = rankedOwnedFlag
+	require.True(t, r.intersectRankedInOrderObserved(0, dst, pool, ranked, nil, nil))
+	require.True(t, dst.Equals(roaring.And(first, even)))
+	require.Equal(t, uint64(2), r.executionCounters.intersections)
+	require.Zero(t, r.executionCounters.containsChecks)
+	require.True(t, ranked[1].isOwned())
+	require.Same(t, full, ranked[1].bits)
+}

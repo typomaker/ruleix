@@ -14,6 +14,11 @@ import (
 // Callers must not concurrently mutate inputs
 // or destinations, and destination backing arrays must not overlap.
 func (ix *Index[C, ID]) Search(conditions []C, found [][]ID) bool {
+	// Avoid setting up the batch executor for a valid empty request.
+	// A mismatched destination must still reach the common panic.
+	if len(conditions) == 0 && len(found) == 0 {
+		return false
+	}
 	return ix.searchBatch(conditions, found, batchTyped, nil)
 }
 

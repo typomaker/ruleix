@@ -1,0 +1,61 @@
+package ruleix_test
+
+import (
+	"os"
+	"runtime"
+	"runtime/pprof"
+	"testing"
+	"time"
+
+	"github.com/google/uuid"
+	"github.com/typomaker/ruleix"
+)
+
+// M1 Max, Go 1.27.3, GOMAXPROCS=1 GOGC=100, 5 x 524288 single queries.
+// Median ns/request 3567 v0.10.15, 4218 before the fix, 3158 on the release candidate.
+// See docs/release-0.11.0.md for the same-process confirmation.
+func TestProfileScalar(t *testing.T) {
+	path := os.Getenv("RULEIX_SCALAR_CPU")
+	if path == "" {
+		t.Skip("set RULEIX_SCALAR_CPU to the output profile path")
+	}
+	seed := scaleNewSeed(loadProductionDumpBenchmarkTB(t))
+	s := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema())
+	ix, err := s.Build(seed.stream(10000000, new(scaleCounter)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	q := make([]productionDumpConstraint, 512)
+	dst := make([][]uuid.UUID, 1)
+	for i := range q {
+		n := (i * 100 * 7919) % 10000000
+		q[i], _ = seed.item(uint64(n/len(seed.rows)), n%len(seed.rows))
+		dst[0] = dst[0][:0]
+		ix.Search(q[i:i+1], dst)
+	}
+	runtime.GC()
+	file, err := os.Create(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	if err := pprof.StartCPUProfile(file); err != nil {
+		t.Fatal(err)
+	}
+	defer pprof.StopCPUProfile()
+	const calls = 524288
+	var a, z runtime.MemStats
+	for r := range 5 {
+		runtime.ReadMemStats(&a)
+		start := time.Now()
+		for j := range calls {
+			i := j % len(q)
+			dst[0] = dst[0][:0]
+			ix.Search(q[i:i+1], dst)
+		}
+		ns := time.Since(start).Nanoseconds()
+		runtime.ReadMemStats(&z)
+		t.Log(r, ns/calls, float64(z.TotalAlloc-a.TotalAlloc)/calls, float64(z.Mallocs-a.Mallocs)/calls)
+	}
+	runtime.KeepAlive(ix)
+}

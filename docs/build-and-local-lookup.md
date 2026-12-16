@@ -246,7 +246,7 @@ insertions. Ordered reservations use tighter limits.
 | Component | Forecast and allocation |
 | --- | --- |
 | External IDs | Unique external values in insertion order. Without explicit sizing allow 5% growth. Defer above 4,096 distinct IDs or 256 on a cold hint. |
-| Include and Exclude | Count distinct keys independently. Use a 5% margin without a row hint. For a known share below 1/16, cap at that margin even with a larger hint. Defer above 65,536 keys or 256 on a cold hint. |
+| Include and Exclude | Count distinct keys independently. Without an explicit hint, allow 5% growth below 16,384 keys and 1% above or at that threshold. For a known share below 1/16, cap explicit sizing at 5% growth. Defer above 65,536 keys or 256 on a cold hint. |
 | Ordered comparisons | Smooth both distinct values and block counts. Cap the first block at 128 items and the block estimate at 1,024 before margin. A cold hint starts with at most eight estimated blocks. |
 | Between | Size both ordered endpoints independently. |
 | CompareBy | Each of five operators has its own pair of ordered counters. Split a cold estimate five ways. Only observed operators allocate indexes. |
@@ -254,10 +254,10 @@ insertions. Ordered reservations use tighter limits.
 | All and decorators | Forward estimates to the same numbered children. Canonical aliases share state. Structural nodes and match-all leaves need no extra counter. Lossy keeps its existing accounting and final checks. |
 
 Large ID and equality reservations wait for at least 256 distinct values
-and 1/32 of the forecast. On a cold Include sample, more than 1/16 extra
+and 1/32 of the forecast, except [measured Include](release-0.11.0.md#reservations), which reserves a 1/128 sample at 256 keys. On a cold Include sample, more than 1/16 extra
 rows relative to the distinct keys cancel the speculative jump. Apply a
 similar check to row-sized ID reservations below the ordinary map switch.
-A map grows into an ordinal table at 131,072 unique IDs without a hint.
+At 65,536 distinct IDs the ordinary map switches to a table sized for 131,072 IDs.
 A confirmed estimate of at least 65,536 can switch earlier. Rehash from
 the ordered ID array at 75% occupancy. The probe limit stays at 16 with a
 map for overflow keys. Large ID slices double at exhaustion. Trim excess
