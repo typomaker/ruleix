@@ -84,6 +84,12 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 	root, supported := ix.root.(*allRule[C])
 	// Incomplete direct matching needs bitmap execution; observed calls must
 	// visit instrumented kernels. Neither guard is a speed-only preference.
+	if !supported && len(ix.values) <= geoWordLimit {
+		if g, ok := ix.root.(*geoRule[C]); ok && g.tree.post != nil &&
+			g.tree.post.features&geoReuse != 0 && g.wildcard.IsEmpty() {
+			return ix.searchPoints(nil, g, 0, conditions, found, work)
+		}
+	}
 	if !supported || !root.directIDComplete {
 		return batchLocalSearch(local, conditions, found, nil, work)
 	}
@@ -136,6 +142,13 @@ func (ix *Index[C, ID]) searchBatchChunk(
 	root *allRule[C], local *localContext[C, ID], values []C, found [][]ID, short bool, work *batchWork,
 ) bool {
 	anchor, source, card := batchAnchor(root, values[0], work)
+	if root.geoBatch != 0 && card != 0 && len(ix.values) <= geoWordLimit {
+		i := int(root.geoBatch) - 1
+		geo := root.children[i].(*geoRule[C])
+		if geo.tree.usePointBatch(len(values), card) {
+			return ix.searchPoints(root, geo, i, values, found, work)
+		}
+	}
 	// This first-offer check saves setup; it cannot bound other postings.
 	// Wildcards/Lossy anchors cannot supply the exact missing-key proof.
 	if anchor < 0 || card > batchCandidateLimit && !root.useWidePosting(card) ||

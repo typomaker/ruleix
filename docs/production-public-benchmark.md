@@ -301,7 +301,8 @@ on M1 Max, Go 1.27.3, GOMAXPROCS=1 and GOGC=100 reported 8,525 ns/op,
 ## House radius
 
 This is the current geographic counterpart of the public UUID benchmark.
-The engine is unchanged from 1a05ec28. Both schemas use the same dump
+See [shared radius postings](geo-postings.md) for updated measurements.
+The original run used the engine from 1a05ec28. Both schemas use the same dump
 and deterministic Fresh streams. The historical store-wide comparison
 below used different data and cannot serve as a before/after timing.
 

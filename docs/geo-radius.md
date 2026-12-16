@@ -1,5 +1,6 @@
 # WithinRadiusBy
 
+See [shared radius postings](geo-postings.md) for repeated circles and batch reuse.
 See [Exact cell keys and late radius checks](geo-exact.md) for the comparison with Packed BVH and adaptive grids.
 
 Each stored point defines a closed spherical cap. Latitude must be in

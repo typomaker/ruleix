@@ -1,7 +1,7 @@
 # Exact cell keys and late radius checks
 
 This experiment implements three alternative Build plans for
-[WithinRadiusBy](geo-radius.md). The normal build retains
+[WithinRadiusBy](geo-radius.md). For highly shared geometry the normal build can select [physical shape postings](geo-postings.md). Other cases retain
 [adaptive spatial indexing](geo-grid.md). No public options change.
 The experimental code is compiled with `-tags ruleix_exactgrid`.
 Use the test environment switch only for the benchmark or scan named

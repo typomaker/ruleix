@@ -67,6 +67,9 @@ func (r *geoRule[T]) estimateCardinality(v T) uint64 {
 	if len(r.tree.nodes) > 0 && !r.tree.nodes[0].contains(p.vector()) {
 		return n
 	}
+	if p := r.tree.post; p != nil && p.features&geoIntern != 0 {
+		return n + uint64(len(p.owners.ids))
+	}
 	return n + uint64(len(r.tree.circles))
 }
 

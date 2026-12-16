@@ -37,6 +37,9 @@ func (r *allRule[T]) prepareOrder(mode operandOrder) {
 			continue
 		}
 		r.circleChild = uint8(i + 1)
+		if geo.tree.post != nil && geo.wildcard.IsEmpty() {
+			r.geoBatch = uint8(i + 1)
+		}
 		if !geo.wildcard.IsEmpty() {
 			continue
 		}

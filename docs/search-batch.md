@@ -1,5 +1,7 @@
 # Batch search
 
+[Shared radius postings](geo-postings.md) describe query-local point reuse and exact partitions.
+
 [Adaptive equality intersections](all-intersections.md) apply to candidate masks and whole bitmap operations.
 
 ## Contract and status

@@ -14,7 +14,7 @@ a successful grid. A single root box serves existing cardinality and
 Wide checks. Direct ID chains, stored wildcards, duplicate IDs, exclusions,
 observed searches and ordered output retain their existing semantics.
 
-The production choice runs during Build, before finalizing ID chains.
+After the [shared geometry gate](geo-postings.md), ordinary grid selection runs during Build, before finalizing ID chains.
 Internal controls in buildOptions support comparisons. There is no
 public tuning switch, request training or mutable shared state.
 

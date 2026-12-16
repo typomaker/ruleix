@@ -94,6 +94,7 @@ func buildIndex[C any, ID comparable](
 		enableStreaming: true,
 		groups:          adaptiveGroup,
 		grid:            defaultGrid,
+		geo:             defaultGeoFeatures,
 	})
 }
 
@@ -112,6 +113,7 @@ type buildOptions struct {
 	disableBetweenCompaction bool
 	groups                   groupFeatures
 	grid                     gridMode
+	geo                      geoFeatures
 }
 
 //nolint:gocognit // The build pipeline is intentionally kept in one linear ownership scope.
@@ -291,6 +293,9 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		}
 	}
 	if !hasMemoryLimit && accountingErr == nil {
+		if options.grid == gridAuto && len(inspections) == 0 && len(ix.exclusions) == 0 && !ix.hasCells() {
+			ix.planGeoPostings(options.geo)
+		}
 		planGeoIndexes(ix.root, options.grid)
 	}
 	if root, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil &&
@@ -305,6 +310,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		r.prepareNarrowMaskOperands()
 		ix.prepared = r.prepareGroups(options.groups)
 		r.prepareOrder(defaultOrder)
+		r.partitionPoints(len(ix.values))
 	}
 	//nolint:nestif // Native publication remains in one ownership phase after bitmap preparation.
 	if len(inspections) == 0 && supportsNativeExecution(ix.root) {

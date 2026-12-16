@@ -51,6 +51,7 @@ type allRule[T any] struct {
 	// Tests may search an internal rule before prepareSearch. Runtime indexes
 	// set this flag and can distinguish an exact schema from an unprepared one.
 	planningPrepared         bool
+	geoBatch                 uint8
 	geoLimit                 uint16
 	geoDirectGroups          bool
 	order                    operandOrder

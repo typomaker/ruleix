@@ -87,6 +87,7 @@ func (n *geoNode) contains(q geoVector) bool {
 }
 
 type geoTree struct {
+	post    *geoPostings
 	grid    *geoGrid
 	circles []geoCircle
 	nodes   []geoNode
@@ -97,7 +98,12 @@ func (t *geoTree) prepare() {
 	if len(t.circles) == 0 || t.heads != nil {
 		return
 	}
-	if t.grid == nil && len(t.circles) > geoLeafSize {
+	if t.post != nil && t.post.features&geoIntern != 0 {
+		t.post.prepareShared(t)
+		t.heads = []int{}
+		return
+	}
+	if t.grid == nil && (t.post == nil || t.post.features&geoExactCells == 0) && len(t.circles) > geoLeafSize {
 		t.build(0, len(t.circles))
 	}
 	var last uint32
@@ -151,6 +157,10 @@ func (t *geoTree) build(start, end int) {
 }
 
 func (t *geoTree) search(q geoVector, dst *roaring.Bitmap) {
+	if t.post != nil && t.post.features&(geoExactCells|geoIntern) != 0 {
+		t.collect(q, geoOutput{bitmap: dst})
+		return
+	}
 	if t.grid != nil {
 		t.grid.search(t, q, dst)
 		return
@@ -181,6 +191,17 @@ func scanCircles(entries []geoCircle, q geoVector, dst *roaring.Bitmap) {
 }
 
 func (t *geoTree) matches(q geoVector, id uint32) bool {
+	if t.post != nil && t.post.features&geoIntern != 0 {
+		if uint64(id)+1 >= uint64(len(t.post.shapes.start)) {
+			return false
+		}
+		for _, k := range t.post.shapes.links(id) {
+			if t.circles[k].contains(q) {
+				return true
+			}
+		}
+		return false
+	}
 	if uint64(id) >= uint64(len(t.heads)) {
 		return false
 	}

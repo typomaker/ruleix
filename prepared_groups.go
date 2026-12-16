@@ -64,6 +64,9 @@ func (r *smallBetweenRule[T, V]) groupData() groupInput {
 	return groupInput{wild: nonemptyWildcard(r.from.wildcard), until: nonemptyWildcard(r.until.wildcard), bounds: r.bounds}
 }
 func (r *geoRule[T]) groupData() groupInput {
+	if r.tree.post != nil && r.tree.post.features&geoIntern != 0 {
+		return groupInput{wild: nonemptyWildcard(r.wildcard)}
+	}
 	return groupInput{wild: nonemptyWildcard(r.wildcard), tree: &r.tree}
 }
 

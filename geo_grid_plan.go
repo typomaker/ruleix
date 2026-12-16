@@ -204,7 +204,8 @@ func (s *gridStats) sparsePlan(n, budget int, mode gridMode, step float64, best 
 
 func (t *geoTree) planGrid(mode gridMode, step float64) {
 	cs := t.circles
-	if mode == gridBVH || len(cs) <= geoLeafSize || len(cs) > gridOffset || t.heads != nil || t.grid != nil {
+	if t.post != nil || mode == gridBVH || len(cs) <= geoLeafSize || len(cs) > gridOffset ||
+		t.heads != nil || t.grid != nil {
 		return
 	}
 	if mode == gridAuto && len(cs) < 256 {
