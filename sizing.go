@@ -8,16 +8,17 @@ import (
 // BuilderOption configures one incremental build.
 type BuilderOption interface{ applyBuilder(*buildOptions) error }
 
-type expectedRows int
+type sizeHint int
 
-// WithExpectedRows estimates the number of Add calls, including repeated
-// IDs and wildcard rows. Zero uses the schema forecast. A negative estimate
-// is a setup error. If repeated, the last nonnegative estimate wins.
-func WithExpectedRows(n int) BuilderOption { return expectedRows(n) }
+// WithSizeHint tells the builder how many calls to Add to expect, including
+// wildcards and repeated IDs. The hint does not limit the number of constraints.
+// Zero uses the schema forecast. A negative hint causes a setup error.
+// If all hints are valid, the last one wins.
+func WithSizeHint(n int) BuilderOption { return sizeHint(n) }
 
-func (n expectedRows) applyBuilder(o *buildOptions) error {
+func (n sizeHint) applyBuilder(o *buildOptions) error {
 	if n < 0 {
-		return fmt.Errorf("ruleix: negative expected row count: %d", n)
+		return fmt.Errorf("ruleix: negative size hint: %d", n)
 	}
 	o.expected = int(n)
 	return nil

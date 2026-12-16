@@ -211,14 +211,14 @@ show no consistent search slowdown on this fixture.
 
 ## Build sizing
 
-`schema.NewBuilder(ruleix.WithExpectedRows(n))` estimates the number of
+`schema.NewBuilder(ruleix.WithSizeHint(n))` estimates the number of
 `Add` calls, including repeated external IDs and wildcards. The option
 belongs to that builder. Zero selects the schema forecast. Last option wins
 when all are valid. A negative count or nil option makes the first and all
 subsequent operations fail. Existing direct calls to `NewBuilder()` work.
 Method expressions, stored method values and interfaces with a fixed
 zero-argument signature need the variadic signature. There is no change
-to `Zip`, iteration, accepted row counts, query semantics or memory limits.
+to `Zip`, iteration, accepted input sizes, query semantics or memory limits.
 
 ### State and allocation
 
@@ -237,7 +237,7 @@ Otherwise subtract one fifth of the difference, rounded up. After
 once. Empty builds participate. No history, peak list or input rows survive.
 The old two-count equality extrapolation is superseded.
 
-The row hint is bounded at 2²⁴ for speculative allocation. Multiply the
+The size hint is bounded at 2²⁴ for speculative allocation. Multiply the
 bounded estimate by the forecast fraction for each dimension using a full
 width product, retaining at least one slot for a previously nonzero share.
 A previously absent dimension may grow from zero. The hint never truncates

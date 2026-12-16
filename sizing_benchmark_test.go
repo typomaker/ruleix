@@ -60,7 +60,7 @@ func sizingPass[T any, ID comparable](b *testing.B, s *Schema[T, ID], rows []T, 
 	start := time.Now()
 	var builder *Builder[T, ID]
 	if expected > 0 {
-		builder = s.NewBuilder(WithExpectedRows(expected))
+		builder = s.NewBuilder(WithSizeHint(expected))
 	} else {
 		builder = s.NewBuilder()
 	}

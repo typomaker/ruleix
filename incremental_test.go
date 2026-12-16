@@ -113,7 +113,7 @@ func TestIncrementalRules(t *testing.T) {
 			for _, size := range []int{0, 1, 4096, 1000000} {
 				s := New[int, int](rule)
 				for range 2 {
-					b := s.NewBuilder(WithExpectedRows(size))
+					b := s.NewBuilder(WithSizeHint(size))
 					for c, id := range entries {
 						require.NoError(t, b.Add(c, id))
 					}
@@ -121,7 +121,7 @@ func TestIncrementalRules(t *testing.T) {
 					require.NoError(t, err)
 					got := make([][]int, len(queries))
 					actual.Search(queries, got)
-					require.Equal(t, want, got, "expected rows %d", size)
+					require.Equal(t, want, got, "size hint %d", size)
 				}
 			}
 		})

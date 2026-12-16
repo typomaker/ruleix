@@ -10,7 +10,7 @@ import (
 
 func TestSizingOptions(t *testing.T) {
 	s := New[geoRow, int](geoSchema())
-	for _, opt := range []BuilderOption{nil, WithExpectedRows(-1)} {
+	for _, opt := range []BuilderOption{nil, WithSizeHint(-1)} {
 		b := s.NewBuilder(opt)
 		err := b.Add(geoRow{}, 1)
 		require.Error(t, err)
@@ -18,7 +18,7 @@ func TestSizingOptions(t *testing.T) {
 		require.Nil(t, ix)
 		require.Same(t, err, again)
 	}
-	b := s.NewBuilder(WithExpectedRows(20), WithExpectedRows(100))
+	b := s.NewBuilder(WithSizeHint(20), WithSizeHint(100))
 	require.Equal(t, 100, cap(b.values))
 	require.NoError(t, b.Add(geoRow{}, 1))
 	require.NoError(t, b.Add(geoRow{missing: true}, 1))
@@ -31,12 +31,12 @@ func TestSizingOptions(t *testing.T) {
 	require.Equal(t, uint32(2), s.hints.nodes[0].circles)
 	require.Zero(t, s.hints.expected)
 	prior := s.hints
-	b = s.NewBuilder(WithExpectedRows(300))
+	b = s.NewBuilder(WithSizeHint(300))
 	require.Equal(t, 200, cap(b.values))
 	require.Equal(t, 200, b.ids.circles.expected)
 	require.Error(t, b.Add(geoRow{meters: -1}, 3))
 	require.Equal(t, prior, s.hints)
-	b = s.NewBuilder(WithExpectedRows(100), WithExpectedRows(0))
+	b = s.NewBuilder(WithSizeHint(100), WithSizeHint(0))
 	require.Equal(t, 3, cap(b.values))
 	_, err = b.Build()
 	require.NoError(t, err)
@@ -54,7 +54,7 @@ func TestSizingAllNodes(t *testing.T) {
 	s := New[int, int](schema)
 	for _, n := range []int{1000, 10, 10, 2000} {
 		prev := s.hints
-		b := s.NewBuilder(WithExpectedRows(n))
+		b := s.NewBuilder(WithSizeHint(n))
 		for i := range n {
 			require.NoError(t, b.Add(i, i))
 		}
@@ -99,7 +99,7 @@ func TestSizingLimits(t *testing.T) {
 	s := New[geoRow, int](geoSchema())
 	s.hints = buildStatistics{forecast: 1000000, uniqueIDs: 1000000, nodes: []nodeBuildStatistics{{circles: 1000000}}}
 	for _, expected := range []int{0, math.MaxInt} {
-		b := s.NewBuilder(WithExpectedRows(expected))
+		b := s.NewBuilder(WithSizeHint(expected))
 		for i := range 10 {
 			require.NoError(t, b.Add(geoRow{}, i))
 		}
@@ -113,7 +113,7 @@ func TestSizingLimits(t *testing.T) {
 func TestSizingPromotions(t *testing.T) {
 	for _, expected := range []int{0, 1, 10000, 160000, 1000000} {
 		s := New[int, int](Include(incrementalValue))
-		b := s.NewBuilder(WithExpectedRows(expected))
+		b := s.NewBuilder(WithSizeHint(expected))
 		const n = 140000
 		for i := range n {
 			if err := b.Add(i, i); err != nil {
@@ -140,7 +140,7 @@ func TestSizingCircleChunks(t *testing.T) {
 	rows, ids := geoFixture(50000)
 	s := New[geoRow, int](geoSchema())
 	for _, size := range []int{0, 10, 50000, 500000} {
-		b := s.NewBuilder(WithExpectedRows(size))
+		b := s.NewBuilder(WithSizeHint(size))
 		for j, row := range rows {
 			if err := b.Add(row, ids[j]); err != nil {
 				t.Fatal(err)
@@ -159,7 +159,7 @@ func TestSizingCircleChunks(t *testing.T) {
 
 func TestSizingSparsePrefix(t *testing.T) {
 	s := New[int, int](Include(incrementalValue))
-	b := s.NewBuilder(WithExpectedRows(100000))
+	b := s.NewBuilder(WithSizeHint(100000))
 	for i := range 16000 {
 		if err := b.Add(i/4, i/4); err != nil {
 			t.Fatal(err)
