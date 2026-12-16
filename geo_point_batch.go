@@ -80,11 +80,10 @@ func (t *geoTree) collect(q geoVector, out geoOutput) {
 
 type pointScratch struct {
 	first [256]uint16
-	next  [geoWordLimit]uint16
 	words [geoWordLimit / 64]uint64
-	keys  [batchWidth]GeoPoint
-	rows  [batchWidth]int
-	ids   [64]uint32
+
+	rows [batchWidth]int
+	ids  [64]uint32
 }
 
 func (t *geoTree) usePointBatch(width int, card uint64) bool {
@@ -97,54 +96,70 @@ func (t *geoTree) usePointBatch(width int, card uint64) bool {
 func (ix *Index[C, ID]) searchPoints(
 	root *allRule[C], geo *geoRule[C], anchor int, values []C, found [][]ID, work *batchWork,
 ) bool {
-	// Keep the large integer links on the caller's stack. A pool miss after
-	// GC must not allocate a 40 KiB object for the first point in a request.
-	var scratch pointScratch
-	s := &scratch
+	if geo.tree.post.features&geoReuse != 0 {
+		if p, ok := geo.point(values[0]); ok && p.valid() && geo.samePoint(p, values[1:]) {
+			return ix.onePoint(root, geo, anchor, p, values, found, work)
+		}
+	}
+	// Pass the links separately so the scratch descriptor cannot make
+	// them escape. Small indexes need only 4 KiB of zeroed links.
+	const smallPointLinks = 2048
+	if len(ix.values) <= smallPointLinks {
+		var links [smallPointLinks]uint16
+		return ix.mixedPoints(root, geo, anchor, values, found, work, links[:])
+	}
+	var links [geoWordLimit]uint16
+	return ix.mixedPoints(root, geo, anchor, values, found, work, links[:])
+}
+
+func (ix *Index[C, ID]) mixedPoints(
+	root *allRule[C], geo *geoRule[C], anchor int, values []C, found [][]ID, work *batchWork, links []uint16,
+) bool {
+	s := &pointScratch{}
 	var batch *batchScratch
 	if geo.tree.post.partition == nil {
 		batch = batchScratchPool.Get().(*batchScratch)
 		defer batchScratchPool.Put(batch)
 	}
 	matched := false
-	for start := 0; start < len(values); start += batchWidth {
-		end := min(len(values), start+batchWidth)
-		matched = ix.pointChunk(root, geo, anchor, values[start:end], found[start:end], s, batch, work) || matched
+	for start := 0; start < len(values); start += pointWindow {
+		end := min(len(values), start+pointWindow)
+		matched = ix.pointChunk(root, geo, anchor, values[start:end], found[start:end], s, batch, work, links) || matched
 	}
 	return matched
 }
 
 func (ix *Index[C, ID]) pointChunk(root *allRule[C], geo *geoRule[C], anchor int, values []C, found [][]ID,
-	s *pointScratch, batch *batchScratch, work *batchWork) bool {
-	var used [batchWidth]bool
+	s *pointScratch, batch *batchScratch, work *batchWork, links []uint16) bool {
+	var groups pointGroups
+	share := geo.tree.post.features&geoReuse != 0
 	for i, v := range values {
-		p, ok := geo.point(v)
-		used[i] = !ok || !p.valid()
-		s.keys[i] = p
+		if p, ok := geo.point(v); ok && p.valid() {
+			groups.add(i, p, share)
+		}
 	}
 	matched := false
 	words := s.words[:(len(ix.values)+63)/64]
-	for i, q := range s.keys[:len(values)] {
-		if used[i] {
-			continue
-		}
-		rows := append(s.rows[:0], i)
-		if geo.tree.post.features&geoReuse != 0 {
-			for j := i + 1; j < len(values); j++ {
-				if !used[j] && s.keys[j] == q {
-					used[j] = true
-					rows = append(rows, j)
-				}
-			}
-		}
+	for k, q := range groups.keys[:groups.count] {
 		clear(words)
 		geo.tree.collect(q.vector(), geoOutput{words: words})
-		if part := geo.tree.post.partition; part != nil {
-			matched = ix.partitionRows(root, anchor, part, values, found, rows, words, s) || matched
-			continue
+		part := geo.tree.post.partition
+		if part != nil {
+			s.split(part, words, links)
 		}
-		copy(batch.rows[:], rows)
-		matched = ix.pointRows(root, anchor, values, found, batch.rows[:len(rows)], words, batch, work) || matched
+		for head := groups.first[k]; head != 0; {
+			rows := s.rows[:0]
+			for head != 0 && len(rows) < batchWidth {
+				rows = append(rows, int(head-1))
+				head = groups.next[head-1]
+			}
+			if part != nil {
+				matched = ix.partitionRows(root, anchor, part, values, found, rows, s, links) || matched
+			} else {
+				copy(batch.rows[:], rows)
+				matched = ix.pointRows(root, anchor, values, found, batch.rows[:len(rows)], words, batch, work) || matched
+			}
+		}
 	}
 	return matched
 }
@@ -183,6 +198,62 @@ func (ix *Index[C, ID]) pointBlock(root *allRule[C], anchor int, values []C, fou
 			found[row] = append(found[row], ix.values[id])
 			matched = true
 		}
+	}
+	return matched
+}
+
+// A single point needs no class table or per-row links.
+func (g *geoRule[T]) samePoint(p GeoPoint, values []T) bool {
+	for i := range values {
+		if q, ok := g.point(values[i]); !ok || q != p {
+			return false
+		}
+	}
+	return true
+}
+
+func (ix *Index[C, ID]) onePoint(
+	root *allRule[C], geo *geoRule[C], anchor int, p GeoPoint, values []C, found [][]ID, work *batchWork,
+) bool {
+	var storage [geoWordLimit / 64]uint64
+	words := storage[:(len(ix.values)+63)/64]
+	geo.tree.collect(p.vector(), geoOutput{words: words})
+	count := 0
+	for _, word := range words {
+		count += bits.OnesCount64(word)
+	}
+	if count == 0 {
+		return false
+	}
+	if part := geo.tree.post.partition; part != nil && count > 16 {
+		return ix.onePartition(root, anchor, part, values, found, words)
+	}
+	batch := batchScratchPool.Get().(*batchScratch)
+	defer batchScratchPool.Put(batch)
+	matched := false
+	for start := 0; start < len(values); start += batchWidth {
+		rows := batch.rows[:min(batchWidth, len(values)-start)]
+		for i := range rows {
+			rows[i] = start + i
+		}
+		matched = ix.pointRows(root, anchor, values, found, rows, words, batch, work) || matched
+	}
+	return matched
+}
+
+func (ix *Index[C, ID]) onePartition(
+	root *allRule[C], anchor int, part *geoPartition, values []C, found [][]ID, words []uint64,
+) bool {
+	var links [geoWordLimit]uint16
+	var s pointScratch
+	s.split(part, words, links[:])
+	matched := false
+	for start := 0; start < len(values); start += batchWidth {
+		rows := s.rows[:min(batchWidth, len(values)-start)]
+		for i := range rows {
+			rows[i] = start + i
+		}
+		matched = ix.partitionRows(root, anchor, part, values, found, rows, &s, links[:]) || matched
 	}
 	return matched
 }

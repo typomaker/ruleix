@@ -1,6 +1,7 @@
 # Public production request benchmark
 
-See [House radius](#house-radius) for the current geographic benchmark.
+See [House radius](#house-radius) for the equal-output fixture and
+[shared geographic search](shared-geo-search.md) for updated results and point mixtures.
 
 See [Exact cell keys and late radius checks](geo-exact.md) for the comparison with Packed BVH and adaptive grids.
 

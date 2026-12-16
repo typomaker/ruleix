@@ -4,6 +4,9 @@
 boundary. A modifier may have many centers, and each circle can belong to
 many modifiers. A cell key alone never proves a match.
 
+The [current shared search policy](shared-geo-search.md) supersedes the
+admission, width and grouping choices below on the equal-output fixture.
+
 ## Build and Search
 
 The private feature bits used below are A = 1 (Exact), B = 2 (batch

@@ -16,7 +16,7 @@ func (r *allRule[T]) partitionPoints(n int) {
 	}
 	geo := r.children[r.geoBatch-1].(*geoRule[T])
 	p := geo.tree.post
-	if p.features&geoReuse == 0 || p.broad {
+	if p == &reuseTreePostings || p.features&geoReuse == 0 || p.broad {
 		return
 	}
 	anchor, sets := groupAnchor(r)
@@ -47,7 +47,7 @@ func (r *allRule[T]) partitionPoints(n int) {
 
 // Reverse enumeration and prepending give ascending IDs in each bucket.
 // The links are one-based and bounded by geoWordLimit.
-func (s *pointScratch) split(part *geoPartition, words []uint64) {
+func (s *pointScratch) split(part *geoPartition, words []uint64, next []uint16) {
 	clear(s.first[:len(part.keys)])
 	for j := len(words) - 1; j >= 0; j-- {
 		for mask := words[j]; mask != 0; {
@@ -55,14 +55,13 @@ func (s *pointScratch) split(part *geoPartition, words []uint64) {
 			mask &^= 1 << i
 			id := j*64 + i
 			k := part.slot[id]
-			s.next[id], s.first[k] = s.first[k], uint16(id+1)
+			next[id], s.first[k] = s.first[k], uint16(id+1)
 		}
 	}
 }
 
 func (ix *Index[C, ID]) partitionRows(root *allRule[C], geo int, part *geoPartition, values []C, found [][]ID,
-	rows []int, words []uint64, s *pointScratch) bool {
-	s.split(part, words)
+	rows []int, s *pointScratch, next []uint16) bool {
 	source := root.children[part.anchor].(candidateMaskSource[C])
 	var ops [6]wideOperand[C]
 	count := 0
@@ -86,18 +85,23 @@ func (ix *Index[C, ID]) partitionRows(root *allRule[C], geo int, part *geoPartit
 			start = s.first[part.keys[posting]]
 			last = posting
 		}
-		matched = ix.filterPointBucket(v, &found[row], ops[:count], s, start) || matched
+		if start == 0 {
+			continue
+		}
+		matched = ix.filterPointBucket(v, &found[row], ops[:count], s, start, next) || matched
 	}
 	return matched
 }
 
-func (ix *Index[C, ID]) filterPointBucket(v C, dst *[]ID, ops []wideOperand[C], s *pointScratch, head uint16) bool {
+func (ix *Index[C, ID]) filterPointBucket(
+	v C, dst *[]ID, ops []wideOperand[C], s *pointScratch, head uint16, next []uint16,
+) bool {
 	matched := false
 	for head != 0 {
 		ids := s.ids[:0]
 		for head != 0 && len(ids) < 64 {
 			ids = append(ids, uint32(head-1))
-			head = s.next[head-1]
+			head = next[head-1]
 		}
 		mask := batchAllBits(len(ids))
 		for _, op := range ops {

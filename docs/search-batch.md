@@ -1,6 +1,6 @@
 # Batch search
 
-[Shared radius postings](geo-postings.md) describe query-local point reuse and exact partitions.
+[Shared geographic search](shared-geo-search.md) reuses one point across the request or groups mixed points in 512-row windows. [Shared radius postings](geo-postings.md) describe exact partitions.
 
 [Adaptive equality intersections](all-intersections.md) apply to candidate masks and whole bitmap operations.
 

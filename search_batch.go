@@ -108,6 +108,15 @@ func (ix *Index[C, ID]) searchBatch(conditions []C, found [][]ID, strategy batch
 			return batchLocalSearch(local, conditions, found, nil, work)
 		}
 	}
+	// Only probe across chunks when there is a spatial result to share.
+	if root.geoBatch != 0 && len(conditions) > batchWidth && len(ix.values) <= geoWordLimit {
+		i := int(root.geoBatch) - 1
+		geo := root.children[i].(*geoRule[C])
+		_, _, card := batchAnchor(root, conditions[0], work)
+		if card != 0 && geo.tree.usePointBatch(len(conditions), card) {
+			return ix.searchPoints(root, geo, i, conditions, found, work)
+		}
+	}
 	matched := false
 	for start := 0; start < len(conditions); start += batchWidth {
 		end := min(start+batchWidth, len(conditions))

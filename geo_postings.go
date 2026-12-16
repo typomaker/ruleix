@@ -3,6 +3,7 @@ package ruleix
 import (
 	"math"
 	"slices"
+	"unsafe"
 )
 
 // Private controls permit independent ablations. The default has no mutable
@@ -56,6 +57,13 @@ type geoIdentity struct {
 	chord  uint64
 }
 
+// Reserve a quarter of the original circle storage for the spatial
+// directory and allocator rounding. Charge both directions of the graph.
+func fitsSharedShapes(unique, links, ids int) bool {
+	circle := int(unsafe.Sizeof(geoCircle{}))
+	return unique*circle+4*(unique+ids+4+2*links) <= links*(circle*3/4)
+}
+
 func (p *geoPostings) compact(t *geoTree, n int, adaptive bool) bool {
 	cs := t.circles
 	table := make(map[geoIdentity]uint32)
@@ -66,7 +74,7 @@ func (p *geoPostings) compact(t *geoTree, n int, adaptive bool) bool {
 		key := geoIdentity{c.center, math.Float64bits(c.chord2)}
 		shape, ok := table[key]
 		if !ok {
-			if adaptive && len(unique) >= len(cs)/8 {
+			if adaptive && !fitsSharedShapes(len(unique)+1, len(cs), n) {
 				return false
 			}
 			shape = uint32(len(unique))
@@ -91,14 +99,14 @@ func (p *geoPostings) compact(t *geoTree, n int, adaptive bool) bool {
 	return true
 }
 
-func (p *geoPostings) buildCells(cs []geoCircle) bool {
+func (p *geoPostings) buildCells(cs []geoCircle, factor float64, limit int) bool {
 	stats, ok := gridSummary(cs)
 	if !ok {
 		return false
 	}
 	// A sphere projects conservatively onto two Cartesian axes. Choose a
 	// width from observed radii, widening for skew to bound replication.
-	step := max(4*stats.rms, 1.0/(1<<25))
+	step := max(factor*stats.rms, 1.0/(1<<25))
 	for i := 0; i < 24; i++ {
 		f := stats.frame(step)
 		if fitsGeoCells(f, cs) {
@@ -108,6 +116,9 @@ func (p *geoPostings) buildCells(cs []geoCircle) bool {
 				for y := span.bottom; y <= span.top; y++ {
 					for x := span.left; x <= span.right; x++ {
 						p.cells.add(gridKey(x, y), uint32(j))
+						if len(p.cells.sets) > limit {
+							return false
+						}
 					}
 				}
 			}
@@ -153,7 +164,7 @@ func denseGeoCoverage(cs []geoCircle) bool {
 	return hits*32 >= links*queries
 }
 
-func (t *geoTree) planPostings(n int, mode geoFeatures) {
+func (t *geoTree) planPostings(n int, mode geoFeatures, batch bool) {
 	cs := t.circles
 	if len(cs) == 0 || len(cs) > gridOffset || n > gridOffset || mode == 0 {
 		return
@@ -183,19 +194,18 @@ func (t *geoTree) planPostings(n int, mode geoFeatures) {
 		}
 	}
 	if mode&geoIntern != 0 && !p.compact(t, n, auto) {
-		if auto {
+		if auto && !batch {
 			return
 		}
 		mode &^= geoIntern
 	}
-	if mode&geoExactCells != 0 && !p.buildCells(t.circles) {
-		mode &^= geoExactCells
-	}
-	// Do not retain a large directory for widely scattered shapes.
-	// The compact BVH can still share each refined point across a batch.
-	if auto && len(p.cells.sets)*6 > len(cs) {
+	if mode&geoExactCells != 0 && !p.chooseCells(t.circles, len(cs), auto) {
 		p.cells = equalityIndex[uint64]{}
 		mode &^= geoExactCells
+	}
+	if auto && mode == geoReuse {
+		t.post = &reuseTreePostings
+		return
 	}
 	if mode == 0 {
 		return
@@ -205,6 +215,41 @@ func (t *geoTree) planPostings(n int, mode geoFeatures) {
 	}
 	p.features = mode
 	t.post = p
+}
+
+// A shared immutable descriptor adds no per-index directory for BVH
+// reuse. It must never own a partition, which is specific to one All.
+var reuseTreePostings = geoPostings{features: geoAdaptive | geoReuse}
+
+func (p *geoPostings) chooseCells(cs []geoCircle, links int, auto bool) bool {
+	if !auto {
+		return p.buildCells(cs, 4, math.MaxInt)
+	}
+	factor := 4.0
+	if len(cs)*8 > links {
+		factor = 6
+	}
+	// Bound new keys before allocating the whole directory. When there is
+	// no sharing the only space available is the displaced BVH.
+	limit := links / 6
+	if len(cs) == links {
+		limit = gridBudget(links) / 128
+	}
+	if !p.buildCells(cs, factor, limit) {
+		return false
+	}
+	if len(cs) != links {
+		return true
+	}
+	used := 128 * cap(p.cells.sets)
+	for i := range p.cells.sets {
+		set := &p.cells.sets[i]
+		used += 4 * int(set.capacity)
+		if set.bits != nil {
+			used += 256 + int(set.bits.GetSizeInBytes())
+		}
+	}
+	return used+4096 < gridBudget(links)
 }
 
 // BVH construction permutes shapes. Rebase reverse edges once. The ID
@@ -227,11 +272,11 @@ func (ix *Index[C, ID]) planGeoPostings(mode geoFeatures) {
 	n := len(ix.values)
 	switch root := ix.root.(type) {
 	case *geoRule[C]:
-		root.tree.planPostings(n, mode)
+		root.tree.planPostings(n, mode, false)
 	case *allRule[C]:
 		for _, op := range root.children {
 			if g, ok := op.(*geoRule[C]); ok {
-				g.tree.planPostings(n, mode)
+				g.tree.planPostings(n, mode, g.wildcard.IsEmpty() && len(root.children) <= 8)
 			}
 		}
 	}
