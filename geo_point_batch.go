@@ -41,6 +41,10 @@ func (t *geoTree) expandCircle(i uint32, q geoVector, out geoOutput) {
 // multi-location ID is never tested just because that ID is in the cell.
 func (t *geoTree) collect(q geoVector, out geoOutput) {
 	p := t.post
+	if p.levels != nil {
+		p.levels.collect(t, q, out)
+		return
+	}
 	if p.features&geoExactCells != 0 {
 		x, y := p.frame.cell(q, 0)
 		set := p.cells.get(gridKey(x, y))

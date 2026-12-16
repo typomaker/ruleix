@@ -1,6 +1,6 @@
 # Reusing geographic Exact results in All
 
-This is the current policy for [shared radius postings](geo-postings.md).
+[Independent Exact levels](independent-levels.md) extend the single-directory and high-overlap admission rules below for mixed radii. This is the current policy for [shared radius postings](geo-postings.md).
 The [equal-output House fixture](production-public-benchmark.md#house-radius)
 preserves eligibility. The preceding experiment with unrelated profiles in
 one home answers a different question about changing the audience.

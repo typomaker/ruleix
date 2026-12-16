@@ -1,6 +1,6 @@
 # Spatial index selection for WithinRadiusBy
 
-See [Exact cell keys and late radius checks](geo-exact.md) for the comparison with Packed BVH and adaptive grids.
+[Independent Exact levels](independent-levels.md) cover mixed scales, including sparse near-global outliers. See [Exact cell keys and late radius checks](geo-exact.md) for the comparison with Packed BVH and adaptive grids.
 
 ## Contract and planning
 

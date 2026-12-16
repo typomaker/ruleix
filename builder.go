@@ -114,6 +114,7 @@ type buildOptions struct {
 	groups                   groupFeatures
 	grid                     gridMode
 	geo                      geoFeatures
+	levels                   *levelPolicy
 }
 
 //nolint:gocognit // The build pipeline is intentionally kept in one linear ownership scope.
@@ -294,7 +295,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	}
 	if !hasMemoryLimit && accountingErr == nil {
 		if options.grid == gridAuto && len(inspections) == 0 && len(ix.exclusions) == 0 && !ix.hasCells() {
-			ix.planGeoPostings(options.geo)
+			ix.planGeoPostings(options.geo, options.levels)
 		}
 		planGeoIndexes(ix.root, options.grid)
 	}

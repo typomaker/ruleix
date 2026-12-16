@@ -19,6 +19,7 @@ const (
 const defaultGeoFeatures = geoAdaptive
 
 type geoPostings struct {
+	levels    *geoLevels
 	partition *geoPartition
 	features  geoFeatures
 	broad     bool
@@ -164,34 +165,44 @@ func denseGeoCoverage(cs []geoCircle) bool {
 	return hits*32 >= links*queries
 }
 
-func (t *geoTree) planPostings(n int, mode geoFeatures, batch bool) {
+// Broadly overlapping caps favor the ordinary exact anchor.
+func broadCaps(cs []geoCircle) bool {
+	if len(cs) <= 128 {
+		return false
+	}
+	hits := 0
+	for i := range 32 {
+		// Sample both endpoints to avoid aliasing periodic runs of IDs.
+		if cs[int(int64(i)*int64(len(cs)-1)/31)].contains(cs[0].center) {
+			hits++
+		}
+	}
+	return hits >= 16
+}
+
+func (t *geoTree) planPostings(n int, mode geoFeatures, batch bool, policy *levelPolicy) {
 	cs := t.circles
 	if len(cs) == 0 || len(cs) > gridOffset || n > gridOffset || mode == 0 {
 		return
 	}
 	auto := mode == geoAdaptive
+	dense := false
 	if auto {
 		// A single short link per ID is already cheap, including the uniform
 		// group shortcut. Only consider replacing expensive repeated chains.
-		if n < 64 || len(cs) < n*2 || n > geoWordLimit || denseGeoCoverage(cs) {
+		if n < 64 || len(cs) < n*2 || n > geoWordLimit {
+			return
+		}
+		dense = denseGeoCoverage(cs)
+		if dense && !allowDenseLevels(cs, n, batch, policy) {
 			return
 		}
 		mode = geoExactCells | geoReuse | geoIntern
 	}
 	p := &geoPostings{}
-	// Broadly overlapping caps favor the ordinary exact anchor.
-	if len(cs) > 128 {
-		hits := 0
-		for i := range 32 {
-			// Sample both endpoints to avoid aliasing periodic runs of IDs.
-			if cs[int(int64(i)*int64(len(cs)-1)/31)].contains(cs[0].center) {
-				hits++
-			}
-		}
-		p.broad = hits >= 16
-		if auto && p.broad {
-			return
-		}
+	p.broad = broadCaps(cs)
+	if auto && p.broad {
+		return
 	}
 	if mode&geoIntern != 0 && !p.compact(t, n, auto) {
 		if auto && !batch {
@@ -199,9 +210,14 @@ func (t *geoTree) planPostings(n int, mode geoFeatures, batch bool) {
 		}
 		mode &^= geoIntern
 	}
-	if mode&geoExactCells != 0 && !p.chooseCells(t.circles, len(cs), auto) {
+	if mode&geoExactCells != 0 && !p.planCells(t.circles, len(cs), auto, policy) {
 		p.cells = equalityIndex[uint64]{}
 		mode &^= geoExactCells
+	}
+	// Dense inputs were admitted solely to try independent levels.
+	if dense && p.levels == nil {
+		t.circles = cs
+		return
 	}
 	if auto && mode == geoReuse {
 		t.post = &reuseTreePostings
@@ -268,15 +284,18 @@ func (p *geoPostings) prepareShared(t *geoTree) {
 	}
 }
 
-func (ix *Index[C, ID]) planGeoPostings(mode geoFeatures) {
+func (ix *Index[C, ID]) planGeoPostings(mode geoFeatures, policy *levelPolicy) {
 	n := len(ix.values)
 	switch root := ix.root.(type) {
 	case *geoRule[C]:
-		root.tree.planPostings(n, mode, false)
+		root.tree.planPostings(n, mode, false, policy)
+		if mode == geoAdaptive && policy == nil {
+			root.tree.planLargeCaps()
+		}
 	case *allRule[C]:
 		for _, op := range root.children {
 			if g, ok := op.(*geoRule[C]); ok {
-				g.tree.planPostings(n, mode, g.wildcard.IsEmpty() && len(root.children) <= 8)
+				g.tree.planPostings(n, mode, g.wildcard.IsEmpty() && len(root.children) <= 8, policy)
 			}
 		}
 	}
