@@ -16,7 +16,8 @@ Ruleix решает обратную задачу поиска: по одном�
 
 | Сущность | Ответственность |
 | --- | --- |
-| `Builder[C, ID]` | Owns the schema and successful build hints, including two equality counts per node. |
+| `Schema[C, ID]` | Owns the rule tree and successful build hints, including two equality counts per node. |
+| `Builder[C, ID]` | Owns one build, including the private rule state, ID lookup and streaming memory checks. |
 | `Rule[C]` | Закрытый интерфейс узла: валидация и вставка при сборке, оценка кардинальности и поиск во время запроса. |
 | `Index[C, ID]` | Неизменяемое скомпилированное дерево, таблица внешних ID, пул временных bitmap и вынесенные исключения. |
 | Private `localContext[C, ID]` | One batch-owned cache context, released automatically on return. |
@@ -35,7 +36,7 @@ Ruleix решает обратную задачу поиска: по одном�
 Rule-схема + поток (constraint, external ID)
                     |
                     v
-          Builder.Build / buildIndex
+          Schema.Build -> NewBuilder -> Add* -> Build
                     |
         +-----------+------------+
         |                        |
@@ -57,9 +58,7 @@ Rule-схема + поток (constraint, external ID)
 ```
 
 ## Сборка индекса
-`Builder.Build` создаёт новое состояние схемы на каждый вызов. Сборка проходит
-следующие стадии:
-
+`Schema.Build` checks for nil input, calls `NewBuilder`, stops iteration on the first `Add` error and calls `Builder.Build`. Invalid policies prevent iteration. Both entry points share these stages:
 1. Assign stable node numbers and reserve from successful build statistics. Growth in large equality fields can raise the usual 5% margin to 25%.
 2. Входной поток читается один раз. Каждая запись валидируется, внешний ID
    дедуплицируется и переводится во внутренний `uint32`, после чего ID
@@ -467,16 +466,15 @@ search path нет reflection. Интерфейсы остаются типиз�
 ## Параллелизм и жизненный цикл
 - `Index` неизменяем после `Build`; `Search` конкурентен.
 - Each Search call owns an independent private context and caller-owned outputs.
-- `Builder` переиспользуется последовательно; конкурентные `Build` требуют
-  внешней синхронизации из-за обновления hints.
-- Ранее возвращённые индексы не зависят от последующих сборок тем же builder.
+- Builders may interleave. Serialize shared schema access, including finalization. Only the last successful completion updates hints. Published indexes remain independent.
+- A builder consumes each entry immediately. Setup, insertion and finalization failures persist. Success closes the builder. Discarding an unfinished builder publishes nothing.
 - Максимальное число уникальных внешних ID ограничено пространством `uint32`.
 
 ## Карта исходного кода
 | Файл | Содержимое |
 | --- | --- |
 | `rule.go` | Закрытый интерфейс правил, общие capabilities и оптимизация дерева. |
-| `builder.go`, `native_root_dispatch.go`, `native_query_captured.go` | Immutable native dispatch facts in existing mode padding; optional single-fragment capture and context-owned bounded IDs avoid repeated key/cardinality work; [contracts and paired evidence](dispatch-candidates.md#4-native-miss-preparation) retain the ranked/query-only and broad-cache alternatives. |
+| `incremental.go`, `builder.go`, `native_root_dispatch.go`, `native_query_captured.go` | Immutable native dispatch facts in existing mode padding; optional single-fragment capture and context-owned bounded IDs avoid repeated key/cardinality work; [contracts and paired evidence](dispatch-candidates.md#4-native-miss-preparation) retain the ranked/query-only and broad-cache alternatives. |
 | `index_search.go`, `search_materialization.go`, `search_batch.go`, `batch_context.go` | Search, batch dispatch and request context setup. Native-batch and single-query modes share the original execution byte and reset at close; the [production harness](production-public-benchmark.md) checks complete calls against a scan oracle, and the [route comparison](batch-route-verification.md) isolates default Typed from ordinary fallback. |
 | `eq.go`, `equality_build_buffers.go`, `immutable_cardinality.go`, `not.go` | Equality/exclusion indexes; immutable posting/wildcard counts reuse existing storage with exact fallback. Equality class reservation counts physical sources during final interning and reuses the construction-only hint slot, preserving dense reservations without a second scan or new Index fields; [Build heap evidence](build-heap-experiments.md). Build-only wrappers share a bounded buffer workspace, admitted after 1024 eligible releases, and unwrap before publication; only replaced arrays are reusable. |
 | `ordered.go`, `ordered_index.go`, `ordered_boundary_cardinality.go` | Ordered routing and exact boundary counts; native prefixes are reused without a new array. |

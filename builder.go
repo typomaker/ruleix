@@ -3,18 +3,16 @@ package ruleix
 import (
 	"fmt"
 	"iter"
-	"math"
 	"sync"
 	"sync/atomic"
 
 	"github.com/RoaringBitmap/roaring/v2"
 )
 
-// Builder constructs immutable indexes from the same Rule schema. A Builder is
-// not safe for concurrent calls to Build; callers that need them must provide
-// their own synchronization. Indexes returned by completed builds are
-// independent and safe for concurrent use.
-type Builder[C any, ID comparable] struct {
+// Schema reuses a rule tree and sizing hints across independent builds.
+// Serialize calls to Build, NewBuilder and the resulting builders' Build
+// methods. Published indexes are independent and safe for concurrent use.
+type Schema[C any, ID comparable] struct {
 	schema Rule[C]
 	hints  buildStatistics
 }
@@ -51,41 +49,28 @@ type localContext[C any, ID comparable] struct {
 	observed bool
 }
 
-// New constructs a Builder from a strongly typed rule schema. New panics when
+// New constructs a Schema from a strongly typed rule schema. New panics when
 // schema is nil.
-func New[C any, ID comparable](schema Rule[C]) *Builder[C, ID] {
+func New[C any, ID comparable](schema Rule[C]) *Schema[C, ID] {
 	if schema == nil {
 		panic("ruleix: nil schema")
 	}
-	return &Builder[C, ID]{schema: schema}
+	return &Schema[C, ID]{schema: schema}
 }
 
-// Build consumes entries and returns an immutable, concurrently searchable
-// Index. Constraints that share an external ID are combined under that ID,
-// which is returned at most once by a search. Build must not be called
-// concurrently on the same Builder; the library deliberately leaves
-// synchronization of builds to the caller. A failed build does not prevent
-// later calls.
-func (b *Builder[C, ID]) Build(entries iter.Seq2[C, ID]) (*Index[C, ID], error) {
-	ix, statistics, err := buildIndex[C, ID](b.schema, entries, true, &b.hints)
-	if err != nil {
-		return nil, err
+// Build consumes entries in one pass. Constraints sharing an external ID
+// are combined and a search returns that ID at most once.
+func (s *Schema[C, ID]) Build(entries iter.Seq2[C, ID]) (*Index[C, ID], error) {
+	if entries == nil {
+		return nil, fmt.Errorf("ruleix: nil entry sequence")
 	}
-	// Publish statistics only after the input sequence has returned and the
-	// complete index has passed validation. Failed builds must leave the last
-	// successful hints intact for the next rebuild.
-	statistics.rememberEquality(&b.hints)
-	b.hints = statistics
-	return ix, nil
+	b := s.NewBuilder()
+	b.consume(entries)
+	return b.Build()
 }
 
-func buildIndex[C any, ID comparable](
-	schema Rule[C],
-	entries iter.Seq2[C, ID],
-	collectStatistics bool,
-	hints *buildStatistics,
-) (*Index[C, ID], buildStatistics, error) {
-	return buildIndexPhysicalAliases(schema, entries, collectStatistics, hints, buildOptions{
+func defaultBuildOptions() buildOptions {
+	return buildOptions{
 		compilePhysicalAliases: true,
 		compileStrictAntonyms:  true,
 		// Lossy policies must bound their build state while consuming the one-pass
@@ -96,7 +81,16 @@ func buildIndex[C any, ID comparable](
 		grid:            defaultGrid,
 		geo:             defaultGeoFeatures,
 		cover:           defaultCover,
-	})
+	}
+}
+
+func buildIndex[C any, ID comparable](
+	schema Rule[C],
+	entries iter.Seq2[C, ID],
+	collectStatistics bool,
+	hints *buildStatistics,
+) (*Index[C, ID], buildStatistics, error) {
+	return buildIndexPhysicalAliases(schema, entries, collectStatistics, hints, defaultBuildOptions())
 }
 
 // buildOptions is intentionally internal. It lets correctness and benchmark
@@ -120,7 +114,6 @@ type buildOptions struct {
 	cover                    coverPolicy
 }
 
-//nolint:gocognit // The build pipeline is intentionally kept in one linear ownership scope.
 func buildIndexPhysicalAliases[C any, ID comparable](
 	schema Rule[C],
 	entries iter.Seq2[C, ID],
@@ -131,74 +124,24 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 	if entries == nil {
 		return nil, buildStatistics{}, fmt.Errorf("ruleix: nil entry sequence")
 	}
-	ids := &nodeIDAllocator{reuseEqualityBuffers: true}
-	state := schema.newState(ids, hints)
-	if err := validateLossyPolicies(state, "Lossy"); err != nil {
-		return nil, buildStatistics{}, err
+	b := newBuilder[C, ID](schema, hints, options)
+	b.consume(entries)
+	if b.err != nil {
+		return nil, buildStatistics{}, b.err
 	}
-	_, _, hasMemoryLimit, accountingErr := lossyBuildPressure(state)
-	for p := ids.equalityBuffers.prefixes(); p != nil; p = p.next {
-		p.enabled = !hasMemoryLimit && accountingErr == nil
-	}
-	uniqueIDCapacity := 0
-	if hints != nil {
-		uniqueIDCapacity = capacityHint(hints.uniqueIDs)
-	}
-	values := make([]ID, 0, uniqueIDCapacity)
-	table := newRebuildIDs(uniqueIDCapacity)
-	if table != nil {
-		uniqueIDCapacity = 0
-	}
-	internalIDs := make(map[ID]uint32, uniqueIDCapacity)
-	// Capture one progress record so the additional lookup table does not
-	// push the iterator closure into a larger allocation class.
-	var progress struct {
-		err     error
-		entries int
-	}
-	streaming := false
-	entries(func(constraint C, id ID) bool {
-		if uint64(len(values)) > math.MaxUint32 {
-			progress.err = fmt.Errorf("ruleix: at most 2^32 rules are supported")
-			return false
-		}
-		if err := state.validate(constraint); err != nil {
-			progress.err = fmt.Errorf("ruleix: entry %d: %w", progress.entries, err)
-			return false
-		}
-		var internalID uint32
-		var exists bool
-		if table == nil {
-			internalID, exists = internalIDs[id]
-			if !exists {
-				internalID = uint32(len(values))
-				internalIDs[id] = internalID
-			}
-		} else {
-			internalID, exists = resolveID(table, internalIDs, values, id)
-		}
-		if !exists {
-			values = append(values, id)
-		}
-		// Reuse the ID lookup to avoid checking known-new IDs in ordered postings.
-		ids.repeatedID = exists
-		state.insert(constraint, internalID)
-		progress.entries++
-		if shouldCheckBuildPressure(options, progress.entries) {
-			state, streaming, progress.err = applyBuildPressure(state, streaming, options.observeWorkingUsage)
-			if progress.err != nil {
-				return false
-			}
-		}
-		return true
-	})
-	if progress.err != nil {
-		return nil, buildStatistics{}, progress.err
-	}
+	return b.finish(collectStatistics)
+}
+
+//nolint:gocognit // Finalize all physical plans before publishing inspector snapshots.
+func (b *Builder[C, ID]) finish(collectStatistics bool) (*Index[C, ID], buildStatistics, error) {
+	// Only the ordered ID slice is needed during compilation.
+	b.table, b.internalIDs = nil, nil
+	ids, state, options := b.ids, b.state, b.options
+	hasMemoryLimit, accountingErr := b.hasMemoryLimit, b.accountingErr
 	for p := ids.equalityBuffers.prefixes(); p != nil; p = p.next {
 		p.finish()
 	}
-	if !streaming && options.observeWorkingUsage != nil {
+	if !b.streaming && options.observeWorkingUsage != nil {
 		usage, target, hasTarget, pressureErr := lossyBuildPressure(state)
 		if pressureErr != nil {
 			return nil, buildStatistics{}, pressureErr
@@ -207,7 +150,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 			options.observeWorkingUsage(usage, target)
 		}
 	}
-	ix := &Index[C, ID]{root: state, values: values, pool: newBitmapPool()}
+	ix := &Index[C, ID]{root: state, values: b.values, pool: newBitmapPool()}
 	var err error
 	ix.root, err = compileLossyRules(ix.root, options.identityLossy)
 	if err != nil {
@@ -218,7 +161,7 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 		return nil, buildStatistics{}, err
 	}
 	ix.root = unwrapStreamingAdaptiveLeaves(ix.root)
-	statistics := buildStatistics{entries: progress.entries, uniqueIDs: len(ix.values)}
+	statistics := buildStatistics{entries: b.entries, uniqueIDs: len(ix.values)}
 	if collectStatistics {
 		statistics.nodes = make([]nodeBuildStatistics, int(ids.next))
 		ix.root.collectBuildStatistics(statistics.nodes)
@@ -399,7 +342,7 @@ func applyBuildPressure[C any](
 }
 
 // Zip pairs equally sized constraint and ID slices into a sequence accepted by
-// Builder.Build. It panics when the slice lengths differ. The slices are read
+// Schema.Build. It panics when the slice lengths differ. The slices are read
 // when the returned sequence is consumed, not when Zip is called.
 func Zip[C any, ID any](constraints []C, ids []ID) iter.Seq2[C, ID] {
 	if len(constraints) != len(ids) {

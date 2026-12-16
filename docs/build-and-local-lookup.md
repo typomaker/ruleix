@@ -164,3 +164,47 @@ first lossy Local sweep, short runs suggested a slowdown. Isolated alternating
 2 s profiles measured 494.4 vs 496.8 ns/op, zero allocation on both, and
 the same result counts. The hot path was exact query-cache hit validation,
 which bypasses the Include planning memo.
+
+## Incremental index construction
+
+The 2026-12-16 comparison used b4d85c3985145d8dc70d5f10999c9c8c576425e1
+and the same production sources with Git blobs f740b603174a3d73b9b79a7ae65611041d67d9a4
+for `builder.go` and 072dbfb5ca83ff7a541bce0c9afb430c5cc49209 for `incremental.go`.
+Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, CPU 1. Each of six rounds used
+one permutation of the three variants, with a fresh process for each sample.
+The 38,098-row fixture used the production_shape benchmark, memory benchmark
+and public benchmark test files plus the generic pointer helper in ruleix_test.go.
+Build these with `go test -c`. For the incremental variant replace each timed,
+warmup and search setup build with `NewBuilder`, a checked `Add(c, ids[i])`
+for each constraint in slice order and a final `Build`.
+
+Run each binary with `-test.run '^$' -test.cpu 1 -test.benchmem` and
+`-test.bench '^BenchmarkProductionShapeBuild$'` at `-test.benchtime 1x` and
+`10x`. Measure process peak RSS with `/usr/bin/time -l`. Use the same flags
+with `BenchmarkProductionShapeRetainedMemory` at 5x for primed builds and
+`BenchmarkProductionShapeSearch` at 500ms for repeated batches. Medians follow.
+
+| Metric | Baseline | Schema.Build | NewBuilder and Add |
+| --- | ---: | ---: | ---: |
+| First build ms | 39.19 | 39.19 | 39.66 |
+| First build bytes / allocations | 9,130,752 / 30,480 | 9,130,760 / 30,476 | 9,130,696 / 30,474.5 |
+| First build process peak MB | 27.74 | 27.75 | 27.43 |
+| Ten builds ms/op | 34.17 | 33.04 | 34.45 |
+| Ten builds bytes / allocations per op | 5,105,195 / 30,178 | 5,105,199 / 30,174 | 5,105,110 / 30,172 |
+| Ten builds process peak MB | 40.73 | 40.23 | 39.97 |
+| Primed build ms | 34.23 | 32.73 | 33.41 |
+| Primed bytes / allocations per op | 4,657,983.5 / 30,146 | 4,658,006 / 30,142 | 4,657,911.5 / 30,140 |
+| Retained bytes/index | 1,309,028.5 | 1,309,041.5 | 1,309,036.5 |
+| Search 1 µs | 94.12 | 98.25 | 98.74 |
+| Search 100 µs | 280.85 | 280.15 | 280.31 |
+
+All variants retained 34.36 bytes per ID. Search used 14,347 B and 22 allocations
+for one query and 155,839 B and 126 allocations for 100. Build allocation
+counts fell. Median allocated and retained byte counts differed by less than 0.002%.
+
+The initial single-query timing gap prompted two fixed-count repeats of
+`-test.bench '^BenchmarkProductionShapeSearch$/Repeated/Batch=1$'`.
+In baseline, Schema.Build and manual Add order, six rounds at 15000x gave
+93.66, 94.97 and 93.92 µs. Twelve rounds at 5000x gave 94.29, 93.37 and
+93.95 µs. The direction reversed and the ranges overlapped. These runs
+show no consistent search slowdown on this fixture.

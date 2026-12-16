@@ -152,7 +152,7 @@ captured before the first successful build is unbound (`Bound() == false`).
 
 A failed build does not replace the latest successful state. Observation
 methods may run concurrently with searches and a later build (the
-builder itself still requires external serialization). One `Inspector` may
+schema itself still requires external serialization). One `Inspector` may
 identify only one schema location per build. Reusing it at multiple locations
 makes `Build` return an error.
 
@@ -223,6 +223,6 @@ explicitly inspected rules.
 Tests should build equivalent schemas with and without `Inspect` and assert
 identical search results across leaf rules, nested `All` trees, wildcards, and
 lossy representations. Lifecycle tests should cover unbound access, successful
-and failed builds, repeated builder use, and concurrent reads under the final
+and failed builds, repeated schema use, and concurrent reads under the final
 contract. Benchmarks should verify that an unused inspector does not materially
 affect build cost, retained memory, search latency, or allocations.

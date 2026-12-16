@@ -140,20 +140,54 @@ See [spherical distance and boundary behavior](docs/geo-radius.md).
 
 ## Building an index
 
-`New` returns a reusable builder. `Build` consumes an `iter.Seq2` of constraints
-and external IDs. `Zip` is a convenience for parallel slices and panics when
-their lengths differ.
+`ruleix.New` returns a reusable `*ruleix.Schema[C, ID]`. If you previously
+declared its result as `*ruleix.Builder[C, ID]`, change that type to
+`*ruleix.Schema[C, ID]`. Calls using type inference need no changes.
 
 ```go
-builder := ruleix.New[Constraint, string](schema)
-index, err := builder.Build(ruleix.Zip(constraints, ids))
+schema := ruleix.New[Constraint, string](rule)
+index, err := schema.Build(ruleix.Zip(constraints, ids))
 ```
 
-Keep the builder when periodically rebuilding the same schema. Each successful
-call returns an independent immutable index; earlier indexes remain valid. Do
-not call `Build` concurrently on the same builder without external
-synchronization. A failed build does not publish partial state or prevent a
-later build.
+`Schema.Build` consumes an `iter.Seq2` once. `Zip` pairs parallel slices and
+panics when their lengths differ. To split one source across two indexes,
+create independent builders and route each entry as it arrives.
+
+```go
+inner := innerSchema.NewBuilder()
+outer := outerSchema.NewBuilder()
+var iterErr error
+for c, id := range iterateConstraints(ctx, tx, &iterErr) {
+    b := outer
+    if isInner(c) {
+        b = inner
+    }
+    if err := b.Add(c, id); err != nil {
+        return err
+    }
+}
+if iterErr != nil {
+    return iterErr
+}
+innerIndex, err := inner.Build()
+if err != nil {
+    return err
+}
+outerIndex, err := outer.Build()
+if err != nil {
+    return err
+}
+```
+
+Each builder creates one new index, which may be empty. `Add` processes
+each entry immediately. Setup errors surface on the first `Add` or `Build`.
+Both methods keep returning the first error. After success, both reject
+further calls. Discard an unfinished builder if the source fails.
+
+Builders from one schema can be interleaved. Only successful builds update
+the schema's sizing hints. Earlier indexes stay valid. Serialize concurrent
+access to a shared schema, including builder finalization. Do not copy or
+concurrently use a builder.
 
 When the same external ID appears more than once, its constraints are combined
 under that ID. Search returns the ID at most once, ordered by its first

@@ -142,7 +142,7 @@ func benchmarkProductionRetainedMemory(
 	ids []productionBenchmarkID,
 ) {
 	builder := ruleix.New[productionBenchmarkConstraint, productionBenchmarkID](productionBenchmarkSchema())
-	// Prime reusable Builder hints before the baseline so their retained memory
+	// Prime reusable Schema hints before the baseline so their retained memory
 	// is not incorrectly attributed to the measured indexes.
 	if _, err := builder.Build(ruleix.Zip(constraints, ids)); err != nil {
 		b.Fatal(err)
