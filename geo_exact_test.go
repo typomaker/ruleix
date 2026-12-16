@@ -25,6 +25,7 @@ func init() {
 		defaultGrid = gridAdaptiveExact
 	case "bvh":
 		defaultGrid = gridBVH
+		experimentalFallback = referenceGeo
 	}
 }
 
@@ -116,6 +117,7 @@ func TestExactGridAll(t *testing.T) {
 		var want [][]int
 		for _, mode := range []gridMode{gridBVH, gridSingleExact, gridMultiExact, gridAdaptiveExact} {
 			ix, _, err := buildIndexPhysicalAliases(All(rules...), Zip(rows, ids), true, &buildStatistics{}, buildOptions{
+				fallback:               referenceGeo,
 				compilePhysicalAliases: true, compileStrictAntonyms: true, enableStreaming: true,
 				groups: adaptiveGroup, grid: mode})
 			require.NoError(t, err)
@@ -156,7 +158,8 @@ func TestExactGridRefinement(t *testing.T) {
 		require.False(t, ix.Search([]geoRow{{missing: true}}, dst[:1]))
 	}
 	var ix Index[geoRow, int]
-	require.Error(t, ix.compileCells(&buildOptions{grid: gridSingleExact}, true))
+	require.Error(t, ix.compileCells(&buildOptions{
+		fallback: referenceGeo, grid: gridSingleExact}, true))
 }
 
 func TestExactGridBudget(t *testing.T) {
@@ -187,7 +190,8 @@ func TestExactGridProof(t *testing.T) {
 		}
 		rows[0].meters = 50000
 		ix, _, err := buildIndexPhysicalAliases(All(geoGroup(), geoSchema()), Zip(rows, ids), true, &buildStatistics{},
-			buildOptions{grid: gridSingleExact})
+			buildOptions{
+				fallback: referenceGeo, grid: gridSingleExact})
 		require.NoError(t, err)
 		op := ix.late.operands[0]
 		var probe cellProbe
@@ -230,7 +234,8 @@ func TestExactGridMembership(t *testing.T) {
 		rows[i].meters = 0
 	}
 	ix, _, err := buildIndexPhysicalAliases(All(geoGroup(), geoSchema()), Zip(rows, ids), true, &buildStatistics{},
-		buildOptions{grid: gridSingleExact, groups: adaptiveGroup})
+		buildOptions{
+			fallback: referenceGeo, grid: gridSingleExact, groups: adaptiveGroup})
 	require.NoError(t, err)
 	op := ix.late.operands[0]
 	require.Equal(t, uint32(1<<maxCellLevel), op.levels)

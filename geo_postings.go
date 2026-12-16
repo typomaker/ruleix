@@ -233,7 +233,7 @@ func (t *geoTree) planPostings(n int, mode geoFeatures, batch bool, policy *leve
 	t.post = p
 }
 
-// A shared immutable descriptor adds no per-index directory for BVH
+// A shared immutable descriptor adds no per-index directory for point
 // reuse. It must never own a partition, which is specific to one All.
 var reuseTreePostings = geoPostings{features: geoAdaptive | geoReuse}
 
@@ -246,7 +246,7 @@ func (p *geoPostings) chooseCells(cs []geoCircle, links int, auto bool) bool {
 		factor = 6
 	}
 	// Bound new keys before allocating the whole directory. When there is
-	// no sharing the only space available is the displaced BVH.
+	// no sharing the ordinary directory budget applies.
 	limit := links / 6
 	if len(cs) == links {
 		limit = gridBudget(links) / 128
@@ -266,22 +266,6 @@ func (p *geoPostings) chooseCells(cs []geoCircle, links int, auto bool) bool {
 		}
 	}
 	return used+4096 < gridBudget(links)
-}
-
-// BVH construction permutes shapes. Rebase reverse edges once. The ID
-// carried by each unique circle still identifies its original owner list.
-func (p *geoPostings) prepareShared(t *geoTree) {
-	if p.features&geoExactCells != 0 || len(t.circles) <= geoLeafSize {
-		return
-	}
-	t.build(0, len(t.circles))
-	pos := make([]uint32, len(t.circles))
-	for i, c := range t.circles {
-		pos[c.id] = uint32(i)
-	}
-	for i, k := range p.shapes.ids {
-		p.shapes.ids[i] = pos[k]
-	}
 }
 
 func (ix *Index[C, ID]) planGeoPostings(mode geoFeatures, policy *levelPolicy) {

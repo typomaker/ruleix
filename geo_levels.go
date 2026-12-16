@@ -288,6 +288,11 @@ func (p *geoPostings) tryLevels(cs []geoCircle, base, largest float64, budget in
 		cfg.stride = 3
 	}
 	var tmp levelScratch
+	// The fallback starts at six typical radii. Most links usually
+	// belong to its finest level, including across width retries.
+	if p.broad && p.features == geoExactCells {
+		tmp.groups[0] = make([]uint32, 0, len(cs))
+	}
 	for _, factor := range []float64{6, 12, 24, 48, 96} {
 		m := cfg.build(cs, base*factor, budget, &tmp)
 		if m == nil || len(m.direct) > 32 {
@@ -341,7 +346,7 @@ func (m *geoLevels) improves(p *geoPostings, cs []geoCircle) bool {
 
 // Ordinary single-link indexes already have a compact grid. A cap
 // larger than a hemisphere disables that planner. Keep rare such caps
-// separate only if the resulting levels fit within the displaced BVH.
+// separate only if the resulting levels fit within the directory budget.
 func (t *geoTree) planLargeCaps() {
 	cs := t.circles
 	if t.post != nil || len(cs) < 256 || len(cs) > gridOffset {

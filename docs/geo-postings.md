@@ -20,7 +20,7 @@ no public tuning flag, mutable policy, or request history.
   the existing equality dictionary. Its singleton, small array or Roaring
   posting contains physical shape offsets. Refine every candidate with
   the original inclusive 3D chord predicate before expanding its owners.
-  Caps larger than a hemisphere keep a BVH or a linear leaf. This differs
+  Large caps use [bounded geographic plans](geo-cover.md). This differs
   from the [tagged experiment](geo-exact.md) which posts logical IDs and
   refines after All. Here a hit never forces a scan of unrelated homes of
   the same modifier.
@@ -35,8 +35,8 @@ no public tuning flag, mutable policy, or request history.
   uses its own condition. No coordinates or match results survive Search.
 * **C** interns the center vector and signed squared chord. Its sign
   distinguishes zero from a full sphere. Two compact adjacency arrays
-  map each shape to its owners and each ID to its shapes. Rebase reverse
-  edges after BVH permutation. The number of logical links remains the
+  map each shape to its owners and each ID to its shapes. Preserve physical offsets
+  when sharing shapes. The number of logical links remains the
   cardinality bound. Shared geometry has no conventional ID chain, so it
   cannot use a projected chain head or the uniform-circle shortcut.
 

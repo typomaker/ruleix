@@ -81,6 +81,7 @@ func trialIndex(
 	b testing.TB, schema Rule[wideRow], entries iter.Seq2[wideRow, int], f groupFeatures,
 ) *Index[wideRow, int] {
 	ix, _, err := buildIndexPhysicalAliases[wideRow, int](schema, entries, true, &buildStatistics{}, buildOptions{
+		fallback:               referenceGeo,
 		compilePhysicalAliases: true, compileStrictAntonyms: true, enableStreaming: true, groups: f,
 	})
 	if err != nil {

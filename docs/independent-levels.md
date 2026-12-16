@@ -255,7 +255,7 @@ Single+D tested 200,000 Direct entries on every 1M mixed lookup and took
 ordinary bitmap allocation. The zero-allocation observation applies to
 the warmed House batches.
 
-BVH remains the bounded fallback. It supports non-projectable signed
+[Bounded directories](geo-cover.md) now replace this historical fallback. BVH supported signed
 caps when too many would require Direct, oversized directories and paths
 excluded from shared planning. The old dense and sparse grids also remain
 useful. Forcing the experimental widths on 1M mixed increased live heap

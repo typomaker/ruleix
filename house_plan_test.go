@@ -17,8 +17,8 @@ func HousePlanForTest[T any, ID comparable](ix *Index[T, ID], q []T) (string, in
 			kind = "sparse"
 		case geo.tree.grid != nil:
 			kind = "dense"
-		case len(geo.tree.nodes) > 0:
-			kind = "BVH"
+		case geo.tree.cover != nil:
+			kind = coverName(&geo.tree)
 		default:
 			kind = "scan"
 		}

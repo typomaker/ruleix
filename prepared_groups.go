@@ -34,7 +34,7 @@ type preparedGroup struct {
 }
 
 // Each slice is a window into one allocation shared by all groups of this
-// anchor. Group order is the posting's internal ID order, never BVH order.
+// anchor. Group order is the posting's internal ID order, independent of physical circle order.
 type groupColumn struct {
 	wild, until []uint64
 	pairs       []uint16
@@ -95,6 +95,9 @@ func (s *groupSize) add(n int) {
 }
 
 func (r *allRule[T]) prepareGroups(features groupFeatures) *preparedPlan[T] {
+	return r.prepareFundedGroups(features, false)
+}
+func (r *allRule[T]) prepareFundedGroups(features groupFeatures, independent bool) *preparedPlan[T] {
 	if features == 0 || !r.narrowMaskPrepared || !r.directIDComplete || !r.useWidePosting(0) {
 		return nil
 	}
@@ -144,7 +147,7 @@ func (r *allRule[T]) prepareGroups(features groupFeatures) *preparedPlan[T] {
 		return nil
 	}
 	if features == adaptiveGroup {
-		features = chooseGroupFeatures(sets, inputs[:n], &size, possible)
+		features = chooseGroupFeatures(sets, inputs[:n], &size, possible, independent)
 	}
 	features &= possible
 	if features == 0 {

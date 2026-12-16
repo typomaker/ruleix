@@ -24,6 +24,7 @@ func postingFixture(homes int, spacing float64) ([]geoRow, []int) {
 func postingIndex(t testing.TB, schema Rule[geoRow], rows []geoRow, ids []int, mode geoFeatures) *Index[geoRow, int] {
 	t.Helper()
 	ix, _, err := buildIndexPhysicalAliases(schema, Zip(rows, ids), true, &buildStatistics{}, buildOptions{
+		fallback:               referenceGeo,
 		compilePhysicalAliases: true, compileStrictAntonyms: true, enableStreaming: true, groups: adaptiveGroup, geo: mode})
 	require.NoError(t, err)
 	return ix

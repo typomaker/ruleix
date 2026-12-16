@@ -63,22 +63,14 @@ func (t *geoTree) collect(q geoVector, out geoOutput) {
 		}
 		return
 	}
-	if len(t.nodes) == 0 {
+	if t.cover != nil {
+		t.queryCover(q, out)
+		return
+	}
+	if t.box == nil || t.box.contains(q) {
 		for i := range t.circles {
 			t.expandCircle(uint32(i), q, out)
 		}
-		return
-	}
-	for j := 0; j < len(t.nodes); {
-		a := &t.nodes[j]
-		if !a.contains(q) {
-			j = a.skip
-			continue
-		}
-		for i := a.start; i < a.end; i++ {
-			t.expandCircle(uint32(i), q, out)
-		}
-		j++
 	}
 }
 

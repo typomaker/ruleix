@@ -10,13 +10,13 @@ type gridMode uint8
 
 const (
 	gridAuto gridMode = iota
-	gridBVH
+	gridDisabled
 	gridDense
 	gridSparse
 )
 
-// Exact partitions in All already use the BVH's spare capacity for
-// prepared columns. Keep this plan where Search can bypass spatial lookup.
+// Defer short equality partitions to the bounded planner. They may
+// bypass spatial lookup and use the budget for prepared columns.
 func planGeoIndexes[T any](rule Rule[T], mode gridMode) {
 	switch r := rule.(type) {
 	case *geoRule[T]:
@@ -83,7 +83,8 @@ func gridSummary(cs []geoCircle) (gridStats, bool) {
 	return s, true
 }
 
-// Count the nodes the median-split BVH would need, excluding spare capacity.
+// Preserve the old byte ceiling without building a tree. Each historical
+// node held two three-dimensional vectors and three machine integers.
 func gridBudget(n int) int {
 	leaves := 1
 	for n/leaves > geoLeafSize {
@@ -92,7 +93,7 @@ func gridBudget(n int) int {
 	if n/leaves == geoLeafSize {
 		leaves += n % leaves
 	}
-	return (2*leaves - 1) * int(unsafe.Sizeof(geoNode{}))
+	return (2*leaves - 1) * (48 + 3*int(unsafe.Sizeof(int(0))))
 }
 
 type gridPlan struct {
@@ -119,6 +120,10 @@ func (s *gridStats) choose(cs []geoCircle, mode gridMode, step float64) gridPlan
 	if mode != gridAuto {
 		budget = min(128<<20, max(1<<20, 128*n))
 	}
+	return s.chooseBudget(cs, mode, step, budget)
+}
+func (s *gridStats) chooseBudget(cs []geoCircle, mode gridMode, step float64, budget int) gridPlan {
+	n := len(cs)
 	area := (s.box.high[s.x] - s.box.low[s.x]) * (s.box.high[s.y] - s.box.low[s.y])
 	base := max(s.rms, math.Sqrt(area/float64(n)), 1.0/(1<<26))
 	var best gridPlan
@@ -204,7 +209,7 @@ func (s *gridStats) sparsePlan(n, budget int, mode gridMode, step float64, best 
 
 func (t *geoTree) planGrid(mode gridMode, step float64) {
 	cs := t.circles
-	if t.post != nil || mode == gridBVH || len(cs) <= geoLeafSize || len(cs) > gridOffset ||
+	if t.post != nil || mode == gridDisabled || len(cs) <= geoLeafSize || len(cs) > gridOffset ||
 		t.heads != nil || t.grid != nil {
 		return
 	}
@@ -228,5 +233,6 @@ func (t *geoTree) planGrid(mode gridMode, step float64) {
 	}
 	t.circles = g.pack(cs)
 	t.grid = g
-	t.nodes = []geoNode{s.box}
+	box := s.box
+	t.box = &box
 }

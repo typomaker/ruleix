@@ -50,7 +50,7 @@ func (f gridFrame) span(c *geoCircle) gridSpan {
 
 // The omitted coordinate z obeys |dz| = |d(x²)+d(y²)| / |z+z'|.
 // Round outwards, including the unit-vector norm and cell conversion error.
-// Ambiguous cells use exactly the same chord test as the BVH.
+// Ambiguous cells require the original inclusive chord test.
 func (f gridFrame) inside(c *geoCircle, x, y int, depth float64) bool {
 	if depth <= 0 || c.chord2*f.scale*f.scale < 0.5 {
 		return false
@@ -98,7 +98,7 @@ func (g *geoGrid) candidates(q geoVector) ([]uint32, uint32) {
 }
 
 func (g *geoGrid) search(t *geoTree, q geoVector, dst *roaring.Bitmap) {
-	if !t.nodes[0].contains(q) {
+	if !t.box.contains(q) {
 		return
 	}
 	refs, mask := g.candidates(q)

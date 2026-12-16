@@ -46,6 +46,7 @@ func gridFixture(n int, layout string) ([]geoRow, []int) {
 func gridIndex(b testing.TB, rows []geoRow, ids []int, mode gridMode) *Index[geoRow, int] {
 	b.Helper()
 	ix, _, err := buildIndexPhysicalAliases(geoSchema(), Zip(rows, ids), true, &buildStatistics{}, buildOptions{
+		fallback:               referenceGeo,
 		compilePhysicalAliases: true, compileStrictAntonyms: true, enableStreaming: true, groups: adaptiveGroup, grid: mode})
 	if err != nil {
 		b.Fatal(err)
@@ -55,7 +56,7 @@ func gridIndex(b testing.TB, rows []geoRow, ids []int, mode gridMode) *Index[geo
 
 func gridWork(t *geoTree, q geoVector) (int, int) {
 	if t.grid != nil {
-		if !t.nodes[0].contains(q) {
+		if !t.box.contains(q) {
 			return 0, 0
 		}
 		refs, mask := t.grid.candidates(q)
@@ -67,9 +68,13 @@ func gridWork(t *geoTree, q geoVector) (int, int) {
 		}
 		return len(refs), exact
 	}
+	r, ok := t.cover.(*referenceBVH)
+	if !ok {
+		return len(t.circles), len(t.circles)
+	}
 	count := 0
-	for i := 0; i < len(t.nodes); {
-		a := t.nodes[i]
+	for i := 0; i < len(r.nodes); {
+		a := r.nodes[i]
 		if !a.contains(q) {
 			i = a.skip
 			continue
@@ -121,8 +126,8 @@ func gridSample(b *testing.B, rows []geoRow, ids []int, mode gridMode, layout st
 	runtime.KeepAlive(ix)
 }
 
-// M1 Max, Go 1.27.3, GOMAXPROCS=1 GOGC=100, three runs at -benchtime=1x -v.
-// Standard 1M varying points, BVH/auto 185,259/115,028 ns. Build 1,964/261 ms.
+// M1 Max, Go 1.27.3, GOMAXPROCS=1 GOGC=100, one run at -benchtime=1x -v.
+// Standard 1M varying points, BVH/auto 193,265/117,761 ns. Build 2,072/266 ms.
 // See docs/geo-grid.md for allocation, retained memory and other layouts.
 func BenchmarkGridLayouts(b *testing.B) {
 	for _, n := range []int{1000, 10000, 100000, 1000000} {

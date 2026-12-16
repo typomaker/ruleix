@@ -18,14 +18,14 @@ After the [shared geometry gate](geo-postings.md), ordinary grid selection runs 
 Internal controls in buildOptions support comparisons. There is no
 public tuning switch, request training or mutable shared state.
 
-1. Keep the existing linear scan through 12 circles and Packed BVH
-   through 255. Skip grid planning for memory-limited builds and on
+1. Keep the existing linear scan through 12 circles. Defer 13–255 to
+   [bounded planning](geo-cover.md). Skip this first pass for limited builds and on
    accounting errors. An All with a posting of at most 2,048 IDs in
    the first 16 entries of an equality partition retains its previous
-   route. Such groups can use direct ID checks and invest spare BVH
+   route. Such groups can use direct ID checks and invest available
    capacity in [prepared columns](prepared-groups.md). This bounded
    sample is a cost hint. It has no role in determining a match.
-2. Keep BVH when any circle exceeds a hemisphere, including a full
+2. Defer to bounded planning when any circle exceeds a hemisphere, including a full
    sphere, or more than 8,388,607 circles would exceed the reference
    encoding limit. Otherwise compute the outward root box, the mean
    and root mean square (RMS) of chord radii and the absolute coordinate
@@ -45,11 +45,11 @@ public tuning switch, request training or mutable shared state.
    collisions require full key comparison. Sampling errors can alter
    only cost and admission.
 5. The automatic directory and reference budget is the node count of
-   the existing balanced BVH times the platform node size, less 256
+   the historical balanced BVH times the platform node size, less 256
    bytes for fixed data. This excludes unused BVH capacity. Allow 2.5%
    estimation margin on links. Count actual postings before allocating
-   the reference slab. Abort on a directory or link overflow and build
-   the original BVH. At most one grid is materialized. Temporary counting
+   the reference slab. Retry with [bounded plans](geo-cover.md) on directory
+   or link overflow. Publish only successful plans. Temporary counting
    storage is private to Build.
 
 These thresholds were measured on the workloads below. Estimated

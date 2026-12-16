@@ -2,7 +2,7 @@ package ruleix
 
 import "unsafe"
 
-// Only unused capacity of private, pointer-free BVH arrays can fund a plan.
+// Reclaim private array slack or use the space saved by an Exact directory.
 // Include slack for allocator rounding on each replacement. Keep the ordinary
 // bitmap for scalar requests, fallback anchors and large groups.
 func spareBytes[V any](data []V) int64 {
@@ -20,14 +20,25 @@ func trimGroupData[V any](data []V) []V {
 }
 
 func chooseGroupFeatures(
-	sets []equalitySet, inputs []groupInput, size *groupSize, possible groupFeatures,
+	sets []equalitySet, inputs []groupInput, size *groupSize, possible groupFeatures, independent bool,
 ) groupFeatures {
 	var budget int64
 	var tree *geoTree
 	for _, in := range inputs {
 		if in.tree != nil {
 			tree = in.tree
-			budget = spareBytes(tree.circles) + spareBytes(tree.nodes)
+			budget = spareBytes(tree.circles)
+			if tree.cover != nil {
+				budget += tree.cover.groupBudget()
+			} else if p := tree.post; independent && p != nil && p.levels != nil && p.broad && p.features == geoExactCells {
+				// Fallback levels leave one quarter of the grid allowance
+				// for the equality projections that drive anchored queries.
+				budget += max(0, int64(gridBudget(len(tree.circles)))/4-8192)
+			} else if independent && tree.box != nil && tree.grid == nil && tree.post == nil {
+				// Direct needs only the root bounds. Reserve up to twelve
+				// bytes per stored link for immutable All columns.
+				budget += max(0, 12*int64(len(tree.circles))-8192)
+			}
 			break
 		}
 	}
@@ -61,7 +72,6 @@ func chooseGroupFeatures(
 	}
 	if selected != 0 {
 		tree.circles = trimGroupData(tree.circles)
-		tree.nodes = trimGroupData(tree.nodes)
 	}
 	return selected
 }
@@ -112,10 +122,10 @@ func (b *groupBox) span() float64 {
 // Sample a single posting. This heuristic only controls storage. Every
 // published box is computed from all circles of every ID in its window.
 func spatialFeatures(tree *geoTree, sets []equalitySet) groupFeatures {
-	if len(tree.nodes) == 0 {
+	if tree.box == nil {
 		return 0
 	}
-	root := &tree.nodes[0]
+	root := tree.box
 	world := groupBox{root.low, root.high}
 	var buf [wideLimit]uint32
 	var blocks [wideLimit / 64]groupBox

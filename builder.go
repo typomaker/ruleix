@@ -95,6 +95,7 @@ func buildIndex[C any, ID comparable](
 		groups:          adaptiveGroup,
 		grid:            defaultGrid,
 		geo:             defaultGeoFeatures,
+		cover:           defaultCover,
 	})
 }
 
@@ -102,6 +103,7 @@ func buildIndex[C any, ID comparable](
 // fixtures compare the one-pass streaming policy with exact-first planning
 // without expanding the public build contract.
 type buildOptions struct {
+	fallback               func(*geoTree)
 	compilePhysicalAliases bool
 	compileStrictAntonyms  bool
 	enableStreaming        bool
@@ -115,6 +117,7 @@ type buildOptions struct {
 	grid                     gridMode
 	geo                      geoFeatures
 	levels                   *levelPolicy
+	cover                    coverPolicy
 }
 
 //nolint:gocognit // The build pipeline is intentionally kept in one linear ownership scope.
@@ -305,11 +308,22 @@ func buildIndexPhysicalAliases[C any, ID comparable](
 			ix.pool.fullPostingSize = uint32(len(ix.values))
 		}
 	}
+	if (options.fallback != nil || options.cover != 0 && options.grid == gridAuto) &&
+		accountingErr == nil && !ix.hasCells() {
+		policy := options.cover
+		if options.grid != gridAuto {
+			policy = 0
+		}
+		if len(inspections) != 0 || len(ix.exclusions) != 0 {
+			policy &^= coverAnchor
+		}
+		planCovers(ix.root, policy, hasMemoryLimit, false, options.fallback)
+	}
 	prepareRuleSearch(ix.observedRoot)
 	prepareRuleSearch(ix.root)
 	if r, ok := ix.root.(*allRule[C]); ok && !hasMemoryLimit && accountingErr == nil && len(ix.exclusions) == 0 {
 		r.prepareNarrowMaskOperands()
-		ix.prepared = r.prepareGroups(options.groups)
+		ix.prepared = r.prepareFundedGroups(options.groups, options.cover&coverGroups != 0)
 		r.prepareOrder(defaultOrder)
 		r.partitionPoints(len(ix.values))
 	}

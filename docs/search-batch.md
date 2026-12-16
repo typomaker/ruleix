@@ -1,6 +1,6 @@
 # Batch search
 
-[Independent Exact levels](independent-levels.md) contribute to the same per-point ID set before residual filtering. [Shared geographic search](shared-geo-search.md) reuses one point across the request or groups mixed points in 512-row windows. [Shared radius postings](geo-postings.md) describe exact partitions.
+[Direct and cell plans](geo-cover.md) keep the point mask on the stack and preserve per-ID checks. [Independent Exact levels](independent-levels.md) contribute to the same per-point ID set before residual filtering. [Shared geographic search](shared-geo-search.md) reuses one point across the request or groups mixed points in 512-row windows. [Shared radius postings](geo-postings.md) describe exact partitions.
 
 [Adaptive equality intersections](all-intersections.md) apply to candidate masks and whole bitmap operations.
 

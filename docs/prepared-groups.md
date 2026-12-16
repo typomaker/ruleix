@@ -15,7 +15,7 @@ Each projection follows ascending internal ID order. Operand order is the
 existing equality-first storage order. [Adaptive evaluation](all-batch-order.md)
 permutes operand and column references together in request scratch. Slices point into index-owned slabs. Requests
 own masks, row keys and destinations. No cached query results cross requests.
-Circle indices point into the final BVH permutation. A repeated ID still
+Circle indices point into the final physical order. A repeated ID still
 walks its entire one-based chain. Every stored circle contributes to the
 outward-rounded box, including caps larger than a hemisphere. Pruning never
 removes wildcard matches. A surviving point still requires the exact chord
@@ -41,6 +41,8 @@ For example, B without columns costs less than B plus an empty column per
 child. The index pointer fits the existing 256-byte allocation class on arm64.
 
 ## Selection
+
+[Direct and cell budgets](geo-cover.md) replace spare tree capacity. The original measurements below describe the previous policy.
 
 H considers only groups of 65–2,048 IDs. The existing specialized one-word
 route stays in use up to 64. Larger groups retain Local. Internal ablations

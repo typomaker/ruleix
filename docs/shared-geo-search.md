@@ -25,12 +25,12 @@ of distant homes. A key hit alone cannot prove containment.
 * Start with four RMS chord radii for L ≥ 8U and six for weaker sharing.
   Keep the existing precision floor and widening rules, at most 64 cells
   per shape and four on average. Stop building a compact directory above
-  L/6 occupied keys. Use the packed BVH for the remaining compact plans.
+  L/6 occupied keys. Use [bounded geographic plans](geo-cover.md) for the remaining compact plans.
 * When interning fails, an All with up to eight children and a required
   point can still reuse a query. Try Exact separately, charging 128 bytes
   per reserved set, backing arrays, bitmap sizes, 256 bytes per bitmap
   and 4096 bytes of slack against the displaced BVH nodes. Otherwise
-  use an immutable reuse-only descriptor and the existing tree. This
+  use an immutable reuse-only descriptor and the selected access path. This
   descriptor cannot hold an index-specific partition. Standalone
   unshared geography keeps the ordinary planner.
 * A disjoint equality partition requires 2–256 keys, exactly one posting

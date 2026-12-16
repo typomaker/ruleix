@@ -19,6 +19,9 @@ func (m *cellMask) maskHit(id uint32) (bool, bool) {
 func (ix *Index[C, ID]) hasCells() bool { return ix.late != nil }
 
 func (ix *Index[C, ID]) compileCells(options *buildOptions, restricted bool) error {
+	if options.grid == gridDisabled && options.fallback == nil {
+		options.fallback = experimentalFallback
+	}
 	if options.grid < gridSingleExact {
 		return nil
 	}
@@ -191,6 +194,7 @@ func (ix *Index[C, ID]) cellSearch(values []C, found [][]ID, strategy batchStrat
 	return matched
 }
 
+var experimentalFallback func(*geoTree)
 var defaultGrid = gridAuto
 
 func (p *latePlan[T]) refine(values []T, rows [][]uint32) {

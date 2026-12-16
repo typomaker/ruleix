@@ -148,9 +148,9 @@ func TestPreparedPrefix(t *testing.T) {
 	ix := trialIndex(t, wideSchema("G"), preparedEntries(16384, "scatter"), 0)
 	root := ix.root.(*allRule[wideRow])
 	tree := root.children[1].(groupProjector).groupData().tree
-	nodes := make([]geoNode, len(tree.nodes))
-	copy(nodes, tree.nodes)
-	tree.nodes = nodes
+	r := tree.cover.(*referenceBVH)
+	r.nodes = trimGroupData(r.nodes)
+	tree.box = &r.nodes[0].geoNode
 	grow := func(extra int) {
 		circles := make([]geoCircle, len(tree.circles), len(tree.circles)+extra)
 		copy(circles, tree.circles)

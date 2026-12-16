@@ -149,7 +149,7 @@ func TestGridMissAndEmptySlots(t *testing.T) {
 	tree := &ix.root.(*geoRule[geoRow]).tree
 	require.NotNil(t, tree.grid)
 	gap := GeoPoint{Lat: 12, Lon: 22}.vector()
-	require.True(t, tree.nodes[0].contains(gap))
+	require.True(t, tree.box.contains(gap))
 	refs, _ := tree.grid.candidates(gap)
 	require.Empty(t, refs)
 	checkGridProbes(t, tree, []geoVector{gap, GeoPoint{Lat: -90}.vector()})
@@ -162,8 +162,8 @@ func TestGridAccounting(t *testing.T) {
 		for i, r := range rows {
 			tree.circles = append(tree.circles, newGeoCircle(r.p, r.meters, uint32(i)))
 		}
-		tree.prepare()
-		require.Equal(t, len(tree.nodes)*int(unsafe.Sizeof(geoNode{})), gridBudget(n))
+		referenceGeo(&tree)
+		require.Equal(t, len(tree.cover.(*referenceBVH).nodes)*int(unsafe.Sizeof(referenceNode{})), gridBudget(n))
 	}
 }
 
@@ -179,6 +179,7 @@ func TestGridForcedAll(t *testing.T) {
 		for _, mode := range []gridMode{gridBVH, gridAuto, gridDense, gridSparse} {
 			schema := All(geoGroup(), geoSchema())
 			ix, _, err := buildIndexPhysicalAliases(schema, Zip(rows, ids), true, &buildStatistics{}, buildOptions{
+				fallback:               referenceGeo,
 				compilePhysicalAliases: true, compileStrictAntonyms: true, enableStreaming: true,
 				groups: adaptiveGroup, grid: mode})
 			require.NoError(t, err)

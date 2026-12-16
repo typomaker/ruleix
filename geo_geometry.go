@@ -1,9 +1,7 @@
 package ruleix
 
 import (
-	"cmp"
 	"math"
-	"slices"
 
 	"github.com/RoaringBitmap/roaring/v2"
 )
@@ -70,12 +68,10 @@ func (c *geoCircle) contains(q geoVector) bool {
 	return x*x+y*y+z*z <= c.chord2
 }
 
-// Nodes are in preorder. skip points past the entire subtree, so a query
-// needs neither a traversal stack nor pointers between nodes.
-type geoNode struct {
-	low, high        geoVector
-	start, end, skip int
+type geoDirectory interface {
+	groupBudget() int64
 }
+type geoNode struct{ low, high geoVector }
 
 func (n *geoNode) contains(q geoVector) bool {
 	for i, v := range q {
@@ -87,10 +83,11 @@ func (n *geoNode) contains(q geoVector) bool {
 }
 
 type geoTree struct {
+	cover   geoDirectory
 	post    *geoPostings
 	grid    *geoGrid
 	circles []geoCircle
-	nodes   []geoNode
+	box     *geoNode
 	heads   []int // One-based links preserve every circle of a repeated ID.
 }
 
@@ -99,12 +96,8 @@ func (t *geoTree) prepare() {
 		return
 	}
 	if t.post != nil && t.post.features&geoIntern != 0 {
-		t.post.prepareShared(t)
 		t.heads = []int{}
 		return
-	}
-	if t.grid == nil && (t.post == nil || t.post.features&geoExactCells == 0) && len(t.circles) > geoLeafSize {
-		t.build(0, len(t.circles))
 	}
 	var last uint32
 	for i := range t.circles {
@@ -118,44 +111,6 @@ func (t *geoTree) prepare() {
 	}
 }
 
-func (t *geoTree) build(start, end int) {
-	idx := len(t.nodes)
-	n := geoNode{low: geoVector{1, 1, 1}, high: geoVector{-1, -1, -1}}
-	entries := t.circles[start:end]
-	lo, hi := entries[0].center, entries[0].center
-	for i := range entries {
-		c := &entries[i]
-		radius := math.Sqrt(math.Abs(c.chord2))
-		if math.Signbit(c.chord2) {
-			radius = 2
-		}
-		// Round the enclosing box outwards so pruning cannot drop a tangent hit.
-		for d, v := range c.center {
-			lo[d] = min(lo[d], v)
-			hi[d] = max(hi[d], v)
-			n.low[d] = min(n.low[d], v-radius-1e-15)
-			n.high[d] = max(n.high[d], v+radius+1e-15)
-		}
-	}
-	t.nodes = append(t.nodes, n)
-	if len(entries) <= geoLeafSize {
-		n.start, n.end = start, end
-	} else {
-		axis := 0
-		for d := range lo {
-			if hi[d]-lo[d] > hi[axis]-lo[axis] {
-				axis = d
-			}
-		}
-		slices.SortFunc(entries, func(a, b geoCircle) int { return cmp.Compare(a.center[axis], b.center[axis]) })
-		mid := start + len(entries)/2
-		t.build(start, mid)
-		t.build(mid, end)
-	}
-	n.skip = len(t.nodes)
-	t.nodes[idx] = n
-}
-
 func (t *geoTree) search(q geoVector, dst *roaring.Bitmap) {
 	if t.post != nil && t.post.features&(geoExactCells|geoIntern) != 0 {
 		t.collect(q, geoOutput{bitmap: dst})
@@ -165,20 +120,12 @@ func (t *geoTree) search(q geoVector, dst *roaring.Bitmap) {
 		t.grid.search(t, q, dst)
 		return
 	}
-	if len(t.nodes) == 0 {
-		scanCircles(t.circles, q, dst)
+	if t.cover != nil {
+		t.queryCover(q, geoOutput{bitmap: dst})
 		return
 	}
-	for i := 0; i < len(t.nodes); {
-		n := &t.nodes[i]
-		if !n.contains(q) {
-			i = n.skip
-			continue
-		}
-		if n.end != 0 {
-			scanCircles(t.circles[n.start:n.end], q, dst)
-		}
-		i++
+	if t.box == nil || t.box.contains(q) {
+		scanCircles(t.circles, q, dst)
 	}
 }
 
@@ -213,4 +160,28 @@ func (t *geoTree) matches(q geoVector, id uint32) bool {
 		link = c.next
 	}
 	return false
+}
+
+// Keep the caller's bit set on the stack. A dynamic method taking geoOutput
+// would make even unrelated point batches escape to the heap.
+func (t *geoTree) queryCover(q geoVector, out geoOutput) {
+	if c, ok := t.cover.(*geoCover); ok {
+		c.query(t, q, out)
+		return
+	}
+	// Comparison indexes expose contiguous runs without retaining the output.
+	runs := t.cover.(interface {
+		next(geoVector, int) (int, int, int)
+	})
+	for i := 0; i >= 0; {
+		start, end, next := runs.next(q, i)
+		if t.post == nil || out.bitmap != nil && t.post.features&geoIntern == 0 {
+			scanCircles(t.circles[start:end], q, out.bitmap)
+		} else {
+			for j := start; j < end; j++ {
+				t.expandCircle(uint32(j), q, out)
+			}
+		}
+		i = next
+	}
 }

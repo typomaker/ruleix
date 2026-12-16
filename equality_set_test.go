@@ -80,7 +80,9 @@ func BenchmarkEqualityPostingSearch(b *testing.B) {
 
 func TestShortPostingStorage(t *testing.T) {
 	if unsafe.Sizeof(uintptr(0)) == 8 {
-		require.Equal(t, uintptr(32), unsafe.Sizeof(equalitySet{}))
+		// ruleix_exactgrid embeds a slice header for experimental cell masks.
+		// The production build embeds an empty struct and stays at 32 bytes.
+		require.Equal(t, uintptr(32)+unsafe.Sizeof(cellMask{}), unsafe.Sizeof(equalitySet{}))
 	}
 	set := newEqualitySet(100)
 	for id := uint32(1); id < equalityArrayLimit; id++ {

@@ -55,7 +55,7 @@ func (r *smallBetweenRule[T, V]) prepareWide(v T) wideCheck {
 func (r *geoRule[T]) prepareWide(v T) wideCheck {
 	p := r.prepareGeoProbe(v)
 	p.wildcard = nonemptyWildcard(p.wildcard)
-	if p.valid && len(p.tree.nodes) > 0 && !p.tree.nodes[0].contains(p.q) {
+	if p.valid && p.tree.box != nil && !p.tree.box.contains(p.q) {
 		p.valid = false
 	}
 	return wideCheck{geo: p}

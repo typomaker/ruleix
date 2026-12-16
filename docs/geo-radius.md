@@ -23,21 +23,17 @@ precision near π. Negative zero represents the entire globe.
 
 ## Traversal and composition
 
-Up to 12 circles use a linear scan. Build chooses between a packed BVH
-and [dense or sparse grids](geo-grid.md) using the circle distribution,
-projected coverage, available storage and other All operands. The grids
-reuse the direct chains and root bound described here. The BVH splits along
-the widest center axis at the median until each leaf fits that limit. The bounding boxes
-enclose the circles, with outward rounding for floating-point error.
-Caps larger than a hemisphere use a conservative full-sphere bound.
-Nodes occupy a single preorder slice. A miss jumps to the first node beyond
-the subtree. Overlapping or very large circles can require a full scan.
+Up to 12 circles use a linear scan. Build tries shared Exact and
+[dense or sparse grids](geo-grid.md) where applicable. Remaining shapes
+use [bounded directories, global IDs or Direct checks](geo-cover.md).
+Only the comparison tests still construct Packed BVH. Bounds round
+outward and signed caps use conservative full-sphere bounds.
 Storage is linear in circles and dense internal IDs.
 
 All can test candidates directly after a selective operand.
 One-based links into the same circle slice preserve all
 centers for each ID without copying coordinates. Large candidate sets can
-instead intersect the bitmap produced by tree traversal. Planning uses a
+instead intersect the bitmap produced by spatial lookup. Planning uses a
 conservative upper bound, counting only wildcards for points outside the
 root box. Published data is immutable and shared across concurrent queries.
 
@@ -132,7 +128,7 @@ At W=100, the final two-Include control without geography took 19.88,
 above. The added cost for K=32 was about 336 ns per condition. With
 CompareBy GTE as a fourth operand, the K=32 batch went from 13.38 ms
 to 0.82 ms via direct checks. Above 64, that mixed schema retained its
-general execution path and allocations. Geography alone still uses the BVH.
+general execution path and allocations. Geography alone used BVH at that checkpoint.
 
 Four alternating direct/final pairs at 250ms for GateEqGeo/W100 gave
 32.66/35.10, 79.58/81.85, 136.34/117.28, 211.73/217.53 and 389.02/367.49

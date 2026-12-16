@@ -19,6 +19,8 @@ func levelOptions(mode string) buildOptions {
 	o := buildOptions{geo: geoAdaptive, groups: adaptiveGroup, compilePhysicalAliases: true,
 		compileStrictAntonyms: true, enableStreaming: true}
 	switch mode {
+	case "adaptive":
+		o.cover = defaultCover
 	case "current":
 		o.levels = &levelPolicy{}
 	case "bvh":
@@ -32,6 +34,9 @@ func levelOptions(mode string) buildOptions {
 			o.levels.count = 1
 		}
 	}
+	if mode != "adaptive" {
+		o.fallback = referenceGeo
+	}
 	return o
 }
 
@@ -40,6 +45,14 @@ func levelIndex[T any, ID comparable](b testing.TB, rule Rule[T], rows []T, ids 
 	ix, _, err := buildIndexPhysicalAliases(rule, Zip(rows, ids), true, &buildStatistics{}, o)
 	if err != nil {
 		b.Fatal(err)
+	}
+	// Historical prepared groups reclaimed the node capacity they spent.
+	if ix.prepared != nil && o.fallback != nil {
+		tree := &levelGeo(ix.root).tree
+		if r, ok := tree.cover.(*referenceBVH); ok {
+			r.nodes = trimGroupData(r.nodes)
+			tree.box = &r.nodes[0].geoNode
+		}
 	}
 	return ix
 }
@@ -57,6 +70,9 @@ func levelGeo[T any](r Rule[T]) *geoRule[T] {
 }
 
 func levelWork(t *geoTree, q geoVector) (int, int) {
+	if _, ok := t.cover.(*geoCover); ok {
+		return coverWork(t, q)
+	}
 	if t.post == nil || t.post.features&geoExactCells == 0 {
 		return gridWork(t, q)
 	}
@@ -83,6 +99,11 @@ func levelWork(t *geoTree, q geoVector) (int, int) {
 }
 
 func reportLevels(b *testing.B, t *geoTree) {
+	b.ReportMetric(1, "plan-"+coverName(t))
+	if _, ok := t.cover.(*geoCover); ok {
+		reportCover(b, t)
+		return
+	}
 	keys, refs, levels := 0, 0, 0
 	if p := t.post; p != nil && p.levels != nil {
 		m := p.levels
@@ -172,6 +193,7 @@ func runLevels[T any, ID comparable](b *testing.B, rule Rule[T], rows []T, ids [
 	n := float64(min(len(bank), max(256, len(want))))
 	b.ReportMetric(float64(seen)/n, "candidates")
 	b.ReportMetric(float64(checks)/n, "checks")
+	reportPreparedCover(b, ix)
 	reportLevels(b, &g.tree)
 	runtime.KeepAlive(ix)
 	runtime.KeepAlive(rows)
@@ -227,8 +249,8 @@ func LevelRadiusForTest(profile string, i int) float64 {
 }
 
 // M1 Max, Go 1.27.3, GOMAXPROCS=1 GOGC=100, -benchtime=1024x -benchmem.
-// At 1M mixed, the screen measured 0.81/1.22/0.85 us Current/BVH/adaptive.
-// See docs/independent-levels.md for the retained and query measurements.
+// At 1M mixed, the screen measured 1.29/0.80 us shared BVH/adaptive.
+// See docs/geo-cover.md for the retained and query measurements.
 func BenchmarkLevelScale(b *testing.B) {
 	for _, n := range []int{1000, 10000, 100000, 1000000} {
 		for _, layout := range []string{"standard", "compact", "islands", "global", "overlap",
@@ -268,4 +290,24 @@ func runLevelScale(b *testing.B, n int, layout string) {
 		}
 	}
 	LevelBenchForTest(b, geoSchema(), rows, ids, bank, want)
+}
+
+func reportPreparedCover[T any, ID comparable](b *testing.B, ix *Index[T, ID]) {
+	if ix.prepared != nil {
+		b.ReportMetric(float64(len(ix.prepared.groups)), "prepared")
+		for _, group := range ix.prepared.groups {
+			for _, col := range group.columns {
+				if col.heads != nil {
+					b.ReportMetric(1, "heads")
+				}
+				if col.pairs != nil {
+					b.ReportMetric(1, "bounds")
+				}
+				if col.box != nil {
+					b.ReportMetric(1, "box")
+				}
+			}
+			break
+		}
+	}
 }
