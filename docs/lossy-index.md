@@ -2,8 +2,8 @@
 
 ## Goal and correctness contract
 
-Ruleix should optionally trade preselection precision for bounded retained
-index memory. For the same stored rules and query, let `matches` be the result
+Ruleix trades preselection precision for bounded accounted storage.
+For the same stored rules and query, let `matches` be the result
 of the exact index and `result` the result of a lossy index:
 
 ```text
@@ -14,20 +14,13 @@ lossy: result ⊇ matches
 A lossy index may return false positives, which a caller can validate with an
 exact downstream check. It must never return false negatives.
 
-Lossy is permission to approximate, not a demand to do so. Given a 20 MiB
-budget, an estimated 8 MiB exact representation should remain exact; an exact
-representation estimated at 300 MiB may be replaced by a lossy representation
-that fits approximately within the budget.
+A bounded rule starts exact. It only coarsens under pressure. The final
+accounted generation must fit the hard limit.
 
 ### Streaming quantization contract
 
-The streaming implementation replaces the existing lossy planners and
-representation ladders. They are compatibility and correctness references,
-not constraints on the design. The normative model is one current
-generation per rule: an exact key maps to a bitmap in the same physical index
-used by Exact, while the rule stores one current precision level. Exact always
-uses level 0. Lossy also starts at level 0 and changes level only at a pressure
-checkpoint.
+The following level model applies to equality. Ordered indexes instead
+merge adjacent comparator keys, as described below.
 
 Level 0 is the identity function for every key. For level `N`, insertion and
 search both compute `quantize(exactKey, N)`. A rebuild computes the next key
@@ -66,24 +59,9 @@ applies to the final retained published generations. Independent transient
 memory required to construct a checked replacement is tracked separately and
 is not reported as retained usage.
 
-A universal bitmap is allowed only at a rule's terminal level, and only when
-no more precise available generation can satisfy the hard limit. It cannot be
-produced by local pairwise merges or used as an early fallback. If the sum of
-terminal retained generations exceeds the applicable hard limit, `Build`
-fails without publishing the candidate generation.
-
-The explicit identity-transformer gate was verified on 2026-09-03 with
-`go test ./...`, `go test -race ./...`, and
-`go test ./... -coverprofile=/tmp/ruleix-step10.cover`. Changed production
-lines reached 86/90 statements (95.6% diff coverage). The gate also checks all
-standalone ordered transformer kinds at level zero and confirms that the first
-Lossy generation retains the common `orderedRule` type. No benchmarks or
-profiles were run.
-
-Contract gate verified on 2026-09-02 with `go test ./...` and focused coverage
-from `go test ./... -coverprofile=/tmp/ruleix-step1.cover`: every executable
-line added in `lossy_levels.go` was covered (100%). No benchmarks or
-performance assertions were run or used for this step.
+A terminal generation can collapse all concrete keys into one posting.
+There is no separate universal fallback. If the terminal generations exceed
+a hard cap, Build fails without publishing.
 
 ### Mutable generation state
 
@@ -100,10 +78,6 @@ They become the new retained accounting only when publication succeeds; no
 transient allocation is included in the published retained total. Immutable
 aggregates, routing, and other search metadata remain finalized after the last
 streaming downgrade by the existing shared Exact publication path.
-
-The step 2 gate was verified on 2026-09-02 with focused state/rebuild tests and
-the full test suite. Diff coverage for changed executable production lines was
-measured above 90%. No benchmark was run and no layout decision was made.
 
 ### Ordered adjacent-key rebuild
 
@@ -137,9 +111,9 @@ per-operator level. Missing values, duplicates, strict/inclusive operators,
 repeated downgrades and hard accounting are covered by the differential gate.
 Every pair returns control to aggregate planning so another filter may be chosen.
 
-## Public API direction
+## Public API
 
-Lossy behavior should decorate an existing `Rule[T]`:
+Use Lossy to decorate an existing `Rule[T]`:
 
 ```go
 ruleix.Lossy(
@@ -150,19 +124,18 @@ ruleix.Lossy(
 
 The same policy applies to `Include`, ordered comparisons, `Between`, and
 `CompareBy`. It composes with independently budgeted children of `All`, and one
-policy may also bound an entire `All`. `Exclude` remains outside the current
-lossy representation set.
+policy may also bound an entire `All`. Keep `Exclude` and `WithinRadiusBy` outside the bounded subtree.
+See [supported compositions](guides/lossy.md).
 
 The public configuration contains only `MemoryLimit(bytes)`; approximation
 quality does not override the hard retained-memory contract.
 
 `LossyOption` is sealed so configuration can grow without accepting arbitrary
 third-party implementations. `Lossy` panics when `rule` is nil, consistently
-with `New` and `Inspect`. All policy validation is deferred to `Build`:
-schema constructors do not return errors, and a caller may prepare one schema
-before its input distribution is known.
+with `New` and `Inspect`. The builder checks policies before reading entries.
+Setup errors surface on the first Add or Build.
 
-Exactly one `MemoryLimit` option is required in the initial API. A missing or
+Exactly one `MemoryLimit` option is required per wrapper. A missing or
 repeated option, a zero budget, or an option value that overflows an internal
 size calculation makes `Build` fail. `uint64` avoids architecture-dependent
 meaning at the API boundary; converting it to `int` is a checked build-time
@@ -257,9 +230,9 @@ representation. Equality uses rounded hashing for built-in and named scalars,
 fixed-byte arrays such as UUIDs, recursive arrays, comparable structs, complex
 values, pointer and channel identity, and `time.Time`. A type for which no safe
 allocation-free semantic codec can be compiled fails `Build` with a typed
-codec error instead of silently selecting a complete ID set. Ordered comparisons
-use numeric order-preserving keys where available and comparator-ordered
-physical keys otherwise. `Between` uses two comparator-physical key indexes inside one
+codec error instead of silently selecting a complete ID set. Ordered comparisons use the same comparator-ordered index for all types.
+
+`Between` uses two comparator-physical key indexes inside one
 fused rule. A stored lower bound is rounded toward the physical key minimum and a
 stored upper bound toward the physical key maximum, so an approximate interval only
 expands. `CompareBy` builds comparator physical keys independently for `EQ`, `LT`,
@@ -268,7 +241,7 @@ Both terminal levels retain the exact-or-superset contract without the former
 complete-leaf universal fallback. Custom rule implementations cannot occur
 because `Rule` is sealed.
 
-### Step 8 legacy removal and final correctness gate
+### Publication and nested budgets
 
 The static representation planner and all of its production state have been
 removed: there are no leaf ladders, prebuilt future candidates, capacity-driven
@@ -286,11 +259,6 @@ after final fitting. Equality planning refuses to borrow a singleton/small
 posting as a bitmap, preventing the empty-candidate false negative exposed by
 the aggregate regression fixture. Floating-point ordered rules merge adjacent
 comparator keys, so NaN follows the supplied stable total order.
-
-Verification on 2026-09-03 used `go test ./... -count=1`, `go test -race
-./... -count=1`, targeted differential/streaming/determinism tests, and `git
-diff --check`. Coverage over added or modified executable production lines was
-92.7% (140/151). No benchmark or profile result was used as a gate.
 
 No search-time reflection is used. Composite equality accounting reflects over
 keys only during `Build` and charges architecture-independent logical scalar,
@@ -315,13 +283,11 @@ validated before entries are consumed and report the same stable policy path;
 tests and callers should rely on that path and error category rather than an
 unstable representation byte total.
 
-Aggregate planning begins with every supported leaf exact. If the total does
-not fit, it advances one leaf by one discrete representation level and
-recomputes the total. The deterministic selector maximizes bytes released,
-breaks ties by larger current leaf usage, and finally uses stable schema order.
-Selection stops immediately when the aggregate fits, so no unrelated leaf is
-downgraded. Ordinary nested `All` nodes participate in the same allocation
-pool without losing their search shape or inspection boundary.
+At each checkpoint the [selector](../lossy.go) compares the next available
+transition per leaf. It prefers the smallest release of accounted bytes,
+then higher current usage and finally earlier schema order. Even a step
+that releases zero bytes can enable a subsequent reduction. Each iteration
+updates one leaf and recomputes usage. The final pass enforces the hard cap.
 
 Every `Build` plans only from its current input and publishes a new immutable
 index. Adding data or changing a schema affects the next build; published
@@ -336,69 +302,8 @@ replaces that generation with rounded `uint64` hashes, and later steps operate
 only on those hashes. Detailed performance evidence and rejected prototypes live
 in `performance-history.md` and `optimization-decisions.md`.
 
-## Build-time planning
-
-Representation selection belongs in `Build` and has three conceptual phases:
-
-```text
-Analyze -> Plan -> Materialize
-```
-
-Analysis collects only the data needed to plan, such as item count, distinct
-values, distribution, bounds, and estimated exact memory. Planning chooses
-exact or lossy mode, a strategy, granularity, and expected memory. Materialize
-then constructs the chosen index. The build must not require a complete exact
-index merely to discover that it exceeds the budget.
-
-Strategy selection depends on both operator semantics and value type. For
-example, equality over strings may use prefix, hash, or Bloom-like grouping,
-while numeric ranges may use ordered physical keys and time ranges may use temporal
-segments. Equality and range rules for the same Go type need not share a
-representation.
-
-Select a specialized search function once during `Build`, using an internal
-registry or type switch. Search must not repeatedly inspect the dynamic type.
-
-## Canonical encodings
-
-Lossy grouping must be based on the value's semantics, not the first bits of a
-Go value's memory. A general `unsafe` encoding is invalid for strings,
-`time.Time`, structs, pointer-containing types, and other values whose memory
-layout is not a canonical value representation. A local `unsafe` optimization
-may be considered only for a specific encoder after benchmarks establish its
-value and tests establish identical semantics.
-
-For ordered scalar values, investigate an internal mapping:
-
-```text
-OrderedKey(T) uint64
-a < b implies OrderedKey(a) < OrderedKey(b)
-```
-
-Signed and unsigned integers, floating-point values, and `time.Time` could then
-share a physical key or shift-based range index. The design must explicitly cover
-integer widths and signs, floating-point negative zero, infinities and NaNs,
-and time normalization. Boundary and property tests must verify monotonicity.
-
-## Automatic granularity and strategies
-
-Ruleix should derive prefixes, bit counts, shifts, and segment sizes from the
-memory budget, observed data, operator, and value type. Callers should not tune
-these implementation details.
-
-Potential experiments include:
-
-| Rule and value shape | Candidate representation |
-| --- | --- |
-| String equality | canonical prefix, grouped hash, or Bloom-like structure |
-| UUID equality | canonical prefix bits |
-| Integer equality | bit-prefix or grouped values |
-| Numeric range | monotonic-key physical keys |
-| Time range | monotonic-key or temporal segments |
-
-These are experiments rather than commitments. Any selected representation
-must satisfy the result-superset invariant for wildcard, missing-query,
-exclusion, open-bound, and comparison-operator semantics as applicable.
+See [key transitions](architecture/keys.md) for the current algorithm and
+[historical alternatives](proposals/lossy-alternatives.md) for earlier proposals.
 
 ## Composition
 
@@ -414,22 +319,14 @@ ruleix.All(
 ```
 
 If every child result is a superset of its exact result, intersecting those
-child results remains a superset of the exact conjunction. A policy wrapped
-around `All` first computes every leaf's exact accounted size. If their sum
-fits, every leaf remains exact. Otherwise it first reserves each leaf's minimum
-viable representation, then divides the remaining bytes in proportion to each
-leaf's exact-size headroom. Since representation granularity can leave a share
-unused, the allocator reclaims those bytes and applies the smallest affordable
-upgrade, breaking ties by schema order, until no child can improve within the
-pool. The build fails only when the sum of minimum viable representations
-exceeds the limit. Nested `All` groups use the same flattened leaf allocation
-while retaining their search structure.
+child results remains a superset of the exact conjunction.
+Nested policies use the same bottom-up hard caps and transition selector
+described above.
 
 ## Diagnostics
 
-Expose build-time statistics through the general-purpose `Inspect` proposal
-described in [`inspect-api.md`](inspect-api.md), rather than adding a
-lossy-specific handle. Useful fields include:
+Read the [Inspector snapshot](inspect-api.md) after a successful build.
+Available details depend on the observed node.
 
 - selected mode (`Exact` or `Lossy`);
 - memory used and configured maximum;
@@ -442,22 +339,13 @@ parameter. `Inspect` must reveal the representation that planning actually
 selected, including an exact representation when it fits the budget.
 Diagnostics must not add work to the default search hot path.
 
-Grouped-hash equality reports a build-time collision estimate over concrete
-posting items. It is the fraction of ordered pairs belonging to different
-stored values that land in the same selected physical key; wildcard items are
-excluded because they are exact matches for every present query. The estimate
-describes the indexed distribution and does not require queries or runtime
-instrumentation. Ordered physical keys do not expose one distribution-independent
-rate because their false-positive boundary depends on the query value.
+Check the availability flag before using FalsePositiveRate. To measure
+actual false positives, compare the returned IDs with exact results for
+the same workload.
 
-## Validation and rollout
+## Verification
 
-Validation compares exact and lossy results on generated and adversarial data
-and measures retained memory, candidate quality, latency and allocations. The
-roadmap names the product direction; this document defines the technical
-contract.
-Step 11 verification on 2026-09-03 used `go test ./...`, `go test -race ./...`, `go test ./... -count=5`, and `go test ./... -coverprofile=/tmp/ruleix-step11.cover`; all passed, repository coverage was 90.8%, and the changed production functions reported by `go tool cover -func` were fully covered except the existing `prepareStreamingNext`/limit branches (still above the 90% changed-code gate). No benchmarks or profiles were run.
-
-The comparable level-0 equality change was verified on 2026-09-03 with
-`go test -race ./...` and `go test -count=1 -coverprofile=/tmp/ruleix-eq-comparable.cover ./...`.
-All suites passed; repository coverage was 91.1% and changed production statements reached 101/105 (96.2% diff coverage).
+Compare exact and bounded results on the same inputs. Include missing values,
+repeated IDs, strict boundaries and nested budgets. Check for omitted matches
+before measuring candidate quality, memory, latency or allocations.
+See the [historical verification runs](archive/lossy-verification.md).

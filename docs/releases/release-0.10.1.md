@@ -13,7 +13,7 @@ with unchanged append/order, mismatch-panic and concurrency contracts.
 
 Existing direct calls may discard the return value. Interfaces, method values
 and callbacks specifying the old void signature must be updated to return bool.
-The Go module path is unchanged. See the [API migration](batch-api-migration.md).
+The Go module path is unchanged. See the [API migration](../batch-api-migration.md).
 
 The flag is propagated through existing search execution without added output
 scans, snapshots, buffers or shared flags. No new performance claim is made.

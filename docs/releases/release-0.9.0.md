@@ -33,7 +33,7 @@ uses portable Go without assembly and preserves the current public API.
 Earlier v0.9.0 preparation removed the unused `Visit` API; users upgrading
 from v0.8.4 should use `Search` with caller-owned destination buffers.
 
-The [paired production comparison](production-v082-early-empty-comparison.md)
+The [paired production comparison](../production-v082-early-empty-comparison.md)
 measures the final search implementation against v0.8.2 using the supplied
 96,630-row index, 100 related offers per request and one Local per request.
 On the documented M1 Max setup, mixed mean/p99.9 falls from 77.585/235.666 to

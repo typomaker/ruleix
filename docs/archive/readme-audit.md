@@ -1,5 +1,7 @@
 # README audit
 
+Historical snapshot. See the [current guides](../README.md) for supported behavior.
+
 The README was reviewed against the public API and canonical documentation on
 2026-09-09.
 
@@ -24,3 +26,10 @@ Repository examples and tests pass with `go test ./...`; the race suite,
 Markdown link validation, the 500-line limit, and `git diff --check` also pass.
 `make lint` still reports 30 pre-existing findings in unchanged Go files; the
 documentation revision introduces no lint findings.
+
+## Related API cleanup
+
+API maintenance verification (2026-09-09): the unused callback-based
+iteration methods and their dedicated materialization path were removed.
+`go test ./...` passed; the change only deletes executable production lines,
+so there are no added or modified executable lines requiring diff coverage.

@@ -2,6 +2,7 @@ package ruleix_test
 
 import (
 	"fmt"
+	"os"
 	"testing"
 	"time"
 
@@ -52,6 +53,9 @@ func BenchmarkRedundantProductionMiss(b *testing.B) {
 	}
 }
 func TestProductionRedundantRangeMissOracle(t *testing.T) {
+	if os.Getenv("RULEIX_PRODUCTION_DUMP") == "" {
+		t.Skip("set RULEIX_PRODUCTION_DUMP for the redundant range oracle")
+	}
 	rows, ids := loadProductionDumpBenchmarkTB(t)
 	index, err := ruleix.New[productionDumpConstraint, uuid.UUID](productionDumpSchema()).Build(ruleix.Zip(rows, ids))
 	if err != nil {

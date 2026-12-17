@@ -54,7 +54,7 @@ This matters even when both operands happen to occupy one machine word.
   An identity also leaves the candidate count unchanged. Skip the decision
   to switch to per-ID validation until an actual narrowing step, even when
   compression puts the full posting first among remaining operands.
-  See the [scaled release control](release-0.11.0.md#full-postings).
+  See the [scaled release control](releases/release-0.11.0.md#full-postings).
 * The five forced strategies are internal controls. They use the same
   anchor and residual filters as adaptive Search. Forcing applies where a
   posting and budget permit it. Singletons, wildcards, cached answers and
@@ -96,7 +96,7 @@ RULEIX_WIDE_HOLDOUT=1 RULEIX_GEO_HOLDOUT=1 go test -run '^$' -bench '^Benchmark(
 RULEIX_SCALE_MODE=cold go test -run '^TestScaleTenMillionMemory$' -v
 ```
 
-The StoreRadius commands refer to the historical harness. See [House radius](production-public-benchmark.md#house-radius) for its replacement.
+The StoreRadius commands refer to the historical harness. See [House radius](performance/house-measurements.md#house-radius) for its replacement.
 
 For Wide time only public mode 4 and compare with ordered Direct. For Geo
 Dispatch time mode 2 and preserve the reference checks. Wrap fixture Build

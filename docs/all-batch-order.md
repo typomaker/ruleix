@@ -81,7 +81,7 @@ policies including their planning overhead. No public switch is added.
 ### Matrix
 
 Use `go test -run '^$' -bench '^BenchmarkOrderMatrix$' -benchtime=1x -v .`
-with the [multiword dimensions](search-batch.md#multiword-measurements).
+with the [multiword dimensions](performance/batch-measurements.md#multiword-measurements).
 Repeat with RULEIX_WIDE_HOLDOUT=1. Each seed has 28,740 cells. Compare
 ordered output and flags before rotating the mode order across three
 rounds. Each cell reports the median. Ratios below are medians of paired
@@ -181,7 +181,7 @@ relative to probe cost and reuse. It cannot prove a group empty.
 
 ## Production controls
 
-Use the [public workload protocol](production-public-benchmark.md#reproduction-and-measurements)
+Use the [public workload protocol](performance/house-measurements.md#reproduction-and-measurements)
 with the same dump, seed, oracle, destinations, cohorts and 100 offers.
 Compare 96,630 original conditions and 1,447 conditions with a synthetic
 circle per store separately. The latter preserves distinct modifiers,

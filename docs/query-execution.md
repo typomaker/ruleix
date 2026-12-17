@@ -43,6 +43,8 @@ direct checks. See [Local candidate validation](local-candidate-validation.md).
 
 ## `Between` search sides and cache identity
 
+See [interval planning](architecture/between-search-planning.md) for a worked review.
+
 A `betweenSearchSide` keeps an ordered rule and its already extracted query
 bound together. `rankedSearchSides` selects the lower-cardinality side once and
 both bitmap filtering and direct candidate validation consume that result. This

@@ -1,5 +1,7 @@
 # Rule logic test coverage audit
 
+Historical snapshot. See the [current guides](../README.md) for supported behavior.
+
 Audit date: 2026-09-01.
 
 This document records the current semantic test coverage of Ruleix's public

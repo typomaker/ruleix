@@ -157,7 +157,7 @@ var betweenIDExperimentSink any
 // On Apple M1 Max and Go 1.27.3, five 150 ms runs at 32,768 intervals
 // measured 4.74 → 0.20 us/op for Index with one candidate and 75.38 → 0.51
 // us/op with eight. The table adds 262,200 retained bytes. See
-// docs/between-id-experiment.md for commands, Local, and Build results.
+// docs/performance/between-id-experiment.md for commands, Local, and Build results.
 // M1 Max, Go 1.27.3, CPU=1, 1x smoke (One/Index/Baseline)
 // 54208 ns/op, 664 B/op, 9 allocs/op. See docs/production-public-benchmark.md.
 func BenchmarkBetweenIDExperiment(b *testing.B) {

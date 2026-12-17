@@ -19,7 +19,7 @@ See [release selection and evidence](docs/optimization-release-checkpoints.md).
 
 - **Breaking for explicit builder types.** `New` returns `*Schema[C, ID]`. Replace explicit reusable `*Builder[C, ID]` types with `*Schema[C, ID]`. The new `Builder` is single-use. Calls using `schema := ruleix.New[C, ID](rule)` followed by `schema.Build(entries)` continue to work.
 - Choose candidate checks, rule order and spatial indexes adaptively. Successful builds update smoothed sizing forecasts.
-- See the [migration guide and release measurements](docs/release-0.11.0.md).
+- See the [migration guide and release measurements](docs/releases/release-0.11.0.md).
 
 ### Fixed
 
@@ -130,7 +130,7 @@ See [release selection and evidence](docs/optimization-release-checkpoints.md).
 
 ## [0.10.1] - 2026-11-18
 
-- `Index.Search` now returns whether this call appended any matches; empty batches and misses return false. Existing results do not count. See [release notes](docs/release-0.10.1.md).
+- `Index.Search` now returns whether this call appended any matches; empty batches and misses return false. Existing results do not count. See [release notes](docs/releases/release-0.10.1.md).
 
 ## [0.10.0] - 2026-11-18
 
@@ -142,7 +142,7 @@ See [release selection and evidence](docs/optimization-release-checkpoints.md).
 
 - `Local.Search` now caches every cacheable query on its first miss and retains an unbounded distinct working set until `Local.Close`. Slot admission, LRU eviction, and adaptive two-to-four-entry limits were removed from equality, ordered, `CompareBy`, `Between`, exclusion, strict-antonym, and exact `All` result caches. `Index.Search` remains the controlled-memory path for one-off queries.
 
-- Prepared candidate masks, portable Go `Between` matching, and early empty checks accelerate related offers through one `Local`, with no API changes; see the [release report](docs/release-0.9.0.md).
+- Prepared candidate masks, portable Go `Between` matching, and early empty checks accelerate related offers through one `Local`, with no API changes; see the [release report](docs/releases/release-0.9.0.md).
 
 - Removed the unused `Visit` API; use `Search` with caller-owned buffers.
 

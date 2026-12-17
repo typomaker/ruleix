@@ -35,11 +35,11 @@ Go 1.24, module path, dependencies and the Search signature are unchanged.
 To roll back, restore the previous types and input adapter and pin v0.10.15.
 Keep the UUID input path until the geographic replacement is validated.
 
-[WithinRadiusBy](geo-radius.md) reads a point and a radius in meters at
+[WithinRadiusBy](../geo-radius.md) reads a point and a radius in meters at
 Build. A missing stored point is a wildcard. A present point needs a finite
 nonnegative radius. Queries supply a point only. Boundaries are inclusive.
-Multiple circles can share one result ID. [Geographic planning](geo-cover.md)
-chooses the spatial representation at Build. [Batch lookup](shared-geo-search.md)
+Multiple circles can share one result ID. [Geographic planning](../geo-cover.md)
+chooses the spatial representation at Build. [Batch lookup](../shared-geo-search.md)
 can reuse repeated coordinates within a request.
 
 ## Reservations
@@ -67,7 +67,7 @@ checks the transition from a million expected keys to 257 actual keys.
 The final 10M rebuild allocated 218.46 MB. Cold allocation fell from 756.24
 to 749.78 MB. On the original dump, cold construction still costs an extra
 1,520 bytes and seven allocations versus v0.10.15. The rebuilt index retains
-about 34 KB less. See [sizing semantics](build-and-local-lookup.md#build-sizing).
+about 34 KB less. See [sizing semantics](../build-and-local-lookup.md#build-sizing).
 
 ## Measurements
 
@@ -114,7 +114,7 @@ for B. Treat differences this small as unresolved. Retention was 1.828 MB.
 
 ### Ten million constraints
 
-The [scaled fixture](ten-million-index-memory.md) streams disjoint copies
+The [scaled fixture](../ten-million-index-memory.md) streams disjoint copies
 with 150,006 IDs and 2,691,203 customer keys. These are synthetic data.
 Each process checked 13 queries against a scalar reference, including
 prefilled destinations. Seconds below include the 5 ms heap sampler.

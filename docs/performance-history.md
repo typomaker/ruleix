@@ -1,7 +1,44 @@
 # Performance history
-[v0.11.0 vs v0.10.15 and v0.10.1](release-0.11.0.md) compares ordered Search, forced Local, Build and Rebuild through ten million rows. [Build sizing against 6d26df46](build-and-local-lookup.md#build-sizing) covers UUIDs, house radii, 10M circles, rebuilds with a live predecessor, forecast errors, heap samples and Search tails. [Incremental index construction](build-and-local-lookup.md#incremental-index-construction) compares both public build APIs with b4d85c39.
-[BVH removal](geo-cover.md) versus ec819556 preserved House Exact and reduced 10M Build from 27.64 to 4.01 s and live heap from 932 to 885 MB in the paired screen. [Independent Exact levels](independent-levels.md) versus 1b537635 took 117.12 vs 321.29 µs on balanced House, 50.69 vs 67.81 ms to build and 673 vs 2,139 kB live. Uniform stayed single-level. [Shared geographic search](shared-geo-search.md) versus a6dea51b at limit 50 took 12.72 µs per mixed request versus 502.34 µs previously and 12.53 µs for UUID, retaining 0.907 MB versus 2.134 MB previously and 1.857 MB for UUID. [Equal-output House comparison](production-public-benchmark.md#house-radius) on d9a25a09 preserves all 96,630 links. At cap 50 adaptive retains BVH, while forced reuse with interning takes about 14 µs and 758 kB. Earlier expanded-coverage results follow. [Shared radius postings versus 81682976](geo-postings.md) cut mixed Search at 50 residents from 319.09 to 25.85 µs and live heap from 1,266 to 310 kB. The earlier House radius run on 1a05ec28 measures multiple homes per modifier. At 50 residents per home mixed Search took 315.57 µs vs 12.43 µs for UUID, Build 30.44 vs 121.45 ms, retained heap 1.27 vs 1.86 MB. [All equality intersections against 76aff187](all-intersections.md) cover both production workloads, Wide and Geo Dispatch, and 10M rows. Mixed UUID and Store Radius median means fell from 14.31/56.48 to 12.23/25.35 µs with zero Search allocations. Radius Build was 1.968 to 2.072 ms in the 12x probe. [Multiword All checkpoint against ccae5495](search-batch.md#multiword-measurements) and [prepared groups against d27ef12d](prepared-groups.md#measurements). [One radius per store](production-public-benchmark.md#one-radius-per-store) compares the same dump and public requests across two eligibility models. [Adaptive order vs 78fab1e2](all-batch-order.md#production-controls) measures both independently. [Spatial indexes vs 3c0dc627](geo-grid.md#measurement-protocol) compares both grids, BVH and Build-time selection. [Exact spatial keys vs 7eea03f1](geo-exact.md) compares standalone, batch and production workloads.
-This registry compares release and experimental checkpoints. Git preserves raw output and one-off harnesses at the named revisions. Until an aggregate release benchmark exists, the changelog must avoid overall speed claims. Once defined, record it here for each release and link from the changelog. The [2026-12-04 compact ordered-posting comparison](ordered-small-postings.md) records exact release-based checkpoints, paired CPU/allocation/live-heap profiles and 5M-row controls; a 14% small-control memory saving was rejected after EQ search regressed from 198.9 to 349.0 ns with added allocations despite mitigation. The [direct native consumer comparison](native-ordered-search.md) separately measures packed singleton/list execution, mixed native/bitmap consumers and five-million-entry controls: packing reduced synthetic distinct-EQ retained heap from 980.51 to 335.51 MB, with 11.7% more cumulative Build allocation; final cache/All corrections and production negative controls remain separately identified.
+
+[v0.11.0 vs v0.10.15 and v0.10.1](releases/release-0.11.0.md) compares ordered Search, forced Local, Build and Rebuild through ten million rows. [Build sizing against 6d26df46](build-and-local-lookup.md#build-sizing) covers UUIDs, house radii, 10M circles, rebuilds with a live predecessor, forecast errors, heap samples and Search tails. [Incremental index construction](build-and-local-lookup.md#incremental-index-construction) compares both public build APIs with b4d85c39.
+
+[BVH removal](geo-cover.md) versus ec819556 preserved House Exact and reduced 10M Build from 27.64 to 4.01 s and live heap from 932 to 885 MB in the paired screen.
+
+[Independent Exact levels](independent-levels.md) versus 1b537635 took 117.12 vs 321.29 µs on balanced House, 50.69 vs 67.81 ms to build and 673 vs 2,139 kB live.
+Uniform stayed single-level.
+
+[Shared geographic search](shared-geo-search.md) versus a6dea51b at limit 50 took 12.72 µs per mixed request versus 502.34 µs previously and 12.53 µs for UUID, retaining 0.907 MB versus 2.134 MB previously and 1.857 MB for UUID.
+
+[Equal-output House comparison](performance/house-measurements.md#house-radius) on d9a25a09 preserves all 96,630 links.
+At cap 50 adaptive retains BVH, while forced reuse with interning takes about 14 µs and 758 kB.
+Earlier expanded-coverage results follow.
+
+[Shared radius postings versus 81682976](geo-postings.md) cut mixed Search at 50 residents from 319.09 to 25.85 µs and live heap from 1,266 to 310 kB.
+The earlier House radius run on 1a05ec28 measures multiple homes per modifier.
+At 50 residents per home mixed Search took 315.57 µs vs 12.43 µs for UUID, Build 30.44 vs 121.45 ms, retained heap 1.27 vs 1.86 MB.
+
+[All equality intersections against 76aff187](all-intersections.md) cover both production workloads, Wide and Geo Dispatch, and 10M rows.
+Mixed UUID and Store Radius median means fell from 14.31/56.48 to 12.23/25.35 µs with zero Search allocations.
+Radius Build was 1.968 to 2.072 ms in the 12x probe.
+
+[Multiword All checkpoint against ccae5495](performance/batch-measurements.md#multiword-measurements) and [prepared groups against d27ef12d](prepared-groups.md#measurements).
+
+[One radius per store](performance/house-measurements.md#one-radius-per-store) compares the same dump and public requests across two eligibility models.
+
+[Adaptive order vs 78fab1e2](all-batch-order.md#production-controls) measures both independently.
+
+[Spatial indexes vs 3c0dc627](geo-grid.md#measurement-protocol) compares both grids, BVH and Build-time selection.
+
+[Exact spatial keys vs 7eea03f1](geo-exact.md) compares standalone, batch and production workloads.
+
+## Reading the measurements
+
+This registry compares release and experimental checkpoints.
+Git preserves raw output and one-off harnesses at the named revisions.
+Until an aggregate release benchmark exists, the changelog must avoid overall speed claims.
+Once defined, record it here for each release and link from the changelog.
+The [2026-12-04 compact ordered-posting comparison](ordered-small-postings.md) records exact release-based checkpoints, paired CPU/allocation/live-heap profiles and 5M-row controls; a 14% small-control memory saving was rejected after EQ search regressed from 198.9 to 349.0 ns with added allocations despite mitigation.
+The [direct native consumer comparison](native-ordered-search.md) separately measures packed singleton/list execution, mixed native/bitmap consumers and five-million-entry controls: packing reduced synthetic distinct-EQ retained heap from 980.51 to 335.51 MB, with 11.7% more cumulative Build allocation; final cache/All corrections and production negative controls remain separately identified.
 
 ## Release audit against v0.10.14 (2026-12-15)
 
@@ -90,8 +127,7 @@ Run TestScaleTenMillionMemory in three fresh pairs per mode (AB, BA, AB) with RU
 
 ## Rebuild allocation checkpoints (2026-12-15)
 
-Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, GOMAXPROCS=1, GOGC=100, GOMEMLIMIT=off, exclusive sequential runs. Use the private dump identified below. Compare 736f5693 with e69db7da. [Five intermediate measurements and decisions](optimization-decisions.md#rebuild-allocation-optimization-accepted) use the same host and scale model.
-
+Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, GOMAXPROCS=1, GOGC=100, GOMEMLIMIT=off, exclusive sequential runs. Use the private dump identified below. Compare 736f5693 with e69db7da. [Five intermediate measurements and decisions](performance/memory-decisions.md#rebuild-allocation-optimization-accepted) use the same host and scale model.
 Compile production sources with the public production fixtures, scale model, heapAlloc helper and [memory probe](experiments/ten-million-memory/README.md). Run `-test.run=^TestScaleTenMillionMemory$ -test.v` in a fresh process with RULEIX_SCALE_MODE=cold or clean-rebuild. Rebuild holds the old index live. Sample HeapAlloc every 5 ms, subtract fixture heap and force GC for retention. Decimal MB. Sampling can miss peaks. This measures neither RSS nor uninstrumented latency.
 
 Three interleaved pairs per mode (AB, BA, AB), medians. All 156 sampled query checks passed.
@@ -107,16 +143,29 @@ For distribution checks use the same stream generator. Seed a builder with ten c
 
 Allocation MB per rebuild on the ten-copy stream, baseline → candidate. Stable 27.447 → 25.111, second consecutive repeat 27.447 → 25.111, +0.5% rows after a repeat 27.490 → 25.149, growth from 9 to 10 to 11 copies 39.205 → 26.261, drop to 8 copies 26.306 → 24.310, shifted customers 27.399 → 26.597. Each case used one iterator call. These are individual observations. Changing ID overlap changes the available sharing.
 
-Original dump, full package tests, four alternating pairs (ABBA twice), medians. Run `-test.run=^$ -test.bench='^BenchmarkProductionDump(Build|Retained)Probe$' -test.benchtime=8x -test.benchmem`. Build uses a fresh builder per process and reuses it across the eight calls. Time 149.360 → 110.525 ms/op, 3,068,213 → 2,905,799 B/op and 25,594.5 → 25,460 allocs/op. Retained 1,858,598 → 1,857,426 B/index. LegacyProductionDumpLocalRetainedProbe at 500x measured 3,427 B/Local on both. ProductionBatch/Fresh/mixed/100 at 2,000x measured 13,248.5 → 13,146 ns, 3 B/op and zero reported allocations/op on both. See the [control runs](optimization-decisions.md#cold-build-and-search-controls).
+Original dump, full package tests, four alternating pairs (ABBA twice), medians. Run `-test.run=^$ -test.bench='^BenchmarkProductionDump(Build|Retained)Probe$' -test.benchtime=8x -test.benchmem`. Build uses a fresh builder per process and reuses it across the eight calls. Time 149.360 → 110.525 ms/op, 3,068,213 → 2,905,799 B/op and 25,594.5 → 25,460 allocs/op. Retained 1,858,598 → 1,857,426 B/index. LegacyProductionDumpLocalRetainedProbe at 500x measured 3,427 B/Local on both. ProductionBatch/Fresh/mixed/100 at 2,000x measured 13,248.5 → 13,146 ns, 3 B/op and zero reported allocations/op on both. See the [control runs](performance/memory-decisions.md#cold-build-and-search-controls).
 
 ## Equality memory checkpoints (2026-12-15)
 
 Apple M1 Max, macOS 26.6.2 arm64, Go 1.27.3, P1/GOGC100, no memory limit, shared benchmark lock. Original dump, 14c31d2f vs 49377d83, four interleaved pairs (ABBA twice), medians. Run compiled tests with `-test.run=^$ -test.bench='^BenchmarkProductionDump(Build|Retained)Probe$' -test.benchtime=8x -test.benchmem`. Build 150.031 → 149.621 ms, 3,794,769 → 3,112,749 B/op, both 25,594 allocs/op. Retained 2,573,040 → 2,125,955 B/index.
-[Scale fixture](ten-million-index-memory.md) linked with the full package tests, one process per revision and mode, 13 oracle checks each. Cold/rebuilt retained MB 275.00/277.76 → 248.45/232.50. Sampled heap peaks above fixture 521.33/566.66 → 439.00/494.85 MB, cumulative allocation 923.43/291.66 → 791.38/246.40 MB, GC cycles 8/0 on both. Single observations, no RSS measurement or latency conclusion. See [decision status](optimization-decisions.md#equality-memory-optimization-accepted).
+[Scale fixture](ten-million-index-memory.md) linked with the full package tests, one process per revision and mode, 13 oracle checks each. Cold/rebuilt retained MB 275.00/277.76 → 248.45/232.50. Sampled heap peaks above fixture 521.33/566.66 → 439.00/494.85 MB, cumulative allocation 923.43/291.66 → 791.38/246.40 MB, GC cycles 8/0 on both. Single observations, no RSS measurement or latency conclusion. See [decision status](performance/memory-decisions.md#equality-memory-optimization-accepted).
 
-Matched [10M probe](experiments/ten-million-memory/README.md), same host and Go settings above. Compile production sources with public production fixtures, heapAlloc helper, scale model and memory tests, and applicable short-list unit tests. Run `TestScaleTenMillionMemory` in cold and clean-rebuild modes three times each in fresh processes. Adaptive first, then alternating baseline and compact. All 234 oracle checks passed. Median retained MB cold/rebuilt for 14c31d2f, 49377d83 and 20d3f42e respectively were 275.00/277.77, 248.45/232.50 and 221.73/205.78. Median sampled heap increments peaked at 582.41/564.60, 412.34/494.85 and 438.56/463.67 MB. Cumulative allocation 923.43/291.66, 791.38/246.40 and 791.38/246.40 MB. Median GC cycles 9/1, 8/0 and 8/1. GC timing affects sampled peaks. No RSS or Build latency inference.
+Matched [10M probe](experiments/ten-million-memory/README.md), same host and Go settings above.
+Compile production sources with public production fixtures, heapAlloc helper, scale model and memory tests, and applicable short-list unit tests.
+Run `TestScaleTenMillionMemory` in cold and clean-rebuild modes three times each in fresh processes.
+Adaptive first, then alternating baseline and compact.
+All 234 oracle checks passed.
+Median retained MB cold/rebuilt for 14c31d2f, 49377d83 and 20d3f42e respectively were 275.00/277.77, 248.45/232.50 and 221.73/205.78.
+Median sampled heap increments peaked at 582.41/564.60, 412.34/494.85 and 438.56/463.67 MB.
+Cumulative allocation 923.43/291.66, 791.38/246.40 and 791.38/246.40 MB.
+Median GC cycles 9/1, 8/0 and 8/1. GC timing affects sampled peaks.
+No RSS or Build latency inference.
 
-The final 5db63d04 run used the same scale fixtures linked with the full package. Across three cold and three clean-rebuild processes (78 successful query checks), median retained heap was 214.33/205.78 MB, down 22.1%/25.9% from 14c31d2f. Sampled peaks above fixture were 399.37/458.04 MB, cumulative allocation 754.31/246.40 MB and GC cycles 8/1. Original dump, four alternating pairs with the Build and retention commands above, 14c31d2f → 5db63d04: 149.130 → 149.247 ms, 3,797,519 → 3,065,450 B/op, median 25,594.5 → 25,594 allocs/op, 2,573,070 → 1,857,213 B/index. LegacyProductionDumpLocalRetainedProbe at 500x stayed at 3,427 B/Local. These checkpoints use the same host and benchmark lock throughout.
+The final 5db63d04 run used the same scale fixtures linked with the full package.
+Across three cold and three clean-rebuild processes (78 successful query checks), median retained heap was 214.33/205.78 MB, down 22.1%/25.9% from 14c31d2f.
+Sampled peaks above fixture were 399.37/458.04 MB, cumulative allocation 754.31/246.40 MB and GC cycles 8/1.
+Original dump, four alternating pairs with the Build and retention commands above, 14c31d2f → 5db63d04: 149.130 → 149.247 ms, 3,797,519 → 3,065,450 B/op, median 25,594.5 → 25,594 allocs/op, 2,573,070 → 1,857,213 B/index. LegacyProductionDumpLocalRetainedProbe at 500x stayed at 3,427 B/Local.
+These checkpoints use the same host and benchmark lock throughout.
 
 ## Measurement policy
 - Compare the previous release and candidate in separate worktrees on the same
@@ -135,7 +184,13 @@ The final 5db63d04 run used the same scale fixtures linked with the full package
 
 `BenchmarkProductionDumpLocalRequest100` builds the supplied selection schema from a November 17, 2026 JSON snapshot with 96,630 constraint rows and 1,447 distinct modifier UUIDs. Each row uses `modifier_uuid` as the result ID. Columns outside the schema are ignored. Schema fields that are NULL throughout the snapshot contribute wildcard rules, and the loader rejects non-null values in those columns. The dump stays outside Git. Its SHA-256 is `ad126179e389201fdacc5b2ab5ff202e76506340ee2d9b3f5207a96d14ec9472`.
 
-The workload cycles through 64 distinct customers. Each request starts at one observed offer for that customer and takes 100 distinct offers from the snapshot's 150 observed store and slot combinations, ordered by store, day, type, and slot midpoint. Customer UUID and activity time stay fixed within the request. The activity time is the latest activity start in the dump. Across the 6,336 adjacent offer pairs, 4,354 change one field, 1,128 change two, and 854 change three. A separate scan of the snapshot predicts 526 offers with at least one matching modifier across the 6,400 offers. These sequences are generated from indexed conditions and the actual production request distribution is unknown.
+The workload cycles through 64 distinct customers.
+Each request starts at one observed offer for that customer and takes 100 distinct offers from the snapshot's 150 observed store and slot combinations, ordered by store, day, type, and slot midpoint.
+Customer UUID and activity time stay fixed within the request.
+The activity time is the latest activity start in the dump.
+Across the 6,336 adjacent offer pairs, 4,354 change one field, 1,128 change two, and 854 change three.
+A separate scan of the snapshot predicts 526 offers with at least one matching modifier across the 6,400 offers.
+These sequences are generated from indexed conditions and the actual production request distribution is unknown.
 
 One benchmark operation opens a Local, searches the offers sequentially while reusing the result slice, and closes the Local. Loading, index construction, offer generation, and request validation run outside the timer. `TestProductionDumpLocalRequest` uses a small inline snapshot to check adjacent offer changes, hits, misses, and modifier UUID deduplication without requiring an external file.
 
@@ -193,7 +248,15 @@ Separate 60,000-request profile runs selected one group at a time via a temporar
 
 A trial reused child bitmaps from an unsuccessful saved-plan evaluation by restoring schema order before ranking again. Across three interleaved 30,000-request samples per binary, baseline and trial medians were 85.37 and 85.88 µs mean, 205.25 and 206.29 µs p99, and 281.79 and 282.83 µs p99.9. Both allocated 2,392 B and 63 objects per request. A 60,000-request profile restricted to larger buyer postings confirmed that the trial did not remove the dominant per-ID range validation. The bitmap reuse trial did not establish a reduction in tail latency.
 
-Two targeted validation trials also left the dominant work in place. The first applied the existing candidate filter when an unmaterialized range-like operand ranked first for 9–32 candidates. The second skipped per-posting probes after a failed whole-block membership test in descending ordered lookup. Two interleaved 35,000-request runs per binary, selected from the larger buyer group, left allocations at 8,629 B/op and 269 allocs/op. The p99 ranges were 224–247 µs for the baseline, 234–249 µs for the filter, and 231–232 µs for the whole-block probe. Their 60,000-request profiles gave 2.54, 2.53, and 2.49 sampled CPU seconds in candidate validation. Neither variant established a net speedup. Expanding the filter to other ranked operands and probing the aggregate before scanning partially covered blocks also left the larger-buyer mean near 135–143 µs with 269 allocations per request. The modified paths remained outside the production patch.
+Two targeted validation trials also left the dominant work in place.
+The first applied the existing candidate filter when an unmaterialized range-like operand ranked first for 9–32 candidates.
+The second skipped per-posting probes after a failed whole-block membership test in descending ordered lookup.
+Two interleaved 35,000-request runs per binary, selected from the larger buyer group, left allocations at 8,629 B/op and 269 allocs/op.
+The p99 ranges were 224–247 µs for the baseline, 234–249 µs for the filter, and 231–232 µs for the whole-block probe.
+Their 60,000-request profiles gave 2.54, 2.53, and 2.49 sampled CPU seconds in candidate validation.
+Neither variant established a net speedup.
+Expanding the filter to other ranked operands and probing the aggregate before scanning partially covered blocks also left the larger-buyer mean near 135–143 µs with 269 allocations per request.
+The modified paths remained outside the production patch.
 
 #### Direct validation of ready Local candidates
 
@@ -369,7 +432,17 @@ records the same dump harness on the tag and on `4de8383`.
 Three paired 80,000-request controls against db3ae77 measured broad mean 49.145 → 44.170 µs and mixed mean 31.867 → 31.005 µs on Apple M1 Max.
 The [portable study](local-between-go.md) records p99.9 controls. Against
 [v0.8.2](production-v082-portable-comparison.md), mixed mean/p99.9 improved 2.42x/2.54x; [empty-plan guards](local-zero-plan.md) subsequently restored zero-candidate parity.
-[Prepared early empty checks](local-early-empty.md) then reduced missing-customer/store/slot means 12.411/20.133/24.325 → 6.323/6.037/4.670 µs against 5f6e63e. The [fresh v0.8.2 comparison](production-v082-early-empty-comparison.md) records mixed mean/p99.9 77.585/235.666 → 32.957/94.125 µs and faster missing-customer/store/slot controls on the full 96,630-row index. The [v0.9.0 release gate](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/release-0.9.0/README.md) rechecks final lint refactoring against 453f87d with identical allocation metrics. [Batch search](search-batch.md) compares complete requests with one Local.Search loop, including batch analysis and ordered per-offer outputs: mixed mean/p99.9 31.841/69.792 → 12.385/29.709 µs, 807 B/11 allocations → 0 B/0 steady allocations. The [batch API migration](batch-api-migration.md) checks the renamed entry point against acaa3db. The [direct v0.8.2 Local comparison](production-v082-batch-comparison.md) measures mixed mean/p99.9 74.605/170.542 → 12.350/30.041 µs, 3,014 B/87 allocations → 0 B/0; all five dedicated miss cohorts also improve. [Further batch planning](batch-planner.md) tested five ideas and selected a Build-bounded short path: 5/15-condition mixed means 4.465/7.491 → 2.714/3.908 µs with 10 → 0 allocations; the 100-condition engine remains unchanged. The [fresh 9c95f7d versus v0.8.2 comparison](production-v082-short-batch-comparison.md) verifies 45 cases: mixed 5/15/100-condition means 8.658/16.773/74.365 → 2.607/3.891/12.401 µs and p99.9 40.500/54.666/170.625 → 6.750/11.625/31.375 µs; all five miss cohorts improve, with zero warm allocations in all current cases. This unchanged search implementation ships as [v0.10.0](release-0.10.0.md) with the breaking batch-only API.
+[Prepared early empty checks](local-early-empty.md) then reduced missing-customer/store/slot means 12.411/20.133/24.325 → 6.323/6.037/4.670 µs against 5f6e63e.
+The [fresh v0.8.2 comparison](production-v082-early-empty-comparison.md) records mixed mean/p99.9 77.585/235.666 → 32.957/94.125 µs and faster missing-customer/store/slot controls on the full 96,630-row index.
+The [v0.9.0 release gate](https://github.com/typomaker/ruleix/blob/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs/experiments/release-0.9.0/README.md) rechecks final lint refactoring against 453f87d with identical allocation metrics.
+
+[Batch search](search-batch.md) compares complete requests with one Local.Search loop, including batch analysis and ordered per-offer outputs: mixed mean/p99.9 31.841/69.792 → 12.385/29.709 µs, 807 B/11 allocations → 0 B/0 steady allocations.
+The [batch API migration](batch-api-migration.md) checks the renamed entry point against acaa3db.
+The [direct v0.8.2 Local comparison](production-v082-batch-comparison.md) measures mixed mean/p99.9 74.605/170.542 → 12.350/30.041 µs, 3,014 B/87 allocations → 0 B/0; all five dedicated miss cohorts also improve.
+
+[Further batch planning](batch-planner.md) tested five ideas and selected a Build-bounded short path: 5/15-condition mixed means 4.465/7.491 → 2.714/3.908 µs with 10 → 0 allocations; the 100-condition engine remains unchanged.
+The [fresh 9c95f7d versus v0.8.2 comparison](production-v082-short-batch-comparison.md) verifies 45 cases: mixed 5/15/100-condition means 8.658/16.773/74.365 → 2.607/3.891/12.401 µs and p99.9 40.500/54.666/170.625 → 6.750/11.625/31.375 µs; all five miss cohorts improve, with zero warm allocations in all current cases.
+This unchanged search implementation ships as [v0.10.0](releases/release-0.10.0.md) with the breaking batch-only API.
 
 ## ARM64 packed Between masks
 
@@ -383,118 +456,6 @@ The [predicate projection trials](local-predicate-projection-trials.md)
 record the exact ID census, projected equality and range controls, and
 the selected narrow Include path against `4de8383`.
 
-## Release measurements
+## Supporting evidence
 
-### Immediate unbounded Local cache checkpoint
-
-On 2026-09-12, baseline `d0e6daa` and the candidate working tree were measured
-on Apple M1 Max, macOS/arm64, Go 1.26, with `-benchmem`, 300-500 ms runs, and
-three to five samples. Production exact-result hits stayed at zero allocations:
-the baseline medians were 188.6 and 190.5 ns/op for its first and second slots,
-while the candidate's unbounded reverse-recency lookup measured about 190-192
-ns/op for both queries. Repeated `Between` Local measured about 58 ns/op on
-both revisions, and the four-value cycle remained about 70 ns/op. The new
-1,024-value `Between` working set measured about 1.22 us/op versus 2.53 us/op
-for `Index.Search`; comparable equality and exclusion caches use hash lookup
-instead of a linear overflow scan. All reported warm cache paths retained their
-existing allocation classes.
-
-The joined-query checkpoint uses the identical
-`BenchmarkProductionJoinLocal` harness on `v0.8.4` (`b7d0ef9`), the pre-change
-main baseline `d0e6daa`, and candidate `2eb4fec`. Each Local processes a
-reflected `5 x 5 x 2 x 2` Cartesian product: 100 queries where adjacent values
-change exactly one of activity day, platform version, slot type, or DBS flag.
-Runs were interleaved with `GOMAXPROCS=1`, `-benchmem`, `-benchtime=300ms`, and
-five samples on Apple M1 Max with Go 1.26.
-
-| Revision | Index batch, ns | Cold Local batch, ns | Warm Local batch, ns | Warm allocs/op |
-| --- | ---: | ---: | ---: | ---: |
-| `v0.8.4` (`b7d0ef9`) | 1,788,243 | 1,298,559 | 1,186,206 | 1,400 |
-| Baseline (`d0e6daa`) | 1,729,227 | 1,271,996 | 1,155,796 | 1,400 |
-| Candidate (`2eb4fec`) | 1,770,979 | 1,198,984 | 237,107 | 0 |
-
-The candidate warm batch is 4.87x faster than the immediate baseline and
-5.00x faster than the latest release. Cold Local improved 5.7% and 7.7%
-respectively. Candidate cold filling retained every query immediately, changing
-the measured cold allocation shape from about 934 KiB and 1,401 allocations to
-628 KiB and 2,141 allocations per batch; the extra small allocations become
-retained cache state rather than repeated warm work. A separate interleaved
-`20x`, three-sample retained-memory run measured 241,258 B/Local for the
-candidate versus 150,634 B/Local for both controls, a deliberate 60.2% increase
-for the larger retained working set.
-
-### `v0.8.3` to `v0.8.4`
-
-Measured 2026-09-08 on Apple M1 Max, macOS arm64, Go 1.26.0,
-`GOMAXPROCS=1`; five 1-second runs of the production search paths. The `v0.8.2`
-control was built with the same harness.
-
-| Path | `v0.8.2` | `v0.8.3` | `v0.8.4` | Outcome |
-| --- | ---: | ---: | ---: | --- |
-| `Index.Search` | 35.58 us/op | 32.45 us/op | 32.46 us/op | `v0.8.3` gain retained |
-| warm `Local.Search` | 221.1 ns/op | 230.1 ns/op | 220.4 ns/op | 4.2% regression corrected |
-| parallel Local, ns/search | 229.9 | 233.2 | 226.4 | parity restored |
-| Index allocations | 28 | 28 | 28 | unchanged |
-| Local allocations | 0 | 0 | 0 | unchanged |
-
-`v0.8.3` improved uncached Index search by 8.8% against `v0.8.2`, but regressed
-warm Local by 4.1%. CPU and compiler analysis localized the regression to
-group-aware query validation added to the ordinary cache-hit loop. Commit
-`a89b6de` split that path and produced `v0.8.4`. Retained index and Local
-controls remained within noise. Historical reproduction details are available
-at tag `v0.8.4` before the repository-history cleanup.
-
-### `v0.8.1` to `v0.8.2`
-
-Measured 2026-08-31 on Apple M1 Max, Go 1.26.0, `GOMAXPROCS=1`. The measured
-`v0.8.2` commit was `d81c9ca`; changes before the tag affected only benchmarks,
-documentation, and lint formatting.
-
-| Path | Change from `v0.8.1` | Change from `v0.7.1` |
-| --- | ---: | ---: |
-| `Index.Search` | 18.4% faster | 19.7% faster |
-| warm `Local.Search` | 59.5% faster | 91.4% faster |
-| parallel Local | 59.0% faster | 90.8% faster |
-
-Build time matched `v0.8.1`. Build traffic differed from `v0.8.1` by only
-0.6% B/op and 0.2% allocs/op, while retained index memory rose 0.4%. Against
-`v0.7.1`, build traffic was 4.9% higher in B/op and 22.0% higher in allocs/op.
-
-### `v0.4.2` to `v0.5.0`
-
-Production-shaped workload with 38,098 constraints on Apple M1 Max; medians of
-five runs with 50 iterations.
-
-| Scenario | `v0.4.2` | `v0.5.0` | Change |
-| --- | ---: | ---: | ---: |
-| `Index.Search` | 115.8 us | 93.1 us | -19.6% |
-| Index memory/op | 208.2 KB | 108.3 KB | -48.0% |
-| Index allocations | 74 | 33 | -55.4% |
-| `Local.Search` | 36.2 us | 6.8 us | -81.2% |
-| Local memory/op | 152.4 KB | 7.7 KB | -95.0% |
-| Local allocations | 50 | 7 | -86.0% |
-| Build | 44.6 ms | 33.3 ms | -25.4% |
-| Build memory/op | 14.83 MB | 4.51 MB | -69.6% |
-| Build allocations | 311,254 | 24,587 | -92.1% |
-
-The improvement came from fewer temporary bitmaps, compact postings, and
-removal of duplicate structures.
-
-## Significant checkpoints
-
-Historical checkpoint measurements are preserved in the
-[checkpoint archive](performance-checkpoints.md).
-
-## Cardinality planning audit (2026-12-05)
-
-The [cardinality audit](cardinality-work-audit.md) compares `8f71207` with
-`78fd967`, including the corrected late-empty experiment, paired latency and
-allocation controls, native batch paths, and retained-memory checks.
-The [public production harness](production-public-benchmark.md) compares `8f71207`
-with `083d951` on 96,630 input rows / 1,447 IDs. Six million-call samples per
-binary give 15.4665 → 15.411 µs per new 100-condition request, both 0 B/0 allocations;
-confirmed initial dispatch regressions were corrected with shared request flags.
-The [immutable-count and planning comparison](cardinality-build-counts.md) (`360933d` -> `8f5b64d`, common harness `da37b20`) keeps six million-call production means neutral at 15.230 -> 15.2295 us/request, both 0 B/0 allocations; focused count, ordering and native controls improve, with Build/retained-memory and complete mean/tail evidence recorded separately.
-The [current Typed/Local route comparison](batch-route-verification.md) uses the same `70d89aa` production source with only the temporary strategy constant changed: six 20,000-call fresh mixed samples give 36.671 -> 15.6155 us/request (2.35x), 771 -> 0 B and 9 -> 0 allocations; Typed remains the existing default.
-
-The [dispatch followups](dispatch-candidates.md) record four separately committed runtime candidates; [Between work reduction](between-optimizations.md) records the next checkpoint: Three Between checkpoints: repeated bound capture removed; ordinary All groups of 2/8 IDs improve 9%/26%; Typed tiny distinct batches improve 35–56%, while source-wide controls and the original production matrix remain neutral. Exact source/common-input identities, all control samples, profiles, corrected admissions and verification are linked there. The [direct v0.10.1 comparison](production-v0101-comparison.md) freezes current source 3613a97: Fresh mixed/100 14.581 -> 14.424 us, cold Build 152.915 -> 152.764 ms, and approximately 2.58 MB retained heap/index on both; short broad/1 and tiny/5 improve 10.6%/7.6%, with all primary and negative follow-ups preserved. The [adaptive Between experiment](adaptive-between.md) records bounded union-two routing: full Fresh mixed median -1.48%, longer confirmation -0.98% unresolved; zero warm allocations and neutral Build/retained heap. The [adaptive Between experiment](adaptive-between.md) records final adaptive masks: cumulative Fresh mixed -5.52%, incremental long confirmation -3.99%; zero warm allocations and neutral Build/retained heap. [Production path candidate 1](production-path-experiments.md): empty-intersection/100 4263 -> 3168 ns/op (-25.69%); mixed/100 14263.5 -> 14593.5 ns/op (+2.31%, unresolved, p=0.818); no confirmed no-match regressions, zero warm Typed allocations and neutral retained heap. [Production path candidate 4](production-path-experiments.md): older-class repeat 4457 -> 4117.5 ns/op (-7.62%); production mixed 13849.5 -> 13874.5 ns/op (+0.18%) (see exploratory resolution in the report); no confirmed no-match regressions, unchanged zero warm Typed allocations. [Production path candidate 3](production-path-experiments.md): 128 groups 29644.5 -> 25092 ns/op (-15.36%); production mixed 13598.5 -> 13553 ns/op (-0.33%); no confirmed no-match regression. The [2026-12-07 release/local-main comparison](release-main-20261207-comparison.md) freezes v0.10.1 against f6e355f: Fresh mixed/100 mean 14.609 -> 13.660 us (-6.50%), p99 -10.54%; independent short-miss controls also show 2.35-3.05% slower early rejections. First/rebuild retained heap above the input baseline is about 2.74/2.57 MB in both versions, with separate observed heap/RSS peaks and all raw data. The follow-up expands this comparison to 106 Search cases: the added 54 have at most +1.84% mean slowdown; large initial p99.9 spikes shrink in independent repeats, while Fresh slotzero/100 still has an unresolved +12.24% tail difference. All raw samples and limitations are retained in the same report. [Early-miss localization](production-miss-localization.md) reproduces zero/1 slowing 1.81-2.66% across final main f6e355f4 versus its immediate parent; changed code/data references are observed but exact cause remains unresolved. A smaller-frame prototype does not fix it and is not adopted; prior Search acceptance is qualified accordingly. [The f6e355f4 early-miss correction](production-miss-cause.md) skips resets of uninitialized node caches after controlled cleanup-placement experiments. Against its parent, fixed main Fresh mixed/100 improves 5.46% and zero/1 improves 35.30%; 52 main and 106 current-checkpoint cases plus all 16 initial large-tail and two positive-mean confirmations retain production gains, with no reproduced new slowdown or allocation increase. The [2026-12-08 stable-release/corrected-source comparison](release-fixed-20261208-comparison.md) freezes v0.10.1 against 5dd2ad0b: all106 median Search means are lower (3.26-33.53%), Fresh mixed/100 14.6785 -> 13.750 us (-6.33%), zero/1 -32.34%; the initial +40.70% SlotTime/1 p99.9 difference is -0.31% in independent confirmation. Cold/warm/clean Build timing differences are unresolved; additional peak heap is about 10.29/14.46/6.91 MB and post-GC index-plus-builder heap about 2.74/2.57/2.57 MB in both versions, with absolute heap and noisy whole-process RSS separately reported. The [Build heap buffer audit](build-heap-buffer-audit.md) profiles unchanged source at aa5a8a65: cold equality vector/map construction has 5.85 MB allocated-minus-retained growth, already largely avoided by rebuild hints; the equality-class map reserves for 25948 while visiting21 sources/18 distinct pairs and allocates0.874 MB per Build. Replaced small-ID buffers have a0.296 MB transient-site ceiling; ownership, bounded pooling and absolute-heap admission experiments are proposed, with no implementation accepted. [Build heap experiments](build-heap-experiments.md) accept fused equality-source reservation at efb93196: allocation10.2881->9.4153 MB cold and4.1717->3.2989 MB clean rebuild, incremental observed peaks10.29->9.42/14.46->12.71/6.91->6.04 MB, post-GC retention unchanged. Full106 Search screen,32 independent confirmations and a fixed24-process broad/5 check retain no confirmed slower metric; Build timing repeats are unresolved. The report retains the initial second-scan flag, falsified relocation explanation, profile limitations and all raw data. [Bounded Build buffer reuse](build-heap-experiments.md) adds a separate candidate after d50a1060: allocation 9.4153->9.1470 MB cold and 3.2989->3.0306 MB clean rebuild, incremental clean peak 6.0362->5.7581 MB, post-GC heap about 12 KB lower. Relative to the original checkpoint, adjacent comparisons imply -11.1% cold/-27.4% rebuild allocation. All 106 Search cases, 12 independent selected-case confirmations and one fixed 24-process Fresh broad tail comparison retain no confirmed slowdown; the latter mean/p99.9 differences are +0.118%/+0.082%, p=.325/.660. Warm Build confirmation is unresolved. Interrupted overlap groups and all exploratory signals remain evidence; supplemental RSS excludes terminal zero samples without rewriting raw data. [Retrospective optimization releases](optimization-release-checkpoints.md) map v0.10.2-v0.10.14 to 13 complete accepted checkpoints, grouping required corrections and excluding cancelled/unaccepted intermediate release targets. Source identity is checked against archived candidate manifests; final documentation retains9293b67b production unchanged. Existing measurements are linked with their original workload limits and Build tradeoffs, without relabeling historical timings as new results. [Ten-million-row memory measurement](ten-million-index-memory.md) freezes v0.10.14-equivalent source 1bf0f541: 10M streamed production-proportion rows / 150,006 IDs retain 275.00 MB cold and 277.77 MB rebuilt; maximum observed heap above fixture 582.55 MB, whole-process RSS 626.49 MB, including old-index coexistence in rebuild. Three processes per mode and sampled public scalar checks pass; no memory-driven need for partitions is established under the owner's index-only 2 GB budget. Changed cardinalities, application input and sampling limits are explicit.
+See [release measurements and audit checkpoints](performance/release-checkpoints.md) for the detailed record.

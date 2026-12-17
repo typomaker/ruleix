@@ -15,7 +15,7 @@ output scans, new buffers or shared flags. No speedup claim is made.
 
 Calls that discard the result still compile. Method values and interfaces
 with the old void signature must change to include the bool result. This extension
-ships in [v0.10.1](release-0.10.1.md), following v0.10.0.
+ships in [v0.10.1](releases/release-0.10.1.md), following v0.10.0.
 
 ## Verification
 

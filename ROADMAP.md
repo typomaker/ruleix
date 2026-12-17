@@ -1,42 +1,17 @@
 # Roadmap
 
-Здесь описаны основные направления развития Ruleix и их относительный
-приоритет. Это обзор будущего продукта, а не журнал выполненных задач,
-техническая спецификация или обязательный процесс работы. Детали реализации и
-результаты измерений находятся в документах [`docs/`](https://github.com/typomaker/ruleix/tree/e0b52de7cbf1c1bd9ca3e0a067f6fabc6009cbfe/docs), а заметные для
-пользователей изменения — в [`CHANGELOG.md`](CHANGELOG.md).
+The latest [release](docs/releases/release-0.11.0.md) supports geographic matching
+and building independent indexes from one input stream. Streaming memory
+limits and batch search are available today. See the [user guides](docs/README.md)
+and [changelog](CHANGELOG.md) for shipped behavior.
 
-Планы могут меняться по мере появления новых данных и обратной связи.
+## Future work
 
-## Сейчас
+No next release scope or delivery date has been committed here.
+[Rankix](docs/proposals/rankix.md) explores ranking outside the index.
+It is a proposal, separate from the public Ruleix API.
 
-### Завершить потоковый `Lossy`
-
-Довести новую модель `Lossy` до готовности к выпуску. Она хранит одно текущее
-представление индекса, начинает с точного представления и укрупняет его только
-при нехватке заданного бюджета памяти.
-
-Основные ожидаемые результаты:
-
-- сопоставить Exact и Lossy с текущей стабильной версией на equality, ordered,
-  `Between`, `CompareBy`, production `All` и смешанных сценариях;
-- проверить время поиска и построения, аллокации, удерживаемую память и качество
-  кандидатов;
-- устранить регрессии публичных путей поиска;
-- зафиксировать воспроизводимые результаты и подготовить изменение к выпуску.
-
-Технический контракт описан в
-[`docs/lossy-index.md`](docs/lossy-index.md), история измерений — в
-[`docs/performance-history.md`](docs/performance-history.md), решения по
-оптимизациям — в
-[`docs/optimization-decisions.md`](docs/optimization-decisions.md).
-
-## Дальше
-
-Следующее крупное направление будет выбрано после завершения и оценки нового
-`Lossy`. При выборе учитываются влияние на пользователей, корректность,
-производительность и стоимость поддержки.
-
-## Позже
-
-Направления пока не определены.
+Evaluate future changes against [correctness and performance requirements](docs/project-governance.md)
+and [previous experiments](docs/optimization-decisions.md). In particular,
+incremental construction creates a fresh index. The earlier attempt at
+[in-place updates](docs/archive/incremental-index-rollback.md) was withdrawn.

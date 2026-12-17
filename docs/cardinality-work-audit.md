@@ -72,7 +72,7 @@ and order, then immediately discarded them when closing its context. Plans
 are now omitted only for native, complete direct matching with a source bound
 of at most eight in that request. Broad and non-native paths retain admission;
 multi-condition requests and long-lived internal Local adapters retain reuse.
-[v0.11.0](release-0.11.0.md#full-postings) extends the omission to ordinary broad and non-native single-condition requests. The transient `singleQuery` flag fits existing pool padding and resets on
+[v0.11.0](releases/release-0.11.0.md#full-postings) extends the omission to ordinary broad and non-native single-condition requests. The transient `singleQuery` flag fits existing pool padding and resets on
 recycling. A layout test verifies that the pool does not grow. Index fields
 and retained auxiliary structures are unchanged.
 

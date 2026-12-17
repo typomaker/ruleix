@@ -99,3 +99,38 @@ func ExampleIndex_Search() {
 	// [global store region-20]
 	// [global store region-30]
 }
+
+func ExampleSchema_NewBuilder() {
+	rule := ruleix.Include(func(n int) (int, bool) { return n, true })
+	schema := ruleix.New[int, string](rule)
+	b := schema.NewBuilder(ruleix.WithSizeHint(1))
+	if err := b.Add(42, "answer"); err != nil {
+		panic(err)
+	}
+	index, err := b.Build()
+	if err != nil {
+		panic(err)
+	}
+	found := make([][]string, 1)
+	index.Search([]int{42}, found)
+	fmt.Println(found[0])
+	// Output: [answer]
+}
+
+func ExampleAll_repeatedIDs() {
+	type row struct{ country, currency string }
+	rule := ruleix.All(
+		ruleix.Include(func(r row) (string, bool) { return r.country, true }),
+		ruleix.Include(func(r row) (string, bool) { return r.currency, true }),
+	)
+	rows := []row{{"DE", "EUR"}, {"US", "USD"}}
+	index, err := ruleix.New[row, int](rule).Build(ruleix.Zip(rows, []int{7, 7}))
+	if err != nil {
+		panic(err)
+	}
+	// Each field can match a different row of the same ID.
+	found := make([][]int, 1)
+	index.Search([]row{{"DE", "USD"}}, found)
+	fmt.Println(found[0])
+	// Output: [7]
+}

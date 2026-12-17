@@ -67,7 +67,7 @@ ID through the reverse edges. No schema field or operand order is fixed.
 
 The following House measurements use expanded coverage at d9a25a09.
 Use that revision of the fixture for these historical results. The
-[current House comparison](production-public-benchmark.md#house-radius)
+[current House comparison](performance/house-measurements.md#house-radius)
 preserves existing customer eligibility and reports a different plan.
 
 Baseline 81682976 and the production changes in the commit introducing

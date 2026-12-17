@@ -67,7 +67,7 @@ The circle array is compacted in place after coverage construction.
 ## Reproduction
 
 Apple M1 Max, darwin/arm64, Go 1.27.3, GOMAXPROCS=1, GOGC=100.
-The StoreRadius commands refer to the historical harness. See [House radius](production-public-benchmark.md#house-radius) for its replacement.
+The StoreRadius commands refer to the historical harness. See [House radius](performance/house-measurements.md#house-radius) for its replacement.
 
 Baseline 7eea03f1. Candidate production diff SHA-256
 `1239f3266fa44b827728a1a8ed0eed51afab964357bdbeff0bdf03596569d7ed`
@@ -94,7 +94,7 @@ done
 unset RULEIX_EXACT_GRID
 ```
 
-Use the [same private dump](production-public-benchmark.md#reproduction-and-measurements)
+Use the [same private dump](performance/house-measurements.md#reproduction-and-measurements)
 in RULEIX_PRODUCTION_DUMP. Synthetic buyer and store coordinates preserve
 each store's distinct customer count, not the original membership.
 The 100-offer streams reuse the same request seeds. Search includes

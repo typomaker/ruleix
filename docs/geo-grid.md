@@ -362,7 +362,7 @@ slowdown did not repeat consistently.
 
 ### Production workloads
 
-Use the [same dump and protocol](production-public-benchmark.md#reproduction-and-measurements)
+Use the [same dump and protocol](performance/house-measurements.md#reproduction-and-measurements)
 on the original 96,630 conditions and the 1,447-condition model with
 synthetic store radii. Use 10,000 fresh 100-offer requests per cohort,
 12x for Build and retained probes. Run parent and candidate in ABBA

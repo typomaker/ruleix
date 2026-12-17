@@ -64,7 +64,7 @@ The profiled searches both reported 48 B/op and three allocs/op.
 
 ## Status
 
-The subsequent [compact layout](between-compact-bounds.md) combines the table
+The subsequent [compact layout](../between-compact-bounds.md) combines the table
 with removal of singleton bitmaps; this document records the table-only trial.
 
 The table-only trial measured queries that use the direct ID path. Its

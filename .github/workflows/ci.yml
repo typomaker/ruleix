@@ -3,6 +3,12 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      production:
+        description: Run private fixture tests on the trusted runner
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,6 +23,8 @@ jobs:
         with:
           go-version-file: go.mod
           cache: true
+      - run: make docs
+      - run: go test ./examples/...
       - run: go test ./...
 
   lint:
@@ -31,3 +39,16 @@ jobs:
       - uses: golangci/golangci-lint-action@v9
         with:
           version: v2.12.2
+
+  production:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.production
+    runs-on: [self-hosted, ruleix-production]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: make test-production

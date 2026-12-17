@@ -2,10 +2,8 @@
 
 ## Goal
 
-Ruleix should provide a simple way to identify one `Rule` inside a composite
-tree and inspect its runtime state after `Build`. The preferred API name is
-`Inspect`: it describes observation and does not suggest that the decorator
-changes or grants mutable access to the rule.
+Use [Inspect](guides/inspection.md) to observe one rule inside a composite
+tree after Build. The inspector exposes a read-only snapshot.
 
 `Inspect` must be transparent. Wrapping a rule must not change which stored
 constraints match a query, nor should it prevent the planner from replacing
@@ -13,7 +11,7 @@ the declarative rule with a different compiled representation.
 
 ## API
 
-The initial API is:
+Public types and methods
 
 ```go
 type Inspector interface {
@@ -122,10 +120,10 @@ handle.
 
 ## Runtime binding
 
-The intended flow is:
+The inspector binds when the build succeeds.
 
 ```text
-Rule -> Inspect(&inspector) -> analyze/plan -> compiled runtime rule
+Rule -> Inspect(&inspector) -> stream/build -> compiled runtime rule
                                                 |
                                                 v
                                       inspector runtime binding

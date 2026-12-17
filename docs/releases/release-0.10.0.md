@@ -21,7 +21,7 @@ index.Search(conditions, found)
 
 For a single condition, pass a one-element batch and destination. Each call
 manages its own private cache context. See the full
-[API migration contract](batch-api-migration.md) for concurrency and lifecycle.
+[API migration contract](../batch-api-migration.md) for concurrency and lifecycle.
 The Go module path remains `github.com/typomaker/ruleix`.
 
 ## Search changes and measurements
@@ -30,9 +30,9 @@ The release includes staged native-mask batch execution and a Build-prepared
 bounded source for eligible 5–15-condition batches, with early exact-key miss
 proofs. Unsupported shapes retain the private single-condition kernel.
 Implementation and fallback evidence are maintained in
-[batch search](search-batch.md) and [planner experiments](batch-planner.md).
+[batch search](../search-batch.md) and [planner experiments](../batch-planner.md).
 
-The [direct v0.8.2 comparison](production-v082-short-batch-comparison.md)
+The [direct v0.8.2 comparison](../production-v082-short-batch-comparison.md)
 measures production revision 9c95f7d, unchanged by release documentation.
 On the full 96,630-row dump, mixed 5/15/100-condition means fall from
 8.658/16.773/74.365 to 2.607/3.891/12.401 microseconds. At 100 conditions,

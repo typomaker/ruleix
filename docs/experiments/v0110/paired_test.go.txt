@@ -166,7 +166,7 @@ var startRevision int
 
 // Apple M1 Max, Go 1.27.3, GOMAXPROCS=1 GOGC=100, one run, 10k Fresh batches.
 // Mixed/100 mean Search 16.68 / 15.37 / 13.15 us, forced Local 37.40 / 37.04 / 31.31 us
-// for v0.10.1 / v0.10.15 / v0.11.0. See docs/release-0.11.0.md for the other modes.
+// for v0.10.1 / v0.10.15 / v0.11.0. See docs/releases/release-0.11.0.md for the other modes.
 func TestPairedRelease(t *testing.T) {
 	if os.Getenv("ONLY") == "miss" {
 		rows, ids := loadProductionDumpBenchmarkTB(t)

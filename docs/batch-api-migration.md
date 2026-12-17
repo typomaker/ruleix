@@ -3,9 +3,11 @@
 ## Contract and migration
 
 `Index.Search(conditions []C, found [][]ID) bool` is the sole public search method.
-It replaces experimental `SearchBatch` without changing its execution strategy.
+The boolean result arrived in [v0.10.1](releases/release-0.10.1.md).
+In v0.10.0 the same batch method had no return value.
+The batch method replaces experimental `SearchBatch` without changing its execution strategy.
 The single-condition `Index.Search`, public `Local` type, `Index.Local`, and
-`Local.Search`/`Close` have been removed. This source-breaking change ships in [v0.10.0](release-0.10.0.md)
+`Local.Search`/`Close` have been removed. This source-breaking change ships in [v0.10.0](releases/release-0.10.0.md)
 and replaces the API from v0.9.0 and acaa3db.
 
 Allocate exactly one destination slot per condition:

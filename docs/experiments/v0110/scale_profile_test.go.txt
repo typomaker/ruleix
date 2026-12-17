@@ -13,7 +13,7 @@ import (
 
 // M1 Max, Go 1.27.3, GOMAXPROCS=1 GOGC=100, 5 x 524288 single queries.
 // Median ns/request 3567 v0.10.15, 4218 before the fix, 3158 on the release candidate.
-// See docs/release-0.11.0.md for the same-process confirmation.
+// See docs/releases/release-0.11.0.md for the same-process confirmation.
 func TestProfileScalar(t *testing.T) {
 	path := os.Getenv("RULEIX_SCALAR_CPU")
 	if path == "" {

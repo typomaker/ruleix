@@ -1,4 +1,4 @@
-// Command local_search demonstrates a batch of related searches.
+// Command batch_search demonstrates a batch of related searches.
 package main
 
 import (

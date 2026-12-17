@@ -92,7 +92,7 @@ Run each BenchmarkPreparedMatrix, BenchmarkPreparedCost and
 BenchmarkPreparedScale separately with
 `go test -run '^$' -bench '^BenchmarkPreparedMatrix$' -benchtime=1x -v .`,
 substituting the benchmark name. Matrix uses the
-[existing dimensions](search-batch.md#multiword-measurements), 28,740 cells
+[existing dimensions](performance/batch-measurements.md#multiword-measurements), 28,740 cells
 per seed, first seed 11, then RULEIX_WIDE_HOLDOUT=1 for 7919.
 All means all seven bits. A minus sign removes one bit from All.
 Unsupported features contribute no data. Base disables the terminal pass
@@ -421,7 +421,7 @@ for the previous public Geo fixture and per-feature cost comparisons.
 Use the pinned fe49b77f harness and the private 96,630-row dump,
 1,447 IDs, RULEIX_PRODUCTION_DUMP, 10,000 fresh requests/process,
 two processes per binary in ABBA order. Same
-[public command](search-batch.md#multiword-measurements) and 12x
+[public command](performance/batch-measurements.md#multiword-measurements) and 12x
 Build/Retained probes. The production schema has no Geo operand and
 cannot activate any adaptive projection. This is a negative control.
 
